@@ -187,7 +187,6 @@ impl StoredWorkspace {
                     self.run(screen);
                 } else if action == Action::MarkDone {
                     self.continue_queue(screen);
-                    screen.message(notice);
                 }
             }
             Err(error) => {
@@ -209,8 +208,9 @@ impl StoredWorkspace {
                     .map_err(|e| e.to_string())
             });
         match result {
-            Ok(true) => self.committed(screen, "Saved to SQLite · execution continuing"),
-            Ok(false) => {
+            // The action notice confirms the edit. The refreshed session shows
+            // its progress whichever supervisor claimed the continuation.
+            Ok(_) => {
                 if let Err(error) = self.reload(screen) {
                     screen.message(format!("Saved to SQLite, but refresh failed: {error}"));
                 }
