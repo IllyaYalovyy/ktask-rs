@@ -1,5 +1,6 @@
 //! Recovery of evidence pins left by earlier interactive remediation: retention retires
 //! idle pins and their guard files before it deletes evidence.
+use super::retention::{sync_wal, unsynced};
 use super::*;
 use nix::{
     errno::Errno,
@@ -128,6 +129,8 @@ fn unclaimed(guardian: &File) -> Result<bool> {
         .read_to_end(&mut marker)?;
     if marker == GUARDIAN_RESERVED {
         guardian.set_len(0)?;
+        #[cfg(test)]
+        super::retention::probe_cleanup_writer("sync an evidence pin guardian reservation");
         guardian.sync_all()?;
     }
     Ok(marker.is_empty() || marker == GUARDIAN_RESERVED)
@@ -142,10 +145,12 @@ fn verify(directory: &File, id: &str, role: &str, expected: &str) -> Result<File
     Ok(file)
 }
 
-// Remove only after the pin deletion commits. A crash leaves recoverable orphans,
+// Remove only after the pin deletion is durable. A crash leaves recoverable orphans,
 // never a durable row whose missing lock is mistaken for proof of idleness.
 fn remove(directory: &File, id: &str) -> Result<()> {
     for role in ["guardian", "owner"] {
+        #[cfg(test)]
+        super::retention::probe_cleanup_writer("unlink evidence pin guards");
         match unlinkat(
             directory,
             format!("{id}.{role}").as_str(),
@@ -155,13 +160,15 @@ fn remove(directory: &File, id: &str) -> Result<()> {
             Err(error) => return Err(io(error)),
         }
     }
+    #[cfg(test)]
+    super::retention::probe_cleanup_writer("sync the evidence pin guard directory");
     directory.sync_all()?;
     Ok(())
 }
 
 /// Retire idle pins and remove orphaned guard files. The checks run on guard locks, not
 /// on the database, so no write transaction is open meanwhile; one short transaction
-/// deletes the retired rows, and their files go only after it commits. A crash leaves
+/// deletes the retired rows, and their files go only after the deletion is durable. A crash leaves
 /// recoverable orphans, never a row whose missing lock is mistaken for idleness.
 pub(super) fn recover(db: &rusqlite::Connection, root: &File) -> Result<()> {
     let pins = db
@@ -217,6 +224,7 @@ pub(super) fn recover(db: &rusqlite::Connection, root: &File) -> Result<()> {
             orphans.insert(id.to_owned());
         }
     }
+    let mut orphan_deletions_synced = false;
     for id in orphans {
         let mut guards = Vec::new();
         let mut safe = true;
@@ -231,6 +239,12 @@ pub(super) fn recover(db: &rusqlite::Connection, root: &File) -> Result<()> {
             }
         }
         if safe {
+            // A previous recovery may have committed the pin deletion and failed to
+            // sync it. Make the row's absence durable before removing its guards.
+            if !orphan_deletions_synced {
+                sync_wal(root)?;
+                orphan_deletions_synced = true;
+            }
             remove(&directory, &id)?;
         }
     }
@@ -250,11 +264,15 @@ pub(super) fn recover(db: &rusqlite::Connection, root: &File) -> Result<()> {
     if retired.is_empty() {
         return Ok(());
     }
-    let tx = rusqlite::Transaction::new_unchecked(db, rusqlite::TransactionBehavior::Immediate)?;
-    for (id, _, _) in &retired {
-        tx.execute("DELETE FROM evidence_pins WHERE id=?1", [id])?;
-    }
-    tx.commit()?;
+    unsynced(db, || {
+        let tx =
+            rusqlite::Transaction::new_unchecked(db, rusqlite::TransactionBehavior::Immediate)?;
+        for (id, _, _) in &retired {
+            tx.execute("DELETE FROM evidence_pins WHERE id=?1", [id])?;
+        }
+        Ok(tx.commit()?)
+    })?;
+    sync_wal(root)?;
     for (id, _owner, _guardian) in &retired {
         remove(&directory, id)?;
     }

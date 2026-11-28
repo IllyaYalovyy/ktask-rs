@@ -324,6 +324,8 @@ pub(super) fn with_sqlite(root: &File, mut usage: Allocation) -> Result<Allocati
 
 /// The whole instance in one walk.
 pub(super) fn allocation(root: &File) -> Result<Allocation> {
+    #[cfg(test)]
+    super::tests::probe_cleanup_writer("walk the state directory");
     let mut walk = Walk::start(root)?;
     walk.step(root, usize::MAX, &mut Links::default())?;
     debug_assert!(walk.finished());

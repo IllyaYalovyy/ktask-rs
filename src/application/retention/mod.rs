@@ -36,11 +36,14 @@ use admission::{probe_known_allocation, projected_allocation};
 use candidates::PreviewMode;
 pub(super) use capacity::{Standing, storage_standing};
 use database::{Reclamation, free_pages};
+pub(super) use database::{sync_wal, unsynced};
 pub(crate) use measure::ScanProgress;
 use measure::{Allocation, allocation, bounded_allocation_scan};
 pub use policy::Policy;
 use policy::{Reserve, instance_limits};
 pub(super) use policy::{policy, validate_policy, write_policy};
+#[cfg(test)]
+pub(super) use tests::probe_cleanup_writer;
 #[cfg(test)]
 use {
     admission::{admission_generation, settle_scan},

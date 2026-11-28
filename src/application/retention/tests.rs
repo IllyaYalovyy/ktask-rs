@@ -1,4 +1,5 @@
 use super::*;
+use std::collections::BTreeSet;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
@@ -1837,13 +1838,109 @@ fn step_launch_reads_no_output_and_walks_no_tree() -> Result<()> {
     Ok(())
 }
 
-/// How long a thread (`/proc/<pid>/task/<tid>`) has been runnable but waiting for a CPU:
-/// the second field of its `schedstat`. Zero where the kernel keeps no scheduler statistics.
-fn scheduler_delay(thread: &Path) -> std::time::Duration {
-    std::fs::read_to_string(thread.join("schedstat"))
-        .ok()
-        .and_then(|stat| stat.split_whitespace().nth(1)?.parse().ok())
-        .map_or(std::time::Duration::ZERO, std::time::Duration::from_nanos)
+struct CleanupLockProbe {
+    writer: crate::storage::Database,
+    operations: BTreeSet<&'static str>,
+    synchronous_normal: bool,
+    commits: usize,
+    synchronous_commits: usize,
+    statement_started: Option<Duration>,
+    transaction_started: Option<Duration>,
+    implicit_commit: bool,
+    longest_transaction: Duration,
+    probe_error: Option<rusqlite::Error>,
+}
+
+impl CleanupLockProbe {
+    fn writer_available(&self) -> rusqlite::Result<bool> {
+        let writer = self.writer.connection();
+        match writer.execute_batch("BEGIN IMMEDIATE") {
+            Ok(()) => writer.execute_batch("ROLLBACK").map(|()| true),
+            Err(error) if database::sqlite_busy(&error) => Ok(false),
+            Err(error) => Err(error),
+        }
+    }
+
+    fn sample_write_lock(&mut self) {
+        let statement_started = self.statement_started.take();
+        let now = cleanup_thread_cpu();
+        match self.writer_available() {
+            Ok(false) => {
+                self.transaction_started
+                    .get_or_insert_with(|| statement_started.unwrap_or(now));
+            }
+            Ok(true) => {
+                // An implicit transaction can acquire and release the lock in one statement.
+                let started = self
+                    .transaction_started
+                    .take()
+                    .or(statement_started.filter(|_| self.implicit_commit));
+                if let Some(started) = started {
+                    self.longest_transaction = self.longest_transaction.max(now - started);
+                }
+            }
+            Err(error) => {
+                self.probe_error.get_or_insert(error);
+            }
+        }
+        self.implicit_commit = false;
+    }
+}
+
+thread_local! {
+    static CLEANUP_LOCK_PROBE: std::cell::RefCell<Option<CleanupLockProbe>> = const {
+        std::cell::RefCell::new(None)
+    };
+}
+
+/// At a filesystem operation, try the real SQLite writer lock without a busy retry.
+pub(in crate::application) fn probe_cleanup_writer(operation: &'static str) {
+    CLEANUP_LOCK_PROBE.with_borrow_mut(|probe| {
+        if let Some(probe) = probe {
+            assert!(
+                probe.writer_available().unwrap_or_else(|error| {
+                    panic!("could not probe the write lock before trying to {operation}: {error}")
+                }),
+                "cleanup holds the write lock while trying to {operation}: database is locked"
+            );
+            probe.operations.insert(operation);
+        }
+    });
+}
+
+fn cleanup_thread_cpu() -> Duration {
+    let time = rustix::time::clock_gettime(rustix::time::ClockId::ThreadCPUTime);
+    Duration::new(time.tv_sec as u64, time.tv_nsec as u32)
+}
+
+fn profile_cleanup_statement(event: rusqlite::trace::TraceEvent<'_>) {
+    use rusqlite::trace::TraceEvent;
+
+    CLEANUP_LOCK_PROBE.with_borrow_mut(|probe| {
+        let Some(probe) = probe else {
+            return;
+        };
+        match event {
+            TraceEvent::Stmt(..) if probe.transaction_started.is_none() => {
+                probe
+                    .statement_started
+                    .get_or_insert_with(cleanup_thread_cpu);
+            }
+            TraceEvent::Profile(statement, _) => {
+                match statement.sql().as_ref() {
+                    "PRAGMA synchronous='NORMAL'" => probe.synchronous_normal = true,
+                    sql if sql.starts_with("PRAGMA synchronous=") => {
+                        probe.synchronous_normal = false
+                    }
+                    _ => {}
+                }
+                // Use the real writer lock after each statement, including the first
+                // write that turns a deferred transaction into a write transaction.
+                probe.sample_write_lock();
+            }
+            _ => {}
+        }
+    });
 }
 
 #[test]
@@ -1867,121 +1964,77 @@ fn cleanup_holds_the_write_lock_only_briefly() -> Result<()> {
     }
     let policy = service.retention_policy()?;
     service.set_retention(policy, 0)?;
-    // SQLite fsyncs a new WAL header inside whichever transaction first writes after the
-    // WAL restarts, and each cleanup call ends with a checkpoint that lets it restart. That
-    // sync's latency is the filesystem's (above 90 ms on a loaded btrfs), not cleanup's, so
-    // the writer makes that first write between cleanup calls, and no automatic checkpoint
-    // restarts the WAL within a call. Every cleanup transaction and checkpoint still counts.
-    service
-        .db
-        .connection()
-        .execute_batch("PRAGMA wal_autocheckpoint=0; CREATE TABLE writer_turn(n INTEGER); INSERT INTO writer_turn VALUES (0);")?;
-    let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
-    let restart = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
-    // This thread runs cleanup; the writer reads its scheduler statistics.
-    let cleanup_thread = PathBuf::from("/proc").join(std::fs::read_link("/proc/thread-self")?);
-    let writer = {
-        let stop = stop.clone();
-        let restart = restart.clone();
-        let state = state.clone();
-        std::thread::spawn(
-            move || -> Result<(std::time::Duration, std::time::Duration, u32)> {
-                let db = crate::storage::Database::open_in(&state)?;
-                // NORMAL still syncs the header of a restarted WAL; the commit needs no other sync.
-                db.connection()
-                    .execute_batch("PRAGMA wal_autocheckpoint=0; PRAGMA synchronous=NORMAL")?;
-                // BEGIN IMMEDIATE may also spend time syncing a new WAL header after it
-                // acquires the lock. Measure the busy-handler interval, which is the part
-                // waiting for cleanup's lock, rather than attributing that I/O to cleanup.
-                std::thread_local! {
-                    static BUSY_STARTED: std::cell::Cell<Option<(std::time::Instant, std::time::Duration)>> = const { std::cell::Cell::new(None) };
-                    static CLEANUP_THREAD: std::cell::RefCell<Option<PathBuf>> = const { std::cell::RefCell::new(None) };
-                }
-                CLEANUP_THREAD.with(|thread| *thread.borrow_mut() = Some(cleanup_thread));
-                fn preempted() -> std::time::Duration {
-                    CLEANUP_THREAD.with(|thread| {
-                        thread
-                            .borrow()
-                            .as_deref()
-                            .map_or(std::time::Duration::ZERO, scheduler_delay)
-                    }) + scheduler_delay(Path::new("/proc/thread-self"))
-                }
-                fn poll(retries: i32) -> bool {
-                    if retries == 0 {
-                        BUSY_STARTED.with(|started| {
-                            started.set(Some((std::time::Instant::now(), preempted())))
-                        });
-                    }
-                    std::thread::sleep(std::time::Duration::from_millis(1));
-                    retries < 5000
-                }
-                db.connection().busy_handler(Some(poll))?;
-                // A loaded machine can also keep the lock holder or this writer runnable but off
-                // a CPU; that time is the machine's. Cleanup's work and I/O under the lock count.
-                let mut longest = std::time::Duration::ZERO;
-                let mut longest_wall = std::time::Duration::ZERO;
-                let mut turns = 0;
-                while !stop.load(std::sync::atomic::Ordering::Relaxed) {
-                    let started = std::time::Instant::now();
-                    db.connection().execute_batch("BEGIN IMMEDIATE")?;
-                    let wall = started.elapsed();
-                    let busy = BUSY_STARTED.with(|started| started.take()).map_or(
-                        std::time::Duration::ZERO,
-                        |(started, delayed)| {
-                            started
-                                .elapsed()
-                                .saturating_sub(preempted().saturating_sub(delayed))
-                        },
-                    );
-                    longest_wall = longest_wall.max(wall);
-                    longest = longest.max(busy);
-                    // Requested only after a cleanup call returned, so this lock was taken after
-                    // its checkpoint: this write is the first since the WAL could restart.
-                    let first = restart.load(std::sync::atomic::Ordering::SeqCst);
-                    if first {
-                        db.connection()
-                            .execute_batch("UPDATE writer_turn SET n=n+1")?;
-                    }
-                    db.connection().execute_batch("COMMIT")?;
-                    if first {
-                        restart.store(false, std::sync::atomic::Ordering::SeqCst);
-                    }
-                    turns += 1;
-                    std::thread::sleep(std::time::Duration::from_millis(1));
-                }
-                Ok((longest, longest_wall, turns))
-            },
-        )
+    let preview = service.storage_preview()?;
+    let pin_id = "0123456789abcdef0123456789abcdef";
+    let pin_directory = state.join("evidence-pins");
+    std::fs::create_dir(&pin_directory)?;
+    let owner = pin_directory.join(format!("{pin_id}.owner"));
+    let guardian = pin_directory.join(format!("{pin_id}.guardian"));
+    std::fs::write(&owner, b"")?;
+    std::fs::write(&guardian, b"pending guardian\n")?;
+    let identity = |path: &Path| -> Result<String> {
+        let metadata = std::fs::metadata(path)?;
+        Ok(format!("{}:{}", metadata.dev(), metadata.ino()))
     };
-    let restart_wal = || {
-        restart.store(true, std::sync::atomic::Ordering::SeqCst);
-        let asked = std::time::Instant::now();
-        while restart.load(std::sync::atomic::Ordering::SeqCst) {
-            assert!(
-                !writer.is_finished() && asked.elapsed() < std::time::Duration::from_secs(5),
-                "the writer did not make the first write after the checkpoint"
-            );
-            std::thread::sleep(std::time::Duration::from_millis(1));
-        }
-    };
-    let started = std::time::Instant::now();
+    let directory_identity = identity(&pin_directory)?;
+    std::fs::write(state.join("evidence-pins.identity"), &directory_identity)?;
+    service.db.connection().execute(
+        "INSERT INTO evidence_pins(id,project_id,directory_identity,owner_identity,guardian_identity) VALUES (?1,?2,?3,?4,?5)",
+        params![pin_id, service.project_id, directory_identity, identity(&owner)?, identity(&guardian)?],
+    )?;
+    let writer = crate::storage::Database::open_in(&state)?;
+    writer.connection().busy_timeout(Duration::ZERO)?;
+    CLEANUP_LOCK_PROBE.set(Some(CleanupLockProbe {
+        writer,
+        operations: BTreeSet::new(),
+        synchronous_normal: false,
+        commits: 0,
+        synchronous_commits: 0,
+        statement_started: None,
+        transaction_started: None,
+        implicit_commit: false,
+        longest_transaction: Duration::ZERO,
+        probe_error: None,
+    }));
+    service.db.connection().trace_v2(
+        rusqlite::trace::TraceEventCodes::SQLITE_TRACE_PROFILE
+            | rusqlite::trace::TraceEventCodes::SQLITE_TRACE_STMT,
+        Some(profile_cleanup_statement),
+    );
+    // This also observes implicit transactions. NORMAL WAL commits defer durability syncs;
+    // SQLite may still sync a restarted WAL header and reclaim frames at a checkpoint.
+    service.db.connection().commit_hook(Some(|| {
+        CLEANUP_LOCK_PROBE.with_borrow_mut(|probe| {
+            if let Some(probe) = probe {
+                probe.commits += 1;
+                probe.synchronous_commits += usize::from(!probe.synchronous_normal);
+                probe.implicit_commit = probe.transaction_started.is_none();
+            }
+        });
+        false
+    }))?;
     let mut batches = 0;
     let cleaned = (|| -> Result<()> {
+        let mut preview = preview;
         loop {
-            restart_wal();
-            let preview = service.storage_preview()?;
             let receipt = service.cleanup_storage(&preview)?;
             batches += 1;
             if preview.candidates.is_empty() && !receipt.batch_limit_reached {
                 return Ok(());
             }
             assert!(batches < 20, "cleanup did not finish");
+            preview = service.storage_preview()?;
         }
     })();
-    let elapsed = started.elapsed();
-    stop.store(true, std::sync::atomic::Ordering::Relaxed);
-    let (longest, longest_wall, turns) = writer.join().expect("writer panicked")?;
+    let probe = CLEANUP_LOCK_PROBE.take().expect("cleanup lock probe");
     cleaned?;
+    if let Some(error) = probe.probe_error {
+        return Err(error.into());
+    }
+    assert!(
+        probe.transaction_started.is_none(),
+        "cleanup left the write lock held"
+    );
     let (files, rows): (i64, i64) = service.db.connection().query_row(
         "SELECT (SELECT count(*) FROM artifacts WHERE pruned_at_ms IS NULL),(SELECT count(*) FROM attempt_output)",
         [],
@@ -1989,16 +2042,42 @@ fn cleanup_holds_the_write_lock_only_briefly() -> Result<()> {
     )?;
     assert_eq!((files, rows), (0, 0));
     assert_eq!(evidence_counts(&state.join("evidence"))?, (0, 0));
-    println!(
-        "CLEANUP WRITER WAIT files=160 output_rows=160 batches={batches} cleanup_ms={} writer_turns={turns} longest_wait_ms={:.1} longest_wall_ms={:.1}",
-        elapsed.as_millis(),
-        longest.as_secs_f64() * 1000.0,
-        longest_wall.as_secs_f64() * 1000.0
+    let pins: i64 =
+        service
+            .db
+            .connection()
+            .query_row("SELECT count(*) FROM evidence_pins", [], |row| row.get(0))?;
+    assert_eq!(pins, 0);
+    assert!(!owner.try_exists()? && !guardian.try_exists()?);
+    for operation in [
+        "unlink evidence files",
+        "sync artifact directory",
+        "sync the WAL",
+        "remove an evidence directory",
+        "sync a swept directory",
+        "walk the state directory",
+        "sync an evidence pin guardian reservation",
+        "unlink evidence pin guards",
+        "sync the evidence pin guard directory",
+    ] {
+        assert!(
+            probe.operations.contains(operation),
+            "cleanup did not {operation}"
+        );
+    }
+    assert!(probe.commits > 0 && probe.longest_transaction > Duration::ZERO);
+    assert_eq!(
+        probe.synchronous_commits, 0,
+        "cleanup committed outside NORMAL sync mode"
     );
-    assert!(turns > 0);
     assert!(
-        longest < std::time::Duration::from_millis(50),
-        "a concurrent writer waited {longest:?} for cleanup"
+        probe.longest_transaction < Duration::from_millis(50),
+        "cleanup used {:?} of CPU time in a write transaction",
+        probe.longest_transaction
+    );
+    println!(
+        "CLEANUP WRITE LOCK files=160 output_rows=160 batches={batches} commits={} longest_transaction_cpu={:?}",
+        probe.commits, probe.longest_transaction,
     );
     Ok(())
 }

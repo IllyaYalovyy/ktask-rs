@@ -44,6 +44,8 @@ fn evidence_directory(root: &File, attempt: i64) -> Result<EvidenceDirectory> {
 
 /// Remove `name` if it is an empty directory; the caller syncs `parent` once.
 fn remove_if_empty(parent: &File, name: &str) -> Result<bool> {
+    #[cfg(test)]
+    super::tests::probe_cleanup_writer("remove an evidence directory");
     match unlinkat(parent, name, UnlinkatFlags::RemoveDir) {
         Ok(()) => Ok(true),
         Err(Errno::ENOENT | Errno::ENOTEMPTY | Errno::EEXIST | Errno::ENOTDIR) => Ok(false),
@@ -203,6 +205,8 @@ pub(super) fn sweep_empty_evidence(
             }
         }
         if changed {
+            #[cfg(test)]
+            super::tests::probe_cleanup_writer("sync a swept directory");
             directory.sync_all()?;
         }
         if *budget == 0 {
@@ -223,6 +227,8 @@ pub(super) fn sweep_empty_evidence(
         *budget -= 1;
     }
     for evidence in changed_evidence.values() {
+        #[cfg(test)]
+        super::tests::probe_cleanup_writer("sync a swept directory");
         evidence.sync_all()?;
     }
     if cursor.complete {

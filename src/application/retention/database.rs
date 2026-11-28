@@ -36,7 +36,10 @@ pub(super) fn incremental(db: &Connection) -> Result<bool> {
 /// Run a write transaction whose commit does not wait for the disk, so the write lock is
 /// released before the WAL reaches stable storage. A crash may lose it: callers either
 /// repeat it harmlessly or call [`sync_wal`] before acting on it.
-pub(super) fn unsynced<T>(db: &Connection, write: impl FnOnce() -> Result<T>) -> Result<T> {
+pub(in crate::application) fn unsynced<T>(
+    db: &Connection,
+    write: impl FnOnce() -> Result<T>,
+) -> Result<T> {
     db.pragma_update(None, "synchronous", "NORMAL")?;
     let committed = write();
     let restored = db.pragma_update(None, "synchronous", "FULL");
@@ -47,7 +50,9 @@ pub(super) fn unsynced<T>(db: &Connection, write: impl FnOnce() -> Result<T>) ->
 
 /// Make every committed transaction durable without holding the write lock: commits
 /// already wrote their frames, so syncing the WAL file is the commit's own fsync.
-pub(super) fn sync_wal(root: &File) -> Result<()> {
+pub(in crate::application) fn sync_wal(root: &File) -> Result<()> {
+    #[cfg(test)]
+    super::tests::probe_cleanup_writer("sync the WAL");
     match nix::fcntl::openat(
         root,
         "ktask.sqlite3-wal",

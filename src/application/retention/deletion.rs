@@ -170,6 +170,12 @@ pub(super) fn file_metadata(root: &File, path: &EvidencePath<'_>) -> Option<std:
     .filter(std::fs::Metadata::is_file)
 }
 
+fn unlink_file(parent: &File, name: &str) -> nix::Result<()> {
+    #[cfg(test)]
+    super::tests::probe_cleanup_writer("unlink evidence files");
+    unlinkat(parent, name, UnlinkatFlags::NoRemoveDir)
+}
+
 /// Unlink the intended files with no transaction open, then sync each parent once.
 pub(super) fn unlink(root: &File, selected: &[Selected]) -> Unlinked {
     let mut unlinked = Unlinked {
@@ -215,14 +221,14 @@ pub(super) fn unlink(root: &File, selected: &[Selected]) -> Unlinked {
         }
         let (parent, removed) = parents.get_mut(&key).expect("opened parent");
         let staging = format!("{}.dedup", path.name);
-        match unlinkat(&*parent, staging.as_str(), UnlinkatFlags::NoRemoveDir) {
+        match unlink_file(parent, &staging) {
             Ok(()) | Err(Errno::ENOENT) => {}
             Err(error) => {
                 unlinked.failure = Some(io(error));
                 break;
             }
         }
-        match unlinkat(&*parent, path.name, UnlinkatFlags::NoRemoveDir) {
+        match unlink_file(parent, path.name) {
             Ok(()) | Err(Errno::ENOENT) => removed.push(index),
             Err(error) => {
                 unlinked.failure = Some(io(error));
@@ -234,6 +240,8 @@ pub(super) fn unlink(root: &File, selected: &[Selected]) -> Unlinked {
         if removed.is_empty() {
             continue;
         }
+        #[cfg(test)]
+        super::tests::probe_cleanup_writer("sync artifact directory");
         match parent.sync_all() {
             Ok(()) => unlinked.removed.extend(removed),
             Err(error) => {
