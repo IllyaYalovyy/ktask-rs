@@ -6,6 +6,35 @@ use crate::resource::{Breach, Limit};
 use crate::storage::{execution::StartAttempt, usage::TokenUsage};
 use std::{ffi::OsString, os::unix::ffi::OsStringExt, path::PathBuf};
 
+/// The current task can be admitted by the scheduler, including an answered
+/// question or an attempt parked at a provider limit.
+pub(super) fn current_can_launch(
+    db: &rusqlite::Connection,
+    project: i64,
+    task: i64,
+) -> Result<bool> {
+    use lifecycle::State;
+    let eligible = db.query_row(
+        "SELECT t.status,t.wait_reason,EXISTS(
+            SELECT 1 FROM questions q JOIN attempts a ON a.id=q.attempt_id
+            WHERE a.task_id=t.id AND q.state='open'
+         ) FROM current_tasks t
+         WHERE t.project_id=?1 AND t.id=?2 AND t.kind IN ('ai','docs') AND t.revision_lifecycle='ready'",
+        params![project, task],
+        |row| {
+            let status: String = row.get(0)?;
+            let wait_reason: Option<String> = row.get(1)?;
+            let has_question: bool = row.get(2)?;
+            Ok(match State::of(&status, wait_reason.as_deref()) {
+                State::Failed | State::NeedsInput => !has_question,
+                State::Running => status == "waiting",
+                state => matches!(state.forward(), Some(Action::Run | Action::Resume)),
+            })
+        },
+    ).optional()?;
+    Ok(eligible.unwrap_or(false))
+}
+
 /// Usage counters for attempts recorded before they existed, from their retained rows. New
 /// attempts start with a zero row and triggers keep every row current, so after the one
 /// backfill at open no command sums output content again.
@@ -600,6 +629,9 @@ impl Service {
             )
             .optional()?;
         id.map(|id| self.task(id)).transpose().map(Option::flatten)
+    }
+    pub(crate) fn current_can_launch(&self, task: i64) -> Result<bool> {
+        current_can_launch(self.db.connection(), self.project_id, task)
     }
     /// The current task's id and when its latest attempt may resume, without loading the task:
     /// what a provider-limit wait polls.

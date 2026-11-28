@@ -289,17 +289,12 @@ impl Fixes {
                 .ok_or_else(missing);
         };
         investigate::settle(&mut stored.service, &stored.paths).map_err(|e| e.to_string())?;
-        let record = stored
+        let (investigation, record) = stored
             .service
-            .fix(id)
+            .investigation_record(id)
             .map_err(|e| e.to_string())?
             .ok_or_else(missing)?;
-        let investigation = stored
-            .service
-            .investigation(id)
-            .map_err(|e| e.to_string())?
-            .ok_or_else(missing)?;
-        Ok((investigation, record))
+        Ok((investigation, record.ok_or_else(missing)?))
     }
 
     /// The finished reports a fix can carry out, as choice labels.

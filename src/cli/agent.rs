@@ -3,6 +3,7 @@ use super::{Failure, Result, args::AgentAction, output::Reply};
 use crate::{
     application::{
         Actor, Service,
+        fix::Fix,
         investigation::{AgentKind, Investigation},
     },
     instance::Paths,
@@ -12,14 +13,20 @@ use crate::{
 use serde_json::json;
 
 fn found(service: &Service, id: i64) -> Result<Investigation> {
-    service.investigation(id)?.ok_or_else(|| {
-        Failure::missing(format!(
-            "Investigation #{id} does not exist in this project"
-        ))
-    })
+    service.investigation(id)?.ok_or_else(|| missing(id))
 }
 
-fn shown(service: &Service, investigation: &Investigation) -> Result<Reply> {
+fn missing(id: i64) -> Failure {
+    Failure::missing(format!(
+        "Investigation #{id} does not exist in this project"
+    ))
+}
+
+fn found_record(service: &Service, id: i64) -> Result<(Investigation, Option<Fix>)> {
+    service.investigation_record(id)?.ok_or_else(|| missing(id))
+}
+
+fn shown(investigation: &Investigation, record: Option<&Fix>) -> Result<Reply> {
     let now = crate::application::now_ms();
     Ok(match investigation.kind {
         AgentKind::Report => Reply {
@@ -27,11 +34,11 @@ fn shown(service: &Service, investigation: &Investigation) -> Result<Reply> {
             data: json!({"investigation": investigation}),
         },
         AgentKind::Fix => {
-            let record = service.fix(investigation.id)?.ok_or_else(|| {
+            let record = record.ok_or_else(|| {
                 Failure::missing(format!("Agent fix #{} has no record", investigation.id))
             })?;
             Reply {
-                text: fix_text::document(investigation, &record, now),
+                text: fix_text::document(investigation, record, now),
                 data: json!({"investigation": investigation, "fix": record}),
             }
         }
@@ -134,12 +141,12 @@ pub(super) fn run(
                 return Ok(planned(&fix::plan(service, paths, &request)?));
             }
             let id = fix::start(paths, service.project_id, &request)?;
-            let investigation = found(service, id)?;
+            let (investigation, record) = found_record(service, id)?;
             Ok(Reply {
                 text: format!(
                     "Agent fix #{id} started · ktask agent show {id} · ktask agent stop {id}\n"
                 ),
-                data: json!({"id": id, "investigation": investigation, "fix": service.fix(id)?}),
+                data: json!({"id": id, "investigation": investigation, "fix": record}),
             })
         }
         AgentAction::Stop { id } => {
@@ -180,8 +187,8 @@ pub(super) fn run(
         }
         AgentAction::Show { id } => {
             investigate::settle(service, paths)?;
-            let investigation = found(service, *id)?;
-            shown(service, &investigation)
+            let (investigation, record) = found_record(service, *id)?;
+            shown(&investigation, record.as_ref())
         }
         AgentAction::Limits {
             time_limit_ms,

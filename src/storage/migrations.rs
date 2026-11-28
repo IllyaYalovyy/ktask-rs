@@ -333,6 +333,15 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
             params![name, sequence],
         )?;
     }
+    if new_tables
+        .iter()
+        .any(|table| table == "launch_storage_pauses")
+        && !old_tables
+            .iter()
+            .any(|table| table == "launch_storage_pauses")
+    {
+        crate::application::retention::recover_legacy_storage_waits(transaction)?;
+    }
     if schema_objects(transaction)? != desired_objects {
         return Err(Error::Incompatible(
             "reconciled schema differs from the V1 definition".into(),

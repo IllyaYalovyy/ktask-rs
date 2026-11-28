@@ -84,6 +84,7 @@ pub enum DialogKind {
     Limit(Box<crate::application::resource_limits::LimitSetting>),
     /// Raise the limit a paused task waits on and resume it.
     RaiseLimit(usize),
+    RaiseStorage(Box<crate::application::retention::LaunchStoragePause>),
     Storage(crate::application::retention::Preview),
     StorageConfirm(crate::application::retention::Preview),
     BuildCache(crate::build_cache::Policy),

@@ -518,6 +518,29 @@ fn only_what_a_storage_pause_measured_reads_as_zeros() {
 }
 
 #[test]
+fn a_git_rebase_error_identifies_digit_only_and_letter_only_commits() {
+    let none = Volatile {
+        paths: &[],
+        checkout: "/nowhere/to/be/seen",
+        version: "9.9.9",
+    };
+    for hash in ["6140123", "defaced", "e03169f", "6140123456789"] {
+        let screen = format!(
+            "│Rebasing (1/1)error: could not apply {hash}... ktask: task #1│\n\
+             │6140123 files left unchanged│\n"
+        );
+        assert_eq!(
+            normalise::normalise(&screen, &none),
+            format!(
+                "│Rebasing (1/1)error: could not apply {}... ktask: task #1│\n\
+                 │6140123 files left unchanged│\n",
+                "x".repeat(hash.len())
+            )
+        );
+    }
+}
+
+#[test]
 fn normalisation_keeps_what_a_change_could_alter() {
     // A sandbox whose random name ends like the text of a help line.
     let paths =

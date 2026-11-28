@@ -957,6 +957,7 @@ impl Backend for DemoWorkspace {
             | DialogKind::Limits(_)
             | DialogKind::Limit(_)
             | DialogKind::RaiseLimit(_)
+            | DialogKind::RaiseStorage(_)
             | DialogKind::Storage(_)
             | DialogKind::StorageConfirm(_)
             | DialogKind::BuildCache(_)

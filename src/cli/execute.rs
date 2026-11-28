@@ -10,6 +10,12 @@ use serde_json::json;
 
 fn task_with_dependencies(service: &mut Service, id: i64) -> Result<Reply> {
     let mut reply = Reply::task(&task(service, id)?);
+    if let Some(pause) = service
+        .launch_storage_pause()?
+        .filter(|pause| pause.task == id)
+    {
+        reply.add_storage_pause(&pause);
+    }
     let dependencies = service.dependencies(id)?;
     reply.data["dependencies"] = json!(dependencies);
     for dependency in dependencies {

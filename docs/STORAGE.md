@@ -260,6 +260,8 @@ erDiagram
     projects ||--o| evidence_sweep : "project_id"
     projects ||--o| instance_runner_log_baselines : "project_id"
     projects ||--o| execution_sessions : "project_id"
+    execution_sessions ||--o| launch_storage_pauses : "project_id"
+    tasks ||--o{ launch_storage_pauses : "task_id"
     projects ||--o| pending_controls : "project_id"
     projects ||--o{ tasks : "project_id"
     tasks ||--o{ tasks : "recovery_root_id"
@@ -890,6 +892,26 @@ workspace lease and explicit worker recovery still govern execution.
 
 - PK `(project_id)`.
 - FK `(project_id)` → `projects(id)`.
+
+### launch_storage_pauses
+
+The last launch reserve wait recorded for a project. The offer applies while the
+recorded task is current and the session generation matches. Both proposed budgets
+are calculated from the current instance allocation and effective retention policy.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Project whose execution session reached the reserve. |
+| `task_id` | INTEGER | no | Task whose launch was held. |
+| `generation` | INTEGER | no | Execution session generation at the pause. |
+| `used_bytes` | INTEGER | no | Projected instance allocation in bytes at the pause. |
+| `used_files` | INTEGER | no | Projected instance file and directory count at the pause. |
+| `max_bytes` | INTEGER | no | Effective instance byte budget at the pause. |
+| `max_files` | INTEGER | no | Effective instance file and directory budget at the pause. |
+
+- PK `(project_id)`.
+- FK `(project_id)` → `execution_sessions(project_id)`.
+- FK `(task_id)` → `tasks(id)`.
 
 ### instance_allocation_links
 

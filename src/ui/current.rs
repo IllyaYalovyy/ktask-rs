@@ -428,6 +428,20 @@ fn stop_banner(app: &App, task: &Task) -> Option<Vec<Line<'static>>> {
     if app.supervisor_alive != Some(false) {
         return None;
     }
+    if let Some(pause) = app
+        .launch_storage_pause
+        .as_ref()
+        .filter(|pause| pause.task == task.id as i64 && !pause.can_raise())
+    {
+        return Some(
+            std::iter::once(Line::raw(format!(
+                "Storage reserve wait: {}.",
+                pause.usage()
+            )))
+            .chain(pause.offer().lines().map(|line| Line::raw(line.to_owned())))
+            .collect(),
+        );
+    }
     let lines = |reason: String, unresolved: String, next: String| {
         vec![
             Line::from(vec![

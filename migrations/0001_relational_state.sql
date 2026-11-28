@@ -119,6 +119,18 @@ CREATE TABLE execution_sessions (
     observer_plan_revision INTEGER
 ) STRICT;
 
+-- A launch reserve wait can precede the first attempt. Tie it to the task
+-- and the session generation that encountered it.
+CREATE TABLE launch_storage_pauses (
+    project_id INTEGER PRIMARY KEY REFERENCES execution_sessions(project_id),
+    task_id INTEGER NOT NULL REFERENCES tasks(id),
+    generation INTEGER NOT NULL,
+    used_bytes INTEGER NOT NULL,
+    used_files INTEGER NOT NULL,
+    max_bytes INTEGER NOT NULL,
+    max_files INTEGER NOT NULL
+) STRICT;
+
 -- A control request belongs to the runner's lease, not to the issuing terminal.
 CREATE TABLE pending_controls (
     project_id INTEGER PRIMARY KEY REFERENCES projects(id),

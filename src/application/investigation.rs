@@ -562,17 +562,28 @@ impl Service {
         let db = self.db.connection();
         // One read transaction: the state, its report and its progress belong together.
         let tx = db.unchecked_transaction()?;
-        let Some(mut found) = tx
-            .query_row(
-                &format!("SELECT {COLUMNS} FROM investigations WHERE id=?1 AND project_id=?2"),
-                params![id, self.project_id],
-                row,
-            )
-            .optional()?
-        else {
-            return Ok(None);
-        };
-        found.progress = tx
+        let found = read_investigation(&tx, self.project_id, id)?;
+        tx.commit()?;
+        Ok(found)
+    }
+}
+
+pub(super) fn read_investigation(
+    db: &rusqlite::Connection,
+    project: i64,
+    id: i64,
+) -> Result<Option<Investigation>> {
+    let Some(mut found) = db
+        .query_row(
+            &format!("SELECT {COLUMNS} FROM investigations WHERE id=?1 AND project_id=?2"),
+            params![id, project],
+            row,
+        )
+        .optional()?
+    else {
+        return Ok(None);
+    };
+    found.progress = db
             .prepare("SELECT sequence,recorded_at_ms,kind,message FROM investigation_progress WHERE investigation_id=?1 ORDER BY sequence")?
             .query_map([id], |r| {
                 Ok(Progress {
@@ -583,8 +594,8 @@ impl Service {
                 })
             })?
             .collect::<rusqlite::Result<_>>()?;
-        if found.kind == AgentKind::Report && found.state == InvestigationState::Finished {
-            let references = tx
+    if found.kind == AgentKind::Report && found.state == InvestigationState::Finished {
+        let references = db
                 .prepare("SELECT kind,target,detail,verified FROM investigation_references WHERE investigation_id=?1 ORDER BY ordinal")?
                 .query_map([id], |r| {
                     Ok(Reference {
@@ -595,7 +606,7 @@ impl Service {
                     })
                 })?
                 .collect::<rusqlite::Result<_>>()?;
-            let fix_steps = tx
+        let fix_steps = db
                 .prepare("SELECT class,action,workaround FROM investigation_fix_steps WHERE investigation_id=?1 ORDER BY ordinal")?
                 .query_map([id], |r| {
                     Ok(FixStep {
@@ -605,23 +616,21 @@ impl Service {
                     })
                 })?
                 .collect::<rusqlite::Result<_>>()?;
-            found.report = Some(tx.query_row(
-                "SELECT what_happened,cause,ktask_defect FROM investigations WHERE id=?1",
-                [id],
-                |r| {
-                    Ok(Report {
-                        what_happened: r.get(0)?,
-                        cause: r.get(1)?,
-                        ktask_defect: r.get(2)?,
-                        references,
-                        fix_steps,
-                    })
-                },
-            )?);
-        }
-        tx.commit()?;
-        Ok(Some(found))
+        found.report = Some(db.query_row(
+            "SELECT what_happened,cause,ktask_defect FROM investigations WHERE id=?1",
+            [id],
+            |r| {
+                Ok(Report {
+                    what_happened: r.get(0)?,
+                    cause: r.get(1)?,
+                    ktask_defect: r.get(2)?,
+                    references,
+                    fix_steps,
+                })
+            },
+        )?);
     }
+    Ok(Some(found))
 }
 
 /// The refusal a second request gets, naming the report or fix that runs.

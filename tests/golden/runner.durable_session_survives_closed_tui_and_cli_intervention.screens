@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 2 · History 1
- Session: Queue · waiting · Next #3 · Queue stopped for human work or approval
+ Session: Queue · waiting · Next #3 · Human task #2 needs Mark done
  #2 Owner gate
  Human task · D Mark done when it is done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -64,7 +64,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Needs approval   |   Queue 2 · History 1
- Session: Queue · waiting · Next #3 · Queue stopped for human work or approval
+ Session: Queue · waiting · Next #3 · Stopped: task #2 needs approval
  #2 Owner gate
  Pending revision 1 · needs approval · v Approve / n Reject
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮

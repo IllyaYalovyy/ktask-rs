@@ -54,9 +54,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │Preferences: sa│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │               │Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│Mouse: Enabled │Allocated: 831488 bytes in 8 files/directories · eligible files: 4096 ·     │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 827392 bytes                                │               │
-│Planner approva│SQLite: 790528 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 3  │               │
+│Mouse: Enabled │Allocated: 835584 bytes in 8 files/directories · eligible files: 4096 ·     │               │
+│Run mode: Conti│reusable SQLite: 0 · protected: 831488 bytes                                │               │
+│Planner approva│SQLite: 794624 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 3  │               │
 │Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -139,9 +139,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Storage: SQLite╭ Storage retention ─────────────────────────────────────────────────────────╮ R: resource   │
 │limits.        │Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │Preferences: sa│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│               │Allocated: 839680 bytes in 8 files/directories · eligible files: 4096 ·     │               │
-│Mouse: Enabled │reusable SQLite: 0 · protected: 835584 bytes                                │               │
-│Run mode: Conti│SQLite: 790528 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│               │Allocated: 843776 bytes in 8 files/directories · eligible files: 4096 ·     │               │
+│Mouse: Enabled │reusable SQLite: 0 · protected: 839680 bytes                                │               │
+│Run mode: Conti│SQLite: 794624 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │Planner approva│3                                                                           │               │
 │Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
@@ -182,9 +182,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Storage: SQLite╭ Storage retention ─────────────────────────────────────────────────────────╮ R: resource   │
 │limits.        │Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │Preferences: sa│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│               │Allocated: 839680 bytes in 8 files/directories · eligible files: 4096 ·     │               │
-│Mouse: Enabled │reusable SQLite: 0 · protected: 835584 bytes                                │               │
-│Run mode: Conti│SQLite: 790528 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│               │Allocated: 843776 bytes in 8 files/directories · eligible files: 4096 ·     │               │
+│Mouse: Enabled │reusable SQLite: 0 · protected: 839680 bytes                                │               │
+│Run mode: Conti│SQLite: 794624 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │Planner approva│3                                                                           │               │
 │Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
@@ -312,9 +312,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │Preferences: sa│Retained: 19 logical bytes · eligible: 0 bytes in 0 attempt(s)              │               │
 │               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Mouse: Enabled │Allocated: 823296 bytes in 6 files/directories · eligible files: 0 ·        │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 823296 bytes                                │               │
-│Planner approva│SQLite: 790528 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
+│Mouse: Enabled │Allocated: 827392 bytes in 6 files/directories · eligible files: 0 ·        │               │
+│Run mode: Conti│reusable SQLite: 0 · protected: 827392 bytes                                │               │
+│Planner approva│SQLite: 794624 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
 │Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -355,9 +355,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │Preferences: sa│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Mouse: Enabled │Allocated: 823296 bytes in 6 files/directories · eligible files: 0 ·        │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 823296 bytes                                │               │
-│Planner approva│SQLite: 790528 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
+│Mouse: Enabled │Allocated: 827392 bytes in 6 files/directories · eligible files: 0 ·        │               │
+│Run mode: Conti│reusable SQLite: 0 · protected: 827392 bytes                                │               │
+│Planner approva│SQLite: 794624 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
 │Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -398,9 +398,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │Preferences: sa│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Mouse: Enabled │Allocated: 823296 bytes in 6 files/directories · eligible files: 0 ·        │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 823296 bytes                                │               │
-│Planner approva│SQLite: 790528 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
+│Mouse: Enabled │Allocated: 827392 bytes in 6 files/directories · eligible files: 0 ·        │               │
+│Run mode: Conti│reusable SQLite: 0 · protected: 827392 bytes                                │               │
+│Planner approva│SQLite: 794624 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
 │Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -570,9 +570,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │Preferences: sa│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │               │
 │               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Mouse: Enabled │Allocated: 823296 bytes in 6 files/directories · eligible files: 0 ·        │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 823296 bytes                                │               │
-│Planner approva│SQLite: 790528 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
+│Mouse: Enabled │Allocated: 827392 bytes in 6 files/directories · eligible files: 0 ·        │               │
+│Run mode: Conti│reusable SQLite: 0 · protected: 827392 bytes                                │               │
+│Planner approva│SQLite: 794624 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
 │Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │

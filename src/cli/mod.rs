@@ -574,16 +574,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             crate::runner::background(&mut service, &paths, queue, false)?;
             "Runner started; inspect Current in the TUI".to_owned()
         } else {
-            crate::runner::run(
-                &mut service,
-                &paths,
-                &crate::runner::Options {
-                    queue: false,
-                    notify: false,
-                    continue_session: false,
-                    observed_generation: None,
-                },
-            )?
+            crate::runner::run(&mut service, &paths, &crate::runner::Options::default())?
         };
         return emit(
             output::Reply {
@@ -600,6 +591,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         notify,
         continue_session,
         observed_generation,
+        storage_resume,
         raise,
     } = command
     {
@@ -608,21 +600,36 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             // terminal, closing that terminal or the TUI cannot signal it.
             nix::unistd::setsid().map_err(std::io::Error::from)?;
         }
+        let storage_pause = service.launch_storage_pause()?;
+        let mut storage_resume = storage_resume
+            .as_deref()
+            .map(serde_json::from_str)
+            .transpose()
+            .map_err(|error| Failure::usage(format!("Invalid storage resume request: {error}")))?;
         let mut raised = None;
         if let Some(to) = raise {
-            let current = service
-                .current_task()?
-                .ok_or_else(|| Failure::missing("Queue is empty"))?;
-            let (limit, from, to) = service.raise_paused_limit(current.id, *to)?;
-            raised = Some(format!(
-                "Raised {limit} from {} to {} for this project; resumed",
-                limit.show(from),
-                limit.show(to)
-            ));
+            if let Some(pause) = &storage_pause {
+                storage_resume = Some(crate::runner::StorageResume {
+                    pause: pause.clone(),
+                    value: *to,
+                    queue_override: if *queue || *one { Some(*queue) } else { None },
+                });
+            } else {
+                let current = service
+                    .current_task()?
+                    .ok_or_else(|| Failure::missing("Queue is empty"))?;
+                let (limit, from, to) = service.raise_paused_limit(current.id, *to)?;
+                raised = Some(format!(
+                    "Raised {limit} from {} to {} for this project; resumed",
+                    limit.show(from),
+                    limit.show(to)
+                ));
+            }
         }
-        let resuming = service
-            .current_task()?
-            .is_some_and(|task| matches!(task.status.as_str(), "paused" | "waiting"));
+        let resuming = storage_pause.is_some()
+            || service
+                .current_task()?
+                .is_some_and(|task| matches!(task.status.as_str(), "paused" | "waiting"));
         let queue = *queue
             || (!*one
                 && if resuming {
@@ -635,30 +642,31 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                     service.preferences(&paths.config)?.continuation
                         == application::preferences::Continuation::Queue
                 });
+        let options = crate::runner::Options {
+            queue,
+            notify: *notify,
+            continue_session: *continue_session,
+            observed_generation: *observed_generation,
+            storage_resume,
+        };
         let message = if *background {
-            crate::runner::background(&mut service, &paths, queue, *continue_session)?;
+            crate::runner::background_run(&mut service, &paths, &options)?;
             "Runner started; inspect Current in the TUI".to_owned()
         } else {
-            crate::runner::run(
-                &mut service,
-                &paths,
-                &crate::runner::Options {
-                    queue,
-                    notify: *notify,
-                    continue_session: *continue_session,
-                    observed_generation: *observed_generation,
-                },
-            )?
+            crate::runner::run(&mut service, &paths, &options)?
         };
         if *notify {
             // A detached runner has no caller to answer: its outcome goes to its log.
             note!("{message}");
             return Ok(());
         }
-        let reply = output::Reply {
+        let mut reply = output::Reply {
             data: json!({"message":message}),
             text: format!("{message}\n"),
         };
+        if let Some(pause) = service.launch_storage_pause()? {
+            reply.add_storage_pause(&pause);
+        }
         return emit(
             match raised {
                 Some(raised) => reply.with_note(&raised),

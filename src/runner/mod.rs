@@ -47,12 +47,15 @@ pub use backoff::wait_for_limit_reset;
 pub(crate) use log::rotate_log;
 pub use queue::{holds_own_work, run};
 pub use session::{
-    background, continue_after_intervention, continue_after_provision, supervisor_alive,
+    background, background_run, continue_after_intervention, continue_after_provision,
+    supervisor_alive,
 };
 pub(crate) use turn::provider_invocation;
 
 use crate::{
-    application::{Service, execution::Run, resource_limits::PauseCause},
+    application::{
+        Service, execution::Run, resource_limits::PauseCause, retention::LaunchStoragePause,
+    },
     resource::{Limit, PauseLimit, StorageRefusal},
     storage::{Error, Result},
 };
@@ -66,6 +69,14 @@ pub struct Options {
     pub notify: bool,
     pub continue_session: bool,
     pub observed_generation: Option<i64>,
+    pub storage_resume: Option<StorageResume>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
+pub struct StorageResume {
+    pub pause: LaunchStoragePause,
+    pub value: Option<u64>,
+    pub queue_override: Option<bool>,
 }
 
 enum Outcome {

@@ -11,7 +11,7 @@ use super::{
 use crate::{
     application::{
         Definition, Kind, ROLES, Service, Task, VersionedTask,
-        lifecycle::{Action, State},
+        lifecycle::State,
         require,
         retention::{HousekeepingProgress, Preview, ScanProgress, contention_backoff},
         session::ExecutionSession,
@@ -29,20 +29,42 @@ use std::{
 pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<String> {
     let mut registration = Registration::start(paths, service.project_id)?;
     let workspace = Workspace::acquire(&service.project_root()?)?;
+    if let Some(request) = &options.storage_resume {
+        service.require_storage_resume(&request.pause)?;
+    }
     // Holding the lease proves no supervisor owns the project: a running attempt is orphaned.
     service.settle_orphan()?;
     control::finish_pending_with_workspace(service, &workspace)?;
     workspace::git_identity(&workspace.root)?;
     // Before anything reclaims scratch: evidence a stopped guardian kept is archived now.
     evidence::finish(service, &workspace, &paths.cache.join("workers"))?;
-    require_changed_cause(service, paths, &workspace)?;
     let stop = process::stopped()?;
-    open_session(service, options)?;
+    let raising_storage = options.storage_resume.is_some();
+    require_changed_cause(service, paths, &workspace, &stop, raising_storage)?;
+    if raising_storage {
+        if let ControlFlow::Break(halt) = reconcile_before_resume(service, &stop)? {
+            return Ok(halt);
+        }
+        if stop.load(Ordering::Relaxed) {
+            return Ok(STOPPED.into());
+        }
+    }
+    let queue = open_session(service, options)?;
     registration.admitted();
-    if options.queue && options.observed_generation.is_none() {
+    if queue && options.observed_generation.is_none() {
         super::observer::ensure(paths);
     }
-    let result = run_inner(service, paths, options, &workspace, &stop);
+    let result = run_inner(
+        service,
+        paths,
+        options,
+        &attempt::Launch {
+            paths,
+            workspace: &workspace,
+            stop: &stop,
+            queue,
+        },
+    );
     if stop.load(Ordering::Relaxed) {
         service.disable_observer()?;
     }
@@ -83,6 +105,8 @@ fn require_changed_cause(
     service: &mut Service,
     paths: &Paths,
     workspace: &Workspace,
+    stop: &AtomicBool,
+    raising_storage: bool,
 ) -> Result<()> {
     let Some(task) = service.current_task()? else {
         return Ok(());
@@ -102,13 +126,23 @@ fn require_changed_cause(
     }
     // Room is judged after the safe-point cleanup: reclaimed capacity resumes by itself.
     if matches!(pause.limit, PauseLimit::Storage(_)) {
-        let stop = process::stopped()?;
-        let (storage, progress) = service.reconcile_storage()?;
-        // The session's earlier pause does not apply to this new Run.
-        let _ = reclaim(service, &stop, |_| Ok(false), storage, progress)?;
+        if raising_storage {
+            // The storage transaction checks this claim against the candidate budgets.
+            return Ok(());
+        }
+        let _ = reconcile_before_resume(service, stop)?;
     }
     let tree = workspace.fingerprint(&paths.cache.join("workers"))?;
     service.require_changed_cause(attempt.id, &tree)
+}
+
+fn reconcile_before_resume(
+    service: &mut Service,
+    stop: &AtomicBool,
+) -> Result<ControlFlow<String, Preview>> {
+    let (storage, progress) = service.reconcile_storage()?;
+    // The session's earlier pause does not apply to this new Run.
+    reclaim(service, stop, |_| Ok(false), storage, progress)
 }
 
 /// Records how this run left its session; true when a continuation was requested meanwhile.
@@ -144,7 +178,7 @@ fn session_end(
     };
     Ok(match current {
         None => ("completed", message),
-        Some(_) if message.starts_with("Storage capacity reserve reached:") => ("waiting", message),
+        Some(_) if service.launch_storage_pause()?.is_some() => ("waiting", message),
         Some(task) if task.state() == State::NeedsDependency => ("waiting", message),
         Some(task) if task.status == "paused" => ("paused", message),
         Some(task) if session.mode == "one" && task.status != "waiting" => {
@@ -166,19 +200,18 @@ fn run_inner(
     service: &mut Service,
     paths: &Paths,
     options: &Options,
-    workspace: &Workspace,
-    stop: &std::sync::Arc<AtomicBool>,
+    launch: &attempt::Launch<'_>,
 ) -> Result<String> {
     require(
         !checks_required(service)? || !service.checks()?.is_empty(),
         "Configure at least one real check: check-set build --command 'make check'",
     )?;
-    let launch = attempt::Launch {
-        paths,
-        workspace,
-        stop,
-        queue: options.queue,
-    };
+    let workspace = launch.workspace;
+    let stop = launch.stop;
+    let mut expected = options
+        .storage_resume
+        .as_ref()
+        .map(|request| request.pause.task);
     let mut notified = false;
     // Only a run the owner started skips a provider-limit wait; continuations honour it.
     let mut owner_start = !options.continue_session;
@@ -194,9 +227,10 @@ fn run_inner(
         if std::mem::take(&mut owner_start) {
             service.end_limit_wait()?;
         }
-        let task = match next_task(service, stop)? {
-            ControlFlow::Continue(task) => task,
-            ControlFlow::Break(halt) => return Ok(halt),
+        let Some(task) = current_for_launch(service, expected)? else {
+            // Also run housekeeping after the last task closes.
+            service.reconcile_storage()?;
+            return Ok("Queue complete".into());
         };
         if task.state() == State::NeedsDependency
             && auto_provision_attempted.insert(task.id)
@@ -207,8 +241,12 @@ fn run_inner(
         if let Some(stopped) = admit(service, &task, notified)? {
             return Ok(stopped);
         }
+        if let Some(halt) = check_launch_capacity(service, stop, task.id)? {
+            return Ok(halt);
+        }
         retire_build_generations(paths, workspace);
         let (task, revised) = adopt_revision(service, task)?;
+        require_expected_task(expected, Some(&task))?;
         if !service.admit_dependencies_for_run(
             VersionedTask {
                 id: task.id,
@@ -226,8 +264,7 @@ fn run_inner(
                 task.id
             ));
         }
-        let task = service
-            .current_task()?
+        let task = current_for_launch(service, expected)?
             .ok_or_else(|| Error::Conflict("Current task disappeared".into()))?;
         preflight(service, &task.definition().definition)?;
         let repair = std::mem::take(&mut repairing)
@@ -242,7 +279,8 @@ fn run_inner(
         }
         let opening = opening(service, workspace, &task, revised, repair)?;
         let begun = attempt::begin(service, workspace, &task, opening)?;
-        if options.queue {
+        expected = None;
+        if launch.queue {
             service.supervisor_continuing_queue()?;
         }
         if options.notify && !notified {
@@ -258,7 +296,7 @@ fn run_inner(
             detach_stdout();
         }
         notified = true;
-        match attempt::run(service, &launch, begun)? {
+        match attempt::run(service, launch, begun)? {
             Then::Continue => {}
             Then::Repair => repairing = true,
             Then::Return(message) => {
@@ -289,18 +327,25 @@ pub(super) fn restore_owner_work(service: &mut Service, workspace: &Workspace) -
 }
 
 /// A continuation joins the running queue session; any other run starts its own.
-fn open_session(service: &mut Service, options: &Options) -> Result<()> {
-    if let Some(generation) = options.observed_generation {
-        service.start_observed_launch(generation)
+fn open_session(service: &mut Service, options: &Options) -> Result<bool> {
+    if let Some(request) = &options.storage_resume {
+        service.resume_with_storage_budget(&request.pause, request.value, request.queue_override)
+    } else if let Some(generation) = options.observed_generation {
+        service.start_observed_launch(generation)?;
+        service.clear_launch_storage_pause()?;
+        Ok(true)
     } else if options.continue_session {
         require(
             service
                 .execution_session()?
                 .is_some_and(|s| s.mode == "queue" && s.state == "running"),
             "Queue session is no longer active; use Run to start again",
-        )
+        )?;
+        service.clear_launch_storage_pause()?;
+        Ok(options.queue)
     } else {
-        service.start_execution_session(options.queue)
+        service.start_execution_session(options.queue)?;
+        Ok(options.queue)
     }
 }
 
@@ -324,25 +369,44 @@ fn halted(service: &Service, stop: &AtomicBool) -> Result<Option<String>> {
     })
 }
 
-/// The current task once housekeeping lets new work start, or why the queue halts.
-fn next_task(service: &mut Service, stop: &AtomicBool) -> Result<ControlFlow<String, Task>> {
+fn require_expected_task(expected: Option<i64>, task: Option<&Task>) -> Result<()> {
+    require(
+        expected.is_none() || task.map(|task| task.id) == expected,
+        "The task waiting on storage changed before execution",
+    )
+}
+
+fn current_for_launch(service: &mut Service, expected: Option<i64>) -> Result<Option<Task>> {
+    let task = service.current_task()?;
+    require_expected_task(expected, task.as_ref())?;
+    Ok(task)
+}
+
+/// Why an eligible task still cannot launch after housekeeping.
+fn check_launch_capacity(
+    service: &mut Service,
+    stop: &AtomicBool,
+    task: i64,
+) -> Result<Option<String>> {
     // Safe point: no worker of this runner is live. The conversion also requires that no
     // other attempt, pin or reservation exists in the instance.
     if let Some(freed) = service.enable_incremental_vacuum()? {
         note!("storage: enabled incremental vacuum; the SQLite file shrank by {freed} bytes");
     }
     let (storage, cleanup_progress) = service.reconcile_storage()?;
-    let Some(task) = service.current_task()? else {
-        return Ok(ControlFlow::Break("Queue complete".into()));
-    };
     let storage = match reclaim(service, stop, session_paused, storage, cleanup_progress)? {
         ControlFlow::Continue(storage) => storage,
-        ControlFlow::Break(halt) => return Ok(ControlFlow::Break(halt)),
+        ControlFlow::Break(halt) => return Ok(Some(halt)),
     };
     if storage.launch_capacity_reached {
-        return Ok(ControlFlow::Break(capacity_reached(&storage)));
+        require(
+            service.current_can_launch(task)?,
+            "The current task changed during storage reconciliation",
+        )?;
+        service.record_launch_storage_pause(task, &storage)?;
+        return Ok(Some(capacity_reached(&storage)));
     }
-    Ok(ControlFlow::Continue(task))
+    Ok(None)
 }
 
 /// A single checkpoint is bounded, but a queued run must keep scheduling checkpoints while
@@ -427,8 +491,8 @@ fn capacity_reached(storage: &Preview) -> String {
 /// runner's own provider-limit wait once the limit lifts.
 fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String>> {
     let human = task.definition().definition.kind == Kind::Human;
-    if notified && (human || task.definition().lifecycle != "ready") {
-        return Ok(Some("Queue stopped for human work or approval".into()));
+    if notified && human {
+        return Ok(Some(format!("Human task #{} needs Mark done", task.id)));
     }
     require(
         !human,
@@ -441,15 +505,11 @@ fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String
             task.id
         )));
     }
-    if state == State::NeedsApproval {
+    if state == State::NeedsApproval || notified && task.definition().lifecycle != "ready" {
         return Ok(Some(format!("Stopped: task #{} needs approval", task.id)));
     }
-    let runs = matches!(
-        state.forward(),
-        Some(Action::Run | Action::Resume | Action::Retry)
-    ) || (state == State::Running && task.status == "waiting");
     require(
-        runs || (state == State::NeedsInput && service.open_question(task.id)?.is_none()),
+        service.current_can_launch(task.id)?,
         &format!(
             "Task #{} is {}; nothing to run",
             task.id,

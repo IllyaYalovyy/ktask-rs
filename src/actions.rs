@@ -31,8 +31,17 @@ impl App {
                 self.view == View::Current
                     && self.supervisor_alive != Some(true)
                     && current.is_some_and(|t| {
-                        t.status() == Status::Paused
-                            && t.attempts.last().is_some_and(|a| a.resource.is_some())
+                        match self
+                            .launch_storage_pause
+                            .as_ref()
+                            .filter(|pause| pause.task == t.id as i64)
+                        {
+                            Some(pause) => pause.can_raise(),
+                            None => {
+                                t.status() == Status::Paused
+                                    && t.attempts.last().is_some_and(|a| a.resource.is_some())
+                            }
+                        }
                     })
             }
             Action::Run => {
@@ -120,7 +129,7 @@ impl App {
                 .and_then(|t| t.status().forward())
                 .unwrap_or(TaskAction::Run),
             Action::RaiseResume => {
-                return "Raise and resume applies to a current task paused on a resource limit"
+                return "Raise and resume applies to a current task waiting on a resource limit or storage budget"
                     .into();
             }
             Action::Answer => TaskAction::Answer,

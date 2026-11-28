@@ -3,6 +3,7 @@
 use crate::{
     app::Screen,
     application::resource_limits::{LimitChange, LimitScope, LimitSetting, ResourcePause},
+    application::retention::LaunchStoragePause,
     dialog::{Dialog, DialogKind, Field},
     persistent::StoredWorkspace,
     resource::{Limit, Stored},
@@ -14,6 +15,19 @@ const PROJECT_CEILING: &str = "Project ceiling (blank = inherit)";
 const INSTANCE_VALUE: &str = "Instance default value (blank = built-in)";
 const INSTANCE_CEILING: &str = "Instance default ceiling (blank = built-in)";
 const NEW_VALUE: &str = "New value";
+
+pub(crate) fn raise_storage_dialog(pause: &LaunchStoragePause) -> Dialog {
+    Dialog::new(
+        DialogKind::RaiseStorage(Box::new(pause.clone())),
+        "Raise and resume",
+        &format!(
+            "Storage capacity reserve reached. {}.\n\n{}",
+            pause.usage(),
+            pause.offer()
+        ),
+        vec![],
+    )
+}
 
 fn used(setting: &LimitSetting) -> String {
     setting

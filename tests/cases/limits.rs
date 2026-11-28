@@ -959,6 +959,101 @@ fn a_storage_pause_another_projects_budget_governs_cannot_be_raised_here() -> Re
 }
 
 #[test]
+fn a_launch_storage_raise_also_covers_the_paused_attempts_work_claim() -> Result {
+    let f = Fixture::new()?;
+    let state = f.scratch.path().join("state/ktask-dev");
+    for index in 0..16 {
+        fs::write(state.join(format!("protected-{index}")), "")?;
+    }
+    check(
+        &f,
+        &format!(
+            "if [ ! -f \"$HOME/first-file-pause\" ]; then touch \"$HOME/first-file-pause\"; env -u KTASK_WORKER_CALLBACK '{BIN}' retention 30 --max-files 16 >/dev/null; printf 'live output'; fi; test -f result.txt"
+        ),
+    )?;
+    f.add("Resume with room for both reserves")?;
+    f.ok(&["run", "--one"])?;
+    let paused = f.ok(&["show", "1"])?;
+    assert_eq!(paused["status"], "paused", "{paused}");
+    assert_eq!(
+        paused["attempts"][0]["resource_pause"]["limit"],
+        "storage_max_files"
+    );
+    let attempt = paused["attempts"][0]["id"].as_i64().unwrap();
+    let db = f.db()?;
+    // Model a refused file claim whose work floor is higher than the launch floor.
+    db.connection().execute(
+        "UPDATE resource_pauses SET claim=100 WHERE attempt_id=?1",
+        [attempt],
+    )?;
+
+    f.ok(&[
+        "retention",
+        "30",
+        "--max-files",
+        "512",
+        "--max-bytes",
+        "1048576",
+    ])?;
+    let launch = f.ok(&["run", "--one"])?;
+    let pause = &launch["storage_pause"];
+    assert!(pause["bytes"]["proposal"].is_number(), "{launch}");
+    assert!(pause["files"]["proposal"].is_null(), "{launch}");
+    f.ok(&["retention", "30", "--max-files", "16"])?;
+
+    let peer = f.second_project("storage-peer")?;
+    f.ok_in(&peer, &["retention", "30", "--max-files", "96"])?;
+    let blocked = f.ok(&["current"])?["storage_pause"].clone();
+    assert!(
+        f.ok(&["storage"])?["preview"]["allocated_files"]
+            .as_i64()
+            .unwrap()
+            < 48
+    );
+    assert!(
+        blocked["files"]["minimum"].as_i64().unwrap() > 100,
+        "{blocked}"
+    );
+    assert!(
+        blocked["files"]["blocked"]
+            .as_str()
+            .unwrap()
+            .contains("Another project's")
+    );
+    let session = || -> Result<(i64, String, String)> {
+        Ok(db.connection().query_row(
+            "SELECT generation,mode,state FROM execution_sessions WHERE project_id=1",
+            [],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+        )?)
+    };
+    let before_session = session()?;
+    let before_policy = f.ok(&["storage"])?["preview"]["policy"].clone();
+    let rejected = f.process().args(["run", "--raise"]).output()?;
+    assert_eq!(rejected.status.code(), Some(4), "{rejected:?}");
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("Another project's"));
+    assert_eq!(session()?, before_session);
+    assert_eq!(f.ok(&["storage"])?["preview"]["policy"], before_policy);
+    assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
+
+    f.ok_in(&peer, &["retention", "30", "--max-files", "1024"])?;
+    let refused = f.process().args(["run", "--one"]).output()?;
+    assert_eq!(refused.status.code(), Some(4), "{refused:?}");
+    assert!(String::from_utf8_lossy(&refused.stderr).contains("Resume refused"));
+    let offered = f.ok(&["current"])?["storage_pause"].clone();
+    f.ok(&["run", "--raise"])?;
+    let finished = f.ok(&["show", "1"])?;
+    assert_eq!(finished["status"], "succeeded", "{finished}");
+    assert_eq!(finished["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(finished["attempts"][0]["id"], attempt);
+    let policy = f.ok(&["storage"])?["preview"]["policy"].clone();
+    assert_eq!(policy["max_files"], offered["files"]["proposal"]);
+    assert_eq!(policy["max_bytes"], offered["bytes"]["proposal"]);
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> Result {
     for (cols, rows) in SIZES {
         for mouse in [false, true] {

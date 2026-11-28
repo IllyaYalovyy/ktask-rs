@@ -55,12 +55,13 @@ const BY_INVESTIGATION: [&str; 7] = [
     "investigation_references",
     "investigation_fix_steps",
 ];
-const BY_PROJECT: [&str; 29] = [
+const BY_PROJECT: [&str; 30] = [
     "resource_limit_settings",
     "resource_high_water",
     "investigations",
     "project_investigation_limits",
     "pending_controls",
+    "launch_storage_pauses",
     "events",
     "model_calls",
     "attempt_steps",
@@ -447,6 +448,13 @@ mod tests {
         )?;
         service.finish_run(&run, "failed", Some("check"), "Failed", None)?;
         let id = service.project_id;
+        service.start_execution_session(true)?;
+        service.db.connection().execute(
+            "INSERT INTO launch_storage_pauses
+             SELECT project_id,?2,generation,900000,10,1048576,100000
+             FROM execution_sessions WHERE project_id=?1",
+            rusqlite::params![id, ids[0]],
+        )?;
         let evidence = f
             .paths
             .state

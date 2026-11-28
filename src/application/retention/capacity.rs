@@ -8,7 +8,7 @@ use rusqlite::Connection;
 const BYTES: StorageBudget = StorageBudget::StorageMaxBytes;
 const FILES: StorageBudget = StorageBudget::StorageMaxFiles;
 
-fn of(budget: StorageBudget, (bytes, files): (i64, i64)) -> i64 {
+pub(super) fn of(budget: StorageBudget, (bytes, files): (i64, i64)) -> i64 {
     match budget {
         StorageBudget::StorageMaxBytes => bytes,
         StorageBudget::StorageMaxFiles => files,

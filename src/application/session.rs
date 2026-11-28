@@ -28,6 +28,20 @@ pub(crate) struct ObserverAssessment<'a> {
     pub(crate) retry_at_ms: Option<i64>,
 }
 
+pub(super) fn start_session(db: &rusqlite::Connection, project: i64, queue: bool) -> Result<()> {
+    let mode = if queue { "queue" } else { "one" };
+    db.execute(
+        "INSERT INTO execution_sessions(project_id,mode,state,reason,updated_at_ms,observer_enabled)
+         VALUES (?1,?2,'running','Run requested',?3,?2='queue')
+         ON CONFLICT(project_id) DO UPDATE SET generation=generation+1,mode=excluded.mode,
+         state='running',reason='Run requested',updated_at_ms=excluded.updated_at_ms,
+         observer_enabled=excluded.observer_enabled,observer_key=NULL,observer_retry_at_ms=NULL,observer_claimed_at_ms=NULL,
+         observer_diagnosis_key=NULL,observer_plan=NULL",
+        params![project, mode, now_ms()],
+    )?;
+    Ok(())
+}
+
 impl Service {
     pub fn execution_session(&self) -> Result<Option<ExecutionSession>> {
         self.db
@@ -294,17 +308,7 @@ impl Service {
     /// Explicit Run begins a new execution session. The caller must already own the
     /// workspace lease, so another window cannot replace a live supervisor's policy.
     pub fn start_execution_session(&mut self, queue: bool) -> Result<()> {
-        let mode = if queue { "queue" } else { "one" };
-        self.db.connection().execute(
-            "INSERT INTO execution_sessions(project_id,mode,state,reason,updated_at_ms,observer_enabled)
-             VALUES (?1,?2,'running','Run requested',?3,?2='queue')
-             ON CONFLICT(project_id) DO UPDATE SET generation=generation+1,mode=excluded.mode,
-             state='running',reason='Run requested',updated_at_ms=excluded.updated_at_ms,
-             observer_enabled=excluded.observer_enabled,observer_key=NULL,observer_retry_at_ms=NULL,observer_claimed_at_ms=NULL,
-             observer_diagnosis_key=NULL,observer_plan=NULL",
-            params![self.project_id, mode, now_ms()],
-        )?;
-        Ok(())
+        start_session(self.db.connection(), self.project_id, queue)
     }
 
     /// Claim an intervention marker exactly once. A paused session must receive

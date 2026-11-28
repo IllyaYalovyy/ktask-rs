@@ -4,7 +4,7 @@
 //! These commands add what only a fix has: its steps, changes and verification probes.
 use super::investigation::{
     AgentKind, Investigation, InvestigationLimits, InvestigationState, NewInvestigation, clip,
-    insert_run,
+    insert_run, read_investigation,
 };
 use super::*;
 use serde::Serialize;
@@ -497,10 +497,36 @@ impl Service {
     /// One fix of this project with its steps, changes and probes.
     pub fn fix(&self, id: i64) -> Result<Option<Fix>> {
         let tx = self.db.connection().unchecked_transaction()?;
-        let Some(mut fix) = tx
+        let fix = read_fix(&tx, self.project_id, id)?;
+        tx.commit()?;
+        Ok(fix)
+    }
+
+    /// An investigation and its fix details share one snapshot. A final state
+    /// and its verification are committed together.
+    pub(crate) fn investigation_record(
+        &self,
+        id: i64,
+    ) -> Result<Option<(Investigation, Option<Fix>)>> {
+        let tx = self.db.connection().unchecked_transaction()?;
+        let Some(investigation) = read_investigation(&tx, self.project_id, id)? else {
+            return Ok(None);
+        };
+        let fix = if investigation.kind == AgentKind::Fix {
+            read_fix(&tx, self.project_id, id)?
+        } else {
+            None
+        };
+        tx.commit()?;
+        Ok(Some((investigation, fix)))
+    }
+}
+
+fn read_fix(db: &rusqlite::Connection, project: i64, id: i64) -> Result<Option<Fix>> {
+    let Some(mut fix) = db
             .query_row(
                 "SELECT f.report_id,f.resume,f.runner_was_running,f.paused_task_id,f.continued,f.summary,f.verification FROM agent_fixes f JOIN investigations i ON i.id=f.investigation_id WHERE i.id=?1 AND i.project_id=?2",
-                params![id, self.project_id],
+                params![id, project],
                 |r| {
                     Ok(Fix {
                         id,
@@ -519,7 +545,7 @@ impl Service {
         else {
             return Ok(None);
         };
-        fix.steps = tx
+    fix.steps = db
             .prepare("SELECT sequence,recorded_at_ms,source,action,result,status FROM agent_fix_steps WHERE investigation_id=?1 ORDER BY sequence")?
             .query_map([id], |r| {
                 Ok(FixEntry {
@@ -532,7 +558,7 @@ impl Service {
                 })
             })?
             .collect::<rusqlite::Result<_>>()?;
-        fix.changes = tx
+    fix.changes = db
             .prepare("SELECT kind,target,detail FROM agent_fix_changes WHERE investigation_id=?1 ORDER BY sequence")?
             .query_map([id], |r| {
                 Ok(Change {
@@ -542,7 +568,7 @@ impl Service {
                 })
             })?
             .collect::<rusqlite::Result<_>>()?;
-        fix.probes = tx
+    fix.probes = db
             .prepare("SELECT ordinal,kind,target,passed_before,passed_after,detail FROM agent_fix_probes WHERE investigation_id=?1 ORDER BY ordinal")?
             .query_map([id], |r| {
                 Ok(Probe {
@@ -555,9 +581,7 @@ impl Service {
                 })
             })?
             .collect::<rusqlite::Result<_>>()?;
-        tx.commit()?;
-        Ok(Some(fix))
-    }
+    Ok(Some(fix))
 }
 
 #[cfg(test)]
@@ -655,11 +679,15 @@ mod tests {
         // Nothing is recorded once it ended, and its capability is gone.
         own.fix_step(fix, StepSource::Agent, "late", "", StepStatus::Applied)?;
         assert!(own.require_running_fix(fix, "secret").is_err());
-        let record = own.fix(fix)?.unwrap();
+        let (investigation, record) = own.investigation_record(fix)?.unwrap();
+        let record = record.unwrap();
+        assert_eq!(investigation.state, InvestigationState::Finished);
+        assert_eq!(record.verification.as_deref(), Some("verified"));
         assert_eq!(record.steps.len(), 1);
         assert_eq!(record.probes[0].passed_before, Some(false));
         assert_eq!(record.probes[0].passed_after, Some(true));
         assert_eq!(other.fix(fix)?, None);
+        assert!(other.investigation_record(fix)?.is_none());
         assert_eq!(own.investigation(fix)?.unwrap().report, None);
         let refused = own.fixable_report(fix).unwrap_err().to_string();
         assert!(refused.contains("not a report"), "{refused}");

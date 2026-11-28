@@ -109,6 +109,7 @@ fn bound_tool_probes_protect_installations_on_admission_and_recheck() -> Result 
             let screen = terminal.screen("bound tool recheck denied", |screen| {
                 screen.contains("Dependency not verified")
                     && screen.contains("Current #1 · Needs dependency")
+                    && screen.matches("executable rg: FAILED:").count() == 2
             })?;
             crate::support::record(
                 &format!("bound probe wait managed={managed}"),
@@ -275,7 +276,10 @@ fn bound_adb_provider_denial_waits_until_a_replacement_is_accessible() -> Result
             terminal.send("r")?;
         }
         let waiting = terminal.screen("provider denial retained after recheck", |s| {
-            s.contains("Dependency not verified") && s.contains("Current #1 · Needs dependency")
+            s.contains("Dependency not verified")
+                && s.contains("Current #1 · Needs dependency")
+                && s.contains("Observed: FAILED: --version exited 1:")
+                && s.contains("Read-only file system")
         })?;
         crate::support::record("provider denial wait", mouse, &waiting);
         service.bind_tool("android-sdk", ids[1], Some(1))?;
@@ -2452,17 +2456,42 @@ fn protected_closed_attempt_directories_settle_after_bounded_sweep() -> Result {
     Ok(())
 }
 
+const CAPACITY_TERMINALS: [(u16, u16, bool); 4] = [
+    (120, 42, false),
+    (120, 42, true),
+    (105, 32, false),
+    (105, 32, true),
+];
+
+fn launch_capacity_fixture() -> Result<Fixture> {
+    let f = Fixture::new()?;
+    f.add("Wait for shared capacity")?;
+    f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
+    fs::write(
+        f.scratch.path().join("state/ktask-dev/runner.log"),
+        vec![b'x'; 2 * 1024 * 1024],
+    )?;
+    Ok(f)
+}
+
+/// Reserve the observer lease while a test drives continuation through another entry point.
+fn hold_fixture_observer(f: &Fixture) -> Result<std::fs::File> {
+    let runners = f.scratch.path().join("state/ktask-dev/runners");
+    fs::create_dir_all(&runners)?;
+    let lease = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(runners.join(".observer.lock"))?;
+    lease.try_lock()?;
+    Ok(lease)
+}
+
 #[test]
 fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse() -> Result {
-    for mouse in [false, true] {
-        let f = Fixture::new()?;
-        f.add("Wait for shared capacity")?;
-        f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
-        fs::write(
-            f.scratch.path().join("state/ktask-dev/runner.log"),
-            vec![b'x'; 2 * 1024 * 1024],
-        )?;
-        let (cols, rows) = if mouse { (120, 42) } else { (105, 32) };
+    for (cols, rows, mouse) in CAPACITY_TERMINALS {
+        let f = launch_capacity_fixture()?;
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         terminal.screen("capacity task ready", |s| {
             s.contains("Wait for shared capacity")
@@ -2473,7 +2502,7 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
             terminal.send("r")?;
         }
         let waiting = terminal.screen("capacity wait visible", |s| {
-            s.contains("Storage capacity reserve reached")
+            s.contains("Storage capacity reserve reached") && s.contains("[+ Raise and resume]")
         })?;
         let (measured, _) = waiting
             .split_once("Storage capacity reserve reached: ")
@@ -2482,11 +2511,20 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
         assert!(measured.parse::<u64>()? > 1_048_576, "{waiting}");
         crate::support::record("CAPACITY WAIT", mouse, &waiting);
         assert_eq!(f.ok(&["show", "1"])?["status"], "ready");
-        f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
         if mouse {
-            terminal.click("r Run queue")?;
+            terminal.click("+ Raise and resume")?;
         } else {
-            terminal.send("r")?;
+            terminal.send("+")?;
+        }
+        let proposal = terminal.screen("storage budget proposal", |s| {
+            s.contains("Raise storage_max_bytes from 1048576 bytes to")
+                && s.contains("[Raise and resume]")
+        })?;
+        crate::support::record("CAPACITY RAISE PROPOSAL", mouse, &proposal);
+        if mouse {
+            terminal.click("[Raise and resume]")?;
+        } else {
+            terminal.send("\r")?;
         }
         let resumed = terminal.screen("capacity run resumed", |s| {
             s.contains("Session: Queue · complete · no queued work")
@@ -2496,6 +2534,442 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
         terminal.send("q")?;
         terminal.finish()?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        assert!(
+            f.ok(&["storage"])?["preview"]["policy"]["max_bytes"]
+                .as_i64()
+                .unwrap()
+                > 1048576
+        );
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn capacity_wait_resumes_with_ordinary_run_after_an_external_budget_increase() -> Result {
+    for (cols, rows, mouse) in CAPACITY_TERMINALS {
+        let f = launch_capacity_fixture()?;
+        let _observer = hold_fixture_observer(&f)?;
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+        let run = |terminal: &mut Terminal| {
+            if mouse {
+                terminal.click("r Run queue")
+            } else {
+                terminal.send("r")
+            }
+        };
+        terminal.screen("capacity task ready", |s| s.contains("[r Run queue]"))?;
+        run(&mut terminal)?;
+        terminal.screen("capacity waits for an external increase", |s| {
+            s.contains("Storage capacity reserve reached") && s.contains("[+ Raise and resume]")
+        })?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "ready");
+
+        f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
+        terminal.screen("Current reflects the new budget", |s| {
+            s.contains("Storage has room again. Run to continue.") && s.contains("[r Run queue]")
+        })?;
+        run(&mut terminal)?;
+        let resumed = terminal.screen("ordinary run completed the queue", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
+        crate::support::record("ORDINARY RUN AFTER EXTERNAL INCREASE", mouse, &resumed);
+        terminal.send("q")?;
+        terminal.finish()?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        assert_eq!(
+            f.ok(&["storage"])?["preview"]["policy"]["max_bytes"],
+            1_073_741_824
+        );
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn ordinary_run_one_does_not_continue_the_queue_after_a_storage_wait() -> Result {
+    for (cols, rows, mouse) in CAPACITY_TERMINALS {
+        let f = launch_capacity_fixture()?;
+        let _observer = hold_fixture_observer(&f)?;
+        f.add("Successor stays ready")?;
+        assert_eq!(f.ok(&["run", "--queue"])?["storage_pause"]["task"], 1);
+
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+        terminal.screen("waiting Queue session", |screen| {
+            screen.contains("Session: Queue · waiting") && screen.contains("[r Run queue]")
+        })?;
+        if mouse {
+            terminal.click("m Run mode")?;
+        } else {
+            terminal.send("m")?;
+        }
+        terminal.screen("run mode preferences", |screen| {
+            screen.contains("Project preferences") && screen.contains("< Continue queue >")
+        })?;
+        if mouse {
+            terminal.click("< Continue queue >")?;
+            terminal.click("Apply")?;
+        } else {
+            terminal.send("\t\t \x13")?;
+        }
+        terminal.screen("Run one selected during the Queue wait", |screen| {
+            screen.contains("Session: Queue · waiting") && screen.contains("[r Run one]")
+        })?;
+        f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
+        let ready = terminal.screen("Run one visible with room to run", |screen| {
+            screen.contains("Session: Queue · waiting")
+                && screen.contains("[r Run one]")
+                && screen.contains("Storage has room again. Run to continue.")
+        })?;
+        crate::support::record("RUN ONE AFTER QUEUE STORAGE WAIT", mouse, &ready);
+        if mouse {
+            terminal.click("r Run one")?;
+        } else {
+            terminal.send("r")?;
+        }
+        let result = terminal.screen("ordinary run settled", |screen| {
+            screen.contains("Session: Run one · stopped") || support::finished(screen)
+        })?;
+        let successor = f.ok(&["show", "2"])?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        assert_eq!(successor["status"], "ready", "{result}");
+        assert_eq!(successor["attempts"], serde_json::json!([]));
+        assert!(result.contains("Current #2 · Pending"), "{result}");
+        crate::support::record("RUN ONE STOPPED BEFORE SUCCESSOR", mouse, &result);
+        terminal.send("q")?;
+        terminal.finish()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+/// Restore the schema and migration ledger as they were before the launch pause
+/// table was added. The baseline runner retained the same session and usage rows.
+fn use_baseline_storage_wait_schema(f: &Fixture) -> Result {
+    let mut db = f.db()?;
+    let tx = db.connection_mut().transaction()?;
+    let v1: String = tx.query_row(
+        "SELECT sql FROM schema_migrations WHERE version=1",
+        [],
+        |row| row.get(0),
+    )?;
+    let (before, table) = v1
+        .split_once("CREATE TABLE launch_storage_pauses (")
+        .unwrap();
+    let (_, after) = table.split_once(") STRICT;").unwrap();
+    let baseline = format!("{before}{after}");
+    tx.execute("DROP TABLE launch_storage_pauses", [])?;
+    tx.execute(
+        "UPDATE schema_migrations SET sql=?1 WHERE version=1",
+        [baseline],
+    )?;
+    tx.commit()?;
+    Ok(())
+}
+
+#[test]
+fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_cli() -> Result {
+    for (cols, rows, mouse) in CAPACITY_TERMINALS {
+        let f = launch_capacity_fixture()?;
+        assert_eq!(f.ok(&["run", "--one"])?["storage_pause"]["task"], 1);
+        use_baseline_storage_wait_schema(&f)?;
+
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+        terminal.screen("recovered offer on first open", |s| {
+            s.contains("Storage capacity reserve reached") && s.contains("[+ Raise and resume]")
+        })?;
+        if mouse {
+            terminal.click("+ Raise and resume")?;
+        } else {
+            terminal.send("+")?;
+        }
+        let proposal = terminal.screen("recovered storage budget proposal", |s| {
+            s.contains("Raise storage_max_bytes from 1048576 bytes to")
+                && s.contains("[Raise and resume]")
+        })?;
+        crate::support::record("RECOVERED STORAGE PROPOSAL", mouse, &proposal);
+        terminal.send("\x1b")?;
+        terminal.screen("storage proposal closed", |s| {
+            !s.contains("Raise storage_max_bytes from")
+        })?;
+        terminal.send("q")?;
+        terminal.finish()?;
+
+        let current = f.ok(&["current"])?;
+        assert_eq!(current["status"], "ready");
+        assert_eq!(current["attempts"], serde_json::json!([]));
+        assert_eq!(current["storage_pause"]["task"], 1);
+        assert_eq!(current["storage_pause"]["generation"], 1);
+        f.ok(&["run", "--raise"])?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn upgrading_does_not_recover_an_unrelated_or_relieved_storage_wait() -> Result {
+    for relieved in [false, true] {
+        let f = launch_capacity_fixture()?;
+        assert_eq!(f.ok(&["run", "--one"])?["storage_pause"]["task"], 1);
+        if relieved {
+            f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
+        } else {
+            f.db()?.connection().execute(
+                "UPDATE execution_sessions SET reason='Waiting for owner review' WHERE project_id=1",
+                [],
+            )?;
+        }
+        use_baseline_storage_wait_schema(&f)?;
+        assert!(f.ok(&["current"])?["storage_pause"].is_null());
+        assert_eq!(
+            f.db()?.connection().query_row(
+                "SELECT count(*) FROM launch_storage_pauses",
+                [],
+                |r| r.get::<_, i64>(0)
+            )?,
+            0
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn another_projects_storage_ceiling_explains_why_raise_is_unavailable() -> Result {
+    for (cols, rows, mouse) in [
+        (120, 42, false),
+        (120, 42, true),
+        (105, 32, false),
+        (105, 32, true),
+    ] {
+        let f = Fixture::new()?;
+        f.add("Wait for another project's budget")?;
+        let other = f.scratch.path().join("other");
+        fs::create_dir(&other)?;
+        let mut service = Service::open(f.db()?, &other, None)?;
+        let policy = service.retention_policy()?;
+        service.set_storage_policy(policy, 30, 1048576, policy.max_files)?;
+        drop(service);
+        fs::write(
+            f.scratch.path().join("state/ktask-dev/runner.log"),
+            vec![b'x'; 2 * 1024 * 1024],
+        )?;
+
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+        terminal.screen("ready", |s| s.contains("[r Run queue]"))?;
+        if mouse {
+            terminal.click("r Run queue")?;
+        } else {
+            terminal.send("r")?;
+        }
+        let blocked = terminal.screen("storage ceiling explanation", |s| {
+            s.contains("Another project's storage_max_bytes caps the shared budget")
+        })?;
+        assert!(!blocked.contains("[+ Raise and resume]"), "{blocked}");
+        crate::support::record("SHARED STORAGE CEILING", mouse, &blocked);
+        terminal.send("q")?;
+        terminal.finish()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn cli_raise_resumes_launch_storage_wait_and_applies_both_budgets() -> Result {
+    let f = Fixture::new()?;
+    f.add("Wait for both storage budgets")?;
+    f.add("Leave queued after Run one")?;
+    f.ok(&[
+        "retention",
+        "30",
+        "--max-bytes",
+        "1048576",
+        "--max-files",
+        "16",
+    ])?;
+    let evidence = f.scratch.path().join("state/ktask-dev/evidence");
+    fs::create_dir_all(&evidence)?;
+    fs::write(evidence.join("held-bytes"), vec![b'p'; 2 * 1024 * 1024])?;
+    for i in 0..24 {
+        fs::write(evidence.join(format!("held-{i}")), [])?;
+    }
+    let waiting = f.ok(&["run", "--one"])?;
+    let pause = &waiting["storage_pause"];
+    assert_eq!(pause["task"], 1, "{waiting}");
+    assert_eq!(pause["bytes"]["limit"], 1048576, "{pause}");
+    assert_eq!(pause["files"]["limit"], 16, "{pause}");
+    for dimension in ["bytes", "files"] {
+        assert!(
+            pause[dimension]["proposal"].as_i64() > pause[dimension]["limit"].as_i64(),
+            "{pause}"
+        );
+    }
+    let shown = f.ok(&["show", "1"])?;
+    assert_eq!(shown["status"], "ready");
+    assert_eq!(shown["storage_pause"], *pause);
+    assert_eq!(f.ok(&["current"])?["storage_pause"], *pause);
+    assert!(f.ok(&["show", "2"])?["storage_pause"].is_null());
+    let ambiguous = f.process().args(["run", "--raise", "99999999"]).output()?;
+    assert!(!ambiguous.status.success());
+    assert!(String::from_utf8_lossy(&ambiguous.stderr).contains("Use --raise without a value"));
+    let unchanged = f.ok(&["storage"])?;
+    assert_eq!(unchanged["preview"]["policy"]["max_bytes"], 1048576);
+    assert_eq!(unchanged["preview"]["policy"]["max_files"], 16);
+
+    let resumed = f.ok(&["run", "--raise"])?;
+    assert!(resumed["storage_pause"].is_null(), "{resumed}");
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    assert_eq!(f.ok(&["show", "2"])?["status"], "ready");
+    let policy = &f.ok(&["storage"])?["preview"]["policy"];
+    assert_eq!(policy["max_bytes"], pause["bytes"]["proposal"]);
+    assert_eq!(policy["max_files"], pause["files"]["proposal"]);
+    assert_eq!(policy["days"], 30);
+    assert_eq!(
+        fs::metadata(evidence.join("held-bytes"))?.len(),
+        2 * 1024 * 1024
+    );
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn cli_storage_raise_honors_explicit_mode_including_a_detached_run() -> Result {
+    for (saved, explicit, detached) in [("--queue", "--one", false), ("--one", "--queue", true)] {
+        let f = Fixture::new()?;
+        f.add("Wait for capacity")?;
+        f.add("Run only in queue mode")?;
+        f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
+        fs::write(
+            f.scratch.path().join("state/ktask-dev/runner.log"),
+            vec![b'x'; 2 * 1024 * 1024],
+        )?;
+        assert_eq!(f.ok(&["run", saved])?["storage_pause"]["task"], 1);
+        let mut args = vec!["run", "--raise", explicit];
+        if detached {
+            args.push("--background");
+        }
+        f.ok(&args)?;
+        let wanted_mode = if explicit == "--queue" {
+            "queue"
+        } else {
+            "one"
+        };
+        let wanted_state = if explicit == "--queue" {
+            "completed"
+        } else {
+            "stopped"
+        };
+        let mut service = Service::open(f.db()?, &f.root, None)?;
+        support::eventually("storage resume session finished", || {
+            let done = service.execution_session()?.is_some_and(|session| {
+                session.mode == wanted_mode && session.state == wanted_state
+            }) && !ktask_rs_mk3::runner::supervisor_alive(&service)?;
+            Ok(done.then_some(()))
+        })?;
+        assert_eq!(service.task(1)?.unwrap().status, "succeeded");
+        let successor = service.task(2)?.unwrap();
+        if explicit == "--one" {
+            assert_eq!(successor.status, "ready");
+            assert!(successor.attempts.is_empty());
+        } else {
+            assert_eq!(successor.status, "succeeded");
+            assert_eq!(successor.attempts.len(), 1);
+        }
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn detached_storage_raise_cannot_follow_a_competing_run_one_to_the_next_task() -> Result {
+    let f = Fixture::new()?;
+    f.add("Original storage target")?;
+    f.add("Leave this successor queued")?;
+    f.ok(&[
+        "retention",
+        "30",
+        "--max-bytes",
+        "1048576",
+        "--max-files",
+        "16",
+    ])?;
+    fs::write(
+        f.scratch.path().join("state/ktask-dev/runner.log"),
+        vec![b'x'; 2 * 1024 * 1024],
+    )?;
+    let waiting = f.ok(&["run", "--one"])?;
+    let pause = &waiting["storage_pause"];
+    assert_eq!(pause["task"], 1);
+    // The terminal accepted the offer but its detached child has not entered admission.
+    let request = serde_json::json!({"pause": pause, "value": null}).to_string();
+    f.ok(&[
+        "retention",
+        "30",
+        "--max-bytes",
+        "33554432",
+        "--max-files",
+        "512",
+    ])?;
+    f.ok(&["run", "--one"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    let before = f.ok(&["storage"])?["preview"]["policy"].clone();
+
+    let rejected = f
+        .process()
+        .args(["run", "--notify", "--storage-resume", &request])
+        .output()?;
+    let error = String::from_utf8_lossy(&rejected.stderr);
+    assert_eq!(rejected.status.code(), Some(4), "{error}");
+    assert!(error.contains("The storage pause changed"), "{error}");
+    assert_eq!(f.ok(&["storage"])?["preview"]["policy"], before);
+    let successor = f.ok(&["show", "2"])?;
+    assert_eq!(successor["status"], "ready");
+    assert_eq!(successor["attempts"], serde_json::json!([]));
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn queue_reports_the_owner_action_when_storage_is_full_after_the_previous_task() -> Result {
+    for human in [true, false] {
+        let f = Fixture::new()?;
+        f.add("Complete before the owner gate")?;
+        f.ok(&[
+            "add",
+            "--title",
+            "Owner gate",
+            "--goal",
+            "Confirm direction",
+            "--criterion",
+            "Direction confirmed",
+            "--kind",
+            if human { "human" } else { "ai" },
+            "--approval",
+            if human { "ready" } else { "draft" },
+        ])?;
+        f.ok(&["retention", "30", "--max-bytes", "8388608"])?;
+        // Hold four MiB during delivery, after all checks and model steps have run.
+        support::write_executable(
+            &f.root.join(".git/hooks/post-commit"),
+            b"#!/bin/sh\ndd if=/dev/zero bs=1048576 count=4 of=\"$HOME/state/ktask-dev/runner.log\" status=none\n",
+        )?;
+        let result = f.ok(&["run", "--queue"])?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        assert_eq!(
+            result["message"],
+            if human {
+                "Human task #2 needs Mark done"
+            } else {
+                "Stopped: task #2 needs approval"
+            }
+        );
+        assert_eq!(
+            f.ok(&["storage"])?["preview"]["launch_capacity_reached"],
+            true
+        );
+        assert!(result["storage_pause"].is_null());
+        assert!(f.ok(&["current"])?["storage_pause"].is_null());
+        assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
         f.no_scratch()?;
     }
     Ok(())
@@ -10537,6 +11011,7 @@ fn failure_judge_may_ask_the_owner_after_exhausted_check_repair() -> Result {
     const QUESTION: &str = "Keep or drop the legacy export?";
     for mouse in [false, true] {
         let f = Fixture::new()?;
+        let _observer = hold_fixture_observer(&f)?;
         f.provider("judge-ask")?;
         // Each worker changes source, so the ten-round budget (not the unchanged-failure
         // circuit breaker) ends check repair. Only a worker given the answer passes the check.
@@ -13043,9 +13518,13 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
                 &format!("OWNER GATE human={human}"),
                 mouse,
                 &t.screen("owner gate", |s| {
-                    s.contains("u Readines") && s.contains("Queue stopped for human work") && {
-                        s.contains("Current #2") && s.contains("Owner gate")
-                    }
+                    s.contains("u Readines")
+                        && s.contains(if human {
+                            "needs Mark done"
+                        } else {
+                            "needs approval"
+                        })
+                        && { s.contains("Current #2") && s.contains("Owner gate") }
                 })?,
             );
             if human {

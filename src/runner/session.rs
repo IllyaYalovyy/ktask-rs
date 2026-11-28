@@ -1,7 +1,7 @@
 //! Continuing an execution session in a detached supervisor: after an owner's intervention,
 //! when the exiting supervisor finds a recorded request, and for Run from a terminal.
 use super::{
-    Workspace, log,
+    Options, Workspace, log,
     queue::{checks_required, preflight},
     workspace,
 };
@@ -190,7 +190,15 @@ pub fn background(
     queue: bool,
     continue_session: bool,
 ) -> Result<()> {
-    launch_background(service, paths, queue, continue_session, None)
+    background_run(
+        service,
+        paths,
+        &Options {
+            queue,
+            continue_session,
+            ..Options::default()
+        },
+    )
 }
 
 pub(super) fn background_observed(
@@ -198,17 +206,23 @@ pub(super) fn background_observed(
     paths: &Paths,
     generation: i64,
 ) -> Result<()> {
-    launch_background(service, paths, true, true, Some(generation))
+    background_run(
+        service,
+        paths,
+        &Options {
+            queue: true,
+            continue_session: true,
+            observed_generation: Some(generation),
+            ..Options::default()
+        },
+    )
 }
 
-fn launch_background(
-    service: &mut Service,
-    paths: &Paths,
-    queue: bool,
-    continue_session: bool,
-    observed_generation: Option<i64>,
-) -> Result<()> {
+pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -> Result<()> {
     let workspace = Workspace::acquire(&service.project_root()?)?;
+    if let Some(request) = &options.storage_resume {
+        service.require_storage_resume(&request.pause)?;
+    }
     workspace::git_identity(&workspace.root)?;
     drop(workspace);
     require(
@@ -243,14 +257,19 @@ fn launch_background(
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::from(log_pipe));
-    command.arg(if queue { "--queue" } else { "--one" });
-    if continue_session {
+    command.arg(if options.queue { "--queue" } else { "--one" });
+    if options.continue_session {
         command.arg("--continue-session");
     }
+    let observed_generation = options.observed_generation;
     if let Some(generation) = observed_generation {
         command
             .arg("--observed-generation")
             .arg(generation.to_string());
+    }
+    if let Some(request) = &options.storage_resume {
+        let payload = serde_json::to_string(request).map_err(std::io::Error::other)?;
+        command.arg("--storage-resume").arg(payload);
     }
     let mut child = match command.spawn() {
         Ok(child) => child,

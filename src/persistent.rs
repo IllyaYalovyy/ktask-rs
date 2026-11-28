@@ -920,6 +920,7 @@ impl StoredWorkspace {
             | DialogKind::Limits(_)
             | DialogKind::Limit(_)
             | DialogKind::RaiseLimit(_)
+            | DialogKind::RaiseStorage(_)
             | DialogKind::Storage(_)
             | DialogKind::StorageConfirm(_)
             | DialogKind::BuildCache(_)
@@ -1045,7 +1046,16 @@ impl Backend for StoredWorkspace {
             | Action::Tools => Some(self.open_project_config(screen, action)?),
             Action::ResourceLimits => Some(self.limits_dialog()?),
             Action::RaiseResume => target
-                .map(|task| self.raise_dialog(task.id, None))
+                .map(|task| {
+                    match screen
+                        .launch_storage_pause
+                        .as_ref()
+                        .filter(|pause| pause.task == task.id as i64)
+                    {
+                        Some(pause) => Ok(crate::limits_ui::raise_storage_dialog(pause)),
+                        None => self.raise_dialog(task.id, None),
+                    }
+                })
                 .transpose()?,
             Action::ExportSettings | Action::ImportSettings => Some(self.open_settings(action)?),
             Action::Breakdown => Some(self.propose_breakdown(screen)?),
@@ -1131,6 +1141,27 @@ impl Backend for StoredWorkspace {
         }
         if let DialogKind::RaiseLimit(id) = dialog.kind {
             return self.raise_and_resume(screen, dialog, id);
+        }
+        if let DialogKind::RaiseStorage(pause) = &dialog.kind {
+            let paths = screen.instance.paths().map_err(|e| e.to_string())?;
+            crate::runner::background_run(
+                &mut self.service,
+                &paths,
+                &crate::runner::Options {
+                    storage_resume: Some(crate::runner::StorageResume {
+                        pause: (**pause).clone(),
+                        value: None,
+                        queue_override: None,
+                    }),
+                    ..Default::default()
+                },
+            )
+            .map_err(|e| e.to_string())?;
+            self.committed(
+                screen,
+                "Supervisor started · close TUI safely · Pause stops execution",
+            );
+            return Ok(true);
         }
         if matches!(
             dialog.kind,

@@ -898,7 +898,11 @@ pub(super) fn probe(
             Err(error) => return format!("DENIED: provider context unavailable: {error}"),
         };
     }
-    let timeout = if req.kind == "sdk_component" && req.item.starts_with("system-images;") {
+    // The deadline includes sandbox setup, tool execution, and guardian cleanup.
+    // Allow the same time for sandboxed probes as for a large SDK lookup.
+    let timeout = if spec.sandbox.is_some()
+        || req.kind == "sdk_component" && req.item.starts_with("system-images;")
+    {
         std::time::Duration::from_secs(15)
     } else {
         std::time::Duration::from_secs(3)

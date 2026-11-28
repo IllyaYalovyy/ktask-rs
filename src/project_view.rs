@@ -17,6 +17,7 @@ pub(crate) const APPROVAL: &str = "Approval";
 /// Everything the screens are drawn from, as one read of the store.
 pub(crate) struct ProjectData {
     pub session: Option<ExecutionSession>,
+    pub launch_storage_pause: Option<domain::retention::LaunchStoragePause>,
     pub queue: Vec<domain::Task>,
     pub history: Vec<domain::Task>,
     /// Newest first: (task id, message).
@@ -35,9 +36,11 @@ pub(crate) fn read(service: &mut Service) -> Result<ProjectData, String> {
             crate::runner::control::finish_pending(service).map_err(|e| e.to_string())?;
         }
         let session = service.execution_session().map_err(|e| e.to_string())?;
+        let launch_storage_pause = service.launch_storage_pause().map_err(|e| e.to_string())?;
         let snapshot = service.snapshot_brief().map_err(|e| e.to_string())?;
         Ok(ProjectData {
             session,
+            launch_storage_pause,
             queue: snapshot.queue,
             history: snapshot.history,
             events: snapshot.events,
@@ -108,6 +111,7 @@ pub(crate) fn show(
         .map(|t| (t.id as usize, t))
         .collect();
     screen.execution_session = data.session;
+    screen.launch_storage_pause = data.launch_storage_pause;
     screen.supervisor_alive = Some(data.supervisor_alive);
     screen.queue = queue;
     screen.history = history;

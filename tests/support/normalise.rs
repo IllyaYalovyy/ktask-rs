@@ -20,8 +20,9 @@
 //!   a capacity stop vary as SQLite and the observer run. The configured budgets are compared.
 //! - **disk space**: the host's free and total space read as `<size> of <size>`, and a
 //!   count of free bytes as `<size>`.
-//! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length,
-//!   and installer operation IDs, which hold a process number, as `<id>`.
+//! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length.
+//!   Git's rebase error identifies the commit even when its abbreviation has only digits
+//!   or only letters. Installer operation IDs, which hold a process number, read as `<id>`.
 use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
@@ -347,6 +348,10 @@ static MEASURED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
         .expect("measured storage")
 });
 static HEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b[0-9a-f]{7,64}\b").expect("hashes"));
+static REBASE_COMMIT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?P<prefix>\berror: could not apply )(?P<commit>[0-9a-f]{7,64})(?P<suffix>\.\.\.)")
+        .expect("Git rebase commit")
+});
 
 /// A scratch name wrapped inside its pane: part ends one line, the rest starts the next.
 fn wrapped_scratch(lines: &mut [Vec<char>]) {
@@ -539,6 +544,16 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
         for rule in SIMULATED.iter().filter(|_| simulated) {
             line = replace_token(&line, rule);
         }
+        line = REBASE_COMMIT
+            .replace_all(&line, |found: &Captures<'_>| {
+                format!(
+                    "{}{}{}",
+                    &found["prefix"],
+                    "x".repeat(found["commit"].len()),
+                    &found["suffix"]
+                )
+            })
+            .into_owned();
         for rule in TOKENS.iter() {
             line = replace_token(&line, rule);
         }

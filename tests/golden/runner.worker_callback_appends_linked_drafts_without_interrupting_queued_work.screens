@@ -164,7 +164,7 @@ Runs happen in a background supervisor; quitting this screen does not…
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs approval   |   Queue 2 · History 2
- Session: Queue · waiting · Next #4 · Queue stopped for human work or approval
+ Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
  #3 Discovered follow-up
  Pending revision 1 · needs approval · v Approve / n Reject
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
@@ -195,7 +195,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs approval   |   Queue 2 · History 2
- Session: Queue · waiting · Next #4 · Queue stopped for human work or approval
+ Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 · Model ──────────────────────────────────────╮╭ Details · click for full ──────────────╮
@@ -257,7 +257,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs approval   |   Queue 2 · History 2
- Session: Queue · waiting · Next #4 · Queue stopped for human work or approval
+ Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
  History · 2 shown / 2 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 2 / 2 · Finished Attempts Time Usage ──────────────────╮╭ Details · click for full ─────────╮

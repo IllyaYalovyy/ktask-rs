@@ -592,11 +592,13 @@ pub enum Command {
         /// Internal handoff after an intervention in an existing queue session.
         #[arg(long, hide = true)]
         continue_session: bool,
-        #[arg(long, hide = true, requires = "notify")]
+        #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "storage_resume"])]
         observed_generation: Option<i64>,
-        /// Raise and resume: raise the limit the paused task waits on, then resume it.
-        /// Without VALUE the proposed value is used: it covers the measured need with
-        /// headroom and stays under the ceiling.
+        /// Accepted storage offer passed to the detached supervisor.
+        #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "background", "continue_session"])]
+        storage_resume: Option<String>,
+        /// Raise and resume: raise a resource limit or storage budget, then resume work.
+        /// Omit VALUE to use the proposal, or when both storage budgets need raising.
         #[arg(long, value_name = "VALUE", num_args = 0..=1)]
         raise: Option<Option<u64>>,
     },

@@ -1,4 +1,4 @@
-use crate::application::{Definition, ROLES, Task};
+use crate::application::{Definition, ROLES, Task, retention::LaunchStoragePause};
 use serde_json::{Value, json};
 
 pub struct Reply {
@@ -6,6 +6,19 @@ pub struct Reply {
     pub text: String,
 }
 impl Reply {
+    pub fn add_storage_pause(&mut self, pause: &LaunchStoragePause) {
+        self.text.push_str(&format!(
+            "Storage reserve wait: {}.\n{}\n",
+            pause.usage(),
+            pause.offer()
+        ));
+        if pause.can_raise() {
+            self.text
+                .push_str("Raise and resume with ktask run --raise.\n");
+        }
+        self.data["storage_pause"] = json!(pause);
+    }
+
     /// Adds a one-line note to the text output and the `note` JSON field.
     pub fn with_note(mut self, note: &str) -> Self {
         self.text = format!("{note}\n{}", self.text);
