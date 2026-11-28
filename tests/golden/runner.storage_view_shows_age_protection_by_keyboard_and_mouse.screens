@@ -10,10 +10,10 @@
 │Storage: SQLite output an╭ Storage retention ─────────────────────────────────────────────────────────╮ce limits.               │
 │Preferences: saved per pr│Retained: 2097743 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
 │                         │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
-│Mouse: Enabled           │Allocated: 1875968 bytes in 15 files/directories · eligible files: 0 ·      │                         │
-│Run mode: Continue queue │reusable SQLite: 0 · protected: 1875968 bytes · WORK PAUSED AT CAPACITY     │                         │
+│Mouse: Enabled           │Allocated: 1892352 bytes in 15 files/directories · eligible files: 0 ·      │                         │
+│Run mode: Continue queue │reusable SQLite: 0 · protected: 1892352 bytes · WORK PAUSED AT CAPACITY     │                         │
 │Planner approval: Automat│RESERVE                                                                     │                         │
-│Delivery: local via origi│SQLite: 794624 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
+│Delivery: local via origi│SQLite: 811008 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
 │Dependencies: manual exte│5                                                                           │ is missing. CLI require │
 │declares prerequisites be│Protected evidence: 2097743 bytes younger than the 30-day minimum age · 0   │                         │
 │                         │bytes referenced by reused checks · 0 bytes of open work                    │                         │
@@ -24,7 +24,7 @@
 │per project.             │Action                                                                      │                         │
 │L Review lenses: opt-in s│< Save policy >   click / Space to change                                   │ect's default selection. │
 │Checks: list, add, edit, │Maximum allocated bytes                                                     │                         │
-│Keyboard remains availabl│1941504                                                                     │                         │
+│Keyboard remains availabl│1957888                                                                     │                         │
 │i Report limits: time and│Maximum files and directories                                               │ts.                      │
 │E Export settings and o I│100000                                                                      │                         │
 │                         │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                         │
@@ -50,10 +50,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
            ╭ Storage retention ─────────────────────────────────────────────────────────╮
 ╭ Config ──│Retained: 2097743 logical bytes · eligible: 0 bytes in 0 attempt(s)         │──────────╮
 │Project: p│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │          │
-│Storage: S│Allocated: 1875968 bytes in 15 files/directories · eligible files: 0 ·      │hes · R:  │
-│resource l│reusable SQLite: 0 · protected: 1875968 bytes · WORK PAUSED AT CAPACITY     │          │
+│Storage: S│Allocated: 1892352 bytes in 15 files/directories · eligible files: 0 ·      │hes · R:  │
+│resource l│reusable SQLite: 0 · protected: 1892352 bytes · WORK PAUSED AT CAPACITY     │          │
 │Preference│RESERVE                                                                     │          │
-│          │SQLite: 794624 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
+│          │SQLite: 811008 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
 │Mouse: Ena│5                                                                           │          │
 │Run mode: │Protected evidence: 2097743 bytes younger than the 30-day minimum age · 0   │          │
 │Planner ap│bytes referenced by reused checks · 0 bytes of open work                    │          │
@@ -64,7 +64,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Defaults a│Action                                                                      │          │
 │u User def│< Save policy >   click / Space to change                                   │          │
 │f Profiles│Maximum allocated bytes                                                     │          │
-│w Work cat│1941504                                                                     │ediate    │
+│w Work cat│1957888                                                                     │ediate    │
 │code, docu│Maximum files and directories                                               │          │
 │L Review l│100000                                                                      │n) and the│
 │project's │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │

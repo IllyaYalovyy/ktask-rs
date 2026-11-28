@@ -1602,6 +1602,9 @@ The supervisor and observer share this history of authorized repairs. The key bi
 proposed plan to the original diagnostic, workspace tree and resolved tool environment.
 An attempt records authorization and its repair round in the same transaction that
 installs the plan. New observer approvals use `observer.repair_approved` in the event log.
+When a worker repairs Git preparation, `recovery.preparation_tree` records a digest of its
+resulting tree, baseline commit, branch and delivery destination in the transaction that
+completes the worker step. The supervisor checks this receipt before accepting those edits.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |

@@ -886,7 +886,8 @@ impl Service {
         }
         let events = {
             let mut stmt = tx.prepare(
-                "SELECT task_id, message FROM events WHERE project_id = ?1 ORDER BY id DESC LIMIT 500",
+                "SELECT task_id, message FROM events WHERE project_id = ?1
+                   AND kind <> 'recovery.preparation_tree' ORDER BY id DESC LIMIT 500",
             )?;
             stmt.query_map([self.project_id], |r| Ok((r.get(0)?, r.get(1)?)))?
                 .collect::<rusqlite::Result<Vec<_>>>()?

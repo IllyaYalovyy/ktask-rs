@@ -38,39 +38,63 @@ fn checkpoint_intent(f: &Fixture, advance: bool) -> Result<(String, String)> {
 
 #[test]
 fn observer_repair_runs_before_the_delivery_operation_it_unblocks() -> Result {
-    let f = Fixture::new()?;
-    f.provider("observer-second-look")?;
-    fs::write(f.root.join(".gitignore"), "observer-repaired\n")?;
-    f.git(&["add", ".gitignore"])?;
-    f.git(&["commit", "-qm", "Ignore generated preparation marker"])?;
-    let bare = remote(&f)?;
-    f.ok(&["delivery", "--mode", "direct"])?;
-    fs::write(f.scratch.path().join("pin-requires-marker"), "")?;
-    support::write_executable(
-        &f.scratch.path().join("bin/git"),
-        br#"#!/bin/sh
+    for mode in ["direct", "pr"] {
+        let f = Fixture::new()?;
+        f.provider("observer-second-look")?;
+        let bare = remote(&f)?;
+        let main = f.git_in(&bare, &["rev-parse", "main"])?;
+        f.ok(&["delivery", "--mode", mode])?;
+        fs::write(f.scratch.path().join("pin-requires-marker"), mode)?;
+        if mode == "pr" {
+            gh(&f, false)?;
+        }
+        support::write_executable(
+            &f.scratch.path().join("bin/git"),
+            br#"#!/bin/sh
 case " $* " in
   *" remote get-url --push "*) if [ ! -f "$2/observer-repaired" ]; then
     echo 'Missing generated preparation marker' >&2; exit 1; fi;;
 esac
+case " $* " in
+  *" remote get-url "*) if [ "$(cat "$HOME/pin-requires-marker")" = pr ]; then
+    printf 'https://github.com/owner/repo.git\n'; exit 0; fi;;
+esac
 exec /usr/bin/git "$@"
 "#,
-    )?;
-    f.add("Restore local preparation and deliver the original work")?;
-    f.ok(&["run", "--queue", "--background"])?;
-    f.state("succeeded")?;
-    assert!(f.root.join("observer-repaired").is_file());
-    assert_eq!(f.git_in(&bare, &["show", "main:result.txt"])?, "verified\n");
-    let db = f.db()?;
-    let row: (i64, i64, bool) = db.connection().query_row(
-        "SELECT repair_round,(SELECT count(*) FROM recovery_repairs),supervisor_repair_prompt IS NULL
+        )?;
+        f.add("Restore local preparation and deliver the original work")?;
+        f.ok(&["run", "--queue", "--background"])?;
+        f.state("succeeded")?;
+        let branch = f.git(&["branch", "--show-current"])?;
+        let branch = branch.trim();
+        if mode == "pr" {
+            assert!(branch.starts_with("ktask/project-"), "{branch}");
+            assert_eq!(f.git_in(&bare, &["rev-parse", "main"])?, main);
+            assert!(f.scratch.path().join("pr-created").is_file());
+        } else {
+            assert_eq!(branch, "main");
+        }
+        assert!(f.root.join("observer-repaired").is_file());
+        assert_eq!(
+            f.git_in(&bare, &["show", &format!("{branch}:result.txt")])?,
+            "verified\n"
+        );
+        assert_eq!(
+            f.git_in(&bare, &["show", &format!("{branch}:observer-repaired")])?,
+            ""
+        );
+        let db = f.db()?;
+        let row: (i64, i64, bool, i64) = db.connection().query_row(
+            "SELECT repair_round,(SELECT count(*) FROM recovery_repairs),supervisor_repair_prompt IS NULL,
+                    (SELECT count(*) FROM attempt_steps WHERE report='Wrote the marker and asked before retrying')
          FROM attempts JOIN attempt_progress ON attempt_id=id WHERE task_id=1",
-        [], |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)),
-    )?;
-    assert_eq!(row, (1, 1, true));
-    one_attempt(&f)?;
-    f.supervisor_stopped()?;
-    f.no_scratch()?;
+            [], |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?)),
+        )?;
+        assert_eq!(row, (1, 1, true, i64::from(mode == "pr")));
+        one_attempt(&f)?;
+        f.supervisor_stopped()?;
+        f.no_scratch()?;
+    }
     Ok(())
 }
 
@@ -781,7 +805,7 @@ exec /usr/bin/git "$@"
     )?;
     Ok(())
 }
-fn remote(f: &Fixture) -> Result<PathBuf> {
+pub(super) fn remote(f: &Fixture) -> Result<PathBuf> {
     f.git(&["branch", "-M", "main"])?;
     let bare = f.scratch.path().join("remote.git");
     assert!(

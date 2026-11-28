@@ -6,7 +6,7 @@
  #1 Wait for shared capacity
  Run one selected · m Run mode to continue the queue
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Storage reserve wait: 2940928 of 1048576 bytes and 10 of 100000 files/directories projected at the pause.             ┃
+┃Storage reserve wait: 2957312 of 1048576 bytes and 10 of 100000 files/directories projected at the pause.             ┃
 ┃Storage has room again. Run to continue.                                                                              ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -92,7 +92,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  #1 Wait for shared capacity
  Run one selected · m Run mode to continue the queue
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Storage reserve wait: 2940928 of 1048576 bytes and 10 of 100000 files/directories projected at the     ┃
+┃Storage reserve wait: 2957312 of 1048576 bytes and 10 of 100000 files/directories projected at the     ┃
 ┃pause.                                                                                                 ┃
 ┃Storage has room again. Run to continue.                                                               ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛

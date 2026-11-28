@@ -333,9 +333,7 @@ fn wait_for_release(alive: impl Fn() -> Result<bool>, deadline: Instant) -> Resu
 
 /// Save uncommitted changes, untracked files included, as one stash named for the attempt.
 fn save_changes(root: &Path, task: i64, attempt: usize) -> Result<Option<String>> {
-    let clean =
-        || -> Result<bool> { Ok(workspace::git(root, &["status", "--porcelain"])?.is_empty()) };
-    if clean()? {
+    if workspace::is_clean(root)? {
         return Ok(None);
     }
     workspace::git_identity(root)?;
@@ -345,7 +343,7 @@ fn save_changes(root: &Path, task: i64, attempt: usize) -> Result<Option<String>
         &["stash", "push", "--include-untracked", "--message", &label],
     )?;
     require(
-        clean()?,
+        workspace::is_clean(root)?,
         "Some changes could not be stashed; the task was left unchanged",
     )?;
     Ok(Some(label))

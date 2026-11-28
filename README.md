@@ -149,7 +149,10 @@ and gives repairs to the execution worker. If the supervisor crashes, the instan
 waits for its leases to clear and resumes the recorded work. If the supervisor hands off an
 unresolved failure, the observer can request one independent, read-only second opinion on
 that evidence. A new plan returns to the worker through the same checks, review, validation,
-and repair budget. Both roles share the history of repairs already tried.
+and repair budget. Both roles share the history of repairs already tried. If storage or a
+startup check delays an approved repair, the worker can pick it up on the next Run. When
+the repair creates files needed for Git preparation, the supervisor checks the resulting
+tree against the worker's recorded changes before continuing delivery.
 
 The observer checks startup prerequisites directly. For example, when a missing Git identity
 is restored, the queue can start on its next preflight check. Local dependency probes time the

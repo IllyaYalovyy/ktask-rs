@@ -58,10 +58,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││Defaults and checks live in Config; c pins models for this task.        │
 │                                            ││                                                                        │
 │                    ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
-│                    │Storage capacity reserve reached. 2940928 of 1048576 bytes and 11 of 100000 │                    │
+│                    │Storage capacity reserve reached. 2957312 of 1048576 bytes and 11 of 100000 │                    │
 │                    │files/directories projected at the pause.                                   │                    │
 │                    │                                                                            │                    │
-│                    │Raise storage_max_bytes from 1048576 bytes to 11763714 bytes                │                    │
+│                    │Raise storage_max_bytes from 1048576 bytes to 11829250 bytes                │                    │
 ╰────────────────────│                                                                            │                    │
 ╭ Activity · #1 · l: │                                                                            │                    │
 │• #1 created: Wait f│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
@@ -172,10 +172,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
 │Model codex/╭ Raise and resume ──────────────────────────────────────────────────────────╮─────────────╮
-│Budget 0 of │Storage capacity reserve reached. 2940928 of 1048576 bytes and 11 of 100000 │ supervisor; │
+│Budget 0 of │Storage capacity reserve reached. 2957312 of 1048576 bytes and 11 of 100000 │ supervisor; │
 │            │files/directories projected at the pause.                                   │             │
 │            │                                                                            │odels for    │
-│            │Raise storage_max_bytes from 1048576 bytes to 11763714 bytes                │             │
+│            │Raise storage_max_bytes from 1048576 bytes to 11829250 bytes                │             │
 │            │                                                                            │             │
 │            │                                                                            │             │
 ╰────────────│Enter / Ctrl-S: raise and resume · Esc: cancel                              │             │

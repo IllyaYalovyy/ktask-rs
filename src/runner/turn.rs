@@ -101,6 +101,7 @@ pub(super) fn ai(
             nudge: None,
             lens: None,
             supervisor_repair: None,
+            preparation_nudge: None,
         },
     )
 }
@@ -121,6 +122,7 @@ pub(super) fn supervisor_repair(
             nudge: None,
             lens: None,
             supervisor_repair: Some(prompt),
+            preparation_nudge: None,
         },
     )
 }
@@ -143,6 +145,7 @@ pub(super) fn ai_lens(
             nudge: None,
             lens: Some(lens),
             supervisor_repair: None,
+            preparation_nudge: None,
         },
     )
 }
@@ -249,6 +252,7 @@ struct Ask<'a> {
     nudge: Option<&'a str>,
     lens: Option<&'a LensTurn<'a>>,
     supervisor_repair: Option<&'a str>,
+    preparation_nudge: Option<&'a str>,
 }
 
 /// The provider process and the recorded verdict of a turn whose step has started.
@@ -270,6 +274,11 @@ fn answered_turn(
     let configured = turn.role;
     let packet = crate::scratch::Scratch::new(&ctx.paths.state.join("review-packets"))?;
     let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+    let preparation_origin = if ask.supervisor_repair.is_some() {
+        super::delivery::preparation_repair_origin(service, run, ctx, &tree, ask.preparation_nudge)?
+    } else {
+        None
+    };
     // Only review and validation follow a passed check, whose screen comparison they rely on.
     let golden_screens = matches!(role, "review" | "validation")
         && run.runs_checks()
@@ -325,6 +334,10 @@ fn answered_turn(
     )? {
         return Ok(outcome);
     }
+    let preparation_tree = match preparation_origin {
+        Some(origin) => super::delivery::preparation_repair_result(service, run, ctx, &origin)?,
+        None => None,
+    };
     let mut assessment = match agent::assessment(&stream, run.definition.criteria.len()) {
         Ok(a) => a,
         Err(e) => {
@@ -345,6 +358,7 @@ fn answered_turn(
                 ctx,
                 Ask {
                     nudge: Some(&question),
+                    preparation_nudge: preparation_tree.as_deref(),
                     ..*ask
                 },
             );
@@ -358,10 +372,13 @@ fn answered_turn(
         return Ok(Outcome::WorkerQuestion(question));
     }
     let Some(lens) = lens else {
-        return record_assessment(service, run, step, ask, assessment);
+        let receipt = preparation_tree
+            .as_deref()
+            .filter(|_| assessment.outcome == "complete");
+        return record_assessment(service, run, step, ask, assessment, receipt);
     };
     let review = lens.review(step, &assessment);
-    let outcome = record_assessment(service, run, step, ask, assessment)?;
+    let outcome = record_assessment(service, run, step, ask, assessment, None)?;
     service.record_lens_review(run, lens.tree, &review)?;
     Ok(outcome)
 }
@@ -497,6 +514,7 @@ fn record_assessment(
     step: &Step,
     ask: &Ask<'_>,
     assessment: agent::Assessment,
+    preparation_tree: Option<&str>,
 ) -> Result<Outcome> {
     let role = ask.role;
     let lens = ask.lens.map(|turn| turn.lens);
@@ -532,7 +550,7 @@ fn record_assessment(
         summary.push_str(&format!("\n{severity}: {}", finding.description));
     }
     if let Some(prompt) = ask.supervisor_repair {
-        service.finish_supervisor_repair_assessment(step, prompt, &summary)?;
+        service.finish_supervisor_repair_assessment(step, prompt, &summary, preparation_tree)?;
     } else {
         service.finish_assessment(step, needs_work, &summary)?;
     }

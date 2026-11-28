@@ -13,8 +13,9 @@ use crate::{
     },
     storage::{Error, Result},
 };
+use sha2::{Digest, Sha256};
 use std::{
-    path::PathBuf,
+    path::{Path, PathBuf},
     time::{Duration, Instant},
 };
 
@@ -363,6 +364,133 @@ pub(super) fn reconcile_resume(service: &mut Service, run: &Run, ctx: &Context<'
     Ok(())
 }
 
+fn preparation_checkout(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    branch_at_same_tip: Option<&str>,
+) -> Result<Option<String>> {
+    let config = service.delivery_config()?;
+    if config.mode == "local"
+        || service
+            .current_delivery_stage(run.task)?
+            .is_some_and(|stage| stage != Stage::Preparing)
+    {
+        return Ok(None);
+    }
+    let baseline = service.attempt_base(run.task)?;
+    let root = &ctx.workspace.root;
+    // Read routing configuration without invoking the delivery lookup that the
+    // worker may need to repair before the supervisor can pin the destination.
+    let identity = (|| -> Result<_> {
+        let head = ctx.workspace.head()?;
+        if baseline.as_deref() != Some(&head) {
+            return Ok(None);
+        }
+        let branch = branch_at_same_tip
+            .map_or_else(|| current_branch(root), |branch| Ok(branch.to_owned()))?;
+        Ok(routing_key(root, &config.remote)?.map(|routing| {
+            let identity = serde_json::json!([
+                config.mode,
+                config.remote,
+                config.base_branch,
+                head,
+                branch,
+                routing
+            ]);
+            format!("{:x}", Sha256::digest(identity.to_string()))
+        }))
+    })();
+    Ok(identity.ok().flatten())
+}
+
+fn routing_key(root: &Path, remote: &str) -> Result<Option<String>> {
+    let git_config = git(root, &["config", "--null", "--list"])?;
+    let entries = git_config
+        .split('\0')
+        .filter_map(|entry| entry.split_once('\n'));
+    let fetch = format!("remote.{remote}.url");
+    let push = format!("remote.{remote}.pushurl");
+    let endpoints: Vec<_> = entries
+        .clone()
+        .filter(|(name, _)| *name == fetch || *name == push)
+        .collect();
+    if !endpoints.iter().any(|(name, _)| *name == fetch) {
+        return Ok(None);
+    }
+    let has_push_url = endpoints.iter().any(|(name, _)| *name == push);
+    let rewrites: Vec<_> = entries
+        .filter(|(name, prefix)| {
+            name.starts_with("url.")
+                && (name.ends_with(".insteadof")
+                    || (!has_push_url && name.ends_with(".pushinsteadof")))
+                && endpoints.iter().any(|(_, url)| url.starts_with(*prefix))
+        })
+        .collect();
+    let identity = serde_json::json!([endpoints, rewrites]);
+    Ok(Some(format!("{:x}", Sha256::digest(identity.to_string()))))
+}
+
+fn preparation_tree(checkout: &str, tree: &str) -> String {
+    format!("{:x}", Sha256::digest(format!("{checkout}:{tree}")))
+}
+
+/// Only a clean baseline or a matching receipt can establish what the worker inherited.
+pub(super) fn preparation_repair_origin(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    tree: &str,
+    nudge_tree: Option<&str>,
+) -> Result<Option<String>> {
+    let Some(checkout) = preparation_checkout(service, run, ctx, None)? else {
+        return Ok(None);
+    };
+    let identity = preparation_tree(&checkout, tree);
+    Ok((git(&ctx.workspace.root, &["rev-parse", "HEAD^{tree}"])
+        .is_ok_and(|baseline| baseline == tree)
+        || nudge_tree == Some(identity.as_str())
+        || service.has_preparation_repair_tree(run, Some(&identity))?)
+    .then_some(checkout))
+}
+
+pub(super) fn preparation_repair_result(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    origin: &str,
+) -> Result<Option<String>> {
+    if preparation_checkout(service, run, ctx, None)?.as_deref() != Some(origin) {
+        return Ok(None);
+    }
+    Ok(ctx
+        .workspace
+        .fingerprint(&ctx.scratch_root())
+        .ok()
+        .map(|tree| preparation_tree(origin, &tree)))
+}
+
+fn matching_preparation_repair(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    branch_at_same_tip: Option<&str>,
+) -> Result<Option<String>> {
+    if !service.has_preparation_repair_tree(run, None)? {
+        return Ok(None);
+    }
+    let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+    for branch in [None].into_iter().chain(branch_at_same_tip.map(Some)) {
+        if let Some(checkout) = preparation_checkout(service, run, ctx, branch)?
+            && service
+                .has_preparation_repair_tree(run, Some(&preparation_tree(&checkout, &tree)))?
+        {
+            return Ok(Some(tree));
+        }
+    }
+    Ok(None)
+}
+
 /// Preparation belongs to the live attempt, so pause, retries and crash recovery retain it.
 pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> DeliveryResult<bool> {
     let delivery = service.attempt_delivery(run)?;
@@ -407,6 +535,7 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
     let prior = service
         .attempt_base(run.task)?
         .ok_or_else(|| Error::Conflict("Missing preparation baseline".into()))?;
+    let mut repair_tree_to_switch = None;
     if !ctx.workspace.clean()? {
         // A prior attempt owns its edits, not permission to publish its baseline under
         // a newly selected delivery policy. Validate destination/branch ownership first.
@@ -416,23 +545,39 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
             }
         } else {
             let owned = service.delivery_owned_tip()?;
-            if delivery.branch.as_deref() != Some(&branch)
-                || head != owned.as_deref().unwrap_or(&base)
-            {
-                return Err(Error::Conflict(
-                    "Retained work is not on the recorded owned PR branch and baseline".into(),
-                )
-                .into());
+            let expected_tip = owned.as_deref().unwrap_or(&base);
+            if delivery.branch.as_deref() != Some(&branch) || head != expected_tip {
+                if branch == delivery.base_branch
+                    && head == prior
+                    && head == base
+                    && head == expected_tip
+                {
+                    repair_tree_to_switch = matching_preparation_repair(service, run, ctx, None)?;
+                }
+                if repair_tree_to_switch.is_none() {
+                    return Err(Error::Conflict(
+                        "Retained work is not on the recorded owned PR branch and baseline".into(),
+                    )
+                    .into());
+                }
             }
         }
         // Retry retained work without changing its baseline. Integration follows verification.
-        if head == prior && service.prior_progress(run)?.is_some() {
-            service.finish_delivery_prepare(run, &head)?;
-            return Ok(true);
+        if repair_tree_to_switch.is_none() {
+            // A same-tip PR switch may have completed before its preparation receipt settled.
+            let original_branch =
+                (delivery.mode == "pr" && head == base).then_some(delivery.base_branch.as_str());
+            if head == prior
+                && (service.prior_progress(run)?.is_some()
+                    || matching_preparation_repair(service, run, ctx, original_branch)?.is_some())
+            {
+                service.finish_delivery_prepare(run, &head)?;
+                return Ok(true);
+            }
+            return Err(
+                Error::Conflict("Delivery preparation requires a clean workspace".into()).into(),
+            );
         }
-        return Err(
-            Error::Conflict("Delivery preparation requires a clean workspace".into()).into(),
-        );
     }
     if delivery.mode == "direct" {
         if !prepare_direct(service, run, ctx, &delivery, &branch, &base)? {
@@ -524,6 +669,16 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
                 "PR branch contains unpublished local commits outside the current attempt".into(),
             )
             .into());
+        }
+        if let Some(tree) = repair_tree_to_switch
+            && (current_branch(&ctx.workspace.root)? != project_branch
+                || matching_preparation_repair(service, run, ctx, Some(&delivery.base_branch))?
+                    .as_deref()
+                    != Some(tree.as_str()))
+        {
+            return Err(
+                Error::Conflict("Delivery preparation requires a clean workspace".into()).into(),
+            );
         }
     }
     service.finish_delivery_prepare(run, &ctx.workspace.head()?)?;

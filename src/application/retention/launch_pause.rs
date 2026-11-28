@@ -7,10 +7,14 @@ use super::{
 use crate::resource::{PauseLimit, StorageBudget};
 use rusqlite::Connection;
 
+const STORAGE_WAIT_PREFIX: &str = "Storage capacity reserve reached:";
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, serde::Deserialize)]
 pub struct LaunchStoragePause {
     pub task: i64,
     pub generation: i64,
+    #[serde(default)]
+    pause_event: i64,
     bytes: Budget,
     files: Budget,
 }
@@ -124,7 +128,7 @@ pub(crate) fn recover_legacy_storage_waits(db: &Connection) -> Result<()> {
          JOIN current_tasks t ON t.project_id=s.project_id
          WHERE s.state='waiting' AND substr(s.reason,1,length(?1))=?1",
     )?;
-    let mut waits = statement.query(["Storage capacity reserve reached:"])?;
+    let mut waits = statement.query([STORAGE_WAIT_PREFIX])?;
     while let Some(row) = waits.next()? {
         let (project, task) = (row.get(0)?, row.get(1)?);
         if execution::current_can_launch(db, project, task)? {
@@ -143,23 +147,26 @@ pub(crate) fn recover_legacy_storage_waits(db: &Connection) -> Result<()> {
 fn read_pause(db: &Connection, project: i64) -> Result<Option<LaunchStoragePause>> {
     let observed = db
         .query_row(
-            "SELECT p.task_id,p.generation,p.used_bytes,p.used_files,p.max_bytes,p.max_files
+            "SELECT p.task_id,p.generation,p.used_bytes,p.used_files,p.max_bytes,p.max_files,
+                    coalesce((SELECT max(id) FROM events WHERE project_id=p.project_id AND kind='runner.pause'),0)
              FROM launch_storage_pauses p
              JOIN execution_sessions s ON s.project_id=p.project_id AND s.generation=p.generation
              JOIN current_tasks t ON t.project_id=p.project_id AND t.id=p.task_id
-             WHERE p.project_id=?1 AND s.state IN ('running','waiting','paused')",
-            [project],
+             WHERE p.project_id=?1 AND (s.state IN ('running','paused') OR
+                 (s.state='waiting' AND substr(s.reason,1,length(?2))=?2))",
+            params![project, STORAGE_WAIT_PREFIX],
             |r| {
                 Ok((
                     r.get(0)?,
                     r.get(1)?,
                     (r.get(2)?, r.get(3)?),
                     (r.get(4)?, r.get(5)?),
+                    r.get(6)?,
                 ))
             },
         )
         .optional()?;
-    let Some((task, generation, used_then, limits_then)) = observed else {
+    let Some((task, generation, used_then, limits_then, pause_event)) = observed else {
         return Ok(None);
     };
     if !execution::current_can_launch(db, project, task)? {
@@ -206,6 +213,7 @@ fn read_pause(db: &Connection, project: i64) -> Result<Option<LaunchStoragePause
     Ok(Some(LaunchStoragePause {
         task,
         generation,
+        pause_event,
         bytes: plan(StorageBudget::StorageMaxBytes)?,
         files: plan(StorageBudget::StorageMaxFiles)?,
     }))
@@ -265,6 +273,7 @@ impl Service {
             .filter(|pause| {
                 pause.task == expected.task
                     && pause.generation == expected.generation
+                    && pause.pause_event == expected.pause_event
                     && pause.bytes.current == expected.bytes.current
                     && pause.files.current == expected.files.current
             })

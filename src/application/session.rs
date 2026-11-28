@@ -50,14 +50,55 @@ pub(crate) struct ObserverAssessment<'a> {
 pub(super) fn start_session(db: &rusqlite::Connection, project: i64, queue: bool) -> Result<()> {
     let mode = if queue { "queue" } else { "one" };
     db.execute(
-        "INSERT INTO execution_sessions(project_id,mode,state,reason,updated_at_ms,observer_enabled)
-         VALUES (?1,?2,'running','Run requested',?3,?2='queue')
+        "WITH retained_plan AS MATERIALIZED (
+             SELECT s.observer_diagnosis_key,s.observer_plan,s.observer_repair_key,
+                    s.observer_repair_before_workflow,s.observer_plan_task,s.observer_plan_revision
+             FROM execution_sessions s
+             JOIN current_tasks t ON t.project_id=s.project_id AND t.id=s.observer_plan_task
+                 AND t.revision=s.observer_plan_revision AND t.attempt_revision=t.revision
+             JOIN attempts a ON a.id=t.latest_attempt_id
+             WHERE s.project_id=?1 AND s.observer_plan IS NOT NULL AND s.observer_diagnosis_key IS NOT NULL
+               AND s.state<>'completed' AND (s.mode='one' OR
+                   coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
+               AND t.revision_lifecycle='ready' AND t.status IN ('failed','paused','waiting')
+               AND (a.observer_handoff IS NULL OR a.observer_handoff IN ('reconsider','reconsider_before_workflow')
+                   OR (a.state='paused' AND a.report=?4))
+               AND NOT EXISTS(SELECT 1 FROM questions WHERE attempt_id=t.latest_attempt_id AND state='open')
+               AND NOT EXISTS(SELECT 1 FROM recovery_repairs r WHERE r.task_id=t.id
+                   AND r.revision=t.revision AND r.repair_key=s.observer_repair_key)
+         )
+         INSERT INTO execution_sessions(project_id,mode,state,reason,updated_at_ms,observer_enabled,
+             observer_diagnosis_key,observer_plan,observer_repair_key,observer_repair_before_workflow,
+             observer_plan_task,observer_plan_revision)
+         SELECT ?1,?2,'running','Run requested',?3,?2='queue',
+             p.observer_diagnosis_key,p.observer_plan,p.observer_repair_key,p.observer_repair_before_workflow,
+             p.observer_plan_task,p.observer_plan_revision
+         FROM (SELECT 1) LEFT JOIN retained_plan p ON true WHERE true
          ON CONFLICT(project_id) DO UPDATE SET generation=generation+1,mode=excluded.mode,
          state='running',reason='Run requested',updated_at_ms=excluded.updated_at_ms,
          observer_enabled=excluded.observer_enabled,observer_key=NULL,observer_retry_at_ms=NULL,observer_claimed_at_ms=NULL,
-         observer_diagnosis_key=NULL,observer_plan=NULL,observer_repair_key=NULL,
-         observer_repair_before_workflow=NULL",
-        params![project, mode, now_ms()],
+         observer_diagnosis_key=excluded.observer_diagnosis_key,observer_plan=excluded.observer_plan,
+         observer_repair_key=excluded.observer_repair_key,observer_repair_before_workflow=excluded.observer_repair_before_workflow,
+         observer_plan_task=excluded.observer_plan_task,observer_plan_revision=excluded.observer_plan_revision",
+        params![project, mode, now_ms(), ORPHANED],
+    )?;
+    Ok(())
+}
+
+/// An owner's control withdraws authority for the observer and any pending plan.
+pub(super) fn revoke_observer(
+    db: &rusqlite::Connection,
+    project: i64,
+    task: Option<i64>,
+) -> Result<()> {
+    db.execute(
+        "UPDATE execution_sessions SET observer_enabled=0,observer_key=NULL,observer_retry_at_ms=NULL,
+             observer_claimed_at_ms=NULL,observer_diagnosis_key=NULL,observer_plan=NULL,
+             observer_repair_key=NULL,observer_repair_before_workflow=NULL,
+             observer_plan_task=NULL,observer_plan_revision=NULL
+         WHERE project_id=?1 AND (?2 IS NULL OR
+             EXISTS(SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?2))",
+        params![project, task],
     )?;
     Ok(())
 }
@@ -239,7 +280,7 @@ impl Service {
     ) -> Result<bool> {
         Ok(self.db.connection().query_row(
             "SELECT EXISTS (
-               SELECT 1 FROM execution_sessions WHERE project_id=?1 AND generation=?2
+               SELECT 1 FROM execution_sessions WHERE project_id=?1 AND generation=?2 AND mode='queue'
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
                AND observer_diagnosis_key IS NOT ?4
                AND observer_diagnosis_key IS NOT ('unavailable:' || ?4)
@@ -270,7 +311,8 @@ impl Service {
              SET observer_plan=?4,observer_plan_task=?3,observer_plan_revision=?6,
                  observer_diagnosis_key=?7,observer_retry_at_ms=?8,observer_repair_key=?10,
                  observer_repair_before_workflow=?11
-             WHERE project_id=?1 AND generation=?2 AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
+             WHERE project_id=?1 AND generation=?2 AND mode='queue'
+             AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
              AND (observer_diagnosis_key IS NOT ?7 OR observer_retry_at_ms<=?9)
              AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?3 AND row_version=?5)",
             params![self.project_id, generation, task.id, plan, task.version,
@@ -302,7 +344,9 @@ impl Service {
             .query_row(
                 "SELECT observer_diagnosis_key FROM execution_sessions
              WHERE project_id=?1 AND observer_plan IS NOT NULL
-                AND observer_plan_task=?2 AND observer_plan_revision=?3",
+                AND observer_plan_task=?2 AND observer_plan_revision=?3
+                AND (coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
+                     OR (mode='one' AND state='running'))",
                 params![self.project_id, task, revision],
                 |r| r.get(0),
             )
@@ -390,7 +434,8 @@ impl Service {
              FROM execution_sessions
              WHERE project_id=?1 AND observer_plan IS NOT NULL AND observer_plan_task=?2
                AND observer_plan_revision=?3
-               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
+               AND (coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
+                    OR (mode='one' AND state='running'))",
                 params![self.project_id, run.task, run.revision, run.attempt],
                 |r| {
                     Ok(ObserverPlan {
@@ -415,11 +460,7 @@ impl Service {
     }
 
     pub(crate) fn disable_observer(&mut self) -> Result<()> {
-        self.db.connection().execute(
-            "UPDATE execution_sessions SET observer_enabled=0 WHERE project_id=?1",
-            [self.project_id],
-        )?;
-        Ok(())
+        revoke_observer(self.db.connection(), self.project_id, None)
     }
 
     pub(crate) fn instance_needs_observer(&self) -> Result<bool> {
@@ -643,7 +684,8 @@ impl Decision for ObserverPlan {
              WHERE project_id=(SELECT project_id FROM attempts WHERE id=?1)
                AND generation=?2 AND observer_plan_task=?3 AND observer_plan_revision=?4
                AND observer_plan=?5 AND observer_repair_key IS ?6
-               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
+               AND (coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
+                    OR (mode='one' AND state='running'))",
                 params![
                     run.attempt,
                     self.generation,

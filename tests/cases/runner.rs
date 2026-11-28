@@ -1887,6 +1887,9 @@ fn stop_from_dependency_wait_stashes_partial_work_and_returns_pending() -> Resul
     );
     assert_eq!(f.ok(&["current"])?["state"], "needs_dependency");
     assert!(f.root.join("partial.txt").exists());
+    f.git(&["config", "status.showUntrackedFiles", "no"])?;
+    assert!(f.git(&["status", "--porcelain"])?.trim().is_empty());
+    let partial = fs::read_to_string(f.root.join("partial.txt"))?;
     f.ok(&["stop", "1"])?;
     assert_eq!(f.ok(&["current"])?["state"], "pending");
     assert!(!f.root.join("partial.txt").exists());
@@ -1894,6 +1897,7 @@ fn stop_from_dependency_wait_stashes_partial_work_and_returns_pending() -> Resul
         f.git(&["stash", "list"])?
             .contains("ktask: task #1 attempt #1")
     );
+    assert_eq!(f.git(&["show", "stash@{0}^3:partial.txt"])?, partial);
     Ok(())
 }
 
@@ -3140,6 +3144,64 @@ fn detached_storage_raise_cannot_follow_a_competing_run_one_to_the_next_task() -
 }
 
 #[test]
+fn storage_raise_revalidates_owner_pause_before_changing_budgets() -> Result {
+    let f = launch_capacity_fixture()?;
+    assert_eq!(f.ok(&["run", "--one"])?["storage_pause"]["task"], 1);
+    let initial_policy = f.ok(&["storage"])?["preview"]["policy"].clone();
+    let root = f.scratch.path();
+    support::write_executable(&root.join("bin/git"), br#"#!/bin/sh
+case "$(tr '\000' ' ' </proc/$PPID/cmdline)" in
+  *' --storage-resume '*)
+    if [ "$3 $4 $5" = 'config --get user.name' ]; then
+      touch "$HOME/accepted-storage-offer"
+      i=0
+      while [ ! -f "$HOME/release-storage-offer" ] && [ "$i" -lt 3000 ]; do i=$((i+1)); sleep .02; done
+      test -f "$HOME/release-storage-offer" || exit 1
+    fi;;
+esac
+exec /usr/bin/git "$@"
+"#)?;
+    let mut launch = Running(
+        f.process()
+            .args(["run", "--raise", "--background"])
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped())
+            .spawn()?,
+    );
+    support::eventually(
+        "detached child validates the accepted offer before preflight",
+        || Ok(root.join("accepted-storage-offer").exists().then_some(())),
+    )?;
+    let mut pause = Running(f.process().arg("pause").stdout(Stdio::null()).spawn()?);
+    let db = f.db()?;
+    support::eventually(
+        "owner commits Pause during storage resume preflight",
+        || {
+            let paused: bool = db.connection().query_row(
+                "SELECT EXISTS(SELECT 1 FROM events WHERE kind='runner.pause')",
+                [],
+                |r| r.get(0),
+            )?;
+            Ok(paused.then_some(()))
+        },
+    )?;
+    fs::write(root.join("release-storage-offer"), "")?;
+    assert_eq!(launch.0.wait()?.code(), Some(4));
+    let mut error = String::new();
+    std::io::Read::read_to_string(&mut launch.0.stderr.take().unwrap(), &mut error)?;
+    assert!(error.contains("The storage pause changed"), "{error}");
+    assert!(pause.0.wait()?.success());
+    assert_eq!(f.ok(&["storage"])?["preview"]["policy"], initial_policy);
+    assert_eq!(f.ok(&["show", "1"])?["attempts"], serde_json::json!([]));
+    assert!(!root.join("provider-invocations").exists());
+
+    f.ok(&["run", "--raise", "--one"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn queue_reports_the_owner_action_when_storage_is_full_after_the_previous_task() -> Result {
     for human in [true, false] {
         let f = Fixture::new()?;
@@ -3216,6 +3278,10 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
             }
         })?;
         assert!(!stopped.contains("Supervisor started"), "{stopped}");
+        if !pause {
+            assert!(stopped.contains("Git commit identity"), "{stopped}");
+            assert!(!stopped.contains("Storage reserve wait"), "{stopped}");
+        }
         let step = if pause {
             "OWNER PAUSED"
         } else {
@@ -3254,7 +3320,8 @@ fn observer_completes_queue_when_terminal_run_joins_its_startup() -> Result {
         fs::write(f.scratch.path().join("release-observer-startup"), "")?;
         let resumed = terminal.screen("joined queue run completed", |s| {
             s.contains("Session: Queue · complete · no queued work")
-                && s.contains("Queue complete.") && s.contains("Supervisor started")
+                && s.contains("Queue complete.")
+                && s.contains("Supervisor started")
         })?;
         crate::support::record("JOINED QUEUE COMPLETED", mouse, &resumed);
         terminal.send("q")?;
@@ -6419,6 +6486,273 @@ fn observer_continues_a_consumed_startup_after_storage_capacity_is_raised() -> R
     Ok(())
 }
 
+const STORAGE_REPAIR_KEY: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+
+fn observer_plan_at_storage_wait(before_workflow: bool) -> Result<(Fixture, fs::File)> {
+    let f = Fixture::new()?;
+    let observer = hold_fixture_observer(&f)?;
+    f.provider("observer-second-look")?;
+    f.add("Finish the checked work with the approved repair")?;
+    f.add("Leave the successor queued")?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        "test -f result.txt && test -f observer-repaired",
+    ])?;
+    if before_workflow {
+        delivery::remote(&f)?;
+        f.ok(&["delivery", "--mode", "direct"])?;
+        fs::write(f.scratch.path().join("pin-requires-marker"), "")?;
+        support::write_executable(
+            &f.scratch.path().join("bin/git"),
+            br#"#!/bin/sh
+case " $* " in
+  *" remote get-url --push "*) if [ ! -f "$2/observer-repaired" ]; then
+    echo 'Missing generated preparation marker' >&2; exit 1; fi;;
+esac
+exec /usr/bin/git "$@"
+"#,
+        )?;
+    }
+    let mut service = Service::open(f.db()?, &f.root, None)?;
+    let task = service.current_task()?.unwrap();
+    let attempt = service
+        .begin_run(
+            VersionedTask {
+                id: task.id,
+                version: task.version,
+            },
+            "failed-before-storage-fixture",
+            f.git(&["rev-parse", "HEAD"])?.trim(),
+            false,
+        )?
+        .attempt;
+    let db = f.db()?;
+    db.connection().execute(
+        "UPDATE attempts SET state=CASE WHEN ?2 THEN 'paused' ELSE 'failed' END,
+                finished_at_ms=CASE WHEN NOT ?2 THEN started_at_ms+3000 END,active_ms=3000,
+                failure_category=CASE WHEN NOT ?2 THEN 'check' END,
+                outcome=CASE WHEN NOT ?2 THEN 'Original case failed its check' END,
+                report=CASE WHEN ?2 THEN 'Delivery preparation needs the generated marker' END,
+                observer_handoff=CASE WHEN ?2 THEN 'reconsider_before_workflow' ELSE 'reconsider' END
+         WHERE id=?1", rusqlite::params![attempt, before_workflow],
+    )?;
+    db.connection().execute(
+        "INSERT INTO attempt_progress(attempt_id,repair_round,phase,context,evidence)
+         VALUES (?1,2,?2,'Previous repair rounds are already charged','Recorded failure')",
+        rusqlite::params![
+            attempt,
+            if before_workflow {
+                "implement"
+            } else {
+                "judge"
+            }
+        ],
+    )?;
+    f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
+    fs::write(
+        f.scratch.path().join("state/ktask-dev/runner.log"),
+        vec![b'x'; 2 * 1024 * 1024],
+    )?;
+    assert_eq!(f.ok(&["run", "--queue"])?["storage_pause"]["task"], 1);
+    // Restore the read-only judge's persisted authorization at the blocked
+    // scheduler gate. The real Run above records the storage pause and generation.
+    db.connection().execute(
+        "UPDATE execution_sessions SET observer_plan='Instance observer repair: The hook identifies a missing project output',
+                observer_plan_task=1,observer_plan_revision=1,observer_diagnosis_key='retained-evidence',
+                observer_repair_key=?1,observer_repair_before_workflow=?2 WHERE project_id=1",
+        rusqlite::params![STORAGE_REPAIR_KEY, before_workflow],
+    )?;
+    db.connection().execute(
+        "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+         SELECT project_id,task_id,id,coalesce(finished_at_ms,started_at_ms),'observer.repair_approved','info','Approved before launch' FROM attempts WHERE id=?1",
+        [attempt],
+    )?;
+    Ok((f, observer))
+}
+
+#[test]
+fn owner_storage_resume_adopts_the_approved_repair_once_in_run_one() -> Result {
+    for raise in [false, true] {
+        let (f, observer) = observer_plan_at_storage_wait(raise)?;
+        if raise {
+            f.ok(&["run", "--raise", "--one"])?;
+        } else {
+            f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
+            let db = f.db()?;
+            db.connection()
+                .execute("UPDATE project_checks SET enabled=0", [])?;
+            let refused = f.process().args(["run", "--one"]).output()?;
+            let error = String::from_utf8_lossy(&refused.stderr);
+            assert_eq!(refused.status.code(), Some(4), "{error}");
+            assert!(
+                error.contains("Configure at least one real check"),
+                "{error}"
+            );
+            assert!(db.connection().query_row(
+                "SELECT state='stopped' AND mode='one' AND observer_enabled=0 AND observer_plan IS NOT NULL
+                        AND (SELECT count(*) FROM attempts WHERE task_id=1)=1
+                        AND NOT EXISTS(SELECT 1 FROM recovery_repairs)
+                 FROM execution_sessions WHERE project_id=1",
+                [], |r| r.get::<_, bool>(0),
+            )?);
+            db.connection()
+                .execute("UPDATE project_checks SET enabled=1", [])?;
+            f.ok(&["run", "--one"])?;
+        }
+        let db = f.db()?;
+        let receipt: (i64, i64, i64, String, String, bool) = db.connection().query_row(
+            "SELECT (SELECT count(*) FROM attempts WHERE task_id=1),
+                    (SELECT counted_from FROM tasks WHERE id=1),
+                    (SELECT repair_round FROM attempt_progress ORDER BY attempt_id DESC LIMIT 1),
+                    (SELECT repair_key FROM recovery_repairs),observer_diagnosis_key,
+                    observer_plan IS NULL AND mode='one' AND observer_enabled=0
+             FROM execution_sessions WHERE project_id=1",
+            [],
+            |r| {
+                Ok((
+                    r.get(0)?,
+                    r.get(1)?,
+                    r.get(2)?,
+                    r.get(3)?,
+                    r.get(4)?,
+                    r.get(5)?,
+                ))
+            },
+        )?;
+        assert_eq!(
+            receipt,
+            (
+                if raise { 1 } else { 2 },
+                0,
+                3,
+                STORAGE_REPAIR_KEY.into(),
+                "retained-evidence".into(),
+                true
+            )
+        );
+        let judgments: (i64, i64) = db.connection().query_row(
+            "SELECT (SELECT count(*) FROM events WHERE kind IN ('observer.repair_approved','observer.assessed')),
+                    (SELECT count(*) FROM attempt_steps WHERE role='remediation')",
+            [], |r| Ok((r.get(0)?,r.get(1)?)),
+        )?;
+        assert_eq!(
+            judgments,
+            (1, 0),
+            "raise={raise}, attempt: {}, steps: {}",
+            f.ok(&["show", "1"])?["attempts"],
+            db.connection().query_row(
+                "SELECT group_concat(role || ' / ' || state || ' / ' || coalesce(report,''),char(10))
+                 FROM (SELECT * FROM attempt_steps ORDER BY id)",
+                [],
+                |row| row.get::<_, String>(0),
+            )?
+        );
+        assert!(f.root.join("observer-repaired").exists());
+        if raise {
+            assert_eq!(
+                f.git_in(
+                    &f.scratch.path().join("remote.git"),
+                    &["show", "main:observer-repaired"]
+                )?,
+                ""
+            );
+        }
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["status"], "succeeded");
+        assert_eq!(
+            task["attempts"][0]["state"],
+            if raise { "succeeded" } else { "failed" }
+        );
+        assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+        drop(observer);
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn preparation_repair_cannot_publish_owner_dirt_or_an_unpublished_baseline() -> Result {
+    for unpublished in [false, true] {
+        let (f, observer) = observer_plan_at_storage_wait(true)?;
+        let bare = f.scratch.path().join("remote.git");
+        let remote = f.git_in(&bare, &["rev-parse", "main"])?;
+        fs::write(f.root.join("owner-work.txt"), "Owner's unrelated work\n")?;
+        if unpublished {
+            f.git(&["add", "owner-work.txt"])?;
+            f.git(&["commit", "-qm", "Owner's unpublished work"])?;
+        } else {
+            f.git(&["config", "status.showUntrackedFiles", "no"])?;
+        }
+        f.ok(&["run", "--raise", "--one"])?;
+        let db = f.db()?;
+        let (state, report, receipts): (String, String, i64) = db.connection().query_row(
+            "SELECT state,report,(SELECT count(*) FROM events WHERE kind='recovery.preparation_tree')
+             FROM attempts WHERE task_id=1",
+            [], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )?;
+        let expected = if unpublished {
+            "unpublished baseline will not be delivered"
+        } else {
+            "Delivery preparation requires a clean workspace"
+        };
+        assert_eq!(state, "paused", "{report}");
+        assert!(report.contains(expected), "{report}");
+        assert_eq!(receipts, i64::from(unpublished));
+        assert!(f.root.join("observer-repaired").is_file());
+        assert_eq!(
+            fs::read_to_string(f.root.join("owner-work.txt"))?,
+            "Owner's unrelated work\n"
+        );
+        assert_eq!(f.git_in(&bare, &["rev-parse", "main"])?, remote);
+        assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+        drop(observer);
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn storage_resume_drops_an_observer_approval_after_revision_pause_or_stop() -> Result {
+    for control in ["revision", "pause", "stop"] {
+        let (f, observer) = observer_plan_at_storage_wait(false)?;
+        match control {
+            "revision" => f.ok(&["edit", "1", "--goal", "Finish the revised work"]),
+            "pause" => f.ok(&["pause"]),
+            _ => f.ok(&["stop", "1"]),
+        }?;
+        let db = f.db()?;
+        if control != "revision" {
+            assert!(db.connection().query_row(
+                "SELECT observer_enabled=0 AND observer_plan IS NULL FROM execution_sessions WHERE project_id=1",
+                [], |r| r.get::<_, bool>(0),
+            )?, "{control}");
+        }
+        f.ok(&["check-set", "build", "--command", "test -f result.txt"])?;
+        f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
+        f.ok(&["run", "--one"])?;
+        assert!(db.connection().query_row(
+            "SELECT observer_plan IS NULL AND observer_diagnosis_key IS NULL AND observer_repair_key IS NULL
+                    AND observer_repair_before_workflow IS NULL AND NOT EXISTS(SELECT 1 FROM recovery_repairs)
+             FROM execution_sessions WHERE project_id=1",
+            [], |r| r.get::<_, bool>(0),
+        )?);
+        assert!(!f.root.join("observer-repaired").exists());
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["status"], "succeeded");
+        assert_eq!(task["attempts"][0]["state"], "failed", "{control}");
+        assert_eq!(
+            task["attempts"][0]["outcome"], "Original case failed its check",
+            "{control}"
+        );
+        assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+        drop(observer);
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
 #[test]
 fn observer_recovers_after_remediator_escalates() -> Result {
     use nix::sys::signal::Signal;
@@ -8707,11 +9041,22 @@ if [ '{mode}' = shared-delivery-repair ] && [ "$model" = execution ]; then
  esac
 fi
 if [ '{mode}' = observer-second-look ]; then
+ if [ "$model" = execution ]; then
+  case "$prompt" in *"You returned blocked with the question: May I retry Git preparation?"*)
+   test -f observer-repaired || exit 1
+   printf '%s\n' '{{"type":"thread.started","thread_id":"pin-repair"}}' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"Restored local preparation marker\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"The supervisor can retry preparation\"}}],\"findings\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{}}}}'
+   exit 0;;
+  esac
+ fi
  case "$prompt" in *"Instance observer repair: The hook identifies"*)
   touch "$HOME/observer-repair-started"
   if [ -f "$HOME/hold-observer-repair" ]; then sleep 30; fi
   if [ -f "$HOME/pin-requires-marker" ] && [ "$model" = execution ] && [ ! -f observer-repaired ]; then
    touch observer-repaired
+   if [ "$(cat "$HOME/pin-requires-marker")" = pr ]; then
+    printf '%s\n' '{{"type":"thread.started","thread_id":"pin-repair"}}' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"blocked\",\"summary\":\"Wrote the marker and asked before retrying\",\"question\":\"May I retry Git preparation?\",\"criteria\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{}}}}'
+    exit 0
+   fi
    printf '%s\n' '{{"type":"thread.started","thread_id":"pin-repair"}}' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"Restored local preparation marker\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"The supervisor can retry preparation\"}}],\"findings\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{}}}}'
    exit 0
   fi

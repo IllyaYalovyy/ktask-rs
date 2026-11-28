@@ -204,6 +204,12 @@ pub fn git(root: &Path, args: &[&str]) -> Result<String> {
         .trim()
         .into())
 }
+
+/// Admission and stashing must see files even when the owner's Git status display hides them.
+pub(super) fn is_clean(root: &Path) -> Result<bool> {
+    Ok(git(root, &["status", "--porcelain", "--untracked-files=normal"])?.is_empty())
+}
+
 impl Workspace {
     pub fn supervisor_alive(root: &Path) -> Result<bool> {
         let Some(common) = Self::common_dir(root)? else {
@@ -296,7 +302,7 @@ impl Workspace {
         git(&self.root, &["rev-parse", "HEAD"])
     }
     pub fn clean(&self) -> Result<bool> {
-        Ok(git(&self.root, &["status", "--porcelain"])?.is_empty())
+        is_clean(&self.root)
     }
 
     /// Preserve the exact original tip before repositioning the configured direct

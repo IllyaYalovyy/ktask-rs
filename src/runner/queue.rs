@@ -310,9 +310,12 @@ fn run_inner(
             observed_opening,
             preflight(service, &task.definition().definition),
         )?;
-        let observed = observed_target.is_some();
-        let repair =
-            std::mem::take(&mut repairing) || observed && continuing_failed_revision(&task);
+        let repair = std::mem::take(&mut repairing)
+            || continuing_failed_revision(&task)
+                && (observed_target.is_some()
+                    || service
+                        .observer_plan_key(task.id, task.definition().number)?
+                        .is_some());
         if !repair && !revised && !retains_task_work(service, &task)? {
             session::retry_startup_check(
                 service,

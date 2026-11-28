@@ -539,7 +539,8 @@ impl Service {
             "UPDATE tasks SET reset_pending=1, reset_worktree=NULL WHERE id=?1",
             [target.id],
         )?;
-        tx.execute("UPDATE execution_sessions SET state='stopped',reason=?2,updated_at_ms=?3,observer_enabled=0 WHERE project_id=?1 AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?4)", params![self.project_id,reason,now,target.id])?;
+        tx.execute("UPDATE execution_sessions SET state='stopped',reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?4)", params![self.project_id,reason,now,target.id])?;
+        super::session::revoke_observer(&tx, self.project_id, Some(target.id))?;
         event(
             &tx,
             self.project_id,
@@ -1135,7 +1136,8 @@ impl Service {
         if let Some(id) = id {
             tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'runner.pause','info',?5)", params![self.project_id,id,attempt,now_ms(),reason])?;
         }
-        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3,observer_enabled=0 WHERE project_id=?1", params![self.project_id,reason,now_ms()])?;
+        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3 WHERE project_id=?1", params![self.project_id,reason,now_ms()])?;
+        super::session::revoke_observer(&tx, self.project_id, None)?;
         tx.commit()?;
         Ok(id)
     }
@@ -1826,8 +1828,29 @@ impl Service {
         step: &Step,
         prompt: &str,
         report: &str,
+        preparation_tree: Option<&str>,
     ) -> Result<()> {
-        self.complete_step(step, "succeeded", "succeeded", report, Some(prompt), None)
+        self.complete_step(
+            step,
+            "succeeded",
+            "succeeded",
+            report,
+            Some((prompt, preparation_tree)),
+            None,
+        )
+    }
+
+    pub(crate) fn has_preparation_repair_tree(
+        &self,
+        run: &Run,
+        identity: Option<&str>,
+    ) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM events WHERE attempt_id=?1 AND project_id=?2
+                 AND kind='recovery.preparation_tree' AND (?3 IS NULL OR message=?3))",
+            params![run.attempt, self.project_id, identity],
+            |row| row.get(0),
+        )?)
     }
 
     pub(crate) fn finish_final_judgment(
@@ -1845,14 +1868,14 @@ impl Service {
         state: &str,
         call_state: &str,
         report: &str,
-        supervisor_repair: Option<&str>,
+        supervisor_repair: Option<(&str, Option<&str>)>,
         final_question: Option<&str>,
     ) -> Result<()> {
         let tx = self
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        if let Some(prompt) = supervisor_repair {
+        if let Some((prompt, preparation_tree)) = supervisor_repair {
             require(
                 tx.execute(
                     "UPDATE attempts SET supervisor_repair_prompt=NULL WHERE state='running'
@@ -1862,6 +1885,14 @@ impl Service {
                 )? == 1,
                 "The authorized supervisor repair changed before its worker finished",
             )?;
+            if let Some(identity) = preparation_tree {
+                tx.execute(
+                    "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+                     SELECT project_id,task_id,attempt_id,?2,'recovery.preparation_tree','info',?3
+                     FROM attempt_steps WHERE id=?1",
+                    params![step.id, now_ms(), identity],
+                )?;
+            }
         }
         tx.execute("UPDATE attempt_steps SET state=?2,report=?3,finished_at_ms=?4,final_question=?5 WHERE id=?1 AND state='running'", params![step.id,state,report,now_ms(),final_question])?;
         let success = call_state == "succeeded";

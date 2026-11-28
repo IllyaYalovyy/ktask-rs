@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 856064 / 1048576 …
+ Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 872448 / 1048576 …
  #1 Raise the storage budget
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -23,7 +23,7 @@
 ╭ Activity · #1 · l: all ────────────────────╮│result.txt (timeout 600000 ms)                                          │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Resource limit: shared storage capacity   ││                                                                        │
-│  reserve reached (projected 856064 /…      ││                                                                        │
+│  reserve reached (projected 872448 /…      ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
@@ -39,7 +39,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 856064 / 1048576 …
+ Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 872448 / 1048576 …
  #1 Raise the storage budget
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -62,7 +62,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  storage_max_bytes │                                                                            │                    │
 │• Supervisor yielded╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Resource limit: shared storage capacity   ││                                                                        │
-│  reserve reached (projected 856064 /…      ││                                                                        │
+│  reserve reached (projected 872448 /…      ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
@@ -76,7 +76,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 856064 / 1048576 …
+ Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 872448 / 1048576 …
  #1 Raise the storage budget
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -99,7 +99,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  storage_max_bytes ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Resource limit: shared storage capacity   ││                                                                        │
-│  reserve reached (projected 856064 /…      ││                                                                        │
+│  reserve reached (projected 872448 /…      ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
