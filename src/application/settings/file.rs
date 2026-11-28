@@ -8,6 +8,7 @@ use crate::{
         preferences::{Continuation, PlannerApproval},
         require,
     },
+    resource::{Limit, Stored},
     storage::{Error, Result},
 };
 use serde::{Deserialize, Deserializer, Serialize};
@@ -61,6 +62,8 @@ pub struct Project {
     pub retention: Retention,
     pub report_limits: Limits,
     pub fix_limits: Limits,
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub resource_limits: BTreeMap<Limit, Stored>,
 }
 
 /// Settings every project of an instance shares that this project can use.
@@ -363,6 +366,9 @@ impl Project {
         all.group("retention", &self.retention, Runner);
         all.group("report limits", &self.report_limits, Later);
         all.group("fix limits", &self.fix_limits, Later);
+        for (limit, stored) in &self.resource_limits {
+            all.add(format!("resource limit {limit}"), stored, Runner);
+        }
     }
 }
 

@@ -24,7 +24,7 @@ pub fn fallback_scratch() -> (u64, u64) {
 
 /// A storage budget the owner can see and change. All but the runner log stop or truncate
 /// work, and can be diagnosed, extended or raised.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Limit {
     ScratchBytes,
@@ -39,6 +39,7 @@ pub enum Limit {
 
 /// What one scope (a project or the instance) stores for a limit.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Stored {
     pub value: Option<u64>,
     /// A raise ktask made for steady growth; only a project has one.

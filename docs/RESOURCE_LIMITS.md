@@ -24,6 +24,8 @@ Every limit is a stored setting with an instance default and a per-project value
 - Configuration → **R Limits** lists every limit with its value, ceiling, source and the most a successful task used, and edits one limit's project and instance values (blank inherits).
 - `ktask limits` lists them; `ktask limits NAME --value N [--ceiling N] [--instance]` stores a value or ceiling and `--reset` removes them. `--json` returns the same data. An agent fix may change its project's values, never instance defaults.
 
+Settings export carries each configured project override, including its ceiling and any stored automatic extension. Import preview shows the stored settings that would change. Import replaces each limit named in the file and uses the destination's defaults for inherited fields. Changing a resource limit through settings import requires the project's runner to be paused.
+
 The supervisor and guardian read the settings again at every step, so a change applies to the next step of a paused attempt however its runner is started: CLI, TUI or background. The runner log segment cap applies when a detached runner starts.
 
 **Test override.** `KTASK_SCRATCH_BYTES`, `KTASK_SCRATCH_ENTRIES`, `KTASK_OUTPUT_BYTES`, `KTASK_OUTPUT_ROWS`, `KTASK_ARTIFACT_FILE_BYTES`, `KTASK_ARTIFACT_ATTEMPT_BYTES`, `KTASK_ARTIFACT_ATTEMPT_FILES`, `KTASK_RUNNER_LOG_BYTES` and `<VARIABLE>_CEILING` override the stored settings of the process that has them. They exist for tests; `ktask limits` shows such a value as `env`. Invalid or zero values are ignored.

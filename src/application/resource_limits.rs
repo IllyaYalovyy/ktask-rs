@@ -8,6 +8,7 @@ use super::retention::{Standing, storage_standing};
 use super::*;
 use crate::resource::{Effective, Limit, PauseLimit, StorageRefusal, Stored};
 use rusqlite::Connection;
+use std::collections::BTreeMap;
 
 /// Where a stored value applies.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -148,6 +149,55 @@ fn save(db: &Connection, project: Option<i64>, limit: Limit, row: Stored) -> Res
                 number(row.ceiling)
             ],
         )?;
+    }
+    Ok(())
+}
+
+/// Stored project overrides for transfer, including raises kept for later attempts.
+pub(super) fn project_settings(db: &Connection, project: i64) -> Result<BTreeMap<Limit, Stored>> {
+    let mut settings = BTreeMap::new();
+    for limit in Limit::SETTINGS {
+        let row = stored(db, Some(project), limit)?;
+        if row != Stored::default() {
+            settings.insert(limit, row);
+        }
+    }
+    Ok(settings)
+}
+
+/// Replaces the named project overrides in the settings import transaction.
+pub(super) fn import_project_settings(
+    tx: &Transaction<'_>,
+    project: i64,
+    settings: &BTreeMap<Limit, Stored>,
+) -> Result<()> {
+    for (&limit, &row) in settings {
+        require(
+            row != Stored::default(),
+            &format!("Resource limit {limit} needs a value, extension or ceiling"),
+        )?;
+        validate_numbers([row.value, row.extended, row.ceiling].into_iter().flatten())?;
+        validate_ceiling(row)?;
+        if stored(tx, Some(project), limit)? != row {
+            save(tx, Some(project), limit, row)?;
+        }
+    }
+    Ok(())
+}
+
+fn validate_numbers(numbers: impl IntoIterator<Item = u64>) -> Result<()> {
+    for number in numbers {
+        require(
+            number > 0 && number <= i64::MAX as u64,
+            "A resource limit is a positive integer",
+        )?;
+    }
+    Ok(())
+}
+
+fn validate_ceiling(row: Stored) -> Result<()> {
+    if let (Some(value), Some(ceiling)) = (row.value, row.ceiling) {
+        require(value <= ceiling, "The ceiling cannot be below the limit")?;
     }
     Ok(())
 }
@@ -332,16 +382,12 @@ impl Service {
         expected: Option<&LimitSetting>,
     ) -> Result<LimitSetting> {
         for (_, change) in changes {
-            for number in [change.value, change.ceiling]
-                .into_iter()
-                .flatten()
-                .flatten()
-            {
-                require(
-                    number > 0 && number <= i64::MAX as u64,
-                    "A resource limit is a positive integer",
-                )?;
-            }
+            validate_numbers(
+                [change.value, change.ceiling]
+                    .into_iter()
+                    .flatten()
+                    .flatten(),
+            )?;
             require(
                 change.value.is_some() || change.ceiling.is_some(),
                 "Give a value or a ceiling",
@@ -371,9 +417,7 @@ impl Service {
             if let Some(ceiling) = change.ceiling {
                 row.ceiling = ceiling;
             }
-            if let (Some(value), Some(ceiling)) = (row.value, row.ceiling) {
-                require(value <= ceiling, "The ceiling cannot be below the limit")?;
-            }
+            validate_ceiling(row)?;
             save(&tx, project, limit, row)?;
             if *scope == LimitScope::Instance && change.value.is_some() {
                 // An instance default the owner sets also replaces this project's automatic raise.

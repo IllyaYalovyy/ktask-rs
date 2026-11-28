@@ -13,7 +13,7 @@ use crate::{
         },
         lenses,
         model_validation::check_model,
-        now_ms, profiles, require, retention, user_defaults,
+        now_ms, profiles, require, resource_limits, retention, user_defaults,
     },
     storage::{Error, Result},
 };
@@ -47,7 +47,8 @@ pub(super) fn apply(
     checks(tx, project, &values.checks)?;
     delivery(tx, project.id, &values.delivery)?;
     storage(tx, project.id, &values.retention)?;
-    agent_limits(tx, project.id, values)
+    agent_limits(tx, project.id, values)?;
+    resource_limits::import_project_settings(tx, project.id, &values.resource_limits)
 }
 
 fn shared(tx: &Transaction<'_>, shared: &Shared) -> Result<()> {

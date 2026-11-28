@@ -108,7 +108,8 @@ MOVING A PROJECT TO ANOTHER COMPUTER
        ktask settings-import ../app-settings.json               registers DIR if needed
     3. ktask import ../app-tasks.tsv               then ktask run
   Settings: checks, role models, profiles, custom categories and lenses, default lenses,
-  delivery, retention, limits, network, baseline checks, provisioning mode and preferences,
+  delivery, retention, project resource limits and ceilings, report and fix limits,
+  network, baseline checks, provisioning mode and preferences,
   plus the instance's shared user defaults, user categories and lenses, profiles and build
   cache limits (marked "shared": they reach every project of the instance). Never copied:
   installed tools, tool registrations, credentials. Paths inside the project are stored

@@ -4,7 +4,7 @@ use super::file::*;
 use crate::{
     application::{
         categories, configuration, fix::read_fix_limits, investigation::read_investigation_limits,
-        lenses, preferences::Preferences, profiles, retention, user_defaults,
+        lenses, preferences::Preferences, profiles, resource_limits, retention, user_defaults,
     },
     build_cache,
     storage::Result,
@@ -102,6 +102,7 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
             time_limit_ms: Some(fix.time_limit_ms),
             cost_limit_microusd: Some(fix.cost_limit_microusd),
         },
+        resource_limits: resource_limits::project_settings(db, id)?,
     })
 }
 

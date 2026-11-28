@@ -976,12 +976,12 @@ pub enum Command {
     /// Write this project's settings to one file, to move the project to another computer.
     ///
     /// Settings are everything configured that is not a task: checks, role models, profiles,
-    /// custom categories and lenses with the default lenses, delivery, retention, agent
-    /// report and fix limits, agent network, baseline checks, provisioning mode and
-    /// preferences, plus what the project shares with the instance: user defaults, user
-    /// categories and lenses, and build cache limits. Paths inside the project are written
-    /// relative to its root. History, attempts, evidence, usage and cost are not part of
-    /// the file, nor are installed tools, tool registrations and credentials; export tasks
+    /// custom categories and lenses with the default lenses, delivery, retention, project
+    /// resource limits and ceilings, agent report and fix limits, network, baseline checks,
+    /// provisioning mode and preferences, plus what the project shares with the instance:
+    /// user defaults, user categories and lenses, and build cache limits. Paths inside the
+    /// project are written relative to its root. History, attempts, evidence, usage and cost
+    /// are not part of the file, nor are installed tools, tool registrations and credentials; export tasks
     /// with `export`. Only reads, so it works while the runner is running.
     SettingsExport {
         /// Destination file, a readable, versioned JSON document. Keep it outside the
@@ -999,7 +999,8 @@ pub enum Command {
     /// revisions. Paths are resolved against this folder; absolute paths outside the project
     /// are kept and listed for you to confirm. Settings marked "shared" apply to every
     /// project of the instance. Changing what a running attempt uses (checks, delivery,
-    /// agent network, baseline checks, run mode, planner approval, retention, provisioning)
+    /// agent network, baseline checks, run mode, planner approval, retention,
+    /// provisioning, resource limits)
     /// requires the runner to be paused.
     SettingsImport {
         /// File written by settings-export.

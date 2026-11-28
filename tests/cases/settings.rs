@@ -422,6 +422,158 @@ fn a_project_moves_to_another_computer_and_runs_as_it_did() -> Result {
     first_task_passes_its_checks(&target)
 }
 
+#[test]
+fn stored_resource_limits_round_trip_and_preview_on_another_computer() -> Result {
+    let source = Computer::new("alice", "work/app", None)?;
+    source.ok(&["check-set", "build", "--command", "true"])?;
+    source.ok(&[
+        "limits",
+        "output_rows",
+        "--value",
+        "1000",
+        "--ceiling",
+        "3000",
+    ])?;
+    source.ok(&["limits", "scratch_entries", "--ceiling", "900"])?;
+    source.ok(&[
+        "limits",
+        "runner_log_bytes",
+        "--value",
+        "8192",
+        "--instance",
+    ])?;
+    // A raise made for steady growth lives alongside the configured value.
+    source.fixture.db()?.connection().execute(
+        "UPDATE resource_limit_settings SET extended=2000 WHERE limit_name='output_rows'",
+        [],
+    )?;
+    let source_limit = source.ok(&["limits", "output_rows"])?["limits"][0]["project"].clone();
+    let file = source.file("settings.json");
+    let export = source.ok(&["settings-export", &file])?;
+    let named: Value = serde_json::from_str(&fs::read_to_string(&file)?)?;
+    let limits = &named["project"]["resource_limits"];
+    assert_eq!(limits["output_rows"], source_limit);
+    assert_eq!(
+        limits["scratch_entries"],
+        serde_json::json!({
+            "value": null, "ceiling": 900, "extended": null
+        })
+    );
+    assert_eq!(limits.as_object().unwrap().len(), 2);
+    assert!(export["written"].as_array().unwrap().iter().any(|entry| {
+        entry["setting"] == "resource limit output_rows" && entry["value"] == source_limit
+    }));
+
+    let target = Computer::new("bob", "clones/app", Some(&source.clone))?;
+    target.ok(&["check-set", "build", "--command", "true"])?;
+    target.ok(&[
+        "limits",
+        "output_rows",
+        "--value",
+        "800",
+        "--ceiling",
+        "1600",
+    ])?;
+    target.ok(&["limits", "scratch_entries", "--value", "400"])?;
+    target.ok(&[
+        "limits",
+        "runner_log_bytes",
+        "--value",
+        "16384",
+        "--instance",
+    ])?;
+    let before = target.ok(&["limits"])?;
+    let preview = target.ok(&["settings-import", &file, "--preview"])?;
+    assert_eq!(preview["applied"], false);
+    let change = preview["changes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|entry| entry["setting"] == "resource limit output_rows")
+        .unwrap();
+    assert_eq!(change["status"], "changed");
+    assert_eq!(
+        change["previous"],
+        serde_json::json!({
+            "value": 800, "ceiling": 1600, "extended": null
+        })
+    );
+    assert_eq!(change["value"], source_limit);
+    assert_eq!(target.ok(&["limits"])?, before);
+
+    let applied = target.ok(&["settings-import", &file])?;
+    assert_eq!(applied["changes"], preview["changes"]);
+    assert_eq!(
+        target.ok(&["limits", "output_rows"])?["limits"][0]["project"],
+        source_limit
+    );
+    assert_eq!(
+        target.ok(&["limits", "scratch_entries"])?["limits"][0]["project"],
+        limits["scratch_entries"]
+    );
+    assert_eq!(
+        target.ok(&["limits", "runner_log_bytes"])?["limits"][0]["instance"]["value"],
+        16384
+    );
+    let after = target.ok(&["limits"])?;
+    let repeated = target.ok(&["settings-import", &file])?;
+    assert!(
+        !repeated["changes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|change| {
+                change["setting"]
+                    .as_str()
+                    .unwrap()
+                    .starts_with("resource limit ")
+                    && change["status"] != "unchanged"
+            })
+    );
+    let old = partial(
+        &target,
+        "old.json",
+        r#""project":{"preferences":{"mouse":true}}"#,
+    )?;
+    target.ok(&["settings-import", &old])?;
+    assert_eq!(target.ok(&["limits"])?, after);
+    Ok(())
+}
+
+#[test]
+fn invalid_resource_limits_refuse_preview_and_roll_back_import() -> Result {
+    let computer = Computer::new("alice", "app", None)?;
+    computer.ok(&["check-set", "build", "--command", "true"])?;
+    let before = computer.ok(&["limits"])?;
+    for (invalid, reason) in [
+        (
+            r#"{"value":2000,"ceiling":1000}"#,
+            "ceiling cannot be below the limit",
+        ),
+        (r#"{"ceiling":9223372036854775808}"#, "positive integer"),
+        (r#"{"value":0}"#, "positive integer"),
+    ] {
+        let file = partial(
+            &computer,
+            "invalid-limit.json",
+            &format!(
+                r#""project":{{"resource_limits":{{"scratch_entries":{{"value":400}},"output_rows":{invalid}}}}}"#
+            ),
+        )?;
+        for preview in [false, true] {
+            let mut args = vec!["settings-import", &file];
+            if preview {
+                args.push("--preview");
+            }
+            let (code, error) = computer.refused(&args)?;
+            assert_eq!(code, 4);
+            assert!(error.contains(reason), "{error}");
+        }
+        assert_eq!(computer.ok(&["limits"])?, before);
+    }
+    Ok(())
+}
+
 /// A file that names only some settings.
 fn partial(computer: &Computer, name: &str, body: &str) -> Result<String> {
     let file = computer.file(name);
@@ -731,6 +883,11 @@ fn export_works_beside_a_live_runner_and_import_waits_for_it_to_stop() -> Result
         "checks.json",
         r#""project":{"checks":[{"name":"build","command":"true","timeout_ms":1000}]}"#,
     )?;
+    let limits = partial(
+        &computer,
+        "limits.json",
+        r#""project":{"resource_limits":{"output_rows":{"value":1000,"ceiling":3000}}}"#,
+    )?;
     let (code, error) = computer.refused(&["settings-import", &checks])?;
     assert_eq!(code, 4);
     assert!(error.contains("live runner"), "{error}");
@@ -739,6 +896,11 @@ fn export_works_beside_a_live_runner_and_import_waits_for_it_to_stop() -> Result
         preview["blocked"].as_str().unwrap().contains("live runner"),
         "{preview}"
     );
+    let preview = computer.ok(&["settings-import", &limits, "--preview"])?;
+    assert!(preview["blocked"].as_str().unwrap().contains("live runner"));
+    let (code, error) = computer.refused(&["settings-import", &limits])?;
+    assert_eq!(code, 4);
+    assert!(error.contains("live runner"), "{error}");
     // Unchanged settings and ones no attempt uses do not need the runner stopped.
     computer.ok(&["settings-import", &exported])?;
     let models = partial(
@@ -749,6 +911,7 @@ fn export_works_beside_a_live_runner_and_import_waits_for_it_to_stop() -> Result
     computer.ok(&["settings-import", &models])?;
 
     computer.ok(&["pause"])?;
+    computer.ok(&["settings-import", &limits])?;
     // The paused attempt still owns its checks, as for check-set.
     let (_, error) = computer.refused(&["settings-import", &checks])?;
     assert!(error.contains("live attempt"), "{error}");
@@ -822,6 +985,14 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
             let case = ("", mouse);
             let computer = Computer::new("gina", "app", None)?;
             computer.ok(&["check-set", "build", "--command", "test -d ."])?;
+            computer.ok(&[
+                "limits",
+                "output_rows",
+                "--value",
+                "1000",
+                "--ceiling",
+                "3000",
+            ])?;
             let scratch = computer.fixture.scratch.path();
             let mut t = Terminal::open_project(BIN, scratch, &computer.clone, columns, rows)?;
             t.screen("startup", |s| s.contains("No current task"))?;
@@ -840,6 +1011,14 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
 
             // An existing file is replaced only after confirmation.
             computer.ok(&["check-set", "build", "--command", "false"])?;
+            computer.ok(&[
+                "limits",
+                "output_rows",
+                "--value",
+                "2000",
+                "--ceiling",
+                "4000",
+            ])?;
             press(&mut t, mouse, "E", "E Export settings")?;
             shown(&t, case, "EXPORT AGAIN", "Export settings · disk")?;
             press(&mut t, mouse, "\x13", "Apply")?;
@@ -853,9 +1032,17 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
             press(&mut t, mouse, "\x13", "Apply")?;
             let preview = shown(&t, case, "PREVIEW", "Import settings preview")?;
             assert!(preview.contains("nothing applied yet"), "{preview}");
-            assert!(preview.contains("1 to change"), "{preview}");
+            assert!(preview.contains("2 to change"), "{preview}");
             // Changes are listed before the settings left as they are.
             assert!(preview.contains("- change check build"), "{preview}");
+            assert!(
+                preview.contains("- change resource limit output_rows"),
+                "{preview}"
+            );
+            assert_eq!(
+                computer.ok(&["limits", "output_rows"])?["limits"][0]["project"]["ceiling"],
+                4000
+            );
             assert_eq!(
                 computer.ok(&["checks"])?["checks"][0]["command"],
                 "false",
@@ -878,6 +1065,9 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
             shown_still(&t, case, "PREVIEW END", "fix limits time_limit_ms")?;
             press(&mut t, mouse, "\x13", "Apply")?;
             shown(&t, case, "IMPORTED", "Settings imported")?;
+            let output_rows = computer.ok(&["limits", "output_rows"])?;
+            assert_eq!(output_rows["limits"][0]["project"]["value"], 1000);
+            assert_eq!(output_rows["limits"][0]["project"]["ceiling"], 3000);
             assert_eq!(
                 computer.ok(&["checks"])?["checks"][0]["command"],
                 "test -d ."

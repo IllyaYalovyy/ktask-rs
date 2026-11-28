@@ -800,7 +800,7 @@ dependencies = [
 
 [[package]]
 name = "ktask-rs-mk3"
-version = "0.65.1"
+version = "0.65.2"
 dependencies = [
  "chrono",
  "clap",
