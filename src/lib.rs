@@ -71,7 +71,7 @@ pub fn launch(instance: instance::Instance) -> std::process::ExitCode {
         };
     }
     if std::env::args_os().nth(1).is_some_and(|a| a == "__worker") {
-        return match runner::process::worker() {
+        return match runner::process::worker(instance) {
             Ok(runner::process::WorkerResult::Delivered) => std::process::ExitCode::SUCCESS,
             Ok(runner::process::WorkerResult::ResourceUndelivered(resource)) => {
                 std::process::ExitCode::from(resource.exit_code())

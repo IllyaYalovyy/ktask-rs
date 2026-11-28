@@ -3245,50 +3245,22 @@ fn scratch_measure(path: &Path) -> (u64, u64) {
     (bytes, entries)
 }
 
-fn continuing_scratch_pressure(mode: &str, variable: &str, limit: &str) -> Result {
+fn continuing_scratch_pressure(
+    mode: &str,
+    variable: &str,
+    limit_name: &str,
+    limit: i64,
+    fixture_ceiling: i64,
+) -> Result {
     let f = Fixture::new()?;
     f.provider(mode)?;
     f.add("Monitor a continuing scratch writer")?;
-    let started = Instant::now();
-    let mut child = f
-        .process()
-        .env(variable, limit)
-        .args(["run", "--one"])
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()?;
-    let deadline = started + Duration::from_secs(8);
-    let marker = f.scratch.path().join("scratch-observed");
-    let mut peak = (0_u64, 0_u64);
-    loop {
-        if let Ok(path) = fs::read_to_string(&marker) {
-            let usage = scratch_measure(Path::new(&path));
-            peak.0 = peak.0.max(usage.0);
-            peak.1 = peak.1.max(usage.1);
-        }
-        if child.try_wait()?.is_some() {
-            break;
-        }
-        if Instant::now() >= deadline {
-            child.kill()?;
-            let _ = child.wait();
-            return Err(format!(
-                "scratch monitoring did not stop the continuing {mode} producer; peak={peak:?}"
-            )
-            .into());
-        }
-        thread::sleep(Duration::from_millis(5));
-    }
-    let output = child.wait_with_output()?;
-    let elapsed = started.elapsed();
-    println!(
-        "SCRATCH MONITOR mode={mode} peak_bytes={} peak_entries={} elapsed_ms={} status={} stdout={}",
-        peak.0,
-        peak.1,
-        elapsed.as_millis(),
-        output.status,
-        String::from_utf8_lossy(&output.stdout).trim()
-    );
+    let output = f.bounded_output(
+        f.process()
+            .env(variable, limit.to_string())
+            .args(["run", "--one"]),
+        "runner finishes after scratch pressure",
+    )?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert!(
         String::from_utf8_lossy(&output.stdout).contains("managed scratch exceeded"),
@@ -3299,11 +3271,13 @@ fn continuing_scratch_pressure(mode: &str, variable: &str, limit: &str) -> Resul
         "producer completed naturally"
     );
     assert_eq!(f.ok(&["show", "1"])?["attempts"][0]["state"], "paused");
-    if variable == "KTASK_SCRATCH_BYTES" {
-        assert!(peak.0 > 65536 && peak.0 < 2 * 1024 * 1024, "peak={peak:?}");
-    } else {
-        assert!(peak.1 > 50 && peak.1 < 500, "peak={peak:?}");
-    }
+    // The guardian measures the stopped producer before deleting scratch. Polling the
+    // directory from the test could miss the overflowing sample entirely.
+    let rows = breaches(&f)?;
+    assert_eq!(rows.len(), 1, "{rows:?}");
+    let (name, configured, measured, ..) = &rows[0];
+    assert_eq!((name.as_str(), *configured), (limit_name, limit));
+    assert!(*measured > limit && *measured < fixture_ceiling, "{rows:?}");
     f.guardian_finished()?;
     f.no_scratch()?;
     Ok(())
@@ -3311,12 +3285,24 @@ fn continuing_scratch_pressure(mode: &str, variable: &str, limit: &str) -> Resul
 
 #[test]
 fn continuing_byte_producer_is_stopped_before_exit_with_measured_peak() -> Result {
-    continuing_scratch_pressure("scratch-continuing-bytes", "KTASK_SCRATCH_BYTES", "65536")
+    continuing_scratch_pressure(
+        "scratch-continuing-bytes",
+        "KTASK_SCRATCH_BYTES",
+        "scratch_bytes",
+        65_536,
+        2 * 1024 * 1024,
+    )
 }
 
 #[test]
 fn closed_pipe_nested_entry_producer_is_stopped_before_exit_with_measured_peak() -> Result {
-    continuing_scratch_pressure("scratch-closed-pipe-entries", "KTASK_SCRATCH_ENTRIES", "50")
+    continuing_scratch_pressure(
+        "scratch-closed-pipe-entries",
+        "KTASK_SCRATCH_ENTRIES",
+        "scratch_entries",
+        50,
+        500,
+    )
 }
 
 #[test]
@@ -6870,6 +6856,21 @@ impl Fixture {
     fn process(&self) -> Command {
         self.process_in(&self.root)
     }
+    // These fixtures emit only small CLI reports. Bound the wait in case a regression
+    // leaves the guardian watching a command that is deliberately blocked.
+    fn bounded_output(&self, command: &mut Command, what: &str) -> Result<std::process::Output> {
+        let mut child = command
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()?;
+        if let Err(error) = support::eventually(what, || Ok(child.try_wait()?)) {
+            let _ = child.kill();
+            child.wait()?;
+            self.guardian_finished()?;
+            return Err(error);
+        }
+        Ok(child.wait_with_output()?)
+    }
     /// The same ktask instance (state, cache, config) used from another project.
     fn process_in(&self, project: &Path) -> Command {
         self.process_for(BIN, project)
@@ -7167,8 +7168,10 @@ case '{mode}' in
   if [ "$model" = execution ]; then head -c 2097152 /dev/zero > "$TMPDIR/flood.bin"; sleep 2; fi;;
  scratch-continuing-bytes)
   if [ "$model" = execution ]; then
-   printf '%s' "$TMPDIR" > "$HOME/scratch-observed"
-   i=0; while [ "$i" -lt 2000 ]; do head -c 16384 /dev/zero >> "$TMPDIR/flood.bin"; i=$((i + 1)); sleep 0.01; done
+   # Bound the fixture's allocation independently of how often the guardian is scheduled.
+   # Keep the producer alive after its last write so this still requires a live quota scan.
+   i=0; while [ "$i" -lt 64 ]; do head -c 16384 /dev/zero >> "$TMPDIR/flood.bin"; i=$((i + 1)); sleep 0.01; done
+   sleep 30
    touch "$HOME/scratch-natural-completion"
   fi;;
  scratch-blocked-supervisor)
@@ -7186,9 +7189,9 @@ case '{mode}' in
   fi;;
  scratch-closed-pipe-entries)
   if [ "$model" = execution ]; then
-   printf '%s' "$TMPDIR" > "$HOME/scratch-observed"
    exec >/dev/null 2>&1
-   i=0; while [ "$i" -lt 2000 ]; do mkdir -p "$TMPDIR/deep/$i"; : > "$TMPDIR/deep/$i/empty"; i=$((i + 1)); sleep 0.01; done
+   i=0; while [ "$i" -lt 128 ]; do mkdir -p "$TMPDIR/deep/$i"; : > "$TMPDIR/deep/$i/empty"; i=$((i + 1)); sleep 0.01; done
+   sleep 30
    touch "$HOME/scratch-natural-completion"
   fi;;
  artifact-fifo)
@@ -13381,6 +13384,7 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
 
 #[test]
 fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() -> Result {
+    const LIMIT_MS: i64 = 400;
     for changed in [true, false] {
         let f = Fixture::new()?;
         f.provider("check-timeout")?;
@@ -13392,22 +13396,31 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
             fs::write(f.scratch.path().join("repair-timeout-source"), "")?;
         }
         f.add("Repair a stuck verification")?;
+        let command = format!(
+            "test -f check-ready.txt || {{ echo 'Waiting for setup'; {ADVANCE_CHECK_CLOCK}; }}"
+        );
         f.ok(&[
             "check-set",
             "build",
             "--command",
-            "test -f check-ready.txt || { echo 'Waiting for setup'; sleep 30; }",
+            &command,
             "--timeout-ms",
-            "400",
+            &LIMIT_MS.to_string(),
         ])?;
-        let run = f.process().args(["run", "--one"]).output()?;
+        let run = f.bounded_output(
+            f.process()
+                .env("KTASK_TEST_CHECK_CLOCK", "1")
+                .args(["run", "--one"]),
+            "check timeout and repair finish",
+        )?;
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
-        let checks: i64 = f.db()?.connection().query_row(
-            "SELECT count(*) FROM attempt_steps WHERE role='check'",
-            [],
-            |r| r.get(0),
-        )?;
+        let db = f.db()?;
+        let checks: Vec<(String, i64)> = db
+            .connection()
+            .prepare("SELECT state, timeout_ms FROM attempt_steps WHERE role='check' ORDER BY id")?
+            .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+            .collect::<rusqlite::Result<_>>()?;
         if changed {
             assert!(
                 run.status.success(),
@@ -13415,11 +13428,14 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
                 String::from_utf8_lossy(&run.stderr)
             );
             assert_eq!(task["status"], "succeeded");
-            assert_eq!(checks, 2);
+            assert_eq!(
+                checks,
+                [("failed".into(), LIMIT_MS), ("succeeded".into(), LIMIT_MS)]
+            );
         } else {
             assert_eq!(run.status.code(), Some(4), "{task}");
             assert_eq!(task["attempts"][0]["failure_category"], "check_timeout");
-            assert_eq!(checks, 1);
+            assert_eq!(checks, [("failed".into(), LIMIT_MS)]);
         }
         let why = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
         assert!(why.contains("Supply check-ready.txt"));
@@ -13427,6 +13443,10 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
     }
     Ok(())
 }
+
+// The guardian's fixture clock stays at zero until the command signals readiness
+// in its own scratch. After signaling, the command stays live until the guardian stops it.
+const ADVANCE_CHECK_CLOCK: &str = r#": > "$TMPDIR/check-clock-ready"; exec sleep infinity"#;
 
 #[test]
 fn check_timeout_cannot_extend_twice_or_extend_the_task_deadline() -> Result {
@@ -13541,9 +13561,8 @@ fn a_check_that_finished_in_time_passes_however_long_ktask_takes_to_record_it() 
 fn a_guardian_times_its_command_from_the_commands_own_start() -> Result {
     let f = Fixture::new()?;
     let worker_lock = f.root.join(".git/ktask-worker.lock");
-    for (command, limit_ms, timed_out) in [("true", 2000, false), ("sleep 30", 200, true)] {
-        // A status check's shared lock keeps the guardian from starting for longer than
-        // either limit.
+    for (command, limit_ms, timed_out) in [("exit 0", 3000, false), ("exec sleep 30", 200, true)] {
+        // A status check's shared lock delays command launch after the guardian has started.
         let status_check = fs::File::create(&worker_lock)?;
         status_check.lock_shared()?;
         let spec = serde_json::json!({
@@ -13557,26 +13576,42 @@ fn a_guardian_times_its_command_from_the_commands_own_start() -> Result {
             "worker_lock": worker_lock,
             "callback": null,
         });
-        let mut child = f
-            .process()
-            .arg("__worker")
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .spawn()?;
-        let input = child.stdin.as_mut().ok_or("guardian stdin")?;
+        let mut child = Running(
+            f.process()
+                .arg("__worker")
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .spawn()?,
+        );
+        let input = child.0.stdin.as_mut().ok_or("guardian stdin")?;
         serde_json::to_writer(&mut *input, &spec)?;
         std::io::Write::write_all(input, b"\n")?;
-        thread::sleep(Duration::from_millis(2500));
+        let fds = format!("/proc/{}/fd", child.0.id());
+        support::eventually("guardian opened the held worker lease", || {
+            let opened = fs::read_dir(&fds)?
+                .filter_map(|fd| fd.ok())
+                .any(|fd| fs::read_link(fd.path()).is_ok_and(|path| path == worker_lock));
+            Ok(opened.then_some(()))
+        })?;
+        thread::sleep(Duration::from_millis(limit_ms + 100));
         status_check.unlock()?;
+        let status = support::eventually("guardian finishes the timed command", || {
+            Ok(child.0.try_wait()?)
+        })?;
         // Its stdin stays open while it runs: closing it would stop the command.
         let mut reply = String::new();
         std::io::BufRead::read_line(
-            &mut std::io::BufReader::new(child.stdout.take().ok_or("guardian stdout")?),
+            &mut std::io::BufReader::new(child.0.stdout.take().ok_or("guardian stdout")?),
             &mut reply,
         )?;
-        assert!(child.wait()?.success());
+        assert!(status.success(), "{command}: {status}");
         let reply: Value = serde_json::from_str(&reply)?;
         assert_eq!(reply["Exit"]["timed_out"], timed_out, "{command}: {reply}");
+        assert_eq!(
+            reply["Exit"]["code"],
+            if timed_out { 130 } else { 0 },
+            "{reply}"
+        );
     }
     f.guardian_finished()?;
     Ok(())
@@ -13590,19 +13625,25 @@ fn check_timeout_resume_archives_retained_output_before_any_check_rerun() -> Res
         "action": "escalate", "reason": "The retained log shows the suite waiting indefinitely."
     }))?;
     f.add("Recover original timed-out check evidence")?;
+    // Emit the entire transcript using a shell builtin before blocking.
+    let payload = "x".repeat(512);
+    let command =
+        format!("printf '%s\\n' 'original check transcript' '{payload}'; {ADVANCE_CHECK_CLOCK}");
     f.ok(&[
         "check-set",
         "build",
         "--command",
-        "echo 'original check transcript'; head -c 512 /dev/zero | tr '\\000' x; sleep 30",
+        &command,
         "--timeout-ms",
         "400",
     ])?;
-    let run = f
-        .process()
-        .env("KTASK_ARTIFACT_FILE_BYTES", "128")
-        .args(["run", "--one"])
-        .output()?;
+    let run = f.bounded_output(
+        f.process()
+            .env("KTASK_TEST_CHECK_CLOCK", "1")
+            .env("KTASK_ARTIFACT_FILE_BYTES", "128")
+            .args(["run", "--one"]),
+        "timed-out check retains its transcript",
+    )?;
     assert!(run.status.success(), "{run:?}");
     assert!(
         String::from_utf8_lossy(&run.stdout).contains("transcript evidence incomplete"),
@@ -13627,7 +13668,7 @@ fn check_timeout_resume_archives_retained_output_before_any_check_rerun() -> Res
     );
     let log = fs::read_to_string(f.scratch.path().join("timeout-judge-transcript"))?;
     assert!(log.contains("original check transcript"));
-    assert!(log.contains(&"x".repeat(512)));
+    assert!(log.contains(&payload));
     f.no_scratch()?;
     Ok(())
 }

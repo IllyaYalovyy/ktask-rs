@@ -2,6 +2,7 @@
 //! stops the entire child process group before releasing its workspace/scratch leases.
 use super::evidence::{ArtifactTarget, archive_artifacts};
 use crate::{
+    instance::Instance,
     resource::{Breach, Limit},
     runner::callback::{Capability, Server},
     scratch::Scratch,
@@ -38,8 +39,8 @@ pub struct Invocation {
     pub unset_env: Vec<String>,
     #[serde(default)]
     pub scratch_limits: Option<(u64, u64)>,
-    /// How long the command itself may run. The guardian times it from its start to its
-    /// exit, so the guardian's own start-up and cleanup are never charged to it.
+    /// How long the command may run after the guardian successfully spawns it.
+    /// Guardian setup and post-exit cleanup are outside this budget.
     #[serde(default)]
     pub time_limit_ms: Option<u64>,
     pub cwd: PathBuf,
@@ -444,7 +445,33 @@ fn android_runtime_error(root: Option<&std::path::Path>) -> io::Result<Option<St
     Ok(crate::resource::scratch_exceeded(root, bytes, entries)?
         .then(|| format!("Resource limit: isolated Android runtime exceeded {bytes} bytes or {entries} entries; emulator and adb descendants stopped")))
 }
-pub fn worker() -> Result<WorkerResult> {
+enum CheckClock {
+    Monotonic(Instant),
+    /// Integration fixtures advance time only after the check has written its output.
+    Fixture(PathBuf),
+}
+
+impl CheckClock {
+    fn start(instance: Instance, scratch: &std::path::Path) -> Self {
+        if instance == Instance::Development
+            && std::env::var("KTASK_TEST_CHECK_CLOCK").is_ok_and(|value| value == "1")
+        {
+            Self::Fixture(scratch.join("check-clock-ready"))
+        } else {
+            Self::Monotonic(Instant::now())
+        }
+    }
+
+    fn elapsed(&self) -> Duration {
+        match self {
+            Self::Monotonic(started) => started.elapsed(),
+            Self::Fixture(ready) if ready.is_file() => Duration::MAX,
+            Self::Fixture(_) => Duration::ZERO,
+        }
+    }
+}
+
+pub fn worker(instance: Instance) -> Result<WorkerResult> {
     nix::sys::prctl::set_child_subreaper(true).map_err(io::Error::other)?;
     let stop = stopped()?;
     let stdin = io::stdin();
@@ -540,9 +567,12 @@ pub fn worker() -> Result<WorkerResult> {
         command.arg("--output-schema").arg(path);
     }
     let mut child = Group(command.spawn()?);
-    let deadline = spec
-        .time_limit_ms
-        .and_then(|limit| Instant::now().checked_add(Duration::from_millis(limit)));
+    let timer = spec.time_limit_ms.map(|limit| {
+        (
+            CheckClock::start(instance, scratch.path()),
+            Duration::from_millis(limit),
+        )
+    });
     let mut timed_out = false;
     let mut child_input = child.0.stdin.take().expect("piped stdin");
     let android_runtime_root = spec
@@ -607,7 +637,11 @@ pub fn worker() -> Result<WorkerResult> {
             child.stop()?;
         }
         // After the exit check: a command that has already ended was in time.
-        if code.is_none() && deadline.is_some_and(|deadline| Instant::now() >= deadline) {
+        if code.is_none()
+            && timer
+                .as_ref()
+                .is_some_and(|(clock, limit)| clock.elapsed() >= *limit)
+        {
             timed_out = true;
             child.stop()?;
             code = Some(130);
