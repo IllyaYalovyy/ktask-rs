@@ -35,10 +35,7 @@ pub(super) fn run(
     checks: &[Check],
     opening: Opening,
 ) -> Result<Outcome> {
-    let mut progress = match service.progress(run)? {
-        Some(saved) => saved,
-        None => opening_progress(service, run, ctx, opening)?,
-    };
+    let mut progress = progress_or_opening(service, run, ctx, opening)?;
     service.save_progress(run, &progress)?;
     loop {
         // A storage limit that stopped its producer is recorded, then diagnosed at the top
@@ -47,6 +44,18 @@ pub(super) fn run(
             Err(Error::Breach(breach)) => service.record_breach(run, &breach)?,
             result => return result,
         }
+    }
+}
+
+pub(super) fn progress_or_opening(
+    service: &mut Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    opening: Opening,
+) -> Result<Progress> {
+    match service.progress(run)? {
+        Some(saved) => Ok(saved),
+        None => opening_progress(service, run, ctx, opening),
     }
 }
 
@@ -126,7 +135,7 @@ fn phases(
             .ok_or_else(|| Error::Conflict("Current task disappeared during execution".into()))?
             .attempts_used;
         let outcome = match progress.phase {
-            Phase::Fix if run.definition.attempt_limit.is_some_and(|limit| attempts_used >= limit) => Outcome::Failed("protocol", "Coding attempt limit exhausted after the read-only failure judge; work and evidence retained. c Models raises the limit; r Retry restarts it.".into()),
+            Phase::Fix if run.definition.attempt_limit.is_some_and(|limit| attempts_used >= limit) => Outcome::FinalFailure("protocol", "Coding attempt limit exhausted after the read-only failure judge; work and evidence retained. c Models raises the limit; r Retry restarts it.".into()),
             Phase::Implement | Phase::Fix => ai(
                 service,
                 run,
@@ -203,6 +212,9 @@ fn phases(
                     progress.evidence,
                 ),
             )?,
+            Phase::FinalJudge => {
+                return Ok(Outcome::NeedsFinalJudgment(progress.evidence.clone()));
+            }
             Phase::Complete => {
                 let minor = progress.evidence.matches("\nMinor: ").count();
                 let gates = if run.runs_checks() {
@@ -298,7 +310,7 @@ fn phases(
                         .push_str(&format!("\nvalidation: {report}"));
                     progress.phase = Phase::Complete;
                 }
-                Phase::Baseline | Phase::Replanned | Phase::Complete => {
+                Phase::Baseline | Phase::Replanned | Phase::FinalJudge | Phase::Complete => {
                     unreachable!("phase checked above")
                 }
             },
@@ -318,14 +330,15 @@ fn phases(
                             Phase::Complete
                         };
                     } else if progress.phase == Phase::Decide {
-                        return Ok(unresolved(&report));
+                        progress.evidence = unresolved(&report);
+                        progress.phase = Phase::FinalJudge;
                     } else if matches!(progress.phase, Phase::Review | Phase::Validate) {
                         progress
                             .evidence
                             .push_str(&format!("\nLatest critical findings:\n{report}"));
                         progress.phase = Phase::Decide;
                     } else {
-                        return Ok(unresolved(&report));
+                        return Ok(Outcome::FinalFailure("review", unresolved(&report)));
                     }
                 } else {
                     request_fixes(service, run, progress, &report)?;
@@ -379,7 +392,7 @@ fn refresh_verified_proof(
 ) -> Result<()> {
     if !matches!(
         progress.phase,
-        Phase::Review | Phase::Validate | Phase::Decide | Phase::Complete
+        Phase::Review | Phase::Validate | Phase::Decide | Phase::FinalJudge | Phase::Complete
     ) {
         return Ok(());
     }
@@ -496,7 +509,7 @@ pub(super) fn fix_checks(
     )
 }
 
-pub(super) fn unresolved(report: &str) -> Outcome {
+fn unresolved(report: &str) -> String {
     let readable = serde_json::from_str::<serde_json::Value>(report)
         .ok()
         .map(|value| {
@@ -526,11 +539,8 @@ pub(super) fn unresolved(report: &str) -> Outcome {
             text
         })
         .unwrap_or_else(|| report.to_owned());
-    Outcome::Failed(
-        "review",
-        format!(
-            "Critical findings remain after {REPAIR_ROUNDS} repair rounds. Work and evidence are preserved; no additional repair worker will start automatically. Inspect the findings, change the task or its models if needed, then retry.\n{readable}"
-        ),
+    format!(
+        "Critical findings remain after {REPAIR_ROUNDS} repair rounds. Work and evidence are preserved; no additional repair worker will start automatically. Inspect the findings, change the task or its models if needed, then retry.\n{readable}"
     )
 }
 

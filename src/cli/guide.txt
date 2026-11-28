@@ -90,9 +90,10 @@ TYPICAL SESSION
   ktask project-delete ID --confirm NAME   # DANGER: permanent; the folder is not touched
   ktask --json stop 12                 # back to Pending; changes stashed; run starts afresh
   ktask --json done 12 --reason '...'  # the owner's verdict; the task goes to History
-  Queue mode keeps its run intent after the terminal closes. An instance observer can
-  restart a lost runner and seek a second assessment if remediation stalls. Inspect its
-  decisions with events or show. Pause or Stop withdraws intent, including during waits.
+  Queue mode keeps its run intent after the terminal closes. The supervisor owns live
+  remediation. The instance observer resumes a lost runner or requests a second opinion
+  after an unresolved failure is handed off. The execution worker applies an approved
+  repair. Inspect decisions with events or show. Pause or Stop withdraws run intent.
   Foreground run (no --background) blocks until the queue is done or something needs
   the owner, then prints why it stopped. A detached runner logs to
   <state>/runner-<project id>.log (see --paths).

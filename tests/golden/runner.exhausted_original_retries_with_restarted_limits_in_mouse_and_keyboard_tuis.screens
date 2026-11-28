@@ -30,9 +30,9 @@
 │  rounds. Work and evidence are preserved;… ││Review · fixes requested · codex/review verdict:    │
 │• Workflow · Critical findings need a       ││Review findings to address                          │
 │  decision · repair round 10/10             ││Critical: result.txt:1: missing boundary handling   │
-│• Workflow · Review · repair round 10/10    ││produces incorrect results; implement the boundary  │
-│• Workflow · Check · repair round 10/10     ││case                                                │
-│  Why: The check failed on a missing file   ││                                                    │
+│• Workflow · Critical findings need a       ││produces incorrect results; implement the boundary  │
+│  decision · repair round 10/10             ││case                                                │
+│• Workflow · Review · repair round 10/10    ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
 [Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]

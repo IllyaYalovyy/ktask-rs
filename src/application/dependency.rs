@@ -478,6 +478,19 @@ impl Service {
         supervisor: &Path,
         paths: &Paths,
     ) -> Result<bool> {
+        Ok(self
+            .authorize_dependencies_for_run(target, scratch_root, supervisor, paths)?
+            .is_some())
+    }
+
+    /// Return the exact version whose prerequisites passed admission.
+    pub(crate) fn authorize_dependencies_for_run(
+        &mut self,
+        target: VersionedTask,
+        scratch_root: &Path,
+        supervisor: &Path,
+        paths: &Paths,
+    ) -> Result<Option<VersionedTask>> {
         let current = self
             .current_task()?
             .ok_or_else(|| Error::Conflict("Queue is empty".into()))?;
@@ -491,7 +504,7 @@ impl Service {
                 .iter()
                 .any(|d| d.probe_ready() && d.state == "waiting")
         {
-            return Ok(false);
+            return Ok(None);
         }
         require(
             matches!(
@@ -507,7 +520,7 @@ impl Service {
         self.ensure_requirement_bindings(target.id, scratch_root, supervisor, paths)?;
         if let Some((name, id)) = self.unready_bound_tool()? {
             self.wait_for_registered_tool(target,&name,&format!("Bound tool {name} generation #{id} is missing or changed; refresh or rebind it, then Recheck"))?;
-            return Ok(false);
+            return Ok(None);
         }
         if self
             .tools()?
@@ -521,11 +534,11 @@ impl Service {
                     "android-sdk",
                     &format!("Android runtime unavailable: {error}; repair setup, then Recheck"),
                 )?;
-                return Ok(false);
+                return Ok(None);
             }
         }
         if dependencies.is_empty() {
-            return Ok(true);
+            return Ok(Some(target));
         }
         self.probe_dependencies(
             target,
@@ -563,6 +576,18 @@ impl Service {
         supervisor: &Path,
         paths: &Paths,
     ) -> Result<bool> {
+        Ok(self
+            .recheck_dependency_version(target, scratch_root, supervisor, paths)?
+            .is_some())
+    }
+
+    pub(super) fn recheck_dependency_version(
+        &mut self,
+        target: VersionedTask,
+        scratch_root: &Path,
+        supervisor: &Path,
+        paths: &Paths,
+    ) -> Result<Option<VersionedTask>> {
         let current = self
             .current_task()?
             .ok_or_else(|| Error::Conflict("Queue is empty".into()))?;
@@ -600,13 +625,14 @@ impl Service {
         supervisor: &Path,
         paths: &Paths,
         purpose: ProbePurpose,
-    ) -> Result<bool> {
+    ) -> Result<Option<VersionedTask>> {
         let dependencies = self.dependencies(target.id)?;
         let scratch = crate::scratch::Scratch::new(scratch_root)?;
         let project = self.project_root()?;
         let resolved = self.resolve_tools(paths);
         let worker_network = self.agent_network()?;
         let mut all_pass = true;
+        let mut changed = purpose == ProbePurpose::ExplicitRecheck;
         let mut results = Vec::new();
         let mut unmet = Vec::new();
         for dependency in dependencies.into_iter().filter(Dependency::probe_ready) {
@@ -656,14 +682,17 @@ impl Service {
             );
             let result: String = result.chars().take(1024).collect();
             let passed = result.starts_with("OK:");
+            let state = if passed { "satisfied" } else { "waiting" };
             all_pass &= passed;
+            // A fresh observation of the same state does not authorize another launch.
+            changed |= dependency.state != state;
             if !passed {
                 unmet.push(format!(
                     "{} {}: {result}",
                     dependency.requirement.kind, dependency.requirement.item
                 ));
             }
-            results.push((dependency.id, result, passed));
+            results.push((dependency.id, result, state));
         }
         let unmet_report: String = format!(
             "Prerequisite probe did not pass: {}. Fix it externally, then Recheck",
@@ -677,30 +706,38 @@ impl Service {
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         let now = now_ms();
-        require(tx.execute("UPDATE tasks SET row_version=row_version+1,updated_at_ms=?3 WHERE id=?1 AND row_version=?2",params![target.id,target.version,now])? == 1,"Current task changed during recheck")?;
-        for (id, result, passed) in results {
+        let version = tx
+            .query_row(
+                "UPDATE tasks SET row_version=row_version+?3,
+                updated_at_ms=CASE WHEN ?3 THEN ?4 ELSE updated_at_ms END
+             WHERE id=?1 AND row_version=?2
+             RETURNING row_version",
+                params![target.id, target.version, changed, now],
+                |row| row.get(0),
+            )
+            .optional()?
+            .ok_or_else(|| Error::Conflict("Current task changed during recheck".into()))?;
+        for (id, result, state) in results {
             tx.execute(
                 "UPDATE task_requirements SET state=?2,observed=?3,checked_at_ms=?4 WHERE id=?1",
-                params![
-                    id,
-                    if passed { "satisfied" } else { "waiting" },
-                    result,
-                    now
-                ],
+                params![id, state, result, now],
             )?;
         }
         if all_pass && purpose == ProbePurpose::ExplicitRecheck {
             tx.execute("UPDATE attempts SET state='paused',wait_reason=NULL,waiting_since_ms=NULL,report='Dependencies verified; Resume continues this attempt' WHERE task_id=?1 AND state='waiting' AND wait_reason='dependency'",[target.id])?;
         } else {
             if !all_pass {
-                tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL WHERE task_id=?1 AND (state='paused' OR (state='waiting' AND wait_reason<>'dependency'))",params![target.id,now])?;
+                tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL,observer_handoff='retained',observer_blocker=NULL WHERE task_id=?1 AND (state='paused' OR (state='waiting' AND wait_reason<>'dependency'))",params![target.id,now])?;
                 // The latest probe replaces the earlier claim, which may no longer be true.
                 tx.execute("UPDATE attempts SET report=?2 WHERE task_id=?1 AND state='waiting' AND wait_reason='dependency'",params![target.id,unmet_report])?;
             }
         }
         tx.execute("INSERT INTO events(project_id,task_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,'dependency.rechecked',?4,?5)",params![self.project_id,target.id,now,if all_pass {"info"} else {"warning"},if all_pass {"All prerequisites verified; Run resumes the task"} else {unmet_report.as_str()}])?;
         tx.commit()?;
-        Ok(all_pass)
+        Ok(all_pass.then_some(VersionedTask {
+            id: target.id,
+            version,
+        }))
     }
 
     fn wait_for_registered_tool(
@@ -716,7 +753,7 @@ impl Service {
         let now = now_ms();
         require(tx.execute("UPDATE tasks SET row_version=row_version+1,updated_at_ms=?3 WHERE id=?1 AND row_version=?2",params![target.id,target.version,now])?==1,"Current task changed before tool wait")?;
         tx.execute("INSERT INTO task_requirements(project_id,task_id,kind,item,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,checked_at_ms,created_at_ms) VALUES (?1,?2,'registered_tool',?3,'project','baseline',?4,'system','ktask','waiting',?4,?5,?5) ON CONFLICT DO UPDATE SET state='waiting',observed=excluded.observed,checked_at_ms=excluded.checked_at_ms,reproduction=excluded.reproduction",params![self.project_id,target.id,name,reason,now])?;
-        tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL,report=?3 WHERE task_id=?1 AND (state='paused' OR (state='waiting' AND wait_reason IN ('rate_limit','provider_unavailable')))",params![target.id,now,reason])?;
+        tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL,report=?3,observer_handoff='retained',observer_blocker=NULL WHERE task_id=?1 AND (state='paused' OR (state='waiting' AND wait_reason IN ('rate_limit','provider_unavailable')))",params![target.id,now,reason])?;
         tx.execute("UPDATE execution_sessions SET state='waiting',reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')",params![self.project_id,reason,now])?;
         tx.execute("INSERT INTO events(project_id,task_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,'dependency.requested','warning',?4)",params![self.project_id,target.id,now,reason])?;
         tx.commit()?;
@@ -799,7 +836,7 @@ pub(super) fn settle_dependency_wait(
         confirmed_dependency_reason(tx, attempt)?.is_some(),
         "Confirmed dependency disappeared before settlement",
     )?;
-    require(tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL,report=?3 WHERE id=?1 AND state='running'",params![attempt,now,reason])? == 1,"Attempt changed before dependency wait")?;
+    require(tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL,report=?3,observer_handoff='retained',observer_blocker=NULL WHERE id=?1 AND state='running'",params![attempt,now,reason])? == 1,"Attempt changed before dependency wait")?;
     // A baseline failure provisionally opened round one before the worker could identify
     // an undeclared tool. A wait settles that discovery, not a completed code repair.
     let refunded = tx.execute(

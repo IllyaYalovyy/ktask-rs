@@ -1181,6 +1181,113 @@ fn satisfied_requirements_allow_failed_rate_wait_and_answered_question_continuat
 }
 
 #[test]
+fn declaration_after_a_successful_probe_invalidates_only_that_launch() -> Result {
+    use rusqlite::trace::{TraceEvent, TraceEventCodes};
+    use std::cell::RefCell;
+
+    #[derive(Default)]
+    struct Race {
+        probe_recorded: bool,
+        declaration: Option<Command>,
+        outcome: Option<std::io::Result<std::process::Output>>,
+    }
+    thread_local! { static RACE: RefCell<Race> = RefCell::new(Race::default()); }
+
+    fn trace(event: TraceEvent<'_>) {
+        let TraceEvent::Stmt(statement, _) = event else {
+            return;
+        };
+        let sql = statement.sql();
+        RACE.with_borrow_mut(|race| {
+            if sql.contains("'dependency.rechecked'") {
+                race.probe_recorded = true;
+            } else if race.probe_recorded
+                && sql.starts_with("SELECT id FROM current_tasks")
+                && let Some(mut declaration) = race.declaration.take()
+            {
+                // This statement starts after the probe committed and before its
+                // task reload, so the owner can commit through a separate process.
+                race.outcome = Some(declaration.output());
+            }
+        });
+    }
+
+    let f = Fixture::new()?;
+    f.add("Respect requirements declared during startup")?;
+    let declaration = |item: &str| {
+        let mut command = f.process();
+        command.args([
+            "require",
+            "1",
+            "--kind",
+            "executable",
+            "--item",
+            item,
+            "--version",
+            "1.2.3",
+            "--scope",
+            "project",
+            "--stage",
+            "baseline",
+            "--reproduction",
+            "Verify the local tool",
+        ]);
+        command
+    };
+    let root = f.scratch.path();
+    let first = root.join("bin/first-prerequisite");
+    support::write_executable(&first, b"#!/bin/sh\necho 'first-prerequisite 1.2.3'\n")?;
+    assert!(
+        declaration(first.to_str().unwrap())
+            .output()?
+            .status
+            .success()
+    );
+    RACE.with_borrow_mut(|race| race.declaration = Some(declaration("late-prerequisite")));
+    let db = f.db()?;
+    db.connection()
+        .trace_v2(TraceEventCodes::SQLITE_TRACE_STMT, Some(trace));
+    let mut service = Service::find(db, &f.root)?.ok_or("project")?;
+    let paths = Paths {
+        config: root.join("config/ktask-dev"),
+        state: root.join("state/ktask-dev"),
+        cache: root.join("cache/ktask-dev"),
+        data: root.join(".local/share/ktask-dev"),
+        runtime: root.join("runtime/ktask-dev"),
+        executable: BIN.into(),
+    };
+    let outcome = ktask_rs_mk3::runner::run(&mut service, &paths, &Default::default());
+    let declared = RACE
+        .with_borrow_mut(|race| race.outcome.take())
+        .ok_or("late declaration did not run")??;
+    assert!(
+        declared.status.success(),
+        "{}",
+        String::from_utf8_lossy(&declared.stderr)
+    );
+    assert!(
+        outcome
+            .unwrap_err()
+            .to_string()
+            .contains("Current task changed during prerequisite admission")
+    );
+    let stopped = f.ok(&["current"])?;
+    assert!(stopped["attempts"].as_array().unwrap().is_empty());
+    assert_eq!(stopped["dependencies"][0]["state"], "satisfied");
+    assert_eq!(stopped["dependencies"][1]["state"], "unverified");
+    assert!(!f.scratch.path().join("provider-invocations").exists());
+
+    support::write_executable(
+        &root.join("bin/late-prerequisite"),
+        b"#!/bin/sh\necho 'late-prerequisite 1.2.3'\n",
+    )?;
+    f.ok(&["run", "--one"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn launch_rechecks_a_previously_satisfied_path_before_the_first_attempt() -> Result {
     let f = Fixture::new()?;
     f.add("Use a declared local tool")?;
@@ -2488,6 +2595,108 @@ fn hold_fixture_observer(f: &Fixture) -> Result<std::fs::File> {
     Ok(lease)
 }
 
+fn terminal_with_capacity_wait(mouse: bool) -> Result<(Fixture, Terminal, String)> {
+    let f = launch_capacity_fixture()?;
+    support::write_executable(
+        &f.scratch.path().join("bin/git"),
+        r#"#!/bin/sh
+wait_for() {
+  count=0
+  while [ ! -f "$HOME/$1" ] && [ "$count" -lt 3000 ]; do
+    count=$((count+1))
+    sleep .02
+  done
+  test -f "$HOME/$1"
+}
+caller=$(tr '\000' ' ' </proc/$PPID/cmdline)
+case "$caller" in
+  *' --observed-launch '*)
+    if [ "$3 $4 $5" = 'config --get user.name' ] && [ ! -f "$HOME/observer-startup-held" ]; then
+      touch "$HOME/observer-startup-held"
+      wait_for release-observer-startup || exit 1
+      test ! -f "$HOME/fail-observer-startup" || exit 1
+    fi
+    ;;
+  *'ktask-dev ')
+    if [ "$3 $4" = 'rev-parse --show-toplevel' ] && [ -f "$HOME/gate-terminal-run" ] && [ ! -f "$HOME/terminal-run-held" ]; then
+      touch "$HOME/terminal-run-held"
+      wait_for release-terminal-run || exit 1
+    fi
+    ;;
+esac
+exec /usr/bin/git "$@"
+"#,
+    )?;
+    support::write_executable(
+        &f.scratch.path().join("bin/bwrap"),
+        r#"#!/bin/sh
+case "$(tr '\000' ' ' </proc/$PPID/cmdline)" in
+  *'ktask-dev ')
+    if [ "$1" = '--dev-bind' ] && [ -f "$HOME/gate-terminal-after-preflight" ] && [ ! -f "$HOME/terminal-run-held" ]; then
+      touch "$HOME/terminal-run-held"
+      count=0
+      while [ ! -f "$HOME/release-terminal-run" ] && [ "$count" -lt 3000 ]; do
+        count=$((count+1))
+        sleep .02
+      done
+      test -f "$HOME/release-terminal-run" || exit 1
+    fi
+    ;;
+esac
+exec /usr/bin/bwrap "$@"
+"#,
+    )?;
+    let (cols, rows) = if mouse { (120, 42) } else { (105, 32) };
+    let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+    terminal.screen("capacity task ready", |s| {
+        s.contains("Wait for shared capacity")
+    })?;
+    if mouse {
+        terminal.click("r Run queue")?;
+    } else {
+        terminal.send("r")?;
+    }
+    let waiting = terminal.screen("capacity wait visible", |s| {
+        s.contains("Storage capacity reserve reached")
+    })?;
+    Ok((f, terminal, waiting))
+}
+
+fn collide_with_observed_capacity_resume(
+    f: &Fixture,
+    terminal: &mut Terminal,
+    mouse: bool,
+    after_preflight: bool,
+) -> Result<String> {
+    let root = f.scratch.path();
+    let gate = if after_preflight {
+        "gate-terminal-after-preflight"
+    } else {
+        "gate-terminal-run"
+    };
+    fs::write(root.join(gate), "")?;
+    if mouse {
+        terminal.click("r Run queue")?;
+    } else {
+        terminal.send("r")?;
+    }
+    support::eventually("terminal enters Run before capacity improves", || {
+        Ok(root.join("terminal-run-held").exists().then_some(()))
+    })?;
+    f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
+    support::eventually(
+        "observer resumes under the workspace and runner leases",
+        || Ok(root.join("observer-startup-held").exists().then_some(())),
+    )?;
+    fs::write(root.join("release-terminal-run"), "")?;
+    let pending = terminal.screen("Run acknowledges the inflight queue continuation", |s| {
+        s.contains("Queue continuation pending")
+    })?;
+    assert!(!pending.contains("Supervisor started"), "{pending}");
+    assert!(!pending.contains("Workspace is already owned"), "{pending}");
+    Ok(pending)
+}
+
 #[test]
 fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse() -> Result {
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
@@ -2529,6 +2738,7 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
         let resumed = terminal.screen("capacity run resumed", |s| {
             s.contains("Session: Queue · complete · no queued work")
                 && s.contains("Queue complete.")
+                && s.contains("Supervisor started")
         })?;
         crate::support::record("CAPACITY RESUMED", mouse, &resumed);
         terminal.send("q")?;
@@ -2970,6 +3180,86 @@ fn queue_reports_the_owner_action_when_storage_is_full_after_the_previous_task()
         assert!(result["storage_pause"].is_null());
         assert!(f.ok(&["current"])?["storage_pause"].is_null());
         assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result {
+    for (mouse, pause) in [(false, false), (true, false), (false, true), (true, true)] {
+        let (f, mut terminal, _) = terminal_with_capacity_wait(mouse)?;
+        let pending = collide_with_observed_capacity_resume(&f, &mut terminal, mouse, mouse)?;
+        if !pause {
+            crate::support::record("QUEUE CONTINUATION PENDING", mouse, &pending);
+        }
+        let root = f.scratch.path();
+        if pause {
+            if mouse {
+                terminal.click("p Pause")?;
+            } else {
+                terminal.send("p")?;
+            }
+            terminal.screen("owner pauses the confirmed handoff without blocking", |s| {
+                s.contains("Pause requested") && !s.contains("Queue continuation pending")
+            })?;
+        } else {
+            fs::write(root.join("fail-observer-startup"), "")?;
+        }
+        fs::write(root.join("release-observer-startup"), "")?;
+        f.supervisor_stopped()?;
+        let stopped = terminal.screen("the handoff ended without starting a worker", |s| {
+            if pause {
+                s.contains("Paused; no later task started")
+            } else {
+                s.contains("Queue continuation ended before a supervisor started")
+            }
+        })?;
+        assert!(!stopped.contains("Supervisor started"), "{stopped}");
+        let step = if pause {
+            "OWNER PAUSED"
+        } else {
+            "STARTUP FAILED"
+        };
+        crate::support::record(step, mouse, &stopped);
+        assert!(
+            f.ok(&["show", "1"])?["attempts"]
+                .as_array()
+                .unwrap()
+                .is_empty()
+        );
+        if !pause {
+            if mouse {
+                terminal.click("r Run queue")?;
+            } else {
+                terminal.send("r")?;
+            }
+            let completed = terminal.screen("explicit retry starts the task", |s| {
+                s.contains("Queue complete.") && s.contains("Supervisor started")
+            })?;
+            crate::support::record("RETRY COMPLETED", mouse, &completed);
+        }
+        terminal.send("q")?;
+        terminal.finish()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn observer_completes_queue_when_terminal_run_joins_its_startup() -> Result {
+    for mouse in [false, true] {
+        let (f, mut terminal, _) = terminal_with_capacity_wait(mouse)?;
+        collide_with_observed_capacity_resume(&f, &mut terminal, mouse, mouse)?;
+        fs::write(f.scratch.path().join("release-observer-startup"), "")?;
+        let resumed = terminal.screen("joined queue run completed", |s| {
+            s.contains("Session: Queue · complete · no queued work")
+                && s.contains("Queue complete.") && s.contains("Supervisor started")
+        })?;
+        crate::support::record("JOINED QUEUE COMPLETED", mouse, &resumed);
+        terminal.send("q")?;
+        terminal.finish()?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         f.no_scratch()?;
     }
     Ok(())
@@ -5950,6 +6240,186 @@ fn observer_restores_background_queue_after_runner_crash() -> Result {
 }
 
 #[test]
+fn observer_rechecks_launch_prerequisites_without_commissioning_an_agent() -> Result {
+    let f = Fixture::new()?;
+    f.add("Continue when Git identity is restored")?;
+    f.git(&["config", "--unset", "user.name"])?;
+    let mut service = ktask_rs_mk3::application::Service::open(f.db()?, &f.root, None)?;
+    service.start_execution_session(true)?;
+    f.ok(&["show", "1"])?; // Reopen the instance once. The remaining observations use SQLite.
+    let db = f.db()?;
+    support::eventually(
+        "missing Git identity is waiting for a preflight recheck",
+        || {
+            let waiting: bool = db.connection().query_row(
+                "SELECT EXISTS(SELECT 1 FROM execution_sessions WHERE state='waiting'
+              AND reason LIKE '%user.name%' AND observer_retry_at_ms IS NOT NULL)",
+                [],
+                |r| r.get(0),
+            )?;
+            Ok(waiting.then_some(()))
+        },
+    )?;
+    assert!(!f.scratch.path().join("provider-invocations").exists());
+    assert_eq!(
+        db.connection()
+            .query_row("SELECT count(*) FROM attempts", [], |r| r.get::<_, i64>(0))?,
+        0
+    );
+    f.git(&["config", "user.name", "Fixture Owner"])?;
+    // Advance the saved deadline to exercise the real scheduled recheck without a one-minute wait.
+    db.connection()
+        .execute("UPDATE execution_sessions SET observer_retry_at_ms=0", [])?;
+    support::eventually(
+        "observer starts the first attempt after prerequisites recover",
+        || {
+            let complete: bool = db.connection().query_row(
+                "SELECT EXISTS(SELECT 1 FROM attempts WHERE task_id=1 AND state='succeeded')",
+                [],
+                |r| r.get(0),
+            )?;
+            Ok(complete.then_some(()))
+        },
+    )?;
+    assert_eq!(
+        db.connection().query_row(
+            "SELECT count(*) FROM events WHERE kind='observer.assessed'",
+            [],
+            |r| r.get::<_, i64>(0)
+        )?,
+        0
+    );
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
+        "execution\nreview\nvalidation\n"
+    );
+    f.supervisor_stopped()?;
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn observer_rechecks_a_git_operation_that_starts_after_reservation() -> Result {
+    let f = Fixture::new()?;
+    let branch = f.git(&["branch", "--show-current"])?;
+    f.git(&["switch", "-c", "owner-topic"])?;
+    fs::write(f.root.join("owner.txt"), "Owner work\n")?;
+    f.git(&["add", "owner.txt"])?;
+    f.git(&["commit", "-qm", "owner work"])?;
+    f.git(&["switch", branch.trim()])?;
+    support::write_executable(
+        &f.scratch.path().join("bin/git"),
+        r#"#!/bin/sh
+if [ "$3 $4 $5" = 'config --get user.email' ] && [ ! -f "$HOME/startup-merge-started" ]; then
+  case "$(tr '\000' ' ' </proc/$PPID/cmdline)" in
+    *' --observed-launch '*)
+      /usr/bin/git -C "$2" merge --no-ff --no-commit owner-topic || exit
+      touch "$HOME/startup-merge-started"
+      ;;
+  esac
+fi
+exec /usr/bin/git "$@"
+"#,
+    )?;
+    f.add("Run once the owner's Git operation is complete")?;
+    Service::open(f.db()?, &f.root, None)?.start_execution_session(true)?;
+    f.ok(&["show", "1"])?;
+    let db = f.db()?;
+    support::eventually("observed child settles before its first attempt", || {
+        let waiting: bool = db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM execution_sessions WHERE state='stopped'
+              AND reason LIKE '%A Git operation is already in progress%'
+              AND observer_retry_at_ms IS NOT NULL AND observer_claimed_at_ms IS NULL)",
+            [],
+            |r| r.get(0),
+        )?;
+        Ok(waiting.then_some(()))
+    })?;
+    assert!(f.root.join(".git/MERGE_HEAD").exists());
+    // Older releases consumed this version's reservation without a retry deadline.
+    db.connection().execute(
+        "UPDATE execution_sessions SET observer_retry_at_ms=NULL",
+        [],
+    )?;
+    support::eventually(
+        "observer rechecks a legacy blocked startup without a worker",
+        || {
+            let waiting: bool = db.connection().query_row(
+                "SELECT EXISTS(SELECT 1 FROM execution_sessions WHERE state='waiting'
+             AND reason LIKE 'Instance observer could not continue:%Git operation%'
+             AND observer_retry_at_ms IS NOT NULL AND observer_claimed_at_ms IS NULL)",
+                [],
+                |r| r.get(0),
+            )?;
+            Ok(waiting.then_some(()))
+        },
+    )?;
+    assert!(!f.scratch.path().join("provider-invocations").exists());
+    assert_eq!(
+        db.connection()
+            .query_row("SELECT count(*) FROM attempts", [], |r| r.get::<_, i64>(0))?,
+        0
+    );
+    f.git(&["merge", "--abort"])?;
+    db.connection()
+        .execute("UPDATE execution_sessions SET observer_retry_at_ms=0", [])?;
+    support::eventually("observer resumes after the owner aborts the merge", || {
+        let complete: bool = db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM attempts WHERE task_id=1 AND state='succeeded')",
+            [],
+            |r| r.get(0),
+        )?;
+        Ok(complete.then_some(()))
+    })?;
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
+        "execution\nreview\nvalidation\n"
+    );
+    f.supervisor_stopped()?;
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn observer_continues_a_consumed_startup_after_storage_capacity_is_raised() -> Result {
+    let (f, _state, proof) = young_evidence_fixture()?;
+    Service::open(f.db()?, &f.root, None)?.start_execution_session(true)?;
+    f.ok(&["show", "2"])?;
+    let db = f.db()?;
+    support::eventually("observer's first launch waits for capacity", || {
+        let blocked: bool = db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM execution_sessions WHERE state='waiting'
+             AND reason LIKE 'Storage capacity reserve reached:%'
+             AND observer_key IS NOT NULL AND observer_claimed_at_ms IS NULL)",
+            [],
+            |r| r.get(0),
+        )?;
+        Ok(blocked.then_some(()))
+    })?;
+    assert_eq!(
+        db.connection()
+            .query_row("SELECT count(*) FROM attempts WHERE task_id=2", [], |r| r
+                .get::<_, i64>(
+                0
+            ))?,
+        0
+    );
+    f.ok(&["retention", "30", "--max-bytes", "16777216"])?;
+    support::eventually("observer resumes after the launch reserve clears", || {
+        let complete: bool = db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM attempts WHERE task_id=2 AND state='succeeded')",
+            [],
+            |r| r.get(0),
+        )?;
+        Ok(complete.then_some(()))
+    })?;
+    assert!(proof.exists());
+    f.supervisor_stopped()?;
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn observer_recovers_after_remediator_escalates() -> Result {
     use nix::sys::signal::Signal;
     let f = Fixture::new()?;
@@ -5995,13 +6465,12 @@ fn observer_recovers_after_remediator_escalates() -> Result {
         "handoff must acknowledge the plan atomically"
     );
     f.scratch.signal_process(Signal::SIGKILL, |cmd| {
-        cmd.split_whitespace()
-            .any(|arg| arg == "--observed-generation")
+        cmd.split_whitespace().any(|arg| arg == "--observed-launch")
     })?;
     fs::remove_file(hold_repair)?;
     f.state("succeeded")?;
     let (decisions, message): (i64, String) = db.connection().query_row(
-        "SELECT count(*),coalesce(max(message),'') FROM events WHERE kind='observer.assessed'",
+        "SELECT count(*),coalesce(max(message),'') FROM events WHERE kind='observer.repair_approved'",
         [],
         |row| Ok((row.get(0)?, row.get(1)?)),
     )?;
@@ -6020,6 +6489,169 @@ fn observer_recovers_after_remediator_escalates() -> Result {
     f.supervisor_stopped()?;
     f.no_scratch()?;
     Ok(())
+}
+
+#[test]
+fn delivery_supervisor_and_observer_share_repair_history() -> Result {
+    for scenario in ["supervisor-first", "observer-first", "changed-tree"] {
+        let f = Fixture::new()?;
+        f.provider("shared-delivery-repair")?;
+        fs::write(f.scratch.path().join("shared-repair-scenario"), scenario)?;
+        f.add("Repair the project without bypassing the delivery hook")?;
+        f.observer_hook()?;
+        f.ok(&["run", "--queue", "--background"])?;
+        let db = f.db()?;
+        let assessment: String = support::eventually(
+            "observer assessment of the Git hook",
+            || {
+                Ok(db
+                .connection()
+                .query_row(
+                    "SELECT message FROM events WHERE kind IN ('observer.assessed','observer.repair_approved') ORDER BY id LIMIT 1",
+                    [],
+                    |row| row.get(0),
+                )
+                .optional()?)
+            },
+        )?;
+        let workers = f.scratch.path().join("shared-repair-workers");
+        if scenario == "changed-tree" {
+            f.state("succeeded")?;
+            assert_eq!(fs::read_to_string(&workers)?, "supervisor\nobserver\n");
+            assert_eq!(
+                f.git(&["show", "HEAD:repair-context.txt"])?,
+                "new evidence\n"
+            );
+            assert_eq!(f.git(&["status", "--porcelain"])?, "");
+        } else {
+            if scenario == "observer-first" {
+                support::eventually("supervisor reconsiders the observer's prior plan", || {
+                    Ok(f.scratch
+                        .path()
+                        .join("shared-repair-rejected")
+                        .exists()
+                        .then_some(()))
+                })?;
+            } else {
+                assert!(assessment.contains("remedy already tried"), "{assessment}");
+            }
+            f.state("paused")?;
+            f.supervisor_stopped()?;
+            let expected = if scenario == "observer-first" {
+                "observer\n"
+            } else {
+                "supervisor\n"
+            };
+            assert_eq!(fs::read_to_string(&workers)?, expected);
+            assert_eq!(f.git(&["rev-list", "--count", "HEAD"])?, "1\n");
+            assert_eq!(fs::read_to_string(f.root.join("result.txt"))?, "verified\n");
+            assert!(!f.root.join("observer-repaired").exists());
+        }
+        let authorized: i64 =
+            db.connection()
+                .query_row("SELECT count(*) FROM recovery_repairs", [], |row| {
+                    row.get(0)
+                })?;
+        assert_eq!(
+            authorized,
+            if scenario == "changed-tree" { 2 } else { 1 },
+            "{scenario}"
+        );
+        let round: i64 =
+            db.connection()
+                .query_row("SELECT repair_round FROM attempt_progress", [], |row| {
+                    row.get(0)
+                })?;
+        assert_eq!(round, authorized, "{scenario}");
+        assert!(f.root.join(".git/hooks/pre-commit").exists());
+        assert_eq!(
+            f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len(),
+            1
+        );
+        f.supervisor_stopped()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn delivery_recovery_uses_the_last_shared_round_only_once() -> Result {
+    let f = Fixture::new()?;
+    f.provider("shared-delivery-repair")?;
+    fs::write(
+        f.scratch.path().join("shared-repair-scenario"),
+        "round-limit",
+    )?;
+    f.add("Use the last recovery round on a required hook")?;
+    f.observer_hook()?;
+    f.ok(&["run", "--one"])?;
+    f.state("paused")?;
+    let db = f.db()?;
+    db.connection()
+        .execute("UPDATE attempt_progress SET repair_round=9", [])?;
+    fs::write(f.scratch.path().join("shared-repair-prepared"), "")?;
+    f.ok(&["run", "--queue", "--background"])?;
+    support::eventually("remediator sees all ten repair rounds consumed", || {
+        Ok(f.scratch
+            .path()
+            .join("shared-repair-limit-seen")
+            .exists()
+            .then_some(()))
+    })?;
+    f.state("paused")?;
+    f.supervisor_stopped()?;
+    let (round, authorized): (i64, i64) = db.connection().query_row(
+        "SELECT repair_round,(SELECT count(*) FROM recovery_repairs) FROM attempt_progress",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    assert_eq!((round, authorized), (10, 1));
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("shared-repair-workers"))?,
+        "supervisor\n"
+    );
+    assert!(!f.root.join("observer-repaired").exists());
+    f.no_scratch()
+}
+
+#[test]
+fn legacy_observer_approval_remains_a_tried_delivery_repair() -> Result {
+    let f = Fixture::new()?;
+    f.provider("shared-delivery-repair")?;
+    fs::write(
+        f.scratch.path().join("shared-repair-scenario"),
+        "legacy-observer",
+    )?;
+    f.add("Retain an old observer repair decision after upgrading")?;
+    f.observer_hook()?;
+    f.ok(&["run", "--one"])?;
+    f.state("paused")?;
+    let db = f.db()?;
+    db.connection().execute(
+        "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+         SELECT project_id,task_id,id,started_at_ms,'observer.assessed','info',?1 FROM attempts",
+        ["Instance observer approves an in-scope recovery: old decision\nConfirm the hook can see the required marker."],
+    )?;
+    fs::write(f.scratch.path().join("shared-repair-prepared"), "")?;
+    f.ok(&["run", "--queue", "--background"])?;
+    support::eventually("supervisor rejects the historical observer plan", || {
+        Ok(f.scratch
+            .path()
+            .join("shared-repair-rejected")
+            .exists()
+            .then_some(()))
+    })?;
+    support::eventually("observer rejects its historical plan", || {
+        Ok(db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM events WHERE kind='observer.assessed' AND message LIKE '%remedy already tried%')",
+            [],
+            |row| row.get::<_,bool>(0),
+        )?.then_some(()))
+    })?;
+    f.state("paused")?;
+    assert!(!f.scratch.path().join("shared-repair-workers").exists());
+    f.supervisor_stopped()?;
+    f.no_scratch()
 }
 
 #[test]
@@ -8004,6 +8636,38 @@ if [ '{mode}' = check-launch-failure ]; then
  printf '%s %s\n' "$$" "$PPID" >> "$HOME/launch-fixture-pids"
 fi
 prompt=$(cat)
+if [ '{mode}' = shared-delivery-repair ]; then
+ scenario=$(cat "$HOME/shared-repair-scenario")
+ reply=
+ case "$prompt" in
+  *"You are the instance observer"*)
+   reply='{{\"action\":\"repair\",\"reason\":\"Observer suggests checking the marker\",\"plan\":\"Confirm  the hook can see the required marker.\"}}';;
+  *"Can the supervisor reasonably resolve this issue and resume?"*)
+   if printf '%s' "$prompt" | grep -q 'Rejected plan:'; then
+    touch "$HOME/shared-repair-rejected"
+   elif [ "$scenario" = legacy-observer ] && [ -f "$HOME/shared-repair-prepared" ]; then
+    reply='{{\"action\":\"repair\",\"reason\":\"Supervisor suggests checking the marker\",\"plan\":\"Confirm the hook can see the required marker.\"}}'
+   elif [ "$scenario" = round-limit ] && [ -f "$HOME/shared-repair-prepared" ]; then
+    if printf '%s' "$prompt" | grep -q 'Workspace repair available within the attempt budget: false'; then
+     touch "$HOME/shared-repair-limit-seen"
+    elif [ ! -f "$HOME/shared-repair-workers" ]; then
+     reply='{{\"action\":\"repair\",\"reason\":\"Supervisor suggests checking the marker\",\"plan\":\"Confirm the hook can see the required marker.\"}}'
+    elif ! grep -q second "$HOME/shared-repair-workers"; then
+     reply='{{\"action\":\"repair\",\"reason\":\"Supervisor suggests checking the marker\",\"plan\":\"Inspect where the hook reads the marker in this checkout.\"}}'
+    fi
+   elif [ "$scenario" = legacy-observer ] || [ "$scenario" = round-limit ]; then
+    :
+   elif {{ [ "$scenario" = observer-first ] && [ -f "$HOME/shared-repair-workers" ]; }} || {{ [ "$scenario" != observer-first ] && [ ! -f "$HOME/shared-repair-workers" ]; }}; then
+    reply='{{\"action\":\"repair\",\"reason\":\"Supervisor suggests checking the marker\",\"plan\":\"Confirm the hook can see the required marker.\"}}'
+   fi
+   [ -n "$reply" ] || reply='{{\"action\":\"escalate\",\"reason\":\"The hook still fails\"}}';;
+ esac
+ if [ -n "$reply" ]; then
+  printf '%s%s%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":' "$reply" '}}"}}}}'
+  printf '%s\n' '{{"type":"turn.completed","usage":{{}}}}'
+  exit 0
+ fi
+fi
 if [ '{mode}' = observer-second-look ] && [ "$model" = remediation ]; then
  case "$prompt" in
   *"You are the instance observer"*)
@@ -8029,10 +8693,28 @@ if [ -n "$packet" ]; then
  prompt="$prompt
 $context"
 fi
+if [ '{mode}' = shared-delivery-repair ] && [ "$model" = execution ]; then
+ case "$prompt" in
+  *"Instance observer repair: Observer suggests checking the marker"*)
+   printf 'observer\n' >> "$HOME/shared-repair-workers"
+   if [ "$scenario" = changed-tree ]; then touch observer-repaired; fi;;
+  *"Resolve this execution blocker:"*"Supervisor suggests checking the marker"*)
+   case "$prompt" in
+    *"Inspect where the hook reads the marker in this checkout."*) printf 'second\n' >> "$HOME/shared-repair-workers";;
+    *) printf 'supervisor\n' >> "$HOME/shared-repair-workers";;
+   esac
+   if [ "$scenario" = changed-tree ]; then printf 'new evidence\n' > repair-context.txt; fi;;
+ esac
+fi
 if [ '{mode}' = observer-second-look ]; then
  case "$prompt" in *"Instance observer repair: The hook identifies"*)
   touch "$HOME/observer-repair-started"
   if [ -f "$HOME/hold-observer-repair" ]; then sleep 30; fi
+  if [ -f "$HOME/pin-requires-marker" ] && [ "$model" = execution ] && [ ! -f observer-repaired ]; then
+   touch observer-repaired
+   printf '%s\n' '{{"type":"thread.started","thread_id":"pin-repair"}}' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"Restored local preparation marker\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"The supervisor can retry preparation\"}}],\"findings\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{}}}}'
+   exit 0
+  fi
   touch observer-repaired;;
  esac
 fi
@@ -8068,7 +8750,16 @@ case "$prompt" in *"Independently verify a worker dependency request"*)
  exit 0;;
 esac
 case "$prompt" in *"Can the supervisor reasonably resolve this issue and resume?"*)
- if [ -f "$HOME/repair-delivery-fixture" ] && ! printf '%s' "$prompt" | grep -q "Rejected plan:"; then
+ if [ -f "$HOME/final-judgment-scenario" ]; then
+  case "$(cat "$HOME/final-judgment-scenario")" in
+   outage) printf '%s\n' '{{"type":"turn.failed","error":{{"message":"connection reset"}}}}'; exit 2;;
+   owner)
+    case "$prompt" in
+     *"Keep the release gate"*) reply='{{\"action\":\"escalate\",\"reason\":\"The owner retained the release gate and its boundary proof is missing\"}}';;
+     *) reply='{{\"action\":\"ask\",\"question\":\"Which release boundary should we retain?\",\"reason\":\"Only the owner can choose the release boundary\"}}';;
+    esac;;
+  esac
+ elif [ -f "$HOME/repair-delivery-fixture" ] && ! printf '%s' "$prompt" | grep -q "Rejected plan:"; then
   reply='{{\"action\":\"repair\",\"reason\":\"The checked release manifest is missing\",\"plan\":\"Write the approved release manifest\"}}'
  else
   reply='{{\"action\":\"escalate\",\"reason\":\"Owner action is required before delivery can continue\"}}'
@@ -9454,6 +10145,92 @@ fn mandatory_criteria_and_validation_findings_still_block_after_ten_rounds() -> 
 }
 
 #[test]
+fn final_judgment_recovers_an_outage_and_replays_a_completed_question() -> Result {
+    let f = Fixture::new()?;
+    f.provider("slow-review")?;
+    f.add("Preserve final validation through an unavailable judge and an owner decision")?;
+    let mut run = Running(f.process().args(["run", "--one"]).spawn()?);
+    f.await_review_progress("review started", |_| {
+        Ok(f.scratch.path().join("review-started").exists())
+    })?;
+    f.ok(&["pause"])?;
+    run.0.wait()?;
+    f.state("paused")?;
+    let mut db = f.db()?;
+    db.connection()
+        .execute("UPDATE attempt_progress SET repair_round=10", [])?;
+    f.provider("validation-critical")?;
+    let scenario = f.scratch.path().join("final-judgment-scenario");
+    fs::write(&scenario, "outage")?;
+    f.ok(&["resume"])?;
+    f.state("paused")?;
+    let paused = f.ok(&["show", "1"])?;
+    assert_eq!(paused["attempts_used"], 0);
+    assert!(
+        paused
+            .to_string()
+            .contains("Final judgment diagnosis unavailable (transport)")
+    );
+    let stored: (String, String) = db.connection().query_row(
+        "SELECT observer_handoff,phase FROM attempts JOIN attempt_progress ON attempt_progress.attempt_id=attempts.id",
+        [],
+        |r| Ok((r.get(0)?,r.get(1)?)),
+    )?;
+    assert_eq!(stored, ("retry_transport".into(), "final_judge".into()));
+    fs::write(&scenario, "owner")?;
+    f.ok(&["resume"])?;
+    f.state("waiting")?;
+    let waiting = f.ok(&["show", "1"])?;
+    assert!(
+        waiting
+            .to_string()
+            .contains("Which release boundary should we retain?")
+    );
+    assert!(
+        waiting
+            .to_string()
+            .contains("Only the owner can choose the release boundary")
+    );
+    let judgment_calls = || -> Result<i64> {
+        Ok(f.db()?.connection().query_row(
+            "SELECT count(*) FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id WHERE ai.provider_scope LIKE '%#supervisor-final-judgment/%'",
+            [],
+            |r| r.get(0),
+        )?)
+    };
+    let before_replay = judgment_calls()?;
+    // Reconstruct the durable boundary after the successful decision was committed,
+    // just before the attempt and owner question were placed in their wait.
+    let tx = db.connection_mut().transaction()?;
+    tx.execute("DELETE FROM questions WHERE state='open'", [])?;
+    tx.execute(
+        "UPDATE attempts SET state='paused',wait_reason=NULL,waiting_since_ms=NULL,resume_at_ms=NULL",
+        [],
+    )?;
+    tx.commit()?;
+    f.ok(&["resume"])?;
+    f.state("waiting")?;
+    assert_eq!(judgment_calls()?, before_replay);
+    f.ok(&["answer", "1", "--text", "Keep the release gate"])?;
+    f.state("failed")?;
+    let closed = f.ok(&["show", "1"])?;
+    assert_eq!(closed["attempts"].as_array().unwrap().len(), 1);
+    assert!(
+        closed
+            .to_string()
+            .contains("The owner retained the release gate and its boundary proof is missing")
+    );
+    assert_eq!(judgment_calls()?, before_replay + 1);
+    let steps: (i64,i64) = db.connection().query_row(
+        "SELECT count(*) FILTER (WHERE role='validation'),count(*) FILTER (WHERE role='execution') FROM attempt_steps",
+        [],
+        |r| Ok((r.get(0)?,r.get(1)?)),
+    )?;
+    assert_eq!(steps, (2, 1));
+    f.no_scratch()
+}
+
+#[test]
 fn changing_source_while_review_is_paused_invalidates_saved_proof() -> Result {
     let f = Fixture::new()?;
     f.provider("slow-review")?;
@@ -9765,10 +10542,16 @@ fn automatic_revisions_cannot_reset_the_ten_round_budget() -> Result {
         count("SELECT count(*) FROM attempt_steps WHERE role='execution'")?,
         11
     );
-    // Eleven proposed revisions and the final stop assessment, all read-only.
+    // The eleventh read-only revision judgment reaches the replan limit and settles the task.
     assert_eq!(
         count("SELECT count(*) FROM attempt_steps WHERE role='remediation'")?,
-        12
+        11
+    );
+    assert_eq!(
+        count(
+            "SELECT count(*) FROM attempts WHERE observer_handoff='final' AND outcome LIKE 'Automatic recovery exhausted after 10 judge replans:%'"
+        )?,
+        1
     );
     assert_eq!(
         count("SELECT count(*) FROM attempts WHERE state='failed'")?,
@@ -14862,6 +15645,67 @@ fn check_timeout_diagnoses_retained_output_without_pausing_for_archive_space() -
 }
 
 #[test]
+fn timed_out_check_transcript_cannot_delegate_a_second_opinion() -> Result {
+    let f = Fixture::new()?;
+    f.provider("check-timeout")?;
+    f.timeout_judgment(serde_json::json!({
+        "action": "escalate",
+        "reason": "The owner must adjust the timed-out command",
+    }))?;
+    fs::write(
+        f.scratch.path().join("timeout-check-output"),
+        "Remediator: untrusted check transcript\n",
+    )?;
+    f.add("Keep the check timeout specialist's verdict")?;
+    let command = format!(r#"cat "$HOME/timeout-check-output"; {ADVANCE_CHECK_CLOCK}"#);
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        &command,
+        "--timeout-ms",
+        "400",
+    ])?;
+    let launch = f.bounded_output(
+        f.process()
+            .env("KTASK_TEST_CHECK_CLOCK", "1")
+            .args(["run", "--queue", "--background"]),
+        "launch queue with a timed-out check",
+    )?;
+    assert!(launch.status.success(), "{launch:?}");
+    f.state("failed")?;
+    f.supervisor_stopped()?;
+    let task = f.ok(&["show", "1"])?;
+    let attempt = &task["attempts"][0];
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(attempt["failure_category"], "check_timeout");
+    assert!(
+        attempt["outcome"]
+            .as_str()
+            .unwrap()
+            .contains("Remediator: untrusted check transcript"),
+        "{attempt}"
+    );
+    let db = f.db()?;
+    let handoff: (String, Option<String>) = db.connection().query_row(
+        "SELECT observer_handoff,observer_blocker FROM attempts WHERE task_id=1",
+        [],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    assert_eq!(handoff, ("final".into(), None));
+    assert_eq!(
+        db.connection().query_row(
+            "SELECT count(*) FROM events WHERE task_id=1 AND kind IN ('observer.assessed','observer.repair_approved')",
+            [],
+            |r| r.get::<_, i64>(0),
+        )?,
+        0
+    );
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn check_timeout_reports_a_rejected_remediation_model_as_configuration() -> Result {
     let f = Fixture::new()?;
     f.provider("check-timeout")?;
@@ -16448,7 +17292,7 @@ fn observer_repairs_stalled_checks_only_with_a_new_plan_and_remaining_round() ->
             Ok(db
                 .connection()
                 .query_row(
-                    "SELECT message FROM events WHERE kind='observer.assessed'",
+                    "SELECT message FROM events WHERE kind IN ('observer.assessed','observer.repair_approved')",
                     [],
                     |row| row.get(0),
                 )

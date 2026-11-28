@@ -1,14 +1,26 @@
 //! Durable scheduler policy, separate from task and attempt lifecycles.
 use super::{
     execution::Run,
-    progress::{Decision, Phase, Progress, REPAIR_ROUNDS},
+    progress::{Decision, Phase, Progress},
     *,
 };
+use sha2::{Digest, Sha256};
 
 const LAUNCH_CLAIM_GRACE_MS: i64 = 30_000;
 
 pub(crate) const ORPHANED: &str =
     "The supervisor stopped unexpectedly; Resume continues this attempt";
+
+/// The observer passes its reservation to the child across exec. A stale child
+/// or startup error may act only on the exact reservation it received.
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+pub struct ObservedLaunch {
+    generation: i64,
+    pub(crate) task: i64,
+    pub(crate) version: i64,
+    key: String,
+    claimed_at_ms: i64,
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ExecutionSession {
@@ -18,11 +30,18 @@ pub struct ExecutionSession {
     pub reason: String,
     pub(crate) observer_enabled: bool,
     pub(crate) intervention_launch_reserved: bool,
+    event_cursor: i64,
+}
+
+pub(crate) enum ObservedQueueStart {
+    Reserved,
+    Admitted,
 }
 
 pub(crate) struct ObserverAssessment<'a> {
     pub(crate) report: &'a str,
-    pub(crate) plan: Option<&'a str>,
+    pub(crate) plan: Option<(&'a str, &'a str)>,
+    pub(crate) repair_before_workflow: Option<bool>,
     pub(crate) revision: i64,
     pub(crate) key: &'a str,
     pub(crate) retry_at_ms: Option<i64>,
@@ -36,10 +55,30 @@ pub(super) fn start_session(db: &rusqlite::Connection, project: i64, queue: bool
          ON CONFLICT(project_id) DO UPDATE SET generation=generation+1,mode=excluded.mode,
          state='running',reason='Run requested',updated_at_ms=excluded.updated_at_ms,
          observer_enabled=excluded.observer_enabled,observer_key=NULL,observer_retry_at_ms=NULL,observer_claimed_at_ms=NULL,
-         observer_diagnosis_key=NULL,observer_plan=NULL",
+         observer_diagnosis_key=NULL,observer_plan=NULL,observer_repair_key=NULL,
+         observer_repair_before_workflow=NULL",
         params![project, mode, now_ms()],
     )?;
     Ok(())
+}
+
+pub(crate) fn recovery_blocker(report: &str) -> String {
+    let diagnostic = super::stop::check_failure_identity(report.trim());
+    format!("{:x}", Sha256::digest(diagnostic))
+}
+
+pub(crate) fn recovery_repair_key(
+    tree: &str,
+    environment: &str,
+    blocker: &str,
+    plan: &str,
+) -> String {
+    let words: Vec<_> = plan
+        .split_whitespace()
+        .map(str::to_ascii_lowercase)
+        .collect();
+    let identity = serde_json::json!([tree, environment, blocker, words]);
+    format!("{:x}", Sha256::digest(identity.to_string()))
 }
 
 impl Service {
@@ -49,8 +88,9 @@ impl Service {
             .query_row(
                 "SELECT generation,mode,state,reason,
                     mode='queue' AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested')),
-                    state='running' AND reason='Intervention resolved; continuing queue' AND updated_at_ms>?2
-                 FROM execution_sessions WHERE project_id=?1",
+                    state='running' AND reason='Intervention resolved; continuing queue' AND updated_at_ms>?2,
+                    (SELECT coalesce(max(id),0) FROM events WHERE project_id=s.project_id)
+                 FROM execution_sessions s WHERE project_id=?1",
                 params![self.project_id, now_ms() - LAUNCH_CLAIM_GRACE_MS],
                 |row| {
                     Ok(ExecutionSession {
@@ -60,11 +100,39 @@ impl Service {
                         reason: row.get(3)?,
                         observer_enabled: row.get(4)?,
                         intervention_launch_reserved: row.get(5)?,
+                        event_cursor: row.get(6)?,
                     })
                 },
             )
             .optional()
             .map_err(Into::into)
+    }
+
+    /// A queue already shown by the terminal can own a competing launch. Only the
+    /// supervisor's normal readiness receipt proves work was admitted.
+    pub(crate) fn observed_queue_start(
+        &self,
+        previous: &ExecutionSession,
+    ) -> Result<Option<ObservedQueueStart>> {
+        if !previous.observer_enabled {
+            return Ok(None);
+        }
+        let status: Option<(bool, bool)> = self.db.connection().query_row(
+            "SELECT observer_claimed_at_ms IS NOT NULL AND
+                      (observer_claimed_at_ms>?4 OR (state='running' AND reason='Instance observer is continuing the queue')), EXISTS (
+                SELECT 1 FROM events WHERE project_id=s.project_id AND id>?3 AND kind='launch' AND level='info'
+             ) FROM execution_sessions s
+             WHERE project_id=?1 AND generation=?2 AND mode='queue' AND observer_key IS NOT NULL
+               AND state<>'paused' AND (state='completed' OR
+                   coalesce(observer_enabled,state IN ('running','waiting','resume_requested')))",
+            params![self.project_id, previous.generation, previous.event_cursor, now_ms() - LAUNCH_CLAIM_GRACE_MS],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        ).optional()?;
+        Ok(match status {
+            Some((_, true)) => Some(ObservedQueueStart::Admitted),
+            Some((true, false)) => Some(ObservedQueueStart::Reserved),
+            _ => None,
+        })
     }
 
     pub(crate) fn observed_projects(db: &Database) -> Result<Vec<(i64, String)>> {
@@ -86,36 +154,77 @@ impl Service {
         task: VersionedTask,
         key: &str,
         delay_ms: Option<i64>,
-    ) -> Result<bool> {
+        settled_startup_blocker: Option<&str>,
+    ) -> Result<Option<ObservedLaunch>> {
         let now = now_ms();
-        Ok(self.db.connection().execute(
+        let claimed = self.db.connection().execute(
             "UPDATE execution_sessions SET observer_key=?5,observer_retry_at_ms=?6,observer_claimed_at_ms=?7
              WHERE project_id=?1 AND generation=?2 AND mode='queue'
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
-               AND (observer_key IS NOT ?5 OR observer_retry_at_ms<=?7 OR observer_claimed_at_ms<=?8)
+               AND (observer_key IS NOT ?5 OR observer_retry_at_ms<=?7 OR observer_claimed_at_ms<=?8
+                    OR (observer_retry_at_ms IS NULL AND observer_claimed_at_ms IS NULL
+                        AND state IN ('waiting','stopped') AND reason=?9))
                AND NOT (state='running' AND reason='Intervention resolved; continuing queue' AND updated_at_ms>?8)
                AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?3 AND row_version=?4)",
-            params![self.project_id, generation, task.id, task.version, key, delay_ms.map(|delay| now + delay), now, now - LAUNCH_CLAIM_GRACE_MS],
-        )? == 1)
+            params![self.project_id, generation, task.id, task.version, key, delay_ms.map(|delay| now + delay), now, now - LAUNCH_CLAIM_GRACE_MS, settled_startup_blocker],
+        )? == 1;
+        Ok(claimed.then(|| ObservedLaunch {
+            generation,
+            task: task.id,
+            version: task.version,
+            key: key.to_owned(),
+            claimed_at_ms: now,
+        }))
+    }
+
+    /// Keep a failed startup probe retryable even when the child settles the session
+    /// before its parent can read the failure. Attempt admission clears the claim.
+    pub(crate) fn defer_observed_launch(
+        &self,
+        claim: &ObservedLaunch,
+        retry_at: i64,
+    ) -> Result<()> {
+        self.db.connection().execute(
+            "UPDATE execution_sessions SET observer_retry_at_ms=?5
+             WHERE project_id=?1 AND generation=?2 AND observer_claimed_at_ms=?3 AND observer_key=?4
+               AND mode='queue' AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
+            params![
+                self.project_id,
+                claim.generation,
+                claim.claimed_at_ms,
+                claim.key,
+                retry_at
+            ],
+        )?;
+        Ok(())
     }
 
     /// The child checks the claim again while holding the runner and workspace
     /// leases, before any attempt can mutate the repository.
-    pub(crate) fn start_observed_launch(&mut self, generation: i64) -> Result<()> {
+    pub(crate) fn start_observed_launch(&mut self, claim: &ObservedLaunch) -> Result<()> {
         require(self.db.connection().execute(
             "UPDATE execution_sessions SET state='running',reason='Instance observer is continuing the queue',updated_at_ms=?3
-             WHERE project_id=?1 AND generation=?2 AND observer_claimed_at_ms IS NOT NULL AND mode='queue'
-               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
-            params![self.project_id, generation, now_ms()],
+             WHERE project_id=?1 AND generation=?2 AND observer_claimed_at_ms=?4 AND observer_key=?5 AND mode='queue'
+               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
+               AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?6 AND row_version=?7)",
+            params![self.project_id, claim.generation, now_ms(), claim.claimed_at_ms, claim.key, claim.task, claim.version],
         )? == 1, "Queue intent changed before the observer could resume it")
     }
 
-    pub(crate) fn observed_launch_error(&mut self, generation: i64, reason: &str) -> Result<()> {
+    pub(crate) fn observed_launch_error(
+        &mut self,
+        claim: &ObservedLaunch,
+        reason: &str,
+        recheck_at: Option<i64>,
+    ) -> Result<()> {
         self.db.connection().execute(
-            "UPDATE execution_sessions SET state='waiting',reason=?3,updated_at_ms=?4,observer_claimed_at_ms=NULL
+            "UPDATE execution_sessions SET state='waiting',reason=?3,updated_at_ms=?4,observer_claimed_at_ms=NULL,
+             observer_retry_at_ms=coalesce(?9,observer_retry_at_ms)
              WHERE project_id=?1 AND generation=?2 AND mode='queue'
-               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
-            params![self.project_id, generation, reason, now_ms()],
+               AND observer_claimed_at_ms=?5 AND observer_key=?6
+               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
+               AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?7 AND row_version=?8)",
+            params![self.project_id, claim.generation, reason, now_ms(), claim.claimed_at_ms, claim.key, claim.task, claim.version,recheck_at],
         )?;
         Ok(())
     }
@@ -154,24 +263,32 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let (plan, repair_key) = assessment.plan.unzip();
+        let before_workflow = plan.and(assessment.repair_before_workflow);
         let changed = tx.execute(
             "UPDATE execution_sessions
              SET observer_plan=?4,observer_plan_task=?3,observer_plan_revision=?6,
-                 observer_diagnosis_key=?7,observer_retry_at_ms=?8
+                 observer_diagnosis_key=?7,observer_retry_at_ms=?8,observer_repair_key=?10,
+                 observer_repair_before_workflow=?11
              WHERE project_id=?1 AND generation=?2 AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
              AND (observer_diagnosis_key IS NOT ?7 OR observer_retry_at_ms<=?9)
              AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?3 AND row_version=?5)",
-            params![self.project_id, generation, task.id, assessment.plan, task.version,
-                assessment.revision, assessment.key, assessment.retry_at_ms, now_ms()],
+            params![self.project_id, generation, task.id, plan, task.version,
+                assessment.revision, assessment.key, assessment.retry_at_ms, now_ms(), repair_key, before_workflow],
         )? == 1;
         if changed {
+            let kind = if plan.is_some() {
+                "observer.repair_approved"
+            } else {
+                "observer.assessed"
+            };
             tx.execute(
                 "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
-                 SELECT project_id,id,latest_attempt_id,?3,'observer.assessed','info',?4
+                 SELECT project_id,id,latest_attempt_id,?3,?5,'info',?4
                  FROM current_tasks WHERE project_id=?1 AND id=?2
                    AND (SELECT message FROM events WHERE project_id=?1 AND task_id=?2
-                        AND kind='observer.assessed' ORDER BY id DESC LIMIT 1) IS NOT ?4",
-                params![self.project_id, task.id, now_ms(), assessment.report],
+                        AND kind=?5 ORDER BY id DESC LIMIT 1) IS NOT ?4",
+                params![self.project_id, task.id, now_ms(), assessment.report, kind],
             )?;
         }
         tx.commit()?;
@@ -193,15 +310,32 @@ impl Service {
             .flatten())
     }
 
-    pub(crate) fn observer_repair_was_tried(
+    pub(crate) fn recovery_repair_was_authorized(
+        &self,
+        task: i64,
+        revision: i64,
+        key: &str,
+    ) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM recovery_repairs r JOIN tasks t ON t.id=r.task_id
+             WHERE t.project_id=?1 AND r.task_id=?2 AND r.revision=?3 AND r.repair_key=?4)",
+            params![self.project_id, task, revision, key],
+            |row| row.get(0),
+        )?)
+    }
+
+    /// Earlier observer approvals contain only a plan report. The observer also compares
+    /// the ordinary workflow's authorized plans before commissioning a second opinion fix.
+    pub(crate) fn recorded_repair_plan(
         &self,
         task: i64,
         revision: i64,
         plan: &str,
+        include_workflow: bool,
     ) -> Result<bool> {
         let mut previous = self.db.connection().prepare(
             "SELECT step.report FROM attempt_steps step JOIN attempts a ON a.id=step.attempt_id
-             WHERE a.project_id=?1 AND a.task_id=?2 AND a.revision=?3
+             WHERE ?4 AND a.project_id=?1 AND a.task_id=?2 AND a.revision=?3
                AND step.role='remediation' AND step.state='succeeded'
                AND instr(step.report,'Authorized repair plan:')>0
              UNION ALL
@@ -215,9 +349,10 @@ impl Service {
                 .map(str::to_ascii_lowercase)
                 .eq(plan.split_whitespace().map(str::to_ascii_lowercase))
         };
-        for report in previous.query_map(params![self.project_id, task, revision], |row| {
-            row.get::<_, String>(0)
-        })? {
+        for report in previous.query_map(
+            params![self.project_id, task, revision, include_workflow],
+            |row| row.get::<_, String>(0),
+        )? {
             let report = report?;
             let prior = report
                 .split_once("Authorized repair plan:\n")
@@ -238,22 +373,31 @@ impl Service {
         )?)
     }
 
-    /// Adopt the plan in the ordinary Fix phase and acknowledge the scheduler
-    /// message in the same transaction as the phase transition.
-    pub(crate) fn install_observer_plan(&mut self, run: &Run) -> Result<()> {
+    /// Acknowledge the scheduler and reserve one worker round atomically. When
+    /// the delivery gate is blocked, the worker must repair it before the workflow opens.
+    pub(crate) fn install_observer_plan(
+        &mut self,
+        run: &Run,
+        resume_progress: impl FnOnce(&mut Service) -> Result<Progress>,
+    ) -> Result<()> {
         let plan = self
             .db
             .connection()
             .query_row(
-                "SELECT generation,observer_plan FROM execution_sessions
+                "SELECT generation,observer_plan,observer_repair_key,
+                    coalesce(observer_repair_before_workflow,
+                        NOT EXISTS(SELECT 1 FROM attempt_delivery WHERE attempt_id=?4 AND stage<>'preparing'))
+             FROM execution_sessions
              WHERE project_id=?1 AND observer_plan IS NOT NULL AND observer_plan_task=?2
                AND observer_plan_revision=?3
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
-                params![self.project_id, run.task, run.revision],
+                params![self.project_id, run.task, run.revision, run.attempt],
                 |r| {
                     Ok(ObserverPlan {
                         generation: r.get(0)?,
                         text: r.get(1)?,
+                        key: r.get(2)?,
+                        before_workflow: r.get(3)?,
                     })
                 },
             )
@@ -261,25 +405,11 @@ impl Service {
         let Some(plan) = plan else {
             return Ok(());
         };
-        let mut progress = match self.progress(run)? {
-            Some(existing) => existing,
-            None => self.prior_progress(run)?.unwrap_or(Progress {
-                round: 0,
-                phase: Phase::Fix,
-                context: String::new(),
-                evidence: String::new(),
-                verified_tree: String::new(),
-                verified_environment: String::new(),
-                why: String::new(),
-            }),
-        };
-        require(
-            progress.round < REPAIR_ROUNDS,
-            "Observer cannot extend the repair-round limit",
-        )?;
-        progress.round += 1;
-        progress.phase = Phase::Fix;
-        progress.why = plan.text.lines().next().unwrap_or_default().to_owned();
+        let mut progress = resume_progress(self)?;
+        progress.reserve_repair(&plan.text)?;
+        if !plan.before_workflow {
+            progress.phase = Phase::Fix;
+        }
         progress.context.push_str(&format!("\n{}", plan.text));
         self.save_decision(run, &progress, &plan)
     }
@@ -347,7 +477,20 @@ impl Service {
     /// The lease owner has taken responsibility for the next attempt. Clear a
     /// handoff marker it consumed itself, or the reservation used to launch it.
     pub fn supervisor_continuing_queue(&mut self) -> Result<()> {
-        self.db.connection().execute(
+        self.supervisor_continuing_queue_with_launch(None)
+    }
+
+    /// Publish readiness and release the reservation together, so a terminal
+    /// following the same intent always sees the reservation or the receipt.
+    pub(crate) fn supervisor_continuing_queue_with_launch(
+        &mut self,
+        task: Option<i64>,
+    ) -> Result<()> {
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        tx.execute(
             "UPDATE execution_sessions SET state='running',reason='Queue supervisor active',updated_at_ms=?2,
                  observer_claimed_at_ms=NULL
              WHERE project_id=?1 AND mode='queue'
@@ -355,7 +498,10 @@ impl Service {
                   (reason='Intervention resolved; continuing queue' OR observer_claimed_at_ms IS NOT NULL)))",
             params![self.project_id, now_ms()],
         )?;
-        Ok(())
+        if let Some(task) = task {
+            super::queries::record_launch_result(&tx, self.project_id, task, "")?;
+        }
+        tx.commit().map_err(Into::into)
     }
 
     /// Retain a continuation error without replacing Pause or another Run.
@@ -485,28 +631,51 @@ impl Service {
 struct ObserverPlan {
     generation: i64,
     text: String,
+    key: Option<String>,
+    before_workflow: bool,
 }
 
 impl Decision for ObserverPlan {
     fn record(&self, tx: &Transaction<'_>, run: &Run) -> Result<()> {
         require(
             tx.execute(
-                "UPDATE execution_sessions SET observer_plan=NULL
+                "UPDATE execution_sessions SET observer_plan=NULL,observer_repair_key=NULL,observer_repair_before_workflow=NULL
              WHERE project_id=(SELECT project_id FROM attempts WHERE id=?1)
                AND generation=?2 AND observer_plan_task=?3 AND observer_plan_revision=?4
-               AND observer_plan=?5
+               AND observer_plan=?5 AND observer_repair_key IS ?6
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
                 params![
                     run.attempt,
                     self.generation,
                     run.task,
                     run.revision,
-                    self.text
+                    self.text,
+                    self.key
                 ],
             )? == 1,
             "Observer repair changed before it entered the workflow",
-        )
+        )?;
+        if let Some(key) = &self.key {
+            authorize_recovery_repair(tx, run, key)?;
+        }
+        if self.before_workflow {
+            // The ordinary Fix phase runs after Git preparation. Hand this plan
+            // to the runner's existing pre-workflow repair worker exactly once.
+            super::execution::reserve_supervisor_worker(tx, run, &self.text)?;
+        }
+        Ok(())
     }
+}
+
+pub(super) fn authorize_recovery_repair(tx: &Transaction<'_>, run: &Run, key: &str) -> Result<()> {
+    require(
+        tx.execute(
+            "INSERT INTO recovery_repairs(task_id,revision,repair_key,attempt_id)
+             VALUES (?1,?2,?3,?4) ON CONFLICT(task_id,revision,repair_key) DO NOTHING",
+            params![run.task, run.revision, key, run.attempt],
+        )? == 1,
+        "This repair was already authorized on the same evidence",
+    )
 }
 
 #[cfg(test)]
@@ -546,33 +715,70 @@ mod tests {
             version: task.version,
         };
         service.start_execution_session(true)?;
-        let generation = service
-            .execution_session()?
-            .expect("queue intent")
-            .generation;
+        let terminal_snapshot = service.execution_session()?.expect("queue intent");
+        let generation = terminal_snapshot.generation;
         let key = "unchanged-ready-task";
-        assert!(service.claim_observed_launch(generation, target, key, None)?);
-        service.start_observed_launch(generation)?;
-        assert!(!service.claim_observed_launch(generation, target, key, None)?);
-        // Simulate the runner going away before begin_run, then the lease's grace elapsed.
+        let claim = service
+            .claim_observed_launch(generation, target, key, None, None)?
+            .expect("reserved observer launch");
+        assert!(matches!(
+            service.observed_queue_start(&terminal_snapshot)?,
+            Some(ObservedQueueStart::Reserved)
+        ));
         service.db.connection().execute(
             "UPDATE execution_sessions SET observer_claimed_at_ms=0 WHERE project_id=?1",
             [service.project_id],
         )?;
-        assert!(service.claim_observed_launch(generation, target, key, None)?);
-        service.start_observed_launch(generation)?;
+        assert!(service.observed_queue_start(&terminal_snapshot)?.is_none());
+        let claim = service
+            .claim_observed_launch(generation, target, &claim.key, None, None)?
+            .expect("reclaimed expired reservation");
+        service.start_observed_launch(&claim)?;
+        assert!(
+            service
+                .claim_observed_launch(generation, target, key, None, None)?
+                .is_none()
+        );
+        // A live child that has adopted the reservation may take longer than the
+        // unadopted deadline. The runner layer still requires its registration.
+        service.db.connection().execute(
+            "UPDATE execution_sessions SET observer_claimed_at_ms=0 WHERE project_id=?1",
+            [service.project_id],
+        )?;
+        assert!(matches!(
+            service.observed_queue_start(&terminal_snapshot)?,
+            Some(ObservedQueueStart::Reserved)
+        ));
+        // Once its registration has gone away, the observer can reclaim the reservation.
+        let claim = service
+            .claim_observed_launch(generation, target, key, None, None)?
+            .expect("reserved observer launch");
+        service.start_observed_launch(&claim)?;
         service.settle_execution_session("waiting", "Deterministic blocker recorded")?;
-        assert!(!service.claim_observed_launch(generation, target, key, None)?);
+        assert!(service.observed_queue_start(&terminal_snapshot)?.is_none());
+        assert!(
+            service
+                .claim_observed_launch(generation, target, key, None, None)?
+                .is_none()
+        );
 
         service.request_execution_continuation()?;
         assert!(service.resume_execution_session()?);
         let new_key = "newly-resolved-intervention";
-        assert!(!service.claim_observed_launch(generation, target, new_key, None)?);
+        assert!(
+            service
+                .claim_observed_launch(generation, target, new_key, None, None)?
+                .is_none()
+        );
         service.db.connection().execute(
             "UPDATE execution_sessions SET updated_at_ms=0 WHERE project_id=?1",
             [service.project_id],
         )?;
-        assert!(service.claim_observed_launch(generation, target, new_key, None)?);
+        assert!(
+            service
+                .claim_observed_launch(generation, target, new_key, None, None)?
+                .is_some()
+        );
 
         service.start_execution_session(true)?;
         let generation = service
@@ -580,13 +786,65 @@ mod tests {
             .expect("queue intent")
             .generation;
         service.request_execution_continuation()?;
-        assert!(service.claim_observed_launch(generation, target, new_key, None)?);
+        assert!(
+            service
+                .claim_observed_launch(generation, target, new_key, None, None)?
+                .is_some()
+        );
         assert!(!service.resume_execution_session()?);
         service.db.connection().execute(
             "UPDATE execution_sessions SET observer_claimed_at_ms=0 WHERE project_id=?1",
             [service.project_id],
         )?;
         assert!(service.resume_execution_session()?);
+
+        // A late observer child and its error both belong to the task version
+        // seen by its parent. Another decision can win before the child starts.
+        service.start_execution_session(true)?;
+        let generation = service.execution_session()?.unwrap().generation;
+        let stale = service
+            .claim_observed_launch(generation, target, key, None, None)?
+            .unwrap();
+        service.db.connection().execute(
+            "UPDATE tasks SET row_version=row_version+1 WHERE id=?1",
+            [target.id],
+        )?;
+        assert!(service.start_observed_launch(&stale).is_err());
+        service.observed_launch_error(&stale, "late error from stale claim", None)?;
+        assert_eq!(
+            service.execution_session()?.unwrap().reason,
+            "Run requested"
+        );
+        let updated = VersionedTask {
+            id: target.id,
+            version: target.version + 1,
+        };
+        let current = service
+            .claim_observed_launch(generation, updated, "replacement", None, None)?
+            .unwrap();
+        assert!(service.start_observed_launch(&stale).is_err());
+        service.observed_launch_error(&stale, "superseded child exited", None)?;
+        service.start_observed_launch(&current)?;
+        service.observed_launch_error(&current, "current child could not start", None)?;
+        assert_eq!(
+            service.execution_session()?.unwrap().reason,
+            "current child could not start"
+        );
+
+        let terminal_snapshot = service.execution_session()?.unwrap();
+        let ready = service
+            .claim_observed_launch(generation, updated, "ready child", None, None)?
+            .unwrap();
+        service.start_observed_launch(&ready)?;
+        service.supervisor_continuing_queue_with_launch(Some(updated.id))?;
+        assert!(matches!(
+            service.observed_queue_start(&terminal_snapshot)?,
+            Some(ObservedQueueStart::Admitted)
+        ));
+        let seen = service.execution_session()?.unwrap();
+        assert!(service.observed_queue_start(&seen)?.is_none());
+        service.request_pause(updated)?;
+        assert!(service.observed_queue_start(&terminal_snapshot)?.is_none());
         Ok(())
     }
 }

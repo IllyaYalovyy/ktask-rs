@@ -4,7 +4,7 @@ use crate::{
     app::{Action, EvidenceSection, Screen, View},
     application::{
         self as domain, Definition, EvidenceCursor, EvidenceSearch, ModelConfig, Service,
-        VersionedTask, transfer,
+        VersionedTask, session::ExecutionSession, transfer,
     },
     backend::{Backend, EvidenceAt},
     dialog::{Dialog, DialogKind, Field},
@@ -14,6 +14,7 @@ use crate::{
         self, APPROVAL, EvidencePageAt, FormChoices, before_id, chosen_category, control_notice,
         versioned,
     },
+    runner::TerminalLaunch,
 };
 use std::{collections::BTreeMap, path::Path, time::Duration, time::Instant};
 
@@ -22,6 +23,8 @@ pub const REFRESH_INTERVAL: Duration = Duration::from_millis(500);
 
 const PROJECT_DEFAULTS: &str = "Project defaults";
 const APPLY_DEFAULTS: &str = "Apply current project defaults";
+const SUPERVISOR_STARTED: &str = "Supervisor started · close TUI safely · Pause stops execution";
+const QUEUE_CONTINUATION_PENDING: &str = "Queue continuation pending";
 
 pub(crate) struct StoredWorkspace {
     pub(crate) service: Service,
@@ -30,6 +33,7 @@ pub(crate) struct StoredWorkspace {
     proposal_job: Option<ProposalJob>,
     pub(crate) provision_job: Option<ProvisionJob>,
     pending_control: Option<PendingControl>,
+    pending_queue_launch: Option<ExecutionSession>,
     /// Shown instead of "Saved to SQLite" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
@@ -85,6 +89,7 @@ impl StoredWorkspace {
             proposal_job: None,
             provision_job: None,
             pending_control: None,
+            pending_queue_launch: None,
             saved_notice: None,
             launch_issue: None,
             readiness_running: None,
@@ -375,6 +380,9 @@ impl StoredWorkspace {
     }
 
     pub(crate) fn run(&mut self, screen: &mut Screen) {
+        if self.pending_queue_launch.is_some() {
+            return;
+        }
         if screen
             .current()
             .is_some_and(|task| task.status() == Status::NeedsDependency)
@@ -431,12 +439,17 @@ impl StoredWorkspace {
             .paths()
             .map_err(|e| e.to_string())
             .and_then(|paths| {
-                crate::runner::background(&mut self.service, &paths, queue, false)
-                    .map_err(|e| e.to_string())
+                crate::runner::background_from_terminal(
+                    &mut self.service,
+                    &paths,
+                    queue,
+                    screen.execution_session.as_ref(),
+                )
+                .map_err(|e| e.to_string())
             });
         let current = screen.current().map(|task| task.id as i64);
         match result {
-            Ok(()) => {
+            Ok(TerminalLaunch::Admitted) => {
                 if self
                     .service
                     .current_task()
@@ -452,10 +465,11 @@ impl StoredWorkspace {
                     );
                     return;
                 }
-                self.committed(
-                    screen,
-                    "Supervisor started · close TUI safely · Pause stops execution",
-                );
+                self.committed(screen, SUPERVISOR_STARTED);
+            }
+            Ok(TerminalLaunch::Pending) => {
+                self.pending_queue_launch = screen.execution_session.clone();
+                self.committed(screen, QUEUE_CONTINUATION_PENDING);
             }
             Err(error) => {
                 if let Some(id) = current {
@@ -471,6 +485,31 @@ impl StoredWorkspace {
                 screen.message(error);
             }
         }
+    }
+
+    fn poll_queue_launch(&mut self, screen: &mut Screen) -> bool {
+        let Some(previous) = self.pending_queue_launch.as_ref() else {
+            return false;
+        };
+        let status = screen
+            .instance
+            .paths()
+            .map_err(|error| error.to_string())
+            .and_then(|paths| {
+                crate::runner::terminal_queue_start(&self.service, &paths, previous)
+                    .map_err(|error| error.to_string())
+            });
+        let message = match status {
+            Ok(Some(TerminalLaunch::Pending)) => return false,
+            Ok(Some(TerminalLaunch::Admitted)) => SUPERVISOR_STARTED.to_owned(),
+            Ok(None) => "Queue continuation ended before a supervisor started".into(),
+            Err(error) => error,
+        };
+        self.pending_queue_launch = None;
+        if screen.notice == QUEUE_CONTINUATION_PENDING {
+            self.committed(screen, &message);
+        }
+        true
     }
 
     fn pause(&mut self, screen: &Screen) -> Result<bool, String> {
@@ -993,6 +1032,7 @@ impl Backend for StoredWorkspace {
                 return;
             }
             Action::Pause => {
+                self.pending_queue_launch = None;
                 match self.pause(screen) {
                     Ok(true) => self.committed(
                         screen,
@@ -1219,7 +1259,7 @@ impl Backend for StoredWorkspace {
         if screen.dialog.is_some() || screen.last_tick.elapsed() < REFRESH_INTERVAL {
             return false;
         }
-        let changed = self.refresh(screen);
+        let changed = self.poll_queue_launch(screen) || self.refresh(screen);
         // A slow snapshot must not make every queued input trigger another
         // snapshot. Leave an input-processing interval after refresh finishes.
         screen.last_tick = Instant::now();

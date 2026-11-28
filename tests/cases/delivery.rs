@@ -37,6 +37,106 @@ fn checkpoint_intent(f: &Fixture, advance: bool) -> Result<(String, String)> {
 }
 
 #[test]
+fn observer_repair_runs_before_the_delivery_operation_it_unblocks() -> Result {
+    let f = Fixture::new()?;
+    f.provider("observer-second-look")?;
+    fs::write(f.root.join(".gitignore"), "observer-repaired\n")?;
+    f.git(&["add", ".gitignore"])?;
+    f.git(&["commit", "-qm", "Ignore generated preparation marker"])?;
+    let bare = remote(&f)?;
+    f.ok(&["delivery", "--mode", "direct"])?;
+    fs::write(f.scratch.path().join("pin-requires-marker"), "")?;
+    support::write_executable(
+        &f.scratch.path().join("bin/git"),
+        br#"#!/bin/sh
+case " $* " in
+  *" remote get-url --push "*) if [ ! -f "$2/observer-repaired" ]; then
+    echo 'Missing generated preparation marker' >&2; exit 1; fi;;
+esac
+exec /usr/bin/git "$@"
+"#,
+    )?;
+    f.add("Restore local preparation and deliver the original work")?;
+    f.ok(&["run", "--queue", "--background"])?;
+    f.state("succeeded")?;
+    assert!(f.root.join("observer-repaired").is_file());
+    assert_eq!(f.git_in(&bare, &["show", "main:result.txt"])?, "verified\n");
+    let db = f.db()?;
+    let row: (i64, i64, bool) = db.connection().query_row(
+        "SELECT repair_round,(SELECT count(*) FROM recovery_repairs),supervisor_repair_prompt IS NULL
+         FROM attempts JOIN attempt_progress ON attempt_id=id WHERE task_id=1",
+        [], |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)),
+    )?;
+    assert_eq!(row, (1, 1, true));
+    one_attempt(&f)?;
+    f.supervisor_stopped()?;
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn observer_repair_runs_before_adoption_and_reconciliation_of_retained_checkpoints() -> Result {
+    for gate in ["adopt", "reconcile"] {
+        let f = Fixture::new()?;
+        fs::write(f.root.join(".gitignore"), "observer-repaired\n")?;
+        f.git(&["add", ".gitignore"])?;
+        f.git(&["commit", "-qm", "Ignore generated preparation marker"])?;
+        let checkpoint = if gate == "adopt" {
+            let checkpoint = stopped_checkpoint(&f)?;
+            f.git(&["push", "origin", "HEAD^:refs/heads/alternate"])?;
+            f.ok(&["delivery", "--base", "alternate"])?;
+            checkpoint
+        } else {
+            checkpoint_intent(&f, false)?;
+            f.git(&["add", "result.txt"])?;
+            f.git(&["commit", "-qm", "ktask: task #1, attempt #1"])?;
+            f.git(&["rev-parse", "HEAD"])?
+        };
+        f.provider("observer-second-look")?;
+        fs::write(f.scratch.path().join("pin-requires-marker"), gate)?;
+        support::write_executable(
+            &f.scratch.path().join("bin/git"),
+            br#"#!/bin/sh
+gate=$(cat "$HOME/pin-requires-marker")
+case "$gate $* " in
+  adopt*" switch --no-overwrite-ignore "*"alternate "*) marker="$PWD/observer-repaired" ;;
+  reconcile*" rev-parse HEAD^{tree} "*) marker="$2/observer-repaired" ;;
+esac
+if [ -n "$marker" ] && [ ! -f "$marker" ]; then
+  echo "Missing checkpoint preparation marker for $gate" >&2
+  exit 1
+fi
+exec /usr/bin/git "$@"
+"#,
+        )?;
+        f.ok(&["run", "--queue", "--background"])?;
+        f.state("succeeded")?;
+        assert!(f.root.join("observer-repaired").is_file(), "{gate}");
+        assert_eq!(f.git(&["rev-parse", "HEAD"])?, checkpoint, "{gate}");
+        assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
+        if gate == "adopt" {
+            assert!(
+                f.git(&["ls-remote", "origin", "refs/heads/alternate"])?
+                    .starts_with(checkpoint.trim())
+            );
+        }
+        let db = f.db()?;
+        let row: (i64, i64, i64, bool) = db.connection().query_row(
+            "SELECT repair_round,(SELECT count(*) FROM recovery_repairs),
+                    (SELECT count(*) FROM events WHERE kind='attempt.paused' AND instr(message,?1)>0),
+                    supervisor_repair_prompt IS NULL
+             FROM attempts JOIN attempt_progress ON attempt_id=id ORDER BY id DESC LIMIT 1",
+            [format!("Missing checkpoint preparation marker for {gate}")],
+            |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?)),
+        )?;
+        assert_eq!(row, (1, 1, 1, true), "{gate}");
+        f.supervisor_stopped()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
 fn direct_delivery_preserves_local_commits_and_publishes_only_verified_work() -> Result {
     for owner_branch in ["main", "owner-feature"] {
         let f = Fixture::new()?;

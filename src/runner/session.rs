@@ -2,21 +2,33 @@
 //! when the exiting supervisor finds a recorded request, and for Run from a terminal.
 use super::{
     Options, Workspace, log,
-    queue::{checks_required, preflight},
-    workspace,
+    process::WORKSPACE_BUSY,
+    queue::{check_startup_git, checks_required, preflight},
+    registration, workspace,
 };
 use crate::resource::Limit;
 use crate::{
-    application::{Service, VersionedTask, lifecycle::State, provision::ProvisionTarget, require},
+    application::{
+        Service, Task, VersionedTask,
+        lifecycle::State,
+        now_ms,
+        provision::ProvisionTarget,
+        require,
+        session::{ExecutionSession, ObservedLaunch, ObservedQueueStart},
+    },
     instance::Paths,
     storage::{Error, Result},
 };
+
+pub(super) const STARTUP_RECHECK_MS: i64 = 60_000;
 use std::{
-    io::BufRead,
+    io::{BufRead, Write},
     os::unix::process::ExitStatusExt,
     process::{Command, Stdio},
     time::Duration,
 };
+
+const STARTUP_BUSY: &str = "busy";
 
 pub fn supervisor_alive(service: &Service) -> Result<bool> {
     Workspace::supervisor_alive(&service.project_root()?)
@@ -201,18 +213,73 @@ pub fn background(
     )
 }
 
+pub(crate) enum TerminalLaunch {
+    Admitted,
+    Pending,
+}
+
+pub(crate) fn background_from_terminal(
+    service: &mut Service,
+    paths: &Paths,
+    queue: bool,
+    previous: Option<&ExecutionSession>,
+) -> Result<TerminalLaunch> {
+    let previous = previous.filter(|_| queue);
+    if let Some(previous) = previous
+        && let Some(launch) = terminal_queue_start(service, paths, previous)?
+    {
+        return Ok(launch);
+    }
+    match background(service, paths, queue, false) {
+        Ok(()) => Ok(TerminalLaunch::Admitted),
+        Err(error) => {
+            if matches!(&error, Error::Conflict(message) if message == WORKSPACE_BUSY)
+                && let Some(previous) = previous
+                && let Some(launch) = terminal_queue_start(service, paths, previous)?
+            {
+                return Ok(launch);
+            }
+            Err(error)
+        }
+    }
+}
+
+pub(crate) fn terminal_queue_start(
+    service: &Service,
+    paths: &Paths,
+    previous: &ExecutionSession,
+) -> Result<Option<TerminalLaunch>> {
+    match service.observed_queue_start(previous)? {
+        Some(ObservedQueueStart::Admitted) => Ok(Some(TerminalLaunch::Admitted)),
+        Some(ObservedQueueStart::Reserved)
+            if registration::active(paths, service.project_id)?.is_some() =>
+        {
+            Ok(Some(TerminalLaunch::Pending))
+        }
+        Some(ObservedQueueStart::Reserved) => {
+            // The child commits readiness before releasing its registration.
+            Ok(matches!(
+                service.observed_queue_start(previous)?,
+                Some(ObservedQueueStart::Admitted)
+            )
+            .then_some(TerminalLaunch::Admitted))
+        }
+        _ => Ok(None),
+    }
+}
+
 pub(super) fn background_observed(
     service: &mut Service,
     paths: &Paths,
-    generation: i64,
+    claim: &ObservedLaunch,
 ) -> Result<()> {
-    background_run(
+    launch_background(
         service,
         paths,
         &Options {
             queue: true,
             continue_session: true,
-            observed_generation: Some(generation),
+            observed_launch: Some(claim.clone()),
             ..Options::default()
         },
     )
@@ -225,6 +292,18 @@ pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -
     }
     workspace::git_identity(&workspace.root)?;
     drop(workspace);
+    check_run_environment(service)?;
+    launch_background(service, paths, options)
+}
+
+pub(super) fn check_observed_start(service: &mut Service, task: &Task) -> Result<()> {
+    let root = service.project_root()?;
+    workspace::git_identity(&root)?;
+    check_startup_git(service, &root, task)?;
+    check_run_environment(service)
+}
+
+fn check_run_environment(service: &mut Service) -> Result<()> {
     require(
         !checks_required(service)? || !service.checks()?.is_empty(),
         "Configure an enabled check in Configuration > Checks (or CLI check-set)",
@@ -232,6 +311,33 @@ pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -
     if let Some(task) = service.current_task()? {
         preflight(service, &task.definition().definition)?;
     }
+    Ok(())
+}
+
+pub(super) fn retry_startup_check<T>(
+    service: &Service,
+    claim: Option<&ObservedLaunch>,
+    check: Result<T>,
+) -> Result<T> {
+    if check.is_err()
+        && let Some(claim) = claim
+    {
+        service.defer_observed_launch(claim, now_ms() + STARTUP_RECHECK_MS)?;
+    }
+    check
+}
+
+/// The detached child's stderr shares the project's log. Report lease contention
+/// on its private startup pipe so another runner's output cannot obscure it.
+pub(super) fn notify_startup_busy<T>(check: Result<T>, notify: bool) -> Result<T> {
+    if notify && matches!(&check, Err(Error::Conflict(message)) if message == WORKSPACE_BUSY) {
+        let mut stdout = std::io::stdout();
+        let _ = writeln!(stdout, "{STARTUP_BUSY}").and_then(|()| stdout.flush());
+    }
+    check
+}
+
+fn launch_background(service: &mut Service, paths: &Paths, options: &Options) -> Result<()> {
     std::fs::create_dir_all(&paths.state)?;
     let log_path = paths
         .state
@@ -261,11 +367,10 @@ pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -
     if options.continue_session {
         command.arg("--continue-session");
     }
-    let observed_generation = options.observed_generation;
-    if let Some(generation) = observed_generation {
+    if let Some(claim) = &options.observed_launch {
         command
-            .arg("--observed-generation")
-            .arg(generation.to_string());
+            .arg("--observed-launch")
+            .arg(serde_json::to_string(claim).expect("serializable launch reservation"));
     }
     if let Some(request) = &options.storage_resume {
         let payload = serde_json::to_string(request).map_err(std::io::Error::other)?;
@@ -284,11 +389,13 @@ pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -
     drop(command);
     let output = child.stdout.take().expect("piped stdout");
     let (tx, rx) = std::sync::mpsc::channel();
+    let observed = options.observed_launch.is_some();
     std::thread::spawn(move || {
         let mut reader = std::io::BufReader::new(output);
         let mut line = String::new();
         let _ = reader.read_line(&mut line);
-        let ready = line.trim() == "ready";
+        let startup = line.trim();
+        let ready = startup == "ready";
         if ready {
             let _ = tx.send(Ok(()));
         }
@@ -296,6 +403,10 @@ pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -
         let status = child.wait();
         let _ = logger.wait();
         if !ready {
+            if startup == STARTUP_BUSY {
+                let _ = tx.send(Err(Error::Conflict(WORKSPACE_BUSY.into())));
+                return;
+            }
             // A declared prerequisite can stop a run before its first attempt and
             // before the usual startup notification. That is a completed handoff.
             if let Ok(status) = status {
@@ -303,9 +414,7 @@ pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -
                     let _ = tx.send(Ok(()));
                     return;
                 }
-                if observed_generation.is_some()
-                    && let Some(signal) = status.signal()
-                {
+                if observed && let Some(signal) = status.signal() {
                     let _ = tx.send(Err(std::io::Error::new(
                         std::io::ErrorKind::Interrupted,
                         format!("Observed runner exited before startup on signal {signal}"),

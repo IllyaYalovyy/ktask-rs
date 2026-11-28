@@ -119,6 +119,10 @@ pub enum Judgment {
     Ask { question: String, reason: String },
 }
 
+pub(super) fn owner_question_schema() -> Value {
+    json!({"type":"object","additionalProperties":false,"required":["action","question","reason"],"properties":{"action":{"type":"string","enum":["ask"]},"question":{"type":"string"},"reason":{"type":"string"}}})
+}
+
 pub fn judge_schema() -> Value {
     let task = json!({"type":"object","additionalProperties":false,"required":["title","goal","criteria"],"properties":{"title":{"type":"string"},"goal":{"type":"string"},"criteria":{"type":"array","minItems":1,"items":{"type":"string"}}}});
     let model = json!({"type":"object","additionalProperties":false,"required":["provider","model","effort"],"properties":{"provider":{"type":"string"},"model":{"type":"string"},"effort":{"type":["string","null"]}}});
@@ -127,7 +131,7 @@ pub fn judge_schema() -> Value {
         {"type":"object","additionalProperties":false,"required":["action","plan","reason"],"properties":{"action":{"type":"string","enum":["repair"]},"plan":{"type":"string"},"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","title","goal","criteria","models","reason"],"properties":{"action":{"type":"string","enum":["revise"]},"title":{"type":"string"},"goal":{"type":"string"},"criteria":{"type":"array","minItems":1,"items":{"type":"string"}},"models":models,"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","tasks","reason"],"properties":{"action":{"type":"string","enum":["insert"]},"tasks":{"type":"array","minItems":1,"items":task},"reason":{"type":"string"}}},
-        {"type":"object","additionalProperties":false,"required":["action","question","reason"],"properties":{"action":{"type":"string","enum":["ask"]},"question":{"type":"string"},"reason":{"type":"string"}}}
+        owner_question_schema()
     ]}}})
 }
 

@@ -311,6 +311,10 @@ pub struct Attempt {
     pub cost_microusd: Option<i64>,
     /// Supervisor outcome or wait message; worker claims live on execution steps.
     pub report: Option<String>,
+    #[serde(skip)]
+    pub(crate) observer_handoff: Option<execution::ObserverHandoff>,
+    #[serde(skip)]
+    pub(crate) observer_blocker: Option<String>,
     /// Most recent completed execution step's claim, separate from supervisor evidence.
     pub worker_claim: Option<String>,
     /// Open question text while the attempt waits for an answer.

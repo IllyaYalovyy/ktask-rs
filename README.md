@@ -143,11 +143,18 @@ Every task is in one state, and the action bar shows exactly what that state off
 **Stop** returns a live task to Pending: the worker stops, the attempt ends, and uncommitted
 changes are saved as the git stash `ktask: task #N attempt #M`; the next Run starts fresh with
 full limits. **Retry** keeps the code, continues from the checks and restarts the limits.
-**Mark done** is your verdict from any unfinished state. Remediation is automatic; a task the
-supervisor cannot repair is Failed. Queue runs persist the owner's intent to continue. An instance observer reconciles a lost
-runner after its leases are released and can seek an independent assessment of a blocked
-queue. An explicit Pause or Stop withdraws permission to continue. A single-task run
-keeps its work for an explicit Resume.
+**Mark done** is your verdict from any unfinished state. A queue run persists the owner's
+intent to continue. While a supervisor owns the project, its remediator diagnoses failures
+and gives repairs to the execution worker. If the supervisor crashes, the instance observer
+waits for its leases to clear and resumes the recorded work. If the supervisor hands off an
+unresolved failure, the observer can request one independent, read-only second opinion on
+that evidence. A new plan returns to the worker through the same checks, review, validation,
+and repair budget. Both roles share the history of repairs already tried.
+
+The observer checks startup prerequisites directly. For example, when a missing Git identity
+is restored, the queue can start on its next preflight check. Local dependency probes time the
+running command and preserve its exit status and diagnostics through cleanup. An explicit Pause or Stop
+withdraws permission to continue. Run one keeps single-task recovery under the supervisor.
 
 Workers do not get to ask for permission. Review and validation run in a read-only sandbox by
 design and are told so; every role is told that permissions, sandbox limits and tooling are never

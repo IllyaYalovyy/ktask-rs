@@ -4,12 +4,14 @@ use super::{
     observer::{NETWORK_RECHECK_MS, recovery_network_error},
     process::capture_readonly_while,
     provider::{Access, Provider, Stream},
-    provider_invocation, registration,
+    provider_invocation, recovery, registration,
 };
 use crate::{
     application::{
-        Service, Task, VersionedTask, now_ms,
-        session::{ExecutionSession, ObserverAssessment},
+        Service, Task, VersionedTask,
+        execution::ObserverHandoff,
+        now_ms,
+        session::{ExecutionSession, ObserverAssessment, recovery_blocker, recovery_repair_key},
     },
     instance::Paths,
     scratch::Scratch,
@@ -28,7 +30,6 @@ pub(super) fn reconsider(
     intent: &ExecutionSession,
     task: &Task,
     evidence: &str,
-    repair_available: bool,
     stop: &AtomicBool,
 ) -> Result<()> {
     let Some(model) = remediation_model(task) else {
@@ -41,9 +42,24 @@ pub(super) fn reconsider(
     let workspace = Workspace::acquire(&service.project_root()?)?;
     let tools = service.resolve_tools(paths);
     let tree = workspace.fingerprint(&paths.cache.join("workers"))?;
-    let fingerprint = tools
+    let environment = tools
         .as_ref()
         .map_or("unavailable", |tools| tools.fingerprint.as_str());
+    let prior_cause = legacy_blocker(evidence);
+    let Some(attempt) = task.attempts.last() else {
+        return Ok(());
+    };
+    let blocker = attempt
+        .observer_blocker
+        .clone()
+        .unwrap_or_else(|| recovery_blocker(prior_cause));
+    // An upgraded queue may already have a completed assessment (or a provider
+    // retry deadline) keyed on its original full report.
+    let assessment_cause = if attempt.observer_handoff.is_none() {
+        evidence
+    } else {
+        &blocker
+    };
     let key = format!(
         "{:x}",
         Sha256::digest(
@@ -51,8 +67,8 @@ pub(super) fn reconsider(
                 task.id,
                 task.definition().number,
                 &tree,
-                fingerprint,
-                evidence
+                environment,
+                assessment_cause
             ])
             .to_string()
         )
@@ -71,7 +87,7 @@ pub(super) fn reconsider(
         &workspace,
         &tree,
         evidence,
-        repair_available,
+        &key,
         provider,
         intent.generation,
         stop,
@@ -81,10 +97,14 @@ pub(super) fn reconsider(
             service,
             task,
             intent.generation,
-            target,
             key,
-            repair_available,
             result,
+            RepairEvidence {
+                tree: &tree,
+                environment,
+                blocker: &blocker,
+                prior_cause,
+            },
         )?;
     }
     service.pause_settled()?;
@@ -98,39 +118,74 @@ enum ResultOfTurn {
     Deferred(i64),
 }
 
+struct RepairEvidence<'a> {
+    tree: &'a str,
+    environment: &'a str,
+    blocker: &'a str,
+    prior_cause: &'a str,
+}
+
+// Older stops did not store the original blocker independently of the verdict.
+fn legacy_blocker(report: &str) -> &str {
+    report
+        .split_once("\nRemediator: ")
+        .or_else(|| report.split_once("\nSupervisor diagnosis unavailable ("))
+        .map_or(report, |(cause, _)| cause)
+}
+
 fn record(
     service: &mut Service,
     task: &Task,
     generation: i64,
-    target: VersionedTask,
     key: String,
-    repair_available: bool,
     result: Result<ResultOfTurn>,
+    evidence: RepairEvidence<'_>,
 ) -> Result<()> {
+    let revision = task.definition().number;
+    let repair_before_workflow = match task
+        .attempts
+        .last()
+        .and_then(|attempt| attempt.observer_handoff)
+    {
+        Some(ObserverHandoff::ReconsiderBeforeWorkflow) => Some(true),
+        Some(ObserverHandoff::Reconsider) => Some(false),
+        _ => None,
+    };
     let (report, plan, key, retry_at_ms) = match result {
-        Ok(ResultOfTurn::Decision(diagnosis::Judgment::Repair { reason, plan }))
-            if service.observer_repair_was_tried(task.id, task.definition().number, &plan)? =>
-        {
-            (
-                format!(
-                    "Instance observer proposed a remedy already tried on this revision: {reason}"
-                ),
-                None,
-                key,
-                None,
-            )
-        }
-        Ok(ResultOfTurn::Decision(diagnosis::Judgment::Repair { reason, plan }))
-            if repair_available =>
-        {
-            (
-                format!("Instance observer approves an in-scope recovery: {reason}\n{plan}"),
-                Some(format!(
-                    "Instance observer repair: {reason}\n{plan}\nPreserve configuration, authority, existing work and the task's original goal. The supervisor owns checks and delivery."
-                )),
-                key,
-                None,
-            )
+        Ok(ResultOfTurn::Decision(diagnosis::Judgment::Repair { reason, plan })) => {
+            let repair_key =
+                recovery_repair_key(evidence.tree, evidence.environment, evidence.blocker, &plan);
+            let prior_key = recovery::recovery_key(
+                evidence.tree,
+                evidence.environment,
+                evidence.prior_cause,
+                &plan,
+            );
+            if service.recovery_repair_was_authorized(task.id, revision, &repair_key)?
+                || service.tried_recovery(task.id, revision, &prior_key)?
+                || service.recorded_repair_plan(task.id, revision, &plan, true)?
+            {
+                (
+                    format!(
+                        "Instance observer proposed a remedy already tried on this revision: {reason}"
+                    ),
+                    None,
+                    key,
+                    None,
+                )
+            } else {
+                (
+                    format!("Instance observer approves an in-scope recovery: {reason}\n{plan}"),
+                    Some((
+                        format!(
+                            "Instance observer repair: {reason}\n{plan}\nPreserve configuration, authority, existing work and the task's original goal. The supervisor owns checks and delivery."
+                        ),
+                        repair_key,
+                    )),
+                    key,
+                    None,
+                )
+            }
         }
         Ok(ResultOfTurn::Decision(decision)) => (
             format!(
@@ -162,11 +217,17 @@ fn record(
     };
     service.record_observer_diagnosis(
         generation,
-        target,
+        VersionedTask {
+            id: task.id,
+            version: task.version,
+        },
         ObserverAssessment {
             report: &report,
-            plan: plan.as_deref(),
-            revision: task.definition().number,
+            plan: plan
+                .as_ref()
+                .map(|(prompt, key)| (prompt.as_str(), key.as_str())),
+            repair_before_workflow,
+            revision,
             key: &key,
             retry_at_ms,
         },
@@ -188,7 +249,7 @@ fn diagnose(
     workspace: &Workspace,
     tree: &str,
     evidence: &str,
-    repair_available: bool,
+    key: &str,
     provider: Provider,
     generation: i64,
     stop: &AtomicBool,
@@ -209,7 +270,7 @@ fn diagnose(
     let definition = &task.definition().definition;
     let decisions = service.failure_decisions(task.id)?;
     let prompt = format!(
-        "You are the instance observer providing a second opinion after normal remediation stopped. You are read-only. Inspect the prior repair and evidence independently. Do not run commands or tests. Decide whether a concrete new workspace repair can achieve the original task under its existing authorization. Never repeat a previously tried operation on unchanged evidence. Never change owner decisions, system settings, credentials, permissions, explicit limits, or deliver directly. Wait for genuinely external setup or a consequential owner decision only after feasible recovery is ruled out. Repair is available within the current limits: {repair_available}. If a repair is available, return a specific plan an execution worker can verify. Otherwise escalate with the evidence and reason.\n\nTask #{}: {}\nGoal: {}\nCriteria: {:?}\nStop evidence: {evidence}\n{decisions}\n{packet_index}",
+        "You are the instance observer giving a read-only second opinion after the project supervisor handed off a blocker. Inspect the recorded evidence and prior repairs. Return repair only for a new workspace change the execution worker can make within the remaining budget and original goal. The supervisor owns execution, verification and delivery. Preserve owner decisions, credentials, permissions, settings and limits. Otherwise return escalate with the precise evidence and external action required. Do not run commands or tests.\n\nTask #{}: {}\nGoal: {}\nCriteria: {:?}\nStop evidence: {evidence}\n{decisions}\n{packet_index}",
         task.id, definition.title, definition.goal, definition.criteria
     );
     let launch = provider.launch(
@@ -217,7 +278,7 @@ fn diagnose(
         None,
         Access::ReadOnly,
         false,
-        &diagnosis::schema(repair_available, false),
+        &diagnosis::schema(true, false),
         prompt,
     );
     let mut invocation = provider_invocation(
@@ -252,9 +313,14 @@ fn diagnose(
                 return Ok(true);
             }
             next_check = Instant::now() + Duration::from_millis(250);
-            Ok(service.execution_session()?.is_some_and(|session| {
-                session.generation == generation && session.observer_enabled
-            }))
+            service.should_assess_observer_evidence(
+                generation,
+                VersionedTask {
+                    id: task.id,
+                    version: task.version,
+                },
+                key,
+            )
         })?;
     let mut stream = Stream::new(provider);
     let parsed = stream.feed(&stdout);
@@ -287,6 +353,11 @@ fn diagnose(
             Error::Conflict("Remediation provider returned no valid observer decision".into())
         })?;
     match &reply.judgment {
+        diagnosis::Judgment::Extend { .. } => {
+            return Err(Error::Conflict(
+                "Observer may propose a repair or escalate".into(),
+            ));
+        }
         diagnosis::Judgment::Repair { plan, .. } if plan.trim().is_empty() => {
             return Err(Error::Conflict(
                 "Observer returned an empty repair plan".into(),

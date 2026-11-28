@@ -22,6 +22,7 @@ stored_names! {
         Review => "review",
         Validate => "validate",
         Decide => "decide",
+        FinalJudge => "final_judge",
         Complete => "complete",
     }
 }
@@ -39,6 +40,16 @@ pub struct Progress {
 }
 
 impl Progress {
+    pub(super) fn reserve_repair(&mut self, why: &str) -> Result<()> {
+        require(
+            self.round < REPAIR_ROUNDS,
+            "The repair-round limit is exhausted",
+        )?;
+        self.round += 1;
+        self.why = why.lines().next().unwrap_or_default().to_owned();
+        Ok(())
+    }
+
     pub fn label(&self) -> String {
         let phase = match self.phase {
             Phase::Baseline => "Starting checks",
@@ -49,7 +60,7 @@ impl Progress {
             Phase::Check => "Check",
             Phase::Review => "Review",
             Phase::Validate => "Validate",
-            Phase::Decide => "Critical findings need a decision",
+            Phase::Decide | Phase::FinalJudge => "Critical findings need a decision",
             Phase::Replanned | Phase::Complete => "Complete",
         };
         let label = format!(

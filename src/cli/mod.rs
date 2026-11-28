@@ -590,7 +590,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         background,
         notify,
         continue_session,
-        observed_generation,
+        observed_launch,
         storage_resume,
         raise,
     } = command
@@ -646,7 +646,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             queue,
             notify: *notify,
             continue_session: *continue_session,
-            observed_generation: *observed_generation,
+            observed_launch: observed_launch.clone(),
             storage_resume,
         };
         let message = if *background {

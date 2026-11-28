@@ -82,8 +82,8 @@ impl Database {
             )?;
         }
         tx.execute(
-            "INSERT INTO attempts(project_id, task_id, revision, number, state, execution_token, started_at_ms, base_commit)
-             VALUES (?1, ?2, ?3, (SELECT coalesce(max(number), 0) + 1 FROM attempts WHERE task_id = ?2), 'running', ?4, ?5, ?6)",
+            "INSERT INTO attempts(project_id, task_id, revision, number, state, execution_token, started_at_ms, base_commit, observer_handoff)
+             VALUES (?1, ?2, ?3, (SELECT coalesce(max(number), 0) + 1 FROM attempts WHERE task_id = ?2), 'running', ?4, ?5, ?6, 'retained')",
             params![project, command.task_id, revision, command.execution_token, command.now_ms,base])?;
         let id = tx.last_insert_rowid();
         tx.execute(
@@ -112,7 +112,8 @@ impl Database {
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         require(!tx.query_row("SELECT EXISTS(SELECT 1 FROM execution_sessions WHERE project_id=(SELECT project_id FROM tasks WHERE id=?1) AND state='paused')", [command.task_id], |r| r.get::<_,bool>(0))?, "Queue was paused before this attempt resumed")?;
         let changed_rows = tx.execute(
-            "UPDATE attempts SET state = 'running', wait_reason = NULL, waiting_since_ms = NULL, resume_at_ms = NULL
+            "UPDATE attempts SET state = 'running', wait_reason = NULL, waiting_since_ms = NULL, resume_at_ms = NULL,
+                 observer_handoff = 'retained', observer_blocker = NULL
              WHERE task_id = ?1 AND execution_token = ?3 AND state IN ('waiting', 'paused')
                AND (waiting_since_ms IS NULL OR waiting_since_ms <= ?4)
                AND (resume_at_ms IS NULL OR resume_at_ms <= ?4)

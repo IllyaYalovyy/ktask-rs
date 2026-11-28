@@ -43,6 +43,9 @@ pub struct Invocation {
     /// Guardian setup and post-exit cleanup are outside this budget.
     #[serde(default)]
     pub time_limit_ms: Option<u64>,
+    /// Dependency probes wait for the supervisor's startup acknowledgment.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub(super) probe_start: bool,
     pub cwd: PathBuf,
     pub prompt: String,
     pub schema: Option<serde_json::Value>,
@@ -73,6 +76,7 @@ impl Invocation {
             unset_env: Vec::new(),
             scratch_limits: None,
             time_limit_ms: None,
+            probe_start: false,
             cwd,
             prompt: String::new(),
             schema: None,
@@ -148,25 +152,24 @@ pub(crate) fn fixture_supervisor() -> Result<PathBuf> {
         .ok_or_else(|| Error::Conflict("The built ktask-dev fixture is missing".into()))
 }
 
-/// The deadline covers the command, its descendants and output collection.
+const PROBE_START_ACK: u8 = 1;
+const PROBE_START_TIMEOUT: Duration = Duration::from_secs(10);
+
+/// Bound the producer in the guardian and collect its receipt after cleanup.
 pub fn capture_probe(
     supervisor: &std::path::Path,
     spec: &Invocation,
     timeout: Duration,
 ) -> Result<(i32, Vec<u8>, Vec<u8>)> {
     const LIMIT: usize = 4096;
-    let mut worker = Worker::spawn(supervisor, spec)?;
-    let deadline = Instant::now() + timeout;
+    let mut spec = spec.clone();
+    spec.probe_start = true;
+    spec.time_limit_ms = Some(timeout.as_millis().try_into().unwrap_or(u64::MAX));
+    let mut worker = Worker::spawn(supervisor, &spec)?;
+    worker.confirm_probe_start(PROBE_START_TIMEOUT)?;
     let mut stdout = Vec::new();
     let mut stderr = Vec::new();
     loop {
-        if Instant::now() >= deadline {
-            worker.join()?;
-            return Err(Error::Conflict(format!(
-                "Dependency probe timed out after {} seconds",
-                timeout.as_secs()
-            )));
-        }
         match worker.receive(Duration::from_millis(20))? {
             Received::Idle => {}
             Received::Output { stream, bytes } => {
@@ -183,6 +186,12 @@ pub fn capture_probe(
                 }
                 output.extend(bytes);
             }
+            Received::Exited(_) if worker.timed_out() => {
+                return Err(Error::Conflict(format!(
+                    "Dependency probe timed out after {} seconds",
+                    timeout.as_secs()
+                )));
+            }
             Received::Exited(code) => return Ok((code, stdout, stderr)),
             Received::Note(_) => {}
             Received::Failed(error) => return Err(worker.failure(error)),
@@ -196,6 +205,7 @@ pub fn capture_probe(
 }
 #[derive(Serialize, Deserialize)]
 pub enum Message {
+    ProbeReady,
     Output {
         stream: String,
         bytes: Vec<u8>,
@@ -287,6 +297,8 @@ impl Drop for Lease {
     }
 }
 
+pub(super) const WORKSPACE_BUSY: &str = "Workspace is already owned by a runner/worker";
+
 /// Takes ownership: an exclusive lock held for the owner's lifetime. Status checks
 /// ([`inspect`]) hold a shared lock for an instant, so contention from them is retried;
 /// only an exclusive holder is another owner.
@@ -307,9 +319,7 @@ pub fn lock(path: &std::path::Path) -> Result<Lease> {
         match file.try_lock_shared() {
             Ok(()) => file.unlock()?,
             Err(TryLockError::WouldBlock) => {
-                return Err(Error::Conflict(
-                    "Workspace is already owned by a runner/worker".into(),
-                ));
+                return Err(Error::Conflict(WORKSPACE_BUSY.into()));
             }
             Err(TryLockError::Error(error)) => return Err(error.into()),
         }
@@ -473,8 +483,9 @@ enum CheckClock {
 }
 
 impl CheckClock {
-    fn start(instance: Instance, scratch: &std::path::Path) -> Self {
-        if instance == Instance::Development
+    fn start(instance: Instance, scratch: &std::path::Path, probe: bool) -> Self {
+        if !probe
+            && instance == Instance::Development
             && std::env::var("KTASK_TEST_CHECK_CLOCK").is_ok_and(|value| value == "1")
         {
             Self::Fixture(scratch.join("check-clock-ready"))
@@ -490,6 +501,22 @@ impl CheckClock {
             Self::Fixture(_) => Duration::ZERO,
         }
     }
+}
+
+fn await_probe_start(spec: &Invocation, stdin: &io::Stdin) -> io::Result<()> {
+    if !spec.probe_start {
+        return Ok(());
+    }
+    // The supervisor may reap a stalled guardian until it sends the ack.
+    send(&Message::ProbeReady)?;
+    let mut ack = [0];
+    stdin.lock().read_exact(&mut ack)?;
+    if ack != [PROBE_START_ACK] {
+        return Err(io::Error::other(
+            "Invalid dependency probe startup acknowledgment",
+        ));
+    }
+    Ok(())
 }
 
 pub fn worker(instance: Instance) -> Result<WorkerResult> {
@@ -517,6 +544,7 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
     lease.write_all(scratch.path().as_os_str().as_encoded_bytes())?;
     lease.write_all(b"\n")?;
     lease.sync_all()?;
+    await_probe_start(&spec, &stdin)?;
     let artifact_dir = scratch.path().join("artifacts");
     if spec.artifact_target.is_some() {
         std::fs::create_dir(&artifact_dir)?;
@@ -590,7 +618,7 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
     let mut child = Group(command.spawn()?);
     let timer = spec.time_limit_ms.map(|limit| {
         (
-            CheckClock::start(instance, scratch.path()),
+            CheckClock::start(instance, scratch.path(), spec.probe_start),
             Duration::from_millis(limit),
         )
     });
@@ -938,6 +966,26 @@ impl Worker {
         self.child.stdin.take();
     }
 
+    fn confirm_probe_start(&mut self, timeout: Duration) -> Result<()> {
+        let reason = match self.messages.recv_timeout(timeout) {
+            Ok(Message::ProbeReady) => {
+                let input = self.child.stdin.as_mut().expect("probe lifeline");
+                input.write_all(&[PROBE_START_ACK])?;
+                return Ok(input.flush()?);
+            }
+            Ok(Message::Error(error)) => return Err(self.failure(error)),
+            Err(mpsc::RecvTimeoutError::Timeout) => format!(
+                "Dependency probe guardian did not start after {} seconds",
+                timeout.as_secs()
+            ),
+            _ => "Dependency probe guardian disconnected before starting".into(),
+        };
+        // No subprocess is allowed before the ack. The probe's scratch owner
+        // can safely clean up anything the guardian created during setup.
+        self.child.kill()?;
+        Err(Error::Conflict(reason))
+    }
+
     /// The worker message pump: waits up to `wait` for the next guardian message. Final
     /// messages join the guardian first, so its cleanup has finished when they return.
     pub fn receive(&mut self, wait: Duration) -> Result<Received> {
@@ -946,6 +994,9 @@ impl Worker {
             None => self.messages.recv_timeout(wait),
         };
         Ok(match message {
+            Ok(Message::ProbeReady) => {
+                Received::Failed("Unexpected dependency probe startup notification".into())
+            }
             Ok(Message::Output { stream, bytes }) => Received::Output { stream, bytes },
             Ok(Message::Note(note)) => Received::Note(note),
             Ok(Message::Exit {
@@ -1103,6 +1154,112 @@ pub fn stop_orphaned_workers(marker: &[u8]) -> Result<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn probe_fixture(command: &str) -> Result<(Scratch, Invocation)> {
+        let fixture = Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let spec = Invocation::new(
+            "/bin/sh".into(),
+            vec!["-c".into(), command.into()],
+            fixture.path().to_owned(),
+            fixture.path().join("guardian"),
+            fixture.path().join("worker.lock"),
+        );
+        Ok((fixture, spec))
+    }
+
+    fn await_probe_fixture<T>(mut observe: impl FnMut() -> Option<T>) -> T {
+        let deadline = Instant::now() + Duration::from_secs(10);
+        loop {
+            if let Some(value) = observe() {
+                return value;
+            }
+            assert!(
+                Instant::now() < deadline,
+                "probe fixture did not reach its gate"
+            );
+            thread::sleep(Duration::from_millis(5));
+        }
+    }
+
+    #[test]
+    fn dependency_probe_keeps_exit_receipt_after_slow_cleanup() -> Result<()> {
+        let (fixture, spec) = probe_fixture(
+            "echo $$ > producer; while [ ! -f release ]; do sleep .01; done; \
+             printf 'probe output'; printf 'probe diagnostic' >&2; exit 17",
+        )?;
+        let supervisor = fixture_supervisor()?;
+        let timeout = Duration::from_secs(3);
+        let (code, stdout, stderr) = thread::scope(|scope| {
+            let probe = scope.spawn(|| capture_probe(&supervisor, &spec, timeout));
+            let producer: u32 = await_probe_fixture(|| {
+                std::fs::read_to_string(fixture.path().join("producer"))
+                    .ok()?
+                    .trim()
+                    .parse()
+                    .ok()
+            });
+            let sweep = File::open(spec.scratch_root.join(".sweep.lock"))?;
+            sweep.lock()?;
+            std::fs::write(fixture.path().join("release"), "")?;
+            let proc = PathBuf::from(format!("/proc/{producer}"));
+            await_probe_fixture(|| (!proc.exists()).then_some(()));
+            // The producer is reaped. Only the guardian's scratch cleanup is held.
+            assert!(!probe.is_finished());
+            thread::sleep(timeout);
+            sweep.unlock()?;
+            probe.join().expect("probe capture")
+        })?;
+        assert_eq!(code, 17);
+        assert_eq!(stdout, b"probe output");
+        assert_eq!(stderr, b"probe diagnostic");
+        Ok(())
+    }
+
+    #[test]
+    fn dependency_probe_timeout_reaps_descendants_and_cleans_scratch() -> Result<()> {
+        let (fixture, spec) = probe_fixture(
+            "sleep 8 & echo $! > descendant; printf '%s' \"$TMPDIR\" > scratch; wait",
+        )?;
+        let error = capture_probe(&fixture_supervisor()?, &spec, Duration::from_secs(1))
+            .expect_err("a slow producer must time out");
+        assert_eq!(
+            error.to_string(),
+            "command conflict: Dependency probe timed out after 1 seconds"
+        );
+        let descendant: u32 = std::fs::read_to_string(fixture.path().join("descendant"))?
+            .trim()
+            .parse()
+            .expect("sleep PID");
+        assert!(!PathBuf::from(format!("/proc/{descendant}")).exists());
+        let scratch = PathBuf::from(std::fs::read_to_string(fixture.path().join("scratch"))?);
+        assert!(!scratch.exists());
+        assert_eq!(lock(&spec.worker_lock)?.metadata()?.len(), 0);
+        Ok(())
+    }
+
+    #[test]
+    fn dependency_probe_startup_timeout_cancels_before_launch() -> Result<()> {
+        let (fixture, mut spec) = probe_fixture("touch producer-started")?;
+        spec.probe_start = true;
+        let mut worker = Worker::spawn(&fixture_supervisor()?, &spec)?;
+        // Withhold the startup frame from the confirmation path. The guardian
+        // has reached readiness and must still be waiting for acknowledgment.
+        assert!(matches!(
+            worker.messages.recv_timeout(PROBE_START_TIMEOUT),
+            Ok(Message::ProbeReady)
+        ));
+        let error = worker
+            .confirm_probe_start(Duration::from_millis(50))
+            .expect_err("the missing startup frame must time out");
+        assert!(
+            error
+                .to_string()
+                .contains("Dependency probe guardian did not start")
+        );
+        assert!(!worker.child.wait()?.success());
+        assert!(!fixture.path().join("producer-started").exists());
+        Ok(())
+    }
 
     #[test]
     fn final_enqueue_and_delivery_failures_keep_resource_outcome() {

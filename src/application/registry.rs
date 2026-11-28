@@ -35,12 +35,13 @@ const BY_ATTEMPT: [&str; 17] = [
     "artifact_reservations",
 ];
 /// Rows that belong to a task and carry no project of their own.
-const BY_TASK: [&str; 7] = [
+const BY_TASK: [&str; 8] = [
     "criterion_results",
     "acceptance_criteria",
     "revision_lenses",
     "revision_categories",
     "revision_models",
+    "recovery_repairs",
     "task_revisions",
     "task_lifecycle_events",
 ];

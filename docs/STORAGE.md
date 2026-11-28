@@ -296,6 +296,8 @@ erDiagram
     project_checks o|--o{ attempt_steps : "project_check_id, project_id"
     ai_sessions o|--o{ attempt_steps : "session_id, project_id, task_id, role, provider"
     attempts ||--o| attempt_progress : "attempt_id"
+    attempts ||--o{ recovery_repairs : "attempt_id, task_id"
+    task_revisions ||--o{ recovery_repairs : "task_id, revision"
     attempts ||--o{ lens_reviews : "attempt_id"
     attempt_steps ||--o| lens_reviews : "step_id"
     attempt_steps ||--o| check_timeouts : "step_id"
@@ -543,7 +545,7 @@ Durable phase within one attempt. Initial implementation is round zero; at most 
 | --- | --- | --- | --- |
 | `attempt_id` | INTEGER | no | Owning attempt. |
 | `repair_round` | INTEGER | no | Zero for implementation, then 1 through 10. |
-| `phase` | TEXT | no | baseline (checks on the clean starting commit), implement, judge, replanned, fix, integrate, check, review, validate, decide, complete. |
+| `phase` | TEXT | no | baseline (checks on the clean starting commit), implement, judge, replanned, fix, integrate, check, review, validate, decide, final_judge, complete. The final judge resumes from the saved critical validation evidence. |
 | `context` | TEXT | no | Current findings and authorized repair plan. |
 | `evidence` | TEXT | no | Current round's assessments and durable transcript references. |
 | `verified_tree` | TEXT | no | Git tree fingerprint binding the retained proof to source content. |
@@ -603,6 +605,7 @@ Check counts sum completed Rust test-harness summaries in an actual check's reta
 | `started_at_ms` | INTEGER | no | Start time. |
 | `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
 | `report` | TEXT | yes | Human-readable summary/evidence; not a serialized entity. |
+| `final_question` | TEXT | yes | Owner question from a completed final remediation judgment. Reused from the same step if the attempt has not yet entered the wait. |
 
 - PK `(id)`.
 - FK `(project_check_id, project_id)` → `project_checks(id, project_id)`.
@@ -641,6 +644,8 @@ One execution against an exact revision; retry creates another row. This is the 
 | `base_commit` | TEXT | yes | Checkout commit before this attempt, if available. |
 | `head_commit` | TEXT | yes | Resulting commit, if available. |
 | `report` | TEXT | yes | Human-readable summary/evidence; not a serialized entity. |
+| `observer_handoff` | TEXT | yes | Supervisor disposition recorded with settlement. A second opinion uses `reconsider`, or `reconsider_before_workflow` when a delivery operation blocks verification from starting. Recoverable transport uses `retry_transport`. Final verdicts use `final`. Other workflows retain ownership. NULL identifies earlier rows. |
+| `observer_blocker` | TEXT | yes | SHA-256 of the original blocker identity before remediation commentary. |
 
 - PK `(id)`.
 - FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
@@ -887,6 +892,8 @@ workspace lease and explicit worker recovery still govern execution.
 | `observer_retry_at_ms` | INTEGER | yes | Earliest next retry of a transient failure. |
 | `observer_diagnosis_key` | TEXT | yes | Task, revision and evidence binding for the second opinion. |
 | `observer_plan` | TEXT | yes | Unconsumed observer repair plan. |
+| `observer_repair_key` | TEXT | yes | Identity of the pending repair. It enters shared repair history when the attempt adopts the plan. |
+| `observer_repair_before_workflow` | INTEGER | yes | Whether the pending repair must run before delivery preparation or reconciliation. NULL allows an older pending plan to infer its route from the delivery stage. |
 | `observer_plan_task` | INTEGER | yes | Task to which the observer plan belongs. |
 | `observer_plan_revision` | INTEGER | yes | Revision against which the plan was judged. |
 
@@ -1588,6 +1595,24 @@ Human intervention requested during an attempt. Open has no answer/resolution; a
 - PK `(id)`.
 - FK `(attempt_id)` → `attempts(id)`.
 - Index `ix_questions_attempt`: `INDEX ix_questions_attempt ON questions(attempt_id, id)`.
+
+### recovery_repairs
+
+The supervisor and observer share this history of authorized repairs. The key binds the
+proposed plan to the original diagnostic, workspace tree and resolved tool environment.
+An attempt records authorization and its repair round in the same transaction that
+installs the plan. New observer approvals use `observer.repair_approved` in the event log.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `task_id` | INTEGER | no | Task that owns the repair. |
+| `revision` | INTEGER | no | Exact definition under which the repair was authorized. |
+| `repair_key` | TEXT | no | SHA-256 of the normalized plan and its evidence. |
+| `attempt_id` | INTEGER | no | Attempt that adopted the repair. |
+
+- PK `(task_id, revision, repair_key)`.
+- FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
+- FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
 
 ### resource_breaches
 

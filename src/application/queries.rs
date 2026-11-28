@@ -741,11 +741,7 @@ impl Service {
     }
     /// Launch diagnostics are durable even when preflight stops before an attempt exists.
     pub fn record_launch_result(&mut self, task: i64, message: &str) -> Result<()> {
-        self.db.connection().execute(
-            "INSERT INTO events(project_id,task_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,'launch',?4,?5)",
-            params![self.project_id, task, now_ms(), if message.is_empty() { "info" } else { "error" }, if message.is_empty() { "Supervisor started" } else { message }],
-        )?;
-        Ok(())
+        record_launch_result(self.db.connection(), self.project_id, task, message)
     }
 
     pub fn latest_launch_issue(&self, task: i64) -> Result<Option<String>> {
@@ -754,7 +750,7 @@ impl Service {
     pub fn failure_decisions(&self, task: i64) -> Result<String> {
         let mut evidence = String::new();
         let mut stmt = self.db.connection().prepare(
-            "SELECT message FROM events WHERE project_id=?1 AND task_id=?2 AND kind IN ('remediation.repair','remediation.ask','observer.assessed') ORDER BY id DESC LIMIT 10",
+            "SELECT message FROM events WHERE project_id=?1 AND task_id=?2 AND kind IN ('remediation.repair','remediation.ask','observer.assessed','observer.repair_approved') ORDER BY id DESC LIMIT 10",
         )?;
         for message in stmt.query_map(params![self.project_id, task], |row| {
             row.get::<_, String>(0)
@@ -903,6 +899,19 @@ impl Service {
             events,
         })
     }
+}
+
+pub(super) fn record_launch_result(
+    db: &Connection,
+    project: i64,
+    task: i64,
+    message: &str,
+) -> Result<()> {
+    db.execute(
+        "INSERT INTO events(project_id,task_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,'launch',?4,?5)",
+        params![project, task, now_ms(), if message.is_empty() { "info" } else { "error" }, if message.is_empty() { "Supervisor started" } else { message }],
+    )?;
+    Ok(())
 }
 
 pub(super) fn latest_launch_issue(
@@ -1092,7 +1101,7 @@ fn attempts(
     historical_logs: bool,
     mut live: Option<&mut LiveOutput>,
 ) -> Result<Vec<Attempt>> {
-    let mut stmt = db.prepare_cached("SELECT a.id, a.revision, a.state, a.outcome, a.active_ms, a.wait_reason, a.resume_at_ms, (SELECT session_id FROM attempt_steps WHERE attempt_id = a.id AND role = 'execution' ORDER BY ordinal DESC LIMIT 1), (SELECT sum(cost_microusd) FROM model_calls WHERE step_id IN (SELECT id FROM attempt_steps WHERE attempt_id = a.id)), a.report, (SELECT prompt FROM questions WHERE attempt_id = a.id AND state = 'open' ORDER BY id DESC LIMIT 1), EXISTS(SELECT 1 FROM output_pruning WHERE attempt_id=a.id), a.failure_category, coalesce((SELECT size_bytes FROM output_pruning_progress WHERE attempt_id=a.id),0), coalesce((SELECT removed_records FROM output_pruning_progress WHERE attempt_id=a.id),0) FROM attempts a WHERE task_id = ?1 ORDER BY number")?;
+    let mut stmt = db.prepare_cached("SELECT a.id, a.revision, a.state, a.outcome, a.active_ms, a.wait_reason, a.resume_at_ms, (SELECT session_id FROM attempt_steps WHERE attempt_id = a.id AND role = 'execution' ORDER BY ordinal DESC LIMIT 1), (SELECT sum(cost_microusd) FROM model_calls WHERE step_id IN (SELECT id FROM attempt_steps WHERE attempt_id = a.id)), a.report, (SELECT prompt FROM questions WHERE attempt_id = a.id AND state = 'open' ORDER BY id DESC LIMIT 1), EXISTS(SELECT 1 FROM output_pruning WHERE attempt_id=a.id), a.failure_category, coalesce((SELECT size_bytes FROM output_pruning_progress WHERE attempt_id=a.id),0), coalesce((SELECT removed_records FROM output_pruning_progress WHERE attempt_id=a.id),0), a.observer_handoff, a.observer_blocker FROM attempts a WHERE task_id = ?1 ORDER BY number")?;
     let mut attempts = stmt
         .query_map([task], |r| {
             Ok(Attempt {
@@ -1114,6 +1123,8 @@ fn attempts(
                 output_pruning_bytes: r.get(13)?,
                 output_pruning_records: r.get(14)?,
                 report: r.get(9)?,
+                observer_handoff: r.get(15)?,
+                observer_blocker: r.get(16)?,
                 worker_claim: None,
                 question: r.get(10)?,
                 steps: Vec::new(),

@@ -23,19 +23,35 @@ use crate::{
 use std::{
     io::Write,
     ops::ControlFlow,
+    path::Path,
     sync::atomic::{AtomicBool, Ordering},
 };
 
 pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<String> {
-    let mut registration = Registration::start(paths, service.project_id)?;
-    let workspace = Workspace::acquire(&service.project_root()?)?;
+    let mut registration = session::notify_startup_busy(
+        Registration::start(paths, service.project_id),
+        options.notify,
+    )?;
+    let workspace = session::retry_startup_check(
+        service,
+        options.observed_launch.as_ref(),
+        Workspace::acquire(&service.project_root()?),
+    );
+    let workspace = session::notify_startup_busy(workspace, options.notify)?;
     if let Some(request) = &options.storage_resume {
         service.require_storage_resume(&request.pause)?;
+    }
+    if let Some(claim) = &options.observed_launch {
+        service.start_observed_launch(claim)?;
     }
     // Holding the lease proves no supervisor owns the project: a running attempt is orphaned.
     service.settle_orphan()?;
     control::finish_pending_with_workspace(service, &workspace)?;
-    workspace::git_identity(&workspace.root)?;
+    session::retry_startup_check(
+        service,
+        options.observed_launch.as_ref(),
+        workspace::git_identity(&workspace.root),
+    )?;
     // Before anything reclaims scratch: evidence a stopped guardian kept is archived now.
     evidence::finish(service, &workspace, &paths.cache.join("workers"))?;
     let stop = process::stopped()?;
@@ -51,7 +67,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     }
     let queue = open_session(service, options)?;
     registration.admitted();
-    if queue && options.observed_generation.is_none() {
+    if queue && options.observed_launch.is_none() {
         super::observer::ensure(paths);
     }
     let result = run_inner(
@@ -202,10 +218,11 @@ fn run_inner(
     options: &Options,
     launch: &attempt::Launch<'_>,
 ) -> Result<String> {
-    require(
+    let checks = require(
         !checks_required(service)? || !service.checks()?.is_empty(),
         "Configure at least one real check: check-set build --command 'make check'",
-    )?;
+    );
+    session::retry_startup_check(service, options.observed_launch.as_ref(), checks)?;
     let workspace = launch.workspace;
     let stop = launch.stop;
     let mut expected = options
@@ -218,7 +235,10 @@ fn run_inner(
     // Set by a failure: the next attempt is the supervisor's own repair. A replanned task's
     // is too, whenever it is current again (after any inserted prerequisites).
     let mut repairing = false;
-    let mut observed_opening = options.observed_generation.is_some();
+    let mut observed_target = options.observed_launch.as_ref().map(|claim| VersionedTask {
+        id: claim.task,
+        version: claim.version,
+    });
     let mut auto_provision_attempted = std::collections::BTreeSet::new();
     loop {
         if let Some(halt) = halted(service, stop)? {
@@ -232,10 +252,21 @@ fn run_inner(
             service.reconcile_storage()?;
             return Ok("Queue complete".into());
         };
+        let observed_opening = options
+            .observed_launch
+            .as_ref()
+            .filter(|_| observed_target.is_some());
+        if let Some(target) = observed_target {
+            require(
+                task.id == target.id && task.version == target.version,
+                "Current task changed after the observer reserved its launch",
+            )?;
+        }
         if task.state() == State::NeedsDependency
             && auto_provision_attempted.insert(task.id)
-            && service.try_auto_provision_wait(paths)?
+            && let Some(provisioned) = service.try_auto_provision_wait(paths, task.id)?
         {
+            observed_target = observed_target.map(|_| provisioned);
             continue;
         }
         if let Some(stopped) = admit(service, &task, notified)? {
@@ -247,7 +278,7 @@ fn run_inner(
         retire_build_generations(paths, workspace);
         let (task, revised) = adopt_revision(service, task)?;
         require_expected_task(expected, Some(&task))?;
-        if !service.admit_dependencies_for_run(
+        let Some(admitted) = service.authorize_dependencies_for_run(
             VersionedTask {
                 id: task.id,
                 version: task.version,
@@ -255,24 +286,39 @@ fn run_inner(
             &paths.cache.join("workers"),
             &paths.executable,
             paths,
-        )? {
-            if auto_provision_attempted.insert(task.id) && service.try_auto_provision_wait(paths)? {
+        )?
+        else {
+            if auto_provision_attempted.insert(task.id)
+                && let Some(provisioned) = service.try_auto_provision_wait(paths, task.id)?
+            {
+                observed_target = observed_target.map(|_| provisioned);
                 continue;
             }
             return Ok(format!(
                 "Waiting for dependency on task #{}; use dependency recheck after setup",
                 task.id
             ));
-        }
+        };
         let task = current_for_launch(service, expected)?
             .ok_or_else(|| Error::Conflict("Current task disappeared".into()))?;
-        preflight(service, &task.definition().definition)?;
-        let repair = std::mem::take(&mut repairing)
-            || std::mem::take(&mut observed_opening) && continuing_failed_revision(&task);
+        require(
+            task.id == admitted.id && task.version == admitted.version,
+            "Current task changed during prerequisite admission",
+        )?;
+        session::retry_startup_check(
+            service,
+            observed_opening,
+            preflight(service, &task.definition().definition),
+        )?;
+        let observed = observed_target.is_some();
+        let repair =
+            std::mem::take(&mut repairing) || observed && continuing_failed_revision(&task);
         if !repair && !revised && !retains_task_work(service, &task)? {
-            if !service.pending_delivery_handoff(task.id)? {
-                workspace.require_no_git_operation()?;
-            }
+            session::retry_startup_check(
+                service,
+                observed_opening,
+                check_fresh_git(service, &workspace.root, &task),
+            )?;
             if !workspace.clean()? {
                 workspace.preserve_owner_work()?;
             }
@@ -280,13 +326,15 @@ fn run_inner(
         let opening = opening(service, workspace, &task, revised, repair)?;
         let begun = attempt::begin(service, workspace, &task, opening)?;
         expected = None;
+        observed_target = None;
+        let announce = options.notify && !notified;
         if launch.queue {
-            service.supervisor_continuing_queue()?;
-        }
-        if options.notify && !notified {
-            // Recorded before the launcher hears of the run, so it always precedes the
-            // events of the run itself.
+            service.supervisor_continuing_queue_with_launch(announce.then_some(task.id))?;
+        } else if announce {
             service.record_launch_result(task.id, "")?;
+        }
+        if announce {
+            // The durable receipt always precedes confirmation to the launcher.
             // The launcher may have closed its end of this pipe already: a detached
             // runner never depends on it, so a failed notification is no failure.
             let mut stdout = std::io::stdout();
@@ -301,7 +349,7 @@ fn run_inner(
             Then::Repair => repairing = true,
             Then::Return(message) => {
                 if auto_provision_attempted.insert(task.id)
-                    && service.try_auto_provision_wait(paths)?
+                    && service.try_auto_provision_wait(paths, task.id)?.is_some()
                 {
                     continue;
                 }
@@ -317,6 +365,20 @@ fn retains_task_work(service: &Service, task: &Task) -> Result<bool> {
         || service.inherits_delivery_handoff(task.id)?)
 }
 
+fn check_fresh_git(service: &Service, root: &Path, task: &Task) -> Result<()> {
+    if !service.pending_delivery_handoff(task.id)? {
+        workspace::require_no_git_operation(root)?;
+    }
+    Ok(())
+}
+
+pub(super) fn check_startup_git(service: &Service, root: &Path, task: &Task) -> Result<()> {
+    if task.state() == State::Pending && !retains_task_work(service, task)? {
+        check_fresh_git(service, root, task)?;
+    }
+    Ok(())
+}
+
 pub(super) fn restore_owner_work(service: &mut Service, workspace: &Workspace) -> Result<()> {
     if let Some(task) = service.current_task()?
         && (retains_task_work(service, &task)? || service.pending_delivery_handoff(task.id)?)
@@ -330,8 +392,8 @@ pub(super) fn restore_owner_work(service: &mut Service, workspace: &Workspace) -
 fn open_session(service: &mut Service, options: &Options) -> Result<bool> {
     if let Some(request) = &options.storage_resume {
         service.resume_with_storage_budget(&request.pause, request.value, request.queue_override)
-    } else if let Some(generation) = options.observed_generation {
-        service.start_observed_launch(generation)?;
+    } else if options.observed_launch.is_some() {
+        // The observer reservation was adopted under the leases before preflight.
         service.clear_launch_storage_pause()?;
         Ok(true)
     } else if options.continue_session {
@@ -459,9 +521,11 @@ fn reclaim(
     Ok(ControlFlow::Continue(storage))
 }
 
+pub(super) const STORAGE_RESERVE: &str = "Storage capacity reserve reached:";
+
 fn capacity_reached(storage: &Preview) -> String {
     format!(
-        "Storage capacity reserve reached: {} of {} bytes and {} of {} files/directories projected; next eligible page has {} bytes in {} attempts; {} bytes are protected or outside this page, of which evidence of {} bytes is younger than the {}-day minimum age, {} bytes is referenced by reused checks and {} bytes belongs to open work (last reconciled SQLite {}, WAL {}, runner logs {}, evidence {}; reusable SQLite {}){}. Additional work is paused until capacity is raised, the minimum age passes or retained data is reclaimed; evidence younger than the minimum is never deleted",
+        "{STORAGE_RESERVE} {} of {} bytes and {} of {} files/directories projected; next eligible page has {} bytes in {} attempts; {} bytes are protected or outside this page, of which evidence of {} bytes is younger than the {}-day minimum age, {} bytes is referenced by reused checks and {} bytes belongs to open work (last reconciled SQLite {}, WAL {}, runner logs {}, evidence {}; reusable SQLite {}){}. Additional work is paused until capacity is raised, the minimum age passes or retained data is reclaimed; evidence younger than the minimum is never deleted",
         storage.allocated_bytes,
         storage.effective_max_bytes,
         storage.allocated_files,

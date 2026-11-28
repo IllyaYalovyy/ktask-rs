@@ -592,8 +592,8 @@ pub enum Command {
         /// Internal handoff after an intervention in an existing queue session.
         #[arg(long, hide = true)]
         continue_session: bool,
-        #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "storage_resume"])]
-        observed_generation: Option<i64>,
+        #[arg(long, hide = true, requires_all = ["notify", "continue_session", "queue"], conflicts_with_all = ["raise", "background", "storage_resume"], value_parser = parse_observed_launch)]
+        observed_launch: Option<crate::application::session::ObservedLaunch>,
         /// Accepted storage offer passed to the detached supervisor.
         #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "background", "continue_session"])]
         storage_resume: Option<String>,
@@ -1205,6 +1205,12 @@ pub struct EffortSetting {
 }
 #[derive(Clone, Copy)]
 pub struct Limit(pub Option<i64>);
+fn parse_observed_launch(
+    s: &str,
+) -> Result<crate::application::session::ObservedLaunch, serde_json::Error> {
+    serde_json::from_str(s)
+}
+
 fn positive(s: &str) -> Result<i64, String> {
     s.parse::<i64>()
         .ok()

@@ -6,7 +6,10 @@ use super::{
 };
 use crate::{
     application::{
-        Service, Task, VersionedTask, delivery::Stage, execution::Run, now_ms, require,
+        Service, Task, VersionedTask,
+        delivery::Stage,
+        execution::{ObserverHandoff, ObserverStop, Run},
+        now_ms, require,
         stop::unresolvable,
     },
     instance::Paths,
@@ -244,7 +247,9 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
         earlier_task_ms: service.earlier_task_active_ms(&run)?,
         tools,
     };
-    let result = match service.install_observer_plan(&run) {
+    let result = match service.install_observer_plan(&run, |service| {
+        cycle::progress_or_opening(service, &run, &context, opening)
+    }) {
         Ok(()) => super::recovery::run(service, &run, &mut context, opening, delivery),
         Err(_) if context.interrupted(service, &run)? => Ok(Outcome::Paused),
         Err(error) => Err(error),
@@ -291,11 +296,6 @@ fn settle_result(result: Result<Outcome>, had_rate_wait: bool) -> Outcome {
         {
             Outcome::RateLimit(None)
         }
-        Ok(Outcome::DiagnosisUnavailable(what, category, message)) => {
-            Outcome::DeliveryBlocked(format!(
-                "{what} diagnosis unavailable ({category}): {message}. Restore the remediation provider, then Resume"
-            ))
-        }
         Ok(outcome) => outcome,
         Err(Error::Capacity(refusal)) => Outcome::StorageBlocked(refusal),
         Err(error) => match resource_limit(&error) {
@@ -320,7 +320,7 @@ pub(super) fn drive(
         return Ok(outcome);
     }
     if let Err(error) = delivery {
-        return Ok(Outcome::DeliveryFailure(error.to_string()));
+        return Ok(Outcome::DeliveryPreparationFailure(error.to_string()));
     }
     let mut delivery_retries = 0_u32;
     loop {
@@ -331,13 +331,18 @@ pub(super) fn drive(
                 if let Some(outcome) =
                     delivery::retry(service, run, ctx, &error, &mut delivery_retries)?
                 {
-                    return Ok(outcome);
+                    return Ok(match outcome {
+                        Outcome::DeliveryFailure(reason) => {
+                            Outcome::DeliveryPreparationFailure(reason)
+                        }
+                        other => other,
+                    });
                 }
                 continue;
             }
         }
         if let Err(error) = delivery::reconcile_resume(service, run, ctx) {
-            return Ok(Outcome::DeliveryFailure(error.to_string()));
+            return Ok(Outcome::DeliveryPreparationFailure(error.to_string()));
         }
         let summary = match verify(service, run, ctx, opening)? {
             Outcome::Passed(summary) => summary,
@@ -513,6 +518,29 @@ fn settle(
     ctx: &Context<'_>,
     outcome: Outcome,
 ) -> Result<Then> {
+    let (outcome, handoff, blocker) = match outcome {
+        Outcome::ObserverStop {
+            stop,
+            handoff,
+            blocker,
+        } => (*stop, handoff, Some(blocker)),
+        Outcome::FinalFailure(category, message) => (
+            Outcome::Failed(category, message),
+            ObserverHandoff::Final,
+            None,
+        ),
+        Outcome::Failed("transport", ref message)
+        | Outcome::DiagnosisUnavailable(_, "transport", ref message)
+            if super::observer::recovery_network_error(message) =>
+        {
+            (outcome, ObserverHandoff::RetryTransport, None)
+        }
+        _ => (outcome, ObserverHandoff::Retained, None),
+    };
+    let disposition = ObserverStop {
+        handoff,
+        blocker: blocker.as_deref(),
+    };
     match outcome {
         // Never fail a task for provider limits: wait for the provider's own reset
         // time when it names one, else back off, then resume the same attempt.
@@ -526,10 +554,15 @@ fn settle(
             )?;
             Ok(Then::Return("Paused".into()))
         }
-        Outcome::DeliveryBlocked(reason) => {
-            release(service, run, "paused", &reason)?;
-            Ok(Then::Return(format!("Paused: {reason}")))
-        }
+        Outcome::DeliveryBlocked(reason) => pause_blocked(service, run, &reason, disposition),
+        Outcome::DiagnosisUnavailable(what, category, message) => pause_blocked(
+            service,
+            run,
+            &format!(
+                "{what} diagnosis unavailable ({category}): {message}. Restore the remediation provider, then Resume"
+            ),
+            disposition,
+        ),
         Outcome::StorageBlocked(refusal) => {
             release(service, run, "paused", &refusal.reason)?;
             service.record_storage_pause(run.attempt, &refusal)?;
@@ -545,14 +578,30 @@ fn settle(
             Ok(Then::Return(format!("Waiting for dependency: {reason}")))
         }
         Outcome::Replanned(judgment) => replan(service, launch, run, judgment),
-        Outcome::Failed(category, message) => fail(service, launch, run, category, &message),
+        Outcome::Failed(category, message) => {
+            fail(service, launch, run, category, &message, disposition)
+        }
         Outcome::Passed(_)
+        | Outcome::NeedsFinalJudgment(_)
+        | Outcome::FinalFailure(..)
+        | Outcome::ObserverStop { .. }
+        | Outcome::DeliveryPreparationFailure(_)
         | Outcome::DeliveryFailure(_)
         | Outcome::Changes { .. }
         | Outcome::CheckTimedOut
-        | Outcome::Diagnosis(_)
-        | Outcome::DiagnosisUnavailable(..) => unreachable!(),
+        | Outcome::Diagnosis(_) => unreachable!(),
     }
+}
+
+fn pause_blocked(
+    service: &mut Service,
+    run: &Run,
+    reason: &str,
+    disposition: ObserverStop<'_>,
+) -> Result<Then> {
+    service.finish_run_with_handoff(run, "paused", None, reason, None, disposition)?;
+    service.release_supervisor(run)?;
+    Ok(Then::Return(format!("Paused: {reason}")))
 }
 
 /// Ends the attempt in `state` and hands it back: no supervisor owns it now.
@@ -619,12 +668,13 @@ fn fail(
     run: &Run,
     category: &'static str,
     message: &str,
+    disposition: ObserverStop<'_>,
 ) -> Result<Then> {
     service.note(
         run,
         &format!("Attempt failed ({category}); evaluating automatic recovery"),
     )?;
-    service.finish_run(run, "failed", Some(category), message, None)?;
+    service.finish_run_with_handoff(run, "failed", Some(category), message, None, disposition)?;
     let task = service
         .task(run.task)?
         .ok_or_else(|| Error::Conflict("Current task disappeared".into()))?;
@@ -632,6 +682,12 @@ fn fail(
         return Err(Error::Conflict(format!(
             "Task #{} stopped ({category}): {} {}",
             run.task, stop.reason, stop.unresolved
+        )));
+    }
+    if disposition.handoff == ObserverHandoff::Final {
+        return Err(Error::Conflict(format!(
+            "Task #{} stopped ({category}): {message}",
+            run.task
         )));
     }
     if launch.stop.load(Ordering::Relaxed) {

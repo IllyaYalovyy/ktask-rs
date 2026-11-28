@@ -125,6 +125,25 @@ fn refuse_during_fix(common: &Path) -> Result<()> {
 }
 pub const GIT_IDENTITY_FIX: &str =
     "git config user.name 'Your Name' && git config user.email 'you@example.com'";
+pub(super) const GIT_OPERATION_IN_PROGRESS: &str =
+    "A Git operation is already in progress; finish it before starting a fresh task";
+
+pub(super) fn require_no_git_operation(root: &Path) -> Result<()> {
+    let directory = git(root, &["rev-parse", "--absolute-git-dir"])?;
+    for marker in [
+        "rebase-merge",
+        "rebase-apply",
+        "MERGE_HEAD",
+        "CHERRY_PICK_HEAD",
+        "REVERT_HEAD",
+        "sequencer",
+    ] {
+        if Path::new(&directory).join(marker).try_exists()? {
+            return Err(Error::Conflict(GIT_OPERATION_IN_PROGRESS.into()));
+        }
+    }
+    Ok(())
+}
 
 /// Resolve Git's effective project configuration, including local and included config.
 /// Do not allow Git's fallback hostname identity to author supervisor commits.
@@ -279,24 +298,6 @@ impl Workspace {
     pub fn clean(&self) -> Result<bool> {
         Ok(git(&self.root, &["status", "--porcelain"])?.is_empty())
     }
-    pub(super) fn require_no_git_operation(&self) -> Result<()> {
-        let directory = git(&self.root, &["rev-parse", "--absolute-git-dir"])?;
-        for marker in [
-            "rebase-merge",
-            "rebase-apply",
-            "MERGE_HEAD",
-            "CHERRY_PICK_HEAD",
-            "REVERT_HEAD",
-            "sequencer",
-        ] {
-            if Path::new(&directory).join(marker).try_exists()? {
-                return Err(Error::Conflict(
-                    "A Git operation is already in progress; finish it before starting a fresh task".into(),
-                ));
-            }
-        }
-        Ok(())
-    }
 
     /// Preserve the exact original tip before repositioning the configured direct
     /// delivery branch. Only reviewed commits rooted at the remote can be published.
@@ -350,7 +351,7 @@ impl Workspace {
             &["for-each-ref", "--format=%(refname)", "refs/worktree/ktask"],
         )?;
         if !pending.is_empty() {
-            self.require_no_git_operation()?;
+            require_no_git_operation(&self.root)?;
             self.restore_owner_history()?;
             self.restore_owner_work()?;
         }

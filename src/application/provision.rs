@@ -419,17 +419,26 @@ impl Service {
 
     /// Called only at an SDK dependency wait. A failed or ineligible recipe leaves the
     /// wait intact; the caller makes at most one automatic attempt per run session.
-    pub fn try_auto_provision_wait(&mut self, paths: &Paths) -> Result<bool> {
+    pub(crate) fn try_auto_provision_wait(
+        &mut self,
+        paths: &Paths,
+        task: i64,
+    ) -> Result<Option<super::VersionedTask>> {
         if !self.provision_enabled()? {
-            return Ok(false);
+            return Ok(None);
         }
         let Some(current) = self.current_task()? else {
-            return Ok(false);
+            return Ok(None);
         };
-        if current.state() != super::lifecycle::State::NeedsDependency {
-            return Ok(false);
+        if current.id != task || current.state() != super::lifecycle::State::NeedsDependency {
+            return Ok(None);
         }
-        let target = self.provision_target()?.expect("current dependency wait");
+        let Some(target) = self
+            .provision_target()?
+            .filter(|target| target.task == task)
+        else {
+            return Ok(None);
+        };
         let requirements = self.dependencies(current.id)?;
         if !requirements.iter().any(|dependency| {
             dependency.probe_ready()
@@ -437,14 +446,14 @@ impl Service {
                 && dependency.requirement.kind == "sdk_component"
                 && dependency.requirement.item == COMPONENTS[3]
         }) {
-            return Ok(false);
+            return Ok(None);
         }
         let tools = self.tools()?;
         if tools
             .iter()
             .any(|tool| tool.name == "android-sdk" && tool.bound)
         {
-            return Ok(false);
+            return Ok(None);
         }
         let source = tools
             .iter()
@@ -458,18 +467,15 @@ impl Service {
                     .map(|_| tool.id)
             });
         let Some(source) = source else {
-            return Ok(false);
+            return Ok(None);
         };
         if self.provision_android(paths, RECIPE, source).is_err() {
-            return Ok(false);
+            return Ok(None);
         }
         if !self.provision_target_is_current(&target)? {
-            return Ok(false);
+            return Ok(None);
         }
-        let current = self
-            .current_task()?
-            .ok_or_else(|| Error::Conflict("Current task disappeared after provisioning".into()))?;
-        self.recheck_dependencies(
+        self.recheck_dependency_version(
             super::VersionedTask {
                 id: current.id,
                 version: current.version,

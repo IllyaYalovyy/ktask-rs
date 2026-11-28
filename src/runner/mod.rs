@@ -46,6 +46,7 @@ pub(crate) mod workspace;
 pub use backoff::wait_for_limit_reset;
 pub(crate) use log::rotate_log;
 pub use queue::{holds_own_work, run};
+pub(crate) use session::{TerminalLaunch, background_from_terminal, terminal_queue_start};
 pub use session::{
     background, background_run, continue_after_intervention, continue_after_provision,
     supervisor_alive,
@@ -68,7 +69,7 @@ pub struct Options {
     pub queue: bool,
     pub notify: bool,
     pub continue_session: bool,
-    pub observed_generation: Option<i64>,
+    pub observed_launch: Option<crate::application::session::ObservedLaunch>,
     pub storage_resume: Option<StorageResume>,
 }
 
@@ -82,6 +83,16 @@ pub struct StorageResume {
 enum Outcome {
     Passed(String),
     Failed(&'static str, String),
+    /// Validation confirmed the remaining critical findings and the final judge owns them.
+    NeedsFinalJudgment(String),
+    /// The failure judge or the configured limit settled the failure.
+    FinalFailure(&'static str, String),
+    /// The supervisor settled the blocker and explicitly recorded who may act next.
+    ObserverStop {
+        stop: Box<Outcome>,
+        handoff: crate::application::execution::ObserverHandoff,
+        blocker: String,
+    },
     Changes {
         report: String,
         critical: bool,
@@ -92,6 +103,7 @@ enum Outcome {
     /// The judgment could not run: what was being diagnosed, why, and the failure message.
     DiagnosisUnavailable(&'static str, &'static str, String),
     Paused,
+    DeliveryPreparationFailure(String),
     DeliveryFailure(String),
     DeliveryBlocked(String),
     /// The shared storage budget refused work: the attempt pauses on it.

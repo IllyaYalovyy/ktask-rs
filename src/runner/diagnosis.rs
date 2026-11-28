@@ -147,16 +147,17 @@ pub(super) fn apply_repair(
     Ok(())
 }
 
+pub(super) fn disposition_schema(action: &str) -> Value {
+    json!({
+        "type":"object","additionalProperties":false,"required":["action","reason"],
+        "properties":{"action":{"type":"string","enum":[action]},"reason":{"type":"string"}}
+    })
+}
+
 pub(super) fn schema(repair_available: bool, extension_available: bool) -> Value {
-    let choice = |action| {
-        json!({
-            "type":"object","additionalProperties":false,"required":["action","reason"],
-            "properties":{"action":{"type":"string","enum":[action]},"reason":{"type":"string"}}
-        })
-    };
-    let mut alternatives = vec![choice("escalate")];
+    let mut alternatives = vec![disposition_schema("escalate")];
     if extension_available {
-        alternatives.push(choice("extend"));
+        alternatives.push(disposition_schema("extend"));
     }
     if repair_available {
         alternatives.push(json!({
@@ -170,6 +171,10 @@ pub(super) fn schema(repair_available: bool, extension_available: bool) -> Value
     } else {
         json!({"anyOf":alternatives})
     };
+    judgment_schema(judgment)
+}
+
+pub(super) fn judgment_schema(judgment: Value) -> Value {
     json!({"type":"object","additionalProperties":false,"required":["judgment"],"properties":{"judgment":judgment}})
 }
 

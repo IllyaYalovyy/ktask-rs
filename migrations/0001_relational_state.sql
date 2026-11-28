@@ -115,6 +115,8 @@ CREATE TABLE execution_sessions (
     observer_retry_at_ms INTEGER CHECK (observer_retry_at_ms >= 0),
     observer_diagnosis_key TEXT,
     observer_plan TEXT,
+    observer_repair_key TEXT CHECK (observer_repair_key IS NULL OR length(observer_repair_key) = 64),
+    observer_repair_before_workflow INTEGER CHECK (observer_repair_before_workflow IN (0,1)),
     observer_plan_task INTEGER,
     observer_plan_revision INTEGER
 ) STRICT;
@@ -438,6 +440,8 @@ CREATE TABLE attempts (
     base_commit TEXT,
     head_commit TEXT,
     report TEXT,
+    observer_handoff TEXT CHECK (observer_handoff IN ('retained', 'reconsider', 'reconsider_before_workflow', 'retry_transport', 'final')),
+    observer_blocker TEXT CHECK (length(observer_blocker) = 64),
     CHECK ((state = 'waiting' AND wait_reason IS NOT NULL AND waiting_since_ms IS NOT NULL)
         OR (state <> 'waiting' AND wait_reason IS NULL AND waiting_since_ms IS NULL AND resume_at_ms IS NULL)),
     UNIQUE (task_id, number),
@@ -448,6 +452,15 @@ CREATE TABLE attempts (
     CHECK ((state IN ('running', 'paused', 'waiting') AND finished_at_ms IS NULL AND outcome IS NULL AND failure_category IS NULL)
         OR (state IN ('succeeded', 'cancelled') AND finished_at_ms IS NOT NULL AND outcome IS NOT NULL AND length(trim(outcome)) > 0 AND failure_category IS NULL)
         OR (state IN ('failed', 'interrupted') AND finished_at_ms IS NOT NULL AND outcome IS NOT NULL AND length(trim(outcome)) > 0 AND failure_category IS NOT NULL))
+) STRICT;
+CREATE TABLE recovery_repairs (
+    task_id INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    repair_key TEXT NOT NULL CHECK (length(repair_key) = 64),
+    attempt_id INTEGER NOT NULL,
+    PRIMARY KEY (task_id, revision, repair_key),
+    FOREIGN KEY (task_id, revision) REFERENCES task_revisions(task_id, revision),
+    FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id)
 ) STRICT;
 -- A running attempt pins delivery policy and records each external boundary.
 -- After a crash, the supervisor reads remote state before retrying a push or PR.
@@ -479,7 +492,7 @@ CREATE UNIQUE INDEX ux_running_attempt_project ON attempts(project_id) WHERE sta
 CREATE TABLE attempt_progress (
     attempt_id INTEGER PRIMARY KEY REFERENCES attempts(id),
     repair_round INTEGER NOT NULL DEFAULT 0 CHECK (repair_round BETWEEN 0 AND 10),
-    phase TEXT NOT NULL CHECK (phase IN ('baseline','implement','judge','replanned','fix','integrate','check','review','validate','decide','complete')),
+    phase TEXT NOT NULL CHECK (phase IN ('baseline','implement','judge','replanned','fix','integrate','check','review','validate','decide','final_judge','complete')),
     context TEXT NOT NULL DEFAULT '',
     evidence TEXT NOT NULL DEFAULT '',
     verified_tree TEXT NOT NULL DEFAULT '',
@@ -565,6 +578,7 @@ CREATE TABLE attempt_steps (
     started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
     finished_at_ms INTEGER CHECK (finished_at_ms >= started_at_ms),
     report TEXT,
+    final_question TEXT CHECK (final_question IS NULL OR (role='remediation' AND state='succeeded' AND length(trim(final_question))>0)),
     UNIQUE (attempt_id, ordinal),
     UNIQUE (id, project_id, task_id, revision),
     UNIQUE (id, task_id, revision),

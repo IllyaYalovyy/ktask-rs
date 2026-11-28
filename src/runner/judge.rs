@@ -4,6 +4,7 @@
 use super::{
     Context, Outcome, Workspace, agent,
     backoff::{self, Notice},
+    diagnosis,
     provider::{self, Access, Provider},
     remediation,
     turn::{operational_failure, provider_invocation, provider_turn, role_model},
@@ -20,6 +21,8 @@ use crate::{
     instance::Paths,
     storage::{Error, Result},
 };
+use serde::Deserialize;
+use serde_json::json;
 use std::ops::ControlFlow;
 
 /// Judges the task's latest failed attempt.
@@ -129,6 +132,64 @@ fn judge_once(
     };
     service.finish_step(&step, true, &summary)?;
     Ok(outcome)
+}
+
+/// Adjudicates the final critical validation evidence without authorizing more work.
+pub(super) fn final_validation_once(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    scope: &str,
+    prompt: &str,
+) -> Result<Outcome> {
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Response {
+        judgment: Decision,
+    }
+    #[derive(Deserialize)]
+    #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
+    enum Decision {
+        Escalate { reason: String },
+        Ask { question: String, reason: String },
+    }
+
+    let schema = diagnosis::judgment_schema(json!({
+        "anyOf": [diagnosis::disposition_schema("escalate"), agent::owner_question_schema()],
+    }));
+    let (step, stream, outcome) = read_only_turn(
+        service,
+        run,
+        ctx,
+        (scope, "Diagnosing supervisor stop"),
+        (prompt.to_owned(), schema),
+    )?;
+    if let Some(outcome) = outcome {
+        return Ok(outcome);
+    }
+    if stream.completed
+        && !stream.failed
+        && let Ok(response) =
+            serde_json::from_str::<Response>(stream.last_message.as_deref().unwrap_or(""))
+    {
+        match response.judgment {
+            Decision::Escalate { reason } if !reason.trim().is_empty() => {
+                service.finish_final_judgment(&step, reason.trim(), None)?;
+                return Ok(Outcome::Diagnosis(diagnosis::Judgment::Escalate { reason }));
+            }
+            Decision::Ask { question, reason }
+                if !question.trim().is_empty() && !reason.trim().is_empty() =>
+            {
+                service.finish_final_judgment(&step, reason.trim(), Some(question.trim()))?;
+                service.note(run, &format!("Owner decision needed: {}", reason.trim()))?;
+                return Ok(Outcome::Question(question.trim().to_owned()));
+            }
+            _ => {}
+        }
+    }
+    let message = "Final judgment did not return a complete escalation or owner decision";
+    service.finish_step(&step, false, message)?;
+    Ok(Outcome::Failed("protocol", message.into()))
 }
 
 /// Run a read-only remediation turn using the configured provider and protected tools.

@@ -216,7 +216,7 @@ fn extension(
 
 fn stopped(timeout: &CheckTimeout, reason: &str, report: &str) -> Outcome {
     let (headline, detail) = reason.split_once('\n').unwrap_or((reason, ""));
-    Outcome::Failed(
+    Outcome::FinalFailure(
         "check_timeout",
         format!(
             "{CHECK_TIMEOUT_STOP}: {} ({} ms). {headline}\n{detail}\n{report}",

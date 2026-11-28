@@ -1,8 +1,11 @@
 //! Reconcile persisted queue intent independently of open terminals.
-use super::{control, observer_diagnosis, process, registration, session};
+use super::{
+    control, observer_diagnosis, process, queue::STORAGE_RESERVE, registration, session, workspace,
+};
 use crate::{
     application::{
-        Service, Task, VersionedTask,
+        Attempt, Service, Task, VersionedTask,
+        execution::ObserverHandoff,
         investigation::AgentKind,
         lifecycle::State,
         now_ms,
@@ -257,6 +260,9 @@ fn reconcile(paths: &Paths, state: &mut ProjectState, stop: &AtomicBool) -> Resu
     let Some(task) = service.current_task()? else {
         return service.complete_execution_session_if_empty();
     };
+    if intent.reason.starts_with(STORAGE_RESERVE) && service.launch_capacity_reached()? {
+        return Ok(());
+    }
     let Some(candidate) = candidate(service, paths, &intent, &task, stop, reconsider_after)? else {
         return Ok(());
     };
@@ -267,25 +273,44 @@ fn reconcile(paths: &Paths, state: &mut ProjectState, stop: &AtomicBool) -> Resu
         id: task.id,
         version: task.version,
     };
-    if !service.claim_observed_launch(
+    let Some(claim) = service.claim_observed_launch(
         intent.generation,
         target,
         &candidate.key,
         candidate.delay_ms,
-    )? {
+        (intent.reason.starts_with(STORAGE_RESERVE)
+            || task.state() == State::Pending && startup_blocker(&intent.reason))
+        .then_some(intent.reason.as_str()),
+    )?
+    else {
         return Ok(());
-    }
-    if let Err(error) = session::background_observed(service, paths, intent.generation)
+    };
+    let preflight = session::check_observed_start(service, &task);
+    let recheck_at = preflight
+        .is_err()
+        .then(|| now_ms() + session::STARTUP_RECHECK_MS);
+    if let Err(error) =
+        preflight.and_then(|()| session::background_observed(service, paths, &claim))
         && !matches!(&error, Error::Io(error) if error.kind() == std::io::ErrorKind::Interrupted)
         && registration::active(paths, project)?.is_none()
         && !session::supervisor_alive(service)?
     {
         service.observed_launch_error(
-            intent.generation,
+            &claim,
             &format!("Instance observer could not continue: {error}"),
+            recheck_at,
         )?;
     }
     Ok(())
+}
+
+fn startup_blocker(reason: &str) -> bool {
+    let reason = reason
+        .strip_prefix("Instance observer could not continue: ")
+        .unwrap_or(reason)
+        .trim_start_matches("command conflict: ");
+    reason == workspace::GIT_OPERATION_IN_PROGRESS
+        || reason.starts_with("Git commit identity is not configured for this project;")
 }
 
 struct Candidate {
@@ -310,10 +335,10 @@ fn candidate(
     {
         return Ok(None);
     }
+    let attempt = task.attempts.last();
+    let orphaned = orphaned(task, attempt);
     let plan = |key| {
-        let interrupted = task.attempts.last().filter(|attempt| {
-            task.state() == State::Paused && attempt.report.as_deref() == Some(ORPHANED)
-        });
+        let interrupted = attempt.filter(|_| orphaned);
         Candidate {
             key: interrupted.map_or_else(
                 || format!("assessed:{key}"),
@@ -322,11 +347,33 @@ fn candidate(
             delay_ms: None,
         }
     };
-    if let Some(key) = service.observer_plan_key(task.id, task.definition().number)? {
+    let stop_evidence = attempt
+        .and_then(|attempt| unresolved_evidence(task, attempt).map(|evidence| (attempt, evidence)));
+    let stop_evidence = match stop_evidence {
+        Some((attempt, evidence))
+            if attempt.observer_handoff.is_none()
+                && !service.legacy_observer_stop(
+                    attempt.id,
+                    legacy_stalled_checks(attempt.failure_category.as_deref(), evidence),
+                )? =>
+        {
+            None
+        }
+        evidence => evidence,
+    };
+    if orphaned && let Some(key) = service.observer_plan_key(task.id, task.definition().number)? {
         return Ok(Some(plan(key)));
     }
-    let evidence = unresolved_evidence(intent, task);
-    if let Some(evidence) = evidence {
+    if let Some((attempt, evidence)) = stop_evidence {
+        let repair = recovery_budget_left(task)
+            && service.observer_repair_round(attempt.id)?
+                < crate::application::progress::REPAIR_ROUNDS;
+        if !repair {
+            return Ok(None);
+        }
+        if let Some(key) = service.observer_plan_key(task.id, task.definition().number)? {
+            return Ok(Some(plan(key)));
+        }
         if reconsider_after.is_some_and(|(id, version, deadline)| {
             id == task.id && version == task.version && Instant::now() < deadline
         }) {
@@ -337,66 +384,71 @@ fn candidate(
             task.version,
             Instant::now() + Duration::from_secs(60),
         ));
-        let repair_round_available = match task.attempts.last() {
-            Some(attempt) if attempt.resource_pause.is_none() => {
-                service.observer_repair_round(attempt.id)?
-                    < crate::application::progress::REPAIR_ROUNDS
-            }
-            _ => false,
-        };
-        let repair = recovery_budget_left(task)
-            && repair_round_available
-            && !evidence.contains("Critical findings remain after")
-            && !evidence.contains("Automatic recovery exhausted");
-        if task.attempts.last().is_some() && !repair {
-            return Ok(None);
-        }
-        observer_diagnosis::reconsider(service, paths, intent, task, evidence, repair, stop)?;
+        observer_diagnosis::reconsider(service, paths, intent, task, evidence, stop)?;
         return Ok(service
             .observer_plan_key(task.id, task.definition().number)?
             .map(plan));
     }
-    eligible(service, intent, task)
+    eligible(service, task)
 }
 
-fn unresolved_evidence<'a>(intent: &'a ExecutionSession, task: &'a Task) -> Option<&'a str> {
-    let attempt = task.attempts.last();
-    if attempt.is_some_and(|attempt| attempt.revision != task.definition().number) {
+fn unresolved_evidence<'a>(task: &Task, attempt: &'a Attempt) -> Option<&'a str> {
+    if !matches!(task.state(), State::Paused | State::Failed)
+        || attempt.revision != task.definition().number
+        || attempt.resource_pause.is_some()
+    {
         return None;
     }
-    match task.state() {
-        State::Paused | State::Failed => attempt
-            .and_then(|attempt| attempt.outcome.as_deref().or(attempt.report.as_deref()))
-            .filter(|evidence| {
-                evidence.contains(crate::application::stop::CHECKS_NO_PROGRESS)
-                    || !recovery_network_error(evidence)
-                        && (evidence.contains("Remediator:")
-                            || evidence.contains("diagnosis unavailable"))
-            }),
-        State::Pending
-            if intent
-                .reason
-                .starts_with("Instance observer could not continue:") =>
-        {
-            Some(&intent.reason)
-        }
-        _ => None,
-    }
+    let evidence = attempt.outcome.as_deref().or(attempt.report.as_deref())?;
+    stop_was_delegated(
+        attempt.observer_handoff,
+        attempt.failure_category.as_deref(),
+        evidence,
+    )
+    .then_some(evidence)
 }
 
-fn eligible(
-    service: &Service,
-    session: &ExecutionSession,
-    task: &Task,
-) -> Result<Option<Candidate>> {
+fn stop_was_delegated(
+    handoff: Option<ObserverHandoff>,
+    category: Option<&str>,
+    evidence: &str,
+) -> bool {
+    if let Some(handoff) = handoff {
+        return matches!(
+            handoff,
+            ObserverHandoff::Reconsider | ObserverHandoff::ReconsiderBeforeWorkflow
+        );
+    }
+    if matches!(category, Some("check_timeout" | "configuration"))
+        || evidence.starts_with("Critical findings remain after")
+        || evidence.starts_with("Automatic recovery exhausted")
+    {
+        return false;
+    }
+    legacy_stalled_checks(category, evidence)
+        || !recovery_network_error(evidence)
+            && evidence.lines().skip(1).any(|line| {
+                line.starts_with("Remediator:")
+                    || line.starts_with("Supervisor diagnosis unavailable (")
+            })
+}
+
+fn legacy_stalled_checks(category: Option<&str>, evidence: &str) -> bool {
+    category == Some("check") && evidence.starts_with(crate::application::stop::CHECKS_NO_PROGRESS)
+}
+
+fn orphaned(task: &Task, attempt: Option<&Attempt>) -> bool {
+    task.state() == State::Paused && attempt.and_then(|a| a.report.as_deref()) == Some(ORPHANED)
+}
+
+fn eligible(service: &Service, task: &Task) -> Result<Option<Candidate>> {
     if !task.definition().definition.kind.runs_ai() || task.definition().lifecycle != "ready" {
         return Ok(None);
     }
     let state = task.state();
     let attempt = task.attempts.last();
     let changed_revision = attempt.is_some_and(|a| a.revision != task.definition().number);
-    let orphan = state == State::Paused
-        && attempt.and_then(|a| a.report.as_deref()) == Some(ORPHANED)
+    let orphan = orphaned(task, attempt)
         || state == State::Paused
             && attempt.and_then(|a| a.report.as_deref())
                 == Some(crate::application::dependency::UNVERIFIED_RESUME);
@@ -408,27 +460,29 @@ fn eligible(
             {
                 return false;
             }
-            let evidence = if state == State::Paused {
-                a.report.as_deref()
-            } else if a.failure_category.as_deref() == Some("transport")
-                && recovery_budget_left(task)
-            {
-                a.outcome.as_deref()
-            } else {
-                None
-            };
-            evidence.is_some_and(recovery_network_error)
+            if !recovery_budget_left(task) {
+                return false;
+            }
+            match a.observer_handoff {
+                Some(ObserverHandoff::RetryTransport) => true,
+                None if state == State::Paused => {
+                    a.report.as_deref().is_some_and(recovery_network_error)
+                }
+                None if a.failure_category.as_deref() == Some("transport") => {
+                    a.outcome.as_deref().is_some_and(recovery_network_error)
+                }
+                _ => false,
+            }
         });
     let actionable = match state {
-        State::Pending => {
-            !session
-                .reason
-                .starts_with("Storage capacity reserve reached:")
-                || !service.launch_capacity_reached()?
-        }
+        State::Pending => true,
         State::Paused => orphan || changed_revision || network,
         State::NeedsInput => service.open_question(task.id)?.is_none(),
-        State::Failed => changed_revision || unresolvable(task).is_none() || network,
+        State::Failed => {
+            changed_revision
+                || attempt.is_some_and(|a| a.observer_handoff != Some(ObserverHandoff::Final))
+                    && (unresolvable(task).is_none() || network)
+        }
         _ => false,
     };
     if !actionable {
@@ -509,5 +563,32 @@ mod tests {
         ));
         assert!(!recovery_network_error("git identity needs a user name"));
         assert!(!recovery_network_error("stage time limit reached"));
+    }
+
+    #[test]
+    fn a_new_stop_delegates_by_disposition_instead_of_report_text() {
+        let transcript = "Check output\nRemediator: worker text\nSupervisor diagnosis unavailable (protocol): worker text";
+        assert!(!stop_was_delegated(
+            Some(ObserverHandoff::Retained),
+            Some("check"),
+            transcript
+        ));
+        assert!(!stop_was_delegated(
+            Some(ObserverHandoff::Final),
+            Some("check_timeout"),
+            transcript
+        ));
+        assert!(stop_was_delegated(
+            Some(ObserverHandoff::Reconsider),
+            Some("check"),
+            "A real stop with no diagnostic marker",
+        ));
+        assert!(stop_was_delegated(
+            Some(ObserverHandoff::ReconsiderBeforeWorkflow),
+            None,
+            "Git blocked verification before it began",
+        ));
+        assert!(stop_was_delegated(None, Some("check"), transcript));
+        assert!(!stop_was_delegated(None, Some("check_timeout"), transcript));
     }
 }

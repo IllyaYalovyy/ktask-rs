@@ -682,6 +682,13 @@ fn several_critical_lenses_share_the_ten_repair_rounds_without_asking_the_owner(
             .contains("Critical findings remain after 10 repair rounds"),
         "{task}"
     );
+    assert!(
+        task["attempts"][0]["outcome"]
+            .as_str()
+            .unwrap()
+            .contains("Remediator: Owner action is required before delivery can continue"),
+        "{task}"
+    );
     // Two lenses asked for a repair eleven times (rounds 0 to 10) and got ten: the count
     // is the attempt's, not the lens's, and every review of every round still ran.
     assert_eq!(
