@@ -144,8 +144,10 @@ Every task is in one state, and the action bar shows exactly what that state off
 changes are saved as the git stash `ktask: task #N attempt #M`; the next Run starts fresh with
 full limits. **Retry** keeps the code, continues from the checks and restarts the limits.
 **Mark done** is your verdict from any unfinished state. Remediation is automatic; a task the
-supervisor cannot repair is Failed. If the runner dies, the next refresh shows the task Paused
-with its work kept; `r` resumes it.
+supervisor cannot repair is Failed. Queue runs persist the owner's intent to continue. An instance observer reconciles a lost
+runner after its leases are released and can seek an independent assessment of a blocked
+queue. An explicit Pause or Stop withdraws permission to continue. A single-task run
+keeps its work for an explicit Resume.
 
 Workers do not get to ask for permission. Review and validation run in a read-only sandbox by
 design and are told so; every role is told that permissions, sandbox limits and tooling are never
@@ -193,14 +195,16 @@ effort, and limits: `codex/gpt-6-sol`, `claude/sonnet` (or just `claude`, which 
 `opencode/anthropic/claude-sonnet-5-5` (OpenCode keeps its own `vendor/model`). Saving makes a new approved revision; previous attempts keep their inputs.
 Configuration provides project model defaults, check management, Git delivery, and saved preferences.
 Git delivery defaults to **Local**, which only commits verified work. **Direct push** fetches
-the configured remote and base branch (default `origin/main`), fast-forwards its clean checkout, then
-pushes a verified checkpoint to it. **Pull request** creates one project branch from the base,
+the configured remote and base branch (default `origin/main`), prepares that branch in the
+registered checkout, and pushes the verified checkpoint by object ID. **Pull request** creates one project branch from the base,
 keeps queued tasks on it, and creates or updates one PR through `gh`. The branch is private to
 the configured project and remote; ktask refuses to adopt a branch or remote tip it does not own.
 The fetch and push URLs must match. No force push is used for Direct; the PR branch uses an exact
 lease against its recorded owned tip when a rebase must rewrite it. `gh` must be installed for PR
-delivery. A branch matching the remote base creates no empty PR. Direct delivery requires
-the configured base branch to be checked out; it never publishes unrelated local commits.
+delivery. A branch matching the remote base creates no empty PR. Direct delivery retains
+the original local tip under a recovery ref while verifying from the fetched base. At the end
+of execution, ktask restores the original checkout and rejoins local history when Git can
+merge it cleanly. A conflicting tip remains recoverable at the ref named in the runner log.
 
 When the remote base advances, the supervisor rebases its checkpoint and reruns project checks,
 independent review and validation before pushing. A content conflict enters the ordinary
@@ -633,12 +637,13 @@ label every lens verdict and its findings.
 
 ## Run real work
 
-Use an ordinary Git baseline commit and a clean checkout for a new task. No hidden worktrees,
-automatic resets, or deletion of project files. Successful work is committed locally by ktask;
-failed/paused work stays in place for the same task. Inserting remediation tasks automatically
-checkpoints that unfinished work under the workspace lease before switching tasks. The commit
-is labelled unfinished and does not change the failed attempt or claim success. Other task
-switches require a clean baseline. Project checks are trusted shell commands, not an additional sandbox.
+Use an ordinary Git baseline commit in the registered checkout. Before starting a fresh task,
+ktask saves unrelated staged, unstaged and untracked edits in a named owner stash. It restores
+the files and staging after execution when the paths are safe to apply. Overlapping changes
+remain recoverable in the stash. Successful work is committed locally by ktask. Failed or
+paused work stays in place for the same task. Inserting remediation tasks checkpoints that
+unfinished work under the workspace lease before switching tasks. The commit is labelled
+unfinished and leaves the failed attempt recorded. Project checks are trusted shell commands.
 
 For self-hosting, explicitly install `ktask` with `make install` (`scripts/install-user.sh [--root DIR]`),
 then use that installed executable to supervise this source tree. The script installs outside build

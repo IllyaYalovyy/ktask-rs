@@ -41,6 +41,15 @@ impl Registration {
     }
 }
 
+pub(super) fn observer_admission(paths: &Paths) -> Result<Option<File>> {
+    let gate = gate(paths)?;
+    match gate.try_lock_shared() {
+        Ok(()) => Ok(Some(gate)),
+        Err(TryLockError::WouldBlock) => Ok(None),
+        Err(TryLockError::Error(error)) => Err(error.into()),
+    }
+}
+
 pub(crate) fn close_admission(paths: &Paths, deadline: Instant) -> Result<File> {
     let gate = gate(paths)?;
     loop {

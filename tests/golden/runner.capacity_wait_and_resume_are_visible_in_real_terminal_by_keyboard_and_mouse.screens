@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · waiting · Storage capacity reserve reached: 2936832 of 1048576 bytes and 10 of 100000 …
+ Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
  #1 Wait for shared capacity
  Ready · r Run queue; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
@@ -26,7 +26,7 @@
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[Copy] [r Run queue] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
 [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -68,7 +68,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · waiting · Storage capacity reserve reached: 2936832 of 1048576 bytes and 10 of 100000 files/directori…
+ Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
  #1 Wait for shared capacity
  Ready · r Run queue; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -102,7 +102,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Copy] [r Run queue] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
 [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution

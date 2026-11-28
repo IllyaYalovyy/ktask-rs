@@ -37,6 +37,273 @@ fn checkpoint_intent(f: &Fixture, advance: bool) -> Result<(String, String)> {
 }
 
 #[test]
+fn direct_delivery_preserves_local_commits_and_publishes_only_verified_work() -> Result {
+    for owner_branch in ["main", "owner-feature"] {
+        let f = Fixture::new()?;
+        let bare = remote(&f)?;
+        if owner_branch != "main" {
+            f.git(&["switch", "--create", owner_branch])?;
+        }
+        let upstream = f.git(&["rev-parse", "HEAD"])?;
+        fs::write(f.root.join("owner-commit.txt"), "owner commit\n")?;
+        f.git(&["add", "owner-commit.txt"])?;
+        f.git(&["commit", "-qm", "unpublished owner commit"])?;
+        let owner = f.git(&["rev-parse", "HEAD"])?;
+        fs::write(f.root.join("owner-dirty.txt"), "owner untracked\n")?;
+        f.ok(&["delivery", "--mode", "direct"])?;
+        f.add("Check and deliver from remote main")?;
+        f.ok(&["run", "--one"])?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        assert_eq!(f.git(&["branch", "--show-current"])?.trim(), owner_branch);
+        f.git(&["merge-base", "--is-ancestor", owner.trim(), "HEAD"])?;
+        assert_eq!(
+            fs::read_to_string(f.root.join("owner-dirty.txt"))?,
+            "owner untracked\n"
+        );
+        assert_eq!(
+            f.git_in(&bare, &["show", "refs/heads/main:result.txt"])?,
+            "verified\n"
+        );
+        assert_eq!(
+            f.git_in(&bare, &["rev-parse", "refs/heads/main^"])?,
+            upstream
+        );
+        assert_eq!(
+            f.git_in(&bare, &["ls-tree", "-r", "--name-only", "refs/heads/main"])?,
+            "README.md\nresult.txt\n"
+        );
+        one_attempt(&f)?;
+    }
+    Ok(())
+}
+
+#[test]
+fn conflicting_owner_commit_is_named_and_retained_while_direct_queue_finishes() -> Result {
+    let f = Fixture::new()?;
+    let bare = remote(&f)?;
+    fs::write(f.root.join("result.txt"), "owner version\n")?;
+    f.git(&["add", "result.txt"])?;
+    f.git(&["commit", "-qm", "Unpublished owner result"])?;
+    let owner = f.git(&["rev-parse", "HEAD"])?;
+    f.ok(&["delivery", "--mode", "direct"])?;
+    f.add("Publish verified result")?;
+    f.add("Continue despite overlapping local history")?;
+    f.ok(&["run", "--queue", "--background"])?;
+    support::eventually("second task succeeds", || {
+        Ok((f.ok(&["show", "2"])?["status"] == "succeeded").then_some(()))
+    })?;
+    f.supervisor_stopped()?;
+    let reference = "refs/worktree/ktask/owner-tips/main";
+    assert_eq!(f.git(&["rev-parse", reference])?, owner);
+    assert_eq!(
+        f.git(&["show", &format!("{reference}:result.txt")])?,
+        "owner version\n"
+    );
+    assert_eq!(f.git_in(&bare, &["show", "main:result.txt"])?, "verified\n");
+    assert_eq!(
+        f.git(&["rev-parse", "HEAD"])?,
+        f.git_in(&bare, &["rev-parse", "main"])?
+    );
+    assert_eq!(f.git(&["status", "--porcelain"])?, "");
+    let log = fs::read_to_string(f.scratch.path().join("state/ktask-dev/runner-1.log"))?;
+    assert!(
+        log.contains(&format!("Local history remains at {reference}")),
+        "{log}"
+    );
+    Ok(())
+}
+
+#[test]
+fn direct_delivery_preserves_ignored_files_at_incoming_path_collisions() -> Result {
+    let f = Fixture::new()?;
+    fs::write(
+        f.root.join(".gitignore"),
+        "ignored-file\nignored-dir/\nignored-parent\nunrelated-ignored\n",
+    )?;
+    f.git(&["add", ".gitignore"])?;
+    f.git(&["commit", "-qm", "Ignore owner-local paths"])?;
+    let bare = remote(&f)?;
+    fs::write(f.root.join("owner-commit.txt"), "local commit\n")?;
+    f.git(&["add", "owner-commit.txt"])?;
+    f.git(&["commit", "-qm", "Local main diverges"])?;
+    fs::write(f.root.join("ignored-file"), "owner file\n")?;
+    fs::create_dir_all(f.root.join("ignored-dir/deep"))?;
+    fs::write(f.root.join("ignored-dir/deep/data"), "owner nested file\n")?;
+    fs::write(f.root.join("ignored-parent"), "owner parent file\n")?;
+    fs::write(f.root.join("unrelated-ignored"), "owner untouched\n")?;
+    let peer = f.scratch.path().join("peer");
+    f.git(&[
+        "clone",
+        "-qb",
+        "main",
+        bare.to_str().unwrap(),
+        peer.to_str().unwrap(),
+    ])?;
+    fs::write(peer.join("ignored-file"), "remote file\n")?;
+    fs::write(peer.join("ignored-dir"), "remote replaces directory\n")?;
+    fs::create_dir(peer.join("ignored-parent"))?;
+    fs::write(
+        peer.join("ignored-parent/tracked"),
+        "remote replaces parent\n",
+    )?;
+    f.git_in(
+        &peer,
+        &[
+            "add",
+            "-f",
+            "ignored-file",
+            "ignored-dir",
+            "ignored-parent/tracked",
+        ],
+    )?;
+    f.git_in(
+        &peer,
+        &[
+            "-c",
+            "user.name=Peer",
+            "-c",
+            "user.email=peer@example.com",
+            "commit",
+            "-qm",
+            "Track former ignored paths",
+        ],
+    )?;
+    f.git_in(&peer, &["push", "origin", "main"])?;
+    f.ok(&["delivery", "--mode", "direct"])?;
+    f.add("Deliver over incoming ignored-path collisions")?;
+    f.ok(&["run", "--one"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    assert_eq!(
+        f.git(&["show", "stash@{0}^3:ignored-file"])?,
+        "owner file\n"
+    );
+    assert_eq!(
+        f.git(&["show", "stash@{0}^3:ignored-dir/deep/data"])?,
+        "owner nested file\n"
+    );
+    assert_eq!(
+        f.git(&["show", "stash@{0}^3:ignored-parent"])?,
+        "owner parent file\n"
+    );
+    assert_eq!(
+        fs::read_to_string(f.root.join("unrelated-ignored"))?,
+        "owner untouched\n"
+    );
+    assert_eq!(
+        f.git_in(&bare, &["show", "main:ignored-parent/tracked"])?,
+        "remote replaces parent\n"
+    );
+    assert_eq!(f.git_in(&bare, &["show", "main:result.txt"])?, "verified\n");
+    Ok(())
+}
+
+#[test]
+fn direct_delivery_preserves_ignored_bytes_when_remote_advances_after_checks() -> Result {
+    let f = Fixture::new()?;
+    fs::write(f.root.join(".gitignore"), "ignore-me\n")?;
+    f.git(&["add", ".gitignore"])?;
+    f.git(&["commit", "-qm", "Ignore an owner-local file"])?;
+    let bare = remote(&f)?;
+    fs::write(f.root.join("ignore-me"), "owner ignored bytes\n")?;
+    let peer = f.scratch.path().join("peer");
+    f.git(&[
+        "clone",
+        "-qb",
+        "main",
+        bare.to_str().unwrap(),
+        peer.to_str().unwrap(),
+    ])?;
+    fs::write(peer.join("ignore-me"), "remote tracked bytes\n")?;
+    f.git_in(&peer, &["add", "-f", "ignore-me"])?;
+    f.git_in(
+        &peer,
+        &[
+            "-c",
+            "user.name=Peer",
+            "-c",
+            "user.email=peer@example.com",
+            "commit",
+            "-qm",
+            "Track ignored file",
+        ],
+    )?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        r#"
+        test -f result.txt || exit 1
+        if ! test -f "$HOME/remote-advanced"; then
+            git -C "$HOME/peer" push origin main || exit 1
+            touch "$HOME/remote-advanced"
+        fi
+    "#,
+    ])?;
+    f.ok(&["delivery", "--mode", "direct"])?;
+    f.add("Publish after checking a changing base")?;
+    f.ok(&["run", "--one"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    assert_eq!(
+        f.git(&["show", "stash@{0}^3:ignore-me"])?,
+        "owner ignored bytes\n"
+    );
+    assert_eq!(
+        f.git_in(&bare, &["show", "main:ignore-me"])?,
+        "remote tracked bytes\n"
+    );
+    assert_eq!(f.git_in(&bare, &["show", "main:result.txt"])?, "verified\n");
+    one_attempt(&f)?;
+    Ok(())
+}
+
+#[test]
+fn direct_delivery_reviews_and_publishes_owned_prerequisite_work() -> Result {
+    let f = Fixture::new()?;
+    let bare = remote(&f)?;
+    f.ok(&["delivery", "--mode", "direct"])?;
+    f.fail_first_review()?;
+    f.provider("judge-insert")?;
+    f.add("Retain unfinished work for the prerequisite")?;
+    f.ok(&["run", "--queue"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    assert_eq!(
+        f.git_in(&bare, &["show", "refs/heads/main:result.txt"])?,
+        "verified\n"
+    );
+    let history = f.git_in(&bare, &["log", "--format=%s", "refs/heads/main"])?;
+    assert!(
+        history.contains("ktask: preserve unfinished task #1"),
+        "{history}"
+    );
+    let prompt = fs::read_to_string(f.scratch.path().join("second-review-prompt"))?;
+    assert!(prompt.contains("ktask: preserve unfinished task #1"));
+    Ok(())
+}
+
+#[test]
+fn overlapping_owner_edit_stays_in_named_stash_while_queue_continues() -> Result {
+    let f = Fixture::new()?;
+    fs::write(f.root.join("result.txt"), "owner version\n")?;
+    f.add("Write reviewed version")?;
+    f.add("Continue after the first task")?;
+    f.ok(&["run", "--queue"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
+    assert_eq!(
+        f.git(&["show", "stash@{0}^3:result.txt"])?,
+        "owner version\n"
+    );
+    assert!(
+        f.git(&["stash", "list"])?
+            .contains("ktask: owner work before execution")
+    );
+    assert_eq!(f.git(&["status", "--porcelain"])?, "");
+    Ok(())
+}
+
+#[test]
 fn stale_checkpoint_resume_stop_run_and_restart_recover_without_losing_stash() -> Result {
     let f = Fixture::new()?;
     let (expected, current) = checkpoint_intent(&f, true)?;
@@ -812,7 +1079,7 @@ fn interrupted_branch_adoption_reconciles_its_completed_switch() -> Result {
         &f.scratch.path().join("bin/git"),
         r#"#!/bin/sh
 case " $* " in
- *" switch -c alternate "*) /usr/bin/git "$@" || exit $?; touch "$HOME/switch-completed"; sleep 30; exit 0;;
+ *" switch "*" -c alternate "*) /usr/bin/git "$@" || exit $?; touch "$HOME/switch-completed"; sleep 30; exit 0;;
 esac
 exec /usr/bin/git "$@"
 "#,
@@ -1712,10 +1979,8 @@ fn pr_push_honors_rejecting_pre_push_hook_and_resumes_after_fix() -> Result {
     one_attempt(&f)
 }
 
-#[test]
-fn delivery_repair_rechecks_and_pushes_without_owner_resume() -> Result {
-    let f = Fixture::new()?;
-    let bare = remote(&f)?;
+fn delivery_repair_fixture(f: &Fixture) -> Result<PathBuf> {
+    let bare = remote(f)?;
     fs::write(f.scratch.path().join("repair-delivery-fixture"), "")?;
     let hooks = f.scratch.path().join("hooks");
     fs::create_dir_all(&hooks)?;
@@ -1726,6 +1991,137 @@ fn delivery_repair_rechecks_and_pushes_without_owner_resume() -> Result {
     f.git(&["config", "core.hooksPath", hooks.to_str().unwrap()])?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Deliver the approved release")?;
+    Ok(bare)
+}
+
+#[test]
+fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
+    let f = Fixture::new()?;
+    let bare = delivery_repair_fixture(&f)?;
+    let scratch = f.scratch.path();
+    fs::write(scratch.join("count-delivery-repair"), "")?;
+    let check = scratch.join("wait-after-repair");
+    support::write_executable(
+        &check,
+        format!(
+            "#!/bin/sh\nif [ -f release-manifest ]; then\n  touch '{0}/repair-check-entered'\n  while [ ! -f '{0}/release-repair-check' ]; do sleep .02; done\nfi\n",
+            scratch.display(),
+        ),
+    )?;
+    f.ok(&["check-set", "build", "--command", check.to_str().unwrap()])?;
+    let mut supervisor = Running(
+        f.process()
+            .args(["run", "--one"])
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()?,
+    );
+    support::eventually(
+        "checks reached after the persisted successful repair",
+        || Ok(scratch.join("repair-check-entered").is_file().then_some(())),
+    )?;
+    let db = f.db()?;
+    let recorded: (String, bool) = db.connection().query_row(
+        "SELECT (SELECT state FROM attempt_steps WHERE role='execution' ORDER BY id DESC LIMIT 1),
+                supervisor_repair_prompt IS NULL FROM attempts WHERE task_id=1",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    assert_eq!(recorded, ("succeeded".into(), true));
+    drop(db);
+    supervisor.0.kill()?;
+    supervisor.0.wait()?;
+    support::eventually("orphan repair check guardian reaped", || {
+        let lease = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(f.root.join(".git/ktask-worker.lock"))?;
+        Ok(lease.try_lock().ok().map(|_| ()))
+    })?;
+    fs::write(scratch.join("release-repair-check"), "")?;
+
+    f.ok(&["run", "--one"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    assert_eq!(
+        fs::read_to_string(scratch.join("delivery-repair-applied"))?,
+        "x"
+    );
+    assert_eq!(
+        remote_ref(&bare, "refs/heads/main")?,
+        Some(f.git(&["rev-parse", "HEAD"])?.trim().into())
+    );
+    one_attempt(&f)
+}
+
+#[test]
+fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Result {
+    for scenario in ["dismissed", "available", "missing"] {
+        let f = Fixture::new()?;
+        let bare = delivery_repair_fixture(&f)?;
+        fs::write(f.scratch.path().join("delivery-dependency-mode"), scenario)?;
+        let tool = || {
+            support::write_executable(
+                &f.scratch.path().join("bin/fixture-release-tool"),
+                "#!/bin/sh\necho 'fixture-release-tool 1.2.3'\n",
+            )
+        };
+        if scenario == "available" {
+            tool()?;
+        }
+        f.ok(&["run", "--one"])?;
+        if scenario == "missing" {
+            let waiting = f.ok(&["show", "1"])?;
+            assert_eq!(waiting["state"], "needs_dependency", "{waiting}");
+            assert!(!f.root.join("release-manifest").exists());
+            let pending: String = f.db()?.connection().query_row(
+                "SELECT supervisor_repair_prompt FROM attempts WHERE task_id=1",
+                [],
+                |row| row.get(0),
+            )?;
+            assert!(pending.contains("Write the approved release manifest"));
+            tool()?;
+            assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
+            f.ok(&["run", "--one"])?;
+        }
+
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["status"], "succeeded", "{scenario}: {task}");
+        assert_eq!(
+            remote_ref(&bare, "refs/heads/main")?,
+            Some(f.git(&["rev-parse", "HEAD"])?.trim().into())
+        );
+        assert_eq!(
+            fs::read_to_string(f.root.join("release-manifest"))?,
+            "ready\n"
+        );
+        let prompt = fs::read_to_string(f.scratch.path().join("delivery-repair-worker-prompt"))?;
+        assert!(prompt.contains("Write the approved release manifest"));
+        assert!(prompt.contains("Independent dependency findings for this task"));
+        let db = f.db()?;
+        let decisions: (String, i64, i64) = db.connection().query_row(
+            "SELECT q.necessity,
+               (SELECT count(*) FROM events WHERE kind='recovery.tried'),
+               (SELECT supervisor_repair_prompt IS NULL FROM attempts WHERE task_id=1)
+             FROM task_requirements q WHERE q.item='fixture-release-tool'",
+            [],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+        )?;
+        let expected = if scenario == "dismissed" {
+            "dismissed"
+        } else {
+            "confirmed"
+        };
+        assert_eq!(decisions, (expected.into(), 1, 1), "{scenario}");
+        one_attempt(&f)?;
+    }
+    Ok(())
+}
+
+#[test]
+fn delivery_repair_rechecks_and_pushes_without_owner_resume() -> Result {
+    let f = Fixture::new()?;
+    let bare = delivery_repair_fixture(&f)?;
     f.ok(&["run", "--one"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");

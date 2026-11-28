@@ -45,6 +45,7 @@ pub(super) fn execute(
     }
     let ai = stream.is_some();
     // A check's completed collection says what it left, also when that is nothing.
+    let accepts_dependencies = spec.callback.is_some();
     let mut spec = with_evidence(spec, run, step, ctx, service.project_id, !ai);
     spec.scratch_limits = Some(service.scratch_limits(run.attempt)?);
     // A check's timeout is for its command, which only the guardian can time exactly. An
@@ -65,6 +66,7 @@ pub(super) fn execute(
     let limit = Limit {
         started: Instant::now(),
         stage_ms: timeout.filter(|_| ai),
+        accepts_dependencies,
     };
     let mut sink = Sink::new(stream, |service| limit.reached(service, run, ctx));
     let mut interrupted = None;
@@ -195,12 +197,15 @@ struct Limit {
     started: Instant,
     /// The stage limit of an AI turn.
     stage_ms: Option<i64>,
+    accepts_dependencies: bool,
 }
 
 impl Limit {
     /// Why the worker must stop now, if it must.
     fn reached(&self, service: &Service, run: &Run, ctx: &Context<'_>) -> Result<Option<Outcome>> {
-        if let Some(reason) = service.pending_dependency(run.attempt)? {
+        if self.accepts_dependencies
+            && let Some(reason) = service.pending_dependency(run.attempt)?
+        {
             return Ok(Some(Outcome::Dependency(reason)));
         }
         if ctx.interrupted(service, run)? {

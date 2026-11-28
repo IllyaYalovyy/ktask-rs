@@ -200,7 +200,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Supervisor preparing the next step · Run requested
+ Session: Run one · running · Supervisor preparing the next step · Run requested
  #1 Lost supervisor
  Provider limit until <date> · resumes by itself · p Pause · s Stop
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
@@ -233,7 +233,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  #1 Lost supervisor
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
@@ -266,7 +266,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  Queue · 1 shown / 1 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ─────────────────────────────────────────╮╭ Details · click for full ────────────────╮
@@ -299,7 +299,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  History · 0 shown / 0 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 0 / 0 · Finished Attempts Time Usage ──────────────────────╮╭ Details · click for full ──────────╮
@@ -332,7 +332,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -365,7 +365,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  About
 
 ╭ About ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -398,7 +398,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
+ Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repa…
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮

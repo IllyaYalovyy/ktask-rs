@@ -754,7 +754,7 @@ impl Service {
     pub fn failure_decisions(&self, task: i64) -> Result<String> {
         let mut evidence = String::new();
         let mut stmt = self.db.connection().prepare(
-            "SELECT message FROM events WHERE project_id=?1 AND task_id=?2 AND kind IN ('remediation.repair','remediation.ask') ORDER BY id DESC LIMIT 10",
+            "SELECT message FROM events WHERE project_id=?1 AND task_id=?2 AND kind IN ('remediation.repair','remediation.ask','observer.assessed') ORDER BY id DESC LIMIT 10",
         )?;
         for message in stmt.query_map(params![self.project_id, task], |row| {
             row.get::<_, String>(0)

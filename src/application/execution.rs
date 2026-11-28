@@ -249,6 +249,27 @@ impl Service {
         tx.commit()?;
         Ok(())
     }
+    pub(crate) fn record_preserved_commit(
+        &self,
+        task: i64,
+        attempt: i64,
+        commit: &str,
+    ) -> Result<()> {
+        self.db.connection().execute(
+            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'workspace.preserved','info',?5)",
+            params![self.project_id, task, attempt, now_ms(), format!("Recorded unfinished work at {commit}")],
+        )?;
+        Ok(())
+    }
+
+    pub(crate) fn is_preserved_commit(&self, commit: &str) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM events WHERE project_id=?1 AND kind='workspace.preserved' AND message=?2)",
+            params![self.project_id, format!("Recorded unfinished work at {commit}")],
+            |row| row.get(0),
+        )?)
+    }
+
     pub fn record_stash_event(&mut self, task: i64, attempt: i64, label: &str) -> Result<()> {
         self.db.connection().execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'task.stash','info',?5)", params![self.project_id,task,attempt,now_ms(),format!("Uncommitted changes saved as git stash \"{label}\"")])?;
         Ok(())
@@ -341,9 +362,10 @@ impl Service {
     }
     /// A supervisor that died leaves its attempt marked running. Once the caller holds the
     /// workspace lease (so no supervisor or worker owns it), it becomes Paused unless
-    /// its worker had already requested a dependency. That request settles to a durable
-    /// wait without probing or resuming AI. False when nothing needed settling.
+    /// a dependency has independent confirmation. A legacy wait based solely on a worker
+    /// request becomes Paused so Resume can diagnose it without accepting it first.
     pub fn settle_orphan(&mut self) -> Result<bool> {
+        let legacy_dependency_wait = self.has_legacy_worker_dependency_wait()?;
         let tx = self
             .db
             .connection_mut()
@@ -351,8 +373,10 @@ impl Service {
         let orphan: Option<(i64, i64)> = tx
             .query_row(
                 "SELECT a.id, a.task_id FROM attempts a WHERE a.project_id=?1
-                 AND (a.state='running' OR (a.state='waiting' AND a.wait_reason NOT IN ('question','dependency')))",
-                [self.project_id],
+                 AND (a.state='running' OR (a.state='waiting' AND
+                    (a.wait_reason NOT IN ('question','dependency') OR
+                     (?2 AND a.wait_reason='dependency'))))",
+                params![self.project_id, legacy_dependency_wait],
                 |r| Ok((r.get(0)?, r.get(1)?)),
             )
             .optional()?;
@@ -360,8 +384,7 @@ impl Service {
             return Ok(false);
         };
         let now = now_ms();
-        if let Some(reason) = super::dependency::orphan_dependency_reason(&tx, attempt)? {
-            close_unfinished(&tx, attempt, now, &reason, "interrupted")?;
+        if let Some(reason) = super::dependency::confirmed_dependency_reason(&tx, attempt)? {
             super::dependency::settle_dependency_wait(
                 &tx,
                 self.project_id,
@@ -374,7 +397,16 @@ impl Service {
             tx.commit()?;
             return Ok(true);
         }
-        let report = "The supervisor stopped unexpectedly; Resume continues this attempt";
+        let report = if legacy_dependency_wait {
+            tx.execute(
+                "UPDATE task_requirements SET state='unverified' WHERE attempt_id=?1
+                   AND requested_by_kind='ai' AND necessity IS NULL AND state='waiting'",
+                [attempt],
+            )?;
+            super::dependency::UNVERIFIED_RESUME
+        } else {
+            super::session::ORPHANED
+        };
         tx.execute("UPDATE attempts SET state='paused',report=?2,wait_reason=NULL,waiting_since_ms=NULL,resume_at_ms=NULL WHERE id=?1", params![attempt,report])?;
         close_unfinished(&tx, attempt, now, report, "interrupted")?;
         tx.execute(
@@ -383,7 +415,7 @@ impl Service {
         )?;
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'attempt.paused','warning',?5)", params![self.project_id,task,attempt,now,report])?;
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'supervisor.released','info',?5)", params![self.project_id,task,attempt,now,report])?;
-        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')", params![self.project_id,report,now])?;
+        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3,observer_enabled=coalesce(observer_enabled,mode='queue') WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')", params![self.project_id,report,now])?;
         tx.commit()?;
         Ok(true)
     }
@@ -409,7 +441,7 @@ impl Service {
             "UPDATE tasks SET reset_pending=1, reset_worktree=NULL WHERE id=?1",
             [target.id],
         )?;
-        tx.execute("UPDATE execution_sessions SET state='stopped',reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?4)", params![self.project_id,reason,now,target.id])?;
+        tx.execute("UPDATE execution_sessions SET state='stopped',reason=?2,updated_at_ms=?3,observer_enabled=0 WHERE project_id=?1 AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?4)", params![self.project_id,reason,now,target.id])?;
         event(
             &tx,
             self.project_id,
@@ -683,12 +715,6 @@ impl Service {
             )?;
             (id, rev, saved, active)
         } else {
-            if restart_limits {
-                self.db.connection().execute(
-                    "UPDATE tasks SET counted_from=(SELECT count(*) FROM attempts WHERE task_id=?1) WHERE id=?1",
-                    [task.id],
-                )?;
-            }
             let id = self.db.start_attempt_with_base(
                 StartAttempt {
                     task_id: task.id,
@@ -697,6 +723,7 @@ impl Service {
                     now_ms: now_ms(),
                 },
                 Some(base),
+                restart_limits,
             )?;
             (id, task.definition().number, token.to_owned(), 0)
         };
@@ -733,12 +760,56 @@ impl Service {
     }
     /// Completed supervisor repairs survive pause/resume so an unchanged plan is not replayed.
     pub(crate) fn tried_recovery(&self, run: &Run, key: &str) -> Result<bool> {
-        Ok(self.db.connection().query_row("SELECT EXISTS(SELECT 1 FROM events WHERE project_id=?1 AND attempt_id=?2 AND kind='recovery.tried' AND message=?3)", params![self.project_id,run.attempt,key], |row| row.get(0))?)
+        Ok(self.db.connection().query_row("SELECT EXISTS(SELECT 1 FROM events e JOIN attempts a ON a.id=e.attempt_id WHERE e.project_id=?1 AND e.task_id=?2 AND a.revision=?3 AND e.kind='recovery.tried' AND e.message=?4)", params![self.project_id,run.task,run.revision,key], |row| row.get(0))?)
     }
     pub(crate) fn record_tried_recovery(&self, run: &Run, key: &str) -> Result<()> {
         self.db.connection().execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES(?1,?2,?3,?4,'recovery.tried','info',?5)", params![self.project_id,run.task,run.attempt,now_ms(),key])?;
         Ok(())
     }
+    pub(crate) fn pending_supervisor_repair(&self, run: &Run) -> Result<Option<String>> {
+        Ok(self.db.connection().query_row(
+            "SELECT supervisor_repair_prompt FROM attempts WHERE id=?1 AND execution_token=?2",
+            params![run.attempt, run.token],
+            |row| row.get(0),
+        )?)
+    }
+
+    /// Retain the authorized plan together with its dedupe key before the worker starts.
+    pub(crate) fn start_supervisor_repair(
+        &mut self,
+        run: &Run,
+        key: &str,
+        prompt: &str,
+    ) -> Result<()> {
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        require(
+            tx.execute(
+                "UPDATE attempts SET supervisor_repair_prompt=?3 WHERE id=?1 AND execution_token=?2
+              AND state='running' AND supervisor_repair_prompt IS NULL",
+                params![run.attempt, run.token, prompt],
+            )? == 1,
+            "The attempt changed before supervisor repair",
+        )?;
+        tx.execute(
+            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+             VALUES (?1,?2,?3,?4,'recovery.tried','info',?5)",
+            params![self.project_id, run.task, run.attempt, now_ms(), key],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub(crate) fn finish_supervisor_repair(&self, run: &Run) -> Result<()> {
+        require(self.db.connection().execute(
+            "UPDATE attempts SET supervisor_repair_prompt=NULL WHERE id=?1 AND execution_token=?2
+              AND state='running' AND supervisor_repair_prompt IS NOT NULL",
+            params![run.attempt,run.token],
+        )? == 1, "The attempt changed during supervisor repair")
+    }
+
     pub fn output(&self, run: &Run, stream: &str, text: &str) -> Result<()> {
         let tx = Transaction::new_unchecked(self.db.connection(), TransactionBehavior::Immediate)?;
         if let Err(error) = reserve_output(&tx, run.attempt, text.len() as u64, 1) {
@@ -844,13 +915,18 @@ impl Service {
             "The captured check output range is no longer retained in full",
         )
     }
-    /// The last `cap` bytes at most of the attempt's output through sequence `end`, cut on a
+    /// The last `cap` bytes at most of the captured output range, cut on a
     /// character boundary. Rows are read newest first and never past what the cap needs.
-    pub(crate) fn output_tail(&self, run: &Run, end: i64, cap: usize) -> Result<String> {
+    pub(crate) fn output_tail(
+        &self,
+        run: &Run,
+        (start, end): (i64, i64),
+        cap: usize,
+    ) -> Result<String> {
         let mut query = self.db.connection().prepare(
-            "SELECT content FROM attempt_output WHERE attempt_id=?1 AND sequence<=?2 ORDER BY sequence DESC",
+            "SELECT content FROM attempt_output WHERE attempt_id=?1 AND sequence>?2 AND sequence<=?3 ORDER BY sequence DESC",
         )?;
-        let mut rows = query.query(params![run.attempt, end])?;
+        let mut rows = query.query(params![run.attempt, start, end])?;
         let (mut chunks, mut size) = (Vec::new(), 0);
         while size < cap
             && let Some(row) = rows.next()?
@@ -926,15 +1002,15 @@ impl Service {
                 ));
             }
         };
-        let session: Option<(String, String)> = tx
+        let session: Option<(String, String, bool)> = tx
             .query_row(
-                "SELECT mode,state FROM execution_sessions WHERE project_id=?1",
+                "SELECT mode,state,coalesce(observer_enabled,0) FROM execution_sessions WHERE project_id=?1",
                 [self.project_id],
-                |r| Ok((r.get(0)?, r.get(1)?)),
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
             .optional()?;
-        let active = session.as_ref().is_some_and(|(_, state)| {
-            matches!(state.as_str(), "running" | "waiting" | "resume_requested")
+        let active = session.as_ref().is_some_and(|(_, state, observes)| {
+            *observes || matches!(state.as_str(), "running" | "waiting" | "resume_requested")
         });
         let attempt = if matches!(status.as_str(), "running" | "waiting") {
             latest
@@ -973,7 +1049,7 @@ impl Service {
         if let Some(id) = id {
             tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'runner.pause','info',?5)", params![self.project_id,id,attempt,now_ms(),reason])?;
         }
-        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3 WHERE project_id=?1", params![self.project_id,reason,now_ms()])?;
+        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3,observer_enabled=0 WHERE project_id=?1", params![self.project_id,reason,now_ms()])?;
         tx.commit()?;
         Ok(id)
     }
@@ -1639,12 +1715,11 @@ impl Service {
         Ok(regressions)
     }
     pub fn finish_step(&mut self, step: &Step, success: bool, report: &str) -> Result<()> {
-        self.complete_step(
-            step,
-            if success { "succeeded" } else { "failed" },
-            success,
-            report,
-        )
+        let state = if success { "succeeded" } else { "failed" };
+        self.complete_step(step, state, state, report, None)
+    }
+    pub(crate) fn interrupt_step(&mut self, step: &Step, report: &str) -> Result<()> {
+        self.complete_step(step, "interrupted", "interrupted", report, None)
     }
     pub fn finish_assessment(&mut self, step: &Step, needs_work: bool, report: &str) -> Result<()> {
         self.complete_step(
@@ -1654,23 +1729,46 @@ impl Service {
             } else {
                 "succeeded"
             },
-            true,
+            "succeeded",
             report,
+            None,
         )
     }
+    pub(crate) fn finish_supervisor_repair_assessment(
+        &mut self,
+        step: &Step,
+        prompt: &str,
+        report: &str,
+    ) -> Result<()> {
+        self.complete_step(step, "succeeded", "succeeded", report, Some(prompt))
+    }
+
     fn complete_step(
         &mut self,
         step: &Step,
         state: &str,
-        success: bool,
+        call_state: &str,
         report: &str,
+        supervisor_repair: Option<&str>,
     ) -> Result<()> {
         let tx = self
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        if let Some(prompt) = supervisor_repair {
+            require(
+                tx.execute(
+                    "UPDATE attempts SET supervisor_repair_prompt=NULL WHERE state='running'
+                  AND supervisor_repair_prompt=?2
+                  AND id=(SELECT attempt_id FROM attempt_steps WHERE id=?1 AND state='running')",
+                    params![step.id, prompt],
+                )? == 1,
+                "The authorized supervisor repair changed before its worker finished",
+            )?;
+        }
         tx.execute("UPDATE attempt_steps SET state=?2,report=?3,finished_at_ms=?4 WHERE id=?1 AND state='running'", params![step.id,state,report,now_ms()])?;
-        tx.execute("UPDATE model_calls SET state=?2,finished_at_ms=?3,error=?4 WHERE step_id=?1 AND state='running'", params![step.id,if success {"succeeded"} else {"failed"},now_ms(),if success {None} else {Some(report)}])?;
+        let success = call_state == "succeeded";
+        tx.execute("UPDATE model_calls SET state=?2,finished_at_ms=?3,error=?4 WHERE step_id=?1 AND state='running'", params![step.id,call_state,now_ms(),if success {None} else {Some(report)}])?;
         if success {
             // A completed provider turn ends the provider-limit streak.
             tx.execute("UPDATE attempts SET rate_waits=0 WHERE id=(SELECT attempt_id FROM attempt_steps WHERE id=?1 AND role<>'check')", [step.id])?;

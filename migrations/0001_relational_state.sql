@@ -108,7 +108,15 @@ CREATE TABLE execution_sessions (
     mode TEXT NOT NULL CHECK (mode IN ('queue', 'one')),
     state TEXT NOT NULL CHECK (state IN ('running', 'waiting', 'resume_requested', 'paused', 'stopped', 'completed')),
     reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
-    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0),
+    observer_enabled INTEGER CHECK (observer_enabled IN (0,1)),
+    observer_key TEXT,
+    observer_claimed_at_ms INTEGER CHECK (observer_claimed_at_ms >= 0),
+    observer_retry_at_ms INTEGER CHECK (observer_retry_at_ms >= 0),
+    observer_diagnosis_key TEXT,
+    observer_plan TEXT,
+    observer_plan_task INTEGER,
+    observer_plan_revision INTEGER
 ) STRICT;
 
 -- A control request belongs to the runner's lease, not to the issuing terminal.
@@ -370,9 +378,8 @@ CREATE TABLE task_links (
     CHECK (task_id <> related_task_id)
 ) STRICT;
 
--- Local prerequisites are requested by a human or a live worker capability. A successful
--- probe, not an assertion, is the only way to clear a wait. This is independent of attempts
--- so a preflight wait does not spend an attempt or lose its place in the queue.
+-- Owner and system prerequisites can wait before an attempt begins. A live worker claim
+-- needs an independent necessity decision. The probe records whether setup is available.
 CREATE TABLE task_requirements (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id INTEGER NOT NULL,
@@ -389,6 +396,8 @@ CREATE TABLE task_requirements (
     state TEXT NOT NULL CHECK (state IN ('unverified', 'waiting', 'satisfied')),
     observed TEXT,
     checked_at_ms INTEGER,
+    necessity TEXT CHECK (necessity IN ('confirmed', 'dismissed')),
+    necessity_reason TEXT,
     created_at_ms INTEGER NOT NULL,
     FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
     FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id)
@@ -407,6 +416,7 @@ CREATE TABLE attempts (
     started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
     finished_at_ms INTEGER CHECK (finished_at_ms >= started_at_ms),
     active_ms INTEGER NOT NULL DEFAULT 0 CHECK (active_ms >= 0),
+    supervisor_repair_prompt TEXT,
     rate_waits INTEGER NOT NULL DEFAULT 0 CHECK (rate_waits BETWEEN 0 AND 3),
     wait_reason TEXT CHECK (wait_reason IN ('question', 'rate_limit', 'provider_unavailable', 'dependency')),
     waiting_since_ms INTEGER CHECK (waiting_since_ms >= started_at_ms),
@@ -586,6 +596,9 @@ CREATE TABLE resource_breaches (
     decision TEXT CHECK (decision IN ('repair', 'extend', 'escalate')),
     reason TEXT CHECK (reason IS NULL OR length(trim(reason)) > 0),
     extended_to INTEGER CHECK (extended_to > configured),
+    repair_plan TEXT,
+    repair_tree TEXT,
+    repair_environment TEXT,
     decided_at_ms INTEGER CHECK (decided_at_ms >= detected_at_ms),
     CHECK ((decision IS NULL) = (reason IS NULL) AND (decision IS NULL) = (decided_at_ms IS NULL)),
     CHECK ((extended_to IS NOT NULL) = (decision IS 'extend'))
@@ -1155,7 +1168,9 @@ SELECT t.*, r.revision, r.lifecycle AS revision_lifecycle,
     -- The task state machine (docs/USECASES.md): live attempt, then approval, then failure.
     CASE WHEN t.lifecycle NOT IN ('new', 'ready') THEN t.lifecycle
          WHEN a.state IN ('running', 'paused', 'waiting') THEN a.state
-         WHEN EXISTS(SELECT 1 FROM task_requirements req WHERE req.task_id=t.id AND req.state='waiting') THEN 'dependency_wait'
+         WHEN EXISTS(SELECT 1 FROM task_requirements req WHERE req.task_id=t.id
+              AND req.state='waiting' AND (req.attempt_id IS NULL OR req.requested_by_kind<>'ai'
+              OR req.necessity IS 'confirmed')) THEN 'dependency_wait'
          WHEN r.revision IS NULL OR draft.revision IS NOT NULL THEN 'new'
          WHEN a.state = 'failed' AND t.reset_pending = 0 THEN 'failed'
          ELSE 'ready' END AS status,

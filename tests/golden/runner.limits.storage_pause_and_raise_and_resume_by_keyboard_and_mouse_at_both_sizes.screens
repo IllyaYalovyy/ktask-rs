@@ -30,8 +30,8 @@
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Raise the storage budget      ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
+[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -67,8 +67,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
+[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes and nothing that caused the …
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -104,8 +104,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
+[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes and nothing that caused the …
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -167,9 +167,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Resource limit: shared    ││>/dev/null 2>&1; printf 'live output'; fi; test │
 │  storage capacity reserve… ││-f result.txt (timeout 600000 ms)               │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart]
+[D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 @@ storage-refused · 80x24 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -192,9 +192,9 @@ Supervisor started · close TUI safely · Pause stops execution
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart]
+[D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00…
 @@ storage-raise · 80x24 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -217,9 +217,9 @@ command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00�
 │╰────────────────────────────────────────────────────────────────────────────╯│
 │  attempt for resume        ││-f result.txt (timeout 600000 ms)               │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart]
+[D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00…
 @@ storage-resumed · 80x24 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks

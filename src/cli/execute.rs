@@ -652,8 +652,12 @@ pub(super) fn command(
             unreachable!("global commands")
         }
         Command::Pause { all: false } => {
+            let intent = service
+                .execution_session()?
+                .is_some_and(|session| session.observer_enabled);
             let paused = crate::runner::control::pause(service)?;
             let text = match paused {
+                None if intent => "Queue paused; run resumes it\n".to_owned(),
                 None => "Nothing is running\n".to_owned(),
                 Some(None) => "Runner stopped; no task was running\n".to_owned(),
                 Some(Some(id)) => format!("#{id} paused; run resumes it\n"),
@@ -736,7 +740,10 @@ pub(super) fn command(
                 "dependency recheck: ready to resume\n".to_owned()
             } else {
                 let mut text = String::from("dependency recheck: not verified\n");
-                for dependency in dependencies.iter().filter(|d| d.state != "satisfied") {
+                for dependency in dependencies
+                    .iter()
+                    .filter(|d| d.probe_ready() && d.state != "satisfied")
+                {
                     text.push_str(&format!(
                         "{} {}: {}\n",
                         dependency.requirement.kind,

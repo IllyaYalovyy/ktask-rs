@@ -1,6 +1,6 @@
 use crate::storage::{Error, Result};
 use std::{
-    collections::HashSet,
+    collections::{BTreeSet, HashSet},
     fs::File,
     io::Write,
     os::unix::ffi::{OsStrExt, OsStringExt},
@@ -13,6 +13,10 @@ use std::{
 const CHECKPOINT: Subject = Subject("ktask: task #", "");
 const PRESERVED: Subject = Subject("ktask: preserve unfinished task #", " for remediation");
 const MAX_LISTED_CHANGES: usize = 200;
+const OWNER_WORK: &str = "refs/worktree/ktask/owner-work";
+const OWNER_TIPS: &str = "refs/worktree/ktask/owner-tips";
+const RETURN_BRANCH: &str = "refs/worktree/ktask/return-branch";
+const RETURN_HEAD: &str = "refs/worktree/ktask/return-head";
 
 /// A commit subject: prefix, `N, attempt #M`, suffix.
 struct Subject(&'static str, &'static str);
@@ -164,6 +168,7 @@ pub fn retains_work_from(root: &Path, base: Option<&str>, head: &str) -> Result<
 pub fn git(root: &Path, args: &[&str]) -> Result<String> {
     let output = Command::new("git")
         .env("LC_ALL", "C")
+        .env("GIT_OPTIONAL_LOCKS", "0")
         .arg("-C")
         .arg(root)
         .args(args)
@@ -274,6 +279,372 @@ impl Workspace {
     pub fn clean(&self) -> Result<bool> {
         Ok(git(&self.root, &["status", "--porcelain"])?.is_empty())
     }
+    pub(super) fn require_no_git_operation(&self) -> Result<()> {
+        let directory = git(&self.root, &["rev-parse", "--absolute-git-dir"])?;
+        for marker in [
+            "rebase-merge",
+            "rebase-apply",
+            "MERGE_HEAD",
+            "CHERRY_PICK_HEAD",
+            "REVERT_HEAD",
+            "sequencer",
+        ] {
+            if Path::new(&directory).join(marker).try_exists()? {
+                return Err(Error::Conflict(
+                    "A Git operation is already in progress; finish it before starting a fresh task".into(),
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    /// Preserve the exact original tip before repositioning the configured direct
+    /// delivery branch. Only reviewed commits rooted at the remote can be published.
+    pub(super) fn park_owner_tip(&self, branch: &str, head: &str) -> Result<()> {
+        let reference = format!("{OWNER_TIPS}/{branch}");
+        if let Ok(parked) = git(&self.root, &["rev-parse", "--verify", &reference]) {
+            if !is_ancestor(&self.root, &parked, head)? {
+                return Err(Error::Conflict(format!(
+                    "The branch already has owner history retained at {reference}; inspect before moving its current tip {head}"
+                )));
+            }
+            git(&self.root, &["update-ref", &reference, head, &parked])?;
+        } else {
+            git(&self.root, &["update-ref", &reference, head, ""])?;
+        }
+        note!("Retained original local history at {reference} ({head})");
+        Ok(())
+    }
+
+    pub(super) fn parked_owner_tip(&self, branch: &str) -> Result<String> {
+        git(
+            &self.root,
+            &["rev-parse", "--verify", &format!("{OWNER_TIPS}/{branch}")],
+        )
+    }
+
+    /// A checkout of the explicitly configured direct branch may temporarily
+    /// leave another branch. Record the owner's branch before changing HEAD.
+    pub(super) fn remember_checkout(&self, branch: &str) -> Result<()> {
+        if branch.is_empty() {
+            if git(&self.root, &["rev-parse", "--verify", RETURN_HEAD]).is_err() {
+                let head = self.head()?;
+                git(&self.root, &["update-ref", RETURN_HEAD, &head, ""])?;
+            }
+        } else if git(&self.root, &["symbolic-ref", "--quiet", RETURN_BRANCH]).is_err() {
+            git(
+                &self.root,
+                &[
+                    "symbolic-ref",
+                    RETURN_BRANCH,
+                    &format!("refs/heads/{branch}"),
+                ],
+            )?;
+        }
+        Ok(())
+    }
+
+    pub(super) fn restore_owner_changes(&self) -> Result<()> {
+        let pending = git(
+            &self.root,
+            &["for-each-ref", "--format=%(refname)", "refs/worktree/ktask"],
+        )?;
+        if !pending.is_empty() {
+            self.require_no_git_operation()?;
+            self.restore_owner_history()?;
+            self.restore_owner_work()?;
+        }
+        Ok(())
+    }
+
+    fn restore_owner_history(&self) -> Result<()> {
+        if !self.clean()? {
+            return Ok(());
+        }
+        let branch = git(&self.root, &["symbolic-ref", "--quiet", "--short", "HEAD"]).ok();
+        if let Some(branch) = branch.as_deref() {
+            self.restore_owner_tip(branch)?;
+        }
+        if let Ok(reference) = git(&self.root, &["symbolic-ref", "--quiet", RETURN_BRANCH]) {
+            let owner = reference.strip_prefix("refs/heads/").ok_or_else(|| {
+                Error::Conflict("Unexpected saved checkout branch reference".into())
+            })?;
+            if branch.as_deref() != Some(owner) {
+                git(
+                    &self.root,
+                    &[
+                        "-c",
+                        "core.hooksPath=/dev/null",
+                        "switch",
+                        "--no-overwrite-ignore",
+                        "--",
+                        owner,
+                    ],
+                )?;
+            }
+            git(&self.root, &["symbolic-ref", "--delete", RETURN_BRANCH])?;
+        } else if let Ok(head) = git(&self.root, &["rev-parse", "--verify", RETURN_HEAD]) {
+            git(
+                &self.root,
+                &[
+                    "-c",
+                    "core.hooksPath=/dev/null",
+                    "switch",
+                    "--no-overwrite-ignore",
+                    "--detach",
+                    &head,
+                ],
+            )?;
+            git(&self.root, &["update-ref", "-d", RETURN_HEAD, &head])?;
+        }
+        Ok(())
+    }
+
+    fn restore_owner_tip(&self, branch: &str) -> Result<()> {
+        let reference = format!("{OWNER_TIPS}/{branch}");
+        let Ok(owner) = git(&self.root, &["rev-parse", "--verify", &reference]) else {
+            return Ok(());
+        };
+        let head = self.head()?;
+        if !is_ancestor(&self.root, &owner, &head)? {
+            let merged = if is_ancestor(&self.root, &head, &owner)? {
+                owner.clone()
+            } else {
+                // merge-tree computes content without entering a conflicted state in
+                // the checkout. The owner can recover the exact intact tip if needed.
+                let tree = match git(
+                    &self.root,
+                    &["merge-tree", "--write-tree", "--no-messages", &head, &owner],
+                ) {
+                    Ok(tree) => tree,
+                    Err(error) => {
+                        note!(
+                            "Local history remains at {reference}; unable to restore it over the new checkout ({error})"
+                        );
+                        return Ok(());
+                    }
+                };
+                git(
+                    &self.root,
+                    &[
+                        "-c",
+                        "commit.gpgsign=false",
+                        "commit-tree",
+                        &tree,
+                        "-p",
+                        &head,
+                        "-p",
+                        &owner,
+                        "-m",
+                        "ktask: restore local owner history",
+                    ],
+                )?
+            };
+            git(
+                &self.root,
+                &[
+                    "-c",
+                    "core.hooksPath=/dev/null",
+                    "merge",
+                    "--ff-only",
+                    "--no-overwrite-ignore",
+                    &merged,
+                ],
+            )?;
+        }
+        git(&self.root, &["update-ref", "-d", &reference, &owner])?;
+        note!("Restored original local commits for {branch}");
+        Ok(())
+    }
+
+    /// Preserve unrelated changes before a fresh task can inspect or stage any of
+    /// them. The named stash is the recovery copy, including the original index.
+    pub(super) fn preserve_owner_work(&self) -> Result<()> {
+        self.stash_owner_work(&["--include-untracked"], None)
+    }
+
+    /// Git rebase can overwrite ignored files without reporting them as dirty.
+    /// Save just the ignored files that a changed tracked path could replace.
+    pub(super) fn preserve_ignored_for(&self, target: &str) -> Result<()> {
+        let paths = self.ignored_collisions(target)?;
+        if paths.is_empty() {
+            return Ok(());
+        }
+        let mut pathspec = Vec::new();
+        for path in paths {
+            pathspec.extend_from_slice(path.as_os_str().as_bytes());
+            pathspec.push(0);
+        }
+        self.stash_owner_work(
+            &["--all", "--pathspec-from-file=-", "--pathspec-file-nul"],
+            Some(&pathspec),
+        )?;
+        if !self.ignored_collisions(target)?.is_empty() {
+            return Err(Error::Conflict(
+                "Some ignored files still overlap the incoming Git tree; the checkout was left in place".into(),
+            ));
+        }
+        Ok(())
+    }
+
+    fn ignored_collisions(&self, target: &str) -> Result<BTreeSet<PathBuf>> {
+        let mut candidates = BTreeSet::new();
+        for path in self.changed_paths("HEAD", target)? {
+            let mut prefix = PathBuf::new();
+            for component in path.components() {
+                prefix.push(component);
+                match self.root.join(&prefix).symlink_metadata() {
+                    Ok(metadata) if !metadata.is_dir() || prefix == path => {
+                        candidates.insert(prefix);
+                        break;
+                    }
+                    Ok(_) => {}
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => break,
+                    Err(error) => return Err(error.into()),
+                }
+            }
+        }
+        let candidates: Vec<_> = candidates.into_iter().collect();
+        let mut ignored = BTreeSet::new();
+        for batch in candidates.chunks(128) {
+            let mut command = Self::git_for_index_at(
+                &self.root,
+                None,
+                None,
+                &[
+                    "--literal-pathspecs",
+                    "ls-files",
+                    "--others",
+                    "--ignored",
+                    "--exclude-standard",
+                    "-z",
+                    "--",
+                ],
+            );
+            command.args(batch);
+            ignored.extend(Self::read_path_records(command)?);
+        }
+        Ok(ignored)
+    }
+
+    fn stash_owner_work(&self, selection: &[&str], paths: Option<&[u8]>) -> Result<()> {
+        let old = git(&self.root, &["rev-parse", "--verify", "refs/stash"]).ok();
+        let label = format!(
+            "ktask: owner work before execution ({})",
+            crate::application::now_ms()
+        );
+        let mut command = Self::git_for_index_at(&self.root, None, None, &[]);
+        // Git's unfiltered stash uses its own magic pathspec for cleanup. Literal
+        // interpretation is needed only when supplying exact selected filenames.
+        if paths.is_some() {
+            command.arg("--literal-pathspecs");
+        }
+        command
+            .args(["stash", "push", "--message", &label])
+            .args(selection);
+        Self::git_output(command, paths, "stash unrelated work")?;
+        let oid = git(&self.root, &["rev-parse", "--verify", "refs/stash"])?;
+        let subject = git(&self.root, &["log", "-1", "--format=%s", &oid])?;
+        if old.as_deref() == Some(&oid) || !subject.ends_with(&format!(": {label}")) {
+            return Err(Error::Conflict(
+                "Git did not record the expected owner stash".into(),
+            ));
+        }
+        git(
+            &self.root,
+            &["update-ref", &format!("{OWNER_WORK}/{oid}"), &oid],
+        )?;
+        note!("Preserved unrelated changes as Git stash {label} ({oid})");
+        if !self.clean()? {
+            return Err(Error::Conflict(format!(
+                "Some unrelated changes could not be stashed; inspect the checkout and owner stash {oid}"
+            )));
+        }
+        Ok(())
+    }
+
+    /// The backup remains in the stash list. Never attempt an automatic apply
+    /// over task edits or across a path that the task changed.
+    fn restore_owner_work(&self) -> Result<()> {
+        if !self.clean()? {
+            return Ok(());
+        }
+        let refs = git(
+            &self.root,
+            &[
+                "for-each-ref",
+                "--format=%(objectname) %(refname)",
+                OWNER_WORK,
+            ],
+        )?;
+        for line in refs.lines() {
+            let Some((oid, reference)) = line.split_once(' ') else {
+                continue;
+            };
+            let base = format!("{oid}^1");
+            let index = format!("{oid}^2");
+            let untracked = format!("{oid}^3");
+            let mut owner = self.changed_paths(&base, oid)?;
+            owner.extend(self.changed_paths(&base, &index)?);
+            let untracked =
+                self.path_records(&["ls-tree", "-r", "-z", "--name-only", &untracked])?;
+            if untracked
+                .iter()
+                .any(|path| self.root.join(path).symlink_metadata().is_ok())
+            {
+                note!(
+                    "Owner untracked files overlap files in the checkout; retained safely in Git stash {oid}"
+                );
+                continue;
+            }
+            owner.extend(untracked);
+            let advanced = self.changed_paths(&base, "HEAD")?;
+            if owner.iter().any(|path| {
+                advanced
+                    .iter()
+                    .any(|other| path.starts_with(other) || other.starts_with(path))
+            }) {
+                note!("Owner changes overlap with new commits; retained safely in Git stash {oid}");
+                continue;
+            }
+            // If Git is interrupted after applying, the stash remains recoverable.
+            git(&self.root, &["stash", "apply", "--index", oid])?;
+            git(&self.root, &["update-ref", "-d", reference, oid])?;
+            note!(
+                "Restored owner changes and index from Git stash {oid}; backup retained in git stash list"
+            );
+            if !self.clean()? {
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    fn changed_paths(&self, before: &str, after: &str) -> Result<Vec<PathBuf>> {
+        self.path_records(&[
+            "diff",
+            "--name-only",
+            "--no-renames",
+            "-z",
+            before,
+            after,
+            "--",
+        ])
+    }
+
+    fn path_records(&self, args: &[&str]) -> Result<Vec<PathBuf>> {
+        Self::read_path_records(Self::git_for_index_at(&self.root, None, None, args))
+    }
+
+    fn read_path_records(command: Command) -> Result<Vec<PathBuf>> {
+        let raw = Self::git_output(command, None, "inspect paths for owner work restoration")?;
+        Ok(raw
+            .split(|byte| *byte == 0)
+            .filter(|path| !path.is_empty())
+            .map(|path| PathBuf::from(std::ffi::OsString::from_vec(path.to_vec())))
+            .collect())
+    }
+
     /// Hash the exact tracked/untracked content a checkpoint would include, without
     /// changing the user's index. Git's tree identity includes paths, modes and bytes.
     pub fn fingerprint(&self, scratch_root: &Path) -> Result<String> {

@@ -24,9 +24,9 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+[Copy] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
+[q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ RESTORED SESSION queue=true human=true · 100x30 · mouse
@@ -86,7 +86,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [p Pause] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
 [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution

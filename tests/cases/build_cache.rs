@@ -978,7 +978,18 @@ fn crates_named_with_a_lib_prefix_keep_their_dependency_info_and_fingerprint() -
 
 /// Fingerprint directories of every unit in a Cargo profile.
 fn fingerprint_dirs(profile: &Path) -> usize {
-    count(&profile.join(".fingerprint"))
+    count(&profile.join(".fingerprint")) + cargo_unit_dirs(profile).len()
+}
+
+fn cargo_unit_dirs(profile: &Path) -> Vec<PathBuf> {
+    fs::read_dir(profile.join("build"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .flat_map(|package| fs::read_dir(package.path()).into_iter().flatten().flatten())
+        .map(|unit| unit.path())
+        .filter(|unit| unit.join("fingerprint").is_dir())
+        .collect()
 }
 
 /// Cargo's real layout, not a fixture's: after versions pile up under every command a
@@ -1059,6 +1070,7 @@ fn real_cargo_stays_warm_after_cleanup_of_lib_prefixed_crates() -> Result {
         pass()?;
         if version == 1 {
             units_per_version = fingerprint_dirs(&target.join("debug"));
+            assert!(units_per_version > 0);
         }
     }
     assert_eq!(
@@ -1080,8 +1092,10 @@ fn real_cargo_stays_warm_after_cleanup_of_lib_prefixed_crates() -> Result {
         "exactly the newest generation of every unit remains"
     );
     let deps = target.join("debug/deps");
-    let libraries = fs::read_dir(&deps)?
-        .flatten()
+    let packages = cargo_unit_dirs(&target.join("debug"));
+    let libraries = std::iter::once(deps)
+        .chain(packages.iter().map(|unit| unit.join("out")))
+        .flat_map(|dir| fs::read_dir(dir).into_iter().flatten().flatten())
         .filter(|e| {
             e.file_name().to_string_lossy().starts_with("liblibdemo-")
                 && e.file_name().to_string_lossy().ends_with(".rlib")

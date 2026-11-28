@@ -432,7 +432,8 @@ impl Service {
         let target = self.provision_target()?.expect("current dependency wait");
         let requirements = self.dependencies(current.id)?;
         if !requirements.iter().any(|dependency| {
-            dependency.state == "waiting"
+            dependency.probe_ready()
+                && dependency.state == "waiting"
                 && dependency.requirement.kind == "sdk_component"
                 && dependency.requirement.item == COMPONENTS[3]
         }) {
@@ -1477,11 +1478,7 @@ mod tests {
                 cache: root.join("cache"),
                 data: root.join("data"),
                 runtime: root.join("runtime"),
-                executable: std::env::current_exe()?
-                    .parent()
-                    .and_then(Path::parent)
-                    .ok_or_else(|| Error::Conflict("Test binary has no target directory".into()))?
-                    .join("ktask-dev"),
+                executable: crate::runner::process::fixture_supervisor()?,
             };
             let source = root.join("source-sdk");
             let project = root.join("project-one");

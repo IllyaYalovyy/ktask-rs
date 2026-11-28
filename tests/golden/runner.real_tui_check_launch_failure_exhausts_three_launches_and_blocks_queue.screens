@@ -90,16 +90,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │? new tokens                                ││                                                                        │
 ╰────────────────────────────────────────────╯│Remediation · failed · codex/remediation verdict: storage: Permission   │
 ╭ Activity · #1 · l: all ────────────────────╮│denied (os error 13)                                                    │
+│• Instance observer assessment unavailable: ││                                                                        │
+│  storage: Permission denied (os error 13)  ││Remediation · failed · codex/remediation verdict: storage: Permission   │
+│• storage: Permission denied (os error 13)  ││denied (os error 13)                                                    │
+│  Supervisor diagnosis unavailable…         ││                                                                        │
+│• Workflow · Plan fixes · repair round 0/10 ││Remediation · failed · codex/remediation verdict: storage: Permission   │
+│• Current task attempt recorded             ││denied (os error 13)                                                    │
 │• storage: Permission denied (os error 13)  ││                                                                        │
-│  Supervisor diagnosis unavailable…         ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│• Workflow · Plan fixes · repair round 0/10 ││denied (os error 13)                                                    │
-│• Current task attempt recorded             ││                                                                        │
-│• storage: Permission denied (os error 13)  ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│• Workflow · Plan fixes · repair round 0/10 ││denied (os error 13)                                                    │
-│• Current task attempt recorded             ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Retry] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -125,16 +125,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │? new tokens                                ││                                                                        │
 ╰────────────────────────────────────────────╯│Remediation · failed · codex/remediation verdict: storage: Permission   │
 ╭ Activity · #1 · l: all ────────────────────╮│denied (os error 13)                                                    │
+│• Instance observer assessment unavailable: ││                                                                        │
+│  storage: Permission denied (os error 13)  ││Remediation · failed · codex/remediation verdict: storage: Permission   │
+│• storage: Permission denied (os error 13)  ││denied (os error 13)                                                    │
+│  Supervisor diagnosis unavailable…         ││                                                                        │
+│• Workflow · Plan fixes · repair round 0/10 ││Remediation · failed · codex/remediation verdict: storage: Permission   │
+│• Current task attempt recorded             ││denied (os error 13)                                                    │
 │• storage: Permission denied (os error 13)  ││                                                                        │
-│  Supervisor diagnosis unavailable…         ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│• Workflow · Plan fixes · repair round 0/10 ││denied (os error 13)                                                    │
-│• Current task attempt recorded             ││                                                                        │
-│• storage: Permission denied (os error 13)  ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│• Workflow · Plan fixes · repair round 0/10 ││denied (os error 13)                                                    │
-│• Current task attempt recorded             ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Retry] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

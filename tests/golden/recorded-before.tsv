@@ -790,8 +790,8 @@ runner::review_rounds_repair_only_critical_findings_in_real_tui	REVIEW LOOP DECI
 runner::review_rounds_repair_only_critical_findings_in_real_tui	REVIEW LOOP DECISION critical=true	2
 runner::review_rounds_repair_only_critical_findings_in_real_tui	REVIEW LOOP READY critical=false	2
 runner::review_rounds_repair_only_critical_findings_in_real_tui	REVIEW LOOP READY critical=true	2
-runner::run_after_stop_refuses_unrelated_edits_in_real_pty_and_cli	RUN AFTER STOP REFUSED	2
-runner::run_after_stop_refuses_unrelated_edits_in_real_pty_and_cli	STOP DIALOG	2
+runner::run_after_stop_preserves_unrelated_edits_in_real_pty	RUN AFTER STOP PRESERVED	2
+runner::run_after_stop_preserves_unrelated_edits_in_real_pty	STOP DIALOG	2
 runner::run_one_answer_continues_that_task_and_never_the_next	RUN ONE ANSWER CONTINUED	1
 runner::settings::configuration_exports_and_imports_settings_by_keyboard_and_mouse	CONFIG	4
 runner::settings::configuration_exports_and_imports_settings_by_keyboard_and_mouse	CONFIRM OVERWRITE	4

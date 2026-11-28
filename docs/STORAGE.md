@@ -157,14 +157,19 @@ attempts.wait_reason distinguishes question, dependency, rate_limit, and provide
 records waiting_since_ms and optional resume_at_ms (earliest UTC resume time). A rate limit
 normally suspends the same attempt; it is not a failed coding attempt. Question waits require
 answers before resumption. Wait events retain the history after the current wait fields clear.
-`task_requirements` stores bounded local prerequisites and their latest probe result independently
-of attempts, so missing prerequisites before the first baseline do not open an attempt. A live
-worker request carries its attempt and authenticated guardian token; only an explicit successful
-local recheck clears a dependency wait. Probes run from the project root under the managed worker
-guardian. Every Run/Resume probes declared requirements again in its launching environment;
-a changed path, SDK or version returns to the wait before baseline checks or AI. A committed worker request recovered after supervisor death settles to the same wait
-without an AI turn or a provisional baseline repair charge. Stop leaves the requirement
-unverified for the next Run.
+The `task_requirements` table stores bounded local prerequisites independently of attempts.
+An owner declaration or a system tool binding establishes a prerequisite before the first
+baseline, without opening an attempt. A live worker request carries its attempt and authenticated
+guardian token. The supervisor records an independent necessity decision from check evidence
+or read-only diagnosis before it honors a worker's request. A previous failed probe only
+records availability. Legacy waits based solely on a worker claim reopen for diagnosis.
+
+Probes run from the project root under the managed worker guardian. An explicit successful
+local recheck clears a confirmed dependency wait. Every Run or Resume probes applicable
+prerequisites in its launching environment. A changed path, SDK or version returns to the wait
+before baseline checks or AI. After a supervisor crash, a confirmed request restores the wait
+without another AI turn or a provisional baseline repair charge. Stop leaves the prerequisite
+unverified for the next Run and retains its necessity decision.
 CLI `show` exposes `waiting_ms` on each attempt and `provider_elapsed_ms` on each role usage
 record. Open wait and provider intervals advance on fresh reads; completed intervals stay fixed.
 Recovery caps an open interval at the attempt's recorded finish time. Current Task refreshes
@@ -624,6 +629,7 @@ One execution against an exact revision; retry creates another row. This is the 
 | `started_at_ms` | INTEGER | no | Start time. |
 | `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
 | `active_ms` | INTEGER | no | Accumulated active duration, nonnegative; default 0. |
+| `supervisor_repair_prompt` | TEXT | yes | Authorized supervisor repair plan awaiting the worker. Pause and dependency waits retain it for the same attempt. |
 | `rate_waits` | INTEGER | no | Rate-limit waits since the last completed provider turn, capped at three; sets the backoff. |
 | `wait_reason` | TEXT | yes | question, dependency, rate_limit, provider_unavailable; required only while waiting. |
 | `waiting_since_ms` | INTEGER | yes | Start of the current wait; required only while waiting. |
@@ -873,6 +879,14 @@ workspace lease and explicit worker recovery still govern execution.
 | `state` | TEXT | no | running, waiting, resume_requested, paused, stopped, completed. |
 | `reason` | TEXT | no | Durable reason for the current scheduler state. |
 | `updated_at_ms` | INTEGER | no | Last state change time. |
+| `observer_enabled` | INTEGER | yes | Whether this project has a queue run the owner wants to continue. NULL derives intent from earlier session state. |
+| `observer_key` | TEXT | yes | Identity of the most recent observer launch claim. |
+| `observer_claimed_at_ms` | INTEGER | yes | Time of the most recent observer launch reservation. |
+| `observer_retry_at_ms` | INTEGER | yes | Earliest next retry of a transient failure. |
+| `observer_diagnosis_key` | TEXT | yes | Task, revision and evidence binding for the second opinion. |
+| `observer_plan` | TEXT | yes | Unconsumed observer repair plan. |
+| `observer_plan_task` | INTEGER | yes | Task to which the observer plan belongs. |
+| `observer_plan_revision` | INTEGER | yes | Revision against which the plan was judged. |
 
 - PK `(project_id)`.
 - FK `(project_id)` → `projects(id)`.
@@ -1572,6 +1586,9 @@ A storage limit that stopped its producer in an attempt, and the remediation mod
 | `decision` | TEXT | yes | repair, extend or escalate. NULL until diagnosed. |
 | `reason` | TEXT | yes | Reason recorded with the decision. |
 | `extended_to` | INTEGER | yes | New effective limit of an extend decision. |
+| `repair_plan` | TEXT | yes | Concrete plan selected by the remediation model. |
+| `repair_tree` | TEXT | yes | Source tree on which this plan was selected. |
+| `repair_environment` | TEXT | yes | Tool environment used to distinguish a repeated repair from a new intervention. |
 | `decided_at_ms` | INTEGER | yes | Time of the decision. |
 
 - PK `(id)`.
@@ -1717,6 +1734,8 @@ Bounded local prerequisites and their latest deterministic probe result. A task 
 | `state` | TEXT | no | unverified, waiting, or satisfied. |
 | `observed` | TEXT | yes | Latest bounded local probe result. |
 | `checked_at_ms` | INTEGER | yes | Latest probe time. |
+| `necessity` | TEXT | yes | Independent worker-request decision. Values are confirmed and dismissed. Null means the request has no independent decision. Explicit declarations and system bindings carry their own authority. |
+| `necessity_reason` | TEXT | yes | Evidence-backed reason for the independent necessity decision. |
 | `created_at_ms` | INTEGER | no | Request time. |
 
 - PK `(id)`.

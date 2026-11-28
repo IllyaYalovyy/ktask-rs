@@ -167,6 +167,12 @@ pub fn launch(instance: instance::Instance) -> std::process::ExitCode {
         );
         return std::process::ExitCode::SUCCESS;
     }
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|a| a == "__observer")
+    {
+        return runner::observer::main(instance);
+    }
     cli::launch(instance)
 }
 
@@ -215,6 +221,9 @@ pub(crate) fn launch_tui(
     } else {
         let (service, unregistered) =
             startup_project(&paths, root, project_name, explicit).map_err(io::Error::other)?;
+        if service.instance_needs_observer().unwrap_or(false) {
+            runner::observer::ensure(&paths);
+        }
         app::App::persistent(instance, service, unregistered).map_err(io::Error::other)?
     };
     let scratch = scratch::Scratch::new_in_background(&paths.cache.join("scratch"))?;

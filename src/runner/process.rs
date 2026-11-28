@@ -93,12 +93,23 @@ pub fn capture_readonly(
     cancelled: &AtomicBool,
     timeout: Duration,
 ) -> Result<(i32, Vec<u8>, Vec<u8>)> {
+    capture_readonly_while(supervisor, spec, timeout, || {
+        Ok(!cancelled.load(Ordering::Relaxed))
+    })
+}
+
+pub(super) fn capture_readonly_while(
+    supervisor: &std::path::Path,
+    spec: &Invocation,
+    timeout: Duration,
+    mut continue_turn: impl FnMut() -> Result<bool>,
+) -> Result<(i32, Vec<u8>, Vec<u8>)> {
     let mut worker = Worker::spawn(supervisor, spec)?;
     let started = std::time::Instant::now();
     let mut stdout = Vec::new();
     let mut stderr = Vec::new();
     loop {
-        if cancelled.load(Ordering::Relaxed) || started.elapsed() >= timeout {
+        if !continue_turn()? || started.elapsed() >= timeout {
             worker.join()?;
             return Err(Error::Conflict("Remediation cancelled or timed out".into()));
         }
@@ -127,6 +138,16 @@ pub fn capture_readonly(
 }
 
 /// A local prerequisite probe under the same guardian and descendant cleanup as workers.
+#[cfg(test)]
+pub(crate) fn fixture_supervisor() -> Result<PathBuf> {
+    std::env::current_exe()?
+        .ancestors()
+        .skip(1)
+        .map(|directory| directory.join("ktask-dev"))
+        .find(|candidate| candidate.is_file())
+        .ok_or_else(|| Error::Conflict("The built ktask-dev fixture is missing".into()))
+}
+
 /// The deadline covers the command, its descendants and output collection.
 pub fn capture_probe(
     supervisor: &std::path::Path,

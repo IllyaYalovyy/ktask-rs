@@ -15,7 +15,6 @@ use crate::{
         ModelConfig, ROLES, Service,
         execution::{Run, Step},
         has_golden_screens,
-        lenses::Lens,
     },
     instance::Paths,
     storage::Result,
@@ -92,16 +91,37 @@ pub(super) fn ai(
     role: &'static str,
     evidence: &str,
 ) -> Result<Outcome> {
-    backoff::bounded(
+    retry_turn(
         service,
         run,
         ctx,
-        Notice {
-            failed: "Provider turn failed",
-            retained: "same attempt, work retained",
+        Ask {
+            role,
+            evidence,
+            nudge: None,
+            lens: None,
+            supervisor_repair: None,
         },
-        operational_failure,
-        |service, ctx| ai_turn(service, run, ctx, role, evidence, None, None),
+    )
+}
+
+pub(super) fn supervisor_repair(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    prompt: &str,
+) -> Result<Outcome> {
+    retry_turn(
+        service,
+        run,
+        ctx,
+        Ask {
+            role: "repair",
+            evidence: prompt,
+            nudge: None,
+            lens: None,
+            supervisor_repair: Some(prompt),
+        },
     )
 }
 
@@ -113,6 +133,26 @@ pub(super) fn ai_lens(
     evidence: &str,
     lens: &LensTurn<'_>,
 ) -> Result<Outcome> {
+    retry_turn(
+        service,
+        run,
+        ctx,
+        Ask {
+            role: "review",
+            evidence,
+            nudge: None,
+            lens: Some(lens),
+            supervisor_repair: None,
+        },
+    )
+}
+
+fn retry_turn(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    ask: Ask<'_>,
+) -> Result<Outcome> {
     backoff::bounded(
         service,
         run,
@@ -122,7 +162,7 @@ pub(super) fn ai_lens(
             retained: "same attempt, work retained",
         },
         operational_failure,
-        |service, ctx| ai_turn(service, run, ctx, "review", evidence, None, Some(lens)),
+        |service, ctx| ai_turn(service, run, ctx, ask),
     )
 }
 
@@ -141,11 +181,11 @@ fn ai_turn(
     service: &mut Service,
     run: &Run,
     ctx: &mut Context<'_>,
-    role: &'static str,
-    evidence: &str,
-    nudge: Option<&str>,
-    lens: Option<&LensTurn<'_>>,
+    ask: Ask<'_>,
 ) -> Result<Outcome> {
+    let Ask {
+        role, nudge, lens, ..
+    } = ask;
     if let Some(wait) = ctx.environment_wait(service, run, "before the provider turn")? {
         return Ok(wait);
     }
@@ -187,12 +227,6 @@ fn ai_turn(
             }
         ),
     )?;
-    let ask = Ask {
-        role,
-        evidence,
-        nudge,
-        lens,
-    };
     let outcome = match notice {
         ControlFlow::Continue(()) => answered_turn(service, run, ctx, &ask, &turn, &step),
         ControlFlow::Break(outcome) => Ok(outcome),
@@ -208,11 +242,13 @@ fn ai_turn(
 
 /// What a turn is asked: the role it plays, the evidence it reads, the question it was
 /// nudged with and the lens it reviews through.
+#[derive(Clone, Copy)]
 struct Ask<'a> {
     role: &'static str,
     evidence: &'a str,
     nudge: Option<&'a str>,
     lens: Option<&'a LensTurn<'a>>,
+    supervisor_repair: Option<&'a str>,
 }
 
 /// The provider process and the recorded verdict of a turn whose step has started.
@@ -229,6 +265,7 @@ fn answered_turn(
         evidence,
         nudge,
         lens,
+        ..
     } = *ask;
     let configured = turn.role;
     let packet = crate::scratch::Scratch::new(&ctx.paths.state.join("review-packets"))?;
@@ -263,6 +300,18 @@ fn answered_turn(
             service.scratch_limits(run.attempt)?,
         )?,
     };
+    let settled = if matches!(role, "execution" | "repair") {
+        service.settled_worker_dependencies(run)?
+    } else {
+        String::new()
+    };
+    let prompt = if settled.is_empty() {
+        prompt
+    } else {
+        format!(
+            "{prompt}\nIndependent dependency findings for this task. Continue within the full original scope using the supported path and verified prerequisites. Do not resubmit unchanged requests as blockers or owner questions.\n{settled}"
+        )
+    };
     let invocation = turn.invocation(service, run, ctx, step, prompt)?;
     let mut stream = provider::Stream::new(turn.provider);
     if let Some(outcome) = provider_turn(
@@ -290,7 +339,15 @@ fn answered_turn(
         service.finish_assessment(step, false, &assessment.summary)?;
         let question = assessment.question.expect("validated");
         if nudge.is_none() {
-            return ai_turn(service, run, ctx, role, evidence, Some(&question), lens);
+            return ai_turn(
+                service,
+                run,
+                ctx,
+                Ask {
+                    nudge: Some(&question),
+                    ..*ask
+                },
+            );
         }
         if matches!(role, "review" | "validation") {
             return Ok(Outcome::Failed(
@@ -301,10 +358,10 @@ fn answered_turn(
         return Ok(Outcome::WorkerQuestion(question));
     }
     let Some(lens) = lens else {
-        return record_assessment(service, run, step, role, assessment, None);
+        return record_assessment(service, run, step, ask, assessment);
     };
     let review = lens.review(step, &assessment);
-    let outcome = record_assessment(service, run, step, role, assessment, Some(lens.lens))?;
+    let outcome = record_assessment(service, run, step, ask, assessment)?;
     service.record_lens_review(run, lens.tree, &review)?;
     Ok(outcome)
 }
@@ -438,10 +495,11 @@ fn record_assessment(
     service: &mut Service,
     run: &Run,
     step: &Step,
-    role: &str,
+    ask: &Ask<'_>,
     assessment: agent::Assessment,
-    lens: Option<&Lens>,
 ) -> Result<Outcome> {
+    let role = ask.role;
+    let lens = ask.lens.map(|turn| turn.lens);
     let critical = assessment.criteria.iter().any(|c| !c.passed)
         || assessment
             .findings
@@ -473,7 +531,11 @@ fn record_assessment(
         };
         summary.push_str(&format!("\n{severity}: {}", finding.description));
     }
-    service.finish_assessment(step, needs_work, &summary)?;
+    if let Some(prompt) = ask.supervisor_repair {
+        service.finish_supervisor_repair_assessment(step, prompt, &summary)?;
+    } else {
+        service.finish_assessment(step, needs_work, &summary)?;
+    }
     let report = serde_json::json!({
         "task_id": run.task, "attempt_id": run.attempt,
         "step_id": step.id, "role": role, "assessment": assessment,
@@ -508,8 +570,10 @@ pub(super) fn provider_turn(
         timeout,
         Some((&mut *stream, role)),
     )?;
-    if let Some(reason) = service.pending_dependency(run.attempt)? {
-        service.finish_step(step, false, &reason)?;
+    if spec.callback.is_some()
+        && let Some(reason) = service.pending_dependency(run.attempt)?
+    {
+        service.interrupt_step(step, &reason)?;
         return Ok(Some(Outcome::Dependency(reason)));
     }
     let outcome = match finish {

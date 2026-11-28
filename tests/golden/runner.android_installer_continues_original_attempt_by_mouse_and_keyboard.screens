@@ -177,9 +177,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Recheck current] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back]
-[? Help] [q Quit]
+[Copy] [p Pause] [r Recheck current] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Android installer started; Tools shows progress and cancellation
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ android resumed queue=true · 140x45 · keyboard+mouse

@@ -37,6 +37,9 @@ reply() {
  printf '{"type":"result","subtype":"success","is_error":false,"result":"","structured_output":%s,"total_cost_usd":0.0123,"usage":{"input_tokens":100,"cache_read_input_tokens":40,"cache_creation_input_tokens":7,"output_tokens":10}}\n' "$1"
  exit 0
 }
+case "$prompt" in *"Independently verify a worker dependency request"*)
+ reply '{"required":true,"reason":"The fixture acceptance procedure requires the named runtime and version."}';;
+esac
 case "$prompt" in *"You are the failure judge"*)
  reply '{"judgment":{"action":"repair","plan":"Write verified to result.txt","reason":"The boundary was missing"}}';;
 esac
@@ -92,6 +95,11 @@ if [ "$mode" = dependency ] && [ "$model" = execution ] && [ ! -f "$HOME/depende
  eval "$callback --kind executable --item missing-runtime-tool --version 1.2.3 --scope task --stage execution --reproduction 'tool: command not found'" > "$HOME/dependency-receipt" || exit 32
  sleep 10
 fi
+case "$prompt" in *"Independently verify a worker dependency request"*)
+ ev text '{"text":"{\"required\":true,\"reason\":\"The fixture acceptance procedure requires the named runtime and version.\"}"}'
+ step stop
+ exit 0;;
+esac
 case "$model" in review|validation) printf tampered > result.txt 2>/dev/null; echo "$?" >> "$HOME/judge-writes";; esac
 case "$model" in execution|remediation)
  ev tool_use '{"tool":"bash","state":{"status":"completed","input":{"command":"printf verified > result.txt"},"output":"wrote result.txt"}}'

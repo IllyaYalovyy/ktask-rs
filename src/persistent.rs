@@ -473,6 +473,30 @@ impl StoredWorkspace {
         }
     }
 
+    fn pause(&mut self, screen: &Screen) -> Result<bool, String> {
+        match screen.current() {
+            Some(task) => {
+                let target = self.target(task.id)?;
+                self.service
+                    .request_pause(target)
+                    .map_err(|error| error.to_string())?;
+            }
+            None => self
+                .service
+                .request_current_pause()
+                .map_err(|error| error.to_string())
+                .map(drop)?,
+        }
+        let alive =
+            crate::runner::supervisor_alive(&self.service).map_err(|error| error.to_string())?;
+        if !alive {
+            self.service
+                .pause_settled()
+                .map_err(|error| error.to_string())?;
+        }
+        Ok(alive)
+    }
+
     fn models_form(&self, task: &Task) -> Result<Dialog, String> {
         let stored = self
             .stored
@@ -968,12 +992,15 @@ impl Backend for StoredWorkspace {
                 return;
             }
             Action::Pause => {
-                let id = screen.current().expect("enabled current").id;
-                self.target(id).and_then(|target| {
-                    self.service
-                        .request_pause(target)
-                        .map_err(|e| e.to_string())
-                })
+                match self.pause(screen) {
+                    Ok(true) => self.committed(
+                        screen,
+                        "Pause requested · waiting for worker shutdown and cleanup",
+                    ),
+                    Ok(false) => self.committed(screen, "Queue paused"),
+                    Err(error) => screen.message(error),
+                }
+                return;
             }
             Action::Approve => {
                 let id = screen.selected_task().expect("enabled task").id;
@@ -993,14 +1020,7 @@ impl Backend for StoredWorkspace {
                             .current()
                             .is_some_and(|current| current.id == selected.id)
                     });
-                self.committed(
-                    screen,
-                    if action == Action::Pause {
-                        "Pause requested · waiting for worker shutdown and cleanup"
-                    } else {
-                        "Saved to SQLite"
-                    },
-                );
+                self.committed(screen, "Saved to SQLite");
                 if continue_queue {
                     self.continue_queue(screen);
                 }

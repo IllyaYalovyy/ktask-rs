@@ -39,10 +39,19 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     let stop = process::stopped()?;
     open_session(service, options)?;
     registration.admitted();
+    if options.queue && options.observed_generation.is_none() {
+        super::observer::ensure(paths);
+    }
     let result = run_inner(service, paths, options, &workspace, &stop);
+    if stop.load(Ordering::Relaxed) {
+        service.disable_observer()?;
+    }
     let requested = settle_session(service, &result)?;
     // The control is owned by this supervisor, not the terminal that requested it.
     control::finish_pending_with_workspace(service, &workspace)?;
+    if let Err(error) = restore_owner_work(service, &workspace) {
+        note!("Owner work remains recoverable in Git ({error})");
+    }
     // Keep the lease until the final state is committed. An intervention that
     // arrived during this handoff is retained and claims the next supervisor.
     drop(workspace);
@@ -176,6 +185,7 @@ fn run_inner(
     // Set by a failure: the next attempt is the supervisor's own repair. A replanned task's
     // is too, whenever it is current again (after any inserted prerequisites).
     let mut repairing = false;
+    let mut observed_opening = options.observed_generation.is_some();
     let mut auto_provision_attempted = std::collections::BTreeSet::new();
     loop {
         if let Some(halt) = halted(service, stop)? {
@@ -219,14 +229,18 @@ fn run_inner(
         let task = service
             .current_task()?
             .ok_or_else(|| Error::Conflict("Current task disappeared".into()))?;
-        let opening = opening(
-            service,
-            workspace,
-            &task,
-            revised,
-            std::mem::take(&mut repairing),
-        )?;
         preflight(service, &task.definition().definition)?;
+        let repair = std::mem::take(&mut repairing)
+            || std::mem::take(&mut observed_opening) && continuing_failed_revision(&task);
+        if !repair && !revised && !retains_task_work(service, &task)? {
+            if !service.pending_delivery_handoff(task.id)? {
+                workspace.require_no_git_operation()?;
+            }
+            if !workspace.clean()? {
+                workspace.preserve_owner_work()?;
+            }
+        }
+        let opening = opening(service, workspace, &task, revised, repair)?;
         let begun = attempt::begin(service, workspace, &task, opening)?;
         if options.queue {
             service.supervisor_continuing_queue()?;
@@ -259,9 +273,26 @@ fn run_inner(
     }
 }
 
+fn retains_task_work(service: &Service, task: &Task) -> Result<bool> {
+    Ok(holds_own_work(task)
+        || service.replan_pending(task.id)?
+        || service.inherits_delivery_handoff(task.id)?)
+}
+
+pub(super) fn restore_owner_work(service: &mut Service, workspace: &Workspace) -> Result<()> {
+    if let Some(task) = service.current_task()?
+        && (retains_task_work(service, &task)? || service.pending_delivery_handoff(task.id)?)
+    {
+        return Ok(());
+    }
+    workspace.restore_owner_changes()
+}
+
 /// A continuation joins the running queue session; any other run starts its own.
 fn open_session(service: &mut Service, options: &Options) -> Result<()> {
-    if options.continue_session {
+    if let Some(generation) = options.observed_generation {
+        service.start_observed_launch(generation)
+    } else if options.continue_session {
         require(
             service
                 .execution_session()?
@@ -461,6 +492,14 @@ fn adopt_revision(service: &mut Service, task: Task) -> Result<(Task, bool)> {
         .current_task()?
         .ok_or_else(|| Error::Conflict("Current task disappeared".into()))?;
     Ok((task, true))
+}
+
+fn continuing_failed_revision(task: &Task) -> bool {
+    task.state() == State::Failed
+        && task
+            .attempts
+            .last()
+            .is_some_and(|attempt| attempt.revision == task.definition().number)
 }
 
 /// How the task's next attempt begins.

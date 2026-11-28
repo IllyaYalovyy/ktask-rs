@@ -35,14 +35,20 @@ pub(crate) struct BreachDecision<'a> {
     pub action: &'static str,
     pub reason: &'a str,
     pub extended_to: Option<u64>,
+    pub repair: Option<(&'a str, &'a str, &'a str)>,
 }
 
 impl Decision for BreachDecision<'_> {
     fn record(&self, tx: &Transaction<'_>, run: &Run) -> Result<()> {
         let now = now_ms();
+        let (plan, tree, environment) = self
+            .repair
+            .map_or((None, None, None), |(plan, tree, environment)| {
+                (Some(plan), Some(tree), Some(environment))
+            });
         require(
             tx.execute(
-                "UPDATE resource_breaches SET decision=?3,reason=?4,extended_to=?5,decided_at_ms=?6
+                "UPDATE resource_breaches SET decision=?3,reason=?4,extended_to=?5,decided_at_ms=?6,repair_plan=?7,repair_tree=?8,repair_environment=?9
                  WHERE id=?1 AND attempt_id=?2 AND decision IS NULL",
                 params![
                     self.id,
@@ -50,7 +56,8 @@ impl Decision for BreachDecision<'_> {
                     self.action,
                     self.reason,
                     self.extended_to.map(|limit| limit as i64),
-                    now
+                    now,
+                    plan, tree, environment
                 ],
             )? == 1,
             "Resource breach changed before its decision was recorded",
@@ -229,6 +236,48 @@ impl Service {
                AND cause=?3 AND id<?4 AND decision IN ('repair','extend'))",
             params![run.attempt, breach.limit.name(), breach.cause, breach.id],
             |r| r.get(0),
+        )?)
+    }
+
+    /// Compare observations from this project and producer, including the outcome of each attempt.
+    pub(crate) fn breach_history(&self, breach: &Breached) -> Result<String> {
+        let mut query = self.db.connection().prepare(
+            "SELECT a.task_id,a.id,a.state,b.configured,b.measured,b.decision,
+                    substr(b.reason,1,384),substr(b.repair_plan,1,512),substr(b.summary,1,512)
+             FROM resource_breaches b JOIN attempts a ON a.id=b.attempt_id
+             WHERE a.project_id=?1 AND b.limit_name=?2 AND b.cause=?3 AND b.id<?4
+               AND b.decision IS NOT NULL ORDER BY b.id DESC LIMIT 5",
+        )?;
+        let rows = query.query_map(
+            params![self.project_id, breach.limit.name(), breach.cause, breach.id],
+            |row| {
+                let task: i64 = row.get(0)?;
+                let attempt: i64 = row.get(1)?;
+                let state: String = row.get(2)?;
+                let configured: i64 = row.get(3)?;
+                let measured: i64 = row.get(4)?;
+                let decision: String = row.get(5)?;
+                let reason: String = row.get(6)?;
+                let plan = row.get::<_, Option<String>>(7)?.unwrap_or_default();
+                let summary: String = row.get(8)?;
+                Ok(format!("Task #{task} attempt #{attempt} ({state}): {measured}/{configured}, {decision}: {reason}. {plan} {summary}"))
+            },
+        )?.collect::<rusqlite::Result<Vec<_>>>()?;
+        Ok(rows.join("\n"))
+    }
+
+    pub(crate) fn tried_breach_plan(
+        &self,
+        run: &Run,
+        breach: &Breached,
+        plan: &str,
+        tree: &str,
+        environment: &str,
+    ) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM resource_breaches WHERE attempt_id=?1 AND limit_name=?2
+             AND cause=?3 AND configured=?4 AND repair_plan=?5 AND repair_tree=?6 AND repair_environment=?7)",
+            params![run.attempt,breach.limit.name(),breach.cause,breach.configured as i64,plan,tree,environment], |r| r.get(0)
         )?)
     }
 

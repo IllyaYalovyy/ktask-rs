@@ -43,7 +43,10 @@ pub(super) fn preserve(
         .attempts
         .last()
         .ok_or_else(|| Error::Conflict("No attempt owns the unfinished work".into()))?;
-    workspace.preserve(task.id, attempt.id, &base)?;
+    let head = workspace.preserve(task.id, attempt.id, &base)?;
+    if head != base {
+        service.record_preserved_commit(task.id, attempt.id, &head)?;
+    }
     Ok(())
 }
 

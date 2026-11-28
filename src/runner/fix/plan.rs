@@ -66,7 +66,7 @@ fn supervision(service: &mut Service, root: &Path) -> Result<Vec<String>> {
         && service
             .dependencies(task.id)?
             .iter()
-            .any(|dependency| dependency.state != "satisfied")
+            .any(|dependency| dependency.probe_ready() && dependency.state != "satisfied")
     {
         plan.push(format!("Recheck the requirements of task #{}", task.id));
     }

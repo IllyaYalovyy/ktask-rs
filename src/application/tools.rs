@@ -440,7 +440,10 @@ impl Service {
             .collect::<BTreeSet<_>>();
         let mut components = Vec::new();
         let mut executables: BTreeMap<String, Vec<Requirement>> = BTreeMap::new();
-        for dependency in requirements {
+        for dependency in requirements
+            .into_iter()
+            .filter(|dependency| dependency.probe_ready())
+        {
             let req = dependency.requirement;
             if req.kind == "sdk_component" {
                 components.push(req);
@@ -1292,11 +1295,7 @@ mod tests {
             cache: root.join("cache/ktask-dev"),
             data: root.join("data/ktask-dev"),
             runtime: root.join("run/ktask-dev"),
-            executable: std::env::current_exe()?
-                .parent()
-                .and_then(Path::parent)
-                .expect("target/debug/deps")
-                .join("ktask-dev"),
+            executable: crate::runner::process::fixture_supervisor()?,
         };
         let image = "system-images;android-36;google_apis;x86_64".to_string();
         let mut ids = Vec::new();

@@ -18,33 +18,41 @@ pub const PATIENCE: Duration = Duration::from_secs(120);
 /// Pause whatever the project's runner is doing and wait until it has exited. None when no
 /// runner was running; otherwise the task it paused, if it was working on one.
 pub fn pause(service: &mut Service) -> Result<Option<Option<i64>>> {
-    if !supervisor_alive(service)? {
+    let was_running = supervisor_alive(service)?;
+    let has_intent = service
+        .execution_session()?
+        .is_some_and(|session| session.observer_enabled);
+    if !was_running && !has_intent {
         return Ok(None);
     }
-    // A runner between tasks has nothing to pause; it exits on the paused session.
-    let paused = match service.current_task()? {
-        Some(task) => match service.request_pause(VersionedTask {
-            id: task.id,
-            version: task.version,
-        }) {
-            Ok(()) => Some(task.id),
-            Err(Error::Conflict(_)) => None,
-            Err(error) => return Err(error),
-        },
-        None => None,
+    let paused = match service.request_current_pause() {
+        Ok(id) => id,
+        Err(Error::Conflict(_)) if was_running => None,
+        Err(error) => return Err(error),
     };
     wait_for_exit(service)?;
-    Ok(Some(paused))
+    service.pause_settled()?;
+    Ok(was_running.then_some(paused))
 }
 
 /// Settle an attempt whose runner died: it becomes Paused, or waits for a committed
 /// dependency request, with its work kept. False while a runner still owns the workspace.
 pub fn settle(service: &mut Service) -> Result<bool> {
-    // Only a running attempt can be orphaned. Taking the lease otherwise would make a runner
-    // that starts at this moment fail on a lease it could have had.
+    // Only a running attempt can be orphaned. Legacy dependency waits also need the lease
+    // before they can be reopened for diagnosis.
     if !service
         .current_task()?
         .is_some_and(|task| task.state() == State::Running)
+        && !service.has_legacy_worker_dependency_wait()?
+    {
+        return Ok(false);
+    }
+    if service
+        .execution_session()?
+        .is_some_and(|session| session.observer_enabled)
+        && service
+            .limit_wait()?
+            .is_some_and(|(_, reset)| reset.is_some_and(|at| at > crate::application::now_ms()))
     {
         return Ok(false);
     }
@@ -80,6 +88,7 @@ pub fn stop(service: &mut Service, target: VersionedTask, reason: &str) -> Resul
     }
     let (target, saved) = halt(service, target)?;
     service.stop_task(target, reason)?;
+    restore_after_control(service);
     Ok(saved)
 }
 
@@ -126,7 +135,17 @@ pub fn mark_done(service: &mut Service, target: VersionedTask, reason: &str) -> 
     }
     let (target, saved) = halt(service, target)?;
     service.mark_done(target, reason)?;
+    restore_after_control(service);
     Ok(saved)
+}
+
+fn restore_after_control(service: &mut Service) {
+    if let Ok(root) = service.project_root()
+        && let Ok(workspace) = Workspace::acquire(&root)
+        && let Err(error) = super::queue::restore_owner_work(service, &workspace)
+    {
+        note!("Owner work remains recoverable in Git ({error})");
+    }
 }
 
 fn live_target(service: &mut Service, target: VersionedTask) -> Result<bool> {

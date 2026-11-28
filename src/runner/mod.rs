@@ -15,6 +15,7 @@ mod context;
 pub mod control;
 mod cycle;
 mod delivery;
+mod dependency;
 mod diagnosis;
 pub(crate) mod evidence;
 mod failure_summary;
@@ -23,6 +24,8 @@ pub(crate) mod investigate;
 mod judge;
 mod lens;
 mod log;
+pub(crate) mod observer;
+mod observer_diagnosis;
 mod output;
 pub(crate) mod process;
 pub(crate) mod provider;
@@ -62,6 +65,7 @@ pub struct Options {
     pub queue: bool,
     pub notify: bool,
     pub continue_session: bool,
+    pub observed_generation: Option<i64>,
 }
 
 enum Outcome {

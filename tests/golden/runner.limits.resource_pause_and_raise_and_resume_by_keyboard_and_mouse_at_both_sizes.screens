@@ -30,8 +30,8 @@
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
+[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -67,8 +67,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  3002368 against 1048576; decision…        ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
+[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and nothing that caused the paus…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -104,8 +104,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  3002368 against 1048576; decision…        ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
+[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and nothing that caused the paus…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -167,9 +167,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Resource limit: managed   ││use is not something a worker repair would      │
 │  scratch exceeded 1048576… ││change"}}                                       │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart]
+[D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 @@ resource-refused · 80x24 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -192,9 +192,9 @@ Supervisor started · close TUI safely · Pause stops execution
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart]
+[D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 300236…
 @@ resource-raise · 80x24 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -217,9 +217,9 @@ command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 300236�
 │╰────────────────────────────────────────────────────────────────────────────╯│
 │  attempt for resume        ││change"}}                                       │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart]
+[D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 300236…
 @@ resource-resumed · 80x24 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks

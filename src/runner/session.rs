@@ -13,6 +13,7 @@ use crate::{
 };
 use std::{
     io::BufRead,
+    os::unix::process::ExitStatusExt,
     process::{Command, Stdio},
     time::Duration,
 };
@@ -171,6 +172,10 @@ fn resume_answered(service: &mut Service, paths: &Paths) -> Result<bool> {
     if task.state() != State::NeedsInput
         || service.open_question(task.id)?.is_some()
         || supervisor_alive(service)?
+        || match task.attempts.last() {
+            Some(attempt) => !service.supervisor_released(attempt.id)?,
+            None => true,
+        }
     {
         return Ok(false);
     }
@@ -184,6 +189,24 @@ pub fn background(
     paths: &Paths,
     queue: bool,
     continue_session: bool,
+) -> Result<()> {
+    launch_background(service, paths, queue, continue_session, None)
+}
+
+pub(super) fn background_observed(
+    service: &mut Service,
+    paths: &Paths,
+    generation: i64,
+) -> Result<()> {
+    launch_background(service, paths, true, true, Some(generation))
+}
+
+fn launch_background(
+    service: &mut Service,
+    paths: &Paths,
+    queue: bool,
+    continue_session: bool,
+    observed_generation: Option<i64>,
 ) -> Result<()> {
     let workspace = Workspace::acquire(&service.project_root()?)?;
     workspace::git_identity(&workspace.root)?;
@@ -224,6 +247,11 @@ pub fn background(
     if continue_session {
         command.arg("--continue-session");
     }
+    if let Some(generation) = observed_generation {
+        command
+            .arg("--observed-generation")
+            .arg(generation.to_string());
+    }
     let mut child = match command.spawn() {
         Ok(child) => child,
         Err(error) => {
@@ -251,14 +279,26 @@ pub fn background(
         if !ready {
             // A declared prerequisite can stop a run before its first attempt and
             // before the usual startup notification. That is a completed handoff.
-            if status.is_ok_and(|status| status.success()) {
-                let _ = tx.send(Ok(()));
-                return;
+            if let Ok(status) = status {
+                if status.success() {
+                    let _ = tx.send(Ok(()));
+                    return;
+                }
+                if observed_generation.is_some()
+                    && let Some(signal) = status.signal()
+                {
+                    let _ = tx.send(Err(std::io::Error::new(
+                        std::io::ErrorKind::Interrupted,
+                        format!("Observed runner exited before startup on signal {signal}"),
+                    )
+                    .into()));
+                    return;
+                }
             }
             // Stderr stays attached to a file so a detached runner survives its
             // launching CLI. Read bytes appended since startup, never old errors.
             let error = log::tail_since(&log_path, log_start).unwrap_or_default();
-            let _ = tx.send(Err(if error.trim().is_empty() {
+            let _ = tx.send(Err(Error::Conflict(if error.trim().is_empty() {
                 format!("Runner exited before startup: {}", line.trim())
             } else {
                 error
@@ -266,14 +306,12 @@ pub fn background(
                     .strip_prefix("conflict: ")
                     .unwrap_or(error.trim())
                     .to_owned()
-            }));
+            })));
         }
     });
-    rx.recv_timeout(Duration::from_secs(10))
-        .map_err(|_| {
-            Error::Conflict(
-                "Runner startup still pending; inspect runner log before starting again".into(),
-            )
-        })?
-        .map_err(Error::Conflict)
+    rx.recv_timeout(Duration::from_secs(10)).map_err(|_| {
+        Error::Conflict(
+            "Runner startup still pending; inspect runner log before starting again".into(),
+        )
+    })?
 }

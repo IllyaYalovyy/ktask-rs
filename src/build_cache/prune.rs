@@ -54,11 +54,13 @@ fn build_locks(
 ) -> io::Result<std::result::Result<Vec<File>, String>> {
     let mut held = Vec::new();
     let candidates = std::iter::once(root.to_path_buf()).chain(profiles.iter().cloned());
-    for dir in candidates {
+    for (dir, name) in candidates.flat_map(|dir| {
+        [".cargo-lock", ".cargo-build-lock", ".cargo-artifact-lock"].map(|name| (dir.clone(), name))
+    }) {
         let Ok(file) = fs::OpenOptions::new()
             .read(true)
             .write(true)
-            .open(dir.join(".cargo-lock"))
+            .open(dir.join(name))
         else {
             continue;
         };

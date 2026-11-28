@@ -2166,13 +2166,13 @@ fn breach_transcript_is_bounded_and_ends_at_the_recorded_breach() -> Result<()> 
     service.output(&run, "stdout", "after the breach\n")?;
 
     let breach = service.pending_breach(&run)?.expect("recorded breach");
-    let tail = service.output_tail(&run, breach.output_end, 1024)?;
+    let tail = service.output_tail(&run, (0, breach.output_end), 1024)?;
 
     assert!(tail.len() <= 1024, "{} bytes", tail.len());
     assert!(tail.len() > 1000, "{} bytes", tail.len());
     assert!(tail.ends_with("line 3999\n"), "{tail}");
     assert!(!tail.contains("after the breach"));
-    assert_eq!(service.output_tail(&run, 0, 1024)?, "");
+    assert_eq!(service.output_tail(&run, (0, 0), 1024)?, "");
     Ok(())
 }
 

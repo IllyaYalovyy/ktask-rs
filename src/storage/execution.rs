@@ -32,12 +32,13 @@ fn changed(tx: &Transaction<'_>, task: i64, now: i64, kind: &str, message: &str)
 impl Database {
     /// Records a start; it is NOT permission to spawn a worker or discard workspace changes.
     pub fn start_attempt(&mut self, command: StartAttempt<'_>) -> Result<i64> {
-        self.start_attempt_with_base(command, None)
+        self.start_attempt_with_base(command, None, false)
     }
     pub(crate) fn start_attempt_with_base(
         &mut self,
         command: StartAttempt<'_>,
         base: Option<&str>,
+        restart_limits: bool,
     ) -> Result<i64> {
         let tx = self
             .connection_mut()
@@ -48,8 +49,8 @@ impl Database {
              WHERE id = ?1 AND row_version = ?2 AND lifecycle = 'ready'
                AND status IN ('ready', 'failed')
                AND revision_lifecycle = 'ready'
-               AND (status='failed' OR attempt_limit IS NULL OR attempts_used < attempt_limit)",
-                params![command.task_id, command.expected_version],
+               AND (?3 OR status='failed' OR attempt_limit IS NULL OR attempts_used < attempt_limit)",
+                params![command.task_id, command.expected_version, restart_limits],
                 |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
             .optional()?;
@@ -74,6 +75,12 @@ impl Database {
         )?;
         require(tx.query_row("SELECT EXISTS(SELECT 1 FROM acceptance_criteria WHERE task_id = ?1 AND revision = ?2)",
             params![command.task_id, revision], |r| r.get(0))?, "task has no acceptance criteria")?;
+        if restart_limits {
+            tx.execute(
+                "UPDATE tasks SET counted_from=(SELECT count(*) FROM attempts WHERE task_id=?1) WHERE id=?1",
+                [command.task_id],
+            )?;
+        }
         tx.execute(
             "INSERT INTO attempts(project_id, task_id, revision, number, state, execution_token, started_at_ms, base_commit)
              VALUES (?1, ?2, ?3, (SELECT coalesce(max(number), 0) + 1 FROM attempts WHERE task_id = ?2), 'running', ?4, ?5, ?6)",
@@ -110,7 +117,9 @@ impl Database {
                AND (waiting_since_ms IS NULL OR waiting_since_ms <= ?4)
                AND (resume_at_ms IS NULL OR resume_at_ms <= ?4)
                AND NOT EXISTS (SELECT 1 FROM questions WHERE attempt_id = attempts.id AND state = 'open')
-               AND NOT EXISTS (SELECT 1 FROM task_requirements WHERE task_id = attempts.task_id AND state <> 'satisfied')
+               AND NOT EXISTS (SELECT 1 FROM task_requirements WHERE task_id = attempts.task_id
+                   AND state <> 'satisfied'
+                   AND (attempt_id IS NULL OR requested_by_kind <> 'ai' OR necessity IS 'confirmed'))
                AND id IN (SELECT latest_attempt_id FROM current_tasks WHERE id = ?1 AND row_version = ?2)
                AND EXISTS (SELECT 1 FROM task_revisions r WHERE r.task_id = attempts.task_id
                    AND r.revision = attempts.revision

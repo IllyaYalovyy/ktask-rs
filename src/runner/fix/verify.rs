@@ -161,7 +161,7 @@ pub(super) fn baseline(
             .service
             .dependencies(task.id)?
             .into_iter()
-            .filter(|dependency| dependency.state != "satisfied")
+            .filter(|dependency| dependency.probe_ready() && dependency.state != "satisfied")
             .map(|dependency| {
                 format!(
                     "{} {}",

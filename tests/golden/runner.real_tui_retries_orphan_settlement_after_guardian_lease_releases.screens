@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · supervisor absent · Workflow · Implement · repair round 0/10 · Supervisor absent; the next …
+ Session: Run one · supervisor absent · Workflow · Implement · repair round 0/10 · Supervisor absent; the nex…
  #1 Settle after guardian cleanup
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
@@ -35,7 +35,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  #1 Settle after guardian cleanup
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮

@@ -2965,7 +2965,7 @@ fn init_sets_up_new_projects_from_saved_defaults_and_their_own_files() -> Result
     assert_eq!(ready["data"]["models"]["review"], "codex/gpt-6-sol");
     assert_eq!(ready["data"]["models"]["execution"], "codex/gpt-6-sol");
 
-    // A project can only run from a Git repository root with a clean baseline.
+    // Init requires a baseline commit and leaves existing checkout changes alone.
     let plain = root.join("plain");
     std::fs::create_dir(&plain)?;
     let message = ktask(
@@ -2995,12 +2995,13 @@ fn init_sets_up_new_projects_from_saved_defaults_and_their_own_files() -> Result
     git(&["add", "-f", "notes.txt"])?;
     git(&["commit", "-qm", "notes"])?;
     std::fs::write(Path::new(&dirty).join("notes.txt"), "edited\n")?;
-    let message = ktask(&dirty, &["init", "--check-command", "true"], 4)?;
-    let message = message["error"]["message"].as_str().unwrap().to_owned();
-    assert!(
-        message.contains("Worktree: Uncommitted changes"),
-        "{message}"
+    let ready = ktask(&dirty, &["init", "--check-command", "true"], 0)?;
+    assert_eq!(ready["data"]["checks"][0]["command"], "true");
+    assert_eq!(
+        std::fs::read_to_string(Path::new(&dirty).join("notes.txt"))?,
+        "edited\n"
     );
+    assert!(git(&["stash", "list"])?.stdout.is_empty());
     Ok(())
 }
 

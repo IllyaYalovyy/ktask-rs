@@ -61,13 +61,6 @@ fn judge(
     progress: &mut Progress,
     breach: &Breached,
 ) -> Result<Option<Outcome>> {
-    if service.breach_repeats(run, breach)? {
-        let reason = format!(
-            "{} was breached again for the same cause ({}) after an earlier repair or extension.",
-            breach.limit, breach.cause
-        );
-        return decide(service, run, progress, breach, &Decision::Escalate(reason));
-    }
     // The owner may have raised the limit while the breach waited for its diagnosis.
     let raised = service.raised_limit(run, breach.limit)?;
     if raised >= breach.measured {
@@ -81,38 +74,53 @@ fn judge(
     }
     let repair_available = progress.round < REPAIR_ROUNDS;
     let extension = service.extension_for(run, breach.limit, &ctx.scratch_root())?;
-    let context = context(service, run, progress, breach, repair_available, extension)?;
-    let judgment = match diagnosis::diagnose(
-        service,
-        run,
-        ctx,
-        &Inquiry {
-            turn: Turn::ResourceBreach,
-            context: &context,
-            names: (
-                "read-only-resource-breach",
-                "Diagnosing resource limit breach",
-            ),
-            notice: Notice {
-                failed: "Resource limit diagnosis failed",
-                retained: "work and evidence retained",
+    let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+    let mut context = context(service, run, progress, breach, repair_available, extension)?;
+    let mut reconsidering = false;
+    let judgment = loop {
+        let judgment = match diagnosis::diagnose(
+            service,
+            run,
+            ctx,
+            &Inquiry {
+                turn: Turn::ResourceBreach,
+                context: &context,
+                names: (
+                    "read-only-resource-breach",
+                    "Diagnosing resource limit breach",
+                ),
+                notice: Notice {
+                    failed: "Resource limit diagnosis failed",
+                    retained: "work and evidence retained",
+                },
+                subject: "Resource limit",
+                report: &breach.report,
+                repair_available,
+                extension_available: extension.is_some(),
             },
-            subject: "Resource limit",
-            report: &breach.report,
-            repair_available,
-            extension_available: extension.is_some(),
-        },
-    )? {
-        Diagnosed::Judgment(judgment) => judgment,
-        // The owner reads the breach itself beside the reason the diagnosis could not run.
-        Diagnosed::Stop(Outcome::DiagnosisUnavailable(subject, category, message)) => {
-            return Ok(Some(Outcome::DiagnosisUnavailable(
-                subject,
-                category,
-                format!("{message}\n{}", breach.report),
-            )));
+        )? {
+            Diagnosed::Judgment(judgment) => judgment,
+            // The owner reads the breach itself beside the reason the diagnosis could not run.
+            Diagnosed::Stop(Outcome::DiagnosisUnavailable(subject, category, message)) => {
+                return Ok(Some(Outcome::DiagnosisUnavailable(
+                    subject,
+                    category,
+                    format!("{message}\n{}", breach.report),
+                )));
+            }
+            Diagnosed::Stop(outcome) => return Ok(Some(outcome)),
+        };
+        if let Judgment::Repair { plan, .. } = &judgment
+            && service.tried_breach_plan(run, breach, plan.trim(), &tree, &ctx.tools.fingerprint)?
+        {
+            if reconsidering {
+                break Judgment::Escalate { reason: "Diagnosis repeated the same unsuccessful repair on unchanged inputs after reconsideration.".into() };
+            }
+            context.push_str("\nThe proposed repair was already tried with the same tree, tools, and limit. Select a different concrete intervention or an available bounded extension. If none exists, identify the specific external action required.");
+            reconsidering = true;
+            continue;
         }
-        Diagnosed::Stop(outcome) => return Ok(Some(outcome)),
+        break judgment;
     };
     let decision = match judgment {
         Judgment::Extend { .. } if extension.is_none() => Decision::Escalate(
@@ -127,7 +135,7 @@ fn judge(
             extension.expect("extension availability checked"),
         ),
         Judgment::Repair { reason, plan } => {
-            Decision::Repair(reason.trim().to_owned(), plan.trim().to_owned())
+            Decision::Repair { reason: reason.trim().to_owned(), plan: plan.trim().to_owned(), tree, environment: ctx.tools.fingerprint.clone() }
         }
         Judgment::Escalate { reason } => Decision::Escalate(reason.trim().to_owned()),
     };
@@ -144,7 +152,7 @@ fn context(
     extension: Option<u64>,
 ) -> Result<String> {
     Ok(format!(
-        "{}\nResource limit breach: {} was {} against a limit of {}. {} Cause key: {}.\n{}\n{}\n{}\n{}\nRecorded owner answers:\n{}",
+        "{}\nResource limit breach: {} was {} against a limit of {}. {} Cause key: {}.\nPrior observations with this cause in this project (newest first):\n{}\nCurrent evidence:\n{}\n{}\n{}\n{}\nRecorded owner answers:\n{}",
         progress.context,
         breach.limit,
         breach.limit.show(breach.measured),
@@ -156,6 +164,7 @@ fn context(
             "The check had finished and its result is recorded, but its transcript does not fit; it is archived from the retained output once it does."
         },
         breach.cause,
+        service.breach_history(breach)?,
         if breach.summary.is_empty() {
             "No summary of what filled the budget could be taken."
         } else {
@@ -180,7 +189,7 @@ fn context(
 
 /// The end of the stopped work's output, which shows what it was doing when the limit broke.
 fn transcript(service: &Service, run: &Run, breach: &Breached) -> Result<String> {
-    let tail = service.output_tail(run, breach.output_end, TRANSCRIPT_BYTES)?;
+    let tail = service.output_tail(run, (0, breach.output_end), TRANSCRIPT_BYTES)?;
     let plain: Vec<_> = tail.lines().map(test_summary::plain).collect();
     Ok(format!(
         "Transcript of the stopped work (last {TRANSCRIPT_BYTES} bytes at most):\n{}",
@@ -194,7 +203,12 @@ fn transcript(service: &Service, run: &Run, breach: &Breached) -> Result<String>
 
 /// What the attempt does next, with the reason the judgment gave.
 enum Decision {
-    Repair(String, String),
+    Repair {
+        reason: String,
+        plan: String,
+        tree: String,
+        environment: String,
+    },
     Extend(String, u64),
     Escalate(String),
     /// The limit was raised by the owner before the breach was diagnosed.
@@ -211,7 +225,7 @@ fn decide(
     decision: &Decision,
 ) -> Result<Option<Outcome>> {
     let (action, reason, extended_to, stop) = match decision {
-        Decision::Repair(reason, plan) => {
+        Decision::Repair { reason, plan, .. } => {
             diagnosis::apply_repair(
                 service,
                 run,
@@ -254,6 +268,15 @@ fn decide(
             action,
             reason,
             extended_to,
+            repair: match decision {
+                Decision::Repair {
+                    plan,
+                    tree,
+                    environment,
+                    ..
+                } => Some((plan.as_str(), tree.as_str(), environment.as_str())),
+                _ => None,
+            },
         },
     )?;
     Ok(stop)

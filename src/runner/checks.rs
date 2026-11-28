@@ -57,6 +57,11 @@ pub(super) fn run(
         let mut check = check.clone();
         if let Some(extended) = service.check_extension_for(run, check.id)? {
             check.timeout_ms = extended;
+        } else if let Some((extended, source)) =
+            service.verified_check_extension(&check, &ctx.tools.fingerprint)?
+        {
+            service.note(run, &format!("Check {} uses the {extended} ms timeout verified by project attempt #{source} (configured {} ms)", check.name, check.timeout_ms))?;
+            check.timeout_ms = extended;
         }
         match recorded_result(service, run, ctx, &check, tree)? {
             Some(Outcome::Passed(recorded)) => {

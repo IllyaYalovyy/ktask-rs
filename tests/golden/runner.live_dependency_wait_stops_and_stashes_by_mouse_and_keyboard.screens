@@ -8,19 +8,19 @@
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────╯
+│Model codex/remediation / none              │╰────────────────────────────────────────────────────╯
 │Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────╮
 │Tokens none reported yet                    ││Outcome: Stopped by owner                           │
 │? new tokens                                ││                                                    │
-╰────────────────────────────────────────────╯│Execution · failed · codex/execution verdict:       │
+╰────────────────────────────────────────────╯│Execution · interrupted · codex/execution verdict:  │
 ╭ Activity · #1 · l: all ────────────────────╮│executable missing-runtime-tool 1.2.3: fixture      │
 │• Back to Pending; the next Run starts fresh││tool: command not found                             │
 │• Stopped by owner                          ││                                                    │
-│• Uncommitted changes saved as git stash    ││Supervisor outcome: Stopped by owner                │
-│  "ktask: task #1 attempt #1"               ││                                                    │
-│• Supervisor yielded this attempt for resume││                                                    │
+│• Uncommitted changes saved as git stash    ││Remediation · succeeded · codex/remediation         │
+│  "ktask: task #1 attempt #1"               ││verdict: The fixture acceptance procedure requires  │
+│• Supervisor yielded this attempt for resume││the named runtime and version.                      │
 │• executable missing-runtime-tool 1.2.3:    ││                                                    │
-│  fixture tool: command not found           ││                                                    │
+│  fixture tool: command not found           ││Supervisor outcome: Stopped by owner                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
 [Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
 [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats]

@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · waiting · Awaiting answer to current task
+ Session: Run one · waiting · Awaiting answer to current task
  #1 Unanswered question
  The worker needs your answer · r Answer · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
@@ -35,7 +35,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · waiting · Awaiting answer to current task
+ Session: Run one · waiting · Awaiting answer to current task
  #1 Unanswered question
  The worker needs your answer · r Answer · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
@@ -68,7 +68,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · waiting · Awaiting answer to current task
+ Session: Run one · waiting · Awaiting answer to current task
  #1 Unanswered question
  The worker needs your answer · r Answer · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
@@ -101,7 +101,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · stopped · Stopped by owner
+ Session: Run one · stopped · Stopped by owner
  #1 Unanswered question
  Ready · r Run queue; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮

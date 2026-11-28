@@ -113,6 +113,17 @@ fn request<'a>(project: &'a Project<'a>, mut service: Service, lease: File) -> R
     })
 }
 
+fn pause_intent(project: &Project<'_>) -> Result<()> {
+    let mut service = service(project)?;
+    if service
+        .execution_session()?
+        .is_some_and(|session| session.observer_enabled)
+    {
+        service.request_current_pause()?;
+    }
+    Ok(())
+}
+
 /// Older supervisors hold a Git-common-directory lease without identifying the registry.
 fn legacy<'a>(common: &Path, projects: &[&'a Project<'a>]) -> Result<Option<Target<'a>>> {
     let deadline = Instant::now() + Duration::from_secs(2);
@@ -147,6 +158,45 @@ fn legacy<'a>(common: &Path, projects: &[&'a Project<'a>]) -> Result<Option<Targ
         }
         thread::sleep(Duration::from_millis(50));
     }
+}
+
+fn request_targets<'a>(
+    candidates: &'a [Project<'a>],
+    errors: &mut Vec<Failure>,
+) -> Vec<Target<'a>> {
+    let tracked = candidates
+        .iter()
+        .filter(|project| project.lease.is_some())
+        .filter_map(|project| project.common.as_deref())
+        .collect::<BTreeSet<_>>();
+    let mut paused = Vec::new();
+    let mut older = BTreeMap::<_, Vec<_>>::new();
+    for project in candidates {
+        if let Some(lease) = &project.lease {
+            match service(project).and_then(|service| request(project, service, lease.try_clone()?))
+            {
+                Ok(target) => paused.push(target),
+                Err(error) => errors.push(context(error, project.instance, Some(&project.root))),
+            }
+        } else {
+            if let Err(error) = pause_intent(project) {
+                errors.push(context(error, project.instance, Some(&project.root)));
+            }
+            if let Some(common) = project.common.as_deref()
+                && !tracked.contains(common)
+            {
+                older.entry(common).or_default().push(project);
+            }
+        }
+    }
+    for (common, projects) in older {
+        match legacy(common, &projects) {
+            Ok(Some(target)) => paused.push(target),
+            Ok(None) => {}
+            Err(error) => errors.push(error),
+        }
+    }
+    paused
 }
 
 pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
@@ -187,33 +237,7 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
             Err(error) => errors.push(context(error, *instance, None)),
         }
     }
-    let tracked = candidates
-        .iter()
-        .filter(|project| project.lease.is_some())
-        .filter_map(|project| project.common.as_deref())
-        .collect::<BTreeSet<_>>();
-    let mut paused = Vec::new();
-    let mut older = BTreeMap::<_, Vec<_>>::new();
-    for project in &candidates {
-        if let Some(lease) = &project.lease {
-            match service(project).and_then(|service| request(project, service, lease.try_clone()?))
-            {
-                Ok(target) => paused.push(target),
-                Err(error) => errors.push(context(error, project.instance, Some(&project.root))),
-            }
-        } else if let Some(common) = project.common.as_deref()
-            && !tracked.contains(common)
-        {
-            older.entry(common).or_default().push(project);
-        }
-    }
-    for (common, projects) in older {
-        match legacy(common, &projects) {
-            Ok(Some(target)) => paused.push(target),
-            Ok(None) => {}
-            Err(error) => errors.push(error),
-        }
-    }
+    let paused = request_targets(&candidates, &mut errors);
     let mut runners = Vec::new();
     let deadline = Instant::now() + control::PATIENCE;
     for target in paused {
@@ -229,6 +253,11 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
         }));
     }
     let investigations = if shutdown {
+        for (instance, paths) in &instances {
+            if let Err(error) = crate::runner::observer::wait_for_shutdown(paths, deadline) {
+                errors.push(context(error.into(), *instance, None));
+            }
+        }
         end_investigations(&candidates, &mut errors)
     } else {
         Vec::new()

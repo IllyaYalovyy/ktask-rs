@@ -17,9 +17,9 @@
 │                            ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [v Approve] [n Reject] [D Mark done] [c Models]
+[e Edit] [u Readiness] [m Run mode] [Enter Details] [a Add]
+[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 @@ GATE CLEARED human=false · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -43,7 +43,7 @@ Supervisor started · close TUI safely · Pause stops execution
 [Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix]
 [S Stats] [? Help] [q Quit]
 
-Saved to SQLite · execution continuing
+Runs happen in a background supervisor; quitting this screen does not…
 @@ OWNER GATE human=true · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
@@ -63,9 +63,9 @@ Saved to SQLite · execution continuing
 │                            ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [m Run mode] [Enter Details] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models]
+[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 @@ MARK DONE DIALOG · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -86,9 +86,9 @@ Supervisor started · close TUI safely · Pause stops execution
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [m Run mode] [Enter Details] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models]
+[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 @@ GATE CLEARED human=true · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -112,4 +112,4 @@ Supervisor started · close TUI safely · Pause stops execution
 [Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix]
 [S Stats] [? Help] [q Quit]
 
-Saved to SQLite · execution continuing
+Runs happen in a background supervisor; quitting this screen does not…

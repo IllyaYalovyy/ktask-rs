@@ -97,13 +97,13 @@ fn baseline(service: &Service, root: &Path, task: &crate::application::Task) -> 
         || service
             .inherits_delivery_handoff(task.id)
             .map_err(|e| e.to_string())?;
-    if own
-        && crate::runner::workspace::retains_work_from(root, base.as_deref(), &head)
+    if !own
+        || crate::runner::workspace::retains_work_from(root, base.as_deref(), &head)
             .map_err(|e| e.to_string())?
     {
         return Ok(());
     }
-    Err("Uncommitted work from outside this task; preserve or commit it before switching".into())
+    Err("The retained task and this checkout have different Git baselines".into())
 }
 
 fn writable_network(report: &mut Readiness, service: &Service, provider: Option<Provider>) {
@@ -177,7 +177,10 @@ pub(crate) fn inspect(
     };
     let definition = task.definition();
     if let Ok(dependencies) = service.dependencies(task.id) {
-        for dependency in dependencies {
+        for dependency in dependencies
+            .into_iter()
+            .filter(|dependency| dependency.probe_ready())
+        {
             let name = format!(
                 "{} {}{} · {}",
                 dependency.requirement.kind,

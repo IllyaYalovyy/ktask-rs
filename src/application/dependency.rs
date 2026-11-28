@@ -12,6 +12,9 @@ use std::{
     process::{Command, ExitCode},
 };
 
+pub(crate) const UNVERIFIED_RESUME: &str =
+    "Unverified worker dependency request. Resume to verify it against the task";
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Requirement {
@@ -29,6 +32,14 @@ pub struct Dependency {
     pub requirement: Requirement,
     pub state: String,
     pub observed: Option<String>,
+    #[serde(skip)]
+    pub(super) confirmed: bool,
+}
+
+impl Dependency {
+    pub(crate) fn probe_ready(&self) -> bool {
+        self.confirmed
+    }
 }
 
 pub(super) fn task_dependencies(
@@ -36,7 +47,7 @@ pub(super) fn task_dependencies(
     project: i64,
     task: i64,
 ) -> Result<Vec<Dependency>> {
-    let mut statement = db.prepare_cached("SELECT id,kind,item,required_version,scope,stage,reproduction,state,observed FROM task_requirements WHERE project_id=?1 AND task_id=?2 ORDER BY id")?;
+    let mut statement = db.prepare_cached("SELECT id,kind,item,required_version,scope,stage,reproduction,state,observed,(attempt_id IS NULL OR requested_by_kind<>'ai' OR necessity IS 'confirmed') FROM task_requirements WHERE project_id=?1 AND task_id=?2 ORDER BY id")?;
     let rows = statement.query_map(params![project, task], |r| {
         Ok(Dependency {
             id: r.get(0)?,
@@ -50,6 +61,7 @@ pub(super) fn task_dependencies(
             },
             state: r.get(7)?,
             observed: r.get(8)?,
+            confirmed: r.get(9)?,
         })
     })?;
     rows.collect::<rusqlite::Result<_>>().map_err(Into::into)
@@ -217,7 +229,7 @@ impl Service {
         };
         let observed = (denied && host_present).then(|| {
             format!(
-                "PROVIDER_DENIED|{environment}|Host tool is present but inaccessible to the worker"
+                "PROVIDER_DENIED|{environment}|Host tool is present and the worker reported it inaccessible"
             )
         });
         self.insert_requirement(
@@ -259,9 +271,32 @@ impl Service {
             existing.is_some() || count < 16,
             "Task already has 16 requirements",
         )?;
-        let changed = tx.execute("INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,required_version,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,created_at_ms) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'unverified',?13,?12) ON CONFLICT DO UPDATE SET attempt_id=excluded.attempt_id,reproduction=excluded.reproduction,requested_by_kind=excluded.requested_by_kind,requested_by=excluded.requested_by,created_at_ms=excluded.created_at_ms,state='unverified',observed=excluded.observed,checked_at_ms=NULL WHERE task_requirements.state='satisfied'",params![self.project_id,task,attempt,req.kind,req.item,req.version,req.scope,req.stage,req.reproduction,self.actor.kind.as_str(),self.actor.name,now_ms(),observed])?;
+        let changed = tx.execute("INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,required_version,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,created_at_ms) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'unverified',?13,?12) ON CONFLICT DO UPDATE SET attempt_id=excluded.attempt_id,reproduction=excluded.reproduction,requested_by_kind=excluded.requested_by_kind,requested_by=excluded.requested_by,created_at_ms=excluded.created_at_ms,state='unverified',observed=excluded.observed,checked_at_ms=NULL,necessity=NULL,necessity_reason=NULL WHERE (excluded.attempt_id IS NULL OR (
+            task_requirements.attempt_id IS NOT NULL AND
+            ((task_requirements.necessity IS NULL OR
+              (task_requirements.necessity='confirmed' AND task_requirements.reproduction<>excluded.reproduction))
+             OR (SELECT revision FROM attempts WHERE id=task_requirements.attempt_id)
+                 <> (SELECT revision FROM attempts WHERE id=excluded.attempt_id))
+        )) AND (task_requirements.state='satisfied' OR excluded.attempt_id IS NULL
+                 OR (task_requirements.attempt_id<>excluded.attempt_id AND task_requirements.necessity IS NULL))",params![self.project_id,task,attempt,req.kind,req.item,req.version,req.scope,req.stage,req.reproduction,self.actor.kind.as_str(),self.actor.name,now_ms(),observed])?;
         let id: i64 = tx.query_row("SELECT id FROM task_requirements WHERE task_id=?1 AND kind=?2 AND item=?3 AND coalesce(required_version,'')=coalesce(?4,'') AND scope=?5 AND stage=?6",params![task,req.kind,req.item,req.version,req.scope,req.stage],|r|r.get(0))?;
         if changed > 0 {
+            if attempt.is_some() && recorded_missing_check(&tx, attempt, req)? {
+                let confirmed_at = now_ms();
+                let reason = format!(
+                    "{} {}: The supervisor's direct check reported the executable missing",
+                    req.kind, req.item
+                );
+                tx.execute(
+                    "UPDATE task_requirements SET necessity='confirmed',necessity_reason=?2 WHERE id=?1",
+                    params![id, reason],
+                )?;
+                tx.execute(
+                    "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+                     VALUES (?1,?2,?3,?4,'dependency.confirmed','info',?5)",
+                    params![self.project_id, task, attempt, confirmed_at, reason],
+                )?;
+            }
             tx.execute(
                 "UPDATE tasks SET row_version=row_version+1,updated_at_ms=?2 WHERE id=?1",
                 params![task, now_ms()],
@@ -274,6 +309,164 @@ impl Service {
 
     pub fn pending_dependency(&self, attempt: i64) -> Result<Option<String>> {
         pending_reason(self.db.connection(), attempt)
+    }
+
+    pub(crate) fn has_legacy_worker_dependency_wait(&self) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM attempts a JOIN current_tasks c ON c.latest_attempt_id=a.id
+             WHERE a.project_id=?1 AND a.state='waiting' AND a.wait_reason='dependency'
+               AND EXISTS(SELECT 1 FROM task_requirements q WHERE q.attempt_id=a.id
+                   AND q.requested_by_kind='ai' AND q.necessity IS NULL AND q.state<>'satisfied')
+               AND NOT EXISTS(SELECT 1 FROM task_requirements q WHERE q.task_id=a.task_id
+                   AND q.state<>'satisfied' AND (q.attempt_id IS NULL OR q.requested_by_kind<>'ai' OR q.necessity IS 'confirmed')))",
+            [self.project_id],
+            |r| r.get(0),
+        )?)
+    }
+
+    pub(crate) fn unconfirmed_worker_dependency(&self, run: &Run) -> Result<Option<Dependency>> {
+        let id = self
+            .db
+            .connection()
+            .query_row(
+                "SELECT id FROM task_requirements WHERE attempt_id=?1 AND requested_by_kind='ai'
+             AND necessity IS NULL AND state<>'satisfied' ORDER BY id LIMIT 1",
+                [run.attempt],
+                |r| r.get::<_, i64>(0),
+            )
+            .optional()?;
+        let Some(id) = id else {
+            return Ok(None);
+        };
+        Ok(self
+            .dependencies(run.task)?
+            .into_iter()
+            .find(|dependency| dependency.id == id))
+    }
+
+    pub(crate) fn probe_worker_dependency(
+        &self,
+        dependency: &Dependency,
+        paths: &Paths,
+        tools: &super::tools::ResolvedTools,
+    ) -> Result<String> {
+        let scratch = crate::scratch::Scratch::new(&paths.cache.join("workers"))?;
+        let result = probe(
+            &dependency.requirement,
+            scratch.path(),
+            &self.project_root()?,
+            &paths.executable,
+            &tools.env,
+            Some(ProbePolicy::Restricted {
+                writable_roots: &tools.writable_roots,
+                installations: &tools.installations,
+                network: self.agent_network()?,
+            }),
+        );
+        Ok(preserve_provider_denial(
+            result,
+            dependency.observed.as_deref(),
+            Some(&tools.fingerprint),
+        )
+        .chars()
+        .take(1024)
+        .collect())
+    }
+
+    /// Record the independent decision while the same supervisor still owns the attempt.
+    pub(crate) fn decide_worker_dependency(
+        &mut self,
+        run: &Run,
+        id: i64,
+        required: bool,
+        reason: &str,
+        observation: Option<&str>,
+    ) -> Result<()> {
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let now = now_ms();
+        require(tx.execute(
+            "UPDATE task_requirements SET necessity=CASE WHEN ?3 THEN 'confirmed' ELSE 'dismissed' END,
+                necessity_reason=?4,
+                state=CASE WHEN NOT ?3 OR substr(?7,1,3)='OK:' THEN 'satisfied' ELSE state END,
+                observed=coalesce(?7,observed),
+                checked_at_ms=CASE WHEN ?7 IS NULL THEN checked_at_ms ELSE ?2 END
+             WHERE id=?1 AND attempt_id=?5 AND necessity IS NULL AND requested_by_kind='ai'
+               AND EXISTS(SELECT 1 FROM attempts WHERE id=?5 AND execution_token=?6 AND state='running')",
+            params![id, now, required, reason, run.attempt, run.token, observation],
+        )? == 1, "Dependency request changed during diagnosis")?;
+        tx.execute(
+            "UPDATE tasks SET row_version=row_version+1,updated_at_ms=?2 WHERE id=?1",
+            params![run.task, now],
+        )?;
+        tx.execute(
+            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+             VALUES (?1,?2,?3,?4,?5,'info',?6)",
+            params![
+                self.project_id,
+                run.task,
+                run.attempt,
+                now,
+                if required {
+                    "dependency.confirmed"
+                } else {
+                    "dependency.dismissed"
+                },
+                reason
+            ],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Keep the decision with the request, so a restarted supervisor gives the same direction.
+    pub(crate) fn settled_worker_dependencies(&self, run: &Run) -> Result<String> {
+        let mut statement = self.db.connection().prepare_cached(
+            "SELECT coalesce(q.necessity_reason,q.kind || ' ' || q.item) || CASE WHEN q.necessity='confirmed' AND q.observed IS NOT NULL
+                                  THEN '\nSupervisor probe: ' || q.observed ELSE '' END
+             FROM task_requirements q JOIN attempts a ON a.id=q.attempt_id
+             WHERE q.project_id=?1 AND q.task_id=?2 AND a.revision=?3
+               AND q.necessity IS NOT NULL AND q.state='satisfied' ORDER BY q.id",
+        )?;
+        Ok(statement
+            .query_map(params![self.project_id, run.task, run.revision], |r| {
+                r.get::<_, String>(0)
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?
+            .join("\n"))
+    }
+
+    /// Prior judgments for this exact tool can guide an independent decision about a new task.
+    pub(crate) fn worker_dependency_history(
+        &self,
+        run: &Run,
+        request: &Requirement,
+    ) -> Result<Vec<serde_json::Value>> {
+        let mut statement = self.db.connection().prepare_cached(
+            "SELECT e.task_id,substr(r.title,1,200),a.revision,a.state,substr(a.outcome,1,240),
+                    e.kind,substr(e.message,1,512)
+             FROM events e JOIN attempts a ON a.id=e.attempt_id
+             JOIN task_revisions r ON r.task_id=e.task_id AND r.revision=a.revision
+             WHERE e.project_id=?1 AND e.attempt_id<>?2
+               AND e.kind IN ('dependency.confirmed','dependency.dismissed')
+               AND substr(e.message,1,length(?3))=?3
+             ORDER BY e.id DESC LIMIT 6",
+        )?;
+        let prefix = format!("{} {}: ", request.kind, request.item);
+        let entries = statement.query_map(params![self.project_id, run.attempt, prefix], |r| {
+            Ok(serde_json::json!({
+                "task": r.get::<_, i64>(0)?,
+                "title": r.get::<_, String>(1)?,
+                "revision": r.get::<_, i64>(2)?,
+                "attempt_state": r.get::<_, String>(3)?,
+                "outcome": r.get::<_, Option<String>>(4)?,
+                "decision": r.get::<_, String>(5)?,
+                "reason": r.get::<_, String>(6)?,
+            }))
+        })?;
+        entries.collect::<rusqlite::Result<_>>().map_err(Into::into)
     }
 
     /// Every launch checks declared prerequisites in its own environment. A recorded
@@ -294,7 +487,9 @@ impl Service {
         )?;
         let dependencies = self.dependencies(target.id)?;
         if current.state() == lifecycle::State::NeedsDependency
-            || dependencies.iter().any(|d| d.state == "waiting")
+            || dependencies
+                .iter()
+                .any(|d| d.probe_ready() && d.state == "waiting")
         {
             return Ok(false);
         }
@@ -414,7 +609,7 @@ impl Service {
         let mut all_pass = true;
         let mut results = Vec::new();
         let mut unmet = Vec::new();
-        for dependency in dependencies {
+        for dependency in dependencies.into_iter().filter(Dependency::probe_ready) {
             let result: String = if dependency.requirement.kind == "registered_tool" {
                 resolved.as_ref().map_or_else(
                     |error| format!("MISSING: {error}"),
@@ -550,6 +745,43 @@ fn preserve_provider_denial(
     }
 }
 
+/// A simple direct command accepted by the shell and reported missing by the supervisor
+/// is independent evidence. More complex scripts and runtime failures need diagnosis.
+fn recorded_missing_check(
+    tx: &Transaction<'_>,
+    attempt: Option<i64>,
+    req: &Requirement,
+) -> Result<bool> {
+    if req.kind != "executable"
+        || req.version.is_some()
+        || !matches!(req.stage.as_str(), "baseline" | "check")
+    {
+        return Ok(false);
+    }
+    let failed: Option<(String, String)> = tx
+        .query_row(
+            "SELECT command,report FROM attempt_steps WHERE id=(
+             SELECT id FROM attempt_steps WHERE attempt_id=?1 AND role='check'
+             ORDER BY ordinal DESC LIMIT 1
+         ) AND state='failed' AND exit_code=127",
+            [attempt],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .optional()?;
+    Ok(failed.is_some_and(|(command, report)| {
+        // A shell list can report one optional tool missing and exit 127 for another.
+        // Infer causality only for a literal invocation with no shell syntax.
+        command
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b" _./-\t".contains(&b))
+            && command.split_ascii_whitespace().next() == Some(req.item.as_str())
+            && report.lines().any(|line| {
+                line.contains(&format!(": {}: not found", req.item))
+                    || line.contains(&format!(": {}: command not found", req.item))
+            })
+    }))
+}
+
 fn pending_reason(db: &rusqlite::Connection, attempt: i64) -> Result<Option<String>> {
     db.query_row("SELECT kind || ' ' || item || coalesce(' ' || required_version,'') || ': ' || reproduction FROM task_requirements WHERE attempt_id=?1 AND state<>'satisfied' ORDER BY id LIMIT 1",[attempt],|r|r.get(0)).optional().map_err(Into::into)
 }
@@ -564,8 +796,8 @@ pub(super) fn settle_dependency_wait(
     reason: &str,
 ) -> Result<()> {
     require(
-        pending_reason(tx, attempt)?.is_some(),
-        "Dependency request disappeared before settlement",
+        confirmed_dependency_reason(tx, attempt)?.is_some(),
+        "Confirmed dependency disappeared before settlement",
     )?;
     require(tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL,report=?3 WHERE id=?1 AND state='running'",params![attempt,now,reason])? == 1,"Attempt changed before dependency wait")?;
     // A baseline failure provisionally opened round one before the worker could identify
@@ -581,7 +813,7 @@ pub(super) fn settle_dependency_wait(
     if refunded > 0 {
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'workflow.progress','info','Dependency discovery returned the provisional baseline repair round; repair round 0/10')",params![project,task,attempt,now])?;
     }
-    tx.execute("UPDATE attempt_steps SET state='failed',finished_at_ms=?2,report=?3 WHERE attempt_id=?1 AND state='running'",params![attempt,now,reason])?;
+    super::execution::close_unfinished(tx, attempt, now, reason, "interrupted")?;
     tx.execute(
         "UPDATE tasks SET row_version=row_version+1,updated_at_ms=?2 WHERE id=?1",
         params![task, now],
@@ -590,11 +822,20 @@ pub(super) fn settle_dependency_wait(
     Ok(())
 }
 
-pub(super) fn orphan_dependency_reason(
+pub(super) fn confirmed_dependency_reason(
     tx: &Transaction<'_>,
     attempt: i64,
 ) -> Result<Option<String>> {
-    pending_reason(tx, attempt)
+    tx.query_row(
+        "SELECT kind || ' ' || item || coalesce(' ' || required_version,'') || ': ' || reproduction
+         FROM task_requirements WHERE attempt_id=?1 AND state<>'satisfied'
+           AND (requested_by_kind<>'ai' OR necessity IS 'confirmed')
+         ORDER BY id LIMIT 1",
+        [attempt],
+        |r| r.get(0),
+    )
+    .optional()
+    .map_err(Into::into)
 }
 
 pub(super) enum ProbePolicy<'a> {
@@ -951,7 +1192,8 @@ mod tests {
 
     #[test]
     fn provider_denial_requires_a_successful_restricted_recheck() {
-        let denied = "PROVIDER_DENIED|old|Host tool is present but inaccessible to the worker";
+        let denied =
+            "PROVIDER_DENIED|old|Host tool is present and the worker reported it inaccessible";
         assert_eq!(
             preserve_provider_denial("OK: rg found".into(), Some(denied), Some("old")),
             "OK: rg found"

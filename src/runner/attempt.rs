@@ -244,7 +244,11 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
         earlier_task_ms: service.earlier_task_active_ms(&run)?,
         tools,
     };
-    let result = super::recovery::run(service, &run, &mut context, opening, delivery);
+    let result = match service.install_observer_plan(&run) {
+        Ok(()) => super::recovery::run(service, &run, &mut context, opening, delivery),
+        Err(_) if context.interrupted(service, &run)? => Ok(Outcome::Paused),
+        Err(error) => Err(error),
+    };
     // A breach outside the workflow, such as no room for the opening notice, pauses too.
     if let Err(Error::Breach(breach)) = &result {
         record_pause(

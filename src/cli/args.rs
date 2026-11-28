@@ -573,8 +573,9 @@ pub enum Command {
     /// moves on to the next task. Without --background it blocks until the queue is done
     /// or the owner is needed, then prints why it stopped. resume and retry are aliases.
     ///
-    /// Needs a Git repository with a commit, a clean worktree, at least one check
-    /// (check-set) and a model for all four roles; otherwise it exits 4 and says which.
+    /// Needs a Git repository with a commit, at least one check (check-set) and a
+    /// model for all four roles. For a fresh task, ktask preserves unrelated
+    /// checkout changes in a named Git stash before starting work.
     #[command(visible_aliases = ["resume", "retry"])]
     Run {
         /// Continue the queue (the default); overrides a saved Run one preference.
@@ -591,6 +592,8 @@ pub enum Command {
         /// Internal handoff after an intervention in an existing queue session.
         #[arg(long, hide = true)]
         continue_session: bool,
+        #[arg(long, hide = true, requires = "notify")]
+        observed_generation: Option<i64>,
         /// Raise and resume: raise the limit the paused task waits on, then resume it.
         /// Without VALUE the proposed value is used: it covers the measured need with
         /// headroom and stays under the ceiling.

@@ -186,7 +186,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [p Pause] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
 [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -217,8 +217,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                             ││                                        │
 │                                                             ││                                        │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject] [c Models] [D Mark done] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject] [c Models] [D Mark done]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -248,8 +248,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 ╰────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │─────────────╯
-[Copy] [a Add│[Refresh] [Up] [Down] [Close] [Copy]                                        │ [o Import]
-[E Export] [E╰────────────────────────────────────────────────────────────────────────────╯
+[Copy] [p Pau│[Refresh] [Up] [Down] [Close] [Copy]                                        │Mark done]
+[o Import] [E╰────────────────────────────────────────────────────────────────────────────╯[q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -279,8 +279,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                  ││Review: codex/review / none        │
 │                                                                  ││Validation: codex/validation / none│
 ╰──────────────────────────────────────────────────────────────────╯╰───────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear]
-[E Export] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search]
+[Esc Clear] [E Export] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -310,8 +310,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │            │Find output                                                                 │ none        │
 │            │▏                                                                           │dation / none│
 ╰────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │─────────────╯
-[Copy] [C Cop│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │c Clear]
-[E Export] [S│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
+[Copy] [p Pau│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │earch]
+[Esc Clear] [│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
              │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

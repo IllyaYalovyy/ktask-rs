@@ -16,7 +16,8 @@
 //!   long that it wrapped onto its own line, which a dialog may hide, is put back where a
 //!   short one fits.
 //! - **measured storage**: on a `storage_max_bytes` pause, the bytes it measured as needed
-//!   and the budget proposed from them read as zeros. The configured budget is compared.
+//!   and the budget proposed from them read as zeros. The live byte and file counts in
+//!   a capacity stop vary as SQLite and the observer run. The configured budgets are compared.
 //! - **disk space**: the host's free and total space read as `<size> of <size>`, and a
 //!   count of free bytes as `<size>`.
 //! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length,
@@ -303,6 +304,14 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         rule(
             &format!(r"\b\d+ +(?P<v>{DURATION}) +(?:\d+(?:\.\d+)?[kMG]? tkn|\$\d)"),
             "<t>",
+        ),
+        rule(
+            r"Storage capacity reserve reached: (?P<v>\d+) of \d+",
+            "<used>",
+        ),
+        rule(
+            r"Storage capacity reserve reached: <used> of \d+ bytes and (?P<v>\d+) of \d+",
+            "<used>",
         ),
         // disk space of the host
         rule(r"(?P<v>\b\d+(?:\.\d+)? [KMGT]iB) of \d", "<size>"),

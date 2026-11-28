@@ -58,5 +58,5 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
-Supervisor started · close TUI safely · Pause stops execution
+Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

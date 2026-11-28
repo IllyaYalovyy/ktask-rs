@@ -255,7 +255,7 @@ impl Service {
         let count = rows(
             db,
             &folder.join("dependencies.jsonl"),
-            "SELECT id,task_id,attempt_id,kind,item,required_version,scope,stage,state,reproduction,observed,checked_at_ms FROM task_requirements WHERE project_id=?1 ORDER BY id",
+            "SELECT id,task_id,attempt_id,kind,item,required_version,scope,stage,state,reproduction,observed,checked_at_ms,necessity,necessity_reason FROM task_requirements WHERE project_id=?1 ORDER BY id",
             params![project],
         )?;
         index.push_str(&format!(

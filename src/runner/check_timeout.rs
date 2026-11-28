@@ -37,12 +37,16 @@ pub(super) fn resolve(
     let report = match archive_timeout(service, run, ctx, timeout) {
         Ok(report) => report,
         Err(error) => {
-            if let Some(outcome) = ctx.deadline_outcome(run) {
-                return Ok(Some(outcome));
-            }
-            return Ok(Some(Outcome::DeliveryBlocked(format!(
-                "Cannot prepare the timed-out check's transcript: {error}; captured output retained"
-            ))));
+            // Archiving is housekeeping. Diagnose the original failed check from
+            // its retained output even when a separate artifact cannot be written.
+            let tail = service.output_tail(run, timeout.output, 16 * 1024)?;
+            let report = format!(
+                "Check {} timed out after {} ms.\nCommand: {}\nTranscript archive unavailable: {error}\nRetained check output (last 16 KiB):\n{tail}",
+                timeout.name, timeout.timeout_ms, timeout.command
+            );
+            service.complete_check_timeout_report(run, timeout, &report)?;
+            service.note(run, &format!("Check {} timeout diagnosis is using retained output because the transcript archive is unavailable.", timeout.name))?;
+            report
         }
     };
     if let Some(outcome) = ctx.deadline_outcome(run) {
@@ -51,13 +55,20 @@ pub(super) fn resolve(
 
     let unchanged = timeout.decision.as_deref() == Some("reconsider");
     let repair_available = !unchanged && progress.round < REPAIR_ROUNDS;
+    // A later attempt may already be running at a previously verified extension.
+    // The owner's configured limit still bounds any new grant.
+    let configured_cap = service
+        .checks()?
+        .into_iter()
+        .find(|check| check.id == timeout.check_id && check.command == timeout.command)
+        .map(|check| check.timeout_ms.saturating_mul(2));
     let max_extension = if service
         .check_extension_for(run, timeout.check_id)?
         .is_some()
     {
         None
     } else {
-        extension(ctx, run, timeout)
+        configured_cap.and_then(|cap| extension(ctx, run, timeout, cap))
     };
     let context = format!(
         "{}\n{}\n{}\n{}\nRecorded owner answers:\n{}",
@@ -98,8 +109,7 @@ pub(super) fn resolve(
         Diagnosed::Stop(outcome) => return Ok(Some(outcome)),
     };
 
-    let extension =
-        max_extension.and_then(|cap| extension(ctx, run, timeout).map(|ms| ms.min(cap)));
+    let extension = max_extension.and_then(|cap| extension(ctx, run, timeout, cap));
     let judgment = match judgment {
         Judgment::Extend { .. } if extension.is_none() => Judgment::Escalate {
             reason: "A larger check timeout is unavailable within this attempt's limits.".into(),
@@ -191,8 +201,13 @@ fn archive_timeout(
     Ok(report)
 }
 
-fn extension(ctx: &Context<'_>, run: &Run, timeout: &CheckTimeout) -> Option<i64> {
-    let doubled = timeout.timeout_ms.saturating_mul(2);
+fn extension(
+    ctx: &Context<'_>,
+    run: &Run,
+    timeout: &CheckTimeout,
+    configured_cap: i64,
+) -> Option<i64> {
+    let doubled = timeout.timeout_ms.saturating_mul(2).min(configured_cap);
     let cap = ctx.remaining_task_ms(run).map_or(doubled, |remaining| {
         doubled.min(remaining.saturating_sub(1))
     });

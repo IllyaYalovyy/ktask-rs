@@ -395,7 +395,14 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
         return Ok(false);
     }
     let base = remote_head(&ctx.workspace.root, &delivery.remote, &delivery.base_branch)?;
-    let branch = current_branch(&ctx.workspace.root)?;
+    if delivery.mode == "direct" && !continue_direct_prepare(service, run, ctx, &delivery)? {
+        return Ok(false);
+    }
+    let branch = if delivery.mode == "direct" {
+        git(&ctx.workspace.root, &["branch", "--show-current"])?
+    } else {
+        current_branch(&ctx.workspace.root)?
+    };
     let head = ctx.workspace.head()?;
     let prior = service
         .attempt_base(run.task)?
@@ -428,27 +435,8 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
         );
     }
     if delivery.mode == "direct" {
-        if branch != delivery.base_branch {
-            return Err(Error::Conflict(format!(
-                "Direct delivery requires checkout of {}",
-                delivery.base_branch
-            ))
-            .into());
-        }
-        if head != base {
-            if !is_ancestor(&ctx.workspace.root, &head, &base)? {
-                return Err(Error::Conflict("Local branch contains unpublished commits; direct delivery will not publish an unverified baseline".into()).into());
-            }
-            // Persist the target before the side effect; a resumed fetch may advance further.
-            service.delivery_stage(run, Stage::Preparing, Some(&head), Some(&base), None)?;
-            if require_ok(
-                git_network(service, run, ctx, &["merge", "--ff-only", &base])?,
-                "Git fast-forward",
-            )?
-            .is_none()
-            {
-                return Ok(false);
-            }
+        if !prepare_direct(service, run, ctx, &delivery, &branch, &base)? {
+            return Ok(false);
         }
     } else {
         let project_branch = delivery
@@ -461,9 +449,15 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
             && head != base
             && is_ancestor(&ctx.workspace.root, &head, &base)?
         {
+            ctx.workspace.preserve_ignored_for(&base)?;
             service.delivery_stage(run, Stage::Preparing, Some(&head), Some(&base), None)?;
             if require_ok(
-                git_network(service, run, ctx, &["merge", "--ff-only", &base])?,
+                git_network(
+                    service,
+                    run,
+                    ctx,
+                    &["merge", "--ff-only", "--no-overwrite-ignore", &base],
+                )?,
                 "Git fast-forward",
             )?
             .is_none()
@@ -489,8 +483,14 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
                     )
                     .into());
                 }
+                ctx.workspace.preserve_ignored_for(&tip)?;
                 if require_ok(
-                    git_network(service, run, ctx, &["switch", project_branch])?,
+                    git_network(
+                        service,
+                        run,
+                        ctx,
+                        &["switch", "--no-overwrite-ignore", project_branch],
+                    )?,
                     "Git switch",
                 )?
                 .is_none()
@@ -505,7 +505,12 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
                     .into());
                 }
                 if require_ok(
-                    git_network(service, run, ctx, &["switch", "-c", project_branch])?,
+                    git_network(
+                        service,
+                        run,
+                        ctx,
+                        &["switch", "--no-overwrite-ignore", "-c", project_branch],
+                    )?,
                     "Git branch creation",
                 )?
                 .is_none()
@@ -522,6 +527,157 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
         }
     }
     service.finish_delivery_prepare(run, &ctx.workspace.head()?)?;
+    Ok(true)
+}
+
+/// A stopped supervisor may have been repositioning the branch. Continue only
+/// the empty replay whose original tip and target still match both durable records.
+fn continue_direct_prepare(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    delivery: &DeliveryAttempt,
+) -> DeliveryResult<bool> {
+    let git_dir = git(&ctx.workspace.root, &["rev-parse", "--absolute-git-dir"])?;
+    let state = std::path::Path::new(&git_dir).join("rebase-merge");
+    if !state.try_exists()? {
+        return Ok(true);
+    }
+    let parked = ctx.workspace.parked_owner_tip(&delivery.base_branch)?;
+    let base = delivery.fetched_base.as_deref().ok_or_else(|| {
+        Error::Conflict("Interrupted direct preparation has no recorded target".into())
+    })?;
+    let target = format!("refs/heads/{}", delivery.base_branch);
+    let saved = |name| {
+        std::fs::read_to_string(state.join(name))
+            .ok()
+            .map(|s| s.trim().to_owned())
+    };
+    if saved("orig-head").as_deref() != Some(parked.as_str())
+        || saved("onto").as_deref() != Some(base)
+        || saved("head-name").as_deref() != Some(target.as_str())
+    {
+        return Err(Error::Conflict(
+            "Interrupted direct preparation does not match the saved Git baselines".into(),
+        )
+        .into());
+    }
+    Ok(require_ok(
+        git_network(service, run, ctx, &["rebase", "--continue"])?,
+        "Git continue branch preparation",
+    )?
+    .is_some())
+}
+
+/// Unfinished commits made by the supervisor are eligible input when every
+/// unpublished ancestor in the chain was recorded by this project.
+fn trusted_baseline(
+    service: &Service,
+    root: &std::path::Path,
+    mut head: String,
+    base: &str,
+) -> Result<bool> {
+    while !is_ancestor(root, &head, base)? {
+        if !service.is_preserved_commit(&head)? {
+            return Ok(false);
+        }
+        head = git(root, &["rev-parse", "--verify", &format!("{head}^")])?;
+    }
+    Ok(true)
+}
+
+/// Prepare only the configured direct branch. Local-only commits are preserved under a
+/// recovery ref before its checked-out tip moves to the fetched, trusted baseline.
+fn prepare_direct(
+    service: &mut Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    delivery: &DeliveryAttempt,
+    branch: &str,
+    base: &str,
+) -> DeliveryResult<bool> {
+    if branch != delivery.base_branch {
+        ctx.workspace.remember_checkout(branch)?;
+        let target = &delivery.base_branch;
+        let reference = format!("refs/heads/{target}");
+        let existing = git(
+            &ctx.workspace.root,
+            &["show-ref", "--verify", "--hash", &reference],
+        )
+        .ok();
+        ctx.workspace
+            .preserve_ignored_for(existing.as_deref().unwrap_or(base))?;
+        let args = if existing.is_some() {
+            vec!["switch", "--no-overwrite-ignore", "--", target]
+        } else {
+            vec!["switch", "--no-overwrite-ignore", "--create", target, base]
+        };
+        if require_ok(
+            git_network(service, run, ctx, &args)?,
+            "Git checkout direct branch",
+        )?
+        .is_none()
+        {
+            return Ok(false);
+        }
+    }
+    if current_branch(&ctx.workspace.root)? != delivery.base_branch || !ctx.workspace.clean()? {
+        return Err(Error::Conflict(
+            "Direct delivery needs its configured branch and a clean checkout".into(),
+        )
+        .into());
+    }
+    let head = ctx.workspace.head()?;
+    if head != base {
+        service.delivery_stage(run, Stage::Preparing, None, Some(base), None)?;
+        let (args, label) = if is_ancestor(&ctx.workspace.root, &head, base)? {
+            (
+                vec!["merge", "--ff-only", "--no-overwrite-ignore", base],
+                "Git fast-forward",
+            )
+        } else {
+            if trusted_baseline(service, &ctx.workspace.root, head.clone(), base)? {
+                // Review scope includes the preserved prerequisite's full diff.
+                return Ok(true);
+            }
+            if ctx.workspace.review_scope(&head, &head)?.base() != head {
+                return Err(Error::Conflict(
+                    "Unfinished task commits share unpublished history whose ownership could not be verified; kept the entire branch"
+                        .into(),
+                ).into());
+            }
+            ctx.workspace.park_owner_tip(&delivery.base_branch, &head)?;
+            service.note(
+                run,
+                &format!(
+                    "Preserved original local tip {head}; preparing from fetched remote base {base}"
+                ),
+            )?;
+            (
+                vec![
+                    "rebase",
+                    "--merge",
+                    "--no-fork-point",
+                    "--no-autostash",
+                    "--no-rebase-merges",
+                    "--no-update-refs",
+                    "--onto",
+                    base,
+                    &head,
+                ],
+                "Git prepare from remote base",
+            )
+        };
+        ctx.workspace.preserve_ignored_for(base)?;
+        if require_ok(git_network(service, run, ctx, &args)?, label)?.is_none() {
+            return Ok(false);
+        }
+        if ctx.workspace.head()? != base || !ctx.workspace.clean()? {
+            return Err(
+                Error::Conflict("Direct delivery checkout changed while preparing".into()).into(),
+            );
+        }
+    }
     Ok(true)
 }
 
@@ -577,7 +733,12 @@ fn adopt_checkpoint(
                     return Ok(false);
                 }
                 if require_ok(
-                    git_network(service, run, ctx, &["switch", branch])?,
+                    git_network(
+                        service,
+                        run,
+                        ctx,
+                        &["switch", "--no-overwrite-ignore", branch],
+                    )?,
                     "Git switch",
                 )?
                 .is_none()
@@ -587,7 +748,12 @@ fn adopt_checkpoint(
             }
             Ok(_) => {
                 if require_ok(
-                    git_network(service, run, ctx, &["switch", branch])?,
+                    git_network(
+                        service,
+                        run,
+                        ctx,
+                        &["switch", "--no-overwrite-ignore", branch],
+                    )?,
                     "Git switch",
                 )?
                 .is_none()
@@ -597,7 +763,12 @@ fn adopt_checkpoint(
             }
             Err(_) => {
                 if require_ok(
-                    git_network(service, run, ctx, &["switch", "-c", branch])?,
+                    git_network(
+                        service,
+                        run,
+                        ctx,
+                        &["switch", "--no-overwrite-ignore", "-c", branch],
+                    )?,
                     "Git switch",
                 )?
                 .is_none()
@@ -693,16 +864,39 @@ pub(super) fn publish(
         return Ok(DeliveryOutcome::Paused);
     }
     let base = remote_head(&ctx.workspace.root, &delivery.remote, &delivery.base_branch)?;
-    let ancestor = std::process::Command::new("git")
-        .arg("-C")
-        .arg(&ctx.workspace.root)
-        .args(["merge-base", "--is-ancestor", &base, head])
-        .status()?;
-    if !ancestor.success() {
+    let baseline = service
+        .attempt_base(run.task)?
+        .ok_or_else(|| Error::Conflict("Missing verified delivery baseline".into()))?;
+    let owned_baseline = if delivery.mode == "pr" {
+        match service.delivery_owned_tip()? {
+            Some(tip) => is_ancestor(&ctx.workspace.root, &baseline, &tip)?,
+            None => false,
+        }
+    } else {
+        false
+    };
+    if !owned_baseline && !trusted_baseline(service, &ctx.workspace.root, baseline, &base)? {
+        return Err(Error::Conflict(
+            "The destination does not contain the verified baseline; retained commits cannot be published there automatically".into(),
+        ).into());
+    }
+    if !is_ancestor(&ctx.workspace.root, &base, head)? {
+        if ctx.workspace.head()? != head || !ctx.workspace.clean()? {
+            return Err(Error::Conflict(
+                "Checkout changed before the recorded checkpoint could be rebased".into(),
+            )
+            .into());
+        }
         if !service.begin_delivery_integration(run, &base)? {
             return Err(Error::Conflict("Remote advanced beyond six synchronization cycles. Work and proof are retained; Resume preserves this bound. After remote writers settle, s Stop, then r Run for a fresh bounded synchronization batch.".into()).into());
         }
-        match git_network(service, run, ctx, &["rebase", &base])? {
+        ctx.workspace.preserve_ignored_for(&base)?;
+        match git_network(
+            service,
+            run,
+            ctx,
+            &["rebase", "--no-update-refs", "--no-autostash", &base],
+        )? {
             CommandResult::Paused => return Ok(DeliveryOutcome::Paused),
             CommandResult::Exit(0, _, _) => {
                 reset_verification(
@@ -737,10 +931,10 @@ pub(super) fn publish(
         .into());
     }
     let refspec = if delivery.mode == "direct" {
-        format!("HEAD:refs/heads/{}", delivery.base_branch)
+        format!("{head}:refs/heads/{}", delivery.base_branch)
     } else {
         format!(
-            "HEAD:refs/heads/{}",
+            "{head}:refs/heads/{}",
             delivery
                 .branch
                 .as_deref()

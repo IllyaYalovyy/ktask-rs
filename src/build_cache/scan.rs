@@ -52,7 +52,11 @@ fn managed_entries(dir: &Path, skipped: &mut Skipped) -> Vec<fs::DirEntry> {
 }
 
 pub(super) fn profile_dirs(root: &Path, skipped: &mut Skipped) -> Vec<PathBuf> {
-    let is_profile = |p: &Path| p.join("deps").is_dir() || p.join(".fingerprint").is_dir();
+    let is_profile = |p: &Path| {
+        p.join("deps").is_dir()
+            || p.join(".fingerprint").is_dir()
+            || p.join(".cargo-build-lock").is_file() && p.join("build").is_dir()
+    };
     // Whether a link would have been taken for a profile (or a triple holding profiles).
     let reaches_profile = |p: &Path| {
         is_profile(p)
@@ -201,12 +205,13 @@ pub(super) fn measure(root: &Path, tracked: &HashSet<PathBuf>) -> Sizes {
             bytes: if linked_again { 0 } else { allocated(&meta) },
             files: 1,
         };
-        let owner = owner.or_else(|| {
-            path.parent().filter(|p| tracked.contains(*p)).map(|_| {
+        let owner = path
+            .parent()
+            .filter(|p| tracked.contains(*p))
+            .map_or(owner, |_| {
                 owners.push((path.clone(), Totals::default()));
-                owners.len() - 1
-            })
-        });
+                Some(owners.len() - 1)
+            });
         total.add(entry);
         if let Some(owner) = owner {
             owners[owner].1.add(entry);
@@ -337,6 +342,19 @@ fn fingerprints(profile: &Path, skipped: &mut Skipped) -> HashMap<String, Finger
 /// One file of a generation: path, extension and metadata.
 type Artifact = (PathBuf, String, fs::Metadata);
 
+fn output_kind(files: &[Artifact]) -> Output {
+    if files.iter().any(|(_, e, _)| e.is_empty() || e == "exe") {
+        Output::Executable
+    } else if files
+        .iter()
+        .any(|(_, e, _)| matches!(e.as_str(), "rlib" | "so" | "a" | "dylib"))
+    {
+        Output::Library
+    } else {
+        Output::Metadata
+    }
+}
+
 /// Within one profile a hash identifies one compilation unit, so its outputs, its
 /// dependency-info, its fingerprint and its build directory form one generation.
 fn unit_generations(
@@ -381,16 +399,7 @@ fn unit_generations(
         .map(|(hash, mut files)| {
             // Dependency-info goes last, after the outputs it describes.
             files.sort_by_key(|(path, extension, _)| (extension == "d", path.clone()));
-            let output = if files.iter().any(|(_, e, _)| e.is_empty() || e == "exe") {
-                Output::Executable
-            } else if files
-                .iter()
-                .any(|(_, e, _)| matches!(e.as_str(), "rlib" | "so" | "a" | "dylib"))
-            {
-                Output::Library
-            } else {
-                Output::Metadata
-            };
+            let output = output_kind(&files);
             let info = files
                 .iter()
                 .find(|(_, e, _)| e == "d")
@@ -439,6 +448,95 @@ fn unit_generations(
             generation
         })
         .collect()
+}
+
+/// Cargo also stores one compilation unit under `build/<package>/<hash>`.
+/// Pair its fingerprint with regular outputs before considering it for cleanup.
+fn packaged_generation(
+    profile: &Path,
+    root: &Path,
+    context: &Context<'_>,
+    skipped: &mut Skipped,
+) -> Option<Generation> {
+    let hash = root.file_name()?.to_str()?;
+    let fingerprint = root.join("fingerprint");
+    let records = managed_entries(&fingerprint, skipped);
+    let name = records
+        .iter()
+        .filter(|entry| entry.file_type().is_ok_and(|ty| ty.is_file()))
+        .find_map(|entry| {
+            entry
+                .file_name()
+                .to_str()?
+                .strip_suffix(".json")
+                .map(str::to_owned)
+        })?;
+    let mut files = Vec::new();
+    let mut info = None;
+    for file in managed_entries(&root.join("out"), skipped) {
+        let filename = file.file_name();
+        let Some(filename) = filename.to_str() else {
+            continue;
+        };
+        let (stem, ext) = filename.split_once('.').unwrap_or((filename, ""));
+        // Cargo omits the hash in the normal binary's filenames. Its
+        // fingerprint still names the target, even for a hyphenated binary.
+        let base = match hash_suffix(stem) {
+            Some((base, suffix)) if suffix == hash => base,
+            None if name
+                .strip_prefix("bin-")
+                .is_some_and(|target| stem == target || stem == target.replace('-', "_")) =>
+            {
+                stem
+            }
+            _ => continue,
+        };
+        if !file.file_type().is_ok_and(|ty| ty.is_file()) {
+            continue;
+        }
+        let Ok(meta) = file.metadata() else {
+            continue;
+        };
+        if ext == "d" {
+            info = Some((base.to_owned(), dep_info(&file.path(), context.project)));
+        }
+        files.push((file.path(), ext.to_owned(), meta));
+    }
+    let (crate_name, info) = info?;
+    if files.iter().all(|(_, ext, _)| ext == "d") {
+        return None;
+    }
+    let in_use = context.busy.holds(root)
+        || files.iter().any(|(_, _, meta)| {
+            let id = Id::of(meta);
+            context.busy.inodes.contains(&id) || context.finals.contains(&id)
+        });
+    let newest = files.iter().map(|(_, _, m)| modified(m)).max().unwrap();
+    let kind = Kind::Unit(Unit {
+        package: root.parent()?.file_name()?.to_string_lossy().into_owned(),
+        name,
+        output: output_kind(&files),
+        clippy: info.clippy,
+    });
+    let mut size = Totals::default();
+    let paths = std::iter::once(fingerprint)
+        .chain(files.into_iter().map(|(path, _, _)| path))
+        .map(|path| {
+            let used = context.sizes.of(&path);
+            size.add(used);
+            (path, used)
+        })
+        .collect();
+    Some(Generation {
+        kind,
+        profile: profile.into(),
+        crate_name,
+        local: info.local,
+        in_use,
+        newest,
+        size,
+        paths,
+    })
 }
 
 fn incremental_generations(
@@ -499,10 +597,35 @@ pub(super) fn scan(
     executable: &Path,
     skipped: &mut Skipped,
 ) -> Scan {
-    let tracked: HashSet<PathBuf> = profiles
+    let mut tracked: HashSet<PathBuf> = profiles
         .iter()
         .flat_map(|profile| UNIT_DIRS.iter().map(move |dir| profile.join(dir)))
         .collect();
+    let mut packaged_units = HashMap::new();
+    for profile in profiles {
+        if !profile.join(".cargo-build-lock").is_file() {
+            continue;
+        }
+        for package in managed_entries(&profile.join("build"), skipped) {
+            for unit in managed_entries(&package.path(), skipped) {
+                let dir = unit.path();
+                let hash = unit.file_name();
+                if hash
+                    .to_str()
+                    .is_some_and(|s| s.len() == 16 && s.bytes().all(|b| b.is_ascii_hexdigit()))
+                    && dir.join("fingerprint").is_dir()
+                    && dir.join("out").is_dir()
+                {
+                    tracked.insert(dir.join("out"));
+                    tracked.insert(dir.clone());
+                    packaged_units
+                        .entry(profile)
+                        .or_insert_with(Vec::new)
+                        .push(dir);
+                }
+            }
+        }
+    }
     let sizes = measure(root, &tracked);
     let busy = busy_processes(root, executable);
     let mut generations = Vec::new();
@@ -514,6 +637,11 @@ pub(super) fn scan(
             sizes: &sizes,
         };
         generations.extend(unit_generations(profile, &context, skipped));
+        for unit in packaged_units.get(profile).into_iter().flatten() {
+            if let Some(generation) = packaged_generation(profile, unit, &context, skipped) {
+                generations.push(generation);
+            }
+        }
         generations.extend(incremental_generations(profile, &context, skipped));
     }
     Scan {

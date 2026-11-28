@@ -3,14 +3,15 @@
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
- #1 Blocked setup    ╭ Execution readiness ───────────────────────────────────────────────────────╮
- Run blocked · u Read│Run blocked · 4 blocker(s)                                                  │
-╭ Status · Enter: det│                                                                            │────────────────────╮
-│Pending · AI        │OK · Execution state                                                        │                    │
-│No attempts yet     │BLOCK · Project checks: No enabled check → c Checks                         │                    │
-│Run blocked (4) · u │OK · Approval                                                               │────────────────────╯
-│Model codex/executio│OK · Task                                                                   │────────────────────╮
-│Budget 0 of 3 used  │OK · execution model                                                        │ a direct action.   │
+ #1 Blocked setup
+ Run blocked · u Read╭ Execution readiness ───────────────────────────────────────────────────────╮
+╭ Status · Enter: det│Run blocked · 3 blocker(s)                                                  │────────────────────╮
+│Pending · AI        │                                                                            │                    │
+│No attempts yet     │OK · Execution state                                                        │                    │
+│Run blocked (3) · u │BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
+│Model codex/executio│OK · Approval                                                               │────────────────────╮
+│Budget 0 of 3 used  │OK · Task                                                                   │ a direct action.   │
+│                    │OK · execution model                                                        │                    │
 │                    │OK · review model                                                           │                    │
 │                    │BLOCK · validation model: No model selected → m Models                      │                    │
 │                    │OK · remediation model                                                      │                    │
@@ -18,11 +19,10 @@
 │                    │BLOCK · Codex CLI: command conflict: codex executable not found on PATH →   │                    │
 │                    │install/sign in to Codex, then Refresh                                      │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
-│                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
-╰────────────────────│OK · Supervisor ownership                                                   │                    │
-╭ Activity · #1 · l: │OK · Worker ownership                                                       │                    │
-│• #1 revision 2 save│BLOCK · Workspace baseline: Uncommitted work from outside this task;        │                    │
-│• #1 created: Blocke│preserve or commit it before switching → inspect Git worktree               │                    │
+╰────────────────────│OK · Commit identity: Project Author <project@example.com>                  │                    │
+╭ Activity · #1 · l: │OK · Supervisor ownership                                                   │                    │
+│• #1 revision 2 save│OK · Worker ownership                                                       │                    │
+│• #1 created: Blocke│OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
@@ -47,7 +47,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (4) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
+│Run blocked (3) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
 │Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
 │Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
 │                                            ││Refresh after setup; Run retries from Current.                          │

@@ -46,12 +46,6 @@ pub fn problems(service: &Service) -> Result<Vec<Problem>> {
             "The repository has no commit yet".into(),
             "commit the current files: git add -A && git commit",
         );
-    } else if !git(&["status", "--porcelain"])?.is_empty() {
-        problem(
-            "Worktree".into(),
-            "Uncommitted changes; a new task starts from a clean baseline".into(),
-            "commit them, or list build output in .gitignore",
-        );
     }
     if super::workspace::git_identity(&root).is_err() {
         problem(

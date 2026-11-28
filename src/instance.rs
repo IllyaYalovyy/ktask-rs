@@ -48,7 +48,7 @@ impl Instance {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Paths {
     pub config: PathBuf,
     pub state: PathBuf,

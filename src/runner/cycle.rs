@@ -1,6 +1,6 @@
 //! Findings are normal work within one durable attempt, not failed attempts.
 use super::{
-    Context, Outcome, check_timeout, checks, evidence,
+    Context, Outcome, check_timeout, checks, dependency, evidence,
     judge::{judge, judge_attempt},
     record_pause, resource_breach,
     turn::ai,
@@ -111,6 +111,15 @@ fn phases(
                 }
             }
         }
+        if let Some(outcome) = dependency::resolve(
+            service,
+            run,
+            ctx,
+            (&progress.label(), &progress.context),
+            checks,
+        )? {
+            return Ok(outcome);
+        }
         let answers = service.answers(run)?;
         let attempts_used = service
             .task(run.task)?
@@ -213,7 +222,7 @@ fn phases(
             // A replanned attempt has ended; its successor opens with the judge.
             Phase::Replanned => return Err(Error::Conflict("Unknown workflow phase".into())),
         };
-        if matches!(outcome, Outcome::CheckTimedOut) {
+        if matches!(outcome, Outcome::CheckTimedOut | Outcome::Dependency(_)) {
             continue;
         }
         if progress.phase == Phase::Baseline {

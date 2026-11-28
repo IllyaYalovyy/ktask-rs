@@ -1,5 +1,5 @@
 //! Consult the configured remediator while the attempt still owns its work.
-use super::{Context, Outcome, attempt, backoff, cycle, diagnosis, turn};
+use super::{Context, Outcome, attempt, backoff, cycle, dependency, diagnosis, turn};
 use crate::{
     application::{Service, execution::Run, stop::unresolvable},
     storage::{Error, Result},
@@ -12,11 +12,30 @@ pub(super) fn run(
     run: &Run,
     ctx: &mut Context<'_>,
     opening: cycle::Opening,
-    mut pinned: Result<()>,
+    pinned: Result<()>,
 ) -> Result<Outcome> {
+    let mut initial_delivery = Some(pinned);
     let mut previous = String::new();
     let mut failures = 0_u32;
     loop {
+        if let Some(prompt) = service.pending_supervisor_repair(run)? {
+            if previous.is_empty() {
+                previous.clone_from(&prompt);
+            }
+            match repair(service, run, ctx, &prompt)? {
+                Outcome::Passed(report) => previous.push_str(&format!("\nWorker: {report}")),
+                Outcome::Failed(_, message) | Outcome::WorkerQuestion(message) => {
+                    previous.push_str(&format!("\nWorker could not finish: {message}"));
+                    service.finish_supervisor_repair(run)?;
+                }
+                other => return Ok(other),
+            }
+            failures = failures.saturating_add(1);
+            initial_delivery = None;
+        }
+        let pinned = initial_delivery
+            .take()
+            .unwrap_or_else(|| attempt::pin_delivery(service, ctx.workspace, run));
         let outcome = match attempt::drive(service, run, ctx, opening, pinned) {
             Ok(Outcome::Replanned(judgment)) if service.automatic_replans(run.task)? >= 10 => {
                 Outcome::Failed(
@@ -69,6 +88,16 @@ pub(super) fn run(
             "Task: {}. Goal: {}. Owner answers: {answers}\n{evidence}\nExecution would stop: {reason}\nPrevious recovery: {previous}\nCan the supervisor reasonably resolve this issue and resume? Choose repair with a concrete workspace repair plan, extend to retry if the external condition can have cleared, or escalate only if no feasible authorized recovery remains. Explain why. Preserve work, repository identity, configured branch, hooks and verification. Workspace repair available within the attempt budget: {repair_available}. The worker cannot change delivery policy or publish. Never repeat an ineffective plan without new evidence.",
             run.definition.title, run.definition.goal
         );
+        let network_can_recover = !matches!(outcome, Outcome::Failed("check", _))
+            && super::observer::recovery_network_error(&reason);
+        let retry_key = (!network_can_recover).then(|| {
+            recovery_key(
+                &tree,
+                &ctx.tools.fingerprint,
+                &reason,
+                "retry without changing evidence",
+            )
+        });
         let result = backoff::bounded(
             service,
             run,
@@ -107,6 +136,16 @@ pub(super) fn run(
                         return Ok(Outcome::Failed("protocol", why.into()));
                     }
                 }
+                if matches!(
+                    decision,
+                    Outcome::Diagnosis(diagnosis::Judgment::Extend { .. })
+                ) && let Some(key) = &retry_key
+                    && service.tried_recovery(run, key)?
+                {
+                    let why = "This operation already failed after retrying on the same evidence. Choose a concrete repair or explain the external blocker.";
+                    instructions.push_str(&format!("\n{why}"));
+                    return Ok(Outcome::Failed("protocol", why.into()));
+                }
                 Ok(decision)
             },
         )?;
@@ -127,21 +166,19 @@ pub(super) fn run(
                 let prompt = format!(
                     "Resolve this execution blocker: {reason}\n{previous}\nPreserve the destination, hooks and all existing work. The supervisor owns Git delivery and rechecks the tree."
                 );
-                match turn::ai(service, run, ctx, "repair", &prompt)? {
-                    Outcome::Passed(report) => previous.push_str(&format!("\nWorker: {report}")),
-                    Outcome::Failed(_, message) | Outcome::WorkerQuestion(message) => {
-                        previous.push_str(&format!("\nWorker could not finish: {message}"));
-                    }
-                    other => return Ok(other),
-                }
-                service.record_tried_recovery(
+                service.start_supervisor_repair(
                     run,
                     &recovery_key(&tree, &ctx.tools.fingerprint, &reason, &plan),
+                    &prompt,
                 )?;
+                continue;
             }
             Outcome::Diagnosis(diagnosis::Judgment::Extend { reason: why }) => {
                 previous = format!("Retry: {why}");
                 service.note(run, &previous)?;
+                if let Some(key) = &retry_key {
+                    service.record_tried_recovery(run, key)?;
+                }
                 if let Some(outcome) =
                     backoff::operational_backoff(service, run, ctx, failures.min(6))?
                 {
@@ -161,7 +198,35 @@ pub(super) fn run(
             other => return Ok(other),
         }
         failures = failures.saturating_add(1);
-        pinned = attempt::pin_delivery(service, ctx.workspace, run);
+    }
+}
+
+fn repair(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    prompt: &str,
+) -> Result<Outcome> {
+    let checks = service.checks()?;
+    loop {
+        if ctx.interrupted(service, run)? {
+            return Ok(Outcome::Paused);
+        }
+        if let Some(limit) = ctx.deadline_outcome(run) {
+            return Ok(limit);
+        }
+        if let Some(wait) = ctx.environment_wait(service, run, "during supervisor repair")? {
+            return Ok(wait);
+        }
+        if let Some(outcome) =
+            dependency::resolve(service, run, ctx, ("Supervisor repair", prompt), &checks)?
+        {
+            return Ok(outcome);
+        }
+        match turn::supervisor_repair(service, run, ctx, prompt)? {
+            Outcome::Dependency(_) => continue,
+            outcome => return Ok(outcome),
+        }
     }
 }
 

@@ -697,8 +697,8 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
     let mut writer = service(root)?;
     let mut task = definition("Activity visibility");
     task.attempt_limit = Some(1);
-    for role in 0..4 {
-        task.models[role] = Some(ModelConfig {
+    for (role, model) in task.models.iter_mut().enumerate() {
+        *model = Some(ModelConfig {
             provider: "codex".into(),
             model: format!("activity-fixture-{role}"),
             effort: None,
@@ -2880,8 +2880,8 @@ fn storage_contents(root: &Path) -> Result<Vec<Vec<String>>> {
 fn failed_task(root: &Path) -> Result<(i64, i64)> {
     let mut service = service(root)?;
     let mut d = definition("Failed current");
-    for role in 0..4 {
-        d.models[role] = Some(ModelConfig {
+    for (role, model) in d.models.iter_mut().enumerate() {
+        *model = Some(ModelConfig {
             provider: "codex".into(),
             model: if role == 0 {
                 "fixture-model".into()

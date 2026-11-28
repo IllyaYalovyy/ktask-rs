@@ -1,0 +1,124 @@
+@@ RECOVERED QUEUE · 90x28 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 2
+ Session: Queue · complete · no queued work
+ Current Task
+
+╭ Ready ─────────────────────────────────────────────────────────────────────────────────╮
+│Queue complete.                                                                         │
+│Inspect results in History, or add more work.                                           │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
+[q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ RECOVERED HISTORY · 90x28 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 2
+ Session: Queue · complete · no queued work
+ History · 2 shown / 2 total · closed tasks
+ Filter: All  |  Search: / to search
+╭ History · 1 / 2 · Finished Attempts Time Usage ─────────╮╭ Details · click for full ───╮
+│› #3   Done     Continue … <date> 1 <t> 210 tkn          ││Continue later work          │
+│  #2   Done     Interrupt… <date> 1 <t> 210 tkn +1 ?     ││#3 · Done · AI · finished <mon>│
+│                                                         ││<date>                       │
+│                                                         ││                             │
+│                                                         ││Goal: Create result.txt      │
+│                                                         ││containing verified          │
+│                                                         ││                             │
+│                                                         ││Check: result.txt contains   │
+│                                                         ││verified                     │
+│                                                         ││                             │
+│                                                         ││Attempts: 1 · 210 new tokens │
+│                                                         ││                             │
+│                                                         ││Models:                      │
+│                                                         ││Execution: codex/execution / │
+│                                                         ││none                         │
+╰─────────────────────────────────────────────────────────╯╰─────────────────────────────╯
+[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search]
+[Esc Clear] [E Export] [S Stats] [? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ RECOVERED QUEUE · 110x32 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 2
+ Session: Queue · complete · no queued work
+ Current Task
+
+╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Queue complete.                                                                                             │
+│Inspect results in History, or add more work.                                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ RECOVERED HISTORY · 110x32 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 2
+ Session: Queue · complete · no queued work
+ History · 2 shown / 2 total · closed tasks
+ Filter: All  |  Search: / to search
+╭ History · 1 / 2 · Finished Attempts Time Usage ──────────────────────╮╭ Details · click for full ──────────╮
+│› #3   Done     Continue later work <date> 1 <t> 210 tkn              ││Continue later work                 │
+│  #2   Done     Interrupted current <date> 1 <t> 210 tkn +1 ?         ││#3 · Done · AI · finished <date>    │
+│                                                                      ││<date>                              │
+│                                                                      ││                                    │
+│                                                                      ││Goal: Create result.txt containing  │
+│                                                                      ││verified                            │
+│                                                                      ││                                    │
+│                                                                      ││Check: result.txt contains verified │
+│                                                                      ││                                    │
+│                                                                      ││Attempts: 1 · 210 new tokens        │
+│                                                                      ││                                    │
+│                                                                      ││Models:                             │
+│                                                                      ││Execution: codex/execution / none   │
+│                                                                      ││Review: codex/review / none         │
+│                                                                      ││Validation: codex/validation / none │
+│                                                                      ││Remediation: codex/remediation /    │
+│                                                                      ││none                                │
+│                                                                      ││Attempt 1 · Done · Active <t>       │
+│                                                                      ││3 calls · uncached 180 · cache read │
+╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
+[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export]
+[S Stats] [? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

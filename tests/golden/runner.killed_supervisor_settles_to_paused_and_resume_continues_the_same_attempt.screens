@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  #1 Survive a killed runner
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -33,7 +33,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
+ Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮

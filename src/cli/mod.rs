@@ -581,6 +581,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                     queue: false,
                     notify: false,
                     continue_session: false,
+                    observed_generation: None,
                 },
             )?
         };
@@ -598,6 +599,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         background,
         notify,
         continue_session,
+        observed_generation,
         raise,
     } = command
     {
@@ -644,6 +646,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                     queue,
                     notify: *notify,
                     continue_session: *continue_session,
+                    observed_generation: *observed_generation,
                 },
             )?
         };
@@ -837,6 +840,9 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                 .text
                 .push_str(&format!("Continuation could not be confirmed: {message}\n"));
         }
+    }
+    if service.instance_needs_observer().unwrap_or(false) {
+        crate::runner::observer::ensure(&paths);
     }
     emit(reply, cli.json)
 }

@@ -76,9 +76,6 @@ top=$(git -C "$project" rev-parse --show-toplevel 2> /dev/null) || fail "$projec
 [ "$(readlink -f -- "$top")" = "$project" ] || fail "$project must be the Git repository root ($top)"
 git -C "$project" rev-parse --verify HEAD > /dev/null 2>&1 \
     || fail "$project needs an initial commit; execution requires a Git baseline"
-if [ -n "$(git -C "$project" status --porcelain)" ]; then
-    echo "Note: $project has uncommitted changes; new tasks need a clean baseline before they can start." >&2
-fi
 case "$check_command" in
     make*) command -v make > /dev/null 2>&1 || fail "make is required by the '$check_command' check" ;;
 esac

@@ -688,12 +688,40 @@ impl Sandbox {
         self.0.as_ref().expect("open sandbox").path()
     }
 
+    pub fn signal_process(
+        &self,
+        signal: nix::sys::signal::Signal,
+        matches: impl Fn(&str) -> bool,
+    ) -> Result {
+        let selected: Vec<_> = processes_using(self.path())
+            .into_iter()
+            .filter(|(_, command)| matches(command))
+            .collect();
+        let [(pid, _)] = selected.as_slice() else {
+            return Err(format!("Expected one fixture process, found {}", selected.len()).into());
+        };
+        nix::sys::signal::kill(nix::unistd::Pid::from_raw(*pid), signal)?;
+        Ok(())
+    }
+
     fn release(&mut self) -> Result {
         let Some(scratch) = self.0.take() else {
             return Ok(());
         };
+        // A queue may intentionally remain waiting for its owner when a test ends.
+        // End only this sandbox's persistent instance observer. The leak assertion
+        // below still requires every runner, guardian, and worker to exit.
         let stray = eventually("processes left by the test exit", || {
             let stray = processes_using(scratch.path());
+            // The last CLI process may still be handing off its detached observer.
+            for (pid, command) in &stray {
+                if command.trim_end().ends_with(" __observer") {
+                    let _ = nix::sys::signal::kill(
+                        nix::unistd::Pid::from_raw(*pid),
+                        nix::sys::signal::Signal::SIGTERM,
+                    );
+                }
+            }
             Ok(stray.is_empty().then_some(()))
         });
         let result = if stray.is_err() {
