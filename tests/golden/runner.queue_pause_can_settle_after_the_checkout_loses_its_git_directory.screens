@@ -1,0 +1,152 @@
+@@ MISSING GIT DIRECTORY PAUSED · 105x32 · keyboard
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Session: Queue · paused · Paused; no later task started
+ #1 Wait for shared capacity
+ Queue paused before the next task
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+│Pending · AI                                ││Goal: Create result.txt containing verified              │
+│No attempts yet                             ││Proof: result.txt contains verified                      │
+│Run blocked (4) · u Readiness               │╰─────────────────────────────────────────────────────────╯
+│Model codex/execution / none                │╭ Log · following ────────────────────────────────────────╮
+│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a   │
+│                                            ││direct action. Refresh after setup; Run retries from     │
+│                                            ││Current.                                                 │
+│                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
+╰────────────────────────────────────────────╯│                                                         │
+╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+│• Pause requested; no later task will start ││                                                         │
+│• #1 created: Wait for shared capacity      ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
+╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+[Copy] [r Run queue] [+ Raise and resume] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
+[b Break down] [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats]
+[? Help] [q Quit]
+Pause requested
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ MISSING GIT DIRECTORY READINESS · 105x32 · keyboard
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects  ╭ Execution readiness ───────────────────────────────────────────────────────╮
+ Current #1 ·│Run blocked · 4 blocker(s)                                                  │
+ Session: Que│                                                                            │
+ #1 Wait for │OK · Execution state                                                        │
+ Queue paused│OK · Project checks                                                         │
+╭ Status · En│OK · Approval                                                               │─────────────╮
+│Pending · AI│OK · Task                                                                   │             │
+│No attempts │OK · execution model                                                        │             │
+│Run blocked │OK · review model                                                           │─────────────╯
+│Model codex/│OK · validation model                                                       │─────────────╮
+│Budget 0 of │OK · remediation model                                                      │ause and a   │
+│            │OK · Writable workers (execution and repair) · Agent network Off · Codex    │ies from     │
+│            │OK · Codex CLI                                                              │             │
+│            │OK · Read-only sandbox                                                      │             │
+│            │BLOCK · Git commit identity: Git user.name and user.email must be           │             │
+│            │configured for this project → git config user.name 'Your Name' && git       │             │
+╰────────────│config user.email 'you@example.com'                                         │             │
+╭ Activity · │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │             │
+│• Pause requ│inspect Git worktree                                                        │             │
+│• #1 created│BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │             │
+│            │Git worktree                                                                │             │
+│            │BLOCK · Workspace baseline: git rev-parse --show-toplevel: fatal: not a git │             │
+│            │repository (or any of the parent directories): .git → inspect Git worktree  │             │
+│            │                                                                            │             │
+│            │Wheel / PgUp / PgDn: scroll · Esc: close                                    │             │
+╰────────────│                                                                            │─────────────╯
+[Copy] [r Run│[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │ [e Edit]
+[b Break down│                                                                            │S Stats]
+[? Help] [q Q│                                                                            │
+Pause request╰────────────────────────────────────────────────────────────────────────────╯
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ MISSING GIT DIRECTORY PAUSED · 120x42 · mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Session: Queue · paused · Paused; no later task started
+ #1 Wait for shared capacity
+ Queue paused before the next task
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+│Pending · AI                                ││Goal: Create result.txt containing verified                             │
+│No attempts yet                             ││Proof: result.txt contains verified                                     │
+│Run blocked (4) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
+│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
+│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
+│                                            ││Refresh after setup; Run retries from Current.                          │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│                                                                        │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• Pause requested; no later task will start ││                                                                        │
+│• #1 created: Wait for shared capacity      ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+[Copy] [r Run queue] [+ Raise and resume] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+Pause requested
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ MISSING GIT DIRECTORY READINESS · 120x42 · mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Session: Queue · paused · Paused; no later task started
+ #1 Wait for shared c╭ Execution readiness ───────────────────────────────────────────────────────╮
+ Queue paused before │Run blocked · 4 blocker(s)                                                  │
+╭ Status · Enter: det│                                                                            │────────────────────╮
+│Pending · AI        │OK · Execution state                                                        │                    │
+│No attempts yet     │OK · Project checks                                                         │                    │
+│Run blocked (4) · u │OK · Approval                                                               │────────────────────╯
+│Model codex/executio│OK · Task                                                                   │────────────────────╮
+│Budget 0 of 3 used  │OK · execution model                                                        │ a direct action.   │
+│                    │OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Codex CLI                                                              │                    │
+│                    │OK · Read-only sandbox                                                      │                    │
+│                    │BLOCK · Git commit identity: Git user.name and user.email must be           │                    │
+│                    │configured for this project → git config user.name 'Your Name' && git       │                    │
+╰────────────────────│config user.email 'you@example.com'                                         │                    │
+╭ Activity · #1 · l: │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │                    │
+│• Pause requested; n│inspect Git worktree                                                        │                    │
+│• #1 created: Wait f│BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │                    │
+│                    │Git worktree                                                                │                    │
+│                    │BLOCK · Workspace baseline: Project must be Git root → inspect Git worktree │                    │
+│                    │                                                                            │                    │
+│                    │Queue: paused · Paused; no later task started                               │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │no attempt.                                                                 │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+[Copy] [r Run queue] [+ Raise and resume] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+Pause requested
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

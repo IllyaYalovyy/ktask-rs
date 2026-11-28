@@ -17,7 +17,9 @@
 //!   short one fits.
 //! - **measured storage**: on a `storage_max_bytes` pause, the bytes it measured as needed
 //!   and the budget proposed from them read as zeros. The live byte and file counts in
-//!   a capacity stop vary as SQLite and the observer run. The configured budgets are compared.
+//!   a capacity stop vary as SQLite and the observer run. A live capacity pause's projected
+//!   bytes in Session and Activity are shown in seven columns when the measurement crosses
+//!   one million. The configured budgets and pane widths are compared.
 //! - **disk space**: the host's free and total space read as `<size> of <size>`, and a
 //!   count of free bytes as `<size>`.
 //! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length.
@@ -347,6 +349,12 @@ static MEASURED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?:needed |Raise to |storage_max_bytes to |│)(?P<v>\d{7,}|\d+…)")
         .expect("measured storage")
 });
+static PROJECTED_STORAGE_BYTES: LazyLock<Rule> = LazyLock::new(|| {
+    rule(
+        r"^(?: Session: .*Resource limit: shared storage capacity reserve reached |│  reserve reached )\(projected (?P<v>[0-9]{6,7}) /",
+        "0000000",
+    )
+});
 static HEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b[0-9a-f]{7,64}\b").expect("hashes"));
 static REBASE_COMMIT: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?P<prefix>\berror: could not apply )(?P<commit>[0-9a-f]{7,64})(?P<suffix>\.\.\.)")
@@ -512,6 +520,21 @@ fn zeroed(found: &Captures<'_>, group: &str) -> String {
     )
 }
 
+/// Fit the canonical measurement inside the same visible Session width. The
+/// Activity pane already has padding after its wrapped text to absorb the digit.
+fn normalise_storage_projection(line: &str) -> String {
+    let replaced = replace_token(line, &PROJECTED_STORAGE_BYTES);
+    if line.starts_with(" Session:")
+        && let Some(visible) = line.trim_end().strip_suffix('…')
+        && let Some(expanded) = replaced.trim_end().strip_suffix('…')
+        && expanded.chars().count() > visible.chars().count()
+    {
+        let clipped: String = expanded.chars().take(visible.chars().count()).collect();
+        return format!("{clipped}…");
+    }
+    replaced
+}
+
 /// The screen as it is stored and compared.
 pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
     // The checkout goes first: it begins like a temporary directory under the same home.
@@ -564,6 +587,9 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
             line = MEASURED_STORAGE
                 .replace_all(&line, |found: &Captures<'_>| zeroed(found, "v"))
                 .into_owned();
+        }
+        if line.contains("reached (projected ") {
+            line = normalise_storage_projection(&line);
         }
         line = HEX
             .replace_all(&line, |found: &Captures<'_>| {

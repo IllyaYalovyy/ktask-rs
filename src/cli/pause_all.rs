@@ -102,7 +102,7 @@ fn end_investigation(project: &Project<'_>) -> Result<Option<(i64, AgentKind)>> 
 
 fn request<'a>(project: &'a Project<'a>, mut service: Service, lease: File) -> Result<Target<'a>> {
     let task = match service.request_current_pause() {
-        Ok(task) => task,
+        Ok(request) => request.task,
         Err(crate::storage::Error::Conflict(_)) => None,
         Err(error) => return Err(error.into()),
     };
@@ -251,6 +251,13 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
             "project": project.root.to_string_lossy(),
             "id": target.task,
         }));
+    }
+    for project in &candidates {
+        if let Err(error) = service(project).and_then(|mut service| {
+            control::wait_for_pause(&mut service, project.paths, deadline).map_err(Into::into)
+        }) {
+            errors.push(context(error, project.instance, Some(&project.root)));
+        }
     }
     let investigations = if shutdown {
         for (instance, paths) in &instances {

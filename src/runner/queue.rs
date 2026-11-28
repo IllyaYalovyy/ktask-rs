@@ -66,6 +66,9 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         }
     }
     let queue = open_session(service, options)?;
+    let generation = service
+        .execution_session()?
+        .map(|session| session.generation);
     registration.admitted();
     if queue && options.observed_launch.is_none() {
         super::observer::ensure(paths);
@@ -94,6 +97,11 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     // arrived during this handoff is retained and claims the next supervisor.
     drop(workspace);
     drop(registration);
+    if let Some(generation) = generation
+        && let Err(error) = control::settle_pause(service, paths, generation)
+    {
+        note!("Pause settlement deferred ({error})");
+    }
     if requested
         || service
             .execution_session()?
@@ -167,7 +175,6 @@ fn settle_session(service: &mut Service, result: &Result<String>) -> Result<bool
         return Ok(false);
     };
     if session.state == "paused" {
-        service.pause_settled()?;
         return Ok(false);
     }
     let (state, reason) = session_end(service, &session, result)?;

@@ -244,13 +244,20 @@ fn reconcile(paths: &Paths, state: &mut ProjectState, stop: &AtomicBool) -> Resu
         return Ok(());
     }
     control::finish_pending(service)?;
-    if service
-        .limit_wait()?
-        .is_some_and(|(_, reset)| reset.is_some_and(|at| at > now_ms()))
+    let settling_pause = service
+        .execution_session()?
+        .is_some_and(|session| session.pause_pending());
+    if !settling_pause
+        && service
+            .limit_wait()?
+            .is_some_and(|(_, reset)| reset.is_some_and(|at| at > now_ms()))
     {
         return Ok(());
     }
-    control::settle(service)?;
+    control::settle(service, paths)?;
+    if settling_pause {
+        return Ok(());
+    }
     let Some(intent) = service
         .execution_session()?
         .filter(|intent| intent.observer_enabled && !intent.intervention_launch_reserved)

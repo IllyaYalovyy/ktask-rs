@@ -518,6 +518,32 @@ fn only_what_a_storage_pause_measured_reads_as_zeros() {
 }
 
 #[test]
+fn storage_projection_keeps_the_configured_limit_and_visible_width() {
+    let none = Volatile {
+        paths: &[],
+        checkout: "/nowhere/to/be/seen",
+        version: "9.9.9",
+    };
+    let frame = |bytes, trailing_space, padding| {
+        format!(
+            " Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected {bytes} / 1048576{trailing_space}…\n\
+             │  reserve reached (projected {bytes} /…{padding}││Next pane│\n\
+             │Check output: projected 872448 / 1048576 bytes│\n"
+        )
+    };
+    let short = frame(872_448, " ", "      ");
+    let long = frame(1_245_184, "", "     ");
+    let expected = long.replace("1245184", "0000000");
+    assert_eq!(normalise::normalise(&short, &none), expected);
+    assert_eq!(normalise::normalise(&long, &none), expected);
+    let changed_limit = long.replacen("1048576", "2097152", 1);
+    assert_eq!(
+        normalise::normalise(&changed_limit, &none),
+        expected.replacen("1048576", "2097152", 1)
+    );
+}
+
+#[test]
 fn a_git_rebase_error_identifies_digit_only_and_letter_only_commits() {
     let none = Volatile {
         paths: &[],

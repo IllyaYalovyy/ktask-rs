@@ -3,7 +3,9 @@ use crate::{
     app::{Action, EvidenceSection, Screen},
     application::{self as domain, Service, session::ExecutionSession, usage_report::UsageTotals},
     dialog::{Dialog, DialogKind, Field},
-    forms, lens_ui,
+    forms,
+    instance::Paths,
+    lens_ui,
     presentation::{
         self as model, Status,
         task_text::{self, Detail},
@@ -25,14 +27,14 @@ pub(crate) struct ProjectData {
     pub supervisor_alive: bool,
 }
 
-pub(crate) fn read(service: &mut Service) -> Result<ProjectData, String> {
+pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, String> {
     let service = std::cell::RefCell::new(service);
     let alive = || crate::runner::supervisor_alive(&service.borrow()).map_err(|e| e.to_string());
     while_unchanged(alive, |supervisor_alive| {
         let service = &mut **service.borrow_mut();
-        // Recover an orphan to Paused or its committed dependency wait before rendering.
+        // Recover a pending Pause or orphaned attempt before rendering.
         if !supervisor_alive {
-            crate::runner::control::settle(service).map_err(|e| e.to_string())?;
+            crate::runner::control::settle(service, paths).map_err(|e| e.to_string())?;
             crate::runner::control::finish_pending(service).map_err(|e| e.to_string())?;
         }
         let session = service.execution_session().map_err(|e| e.to_string())?;
@@ -49,9 +51,8 @@ pub(crate) fn read(service: &mut Service) -> Result<ProjectData, String> {
     })
 }
 
-/// Reads again until the supervisor's liveness is the same before and after. A supervisor
-/// commits its final state before it releases its lease, so a state read apart from its
-/// liveness would show one that has just finished as running and absent.
+/// Reads again until the supervisor's liveness is the same before and after, so
+/// a supervisor that just exited is not rendered with its earlier running state.
 fn while_unchanged<T>(
     mut alive: impl FnMut() -> Result<bool, String>,
     mut read: impl FnMut(bool) -> Result<T, String>,

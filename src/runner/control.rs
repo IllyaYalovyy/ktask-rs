@@ -1,9 +1,10 @@
 //! Owner controls that must reach a live runner: Pause, Stop and Mark done. Each stops the
 //! worker and waits for its supervisor to exit before changing the task, so no worker is
 //! ever left running against a task that moved on.
-use super::{Workspace, supervisor_alive, workspace};
+use super::{Workspace, registration, supervisor_alive, workspace};
 use crate::{
     application::{Service, Task, VersionedTask, lifecycle::State, require},
+    instance::Paths,
     storage::{Error, Result},
 };
 use std::{
@@ -17,27 +18,67 @@ pub const PATIENCE: Duration = Duration::from_secs(120);
 
 /// Pause whatever the project's runner is doing and wait until it has exited. None when no
 /// runner was running; otherwise the task it paused, if it was working on one.
-pub fn pause(service: &mut Service) -> Result<Option<Option<i64>>> {
+pub fn pause(service: &mut Service, paths: &Paths) -> Result<Option<Option<i64>>> {
     let was_running = supervisor_alive(service)?;
-    let has_intent = service
-        .execution_session()?
+    let session = service.execution_session()?;
+    let deadline = Instant::now() + PATIENCE;
+    if let Some(session) = session.as_ref().filter(|session| session.pause_pending()) {
+        wait_for_pause_generation(service, paths, session.generation, deadline)?;
+        return Ok(was_running.then_some(None));
+    }
+    let has_intent = session
+        .as_ref()
         .is_some_and(|session| session.observer_enabled);
     if !was_running && !has_intent {
         return Ok(None);
     }
     let paused = match service.request_current_pause() {
-        Ok(id) => id,
-        Err(Error::Conflict(_)) if was_running => None,
+        Ok(request) => {
+            if let Some(generation) = request.generation {
+                wait_for_pause_generation(service, paths, generation, deadline)?;
+            } else if was_running {
+                wait_for_supervisor_generation(service, None, deadline)?;
+            }
+            request.task
+        }
+        Err(Error::Conflict(_)) if was_running => {
+            wait_for_supervisor_generation(
+                service,
+                session.map(|session| session.generation),
+                deadline,
+            )?;
+            None
+        }
         Err(error) => return Err(error),
     };
-    wait_for_exit(service)?;
-    service.pause_settled()?;
     Ok(was_running.then_some(paused))
 }
 
-/// Settle an attempt whose runner died: it becomes Paused, or waits for a committed
-/// dependency request, with its work kept. False while a runner still owns the workspace.
-pub fn settle(service: &mut Service) -> Result<bool> {
+/// A legacy attempt can lack a session, or finish before the owner commits Pause.
+/// A replacement session now owns the workspace and is outside this request.
+fn wait_for_supervisor_generation(
+    service: &Service,
+    generation: Option<i64>,
+    deadline: Instant,
+) -> Result<()> {
+    wait_for_release(
+        || {
+            Ok(supervisor_alive(service)?
+                && service
+                    .execution_session()?
+                    .map(|session| session.generation)
+                    == generation)
+        },
+        deadline,
+    )
+}
+
+/// Recover a pending Pause or an attempt whose runner died, preserving its work.
+pub fn settle(service: &mut Service, paths: &Paths) -> Result<bool> {
+    let session = service.execution_session()?;
+    if let Some(session) = session.as_ref().filter(|session| session.pause_pending()) {
+        return settle_pause(service, paths, session.generation);
+    }
     // Only a running attempt can be orphaned. Legacy dependency waits also need the lease
     // before they can be reopened for diagnosis.
     if !service
@@ -47,9 +88,7 @@ pub fn settle(service: &mut Service) -> Result<bool> {
     {
         return Ok(false);
     }
-    if service
-        .execution_session()?
-        .is_some_and(|session| session.observer_enabled)
+    if session.is_some_and(|session| session.observer_enabled)
         && service
             .limit_wait()?
             .is_some_and(|(_, reset)| reset.is_some_and(|at| at > crate::application::now_ms()))
@@ -60,6 +99,64 @@ pub fn settle(service: &mut Service) -> Result<bool> {
         return Ok(false);
     };
     service.settle_orphan()
+}
+
+/// Serialize the receipt with startup and wait for both the supervisor and its guardian.
+pub(crate) fn settle_pause(service: &mut Service, paths: &Paths, generation: i64) -> Result<bool> {
+    if !pending_pause(service, generation)? {
+        return Ok(false);
+    }
+    let Some(_registration) = registration::claim(paths, service.project_id)? else {
+        return Ok(false);
+    };
+    let _workspace = match Workspace::claim_for_pause(service.project_root()?) {
+        Ok(Some(workspace)) => workspace,
+        Ok(None) => return service.pause_settled(generation, true),
+        Err(Error::Conflict(reason)) if reason == super::process::WORKSPACE_BUSY => {
+            return Ok(false);
+        }
+        Err(error) => return Err(error),
+    };
+    if !pending_pause(service, generation)? {
+        return Ok(false);
+    }
+    let orphan = service.settle_orphan()?;
+    Ok(service.pause_settled(generation, false)? || orphan)
+}
+
+fn pending_pause(service: &Service, generation: i64) -> Result<bool> {
+    Ok(service
+        .execution_session()?
+        .is_some_and(|session| session.generation == generation && session.pause_pending()))
+}
+
+pub(crate) fn wait_for_pause(
+    service: &mut Service,
+    paths: &Paths,
+    deadline: Instant,
+) -> Result<()> {
+    if let Some(session) = service
+        .execution_session()?
+        .filter(|session| session.pause_pending())
+    {
+        wait_for_pause_generation(service, paths, session.generation, deadline)?;
+    }
+    Ok(())
+}
+
+fn wait_for_pause_generation(
+    service: &mut Service,
+    paths: &Paths,
+    generation: i64,
+    deadline: Instant,
+) -> Result<()> {
+    wait_for_release(
+        || {
+            settle_pause(service, paths, generation)?;
+            pending_pause(service, generation)
+        },
+        deadline,
+    )
 }
 
 /// Recover a request left by a runner that exited before recording its receipt.
@@ -320,7 +417,7 @@ pub(crate) fn wait_for_lease(lease: &File, deadline: Instant) -> Result<()> {
     )
 }
 
-fn wait_for_release(alive: impl Fn() -> Result<bool>, deadline: Instant) -> Result<()> {
+fn wait_for_release(mut alive: impl FnMut() -> Result<bool>, deadline: Instant) -> Result<()> {
     while alive()? {
         require(
             Instant::now() < deadline,
@@ -347,4 +444,42 @@ fn save_changes(root: &Path, task: i64, attempt: usize) -> Result<Option<String>
         "Some changes could not be stashed; the task was left unchanged",
     )?;
     Ok(Some(label))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::storage::Database;
+
+    #[test]
+    fn earlier_pause_wait_leaves_newer_pause_pending() -> Result<()> {
+        let fixture = tempfile::tempdir()?;
+        let root = fixture.path();
+        let paths = Paths {
+            state: root.join("state"),
+            config: root.join("config"),
+            cache: root.join("cache"),
+            data: root.join("data"),
+            runtime: root.join("runtime"),
+            executable: root.join("ktask"),
+        };
+        let mut service = Service::open(Database::open_in(&paths.state)?, root, None)?;
+        service.start_execution_session(true)?;
+        let old = service.request_current_pause()?.generation.unwrap();
+
+        let _registration = registration::claim(&paths, service.project_id)?.unwrap();
+        service.start_execution_session(true)?;
+        let new = service.request_current_pause()?.generation.unwrap();
+        assert!(new > old);
+        let pending = service.execution_session()?.unwrap();
+        assert_eq!(pending.generation, new);
+
+        wait_for_pause_generation(&mut service, &paths, old, Instant::now())?;
+        let busy =
+            wait_for_pause_generation(&mut service, &paths, new, Instant::now()).unwrap_err();
+        assert!(matches!(busy, Error::Conflict(reason) if reason.contains("has not stopped")));
+        assert!(pending.pause_pending());
+        assert_eq!(service.execution_session()?, Some(pending));
+        Ok(())
+    }
 }

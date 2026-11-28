@@ -257,7 +257,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
 [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
-Pause requested · waiting for worker shutdown and cleanup
+Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ OWNER PAUSED · 120x42 · mouse
  ktask-dev  / project   SQLite · real tasks
@@ -300,5 +300,5 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
 [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
-Pause requested · waiting for worker shutdown and cleanup
+Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

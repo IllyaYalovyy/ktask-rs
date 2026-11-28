@@ -121,7 +121,8 @@ impl StoredWorkspace {
     }
 
     pub(crate) fn reload(&mut self, screen: &mut Screen) -> Result<(), String> {
-        let data = project_view::read(&mut self.service)?;
+        let paths = screen.instance.paths().map_err(|error| error.to_string())?;
+        let data = project_view::read(&mut self.service, &paths)?;
         let alive = data.supervisor_alive;
         self.stored = project_view::show(screen, data)?;
         let current = screen.current().map(|task| task.id);
@@ -349,12 +350,18 @@ impl StoredWorkspace {
                 }
             }
             Ok(false) => {
-                if screen.current().is_some_and(|t| {
-                    matches!(
-                        t.status(),
-                        Status::Running | Status::Paused | Status::NeedsInput
-                    )
-                }) {
+                let pause_pending = screen
+                    .execution_session
+                    .as_ref()
+                    .is_some_and(ExecutionSession::pause_pending);
+                if pause_pending
+                    || screen.current().is_some_and(|t| {
+                        matches!(
+                            t.status(),
+                            Status::Running | Status::Paused | Status::NeedsInput
+                        )
+                    })
+                {
                     // Nothing stored changed, so only the supervisor can have started or
                     // stopped; redraw anyway so timers and countdowns advance.
                     // The guardian can still hold the worker lease when the supervisor
@@ -365,7 +372,8 @@ impl StoredWorkspace {
                         .is_some_and(|task| task.status() == Status::Running);
                     let unchanged =
                         crate::runner::supervisor_alive(&self.service).is_ok_and(|alive| {
-                            Some(alive) == screen.supervisor_alive && (alive || !running)
+                            Some(alive) == screen.supervisor_alive
+                                && (alive || !(running || pause_pending))
                         });
                     if !unchanged && let Err(error) = self.reload(screen) {
                         screen.message(error);
@@ -512,7 +520,7 @@ impl StoredWorkspace {
         true
     }
 
-    fn pause(&mut self, screen: &Screen) -> Result<bool, String> {
+    fn pause(&mut self, screen: &Screen) -> Result<(), String> {
         match screen.current() {
             Some(task) => {
                 let target = self.target(task.id)?;
@@ -529,11 +537,11 @@ impl StoredWorkspace {
         let alive =
             crate::runner::supervisor_alive(&self.service).map_err(|error| error.to_string())?;
         if !alive {
-            self.service
-                .pause_settled()
+            let paths = screen.instance.paths().map_err(|error| error.to_string())?;
+            crate::runner::control::settle(&mut self.service, &paths)
                 .map_err(|error| error.to_string())?;
         }
-        Ok(alive)
+        Ok(())
     }
 
     fn models_form(&self, task: &Task) -> Result<Dialog, String> {
@@ -1034,11 +1042,7 @@ impl Backend for StoredWorkspace {
             Action::Pause => {
                 self.pending_queue_launch = None;
                 match self.pause(screen) {
-                    Ok(true) => self.committed(
-                        screen,
-                        "Pause requested · waiting for worker shutdown and cleanup",
-                    ),
-                    Ok(false) => self.committed(screen, "Queue paused"),
+                    Ok(()) => self.committed(screen, "Pause requested"),
                     Err(error) => screen.message(error),
                 }
                 return;

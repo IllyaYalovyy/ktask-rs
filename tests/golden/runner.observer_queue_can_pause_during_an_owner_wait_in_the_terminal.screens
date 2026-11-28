@@ -54,7 +54,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [r Answer] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [m Run mode] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
 [q Quit]
-Queue paused
+Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ ANSWER DOES NOT RESTART PAUSED QUEUE · 90x28 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -83,7 +83,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [m Run mode] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
 [q Quit]
-Queue paused
+Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ WAITING QUEUE CAN PAUSE · 110x32 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -149,7 +149,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [r Answer] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
-Queue paused
+Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ ANSWER DOES NOT RESTART PAUSED QUEUE · 110x32 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -182,5 +182,5 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
-Queue paused
+Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

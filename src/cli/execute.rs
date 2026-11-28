@@ -661,7 +661,7 @@ pub(super) fn command(
             let intent = service
                 .execution_session()?
                 .is_some_and(|session| session.observer_enabled);
-            let paused = crate::runner::control::pause(service)?;
+            let paused = crate::runner::control::pause(service, paths)?;
             let text = match paused {
                 None if intent => "Queue paused; run resumes it\n".to_owned(),
                 None => "Nothing is running\n".to_owned(),

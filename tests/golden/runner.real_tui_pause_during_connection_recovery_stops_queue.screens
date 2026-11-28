@@ -43,4 +43,4 @@ Supervisor started · close TUI safely · Pause stops execution
 [Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models]
 [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-Pause requested · waiting for worker shutdown and cleanup
+Pause requested

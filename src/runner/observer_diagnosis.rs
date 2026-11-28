@@ -107,9 +107,9 @@ pub(super) fn reconsider(
             },
         )?;
     }
-    service.pause_settled()?;
     drop(workspace);
     drop(claim);
+    super::control::settle_pause(service, paths, intent.generation)?;
     Ok(())
 }
 

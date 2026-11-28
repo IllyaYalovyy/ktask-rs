@@ -7,6 +7,8 @@ use crate::resource::{Breach, Limit};
 use crate::storage::{execution::StartAttempt, usage::TokenUsage};
 use std::{ffi::OsString, os::unix::ffi::OsStringExt, path::PathBuf};
 
+pub(super) const SUPERVISOR_CUSTODY_EVENTS: &str = "('attempt.started','attempt.resumed','attempt.paused','attempt.waiting','supervisor.released')";
+
 /// The current task can be admitted by the scheduler, including an answered
 /// question or an attempt parked at a provider limit.
 pub(super) fn current_can_launch(
@@ -277,6 +279,11 @@ pub struct PendingControl {
     pub completed: bool,
 }
 
+pub(crate) struct PauseRequest {
+    pub(crate) task: Option<i64>,
+    pub(crate) generation: Option<i64>,
+}
+
 impl Service {
     pub fn pending_control(&self) -> Result<Option<PendingControl>> {
         self.db.connection().query_row(
@@ -398,7 +405,8 @@ impl Service {
     }
     pub fn supervisor_released(&self, attempt: i64) -> Result<bool> {
         let kind: Option<String> = self.db.connection().query_row(
-            "SELECT kind FROM events WHERE attempt_id=?1 AND kind IN ('attempt.paused','attempt.waiting','supervisor.released') ORDER BY id DESC LIMIT 1",
+            &format!("SELECT kind FROM events WHERE attempt_id=?1 AND kind IN {SUPERVISOR_CUSTODY_EVENTS}
+                    ORDER BY id DESC LIMIT 1"),
             [attempt],
             |r| r.get(0),
         ).optional()?;
@@ -1055,7 +1063,7 @@ impl Service {
         self.request_pause_for(Some(target), Some((action, reason)))
             .map(drop)
     }
-    pub(crate) fn request_current_pause(&mut self) -> Result<Option<i64>> {
+    pub(crate) fn request_current_pause(&mut self) -> Result<PauseRequest> {
         self.request_pause_for(None, None)
     }
 
@@ -1063,7 +1071,7 @@ impl Service {
         &mut self,
         target: Option<VersionedTask>,
         control: Option<(&str, &str)>,
-    ) -> Result<Option<i64>> {
+    ) -> Result<PauseRequest> {
         let tx = self
             .db
             .connection_mut()
@@ -1089,9 +1097,9 @@ impl Service {
                 ));
             }
         };
-        let session: Option<(String, String, bool)> = tx
+        let session: Option<(i64, String, bool)> = tx
             .query_row(
-                "SELECT mode,state,coalesce(observer_enabled,0) FROM execution_sessions WHERE project_id=?1",
+                "SELECT generation,state,coalesce(observer_enabled,0) FROM execution_sessions WHERE project_id=?1",
                 [self.project_id],
                 |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
@@ -1139,7 +1147,10 @@ impl Service {
         tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3 WHERE project_id=?1", params![self.project_id,reason,now_ms()])?;
         super::session::revoke_observer(&tx, self.project_id, None)?;
         tx.commit()?;
-        Ok(id)
+        Ok(PauseRequest {
+            task: id,
+            generation: session.map(|(generation, _, _)| generation),
+        })
     }
     pub fn control_cursor(&self, run: &Run) -> Result<i64> {
         self.pause_cursor(run.attempt)

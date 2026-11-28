@@ -2,7 +2,7 @@
 use crate::{
     application::{ROLES, Service},
     presentation::{Status, TaskAction},
-    runner::provider::Provider,
+    runner::{provider::Provider, workspace},
 };
 use std::{fs::File, path::Path, process::Command};
 
@@ -87,7 +87,7 @@ fn baseline(service: &Service, root: &Path, task: &crate::application::Task) -> 
     }
     git(root, &["rev-parse", "--verify", "HEAD"])
         .map_err(|_| "Initial Git commit required".to_owned())?;
-    if git(root, &["status", "--porcelain"])?.is_empty() {
+    if workspace::is_clean(root).map_err(|error| error.to_string())? {
         return Ok(());
     }
     let head = git(root, &["rev-parse", "HEAD"])?;
@@ -297,25 +297,31 @@ pub(crate) fn inspect(
     match root {
         Ok(root) => {
             commit_identity(&mut report, &root);
-            let common = git(
-                &root,
-                &["rev-parse", "--path-format=absolute", "--git-common-dir"],
-            );
+            let common = workspace::Workspace::common_dir(&root)
+                .map_err(|error| error.to_string())
+                .and_then(|dir| {
+                    dir.ok_or_else(|| "Registered folder has no Git checkout".to_owned())
+                });
+            let action = if common.is_ok() {
+                "wait for release"
+            } else {
+                "inspect Git worktree"
+            };
             report.check(
                 "Supervisor ownership",
                 common
                     .as_ref()
                     .map_err(Clone::clone)
-                    .and_then(|path| ownership(Path::new(path), "ktask-runner.lock", "supervisor")),
-                "wait for release",
+                    .and_then(|path| ownership(path, "ktask-runner.lock", "supervisor")),
+                action,
             );
             report.check(
                 "Worker ownership",
                 common
                     .as_ref()
                     .map_err(Clone::clone)
-                    .and_then(|path| ownership(Path::new(path), "ktask-worker.lock", "worker")),
-                "wait for release",
+                    .and_then(|path| ownership(path, "ktask-worker.lock", "worker")),
+                action,
             );
             report.check(
                 "Workspace baseline",

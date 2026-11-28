@@ -1066,19 +1066,45 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
                 t.send("r")?;
             }
             let paused = t.screen("storage pause", |s| {
-                s.contains("Limit storage_max_bytes")
+                s.contains("Session: Queue · paused")
+                    && s.contains("Limit storage_max_bytes")
                     && s.contains("Now 1048576")
                     && s.contains("needed ")
                     && s.contains("+ Raise to ")
                     && s.contains("[+ Raise and resume]")
             })?;
-            crate::support::record("storage-pause", mouse, &paused);
             f.supervisor_stopped()?;
-            let proposal = storage_pause(&f)?["proposal"].as_u64().unwrap();
+            let pause = storage_pause(&f)?;
+            let proposal = pause["proposal"].as_u64().unwrap();
             assert!(
                 paused.contains(&format!("+ Raise to {proposal}")),
                 "{paused}"
             );
+            let reason: String = f.db()?.connection().query_row(
+                "SELECT reason FROM execution_sessions WHERE project_id=1 AND state='paused'",
+                [],
+                |row| row.get(0),
+            )?;
+            let (_, usage) = reason
+                .split_once("reached (projected ")
+                .ok_or_else(|| format!("Missing projected storage: {reason}"))?;
+            let (projected, limits) = usage.split_once(" / ").ok_or("Missing storage limit")?;
+            let (limit, _) = limits.split_once(" bytes, ").ok_or("Missing byte limit")?;
+            let projected_bytes = projected.parse::<u64>()?;
+            let limit_bytes = limit.parse::<u64>()?;
+            assert_eq!(Some(limit_bytes), pause["value"].as_u64(), "{reason}");
+            assert_eq!(limit_bytes, 1_048_576, "{reason}");
+            assert!(
+                projected_bytes > 0 && projected_bytes <= pause["measured"].as_u64().unwrap(),
+                "{reason}"
+            );
+            if cols == 120 {
+                assert!(
+                    paused.contains(&format!("(projected {projected} / {limit}")),
+                    "{paused}"
+                );
+            }
+            crate::support::record("storage-pause", mouse, &paused);
             t.still("paused", |s| s.contains("[r Resume]"))?;
             if mouse {
                 t.click("r Resume")?;

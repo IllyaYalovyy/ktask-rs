@@ -1,6 +1,6 @@
 //! Durable scheduler policy, separate from task and attempt lifecycles.
 use super::{
-    execution::Run,
+    execution::{Run, SUPERVISOR_CUSTODY_EVENTS},
     progress::{Decision, Phase, Progress},
     *,
 };
@@ -31,6 +31,12 @@ pub struct ExecutionSession {
     pub(crate) observer_enabled: bool,
     pub(crate) intervention_launch_reserved: bool,
     event_cursor: i64,
+}
+
+impl ExecutionSession {
+    pub(crate) fn pause_pending(&self) -> bool {
+        self.state == "paused" && self.reason.starts_with("Pause requested;")
+    }
 }
 
 pub(crate) enum ObservedQueueStart {
@@ -181,6 +187,7 @@ impl Service {
             "SELECT p.id,p.name FROM projects p
              JOIN execution_sessions s ON s.project_id=p.id
              WHERE (s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
+                OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
                 OR EXISTS (SELECT 1 FROM pending_controls c WHERE c.project_id=p.id AND c.state='requested')
                 OR EXISTS (SELECT 1 FROM attempts a WHERE a.project_id=p.id AND a.state='running')
              ORDER BY p.id",
@@ -466,8 +473,9 @@ impl Service {
     pub(crate) fn instance_needs_observer(&self) -> Result<bool> {
         Ok(self.db.connection().query_row(
             "SELECT EXISTS (
-                SELECT 1 FROM execution_sessions s WHERE s.mode='queue'
-                 AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested'))
+                SELECT 1 FROM execution_sessions s
+                WHERE (s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
+                   OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
                 UNION ALL
                 SELECT 1 FROM pending_controls WHERE state='requested'
             )",
@@ -623,19 +631,31 @@ impl Service {
         Ok(())
     }
 
-    /// Finish while the workspace lease is held. The intervention marker and
-    /// final state serialize in one SQLite write transaction.
-    /// The supervisor finished a requested pause: the session reason stops promising it.
-    pub fn pause_settled(&mut self) -> Result<()> {
-        self.db.connection().execute(
-            "UPDATE execution_sessions SET reason=CASE reason
+    /// With no checkout to inspect, rely on recorded proof the workspace had no live worker.
+    pub(crate) fn pause_settled(
+        &mut self,
+        generation: i64,
+        missing_checkout: bool,
+    ) -> Result<bool> {
+        Ok(self.db.connection().execute(
+            &format!("UPDATE execution_sessions SET reason=CASE reason
                WHEN 'Pause requested; stopping worker' THEN 'Paused; worker stopped, Resume continues the same attempt'
                ELSE 'Paused; no later task started' END,
              updated_at_ms=?2
-             WHERE project_id=?1 AND state='paused' AND reason LIKE 'Pause requested;%'",
-            params![self.project_id, now_ms()],
-        )?;
-        Ok(())
+             WHERE project_id=?1 AND generation=?3 AND state='paused' AND reason LIKE 'Pause requested;%'
+               AND NOT EXISTS(SELECT 1 FROM attempts WHERE project_id=?1 AND state='running')
+               AND (NOT ?4 OR (reason='Pause requested; no later task will start'
+                   AND NOT EXISTS(SELECT 1 FROM attempts WHERE project_id=?1 AND state='waiting'))
+                 OR (reason='Pause requested; stopping worker' AND EXISTS (
+                     SELECT 1 FROM attempts a WHERE a.project_id=?1 AND a.state IN ('paused','waiting')
+                       AND a.id=(SELECT attempt_id FROM events WHERE project_id=?1 AND kind='runner.pause'
+                                ORDER BY id DESC LIMIT 1)
+                       AND (SELECT kind FROM events WHERE attempt_id=a.id AND kind IN {SUPERVISOR_CUSTODY_EVENTS}
+                            ORDER BY id DESC LIMIT 1)='supervisor.released'
+                       AND NOT EXISTS(SELECT 1 FROM attempts WHERE project_id=?1 AND state='waiting' AND id<>a.id)
+                 )))"),
+            params![self.project_id, now_ms(), generation, missing_checkout],
+        )? == 1)
     }
     pub fn settle_execution_session(&mut self, state: &str, reason: &str) -> Result<bool> {
         let tx = self

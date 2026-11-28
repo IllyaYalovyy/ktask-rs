@@ -206,7 +206,7 @@ pub fn git(root: &Path, args: &[&str]) -> Result<String> {
 }
 
 /// Admission and stashing must see files even when the owner's Git status display hides them.
-pub(super) fn is_clean(root: &Path) -> Result<bool> {
+pub(crate) fn is_clean(root: &Path) -> Result<bool> {
     Ok(git(root, &["status", "--porcelain", "--untracked-files=normal"])?.is_empty())
 }
 
@@ -231,14 +231,35 @@ impl Workspace {
     }
 
     pub(crate) fn common_dir(root: &Path) -> Result<Option<PathBuf>> {
-        match git(
-            root,
-            &["rev-parse", "--path-format=absolute", "--git-common-dir"],
-        ) {
-            Ok(path) => Ok(Some(PathBuf::from(path))),
+        let root = match root.canonicalize() {
+            Ok(root) => root,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(error) => return Err(error.into()),
+        };
+        match Self::project_common_dir(&root) {
+            Ok(path) => Ok(Some(path)),
             Err(Error::Conflict(_)) => Ok(None),
             Err(error) => Err(error),
         }
+    }
+
+    fn project_common_dir(root: &Path) -> Result<PathBuf> {
+        // A single lookup binds the common directory to the matching project.
+        // Git must not fall back to an enclosing repository after this checkout is removed.
+        let paths = git(
+            root,
+            &[
+                "rev-parse",
+                "--path-format=absolute",
+                "--show-toplevel",
+                "--git-common-dir",
+            ],
+        )?;
+        root.to_str()
+            .and_then(|root| paths.strip_prefix(root))
+            .and_then(|paths| paths.strip_prefix('\n'))
+            .map(PathBuf::from)
+            .ok_or_else(|| Error::Conflict("Project must be the Git repository root".into()))
     }
 
     /// Claims the project folder for fix `id`. A runner that already owns it keeps going
@@ -274,10 +295,22 @@ impl Workspace {
                 "Project must be the Git repository root".into(),
             ));
         }
-        let common = PathBuf::from(git(
-            &root,
-            &["rev-parse", "--path-format=absolute", "--git-common-dir"],
-        )?);
+        let common = Self::project_common_dir(&root)?;
+        let workspace = Self::claim_leases(root, &common)?;
+        git(&workspace.root,&["rev-parse","--verify","HEAD"]).map_err(|_|Error::Conflict("Repository needs an initial baseline commit before execution; no files were changed".into()))?;
+        Ok(workspace)
+    }
+
+    /// Take the same custody as a supervisor for settling Pause. This does not
+    /// start work, so neither a missing baseline nor a waiting Fix blocks it.
+    pub(super) fn claim_for_pause(root: PathBuf) -> Result<Option<Self>> {
+        let Some(common) = Self::common_dir(&root)? else {
+            return Ok(None);
+        };
+        Self::claim_leases(root, &common).map(Some)
+    }
+
+    fn claim_leases(root: PathBuf, common: &Path) -> Result<Self> {
         let lease = super::process::lock(&common.join("ktask-runner.lock"))?;
         let worker_lock = common.join("ktask-worker.lock");
         // A guardian survives its supervisor long enough to stop/reap workers. Never overlap it.
@@ -291,7 +324,6 @@ impl Workspace {
             worker.sync_all()?;
         }
         drop(worker);
-        git(&root,&["rev-parse","--verify","HEAD"]).map_err(|_|Error::Conflict("Repository needs an initial baseline commit before execution; no files were changed".into()))?;
         Ok(Self {
             root,
             worker_lock,

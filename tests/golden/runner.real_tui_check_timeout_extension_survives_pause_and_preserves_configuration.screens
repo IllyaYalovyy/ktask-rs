@@ -31,7 +31,7 @@
 [Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
 [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
-Pause requested · waiting for worker shutdown and cleanup
+Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ CHECK TIMEOUT EXTENSION PASSED · 120x34 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
@@ -101,5 +101,5 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
 [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
-Pause requested · waiting for worker shutdown and cleanup
+Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

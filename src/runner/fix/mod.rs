@@ -391,7 +391,7 @@ fn pause(fixing: &mut Fixing) -> Result<FixHold> {
     loop {
         if super::supervisor_alive(service)? {
             was_running = true;
-            if let Some(task) = control::pause(service)? {
+            if let Some(task) = control::pause(service, &fixing.paths)? {
                 paused = task.or(paused);
             }
         } else if service.execution_session()?.is_some_and(|session| {
@@ -406,6 +406,7 @@ fn pause(fixing: &mut Fixing) -> Result<FixHold> {
                 Err(error) => return Err(error),
             }
         }
+        control::wait_for_pause(service, &fixing.paths, deadline)?;
         match Workspace::acquire_for_fix(&fixing.root, &hold) {
             Ok(workspace) => {
                 service.settle_orphan()?;

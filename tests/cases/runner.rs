@@ -3334,64 +3334,171 @@ fn observer_completes_queue_when_terminal_run_joins_its_startup() -> Result {
 
 #[test]
 fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
-    for mouse in [false, true] {
+    for (mouse, crash) in [(false, false), (true, false), (false, true), (true, true)] {
         let f = Fixture::new()?;
+        let _observer = crash.then(|| hold_fixture_observer(&f)).transpose()?;
         f.add("Pause while protected storage is counted")?;
         f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
-        // Observe the runner externally so a fast scan need not outlast the
-        // launching CLI's startup handshake before the TUI can request pause.
         let evidence = f.scratch.path().join("state/ktask-dev/evidence");
-        for index in 0..80_000 {
+        for index in 0..128 {
             fs::create_dir_all(evidence.join(format!("held-{index}")))?;
         }
-        // Direct fixture writes bypass admission; invalidate the prior measurement.
-        f.db()?.connection().execute(
-            "UPDATE instance_storage_admission SET generation=generation+1 WHERE id=1",
-            [],
+        let db = f.db()?;
+        // Invalidate the prior measurement after adding the directories. Let the
+        // first real page that counts evidence commit. Simulate a concurrent
+        // cursor update on later pages without holding SQLite's writer lock.
+        db.connection().execute_batch(
+            "UPDATE instance_storage_admission SET generation=generation+1 WHERE id=1;
+             CREATE TRIGGER fixture_hold_allocation_cursor
+             BEFORE UPDATE OF entries_visited ON instance_allocation_scan
+             WHEN OLD.complete=0 AND OLD.evidence_entries>0 AND NEW.entries_visited>OLD.entries_visited
+             BEGIN SELECT RAISE(IGNORE); END;",
         )?;
         let (cols, rows) = if mouse { (120, 42) } else { (105, 32) };
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         terminal.screen("task ready before bounded accounting", |s| {
             s.contains("Pause while protected storage is counted")
         })?;
-        let mut launcher = Running(
+        let mut supervisor = Running(
             f.process()
-                .args(["run", "--queue", "--background"])
+                .args(["run", "--queue"])
                 .stdout(Stdio::null())
                 .spawn()?,
         );
-        support::eventually("allocation scan is active", || {
-            let db = f.db()?;
-            let active:bool=db.connection().query_row("SELECT EXISTS(SELECT 1 FROM instance_allocation_scan WHERE complete=0 AND entries_visited>0)",[],|r|r.get(0))?;
-            Ok(active.then_some(()))
-        })?;
-        // Held, so the scan cannot finish or keep storing progress while it is shown.
-        let held = pause_supervisor_when_db_idle(&f)?;
+        let visited: i64 = support::eventually(
+            "a bounded allocation page counted evidence",
+            || {
+                Ok(db.connection().query_row(
+                "SELECT entries_visited FROM instance_allocation_scan
+                 WHERE id=1 AND complete=0 AND evidence_entries>0 AND NOT EXISTS (SELECT 1 FROM attempts)",
+                [],
+                |r| r.get(0),
+            ).optional()?)
+            },
+        )?;
+        // Keep the supervisor live through the TUI's acknowledgment, then allow
+        // real scan pages again so only the recorded owner Pause ends reconciliation.
+        let held = pause_when_db_idle(&f, supervisor.0.id().try_into()?)?;
         let running = terminal.screen("bounded accounting active", |s| {
             s.contains("Session: Queue · running") && s.contains("p Pause")
         })?;
-        crate::support::record("BOUNDED ACCOUNTING RUNNING", mouse, &running);
-        drop(held);
+        if !crash {
+            crate::support::record("BOUNDED ACCOUNTING RUNNING", mouse, &running);
+        }
         let started = Instant::now();
         if mouse {
             terminal.click("p Pause")?;
         } else {
             terminal.send("p")?;
         }
+        terminal.screen("owner Pause acknowledged during bounded accounting", |s| {
+            s.lines().any(|line| line.trim() == "Pause requested")
+        })?;
+        db.connection()
+            .execute_batch("DROP TRIGGER fixture_hold_allocation_cursor;")?;
+        if crash {
+            // A guardian can hold the worker lease after its supervisor dies.
+            let worker = OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(f.root.join(".git/ktask-worker.lock"))?;
+            worker.try_lock()?;
+            supervisor.0.kill()?;
+            assert!(!supervisor.0.wait()?.success());
+            let waiting = terminal.screen("Pause waits for the remaining worker lease", |s| {
+                s.contains("Pause requested; no later task will start")
+                    && s.contains("[r Run queue]")
+            })?;
+            crate::support::record("CRASHED PAUSE STILL PENDING", mouse, &waiting);
+            drop(worker);
+        }
+        drop(held);
         let paused = terminal.screen("bounded accounting paused", |s| {
-            s.contains("Paused; no later task started") && s.contains("u Readiness") && {
-                s.contains("Session: Queue · paused")
-            }
+            s.contains("Paused; no later task started")
+                && s.contains("u Readiness")
+                && s.contains("Session: Queue · paused")
         })?;
         println!("bounded accounting paused after {:?}", started.elapsed());
-        crate::support::record("BOUNDED ACCOUNTING PAUSED", mouse, &paused);
+        let settled = if crash {
+            "CRASHED PAUSE SETTLED"
+        } else {
+            "BOUNDED ACCOUNTING PAUSED"
+        };
+        crate::support::record(settled, mouse, &paused);
         assert!(started.elapsed() < Duration::from_secs(5));
-        assert_eq!(f.ok(&["show", "1"])?["status"], "ready");
-        assert!(evidence.join("held-79999").is_dir());
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["status"], "ready");
+        assert_eq!(task["attempts"], serde_json::json!([]));
+        let incomplete: bool = db.connection().query_row(
+            "SELECT complete=0 AND entries_visited>=?1 FROM instance_allocation_scan WHERE id=1",
+            [visited],
+            |r| r.get(0),
+        )?;
+        assert!(
+            incomplete,
+            "Pause left the real scan cursor available for a later Run"
+        );
+        assert!(evidence.join("held-127").is_dir());
         terminal.send("q")?;
         terminal.finish()?;
-        launcher.0.wait()?;
+        if !crash {
+            assert!(supervisor.0.wait()?.success());
+        }
         f.supervisor_stopped()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn queue_pause_can_settle_after_the_checkout_loses_its_git_directory() -> Result {
+    for (mouse, nested) in [(false, false), (true, true)] {
+        let f = launch_capacity_fixture()?;
+        let _observer = hold_fixture_observer(&f)?;
+        assert!(f.ok(&["run", "--queue"])?["storage_pause"].is_object());
+        let parent = f.scratch.path().join(".git");
+        let _parent_supervisor = if nested {
+            f.git_in(f.scratch.path(), &["init", "-q"])?;
+            let lease = OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create_new(true)
+                .open(parent.join("ktask-runner.lock"))?;
+            lease.try_lock()?;
+            Some(lease)
+        } else {
+            None
+        };
+        fs::rename(
+            f.root.join(".git"),
+            f.scratch.path().join("saved-project-git"),
+        )?;
+
+        let (cols, rows) = if mouse { (120, 42) } else { (105, 32) };
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+        terminal.screen("the queue can still be paused", |s| {
+            s.contains("Session: Queue · waiting") && s.contains("[p Pause]")
+        })?;
+        if mouse {
+            terminal.click("p Pause")?;
+        } else {
+            terminal.send("p")?;
+        }
+        let screen = terminal.screen("idle queue settled despite missing Git directory", |s| {
+            s.contains("Session: Queue · paused · Paused; no later task started")
+                && s.contains("Current #1 · Pending")
+        })?;
+        crate::support::record("MISSING GIT DIRECTORY PAUSED", mouse, &screen);
+        press(&mut terminal, mouse, "u Readiness", "u")?;
+        let readiness = terminal.screen("readiness identifies the missing checkout", |s| {
+            s.contains("Execution readiness") && s.contains("Registered folder has no Git checkout")
+        })?;
+        crate::support::record("MISSING GIT DIRECTORY READINESS", mouse, &readiness);
+        terminal.send("\x1b")?;
+        assert!(!parent.join("ktask-worker.lock").exists());
+        assert_eq!(f.ok(&["show", "1"])?["attempts"], serde_json::json!([]));
+        terminal.send("q")?;
+        terminal.finish()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -7059,6 +7166,35 @@ fn owner_pause_cancels_observer_second_look() -> Result {
     f.supervisor_stopped()?;
     f.no_scratch()?;
     Ok(())
+}
+
+#[test]
+fn pause_settles_a_released_owner_question_even_after_git_is_removed() -> Result {
+    let f = Fixture::new()?;
+    f.provider("question")?;
+    f.add("Keep the question after losing Git metadata")?;
+    f.ok(&["run", "--queue", "--background"])?;
+    f.state("waiting")?;
+    f.supervisor_stopped()?;
+    fs::rename(f.root.join(".git"), f.scratch.path().join("saved-git"))?;
+
+    f.ok(&["pause"])?;
+    let service = Service::open(f.db()?, &f.root, None)?;
+    let session = service.execution_session()?.unwrap();
+    assert_eq!(session.state, "paused");
+    assert!(session.reason.starts_with("Paused;"), "{}", session.reason);
+    assert!(f.db()?.connection().query_row(
+        "SELECT observer_enabled=0 FROM execution_sessions WHERE project_id=?1",
+        [service.project_id],
+        |row| row.get::<_, bool>(0),
+    )?);
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "waiting");
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    // The original question still accepts its answer after settlement.
+    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "waiting");
+    f.no_scratch()
 }
 
 #[test]
@@ -11920,6 +12056,9 @@ fn actual_runner_streams_checks_validates_checkpoints_and_advances() -> Result {
 #[test]
 fn check_failure_is_real_and_remediation_stays_with_current() -> Result {
     let f = Fixture::new()?;
+    // This test counts the foreground supervisor's turns and scratch cleanup.
+    // Separate stalled-check tests cover the observer's second judgment.
+    let _observer = hold_fixture_observer(&f)?;
     f.ok(&["check-set", "build", "--command", "exit 7"])?;
     f.add("Failure")?;
     f.add("Must not start")?;
