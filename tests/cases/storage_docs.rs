@@ -339,7 +339,7 @@ fn documented_approval_execution_override_and_read_patterns_work_together() -> R
         run(db, "current-task", &mut values)?[0]["status"],
         Value::Text("running".into())
     );
-    db.execute_batch("INSERT INTO project_checks VALUES (1, 1, 'tests', 'make check', '.', 60000, 1);
+    db.execute_batch("INSERT INTO project_checks(id, project_id, name, command, working_directory, timeout_ms, enabled) VALUES (1, 1, 'tests', 'make check', '.', 60000, 1);
         INSERT INTO ai_sessions VALUES (1, 1, 1, 'validation', 'test', 'dev', 'chat-1', 'open', 120, 130);
         INSERT INTO attempt_steps(attempt_id, project_id, task_id, revision, ordinal, role, state,
             project_check_id, command, working_directory, timeout_ms, exit_code, started_at_ms, finished_at_ms, report)

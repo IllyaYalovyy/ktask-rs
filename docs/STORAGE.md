@@ -1313,6 +1313,7 @@ Configured tool commands (tests, Clippy, etc.), distinct from AI review and goal
 | `working_directory` | TEXT | no | Working directory relative to the project root; validated by runner. |
 | `timeout_ms` | INTEGER | no | Positive execution timeout. |
 | `enabled` | INTEGER | no | 0 disabled; 1 enabled. |
+| `quick` | INTEGER | no | Selects the ten-minute quick-check preset when applying defaults. |
 
 - PK `(id)`.
 - FK `(project_id)` → `projects(id)`.
@@ -1461,9 +1462,9 @@ execution sessions. Only recorded owned PR tips may be replaced using an exact l
 | --- | --- | --- | --- |
 | `project_id` | INTEGER | no | Owning project. |
 | `row_version` | INTEGER | no | Optimistic configuration guard. |
-| `mode` | TEXT | no | local, direct, or pr; defaults to local. |
-| `remote` | TEXT | no | Git remote; defaults to origin. |
-| `base_branch` | TEXT | no | Base branch; defaults to main. |
+| `mode` | TEXT | no | Registration uses the shared delivery mode, initially direct. |
+| `remote` | TEXT | no | Remote selected from repository metadata at registration. Empty when unresolved. |
+| `base_branch` | TEXT | no | Delivery branch discovered from repository metadata. Empty when unresolved. |
 | `branch` | TEXT | yes | Project-owned PR branch. |
 | `owned_tip` | TEXT | yes | Last acknowledged owned PR OID, SHA-1 or SHA-256. |
 
@@ -1540,7 +1541,7 @@ Registered checkout. Names and canonical native root paths are independently uni
 | `root_path` | BLOB | no | Canonical native absolute path bytes (not necessarily UTF-8). |
 | `created_at_ms` | INTEGER | no | Creation time. |
 | `check_before_task` | INTEGER | no | 1 (default) runs the project checks on a task's clean starting commit before its first agent turn; a red start enters bounded automatic repair with the original task goal. 0 skips that run. |
-| `agent_network` | INTEGER | no | 1 lets writable agent turns use the network; 0 (default) leaves Codex's sandbox without it. |
+| `agent_network` | INTEGER | no | 1 (default) enables network for writable agent turns. |
 | `initial_continuation` | TEXT | no | Run mode (single or queue) the project started with; applies until it saves its own preferences. |
 | `initial_planner_approval` | TEXT | no | Planner approval (automatic or review_required) the project started with; applies until it saves its own preferences. |
 | `profile_id` | INTEGER | yes | Selected model profile; NULL inherits the user defaults alone. New projects start with `user_defaults.default_profile_id`. A selected profile cannot be deleted. |
@@ -1867,10 +1868,11 @@ The one row of reusable settings a newly registered project starts with; row_ver
 | `row_version` | INTEGER | no | Increments on every save. |
 | `agent_network` | INTEGER | no | Starting `projects.agent_network`. |
 | `check_before_task` | INTEGER | no | Starting `projects.check_before_task`. |
-| `check_timeout_ms` | INTEGER | no | Timeout for a check `init` creates and for checks when defaults are applied. |
+| `check_timeout_ms` | INTEGER | no | Default full-check timeout in milliseconds. The factory value is 3600000. |
 | `continuation` | TEXT | no | Starting run mode: single or queue. |
 | `planner_approval` | TEXT | no | Starting planner approval: automatic or review_required. |
 | `delivery_mode` | TEXT | no | Starting delivery mode: local, direct or pr. |
+| `models_configured` | INTEGER | no | A saved model set explicitly defines or clears each role. Fresh instances use the built-in Claude roles. |
 | `default_profile_id` | INTEGER | yes | Profile a newly registered project selects; NULL means none. That profile cannot be deleted while set. |
 
 - PK `(id)`.

@@ -39,7 +39,7 @@ Runs happen in a background supervisor; quitting this screen does not stop them
 │Mouse: Enabled                                                                │
 │Run mode: Continue queue                                                      │
 │Planner approval: Automatic                                                   │
-│Delivery: local via origin/main                                               │
+│Delivery: local via /                                                         │
 │Dependencies: manual external setup; Current Task and Configuration offer r   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
@@ -55,14 +55,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Queue preference · no queued work · m: run mode in Current
  ╭ Git delivery ──────────────────────────────────────────────────────────────╮
  │Local commits only. Direct pushes verified commits to the base branch. Pull │
-╭│request uses a project branch and updates one PR. Remote and base default   │╮
-││to origin/main.                                                             ││
+╭│request uses a project branch and updates one PR. Registration detects the  │╮
+││remote and base branch from this repository.                                ││
 ││Mode                                                                        ││
 ││< Local >   click / Space to change                                         ││
 ││Git remote                                                                  ││
-││origin                                                                      ││
+││                                                                            ││
 ││Base branch                                                                 ││
-││main                                                                        ││
+││                                                                            ││
 ││Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  ││
 ││                                                                            ││
 ││[Copy] [Apply] [Cancel] [Up] [Down]                                         ││

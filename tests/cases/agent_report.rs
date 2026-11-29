@@ -105,6 +105,7 @@ impl Fixture {
         fs::create_dir_all(fixture.root().join("bin"))?;
         support::write_executable(&fixture.root().join("bin/codex"), AGENT)?;
         fixture.ok(&["check-set", "build", "--command", "test ! -f wrong.txt"])?;
+        fixture.ok(&["delivery", "--mode", "local"])?;
         for role in ["execution", "review", "validation", "remediation"] {
             fixture.ok(&[
                 "model-default",

@@ -54,7 +54,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Goal                            │
 │No attempts yet             ││Proof: Check                          │
-│Run blocked (9) · u Readines│╰──────────────────────────────────────╯
+│Run blocked (7) · u Readines│╰──────────────────────────────────────╯
 │Model codex/worker-v2 / high│╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
 ╰────────────────────────────╯│each cause and a direct action.       │
@@ -77,7 +77,7 @@ command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Goal                            │
 │No attempts yet             ││Proof: Check                          │
-│Run blocked (9) · u Readines│╰──────────────────────────────────────╯
+│Run blocked (7) · u Readines│╰──────────────────────────────────────╯
 │Model codex/worker-v2 / high│╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
 ╰────────────────────────────╯│each cause and a direct action.       │

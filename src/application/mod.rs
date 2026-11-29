@@ -540,7 +540,16 @@ impl Service {
         Ok(())
     }
     /// The canonical working directory selects the project, never the instance data root.
-    pub fn open(mut db: Database, root: &Path, name: Option<&str>) -> Result<Self> {
+    pub fn open(db: Database, root: &Path, name: Option<&str>) -> Result<Self> {
+        Self::open_for_registration(db, root, name, true)
+    }
+
+    pub(crate) fn open_for_registration(
+        mut db: Database,
+        root: &Path,
+        name: Option<&str>,
+        discover_check: bool,
+    ) -> Result<Self> {
         retention::initialize_capacity_admission(&db)?;
         execution::backfill_output_usage(db.connection())?;
         let root = root.canonicalize()?;
@@ -563,7 +572,11 @@ impl Service {
             )?;
             project
         } else {
-            register(&tx, &root, name)?
+            let project = register(&tx, &root, name)?;
+            if discover_check {
+                configuration::discover_checks(&tx, project.0, &root, "check", None)?;
+            }
+            project
         };
         tx.commit()?;
         let service = Self {
@@ -632,12 +645,11 @@ fn register(tx: &Connection, root: &Path, name: Option<&str>) -> Result<(i64, St
     )?;
     let id = tx.last_insert_rowid();
     // Only the mode is inherited; the remote and branch are this project's own.
-    if user.delivery_mode != configuration::DeliveryConfig::default().mode {
-        tx.execute(
-            "INSERT INTO project_delivery(project_id,mode) VALUES (?1,?2)",
-            params![id, user.delivery_mode],
-        )?;
-    }
+    let (remote, base_branch) = crate::runner::setup::delivery_target(root);
+    tx.execute(
+        "INSERT INTO project_delivery(project_id,row_version,mode,remote,base_branch) VALUES (?1,0,?2,?3,?4)",
+        params![id, user.delivery_mode, remote, base_branch],
+    )?;
     Ok((id, name.to_owned()))
 }
 

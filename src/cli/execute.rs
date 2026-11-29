@@ -283,20 +283,13 @@ fn init(
     check_before_task: Option<Switch>,
 ) -> Result<Reply> {
     let root = service.project_root()?;
-    let timeout_ms = match timeout_ms {
-        Some(timeout) => timeout,
-        None => service.user_defaults()?.check_timeout_ms,
-    };
     let check_source = if let Some(command) = check_command {
-        service.set_check(check_name, command, timeout_ms)?;
+        service.configure_check(check_name, command, timeout_ms, None)?;
         Some("given".to_owned())
-    } else if service.checks()?.is_empty()
-        && let Some((command, file)) = crate::runner::setup::detect_check(&root)
-    {
-        service.set_check(check_name, &command, timeout_ms)?;
-        Some(format!("detected from {file}"))
     } else {
-        None
+        service
+            .discover_checks(check_name, timeout_ms)?
+            .map(|file| format!("detected from {file}"))
     };
     if let Some(switch) = agent_network {
         service.set_agent_network(matches!(switch, Switch::On))?;
@@ -390,11 +383,16 @@ fn remaining_setup(
             "none detected; ktask init --check-command CMD".to_owned(),
         ));
     }
-    if delivery.mode != "local" && delivery.version <= 1 {
+    if delivery.mode != "local"
+        && (delivery.base_branch.is_empty()
+            || delivery.remote.is_empty()
+            || crate::runner::workspace::git(root, &["remote", "get-url", "--", &delivery.remote])
+                .is_err())
+    {
         remaining.push((
             "Delivery destination",
             format!(
-                "mode {} uses the default remote {} and branch {}; confirm with ktask delivery --remote R --base B",
+                "mode {} needs a configured destination (remote {:?}, branch {:?}); set it with ktask delivery --remote R --base B",
                 delivery.mode, delivery.remote, delivery.base_branch
             ),
         ));
@@ -476,12 +474,13 @@ fn defaults(
         (false, preview.clone())
     };
     let mut text = format!(
-        "User defaults v{}{}\nAgent network: {}\nBaseline checks: {}\nCheck timeout: {} ms\nRun mode: {}\nPlanner approval: {}\nDelivery mode: {}\n",
+        "User defaults v{}{}\nAgent network: {}\nBaseline checks: {}\nFull-check timeout: {} ms\nQuick-check timeout: {} ms\nRun mode: {}\nPlanner approval: {}\nDelivery mode: {}\n",
         value.version,
         if saved { " (saved)" } else { "" },
         on_off(value.agent_network),
         on_off(value.check_before_task),
         value.check_timeout_ms,
+        app::user_defaults::QUICK_CHECK_TIMEOUT_MS,
         value.continuation.name(),
         value.planner_approval.name(),
         value.delivery_mode
@@ -768,8 +767,14 @@ pub(super) fn command(
             name,
             command,
             timeout_ms,
+            class,
         } => {
-            service.set_check(name, command, *timeout_ms)?;
+            service.configure_check(
+                name,
+                command,
+                *timeout_ms,
+                class.as_deref().map(|c| c == "quick"),
+            )?;
             Ok(Reply {
                 data: json!({"checks":service.checks()?}),
                 text: format!("Check saved: {name}\n"),

@@ -155,6 +155,7 @@ pub struct Check {
     pub name: String,
     pub command: String,
     pub directory: String,
+    pub quick: bool,
     pub timeout_ms: i64,
 }
 /// A finished check whose transcript is still only in the retained output.
@@ -722,19 +723,44 @@ impl Service {
             .optional()?)
     }
     pub fn checks(&self) -> Result<Vec<Check>> {
-        Ok(self.db.connection().prepare("SELECT id, name, command, working_directory, timeout_ms FROM project_checks WHERE project_id = ?1 AND enabled = 1 ORDER BY id")?.query_map([self.project_id], |r| Ok(Check { id: r.get(0)?, name: r.get(1)?, command: r.get(2)?, directory: r.get(3)?, timeout_ms: r.get(4)? }))?.collect::<rusqlite::Result<_>>()?)
+        Ok(self.db.connection().prepare("SELECT id, name, command, working_directory, timeout_ms, quick FROM project_checks WHERE project_id = ?1 AND enabled = 1 ORDER BY id")?.query_map([self.project_id], |r| Ok(Check { id: r.get(0)?, name: r.get(1)?, command: r.get(2)?, directory: r.get(3)?, timeout_ms: r.get(4)?, quick: r.get(5)? }))?.collect::<rusqlite::Result<_>>()?)
     }
     pub fn set_check(&mut self, name: &str, command: &str, timeout_ms: i64) -> Result<()> {
-        require(
-            !name.trim().is_empty() && !command.trim().is_empty() && timeout_ms > 0,
-            "Check needs a name, command and positive timeout",
-        )?;
+        self.configure_check(name, command, Some(timeout_ms), None)
+    }
+
+    pub fn configure_check(
+        &mut self,
+        name: &str,
+        command: &str,
+        timeout_ms: Option<i64>,
+        quick: Option<bool>,
+    ) -> Result<()> {
         let tx = self
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let existing: Option<(bool, i64)> = tx
+            .query_row(
+                "SELECT quick,timeout_ms FROM project_checks WHERE project_id=?1 AND name=?2",
+                params![self.project_id, name],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .optional()?;
+        let quick = quick.or(existing.map(|check| check.0)).unwrap_or(matches!(
+            name,
+            "quick" | "quick-check" | "check-quick" | "lint" | "format"
+        ));
+        let defaults = super::user_defaults::read_user_defaults(&tx)?;
+        let timeout_ms = timeout_ms
+            .or(existing.filter(|c| c.0 == quick).map(|c| c.1))
+            .unwrap_or_else(|| defaults.timeout_for_check(quick));
+        require(
+            !name.trim().is_empty() && !command.trim().is_empty() && timeout_ms > 0,
+            "Check needs a name, command and positive timeout",
+        )?;
         require(!tx.query_row("SELECT EXISTS(SELECT 1 FROM attempts WHERE project_id = ?1 AND state IN ('running','paused','waiting'))", [self.project_id], |r| r.get::<_, bool>(0))?, "Cannot change checks during a live attempt")?;
-        tx.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled) VALUES (?1,?2,?3,'.',?4,1) ON CONFLICT(project_id,name) DO UPDATE SET command=excluded.command, timeout_ms=excluded.timeout_ms, enabled=1", params![self.project_id,name,command,timeout_ms])?;
+        tx.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled,quick) VALUES (?1,?2,?3,'.',?4,1,?5) ON CONFLICT(project_id,name) DO UPDATE SET command=excluded.command, timeout_ms=excluded.timeout_ms, enabled=1, quick=excluded.quick", params![self.project_id,name,command,timeout_ms,quick])?;
         tx.commit()?;
         Ok(())
     }

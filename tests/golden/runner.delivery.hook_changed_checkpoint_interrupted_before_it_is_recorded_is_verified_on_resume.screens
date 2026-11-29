@@ -12,7 +12,7 @@
 │                              │#13 [stdout] Review verdict · complete: Verified result                     │lt.txt containing verified    │
 │                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │                              │
 │                              │#12 [system] review: codex/review · resume session                          │ contains verified            │
-│                              │#11 [system] Check build: test -f result.txt (timeout 600000 ms)            │                              │
+│                              │#11 [system] Check build: test -f result.txt (timeout 3600000 ms)           │                              │
 │                              │#10 [system] Commit hooks changed checkpoint                                │ new tokens                   │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx before it was recorded; differing  │                              │
 │                              │paths: A stamp.txt · rerunning checks, review and validation before         │                              │
@@ -24,7 +24,7 @@
 │                              │#6 [stdout] Review verdict · complete: Verified result                      │d 180 · cache read 120 · cache│
 │                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │30 · 210 new tokens           │
 │                              │#5 [system] review: codex/review · new session                              │                              │
-│                              │#4 [system] Check build: test -f result.txt (timeout 600000 ms)             │                              │
+│                              │#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │                              │
 │                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │                              │
 │                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
 │                              │#2 [system] execution: codex/execution · new session                        │                              │

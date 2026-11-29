@@ -15,7 +15,7 @@
 │140 new tokens + 1 call(s) unreported       ││Worker claim (unverified) · complete: Verified result                   │
 │Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 600000 ms)                     │
+│Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                    │
 ╰────────────────────────────────────────────╯│review (concurrency lens): codex/review · new session                   │
 ╭ Activity · #1 · l: all ────────────────────╮│Review verdict · complete: concurrency has only a polish note           │
 │• Workflow · Review · repair round 0/10     ││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
@@ -50,7 +50,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Budget 0 of 3 used                          ││Worker claim (unverified) · complete: Verified result                   │
 │Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 600000 ms)                     │
+│Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                    │
 ╰────────────────────────────────────────────╯│review (concurrency lens): codex/review · new session                   │
 ╭ Activity · #1 · l: all ────────────────────╮│Review verdict · complete: concurrency has only a polish note           │
 │• Supervisor yielded this attempt for resume││Review criterion verdict #1 · claimed pass: Inspected result.txt        │

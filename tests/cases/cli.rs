@@ -42,11 +42,20 @@ fn complete_android_image_fixture(sdk: &Path, revision: &str) -> Result {
     Ok(())
 }
 
+/// Bound device tools use an offline project to keep their transport isolated.
+fn offline_tool_project(root: &Path) -> Result {
+    use ktask_rs_mk3::{application::Service, storage::Database};
+    let db = Database::open_in(&root.join("state/ktask-dev"))?;
+    Service::open(db, root, None)?.set_agent_network(false)?;
+    Ok(())
+}
+
 #[test]
 fn external_android_image_requires_reviewed_license_hash_on_recheck() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();
     support::empty_repository(root)?;
+    offline_tool_project(root)?;
     add(root, "External Android license")?;
     let component = "system-images;android-36;google_apis;x86_64";
     json(
@@ -162,6 +171,7 @@ fn candidate_sdk_probe_case(managed: bool) -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();
     support::empty_repository(root)?;
+    offline_tool_project(root)?;
     add(root, "SDK needs bound Java")?;
 
     let java = root.join("java-install");
@@ -307,6 +317,7 @@ fn automatic_android_selection_checks_component_and_binary_versions() -> Result 
     let scratch = support::sandbox()?;
     let root = scratch.path();
     support::empty_repository(root)?;
+    offline_tool_project(root)?;
     json(
         root,
         &[
@@ -407,6 +418,7 @@ fn standalone_android_executables_and_mixed_sdk_bindings_resolve() -> Result {
         let scratch = support::sandbox()?;
         let root = scratch.path();
         support::empty_repository(root)?;
+        offline_tool_project(root)?;
         json(
             root,
             &[
@@ -471,6 +483,7 @@ fn standalone_android_executables_and_mixed_sdk_bindings_resolve() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();
     support::empty_repository(root)?;
+    offline_tool_project(root)?;
     json(
         root,
         &[
@@ -568,6 +581,7 @@ fn registered_android_sdk_satisfies_project_dependency_without_installing() -> R
     let scratch = support::sandbox()?;
     let root = scratch.path();
     support::empty_repository(root)?;
+    offline_tool_project(root)?;
     json(
         root,
         &[
@@ -2915,7 +2929,7 @@ fn init_sets_up_new_projects_from_saved_defaults_and_their_own_files() -> Result
     assert_eq!(ready["check_source"], "detected from Makefile");
     assert_eq!(ready["models"]["review"], "codex/gpt-6-astra");
     assert_eq!(ready["models"]["execution"], "codex/gpt-6-sol");
-    assert_eq!(ready["agent_network"], false);
+    assert_eq!(ready["agent_network"], true);
 
     // Nothing to detect: init saves what it can and names the missing check.
     let third = repository("third", &[("README", "notes\n")])?;
@@ -3083,7 +3097,7 @@ fn save_defaults_for_new_projects(projects: &Projects, first: &str) -> Result {
                 "--provider",
                 "claude",
                 "--model",
-                "opus",
+                "custom-opus",
                 "--effort",
                 "high",
                 "--new-projects",
@@ -3093,8 +3107,8 @@ fn save_defaults_for_new_projects(projects: &Projects, first: &str) -> Result {
     }
     let before = projects.ktask(first, &["defaults"], 0)?["data"].clone();
     assert_eq!(before["applied"], false);
-    assert_eq!(before["defaults"]["check_timeout_ms"], 600000);
-    assert_eq!(before["defaults"]["delivery_mode"], "local");
+    assert_eq!(before["defaults"]["check_timeout_ms"], 3600000);
+    assert_eq!(before["defaults"]["delivery_mode"], "direct");
     assert_eq!(before["models"]["review"]["effort"], "high");
     // Every changed model default advanced the version that guards the whole defaults.
     assert_eq!(before["defaults"]["version"], 5);
@@ -3131,7 +3145,7 @@ fn save_defaults_for_new_projects(projects: &Projects, first: &str) -> Result {
             "--provider",
             "claude",
             "--model",
-            "opus",
+            "custom-opus",
             "--effort",
             "medium",
             "--new-projects",
@@ -3169,7 +3183,7 @@ fn save_defaults_for_new_projects(projects: &Projects, first: &str) -> Result {
             "--provider",
             "claude",
             "--model",
-            "opus",
+            "custom-opus",
             "--effort",
             "medium",
             "--new-projects",
@@ -3183,11 +3197,11 @@ fn save_defaults_for_new_projects(projects: &Projects, first: &str) -> Result {
     // Previewing changes nothing in the registered project.
     let rows = saved["preview"].as_array().unwrap();
     let row = |name: &str| rows.iter().find(|r| r["setting"] == name).unwrap();
-    assert_eq!(row("agent network")["current"], "off");
+    assert_eq!(row("agent network")["current"], "on");
     assert_eq!(row("agent network")["default"], "on");
     assert_eq!(row("delivery mode")["default"], "pr");
     let init = projects.ktask(first, &["init", "--check-command", "true"], 0)?;
-    assert_eq!(init["data"]["agent_network"], false);
+    assert_eq!(init["data"]["agent_network"], true);
     Ok(())
 }
 
@@ -3200,7 +3214,7 @@ fn new_projects_start_from_defaults(projects: &Projects) -> Result {
     assert_eq!(init["checks"][0]["command"], "make check");
     assert_eq!(init["delivery"]["mode"], "pr");
     assert_eq!(init["delivery"]["remote"], "origin");
-    assert_eq!(init["models"]["execution"], "claude/opus");
+    assert_eq!(init["models"]["execution"], "claude/custom-opus");
     // What only the project can supply is named, never copied from another project.
     let remaining: Vec<&str> = init["remaining_setup"]
         .as_array()
@@ -3266,5 +3280,106 @@ fn defaults_command_saves_user_defaults_previews_and_applies_them_to_a_project()
     assert_eq!(init["checks"][0]["command"], "true");
     assert_eq!(init["checks"][0]["timeout_ms"], 45000);
     assert_eq!(init["delivery"]["remote"], "origin");
+    Ok(())
+}
+
+#[test]
+fn fresh_instances_register_with_repository_checks_delivery_and_models() -> Result {
+    let sandbox = support::sandbox()?;
+    let home = sandbox.path();
+    std::fs::create_dir(home.join("bin"))?;
+    support::write_executable(&home.join("bin/claude"), "#!/bin/sh\nexit 0\n")?;
+    for (binary, registration) in [(DEV, "init"), (PROD, "add")] {
+        let project = home.join(registration);
+        std::fs::create_dir(&project)?;
+        support::empty_repository(&project)?;
+        std::fs::write(
+            project.join("Makefile"),
+            "check:\n\ttrue\nquick-check:\n\ttrue\n",
+        )?;
+        let git = |args: &[&str]| -> Result {
+            let output = Command::new("git")
+                .current_dir(&project)
+                .args(args)
+                .output()?;
+            assert!(output.status.success(), "{output:?}");
+            Ok(())
+        };
+        git(&["remote", "add", "upstream", "."])?;
+        git(&["update-ref", "refs/remotes/upstream/stable", "HEAD"])?;
+        git(&[
+            "symbolic-ref",
+            "refs/remotes/upstream/HEAD",
+            "refs/remotes/upstream/stable",
+        ])?;
+        git(&["switch", "-qc", "feature"])?;
+        let call = |args: &[&str]| -> Result<Value> {
+            let output = process(binary, home)
+                .env("PATH", format!("{}/bin:/usr/bin:/bin", home.display()))
+                .arg("--json")
+                .arg("--project")
+                .arg(&project)
+                .args(args)
+                .output()?;
+            Ok(json_result(output, 0)?["data"].clone())
+        };
+        if registration == "add" {
+            call(&[
+                "add",
+                "--title",
+                "first",
+                "--goal",
+                "work",
+                "--criterion",
+                "proof",
+            ])?;
+        } else {
+            call(&["init"])?;
+        }
+        let settings = call(&["defaults"])?;
+        assert_eq!(settings["defaults"]["delivery_mode"], "direct");
+        assert_eq!(settings["defaults"]["continuation"], "queue");
+        assert_eq!(settings["defaults"]["agent_network"], true);
+        for (role, model) in [
+            ("planning", "opus"),
+            ("execution", "sonnet"),
+            ("review", "opus"),
+            ("validation", "sonnet"),
+            ("remediation", "fable"),
+        ] {
+            assert_eq!(
+                settings["models"][role],
+                serde_json::json!({"provider":"claude","model":model,"effort":"high"})
+            );
+        }
+        assert_eq!(call(&["delivery"])?["delivery"]["base_branch"], "stable");
+        assert_eq!(call(&["delivery"])?["delivery"]["remote"], "upstream");
+        let checks = call(&["checks"])?;
+        assert_eq!(checks["checks"][0]["command"], "make check");
+        assert_eq!(checks["checks"][0]["timeout_ms"], 3_600_000);
+        assert_eq!(checks["checks"][1]["command"], "make quick-check");
+        assert_eq!(checks["checks"][1]["quick"], true);
+        assert_eq!(checks["checks"][1]["timeout_ms"], 600_000);
+        call(&[
+            "check-set",
+            "version-bump",
+            "--command",
+            "true",
+            "--class",
+            "quick",
+        ])?;
+        assert_eq!(call(&["checks"])?["checks"][2]["timeout_ms"], 600_000);
+        call(&[
+            "check-set",
+            "version-bump",
+            "--command",
+            "true",
+            "--timeout-ms",
+            "75",
+        ])?;
+        call(&["init"])?;
+        assert_eq!(call(&["checks"])?["checks"][2]["timeout_ms"], 75);
+        assert_eq!(call(&["checks"])?["checks"].as_array().unwrap().len(), 3);
+    }
     Ok(())
 }

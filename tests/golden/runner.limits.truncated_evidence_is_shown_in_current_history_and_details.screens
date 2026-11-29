@@ -18,13 +18,13 @@
 │70 new tokens + 1 call(s) unreported        ││Check build: if [ ! -f "$HOME/proof-created" ]; then touch              │
 │Budget 0 of 3 used                          ││"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                │
 │Can run · u Readiness                       ││"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >   │
-│Execution   ✓ succeeded                     ││"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 600000 ms)│
-╰────────────────────────────────────────────╯│Evidence truncated: 2 of 5 files archived, 3 not archived. Not archived │
-╭ Activity · #1 · l: all ────────────────────╮│from proof-3.txt: over artifact_attempt_files (2).                      │
-│• Supervisor yielded this attempt for resume││Diagnosing resource limit breach: codex/remediation · read-only         │
-│• Resource limit: managed scratch exceeded  ││{"judgment":{"action":"escalate","reason":"The use is not something a   │
-│  1048576 bytes or 200000 entries; the…     ││worker repair would change"}}                                           │
-│• Resource limit scratch_bytes: measured    ││                                                                        │
+│Execution   ✓ succeeded                     ││"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000   │
+╰────────────────────────────────────────────╯│ms)                                                                     │
+╭ Activity · #1 · l: all ────────────────────╮│Evidence truncated: 2 of 5 files archived, 3 not archived. Not archived │
+│• Supervisor yielded this attempt for resume││from proof-3.txt: over artifact_attempt_files (2).                      │
+│• Resource limit: managed scratch exceeded  ││Diagnosing resource limit breach: codex/remediation · read-only         │
+│  1048576 bytes or 200000 entries; the…     ││{"judgment":{"action":"escalate","reason":"The use is not something a   │
+│• Resource limit scratch_bytes: measured    ││worker repair would change"}}                                           │
 │  3022848 against 1048576; decision…        ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Evidence truncated: 2 of 5 files          ││                                                                        │
@@ -53,7 +53,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │#9 [system] Check build: if [ ! -f "$HOME/proof-created" ]; then touch      │                    │
 │                    │"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                    │w tokens + 1 call(s)│
 │                    │"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >       │                    │
-│                    │"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 600000 ms)    │2 of 5 files        │
+│                    │"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000 ms)   │2 of 5 files        │
 │                    │#8 [system] Execution started; results require checks, review and validation│es), 3 not archived │
 │                    │#7 [stdout] {"judgment":{"action":"escalate","reason":"The use is not       │                    │
 │                    │something a worker repair would change"}}                                   │                    │
@@ -63,7 +63,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │#4 [system] Check build: if [ ! -f "$HOME/proof-created" ]; then touch      │emediation / none   │
 │                    │"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                    │ctive <t> · waited <t>│
 │                    │"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >       │80 · cache read 120 │
-│                    │"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 600000 ms)    │tput 30 (+1 call(s) │
+│                    │"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000 ms)   │tput 30 (+1 call(s) │
 │                    │Find output                                                                 │w tokens + 1 call(s)│
 │                    │▏                                                                           │                    │
 ╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯

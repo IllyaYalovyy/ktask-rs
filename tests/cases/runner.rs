@@ -8889,7 +8889,7 @@ impl Fixture {
         fs::create_dir(scratch.path().join("bin"))?;
         fs::write(root.join("README.md"), "Initial project\n")?;
         let f = Self { scratch, root };
-        f.git(&["init", "-q"])?;
+        f.git(&["init", "-q", "-b", "master"])?;
         f.git(&["add", "README.md"])?;
         f.git(&[
             "-c",
@@ -8903,6 +8903,7 @@ impl Fixture {
         f.git(&["config", "user.name", "Project Author"])?;
         f.git(&["config", "user.email", "project@example.com"])?;
         f.provider("normal")?;
+        // This fixture exercises local delivery with offline fake providers.
         f.ok(&["check-set", "build", "--command", "test -f result.txt"])?;
         for role in ["execution", "review", "validation", "remediation"] {
             f.ok(&[
@@ -8914,6 +8915,14 @@ impl Fixture {
                 role,
             ])?;
         }
+        f.ok(&["delivery", "--mode", "local", "--base", "main"])?;
+        f.ok(&[
+            "defaults",
+            "--delivery-mode",
+            "local",
+            "--agent-network",
+            "off",
+        ])?;
         f.skip_starting_checks(&f.root)?;
         Ok(f)
     }
@@ -8922,7 +8931,14 @@ impl Fixture {
     fn skip_starting_checks(&self, project: &Path) -> Result {
         let o = self
             .process_in(project)
-            .args(["--json", "init", "--check-before-task", "off"])
+            .args([
+                "--json",
+                "init",
+                "--check-before-task",
+                "off",
+                "--agent-network",
+                "off",
+            ])
             .output()?;
         // init saves the setting first; exit 4 only reports readiness gaps some tests create.
         assert!(
@@ -8938,7 +8954,7 @@ impl Fixture {
         fs::create_dir(&root)?;
         fs::write(root.join("README.md"), "Second project\n")?;
         let git = |args: &[&str]| self.git_in(&root, args).map(drop);
-        git(&["init", "-q"])?;
+        git(&["init", "-q", "-b", "master"])?;
         git(&["add", "README.md"])?;
         git(&[
             "-c",
@@ -17416,6 +17432,7 @@ fn pause_all_waits_for_both_instances_from_an_unregistered_directory() -> Result
         &production,
         &["check-set", "build", "--command", "test -f result.txt"],
     )?;
+    command(PROD, &production, &["delivery", "--mode", "local"])?;
     for role in ["execution", "review", "validation", "remediation"] {
         command(
             PROD,

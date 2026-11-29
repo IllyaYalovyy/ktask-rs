@@ -11,9 +11,9 @@
 │Preferences: saved p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │                    │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Mouse: Enabled      │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Run mode: Continue q│Allocated: 868352 bytes in 4 files/directories · eligible files: 0 ·        │                    │
-│Planner approval: Au│reusable SQLite: 0 · protected: 868352 bytes                                │                    │
-│Delivery: local via │SQLite: 811008 · WAL: 24576 · runner logs: 0 · evidence: 0 · directories: 1 │                    │
+│Run mode: Continue q│Allocated: 872448 bytes in 4 files/directories · eligible files: 0 ·        │                    │
+│Planner approval: Au│reusable SQLite: 0 · protected: 872448 bytes                                │                    │
+│Delivery: direct via│SQLite: 811008 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 1 │                    │
 │Dependencies: manual│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │isite is missing.   │
 │CLI require declares│referenced by reused checks · 0 bytes of open work                          │                    │
 │                    │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -54,9 +54,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │                    │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Mouse: Enabled      │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Run mode: Continue q│Allocated: 868352 bytes in 4 files/directories · eligible files: 0 ·        │                    │
-│Planner approval: Au│reusable SQLite: 0 · protected: 868352 bytes                                │                    │
-│Delivery: local via │SQLite: 811008 · WAL: 24576 · runner logs: 0 · evidence: 0 · directories: 1 │                    │
+│Run mode: Continue q│Allocated: 872448 bytes in 4 files/directories · eligible files: 0 ·        │                    │
+│Planner approval: Au│reusable SQLite: 0 · protected: 872448 bytes                                │                    │
+│Delivery: direct via│SQLite: 811008 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 1 │                    │
 │Dependencies: manual│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │isite is missing.   │
 │CLI require declares│referenced by reused checks · 0 bytes of open work                          │                    │
 │                    │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -97,9 +97,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │                    │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Mouse: Enabled      │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Run mode: Continue q│Allocated: 876544 bytes in 4 files/directories · eligible files: 0 ·        │                    │
-│Planner approval: Au│reusable SQLite: 0 · protected: 876544 bytes                                │                    │
-│Delivery: local via │SQLite: 811008 · WAL: 32768 · runner logs: 0 · evidence: 0 · directories: 1 │                    │
+│Run mode: Continue q│Allocated: 880640 bytes in 4 files/directories · eligible files: 0 ·        │                    │
+│Planner approval: Au│reusable SQLite: 0 · protected: 880640 bytes                                │                    │
+│Delivery: direct via│SQLite: 811008 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 1 │                    │
 │Dependencies: manual│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │isite is missing.   │
 │CLI require declares│referenced by reused checks · 0 bytes of open work                          │                    │
 │                    │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -143,7 +143,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                         │
 │Run mode: Continue queue                                                                               │
 │Planner approval: Automatic                                                                            │
-│Delivery: local via origin/main                                                                        │
+│Delivery: direct via /                                                                                 │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite│
 │is missing. CLI require declares prerequisites before a task starts.                                   │
 │                                                                                                       │
@@ -168,15 +168,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Config      ╭ Storage retention ─────────────────────────────────────────────────────────╮
              │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
 ╭ Config ────│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│Project: pro│Allocated: 884736 bytes in 4 files/directories · eligible files: 0 ·        │             │
-│Storage: SQL│reusable SQLite: 0 · protected: 884736 bytes                                │s · R:       │
-│resource lim│SQLite: 811008 · WAL: 40960 · runner logs: 0 · evidence: 0 · directories: 1 │             │
+│Project: pro│Allocated: 888832 bytes in 4 files/directories · eligible files: 0 ·        │             │
+│Storage: SQL│reusable SQLite: 0 · protected: 888832 bytes                                │s · R:       │
+│resource lim│SQLite: 811008 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 1 │             │
 │Preferences:│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │            │referenced by reused checks · 0 bytes of open work                          │             │
 │Mouse: Enabl│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
 │Run mode: Co│                                                                            │             │
 │Planner appr│Retain completed attempts (days)                                            │             │
-│Delivery: lo│30▏                                                                         │             │
+│Delivery: di│30▏                                                                         │             │
 │Dependencies│Action                                                                      │ prerequisite│
 │is missing. │< Save policy >   click / Space to change                                   │             │
 │            │Maximum allocated bytes                                                     │             │
@@ -201,15 +201,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Config      ╭ Storage retention ─────────────────────────────────────────────────────────╮
              │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
 ╭ Config ────│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│Project: pro│Allocated: 884736 bytes in 4 files/directories · eligible files: 0 ·        │             │
-│Storage: SQL│reusable SQLite: 0 · protected: 884736 bytes                                │s · R:       │
-│resource lim│SQLite: 811008 · WAL: 40960 · runner logs: 0 · evidence: 0 · directories: 1 │             │
+│Project: pro│Allocated: 888832 bytes in 4 files/directories · eligible files: 0 ·        │             │
+│Storage: SQL│reusable SQLite: 0 · protected: 888832 bytes                                │s · R:       │
+│resource lim│SQLite: 811008 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 1 │             │
 │Preferences:│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │            │referenced by reused checks · 0 bytes of open work                          │             │
 │Mouse: Enabl│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
 │Run mode: Co│                                                                            │             │
 │Planner appr│Retain completed attempts (days)                                            │             │
-│Delivery: lo│30                                                                          │             │
+│Delivery: di│30                                                                          │             │
 │Dependencies│Action                                                                      │ prerequisite│
 │is missing. │< Save policy >   click / Space to change                                   │             │
 │            │Maximum allocated bytes                                                     │             │
@@ -233,16 +233,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Queue prefer╭ Storage retention ─────────────────────────────────────────────────────────╮
  Config      │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
              │Artifacts: 0 logical bytes · 0 distinct bytes                               │
-╭ Config ────│Allocated: 5079040 bytes in 5 files/directories · eligible files: 0 ·       │─────────────╮
-│Project: pro│reusable SQLite: 0 · protected: 5079040 bytes · WORK PAUSED AT CAPACITY     │             │
+╭ Config ────│Allocated: 5083136 bytes in 5 files/directories · eligible files: 0 ·       │─────────────╮
+│Project: pro│reusable SQLite: 0 · protected: 5083136 bytes · WORK PAUSED AT CAPACITY     │             │
 │Storage: SQL│RESERVE                                                                     │s · R:       │
-│resource lim│SQLite: 811008 · WAL: 40960 · runner logs: 4194304 · evidence: 0 ·          │             │
+│resource lim│SQLite: 811008 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
 │Preferences:│directories: 1                                                              │             │
 │            │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │Mouse: Enabl│referenced by reused checks · 0 bytes of open work                          │             │
 │Run mode: Co│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
 │Planner appr│                                                                            │             │
-│Delivery: lo│Retain completed attempts (days)                                            │             │
+│Delivery: di│Retain completed attempts (days)                                            │             │
 │Dependencies│30▏                                                                         │ prerequisite│
 │is missing. │Action                                                                      │             │
 │            │< Save policy >   click / Space to change                                   │             │

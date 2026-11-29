@@ -15,7 +15,7 @@
 │70 new tokens + 1 call(s) unreported        ││Worker claim (unverified) · complete: Verified result                   │
 │Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✓ succeeded                     ││Check build: test "$(cat result.txt)" = verified (timeout 600000 ms)    │
+│Checks      ✓ succeeded                     ││Check build: test "$(cat result.txt)" = verified (timeout 3600000 ms)   │
 ╰────────────────────────────────────────────╯│review: codex/review · new session                                      │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• Workflow · Review · repair round 0/10     ││                                                                        │

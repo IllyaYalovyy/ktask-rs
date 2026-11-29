@@ -57,6 +57,7 @@ fn cli_provision_plan_consent_and_policy_have_json_contracts() -> Result {
         ktask_rs_mk3::application::provision::ANDROID_SDK_LICENSE_SHA1,
     )?;
     let mut service = Service::open(Database::open(&paths)?, &project, None)?;
+    service.set_agent_network(false)?;
     let id = service.register_tool(
         &paths,
         &Registration {
@@ -163,6 +164,7 @@ fn published_sdk_rechecks_original_dependency_without_starting_a_new_session() -
         executable: BIN.into(),
     };
     let mut service = Service::open(Database::open(&paths)?, &project, None)?;
+    service.set_agent_network(false)?;
     service.create(
         &[Definition {
             title: "Android dependency".into(),
@@ -269,6 +271,7 @@ fn stopped_and_rerun_session_cannot_continue_stale_android_install() -> Result {
             executable: BIN.into(),
         };
         let mut service = Service::open(Database::open(&paths)?, &project, None)?;
+        service.set_agent_network(false)?;
         let isolated_sdk = root.join("isolated-source-sdk");
         fs::create_dir_all(isolated_sdk.join("cmdline-tools/latest/bin"))?;
         support::write_executable(
@@ -377,6 +380,7 @@ fn real_tools_plan_is_visible_from_config_by_keyboard_and_mouse() -> Result {
             ktask_rs_mk3::application::provision::ANDROID_SDK_LICENSE_SHA1,
         )?;
         let mut service = Service::open(Database::open(&paths)?, &project, None)?;
+        service.set_agent_network(false)?;
         let id = service.register_tool(
             &paths,
             &Registration {
@@ -654,6 +658,7 @@ chmod +x "$ANDROID_HOME/platform-tools/adb" "$ANDROID_HOME/emulator/emulator"
 truncate -s 131072 "$ANDROID_HOME/system-images/android-36/google_apis/x86_64/system.img"
 "#)?;
     let mut service = Service::open(Database::open(&paths)?, &project, None)?;
+    service.set_agent_network(false)?;
     let source_id = service.register_tool(
         &paths,
         &Registration {

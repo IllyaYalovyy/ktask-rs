@@ -8,8 +8,8 @@
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
 │Needs approval · AI                         ││Goal: Preserve read position                        │
 │No attempts yet                             ││Proof: The last row remains visible                 │
-│Run blocked (7) · u Readiness               │╰────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────╮
+│Run blocked (4) · u Readiness               │╰────────────────────────────────────────────────────╯
+│Model claude/sonnet / high                  │╭ Log · following ───────────────────────────────────╮
 │Budget 0 of 3 used                          ││Needs approval. Review the task, then Approve or    │
 │                                            ││Reject.                                             │
 ╰────────────────────────────────────────────╯│                                                    │
@@ -33,7 +33,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Queue · 1 shown / 1 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #3   Needs approval Draft from MCP          unconfigured││Draft from MCP                        │
+│› #3   Needs approval Draft from MCP    claude/sonnet high││Draft from MCP                        │
 │                                                          ││#3 · Needs approval · AI              │
 │                                                          ││                                      │
 │                                                          ││Goal: Preserve read position          │
@@ -43,9 +43,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││Attempts: 0 · none yet                │
 │                                                          ││                                      │
 │                                                          ││Models:                               │
-│                                                          ││Execution: unconfigured / none        │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
+│                                                          ││Execution: claude/sonnet / high       │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
 [Copy] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject] [c Models] [D Mark done]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -62,8 +62,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
 │Pending · AI                                ││Goal: Preserve read position                        │
 │No attempts yet                             ││Proof: The last row remains visible                 │
-│Run blocked (5) · u Readiness               │╰────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────╮
+│Run blocked (2) · u Readiness               │╰────────────────────────────────────────────────────╯
+│Model claude/sonnet / high                  │╭ Log · following ───────────────────────────────────╮
 │Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause    │
 │                                            ││and a direct action. Refresh after setup; Run       │
 ╰────────────────────────────────────────────╯│retries from Current.                               │

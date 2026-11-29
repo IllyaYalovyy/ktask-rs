@@ -145,9 +145,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Set up this project first: u Readiness lists what is missing.                                               │
 │                                                                                                            │
 │                                                                                                            │
-│                                                                                                            │
 │               ╭ Edit project check ────────────────────────────────────────────────────────╮               │
-│               │Save validates all fields together. Cancel changes nothing.                 │               │
+│               │Leave the timeout blank to use the selected class default.                  │               │
 │               │Checks cannot change during running, paused or waiting attempts.            │               │
 │               │Command suggested from Makefile; change it if your project checks           │               │
 │               │differently.                                                                │               │
@@ -158,15 +157,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               │Working directory (relative)                                                │               │
 │               │.                                                                           │               │
 │               │Timeout (ms)                                                                │               │
-│               │600000                                                                      │               │
+│               │                                                                            │               │
 │               │State                                                                       │               │
 │               │< Enabled >   click / Space to change                                       │               │
+│               │Check class                                                                 │               │
+│               │< Full >   click / Space to change                                          │               │
 │               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 │               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
-│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -464,7 +464,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local via origin/main                                                                             │
+│Delivery: local via origin/master                                                                           │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
 │missing. CLI require declares prerequisites before a task starts.                                           │
 │                                                                                                            │
@@ -554,7 +554,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local via origin/main                                                                             │
+│Delivery: local via origin/master                                                                           │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
 │missing. CLI require declares prerequisites before a task starts.                                           │
 │                                                                                                            │

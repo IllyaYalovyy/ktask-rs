@@ -17,7 +17,7 @@
 │70 new tokens + 1 call(s) unreported        ││Check build: test -f result.txt || exit 1; [ -f "$HOME/check-failed-once" ] && exit 0;      │
 │Budget 0 of 3 used                          ││touch "$HOME/check-failed-once"; /usr/bin/printf "test demo::adds ... FAILED\nthread        │
 │Execution   ✓ succeeded                     ││'demo::adds' (7) panicked at src/demo.rs:3:5:\nexpected 2, got 3\n"; exit 101 (timeout      │
-│Checks      ✗ failed                        ││600000 ms)                                                                                  │
+│Checks      ✗ failed                        ││3600000 ms)                                                                                 │
 │Repair      … running                       ││test demo::adds ... FAILED                                                                  │
 ╰────────────────────────────────────────────╯│thread 'demo::adds' (7) panicked at src/demo.rs:3:5:                                        │
 ╭ Activity · #1 · l: all ────────────────────╮│expected 2, got 3                                                                           │

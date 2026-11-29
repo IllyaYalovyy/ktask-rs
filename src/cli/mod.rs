@@ -500,7 +500,12 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         if let Command::Import { file, .. } = command {
             application::transfer::import(file)?;
         }
-        Service::open(Database::open(&paths)?, &root, cli.project_name.as_deref())?
+        Service::open_for_registration(
+            Database::open(&paths)?,
+            &root,
+            cli.project_name.as_deref(),
+            !matches!(command, Command::Init { .. } | Command::CheckSet { .. }),
+        )?
     } else {
         let db = Database::open_existing(&paths)?.ok_or_else(|| {
             Failure::missing("No project database; use add to create the first task")

@@ -123,6 +123,7 @@ impl Fixture {
         fs::create_dir_all(fixture.root().join("bin"))?;
         support::write_executable(&fixture.root().join("bin/codex"), AGENT)?;
         fixture.ok(&["check-set", "build", "--command", check])?;
+        fixture.ok(&["delivery", "--mode", "local"])?;
         // The planning model completes the setup that init reports on.
         for role in [
             "planning",

@@ -44,7 +44,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╰──────────│BLOCK · review model: No model selected → m Models                          │          │
 ╭ Activity │BLOCK · validation model: No model selected → m Models                      │          │
 │• Prerequi│BLOCK · remediation model: No model selected → m Models                     │          │
-│  executab│OK · Writable workers (execution and repair) · Agent network Off · provider │          │
+│  executab│OK · Writable workers (execution and repair) · Agent network On · provider  │          │
 │• executab│unset                                                                       │          │
 │  /tmp/kta│OK · Read-only sandbox                                                      │          │
 │• #111 cre│BLOCK · Git commit identity: Git user.name and user.email must be           │          │
@@ -72,7 +72,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │

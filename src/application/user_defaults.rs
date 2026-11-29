@@ -15,7 +15,8 @@ use rusqlite::Connection;
 use serde::Serialize;
 use std::path::Path;
 
-pub const DEFAULT_CHECK_TIMEOUT_MS: i64 = 600_000;
+pub const DEFAULT_CHECK_TIMEOUT_MS: i64 = 3_600_000;
+pub const QUICK_CHECK_TIMEOUT_MS: i64 = 600_000;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct UserDefaults {
@@ -34,13 +35,23 @@ impl Default for UserDefaults {
     fn default() -> Self {
         Self {
             version: 0,
-            agent_network: false,
+            agent_network: true,
             check_before_task: true,
             check_timeout_ms: DEFAULT_CHECK_TIMEOUT_MS,
             continuation: Continuation::default(),
             planner_approval: PlannerApproval::default(),
-            delivery_mode: DeliveryConfig::default().mode,
+            delivery_mode: "direct".into(),
             default_profile: None,
+        }
+    }
+}
+
+impl UserDefaults {
+    pub fn timeout_for_check(&self, quick: bool) -> i64 {
+        if quick {
+            QUICK_CHECK_TIMEOUT_MS
+        } else {
+            self.check_timeout_ms
         }
     }
 }
@@ -280,10 +291,12 @@ impl Service {
             "UPDATE projects SET agent_network=?2,check_before_task=?3 WHERE id=?1",
             params![project, user.agent_network, user.check_before_task],
         )?;
-        tx.execute(
-            "UPDATE project_checks SET timeout_ms=?2 WHERE project_id=?1",
-            params![project, user.check_timeout_ms],
-        )?;
+        for check in configuration::checks(&tx, project)? {
+            tx.execute(
+                "UPDATE project_checks SET timeout_ms=?2 WHERE id=?1",
+                params![check.id, user.timeout_for_check(check.quick)],
+            )?;
+        }
         // The project inherits what a new project would: the default profile, and for each
         // role the user's value. A role with no such value keeps its current model, pinned
         // as the project's own when it came from a layer that is about to change.
@@ -366,26 +379,30 @@ fn preview_rows(
             .map_or_else(|| current.clone(), |model| model_text(Some(model)));
         rows.push(row(&format!("{} model", own.role), current, default));
     }
-    let mut timeouts: Vec<i64> = configuration::checks(db, project)?
-        .iter()
-        .map(|c| c.timeout_ms)
-        .collect();
-    timeouts.sort_unstable();
-    timeouts.dedup();
-    let current_timeout = if timeouts.is_empty() {
-        "no checks".to_owned()
-    } else {
-        timeouts
+    let checks = configuration::checks(db, project)?;
+    let describe = |defaults: bool| {
+        if checks.is_empty() {
+            return "no checks".to_owned();
+        }
+        checks
             .iter()
-            .map(|ms| format!("{ms} ms"))
+            .map(|check| {
+                let ms = if defaults {
+                    user.timeout_for_check(check.quick)
+                } else {
+                    check.timeout_ms
+                };
+                if checks.len() == 1 {
+                    format!("{ms} ms")
+                } else {
+                    format!("{} {ms} ms", check.name)
+                }
+            })
             .collect::<Vec<_>>()
             .join(", ")
     };
-    let default_timeout = if timeouts.iter().all(|ms| *ms == user.check_timeout_ms) {
-        current_timeout.clone()
-    } else {
-        format!("{} ms", user.check_timeout_ms)
-    };
+    let current_timeout = describe(false);
+    let default_timeout = describe(true);
     let (network, baseline): (bool, bool) = db.query_row(
         "SELECT agent_network,check_before_task FROM projects WHERE id=?1",
         [project],

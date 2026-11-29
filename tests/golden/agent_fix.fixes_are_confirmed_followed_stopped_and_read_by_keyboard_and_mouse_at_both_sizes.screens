@@ -242,8 +242,8 @@ Agent fix #2 started · closing keeps it running
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
 │CHANGED (files, settings, where work went)                          │
-│- setting check build: test -f no-such-file (timeout 600000 ms) ->  │
-│test -f README.md (timeout 600000 ms)                               │
+│- setting check build: test -f no-such-file (timeout 3600000 ms) -> │
+│test -f README.md (timeout 3600000 ms)                              │
 │                                                                    │
 │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close│
 │                                                                    │
@@ -257,8 +257,8 @@ Agent fix #2 started · closing keeps it running
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
 │CHANGED (files, settings, where work went)                          │
-│- setting check build: test -f no-such-file (timeout 600000 ms) ->  │
-│test -f README.md (timeout 600000 ms)                               │
+│- setting check build: test -f no-such-file (timeout 3600000 ms) -> │
+│test -f README.md (timeout 3600000 ms)                              │
 │                                                                    │
 │WHAT REMAINS                                                        │
 │- left for the owner: Continue the queue — the runner stays paused; │
@@ -280,8 +280,8 @@ Agent fix #2 started · closing keeps it running
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
 │CHANGED (files, settings, where work went)                          │
-│- setting check build: test -f no-such-file (timeout 600000 ms) ->  │
-│test -f README.md (timeout 600000 ms)                               │
+│- setting check build: test -f no-such-file (timeout 3600000 ms) -> │
+│test -f README.md (timeout 3600000 ms)                              │
 │                                                                    │
 │WHAT REMAINS                                                        │
 │- left for the owner: Continue the queue — the runner stays paused; │
@@ -566,7 +566,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
 │CHANGED (files, settings, where work went)                          │
-│- setting check build: test -f no-such-file (timeout 600000 ms) ->  │
+│- setting check build: test -f no-such-file (timeout 3600000 ms) -> │
 │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close│
 │                                                                    │
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
@@ -586,8 +586,8 @@ Agent fix #2 started · closing keeps it running
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
 │CHANGED (files, settings, where work went)                          │
-│- setting check build: test -f no-such-file (timeout 600000 ms) ->  │
-│test -f README.md (timeout 600000 ms)                               │
+│- setting check build: test -f no-such-file (timeout 3600000 ms) -> │
+│test -f README.md (timeout 3600000 ms)                              │
 │                                                                    │
 │WHAT REMAINS                                                        │
 │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close│
@@ -609,8 +609,8 @@ Agent fix #2 started · closing keeps it running
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
 │CHANGED (files, settings, where work went)                          │
-│- setting check build: test -f no-such-file (timeout 600000 ms) ->  │
-│test -f README.md (timeout 600000 ms)                               │
+│- setting check build: test -f no-such-file (timeout 3600000 ms) -> │
+│test -f README.md (timeout 3600000 ms)                              │
 │                                                                    │
 │WHAT REMAINS                                                        │
 │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close│
@@ -900,8 +900,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 600000 ms) -> test -f  │                    │
-│• #1 created: Repair│README.md (timeout 600000 ms)                                               │                    │
+╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+│• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
 │                    │- left for the owner: Continue the queue — the runner stays paused; ktask   │                    │
@@ -937,8 +937,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 600000 ms) -> test -f  │                    │
-│• #1 created: Repair│README.md (timeout 600000 ms)                                               │                    │
+╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+│• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
 │                    │- left for the owner: Continue the queue — the runner stays paused; ktask   │                    │
@@ -974,8 +974,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 600000 ms) -> test -f  │                    │
-│• #1 created: Repair│README.md (timeout 600000 ms)                                               │                    │
+╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+│• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
 │                    │- left for the owner: Continue the queue — the runner stays paused; ktask   │                    │
@@ -1011,8 +1011,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 600000 ms) -> test -f  │                    │
-│• #1 created: Repair│README.md (timeout 600000 ms)                                               │                    │
+╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+│• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
 │                    │- left for the owner: Continue the queue — the runner stays paused; ktask   │                    │
@@ -1048,8 +1048,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 600000 ms) -> test -f  │                    │
-│• #1 created: Repair│README.md (timeout 600000 ms)                                               │                    │
+╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+│• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
 │                    │- left for the owner: Continue the queue — the runner stays paused; ktask   │                    │
@@ -1085,8 +1085,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 600000 ms) -> test -f  │                    │
-│• #1 created: Repair│README.md (timeout 600000 ms)                                               │                    │
+╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+│• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
 │                    │- left for the owner: Continue the queue — the runner stays paused; ktask   │                    │
@@ -1344,8 +1344,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 600000 ms) -> test -f  │                    │
-│• agent fix #2: ktas│README.md (timeout 600000 ms)                                               │                    │
+╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+│• agent fix #2: ktas│README.md (timeout 3600000 ms)                                              │                    │
 │  --command 'test -f│                                                                            │                    │
 │• #1 created: Repair│WHAT REMAINS                                                                │                    │
 │                    │- left for the owner: Continue the queue — the runner stays paused; ktask   │                    │

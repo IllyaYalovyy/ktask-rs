@@ -8,8 +8,8 @@
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Goal                            │
 │No attempts yet             ││Proof: Check                          │
-│Run blocked (9) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
+│Run blocked (6) · u Readines│╰──────────────────────────────────────╯
+│Model claude/sonnet / high  │╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
 ╰────────────────────────────╯│each cause and a direct action.       │
 ╭ Activity · #1 · l: all ────╮│Refresh after setup; Run retries from │

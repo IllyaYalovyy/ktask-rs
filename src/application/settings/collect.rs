@@ -64,6 +64,7 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
         checks: configuration::checks(db, id)?
             .into_iter()
             .map(|check| Check {
+                quick: Some(check.quick),
                 name: check.name,
                 command: check.command,
                 directory: check.directory,

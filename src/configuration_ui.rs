@@ -23,6 +23,7 @@ const CHECK_TO_OPEN: &str = "Check to open";
 const NAME: &str = "Name";
 const COMMAND: &str = "Command";
 const DIRECTORY: &str = "Working directory (relative)";
+const CHECK_CLASS: &str = "Check class";
 const TIMEOUT: &str = "Timeout (ms)";
 const STATE: &str = "State";
 const MODE: &str = "Mode";
@@ -328,7 +329,7 @@ impl StoredWorkspace {
                 Dialog::new(
                     DialogKind::Delivery(delivery.clone()),
                     "Git delivery",
-                    "Local commits only. Direct pushes verified commits to the base branch. Pull request uses a project branch and updates one PR. Remote and base default to origin/main.",
+                    "Local commits only. Direct pushes verified commits to the base branch. Pull request uses a project branch and updates one PR. Registration detects the remote and base branch from this repository.",
                     vec![
                         Field::choice(
                             MODE,
@@ -735,6 +736,7 @@ impl StoredWorkspace {
                 let value = if selected == 0 {
                     ProjectCheck {
                         id: None,
+                        quick: false,
                         name: detected.as_ref().map_or("", |_| "check").into(),
                         command: detected.as_ref().map_or_else(String::new, |d| d.0.clone()),
                         directory: ".".into(),
@@ -752,11 +754,23 @@ impl StoredWorkspace {
                     Field::text(NAME, &value.name),
                     Field::text(COMMAND, &value.command),
                     Field::text(DIRECTORY, &value.directory),
-                    Field::text(TIMEOUT, &value.timeout_ms.to_string()),
+                    Field::text(
+                        TIMEOUT,
+                        &if value.id.is_some() {
+                            value.timeout_ms.to_string()
+                        } else {
+                            String::new()
+                        },
+                    ),
                     Field::choice(
                         STATE,
                         &["Enabled", "Disabled"],
                         if value.enabled { "Enabled" } else { "Disabled" },
+                    ),
+                    Field::choice(
+                        CHECK_CLASS,
+                        &["Full", "Quick"],
+                        if value.quick { "Quick" } else { "Full" },
                     ),
                 ];
                 *dialog = Dialog::new(
@@ -766,7 +780,7 @@ impl StoredWorkspace {
                     },
                     "Edit project check",
                     &format!(
-                        "Save validates all fields together. Cancel changes nothing.\nChecks cannot change during running, paused or waiting attempts.{}",
+                        "Leave the timeout blank to use the selected class default.\nChecks cannot change during running, paused or waiting attempts.{}",
                         detected.map_or(String::new(), |(_, file)| format!(
                             "\nCommand suggested from {file}; change it if your project checks differently."
                         ))
@@ -778,13 +792,21 @@ impl StoredWorkspace {
             DialogKind::ProjectCheck { expected, id } => {
                 let value = ProjectCheck {
                     id: *id,
+                    quick: dialog.get(CHECK_CLASS) == "Quick",
                     name: dialog.get(NAME).into(),
                     command: dialog.get(COMMAND).into(),
                     directory: dialog.get(DIRECTORY).into(),
-                    timeout_ms: dialog
-                        .get(TIMEOUT)
-                        .parse()
-                        .map_err(|_| "Timeout must be a positive integer")?,
+                    timeout_ms: if dialog.get(TIMEOUT).is_empty() {
+                        self.service
+                            .user_defaults()
+                            .map_err(|e| e.to_string())?
+                            .timeout_for_check(dialog.get(CHECK_CLASS) == "Quick")
+                    } else {
+                        dialog
+                            .get(TIMEOUT)
+                            .parse()
+                            .map_err(|_| "Timeout must be a positive integer")?
+                    },
                     enabled: dialog.get(STATE) == "Enabled",
                 };
                 self.service

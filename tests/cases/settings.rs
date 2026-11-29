@@ -122,6 +122,7 @@ fn configured_source() -> Result<Computer> {
     service.save_check(
         &service.project_checks()?,
         &ProjectCheck {
+            quick: false,
             id: None,
             name: "lint".into(),
             command: format!("/opt/lint/run --root={folder} -I{folder}/include"),
@@ -190,7 +191,9 @@ fn configured_source() -> Result<Computer> {
     )?;
     drop(service);
     source.ok(&["lens", "defaults", "--set", "style"])?;
-    source.ok(&["delivery", "--remote", "upstream", "--base", "trunk"])?;
+    source.ok(&[
+        "delivery", "--mode", "local", "--remote", "upstream", "--base", "trunk",
+    ])?;
     source.ok(&["retention", "7", "--max-files", "200000"])?;
     source.ok(&["init", "--agent-network", "on", "--check-before-task", "on"])?;
     source.ok(&["cache", "limits", "--keep-generations", "5"])?;
@@ -707,7 +710,7 @@ fn unreadable_files_and_folders_are_refused_and_nothing_is_applied_in_part() -> 
     let valid = partial(
         &computer,
         "valid.json",
-        r#""project":{"agent_network":true}"#,
+        r#""project":{"agent_network":false}"#,
     )?;
     let plain = computer.fixture.scratch.path().join("plain");
     fs::create_dir(&plain)?;
@@ -764,12 +767,12 @@ fn unreadable_files_and_folders_are_refused_and_nothing_is_applied_in_part() -> 
     let file = partial(
         &computer,
         "files.json",
-        r#""project":{"agent_network":false,"preferences":{"mouse":false}},"shared":{"build_cache":{"grace_secs":1}}"#,
+        r#""project":{"agent_network":true,"preferences":{"mouse":false}},"shared":{"build_cache":{"grace_secs":1}}"#,
     )?;
     let (code, error) = computer.refused(&["settings-import", &file])?;
     assert_eq!(code, 1, "{error}");
     assert!(!preferences.exists());
-    assert!(computer.service()?.agent_network()?);
+    assert!(!computer.service()?.agent_network()?);
 
     // Only the owner enables provisioning.
     let provisioning = partial(
@@ -793,6 +796,7 @@ fn unreadable_files_and_folders_are_refused_and_nothing_is_applied_in_part() -> 
 fn a_preview_names_what_is_missing_here_and_changes_nothing() -> Result {
     let computer = Computer::new("erin", "app", None)?;
     computer.ok(&["check-set", "build", "--command", "true"])?;
+    let models = computer.ok(&["profile", "effective"])?;
     let before = computer.fixture.db()?.connection().query_row(
         "SELECT command FROM project_checks",
         [],
@@ -814,8 +818,6 @@ fn a_preview_names_what_is_missing_here_and_changes_nothing() -> Result {
         "Preview, nothing applied yet: 1 to add, 2 to change, 0 left as they are".to_owned(),
         format!("Folder: {}", computer.folder()),
         format!("- check build: {}/x", computer.folder()),
-        "Claude Code CLI (claude) is not on PATH, so these models cannot run: review claude/opus"
-            .to_owned(),
         "program no-such-program of check build was not found".to_owned(),
         "tool android-sdk 36 is not bound to this project".to_owned(),
         "- add model review".to_owned(),
@@ -824,6 +826,13 @@ fn a_preview_names_what_is_missing_here_and_changes_nothing() -> Result {
     ] {
         assert!(text.contains(&expected), "{expected}\n{text}");
     }
+    assert!(
+        text.lines().any(
+            |line| line.contains("Claude Code CLI (claude) is not on PATH")
+                && line.contains("review claude/opus")
+        ),
+        "{text}"
+    );
     let after = computer.fixture.db()?.connection().query_row(
         "SELECT command FROM project_checks",
         [],
@@ -831,14 +840,7 @@ fn a_preview_names_what_is_missing_here_and_changes_nothing() -> Result {
     )?;
     assert_eq!(after, before);
     assert!(!computer.paths().config.join("project-1.json").exists());
-    assert_eq!(
-        computer
-            .ok(&["profile", "effective"])?
-            .to_string()
-            .matches("opus")
-            .count(),
-        0
-    );
+    assert_eq!(computer.ok(&["profile", "effective"])?, models);
     Ok(())
 }
 
@@ -935,15 +937,15 @@ fn an_import_applies_only_what_its_preview_showed() -> Result {
     let data = fs::read(partial(
         &computer,
         "switch.json",
-        r#""project":{"agent_network":true,"preferences":{"mouse":false}}"#,
+        r#""project":{"agent_network":false,"preferences":{"mouse":false}}"#,
     )?)?;
     let paths = computer.paths();
     let mut service = computer.service()?;
     let previewed = service.preview_settings(&paths, &data)?;
     assert!(!previewed.applied && previewed.changes_anything());
-    assert!(!service.agent_network()?);
+    assert!(service.agent_network()?);
     // The setting changed elsewhere since the preview.
-    computer.service()?.set_agent_network(true)?;
+    computer.service()?.set_agent_network(false)?;
     let error = service
         .import_settings(&paths, &data, &previewed)
         .unwrap_err()
@@ -994,6 +996,7 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
                 "3000",
             ])?;
             let scratch = computer.fixture.scratch.path();
+            support::write_executable(&scratch.join("bin/claude"), "#!/bin/sh\nexit 0\n")?;
             let mut t = Terminal::open_project(BIN, scratch, &computer.clone, columns, rows)?;
             t.screen("startup", |s| s.contains("No current task"))?;
             press(&mut t, mouse, "4", "4 Config")?;

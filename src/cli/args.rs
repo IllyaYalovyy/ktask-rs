@@ -491,10 +491,10 @@ pub enum Command {
         /// Local commits only, direct push to the base branch, or one project pull request.
         #[arg(long, value_parser=["local", "direct", "pr"])]
         mode: Option<String>,
-        /// Configured Git remote name (default: origin).
+        /// Git remote name, detected per repository at registration.
         #[arg(long)]
         remote: Option<String>,
-        /// Target branch (default: main).
+        /// Target branch, detected per repository at registration.
         #[arg(long)]
         base: Option<String>,
         /// Reject a stale configuration edit.
@@ -519,7 +519,7 @@ pub enum Command {
         /// Name of the check that --check-command sets.
         #[arg(long, default_value = "check", value_parser=nonempty)]
         check_name: String,
-        /// Time allowed for one run of the check (default: the user default, 600000).
+        /// Time allowed for one run. Full checks default to 60 minutes, quick checks to 10.
         #[arg(long, value_parser=positive)]
         check_timeout_ms: Option<i64>,
         /// Let agents that change the project use the network, for example to install
@@ -761,9 +761,12 @@ pub enum Command {
         /// Shell command; exit status 0 means passed.
         #[arg(long, value_parser=nonempty)]
         command: String,
+        /// Choose the timeout preset for this check. An explicit timeout overrides it.
+        #[arg(long, value_parser=["full", "quick"])]
+        class: Option<String>,
         /// Time allowed for one run of the check.
-        #[arg(long, default_value_t=600000, value_parser=positive)]
-        timeout_ms: i64,
+        #[arg(long, value_parser=positive)]
+        timeout_ms: Option<i64>,
     },
     /// List enabled project checks.
     Checks,

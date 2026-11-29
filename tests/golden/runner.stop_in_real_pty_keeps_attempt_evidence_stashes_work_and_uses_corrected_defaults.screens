@@ -14,7 +14,7 @@
 │Tokens 60 new · 40 cached · 10 out          ││execution: codex/execution · new session                                                    │
 │70 new tokens + 1 call(s) unreported        ││Worker claim (unverified) · complete: Verified result                                       │
 │Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                 │
-│Execution   ✓ succeeded                     ││Check build: test -f result.txt (timeout 600000 ms)                                         │
+│Execution   ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                                        │
 │Checks      ✓ succeeded                     ││review: codex/review · new session                                                          │
 │Review      … running                       ││                                                                                            │
 │                                            ││                                                                                            │
@@ -55,7 +55,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │70 new tokens + 1 call(s) unreported        ││execution: codex/execution · new session                                                    │
 │Budget 0 of 3 used                          ││Worker claim (unverified) · complete: Verified result                                       │
 │Run blocked (1) · u Readiness               ││Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                 │
-│Execution   ✓ succeeded                     ││Check build: test -f result.txt (timeout 600000 ms)                                         │
+│Execution   ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                                        │
 │Checks      ✓ succeeded                     ││review: codex/review · new session                                                          │
 │Review      ! interrupted                   ││                                                                                            │
 │                                            ││                                                                                            │
@@ -293,7 +293,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  History · 1 shown / 2 total · │Output page 1 / 1 · chunk 1 / 1 · 5 records · newest first · snapshot #5    │
  Filter: All  |  Search: Stop i│                                                                            │
 ╭ History · 1 / 1 · Finished At│#5 [system] review: codex/review · new session                              │for full ─────────────────────╮
-│› #1   Done     Stop invalid e│#4 [system] Check build: test -f result.txt (timeout 600000 ms)             │rt                            │
+│› #1   Done     Stop invalid e│#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │rt                            │
 │                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │finished <date>               │
 │                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
 │                              │#2 [system] execution: codex/execution · new session                        │revised goal after Stop       │
@@ -457,7 +457,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  History · 1 shown / 2 total · │Output page 1 / 1 · chunk 1 / 1 · 5 records · newest first · snapshot #5    │
  Filter: All  |  Search: Stop i│                                                                            │
 ╭ History · 1 / 1 · Finished At│#5 [system] review: codex/review · new session                              │for full ─────────────────────╮
-│› #1   Done     Stop invalid e│#4 [system] Check build: test -f result.txt (timeout 600000 ms)             │rt                            │
+│› #1   Done     Stop invalid e│#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │rt                            │
 │                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │finished <date>               │
 │                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
 │                              │#2 [system] execution: codex/execution · new session                        │revised goal after Stop       │

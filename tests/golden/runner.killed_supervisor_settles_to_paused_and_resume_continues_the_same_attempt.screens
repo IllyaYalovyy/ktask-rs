@@ -15,7 +15,7 @@
 │Budget 0 of 3 used                          ││Worker claim (unverified) · complete: Verified result                   │
 │Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 600000 ms)                     │
+│Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                    │
 ╰────────────────────────────────────────────╯│review: codex/review · new session                                      │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• The supervisor stopped unexpectedly;      ││                                                                        │

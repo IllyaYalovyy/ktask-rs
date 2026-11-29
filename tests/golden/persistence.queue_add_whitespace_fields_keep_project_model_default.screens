@@ -48,9 +48,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/default / medium     │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
@@ -68,23 +68,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Queue · 1 │Apply current project defaults replaces all four role settings on Save.     │
  Filter: Al│Effective defaults preview:                                                 │
 ╭ Queue · 1│Execution: codex/default / medium                                           │──────────╮
-│› #1   Pen│Review: unconfigured                                                        │          │
-│          │Validation: unconfigured                                                    │          │
-│          │Remediation: unconfigured                                                   │          │
+│› #1   Pen│Review: claude/opus / high                                                  │          │
+│          │Validation: claude/sonnet / high                                            │          │
+│          │Remediation: claude/fable / high                                            │          │
 │          │Execution provider/model                                                    │          │
 │          │codex/default▏                                                              │          │
 │          │Execution effort (blank = none)                                             │          │
 │          │medium                                                                      │          │
 │          │Review provider/model                                                       │          │
-│          │                                                                            │          │
+│          │claude/opus                                                                 │          │
 │          │Review effort (blank = none)                                                │          │
-│          │                                                                            │edium     │
+│          │high                                                                        │edium     │
 │          │Validation provider/model                                                   │          │
-│          │                                                                            │one       │
-│          │Validation effort (blank = none)                                            │none      │
-│          │                                                                            │          │
+│          │claude/sonnet                                                               │high      │
+│          │Validation effort (blank = none)                                            │high      │
+│          │high                                                                        │          │
 │          │Remediation provider/model                                                  │          │
-│          │                                                                            │          │
+│          │claude/fable                                                                │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [r R│                                                                            │rk done]
 [x Cancel] │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │ Clear]
@@ -111,8 +111,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Approval                                                                    │          │
 │          │< Ready >   click / Space to change                                         │edium     │
 │          │Work category                                                               │          │
-│          │< Default >   click / Space to change                                       │one       │
-│          │Review lens 1                                                               │none      │
+│          │< Default >   click / Space to change                                       │high      │
+│          │Review lens 1                                                               │high      │
 │          │< Project default >   click / Space to change                               │          │
 │          │Review lens 2                                                               │          │
 │          │< - >   click / Space to change                                             │          │
@@ -141,9 +141,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/default / high       │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │

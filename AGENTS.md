@@ -79,9 +79,12 @@
   drafts separately. Store execution state only on attempts; derive the displayed task status.
   Keep per-role model/optional effort and attempt/time limits on each revision. Rate-limit
   waits resume the same attempt; infrastructure failures do not consume the coding budget.
-- Missing local tools and SDK components pause for external setup after a bounded probe and
-  explicit recheck. Workers request a dependency through the live guardian callback; they do
-  not install toolchains in task TMPDIR. Sandbox permissions are still not owner questions.
+- The owner manages project dependencies. When a build or test lacks a prerequisite, the
+  remediator identifies it from the failing evidence, explains why it is needed and gives
+  the owner the install command or manual step. Pause and verify on explicit recheck.
+  Never install or manage dependencies for a supervised project. Keep project-specific SDKs,
+  emulators, provisioning tests and their follow-up tasks out of ktask and its queue.
+  Sandbox permissions are still not owner questions.
 - Judges never run anything: review holds the Clean Code bar on the diff, validation checks the
   evidence is complete. A review or validation fix opens with a read-only judge; during normal
   rounds apply its repair, revise or insert decision before a worker, and carry the

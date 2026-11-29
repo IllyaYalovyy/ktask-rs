@@ -16,7 +16,7 @@
 │Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
 │Checks      ✓ succeeded                     ││Check build: printf 'test result: ok. 3 passed; 0 failed; 1 ignored; 0  │
-╰────────────────────────────────────────────╯│measured; 0 filtered out\n'; test -f result.txt (timeout 600000 ms)     │
+╰────────────────────────────────────────────╯│measured; 0 filtered out\n'; test -f result.txt (timeout 3600000 ms)    │
 ╭ Activity · #1 · l: all ────────────────────╮│test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered  │
 │• Workflow · Review · repair round 0/10     ││out                                                                     │
 │• Workflow · Check · repair round 0/10      ││                                                                        │

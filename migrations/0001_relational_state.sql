@@ -28,7 +28,7 @@ CREATE TABLE projects (
     -- A task starts only after the project checks pass on its clean starting commit.
     check_before_task INTEGER NOT NULL DEFAULT 1 CHECK (check_before_task IN (0, 1)),
     -- Writable agent turns may use the network (offline mode requires provider enforcement).
-    agent_network INTEGER NOT NULL DEFAULT 0 CHECK (agent_network IN (0, 1)),
+    agent_network INTEGER NOT NULL DEFAULT 1 CHECK (agent_network IN (0, 1)),
     -- Run mode and planner approval the project started with. They apply until the project
     -- saves its own preferences file; later changes to the user defaults never reach it.
     initial_continuation TEXT NOT NULL DEFAULT 'queue' CHECK (initial_continuation IN ('single', 'queue')),
@@ -92,10 +92,10 @@ CREATE TABLE provision_consents (
 -- Project delivery is guarded independently of task and preference versions.
 CREATE TABLE project_delivery (
     project_id INTEGER PRIMARY KEY REFERENCES projects(id),
-    row_version INTEGER NOT NULL DEFAULT 1 CHECK (row_version > 0),
-    mode TEXT NOT NULL DEFAULT 'local' CHECK (mode IN ('local', 'direct', 'pr')),
-    remote TEXT NOT NULL DEFAULT 'origin' CHECK (length(trim(remote)) > 0),
-    base_branch TEXT NOT NULL DEFAULT 'main' CHECK (length(trim(base_branch)) > 0),
+    row_version INTEGER NOT NULL DEFAULT 1 CHECK (row_version >= 0),
+    mode TEXT NOT NULL DEFAULT 'direct' CHECK (mode IN ('local', 'direct', 'pr')),
+    remote TEXT NOT NULL DEFAULT 'origin',
+    base_branch TEXT NOT NULL DEFAULT '',
     branch TEXT CHECK (length(trim(branch)) > 0),
     owned_tip TEXT CHECK (length(owned_tip) IN (40,64))
 ) STRICT;
@@ -228,6 +228,8 @@ CREATE TABLE user_defaults (
     continuation TEXT NOT NULL CHECK (continuation IN ('single', 'queue')),
     planner_approval TEXT NOT NULL CHECK (planner_approval IN ('automatic', 'review_required')),
     delivery_mode TEXT NOT NULL CHECK (delivery_mode IN ('local', 'direct', 'pr')),
+    -- A saved model set may explicitly clear roles that have factory defaults.
+    models_configured INTEGER NOT NULL DEFAULT 0 CHECK (models_configured IN (0, 1)),
     -- The profile a newly registered project selects.
     default_profile_id INTEGER REFERENCES model_profiles(id)
 ) STRICT;
@@ -241,6 +243,7 @@ CREATE TABLE project_checks (
     working_directory TEXT NOT NULL CHECK (length(working_directory) > 0),
     timeout_ms INTEGER NOT NULL CHECK (timeout_ms > 0),
     enabled INTEGER NOT NULL CHECK (enabled IN (0, 1)),
+    quick INTEGER NOT NULL DEFAULT 0 CHECK (quick IN (0, 1)),
     UNIQUE (project_id, name),
     UNIQUE (id, project_id)
 ) STRICT;

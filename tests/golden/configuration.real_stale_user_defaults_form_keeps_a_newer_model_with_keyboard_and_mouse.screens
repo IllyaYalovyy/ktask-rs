@@ -85,7 +85,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -183,17 +183,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │operator effort (optional)                                                  │          │
 │          │high                                                                        │          │
 │          │Agent network                                                               │          │
-│          │< Off >   click / Space to change                                           │          │
+│          │< On >   click / Space to change                                            │          │
 │          │Baseline checks                                                             │          │
 │          │< On >   click / Space to change                                            │          │
 │          │Timeout (ms)                                                                │          │
-│          │600000                                                                      │          │
+│          │3600000                                                                     │          │
 │          │Run mode                                                                    │          │
 │          │< Continue queue >   click / Space to change                                │          │
 │          │Planner approval                                                            │          │
 │          │< Automatic >   click / Space to change                                     │          │
 │          │Mode                                                                        │          │
-│          │< Local >   click / Space to change                                         │          │
+│          │< Direct push >   click / Space to change                                   │          │
 │          │After saving                                                                │          │
 │          │< Only save >   click / Space to change                                     │          │
 │          │Default profile                                                             │          │
@@ -254,7 +254,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │operator effort (optional)                                                  │          │
 │          │high                                                                        │          │
 │          │Agent network                                                               │          │
-│          │< Off >   click / Space to change                                           │          │
+│          │< On >   click / Space to change                                            │          │
 │          │Baseline checks                                                             │          │
 │          │< On >   click / Space to change                                            │          │
 │          │Timeout (ms)                                                                │          │
@@ -264,7 +264,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Planner approval                                                            │          │
 │          │< Automatic >   click / Space to change                                     │          │
 │          │Mode                                                                        │          │
-│          │< Local >   click / Space to change                                         │          │
+│          │< Direct push >   click / Space to change                                   │          │
 │          │After saving                                                                │          │
 │          │< Only save >   click / Space to change                                     │          │
 │          │Default profile                                                             │          │
@@ -325,7 +325,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │operator effort (optional)                                                  │          │
 │          │high                                                                        │          │
 │          │Agent network                                                               │          │
-│          │< Off >   click / Space to change                                           │          │
+│          │< On >   click / Space to change                                            │          │
 │          │Baseline checks                                                             │          │
 │          │< On >   click / Space to change                                            │          │
 │          │Timeout (ms)                                                                │          │
@@ -335,7 +335,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Planner approval                                                            │          │
 │          │< Automatic >   click / Space to change                                     │          │
 │          │Mode                                                                        │          │
-│          │< Local >   click / Space to change                                         │          │
+│          │< Direct push >   click / Space to change                                   │          │
 │          │After saving                                                                │          │
 │          │< Only save >   click / Space to change                                     │          │
 │          │Default profile                                                             │          │
@@ -396,17 +396,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │operator effort (optional)                                                  │          │
 │          │high                                                                        │          │
 │          │Agent network                                                               │          │
-│          │< Off >   click / Space to change                                           │          │
+│          │< On >   click / Space to change                                            │          │
 │          │Baseline checks                                                             │          │
 │          │< On >   click / Space to change                                            │          │
 │          │Timeout (ms)                                                                │          │
-│          │600000                                                                      │          │
+│          │3600000                                                                     │          │
 │          │Run mode                                                                    │          │
 │          │< Continue queue >   click / Space to change                                │          │
 │          │Planner approval                                                            │          │
 │          │< Automatic >   click / Space to change                                     │          │
 │          │Mode                                                                        │          │
-│          │< Local >   click / Space to change                                         │          │
+│          │< Direct push >   click / Space to change                                   │          │
 │          │After saving                                                                │          │
 │          │< Only save >   click / Space to change                                     │          │
 │          │Default profile                                                             │          │
@@ -467,17 +467,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │operator effort (optional)                                                  │          │
 │          │high                                                                        │          │
 │          │Agent network                                                               │          │
-│          │< Off >   click / Space to change                                           │          │
+│          │< On >   click / Space to change                                            │          │
 │          │Baseline checks                                                             │          │
 │          │< On >   click / Space to change                                            │          │
 │          │Timeout (ms)                                                                │          │
-│          │600000                                                                      │          │
+│          │3600000                                                                     │          │
 │          │Run mode                                                                    │          │
 │          │< Continue queue >   click / Space to change                                │          │
 │          │Planner approval                                                            │          │
 │          │< Automatic >   click / Space to change                                     │          │
 │          │Mode                                                                        │          │
-│          │< Local >   click / Space to change                                         │          │
+│          │< Direct push >   click / Space to change                                   │          │
 │          │After saving                                                                │          │
 │          │< Only save >   click / Space to change                                     │          │
 │          │Default profile                                                             │          │
@@ -511,7 +511,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │

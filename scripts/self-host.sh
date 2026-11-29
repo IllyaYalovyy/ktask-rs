@@ -18,7 +18,7 @@
 #   KTASK_REVIEW_MODEL         KTASK_REVIEW_EFFORT         (gpt-6-astra, high)
 #   KTASK_VALIDATION_MODEL     KTASK_VALIDATION_EFFORT     (gpt-6-astra, high)
 #   KTASK_REMEDIATION_MODEL    KTASK_REMEDIATION_EFFORT    (gpt-6-astra, high)
-#   KTASK_CHECK_COMMAND        KTASK_CHECK_TIMEOUT_MS      (make check, 600000)
+#   KTASK_CHECK_COMMAND        KTASK_CHECK_TIMEOUT_MS      (make check, 3600000)
 set -euo pipefail
 
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
@@ -54,7 +54,7 @@ fail() {
 
 provider=${KTASK_PROVIDER:-codex}
 check_command=${KTASK_CHECK_COMMAND:-make check}
-check_timeout=${KTASK_CHECK_TIMEOUT_MS:-600000}
+check_timeout=${KTASK_CHECK_TIMEOUT_MS:-3600000}
 
 if [ -z "$ktask" ]; then
     ktask=$(command -v ktask 2> /dev/null) || fail "ktask is not on PATH; run scripts/install-user.sh first or pass --ktask PATH"

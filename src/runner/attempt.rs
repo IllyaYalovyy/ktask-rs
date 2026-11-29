@@ -132,6 +132,10 @@ pub(super) fn pin_delivery(service: &mut Service, workspace: &Workspace, run: &R
     let destination = if config.mode == "local" {
         String::new()
     } else {
+        crate::application::require(
+            !config.remote.is_empty() && !config.base_branch.is_empty(),
+            "Delivery destination is unresolved. Set it with ktask delivery --remote REMOTE --base BRANCH",
+        )?;
         workspace::git(
             &workspace.root,
             &["remote", "get-url", "--push", &config.remote],

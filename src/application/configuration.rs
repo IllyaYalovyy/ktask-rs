@@ -11,6 +11,7 @@ pub struct DeliveryConfig {
     pub base_branch: String,
 }
 
+// Older registrations can have no delivery row. Preserve the local policy they started with.
 impl Default for DeliveryConfig {
     fn default() -> Self {
         Self {
@@ -59,6 +60,7 @@ pub struct ProjectCheck {
     pub directory: String,
     pub timeout_ms: i64,
     pub enabled: bool,
+    pub quick: bool,
 }
 
 pub(super) fn defaults(db: &Connection, project: i64) -> Result<Defaults> {
@@ -82,14 +84,18 @@ pub(super) fn update_default_models(tx: &Connection, values: &Defaults, merge: b
         }
     }
     if after != before {
-        replace_default_models(tx, &after)?;
         super::user_defaults::advance_version(tx)?;
+        replace_default_models(tx, &after)?;
     }
     Ok(())
 }
 
 /// Replaces every user-wide model; the caller owns the transaction and the version.
 pub(super) fn replace_default_models(tx: &Connection, values: &Defaults) -> Result<()> {
+    tx.execute(
+        "UPDATE user_defaults SET models_configured=1 WHERE id=1",
+        [],
+    )?;
     tx.execute("DELETE FROM default_models", [])?;
     for (role, model) in MODEL_ROLES.iter().zip(values) {
         if let Some(model) = model {
@@ -103,11 +109,32 @@ pub(super) fn replace_default_models(tx: &Connection, values: &Defaults) -> Resu
 }
 
 pub(super) fn default_models(db: &Connection) -> Result<Defaults> {
-    models(
+    let mut values = models(
         db,
         "SELECT role,provider,model,effort FROM default_models",
         [],
-    )
+    )?;
+    let configured: bool = db.query_row(
+        "SELECT EXISTS(SELECT 1 FROM user_defaults WHERE models_configured=1)",
+        [],
+        |row| row.get(0),
+    )?;
+    if !configured {
+        for (role, value) in MODEL_ROLES.into_iter().zip(&mut values) {
+            let model = match role {
+                "planning" | "review" => "opus",
+                "execution" | "validation" => "sonnet",
+                "remediation" => "fable",
+                _ => continue,
+            };
+            value.get_or_insert_with(|| ModelConfig {
+                provider: "claude".into(),
+                model: model.into(),
+                effort: Some("high".into()),
+            });
+        }
+    }
+    Ok(values)
 }
 
 pub(super) fn models(
@@ -134,8 +161,53 @@ pub(super) fn models(
     }
     Ok(values)
 }
+/// Set up an empty check list under the registration or init transaction. Disabled and
+/// customized checks count as existing configuration.
+pub(super) fn discover_checks(
+    db: &Connection,
+    project: i64,
+    root: &Path,
+    name: &str,
+    timeout: Option<i64>,
+) -> Result<Option<&'static str>> {
+    if !checks(db, project)?.is_empty() {
+        return Ok(None);
+    }
+    let detected = crate::runner::setup::detect_checks(root);
+    let Some(first) = detected.first() else {
+        return Ok(None);
+    };
+    let source = first.source;
+    require_checks_idle(db, project)?;
+    let defaults = super::user_defaults::read_user_defaults(db)?;
+    for (index, check) in detected.into_iter().enumerate() {
+        let name = if index == 0 && name != "check" {
+            name
+        } else if index > 0 && name == check.name {
+            "quick"
+        } else {
+            check.name
+        };
+        write_check(
+            db,
+            project,
+            &ProjectCheck {
+                id: None,
+                name: name.into(),
+                command: check.command,
+                directory: ".".into(),
+                quick: check.quick,
+                enabled: true,
+                timeout_ms: if index == 0 { timeout } else { None }
+                    .unwrap_or_else(|| defaults.timeout_for_check(check.quick)),
+            },
+        )?;
+    }
+    Ok(Some(source))
+}
+
 pub(super) fn checks(db: &Connection, project: i64) -> Result<Vec<ProjectCheck>> {
-    Ok(db.prepare("SELECT id,name,command,working_directory,timeout_ms,enabled FROM project_checks WHERE project_id=?1 ORDER BY id")?.query_map([project], |r| Ok(ProjectCheck { id: Some(r.get(0)?), name: r.get(1)?, command: r.get(2)?, directory: r.get(3)?, timeout_ms: r.get(4)?, enabled: r.get(5)? }))?.collect::<rusqlite::Result<_>>()?)
+    Ok(db.prepare("SELECT id,name,command,working_directory,timeout_ms,enabled,quick FROM project_checks WHERE project_id=?1 ORDER BY id")?.query_map([project], |r| Ok(ProjectCheck { id: Some(r.get(0)?), name: r.get(1)?, command: r.get(2)?, directory: r.get(3)?, timeout_ms: r.get(4)?, enabled: r.get(5)?, quick: r.get(6)? }))?.collect::<rusqlite::Result<_>>()?)
 }
 pub(super) fn delivery(db: &Connection, project: i64) -> Result<DeliveryConfig> {
     Ok(db
@@ -160,11 +232,13 @@ pub(super) fn validate_delivery(value: &DeliveryConfig) -> Result<()> {
         "Delivery mode must be local, direct or pr",
     )?;
     require(
-        valid_ref_component(&value.remote) && !value.remote.contains('/'),
+        (value.mode == "local" && value.remote.is_empty())
+            || (valid_ref_component(&value.remote) && !value.remote.contains('/')),
         "Remote must be a Git remote name",
     )?;
     require(
-        valid_ref_component(&value.base_branch),
+        (value.mode == "local" && value.base_branch.is_empty())
+            || valid_ref_component(&value.base_branch),
         "Base branch must be a valid branch name",
     )
 }
@@ -199,9 +273,9 @@ pub(super) fn validate_check(root: &std::path::Path, value: &ProjectCheck) -> Re
 /// Updates the check `value.id` names, or adds a new one.
 pub(super) fn write_check(db: &Connection, project: i64, value: &ProjectCheck) -> Result<()> {
     if let Some(id) = value.id {
-        require(db.execute("UPDATE project_checks SET name=?3,command=?4,working_directory=?5,timeout_ms=?6,enabled=?7 WHERE project_id=?1 AND id=?2", params![project,id,value.name,value.command,value.directory,value.timeout_ms,value.enabled])? == 1, "Check no longer exists")?;
+        require(db.execute("UPDATE project_checks SET name=?3,command=?4,working_directory=?5,timeout_ms=?6,enabled=?7,quick=?8 WHERE project_id=?1 AND id=?2", params![project,id,value.name,value.command,value.directory,value.timeout_ms,value.enabled,value.quick])? == 1, "Check no longer exists")?;
     } else {
-        db.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled) VALUES (?1,?2,?3,?4,?5,?6)", params![project,value.name,value.command,value.directory,value.timeout_ms,value.enabled])?;
+        db.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled,quick) VALUES (?1,?2,?3,?4,?5,?6,?7)", params![project,value.name,value.command,value.directory,value.timeout_ms,value.enabled,value.quick])?;
     }
     Ok(())
 }
@@ -325,6 +399,21 @@ impl Service {
         )?;
         Ok(())
     }
+    pub(crate) fn discover_checks(
+        &mut self,
+        name: &str,
+        timeout: Option<i64>,
+    ) -> Result<Option<&'static str>> {
+        let root = self.project_root()?;
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let source = discover_checks(&tx, self.project_id, &root, name, timeout)?;
+        tx.commit()?;
+        Ok(source)
+    }
+
     pub fn project_checks(&self) -> Result<Vec<ProjectCheck>> {
         checks(self.db.connection(), self.project_id)
     }

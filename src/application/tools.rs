@@ -1123,6 +1123,7 @@ mod tests {
         fs::create_dir(&first_root)?;
         fs::create_dir(&second_root)?;
         let mut first = Service::open(Database::open_in(&paths.state)?, &first_root, None)?;
+        first.set_agent_network(false)?;
         let id = first.register_tool(
             &paths,
             &Registration {
@@ -1139,6 +1140,7 @@ mod tests {
             },
         )?;
         let mut second = Service::open(Database::open_in(&paths.state)?, &second_root, None)?;
+        second.set_agent_network(false)?;
         first.bind_tool("android-sdk", id, Some(0))?;
         second.bind_tool("android-sdk", id, Some(0))?;
         let one = first.resolve_tools(&paths)?;
@@ -1202,6 +1204,7 @@ mod tests {
         fs::write(&binary, b"#!/bin/sh\nexit 0\n")?;
         fs::set_permissions(&binary, fs::Permissions::from_mode(0o755))?;
         let mut service = Service::open(Database::open_in(&paths.state)?, &project, None)?;
+        service.set_agent_network(false)?;
         let id = service.register_tool(
             &paths,
             &Registration {
@@ -1325,6 +1328,7 @@ mod tests {
             let project = root.join("registry-project");
             fs::create_dir_all(&project)?;
             let mut service = Service::open(Database::open_in(&paths.state)?, &project, None)?;
+            service.set_agent_network(false)?;
             ids.push(service.register_tool(
                 &paths,
                 &Registration {
@@ -1345,6 +1349,7 @@ mod tests {
             let project = root.join(format!("project-{project_number}"));
             fs::create_dir(&project)?;
             let mut service = Service::open(Database::open_in(&paths.state)?, &project, None)?;
+            service.set_agent_network(false)?;
             let definition = Definition {
                 title: "Android work".into(),
                 goal: "Use installed components".into(),
@@ -1442,6 +1447,7 @@ mod tests {
         assert!(waiting.tools()?.iter().all(|tool| !tool.bound));
         let project = root.join("registry-project");
         let mut service = Service::open(Database::open_in(&paths.state)?, &project, None)?;
+        service.set_agent_network(false)?;
         let image_path = root
             .join("sdk-1")
             .join(image.replace(';', "/"))
@@ -1574,6 +1580,7 @@ mod tests {
         service.save_check(
             &[],
             &crate::application::configuration::ProjectCheck {
+                quick: false,
                 id: None,
                 name: "fixture".into(),
                 command: "true".into(),
@@ -1583,6 +1590,7 @@ mod tests {
             },
         )?;
         let check = Check {
+            quick: false,
             id: service.project_checks()?[0].id.expect("saved check"),
             name: "fixture".into(),
             command: "true".into(),

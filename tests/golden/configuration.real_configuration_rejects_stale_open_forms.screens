@@ -92,9 +92,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Edit project check · 70x22 · keyboard
  ktask-dev  / run-000000   SQLite · real tasks
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Edit project check ────────────────────────────────────────────────╮
-│Save validates all fields together. Cancel changes nothing.         │
+│Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
 │Name                                                                │
 │▏                                                                   │
@@ -103,21 +102,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Working directory (relative)                                        │
 │.                                                                   │
 │Timeout (ms)                                                        │
-│600000                                                              │
+│                                                                    │
 │State                                                               │
 │< Enabled >   click / Space to change                               │
+│Check class                                                         │
+│< Full >   click / Space to change                                  │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Checks changed elsewhere · 70x22 · keyboard
  ktask-dev  / run-000000   SQLite · real tasks
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Edit project check ────────────────────────────────────────────────╮
-│Save validates all fields together. Cancel changes nothing.         │
+│Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
 │Name                                                                │
 │stale                                                               │
@@ -126,15 +125,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Working directory (relative)                                        │
 │.                                                                   │
 │Timeout (ms)                                                        │
-│600000                                                              │
+│                                                                    │
 │State                                                               │
 │< Enabled >   click / Space to change                               │
+│Check class                                                         │
+│< Full >   click / Space to change                                  │
 │command conflict: Checks changed elsewhere; cancel and reopen this  │
 │form                                                                │
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Storage: SQLite #2 · 70x22 · keyboard
  ktask-dev  / run-000000   SQLite · real tasks
@@ -173,7 +173,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Run mode                                                            │
 │< Continue queue >   click / Space to change                        │
 │Agent network                                                       │
-│< Off >   click / Space to change                                   │
+│< On >   click / Space to change                                    │
 │Check before task                                                   │
 │< On >   click / Space to change                                    │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
@@ -196,7 +196,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Run mode                                                            │
 │< Continue queue >   click / Space to change                        │
 │Agent network                                                       │
-│< Off >   click / Space to change                                   │
+│< On >   click / Space to change                                    │
 │Check before task                                                   │
 │< On >   click / Space to change                                    │
 │command conflict: Preferences changed elsewhere; cancel and reopen  │

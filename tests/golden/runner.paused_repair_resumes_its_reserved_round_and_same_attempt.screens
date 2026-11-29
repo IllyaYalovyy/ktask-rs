@@ -10,7 +10,7 @@
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Step: Repair                                │╰────────────────────────────────────────────────────╯
 │Why: The check failed on a missing file     │╭ Log · following · attempt 1 · o: report ───────────╮
-│Model codex/execution / none                ││Check build: test -f result.txt (timeout 600000 ms) │
+│Model codex/execution / none                ││Check build: test -f result.txt (timeout 3600000 ms)│
 │Active <t>                                  ││review: codex/review · new session                  │
 │Tokens 180 new · 120 cached · 30 out        ││Review verdict · changes requested: result.txt:1:   │
 │210 new tokens + 1 call(s) unreported       ││boundary case is wrong                              │
@@ -41,7 +41,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────╯
 │Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────╮
-│Tokens 180 new · 120 cached · 30 out        ││Check build: test -f result.txt (timeout 600000 ms) │
+│Tokens 180 new · 120 cached · 30 out        ││Check build: test -f result.txt (timeout 3600000 ms)│
 │210 new tokens + 1 call(s) unreported       ││review: codex/review · new session                  │
 │Budget 0 of 3 used                          ││Review verdict · changes requested: result.txt:1:   │
 │Can run · u Readiness                       ││boundary case is wrong                              │

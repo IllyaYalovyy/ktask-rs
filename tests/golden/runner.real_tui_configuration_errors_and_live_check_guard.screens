@@ -46,9 +46,8 @@ command conflict: Configure an enabled check in Configuration > Check…
 command conflict: Configure all four task roles in Models (codex, cla…
 @@ LIVE CHECK GUARD · 70x22 · keyboard
  ktask-dev  / project   SQLite · real tasks
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Edit project check ────────────────────────────────────────────────╮
-│Save validates all fields together. Cancel changes nothing.         │
+│Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
 │Name                                                                │
 │build                                                               │
@@ -57,13 +56,14 @@ command conflict: Configure all four task roles in Models (codex, cla…
 │Working directory (relative)                                        │
 │.                                                                   │
 │Timeout (ms)                                                        │
-│600000                                                              │
+│3600000                                                             │
 │State                                                               │
 │< Enabled >   click / Space to change                               │
+│Check class                                                         │
+│< Full >   click / Space to change                                  │
 │command conflict: Cannot change checks during a live attempt        │
 │                                                                    │
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

@@ -48,9 +48,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/worker / high        │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
@@ -80,8 +80,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Approval                                                                    │          │
 │          │< Ready >   click / Space to change                                         │gh        │
 │          │Work category                                                               │          │
-│          │< Default >   click / Space to change                                       │one       │
-│          │Review lens 1                                                               │none      │
+│          │< Default >   click / Space to change                                       │high      │
+│          │Review lens 1                                                               │high      │
 │          │< Project default >   click / Space to change                               │          │
 │          │Review lens 2                                                               │          │
 │          │< - >   click / Space to change                                             │          │
@@ -110,9 +110,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/mouse / low          │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
@@ -141,9 +141,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/insert / max         │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
@@ -173,8 +173,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Execution effort (optional)                                                 │          │
 │          │                                                                            │x         │
 │          │Approval                                                                    │          │
-│          │< Ready >   click / Space to change                                         │one       │
-│          │Work category                                                               │none      │
+│          │< Ready >   click / Space to change                                         │high      │
+│          │Work category                                                               │high      │
 │          │< Default >   click / Space to change                                       │          │
 │          │Review lens 1                                                               │          │
 │          │< Project default >   click / Space to change                               │          │
@@ -203,9 +203,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/mouse-insert / medium│
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │

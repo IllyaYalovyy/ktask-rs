@@ -2323,7 +2323,7 @@ fn attempt_browser_shows_pinned_inputs_after_defaults_and_new_revisions_change()
         "Historical failed outcome",
         None,
     )?;
-    let previous_defaults = writer.project_defaults()?;
+    let previous_defaults = writer.project_overrides()?;
     let changed_defaults = std::array::from_fn(|index| {
         Some(ModelConfig {
             provider: "codex".into(),
@@ -4099,7 +4099,7 @@ fn breakdown_pty_keyboard_mouse_pending_stopped_approval_cancel() -> Result {
                         service(root)?.create(&[definition("Pending original")], None, true)?[0]
                     };
                     let mut service = service(root)?;
-                    let mut models = service.project_defaults()?;
+                    let mut models = service.project_overrides()?;
                     let old = models.clone();
                     models[0] = Some(ModelConfig {
                         provider: "codex".into(),
@@ -4223,7 +4223,7 @@ fn breakdown_pty_uses_approval_preference_at_apply() -> Result {
             let root = scratch.path();
             let mut service = service(root)?;
             let id = service.create(&[definition("Preference change target")], None, true)?[0];
-            let old = service.project_defaults()?;
+            let old = service.project_overrides()?;
             let mut models = old.clone();
             models[0] = Some(ModelConfig {
                 provider: "codex".into(),
@@ -4308,7 +4308,7 @@ fn breakdown_cli_preview_apply_and_version_guard() -> Result {
             service(root)?.create(&[definition("CLI original")], None, true)?[0]
         };
         let mut service = service(root)?;
-        let old = service.project_defaults()?;
+        let old = service.project_overrides()?;
         let mut models = old.clone();
         models[0] = Some(ModelConfig {
             provider: "codex".into(),
@@ -4442,7 +4442,7 @@ fn breakdown_pending_queue_row_keeps_failed_current_in_place() -> Result {
         let (failed_id, _) = failed_task(root)?;
         let mut service = service(root)?;
         let pending_id = service.create(&[definition("Pending after failure")], None, true)?[0];
-        let old = service.project_defaults()?;
+        let old = service.project_overrides()?;
         let mut models = old.clone();
         models[0] = Some(ModelConfig {
             provider: "codex".into(),
@@ -4709,7 +4709,7 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
     key(&mut t, "c", "Execution provider/model")?;
     submit(
         &mut t,
-        "codex/worker-v2\thigh\r",
+        "\x01codex/worker-v2\t\x01high\r",
         "╭ Task models and limits",
         "Saved to SQLite",
     )?;
@@ -4913,6 +4913,7 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
 
     let snapshot = service(root)?.snapshot()?;
     assert_eq!(snapshot.queue.len(), 4);
+    let inherited = service(root)?.defaults()?;
     for (task, model, effort) in [
         (&snapshot.queue[0], "insert", "max"),
         (&snapshot.queue[1], "worker", "high"),
@@ -4942,11 +4943,7 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
                 .as_deref(),
             Some(effort)
         );
-        assert!(
-            task.definition().definition.models[1..]
-                .iter()
-                .all(Option::is_none)
-        );
+        assert_eq!(task.definition().definition.models[1..], inherited[1..]);
     }
     Ok(())
 }
@@ -4956,7 +4953,7 @@ fn queue_add_whitespace_fields_keep_project_model_default() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();
     let mut writer = service(root)?;
-    let old = writer.project_defaults()?;
+    let old = writer.project_overrides()?;
     let mut defaults = old.clone();
     defaults[1] = Some(ModelConfig {
         provider: "codex".into(),

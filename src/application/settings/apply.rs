@@ -266,6 +266,9 @@ fn checks(tx: &Transaction<'_>, project: &Project<'_>, values: &[Check]) -> Resu
     for value in values {
         let existing = current.iter().find(|check| check.name == value.name);
         let check = ProjectCheck {
+            quick: value
+                .quick
+                .unwrap_or_else(|| existing.is_some_and(|check| check.quick)),
             id: existing.and_then(|check| check.id),
             name: value.name.clone(),
             command: value.command.clone(),
@@ -298,8 +301,8 @@ fn delivery(tx: &Transaction<'_>, project: i64, values: &Delivery) -> Result<()>
     if let Some(base) = &values.base_branch {
         next.base_branch.clone_from(base);
     }
-    configuration::validate_delivery(&next)?;
     if next != current {
+        configuration::validate_delivery(&next)?;
         configuration::write_delivery(tx, project, current.version + 1, &next)?;
     }
     Ok(())

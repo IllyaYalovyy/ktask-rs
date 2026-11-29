@@ -85,7 +85,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -156,7 +156,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -298,7 +298,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -440,7 +440,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -582,7 +582,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -653,7 +653,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -866,7 +866,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -937,7 +937,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -1008,7 +1008,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -1020,12 +1020,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │L Review l│This project: no profile · new projects: no default profile                 │n) and the│
 │project's │                                                                            │          │
 │Checks: li│Effective models for tasks defined now:                                     │          │
-│Keyboard r│planning: unconfigured [unset]                                              │          │
-│i Report l│execution: unconfigured [unset]                                             │ole in m  │
-│Defaults. │review: unconfigured [unset]                                                │          │
-│E Export s│validation: unconfigured [unset]                                            │.         │
-│          │remediation: unconfigured [unset]                                           │          │
-│          │operator: unconfigured [unset]                                              │          │
+│Keyboard r│planning: claude/opus / high [user defaults]                                │          │
+│i Report l│execution: claude/sonnet / high [user defaults]                             │ole in m  │
+│Defaults. │review: claude/opus / high [user defaults]                                  │          │
+│E Export s│validation: claude/sonnet / high [user defaults]                            │.         │
+│          │remediation: claude/fable / high [user defaults]                            │          │
+│          │operator: claude/fable / high [remediation model]                           │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Anthropic v1 · unused · planning claude/opus / high, execution claude/opus  │          │
@@ -1150,7 +1150,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -1221,7 +1221,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -1234,12 +1234,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's │This project: no profile · new projects: no default profile                 │          │
 │Checks: li│                                                                            │          │
 │Keyboard r│Effective models for tasks defined now:                                     │          │
-│i Report l│planning: unconfigured [unset]                                              │ole in m  │
-│Defaults. │execution: unconfigured [unset]                                             │          │
-│E Export s│review: unconfigured [unset]                                                │.         │
-│          │validation: unconfigured [unset]                                            │          │
-│          │remediation: unconfigured [unset]                                           │          │
-│          │operator: unconfigured [unset]                                              │          │
+│i Report l│planning: claude/opus / high [user defaults]                                │ole in m  │
+│Defaults. │execution: claude/sonnet / high [user defaults]                             │          │
+│E Export s│review: claude/opus / high [user defaults]                                  │.         │
+│          │validation: claude/sonnet / high [user defaults]                            │          │
+│          │remediation: claude/fable / high [user defaults]                            │          │
+│          │operator: claude/fable / high [remediation model]                           │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Qwen v1 · unused · execution opencode/vendor/qwen                           │          │
@@ -1363,7 +1363,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │

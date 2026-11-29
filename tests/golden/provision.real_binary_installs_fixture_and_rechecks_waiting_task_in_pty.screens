@@ -13,7 +13,7 @@
 │Mouse: Enabled                                                                                                                            │
 │Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
-│Delivery: local via origin/main                                                                                                           │
+│Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
 │prerequisites before a task starts.                                                                                                       │
 │                                                                                                                                          │
@@ -59,7 +59,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                                                            │
 │Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
-│Delivery: local via origin/mai╭ Android install progress ──────────────────────────────────────────────────╮                              │
+│Delivery: direct via origin/ma╭ Android install progress ──────────────────────────────────────────────────╮                              │
 │Dependencies: manual external │{                                                                           │issing. CLI require declares  │
 │prerequisites before a task st│  "state": "running",                                                       │                              │
 │                              │  "recipe": "android-36-google-apis-x86_64",                                │                              │
@@ -105,7 +105,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                                                            │
 │Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
-│Delivery: local via origin/main                                                                                                           │
+│Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
 │prerequisites before a task starts.                                                                                                       │
 │                                                                                                                                          │

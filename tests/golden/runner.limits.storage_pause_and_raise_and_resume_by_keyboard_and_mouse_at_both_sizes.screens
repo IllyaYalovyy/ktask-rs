@@ -20,7 +20,7 @@
 │Execution   ✓ succeeded                     ││KTASK_WORKER_CALLBACK                                                   │
 │Checks      ! interrupted                   ││'<checkout>                                          retention 30       │
 ╰────────────────────────────────────────────╯│--max-bytes 1048576 >/dev/null 2>&1; printf 'live output'; fi; test -f  │
-╭ Activity · #1 · l: all ────────────────────╮│result.txt (timeout 600000 ms)                                          │
+╭ Activity · #1 · l: all ────────────────────╮│result.txt (timeout 3600000 ms)                                         │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Resource limit: shared storage capacity   ││                                                                        │
 │  reserve reached (projected 0000000 /…     ││                                                                        │
@@ -165,7 +165,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor yielded this   ││'<checkout>                                     │
 │  attempt for resume        ││dev' retention 30 --max-bytes 1048576           │
 │• Resource limit: shared    ││>/dev/null 2>&1; printf 'live output'; fi; test │
-│  storage capacity reserve… ││-f result.txt (timeout 600000 ms)               │
+│  storage capacity reserve… ││-f result.txt (timeout 3600000 ms)              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
 [Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart]
 [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
@@ -215,7 +215,7 @@ command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00�
 ││[Copy] [Raise and resume] [Cancel] [Up] [Down]                              ││
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
-│  attempt for resume        ││-f result.txt (timeout 600000 ms)               │
+│  attempt for resume        ││-f result.txt (timeout 3600000 ms)              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
 [Copy] [r Resume] [+ Raise and resume] [p Pause] [s Stop] [T Restart]
 [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]

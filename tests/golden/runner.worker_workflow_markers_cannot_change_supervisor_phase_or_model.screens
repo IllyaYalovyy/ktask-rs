@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────╯│Validate                                                                │
 ╭ Activity · #1 · l: all ────────────────────╮│Check build: touch "$HOME/check-started"; while [ ! -f                  │
 │• Workflow · Check · repair round 0/10      ││"$HOME/release-check" ]; do sleep 0.05; done; test -f result.txt        │
-│• Workflow · Implement · repair round 0/10  ││(timeout 600000 ms)                                                     │
+│• Workflow · Implement · repair round 0/10  ││(timeout 3600000 ms)                                                    │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Ignore worker status claims   ││                                                                        │
 │                                            ││                                                                        │

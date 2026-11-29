@@ -14,7 +14,7 @@
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local via origin/main                                                                             │
+│Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
 │missing. CLI require declares prerequisites before a task starts.                                           │
 │                                                                                                            │
@@ -57,7 +57,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled │Allocated: 851968 bytes in 8 files/directories · eligible files: 4096 ·     │               │
 │Run mode: Conti│reusable SQLite: 0 · protected: 847872 bytes                                │               │
 │Planner approva│SQLite: 811008 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 3  │               │
-│Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
 │               │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
@@ -100,7 +100,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local via origin/main                                                                             │
+│Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
 │missing. CLI require declares prerequisites before a task starts.                                           │
 │                                                                                                            │
@@ -143,7 +143,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled │reusable SQLite: 0 · protected: 856064 bytes                                │               │
 │Run mode: Conti│SQLite: 811008 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │Planner approva│3                                                                           │               │
-│Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
 │               │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
@@ -186,7 +186,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled │reusable SQLite: 0 · protected: 856064 bytes                                │               │
 │Run mode: Conti│SQLite: 811008 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │Planner approva│3                                                                           │               │
-│Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
 │               │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
@@ -229,7 +229,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
+│Delivery: direc╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
 │Dependencies: m│Delete 78 bytes of output and transcripts from 1 completed attempt(s)?      │erequisite is  │
 │missing. CLI re│This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
 │               │                                                                            │               │
@@ -272,7 +272,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local via origin/main                                                                             │
+│Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
 │missing. CLI require declares prerequisites before a task starts.                                           │
 │                                                                                                            │
@@ -315,7 +315,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled │Allocated: 843776 bytes in 6 files/directories · eligible files: 0 ·        │               │
 │Run mode: Conti│reusable SQLite: 0 · protected: 843776 bytes                                │               │
 │Planner approva│SQLite: 811008 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
-│Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
 │               │                                                                            │               │
@@ -358,7 +358,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled │Allocated: 843776 bytes in 6 files/directories · eligible files: 0 ·        │               │
 │Run mode: Conti│reusable SQLite: 0 · protected: 843776 bytes                                │               │
 │Planner approva│SQLite: 811008 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
-│Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
 │               │Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
@@ -401,7 +401,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled │Allocated: 843776 bytes in 6 files/directories · eligible files: 0 ·        │               │
 │Run mode: Conti│reusable SQLite: 0 · protected: 843776 bytes                                │               │
 │Planner approva│SQLite: 811008 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
-│Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
 │               │Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
@@ -444,7 +444,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
+│Delivery: direc╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
 │Dependencies: m│Delete 19 bytes of output and transcripts from 1 completed attempt(s)?      │erequisite is  │
 │missing. CLI re│This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
 │               │                                                                            │               │
@@ -487,7 +487,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local via origin/main                                                                             │
+│Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
 │missing. CLI require declares prerequisites before a task starts.                                           │
 │                                                                                                            │
@@ -573,7 +573,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled │Allocated: 843776 bytes in 6 files/directories · eligible files: 0 ·        │               │
 │Run mode: Conti│reusable SQLite: 0 · protected: 843776 bytes                                │               │
 │Planner approva│SQLite: 811008 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 2     │               │
-│Delivery: local│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
 │missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
 │               │                                                                            │               │
@@ -616,7 +616,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                              │
 │Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: local via origin/main                                                                             │
+│Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
 │missing. CLI require declares prerequisites before a task starts.                                           │
 │                                                                                                            │

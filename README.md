@@ -200,12 +200,12 @@ Real operations: add/edit, per-role provider/model/effort and limits, draft appr
 fractional ordering, stop, mark done, cancel, supersede, copy to queue, history/events,
 and disk import/export. SQL and validation live in shared transactional application commands,
 not the TUI. Concurrent stale edits fail without overwriting data; other windows refresh.
-New AI tasks have no invented model defaults. **Models** accepts `provider/model`, optional
+New AI tasks pin the project's effective models. **Models** accepts `provider/model`, optional
 effort, and limits: `codex/gpt-6-sol`, `claude/sonnet` (or just `claude`, which means Sonnet),
 `opencode/anthropic/claude-sonnet-5-5` (OpenCode keeps its own `vendor/model`). Saving makes a new approved revision; previous attempts keep their inputs.
 Configuration provides project model defaults, check management, Git delivery, and saved preferences.
-Git delivery defaults to **Local**, which only commits verified work. **Direct push** fetches
-the configured remote and base branch (default `origin/main`), prepares that branch in the
+Git delivery defaults to **Direct push**. ktask discovers the remote and base branch from the
+repository at registration. It fetches the configured target, prepares that branch in the
 registered checkout, and pushes the verified checkpoint by object ID. **Pull request** creates one project branch from the base,
 keeps queued tasks on it, and creates or updates one PR through `gh`. The branch is private to
 the configured project and remote; ktask refuses to adopt a branch or remote tip it does not own.
@@ -314,24 +314,17 @@ keep separate settings.
 
 ### 1. Global configuration
 
-**Role models.** A task needs `execution`, `review`, `validation` and `remediation` models;
-`planning` is used only by `breakdown`, and `operator` only by [agent reports](#agent-reports)
-and [agent fixes](#agent-fixes)
-(unset, they use the remediation model). `--provider` is `codex`, `claude` or `opencode`; `--model`
-is optional for `claude` (Sonnet); `--effort` is optional. Any role may use any provider.
+**Built-in role models.** Every fresh instance starts with Claude Opus for planning and review,
+Sonnet for execution and validation, and Fable for remediation, all at high effort.
+The operator used by agent reports and fixes inherits remediation. A new task pins its
+four execution roles when its revision is created. Use `model-default` to override a role:
 
 ```sh
-ktask model-default execution   --provider claude --model sonnet --effort medium --new-projects
-ktask model-default review      --provider claude --model opus   --effort high   --new-projects
-ktask model-default validation  --provider claude --model opus   --effort high   --new-projects
-ktask model-default remediation --provider claude --model opus   --effort high   --new-projects
-ktask model-default planning    --provider claude --model opus   --effort high   --new-projects
+ktask model-default review --provider codex --model gpt-6.2-astra --effort high --new-projects
 ```
 
-`--new-projects` saves the global default and also sets the current project's own override for
-that role. To remove the project's own overrides, so its selected profile or the global models
-apply, run `ktask profile inherit --all`. Role models are inherited, not copied: every project
-without its own override uses the current global models for tasks added afterwards.
+`--new-projects` also sets the current project's override. Use `ktask profile inherit --all`
+to return a project to its selected profile and shared defaults.
 
 To reuse one set of roles across projects, save it as a named profile and make it the global
 default (`profile create --model ROLE=PROVIDER/MODEL` also works; a profile a project selects
@@ -345,8 +338,8 @@ ktask profile default Anthropic                 # new projects start with it (or
 **Other defaults.** These are copied into a project when it is registered:
 
 ```sh
-ktask defaults --agent-network off --check-before-task on --check-timeout-ms 600000 \
-    --run-mode queue --planner-approval automatic --delivery-mode local   # all options optional
+ktask defaults --agent-network on --check-before-task on --check-timeout-ms 3600000 \
+    --run-mode queue --planner-approval automatic --delivery-mode direct  # all options optional
 ktask defaults           # show the saved defaults and what they would change in this project
 ktask defaults --apply   # apply them to an existing project
 ```
@@ -354,6 +347,14 @@ ktask defaults --apply   # apply them to an existing project
 The project where you ran these commands was registered before the settings were saved, so run
 `ktask defaults --apply` there once; it also applies the default profile and keeps the project's
 check commands, remote and base branch. Those three are never global.
+
+When a Makefile also defines `quick-check` or `check-quick`, registration saves it as a quick check.
+Full checks default to 60 minutes. Use `check-set NAME --command CMD --class quick` for a
+10-minute quick check of any name. Checks named `quick`, `quick-check`, `check-quick`,
+`lint`, or `format` default to 10 minutes. Set an individual timeout with
+`check-set NAME --command CMD --timeout-ms MS`. New projects discover their delivery
+branch from Git, preferring the remote’s recorded default branch and then the tracked branch.
+Use `ktask delivery --remote REMOTE --base BRANCH` to resolve an ambiguous destination.
 
 ### 2. Project configuration
 
@@ -368,15 +369,16 @@ ktask                                     # TUI: a Add, then r Run
 
 `init` applies the global defaults only when it registers the project. On a registered project it
 sets the check and any switches you pass, then lists what is still missing. It
-detects the check from a Makefile `check` or `test` target, `Cargo.toml`, a `package.json` test
-script, `go.mod`, or Python tests; `--check-name NAME` names it. Override only what differs for this
+detects the check on registration through either `init` or the first `add`. It looks for a Makefile `check` or `test` target, `Cargo.toml`, a `package.json` test
+script, `go.mod`, Python tests, or a repository check script. Use `--check-name NAME` to name the
+detected check. Override only what differs for this
 project:
 
 ```sh
 ktask check-set lint --command 'make lint' --timeout-ms 600000          # add a check; all must pass
 ktask model-default review --provider codex --model gpt-6-sol --effort high   # this project only
 ktask profile select Anthropic          # use a profile here (or --none)
-ktask delivery --mode pr --remote origin --base main                    # local (default), direct or pr
+ktask delivery --mode pr --remote origin --base main                    # use pull requests for this project
 ktask init --agent-network on           # let agents that change the project use the network
 ktask init --check-before-task off      # skip the checks on a task's starting commit
 ktask profile effective                 # each role's model and which level supplies it
@@ -422,7 +424,7 @@ The supervisor reads the test summaries of `cargo test`, pytest, unittest (and D
 Vitest, Mocha and `node --test`: a reported failed test fails the check even when the command
 exits 0, and fewer passing or more ignored tests than at the previous checkpoint block
 validation. Other runners, such as `go test`, are judged by exit code alone. `--agent-network on`
-applies to Codex agents; it is off by default. `init` exits 4 and lists each fix when the project
+is enabled by default for writable agent turns. `init` exits 4 and lists each fix when the project
 still cannot run tasks and prints "Project-specific setup still to do": the verification
 command, the delivery destination (when the inherited mode pushes) and domain instructions.
 In the TUI, **u Readiness** lists what is missing, with **c Checks** (the first check is

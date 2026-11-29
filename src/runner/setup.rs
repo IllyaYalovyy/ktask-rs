@@ -177,6 +177,93 @@ fn first_program(command: &str) -> Option<&str> {
     .then_some(program)
 }
 
+/// Local Git metadata only. The remote's recorded HEAD wins over a feature checkout.
+pub(crate) fn delivery_target(root: &Path) -> (String, String) {
+    use super::workspace::git;
+    if !root.join(".git").exists() {
+        return Default::default();
+    }
+    let remotes = git(root, &["remote"]).unwrap_or_default();
+    let attached = git(root, &["symbolic-ref", "--quiet", "--short", "HEAD"]).ok();
+    let tracking = attached
+        .as_ref()
+        .and_then(|b| git(root, &["config", "--get", &format!("branch.{b}.remote")]).ok());
+    let remote = if let Some(remote) = tracking
+        .as_deref()
+        .filter(|r| remotes.lines().any(|v| v == *r))
+    {
+        remote.to_owned()
+    } else if remotes.lines().any(|r| r == "origin") {
+        "origin".to_owned()
+    } else if remotes.lines().count() == 1 {
+        remotes.clone()
+    } else if remotes.is_empty() {
+        return ("origin".into(), attached.unwrap_or_default());
+    } else {
+        return Default::default();
+    };
+    let prefix = format!("refs/remotes/{remote}/");
+    let default_branch = git(root, &["symbolic-ref", "--quiet", &format!("{prefix}HEAD")])
+        .ok()
+        .and_then(|name| name.strip_prefix(&prefix).map(str::to_owned));
+    let branch = default_branch.or_else(|| {
+        let branch = attached?;
+        if tracking.as_deref() == Some(remote.as_str()) {
+            let merge = git(
+                root,
+                &["config", "--get", &format!("branch.{branch}.merge")],
+            )
+            .ok()?;
+            return merge.strip_prefix("refs/heads/").map(str::to_owned);
+        }
+        git(
+            root,
+            &["show-ref", "--verify", &format!("{prefix}{branch}")],
+        )
+        .ok()
+        .map(|_| branch)
+    });
+    (remote, branch.unwrap_or_default())
+}
+
+pub(crate) struct DetectedCheck {
+    pub name: &'static str,
+    pub command: String,
+    pub source: &'static str,
+    pub quick: bool,
+}
+
+/// A full verification entry point and an explicitly declared quick gate, when present.
+pub(crate) fn detect_checks(root: &Path) -> Vec<DetectedCheck> {
+    let mut checks = Vec::new();
+    if let Some((command, source)) = detect_check(root) {
+        checks.push(DetectedCheck {
+            name: "check",
+            command,
+            source,
+            quick: false,
+        });
+    }
+    for file in ["Makefile", "makefile"] {
+        if let Ok(contents) = fs::read_to_string(root.join(file))
+            && let Some(target) = ["quick-check", "check-quick"].into_iter().find(|target| {
+                contents
+                    .lines()
+                    .any(|line| line.starts_with(&format!("{target}:")))
+            })
+        {
+            checks.push(DetectedCheck {
+                name: "quick-check",
+                command: format!("make {target}"),
+                source: file,
+                quick: true,
+            });
+            break;
+        }
+    }
+    checks
+}
+
 /// A check command for the project at `root`, and the file it was inferred from.
 pub fn detect_check(root: &Path) -> Option<(String, &'static str)> {
     let read = |name: &str| fs::read_to_string(root.join(name)).ok();
@@ -188,6 +275,11 @@ pub fn detect_check(root: &Path) -> Option<(String, &'static str)> {
             {
                 return Some((format!("make {target}"), "Makefile"));
             }
+        }
+    }
+    for script in ["check.sh", "scripts/check.sh", "scripts/verify.sh"] {
+        if root.join(script).is_file() {
+            return Some((format!("bash {script}"), script));
         }
     }
     if root.join("Cargo.toml").is_file() {

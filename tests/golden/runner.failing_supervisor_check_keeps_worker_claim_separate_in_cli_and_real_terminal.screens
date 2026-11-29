@@ -62,7 +62,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │140 new tokens + 1 call(s) unreported       ││repair: codex/execution · resume session                                │
 │Budget 1 of 1 used                          ││Worker claim (unverified) · complete: all checks pass                   │
 │Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
-│Checks      ✗ failed                        ││Check build: test ! -f wrong.txt (timeout 600000 ms)                    │
+│Checks      ✗ failed                        ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
 │Remediation ✓ succeeded                     ││Changes requested · planning fix round 3/10 · The same check failed 3   │
 ╰────────────────────────────────────────────╯│times on unchanged source. Diagnose why repairs made no progress,       │
 ╭ Activity · #1 · l: all ────────────────────╮│including external dependencies; do not repeat an ineffective fix.      │
@@ -72,7 +72,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  Why: The check failed on a missing file   ││repair: codex/execution · resume session                                │
 │• Workflow · Fix · repair round 3/10        ││Worker claim (unverified) · complete: all checks pass                   │
 │  Why: The check failed on a missing file   ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
-│• Workflow · Plan fixes · repair round 3/10 ││Check build: test ! -f wrong.txt (timeout 600000 ms)                    │
+│• Workflow · Plan fixes · repair round 3/10 ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
 │  Why: The same check failed 3 times on…    ││Supervisor needs remediation: Automatic check repair made no progress:  │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
 [Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
@@ -103,17 +103,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │140 new tokens + 1 c│Suite results: {"suites":[],"errors":[]}                                    │                    │
 │Budget 1 of 1 used  │Full log:                                                                   │s                   │
 │Can run · u Readines│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/stat│s: worker says so   │
-│Checks      ✗ failed│e/ktask-dev/evidence/attempt-1/step-9.log                                   │                    │
+│Checks      ✗ failed│e/ktask-dev/evidence/attempt-1/step-9.log                                   │)                   │
 │Remediation ✓ succee│Attempt #1: 4 archived artifacts. Consult the evidence packet index by      │me check failed 3   │
 ╰────────────────────│criterion and source tree.                                                  │ no progress,       │
-╭ Activity · #1 · l: │#18 [system] Check build: test ! -f wrong.txt (timeout 600000 ms)           │effective fix.      │
+╭ Activity · #1 · l: │#18 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │effective fix.      │
 │• Automatic check re│#17 [stdout] Worker claim (unverified) · complete: all checks pass          │                    │
 │  the same check sti│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │ck after writing    │
 │• Workflow · Check ·│#16 [system] repair: codex/execution · resume session                       │file"}}             │
 │  Why: The check fai│#15 [stdout] {"judgment":{"action":"repair","plan":"Rerun the check after   │                    │
 │• Workflow · Fix · r│writing result.txt","reason":"The check failed on a missing file"}}         │s                   │
 │  Why: The check fai│#14 [system] Fix planning: codex/remediation · read-only                    │s: worker says so   │
-│• Workflow · Plan fi│Find output                                                                 │                    │
+│• Workflow · Plan fi│Find output                                                                 │)                   │
 │  Why: The same chec│▏                                                                           │ made no progress:  │
 ╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
 [Copy] [r Retry] [s S│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │[Enter Details]
@@ -144,7 +144,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │140 new tokens + 1 c│Step 3 · execution · codex/execution · succeeded                            │                    │
 │Budget 1 of 1 used  │Worker claim (unverified): all checks pass                                  │s                   │
 │Can run · u Readines│Criterion 1 · passed: worker says so                                        │s: worker says so   │
-│Checks      ✗ failed│                                                                            │                    │
+│Checks      ✗ failed│                                                                            │)                   │
 │Remediation ✓ succee│Step 4 · check · build · failed                                             │me check failed 3   │
 ╰────────────────────│Supervisor check result: Check build failed (exit 1)                        │ no progress,       │
 ╭ Activity · #1 · l: │                                                                            │effective fix.      │
@@ -154,7 +154,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  Why: The check fai│                                                                            │                    │
 │• Workflow · Fix · r│Step 5 · execution · codex/execution · succeeded                            │s                   │
 │  Why: The check fai│Worker claim (unverified): all checks pass                                  │s: worker says so   │
-│• Workflow · Plan fi│Find results                                                                │                    │
+│• Workflow · Plan fi│Find results                                                                │)                   │
 │  Why: The same chec│▏                                                                           │ made no progress:  │
 ╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
 [Copy] [r Retry] [s S│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │[Enter Details]
@@ -185,7 +185,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │140 new tokens + 1 call(s) unreported       ││repair: codex/execution · resume session                                │
 │Budget 1 of 1 used                          ││Worker claim (unverified) · complete: all checks pass                   │
 │Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
-│Checks      ✗ failed                        ││Check build: test ! -f wrong.txt (timeout 600000 ms)                    │
+│Checks      ✗ failed                        ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
 │Remediation ✓ succeeded                     ││Supervisor needs remediation: Automatic check repair made no progress:  │
 ╰────────────────────────────────────────────╯│the same check still fails on unchanged source after a remediation plan │
 ╭ Activity · #1 · l: all ────────────────────╮│and repair. Work and evidence are retained.                             │
@@ -226,10 +226,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │140 new tokens + 1 c│Suite results: {"suites":[],"errors":[]}                                    │                    │
 │Budget 1 of 1 used  │Full log:                                                                   │s                   │
 │Can run · u Readines│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/stat│s: worker says so   │
-│Checks      ✗ failed│e/ktask-dev/evidence/attempt-1/step-9.log                                   │                    │
+│Checks      ✗ failed│e/ktask-dev/evidence/attempt-1/step-9.log                                   │)                   │
 │Remediation ✓ succee│Attempt #1: 4 archived artifacts. Consult the evidence packet index by      │ made no progress:  │
 ╰────────────────────│criterion and source tree.                                                  │ a remediation plan │
-╭ Activity · #1 · l: │#18 [system] Check build: test ! -f wrong.txt (timeout 600000 ms)           │                    │
+╭ Activity · #1 · l: │#18 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
 │• Automatic check re│#17 [stdout] Worker claim (unverified) · complete: all checks pass          │                    │
 │  the same check sti│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │                    │
 │• Workflow · Check ·│#16 [system] repair: codex/execution · resume session                       │                    │
@@ -267,7 +267,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │140 new tokens + 1 c│Step 3 · execution · codex/execution · succeeded                            │                    │
 │Budget 1 of 1 used  │Worker claim (unverified): all checks pass                                  │s                   │
 │Can run · u Readines│Criterion 1 · passed: worker says so                                        │s: worker says so   │
-│Checks      ✗ failed│                                                                            │                    │
+│Checks      ✗ failed│                                                                            │)                   │
 │Remediation ✓ succee│Step 4 · check · build · failed                                             │ made no progress:  │
 ╰────────────────────│Supervisor check result: Check build failed (exit 1)                        │ a remediation plan │
 ╭ Activity · #1 · l: │                                                                            │                    │

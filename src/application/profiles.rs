@@ -182,11 +182,7 @@ fn usage(db: &Connection, id: i64) -> Result<Usage> {
 
 /// Resolves every role for `project`, or for a project registered now when `None`.
 pub(super) fn resolve(db: &Connection, project: Option<i64>) -> Result<Vec<Effective>> {
-    let user = configuration::models(
-        db,
-        "SELECT role,provider,model,effort FROM default_models",
-        [],
-    )?;
+    let user = configuration::default_models(db)?;
     let selected: Option<i64> = match project {
         Some(project) => db.query_row(
             "SELECT profile_id FROM projects WHERE id=?1",

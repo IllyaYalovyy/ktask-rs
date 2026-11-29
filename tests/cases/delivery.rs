@@ -1535,7 +1535,8 @@ fn delivery_config_rejects_invalid_refs_stale_edits_and_live_changes() -> Result
         assert!(!out.status.success(), "{name}");
         assert_eq!(f.ok(&["delivery"])?, initial);
     }
-    let changed = f.ok(&["delivery", "--base", "trunk", "--if-version", "0"])?;
+    let version = initial["delivery"]["version"].to_string();
+    let changed = f.ok(&["delivery", "--base", "trunk", "--if-version", &version])?;
     let out = f
         .process()
         .args(["--json", "delivery", "--base", "main", "--if-version", "0"])

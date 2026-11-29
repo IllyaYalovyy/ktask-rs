@@ -17,9 +17,9 @@
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/worker / high        │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
@@ -48,9 +48,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/mouse / none         │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
@@ -79,9 +79,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/worker / high        │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
@@ -110,9 +110,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││Models:                               │
 │                                                          ││Execution: codex/worker / high        │
-│                                                          ││Review: unconfigured / none           │
-│                                                          ││Validation: unconfigured / none       │
-│                                                          ││Remediation: unconfigured / none      │
+│                                                          ││Review: claude/opus / high            │
+│                                                          ││Validation: claude/sonnet / high      │
+│                                                          ││Remediation: claude/fable / high      │
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │

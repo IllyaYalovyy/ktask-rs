@@ -162,10 +162,7 @@ fn a_new_project_selects_the_default_profile_and_inherits_without_copying() -> R
         first.new_project_effective()?[1].model,
         model("opencode", "vendor/qwen-2", None)
     );
-    assert_eq!(
-        first.project_defaults()?,
-        [None, None, None, None, None, None]
-    );
+    assert_eq!(first.project_defaults()?, first.new_project_defaults()?);
 
     // Applying the user defaults makes an existing project select the default profile and
     // keep every model that no new project value supplies.
@@ -451,8 +448,14 @@ fn cli_manages_profiles_and_reports_effective_values_with_sources() -> Result {
     assert_eq!(roles[0]["source"]["layer"], "project");
     run(&["profile", "inherit", "--all"], 0)?;
     let effective = run(&["profile", "effective"], 0)?;
-    assert_eq!(effective["data"]["roles"][0]["source"]["layer"], "unset");
-    assert_eq!(effective["data"]["roles"][3]["source"]["layer"], "unset");
+    assert_eq!(
+        effective["data"]["roles"][0]["source"]["layer"],
+        "user_defaults"
+    );
+    assert_eq!(
+        effective["data"]["roles"][3]["source"]["layer"],
+        "user_defaults"
+    );
     run(&["profile", "inherit"], 2)?;
 
     // Selected and default profiles are protected; stale versions are rejected.
@@ -793,7 +796,7 @@ impl Flow {
         assert_eq!(self.service.selected_profile()?, None);
         assert_eq!(
             self.service.project_defaults()?,
-            [None, None, None, None, None, None]
+            self.service.new_project_defaults()?
         );
 
         self.open_list("Anthropic v1")?;

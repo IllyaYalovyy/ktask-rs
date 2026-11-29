@@ -14,7 +14,7 @@
 │Mouse: Enabled │Platform                                                                    │               │
 │Run mode: Conti│linux                                                                       │               │
 │Planner approva│Architecture                                                                │               │
-│Delivery: local│x86_64                                                                      │               │
+│Delivery: direc│x86_64                                                                      │               │
 │Dependencies: m│Installation path                                                           │erequisite is  │
 │missing. CLI re│                                                                            │               │
 │               │Components (; in one component, comma between components)                   │               │
@@ -47,7 +47,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled │Platform                                                                    │               │
 │Run mode: Conti│linux                                                                       │               │
 │Planner approva│Architecture                                                                │               │
-│Delivery: local│x86_64                                                                      │               │
+│Delivery: direc│x86_64                                                                      │               │
 │Dependencies: m│Installation path                                                           │erequisite is  │
 │missing. CLI re│                                                                            │               │
 │               │Components (; in one component, comma between components)                   │               │

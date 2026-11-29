@@ -786,7 +786,10 @@ mod tests {
         assert_eq!(saved.version, 1);
         assert_eq!(service.investigation_limits()?, saved);
 
-        assert_eq!(service.operator_model()?, None);
+        assert_eq!(
+            service.operator_model()?.unwrap().identifier(),
+            "claude/fable"
+        );
         let judge = ModelConfig {
             provider: "codex".into(),
             model: "judge".into(),

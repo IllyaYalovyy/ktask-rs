@@ -85,7 +85,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: local via /                                                                             │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -298,7 +298,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: local via /                                                                             │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -369,7 +369,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
-│Delivery: local via origin/main                                                                   │
+│Delivery: local via /                                                                             │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -440,7 +440,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
-│Delivery: direct via origin/main                                                                  │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -511,7 +511,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
-│Delivery: direct via origin/main                                                                  │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -653,7 +653,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
-│Delivery: direct via origin/main                                                                  │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -724,7 +724,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
-│Delivery: direct via origin/main                                                                  │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -734,26 +734,26 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Keyboard r│Save validates all fields together. Cancel changes nothing.                 │          │
-│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
-│Defaults. │Name                                                                        │          │
-│E Export s│▏                                                                           │.         │
-│          │Command                                                                     │          │
+│project's ╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│Checks: li│Leave the timeout blank to use the selected class default.                  │          │
+│Keyboard r│Checks cannot change during running, paused or waiting attempts.            │          │
+│i Report l│Name                                                                        │ole in m  │
+│Defaults. │▏                                                                           │          │
+│E Export s│Command                                                                     │.         │
 │          │                                                                            │          │
 │          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
-│          │45000                                                                       │          │
+│          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
+│          │Check class                                                                 │          │
+│          │< Full >   click / Space to change                                          │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -795,7 +795,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
-│Delivery: direct via origin/main                                                                  │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -805,26 +805,26 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Keyboard r│Save validates all fields together. Cancel changes nothing.                 │          │
-│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
-│Defaults. │Name                                                                        │          │
-│E Export s│▏                                                                           │.         │
-│          │Command                                                                     │          │
+│project's ╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│Checks: li│Leave the timeout blank to use the selected class default.                  │          │
+│Keyboard r│Checks cannot change during running, paused or waiting attempts.            │          │
+│i Report l│Name                                                                        │ole in m  │
+│Defaults. │▏                                                                           │          │
+│E Export s│Command                                                                     │.         │
 │          │                                                                            │          │
 │          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
-│          │45000                                                                       │          │
+│          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
+│          │Check class                                                                 │          │
+│          │< Full >   click / Space to change                                          │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -866,7 +866,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Mouse: Enabled                                                                                    │
 │Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
-│Delivery: direct via origin/main                                                                  │
+│Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
@@ -919,5 +919,268 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
 [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+Project configuration saved
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ Project checks · 100x70 · keyboard+mouse
+ ktask-dev  / run-000000   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Run one preference · no queued work · m: run mode in Current
+ Config
+
+╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
+│Project: run-000000                                                                               │
+│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│resource limits.                                                                                  │
+│Preferences: saved per project and instance.                                                      │
+│                                                                                                  │
+│Mouse: Enabled                                                                                    │
+│Run mode: Run one                                                                                 │
+│Planner approval: Review required                                                                 │
+│Delivery: direct via /                                                                            │
+│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
+│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
+│                                                                                                  │
+│Defaults apply to new tasks; existing revisions stay pinned.                                      │
+│u User defaults: what new projects start with; preview and apply them here.                       │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│code, documents or art; override per project.                                                     │
+│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults. ╭ Project checks ────────────────────────────────────────────────────────────╮          │
+│E Export s│Select a check, then Apply to edit or enable/disable.                       │.         │
+│          │check [enabled]: true                                                       │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Check to open                                                               │          │
+│          │< Add new check >   click / Space to change                                 │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
+[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+Project configuration saved
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ Edit project check #2 · 100x70 · keyboard+mouse
+ ktask-dev  / run-000000   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Run one preference · no queued work · m: run mode in Current
+ Config
+
+╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
+│Project: run-000000                                                                               │
+│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│resource limits.                                                                                  │
+│Preferences: saved per project and instance.                                                      │
+│                                                                                                  │
+│Mouse: Enabled                                                                                    │
+│Run mode: Run one                                                                                 │
+│Planner approval: Review required                                                                 │
+│Delivery: direct via /                                                                            │
+│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
+│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
+│                                                                                                  │
+│Defaults apply to new tasks; existing revisions stay pinned.                                      │
+│u User defaults: what new projects start with; preview and apply them here.                       │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│code, documents or art; override per project.                                                     │
+│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│project's ╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│Checks: li│Leave the timeout blank to use the selected class default.                  │          │
+│Keyboard r│Checks cannot change during running, paused or waiting attempts.            │          │
+│i Report l│Name                                                                        │ole in m  │
+│Defaults. │▏                                                                           │          │
+│E Export s│Command                                                                     │.         │
+│          │                                                                            │          │
+│          │Working directory (relative)                                                │          │
+│          │.                                                                           │          │
+│          │Timeout (ms)                                                                │          │
+│          │                                                                            │          │
+│          │State                                                                       │          │
+│          │< Enabled >   click / Space to change                                       │          │
+│          │Check class                                                                 │          │
+│          │< Full >   click / Space to change                                          │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
+[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+Project configuration saved
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ QUICK CHECK PRESET · 100x70 · keyboard+mouse
+ ktask-dev  / run-000000   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Run one preference · no queued work · m: run mode in Current
+ Config
+
+╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
+│Project: run-000000                                                                               │
+│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│resource limits.                                                                                  │
+│Preferences: saved per project and instance.                                                      │
+│                                                                                                  │
+│Mouse: Enabled                                                                                    │
+│Run mode: Run one                                                                                 │
+│Planner approval: Review required                                                                 │
+│Delivery: direct via /                                                                            │
+│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
+│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
+│                                                                                                  │
+│Defaults apply to new tasks; existing revisions stay pinned.                                      │
+│u User defaults: what new projects start with; preview and apply them here.                       │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│code, documents or art; override per project.                                                     │
+│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│project's ╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│Checks: li│Leave the timeout blank to use the selected class default.                  │          │
+│Keyboard r│Checks cannot change during running, paused or waiting attempts.            │          │
+│i Report l│Name                                                                        │ole in m  │
+│Defaults. │version-bump                                                                │          │
+│E Export s│Command                                                                     │.         │
+│          │true                                                                        │          │
+│          │Working directory (relative)                                                │          │
+│          │.                                                                           │          │
+│          │Timeout (ms)                                                                │          │
+│          │                                                                            │          │
+│          │State                                                                       │          │
+│          │< Enabled >   click / Space to change                                       │          │
+│          │Check class                                                                 │          │
+│          │< Quick >   click / Space to change                                         │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
+[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+Project configuration saved
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ QUICK CHECK PRESET · 80x24 · keyboard+mouse
+ ktask-dev  / run-000000   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ ╭ Edit project check ────────────────────────────────────────────────────────╮
+ │Leave the timeout blank to use the selected class default.                  │
+ │Checks cannot change during running, paused or waiting attempts.            │
+ │Name                                                                        │
+╭│version-bump                                                                │╮
+││Command                                                                     ││
+││true                                                                        ││
+││Working directory (relative)                                                ││
+││.                                                                           ││
+││Timeout (ms)                                                                ││
+││                                                                            ││
+││State                                                                       ││
+││< Enabled >   click / Space to change                                       ││
+││Check class                                                                 ││
+││< Quick >   click / Space to change                                         ││
+╰│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │╯
+[│                                                                            │
+[│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
+[│                                                                            │
+[╰────────────────────────────────────────────────────────────────────────────╯
+Project configuration saved
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ Project configuration saved · 80x24 · keyboard+mouse
+ ktask-dev  / run-000000   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Run one preference · no queued work · m: run mode in Current
+ Config
+
+╭ Config ──────────────────────────────────────────────────────────────────────╮
+│Project: run-000000                                                           │
+│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b:│
+│build caches · R: resource limits.                                            │
+│Preferences: saved per project and instance.                                  │
+│                                                                              │
+│Mouse: Enabled                                                                │
+│Run mode: Run one                                                             │
+│Planner approval: Review required                                             │
+│Delivery: direct via /                                                        │
+│Dependencies: manual external setup; Current Task and Configuration offer r   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
+[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
+[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

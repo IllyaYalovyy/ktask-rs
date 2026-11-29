@@ -13,7 +13,7 @@
 │                              │#6 [stdout] Review verdict · complete: Verified result                      │                              │
 │                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │ contains verified            │
 │                              │#5 [system] review: codex/review · new session                              │                              │
-│                              │#4 [system] Check build: test -f result.txt (timeout 600000 ms)             │ new tokens                   │
+│                              │#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │ new tokens                   │
 │                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │                              │
 │                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
 │                              │#2 [system] execution: codex/execution · new session                        │execution / none              │

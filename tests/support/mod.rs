@@ -40,7 +40,8 @@ pub fn empty_repository(root: &Path) -> Result {
         );
         Ok(())
     };
-    git(&["init", "-q"])?;
+    // The detected delivery branch appears in recorded terminal screens.
+    git(&["init", "-q", "-b", "master"])?;
     std::fs::write(root.join(".git/info/exclude"), "*\n")?;
     git(&[
         "-c",

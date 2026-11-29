@@ -139,6 +139,7 @@ fn real_git_delivery_form_supports_keyboard_and_mouse() -> Result {
     for mouse in [false, true] {
         let scratch = support::sandbox()?;
         let root = scratch.path();
+        offline_setup(root)?;
         let mut t = Terminal::open_real(BIN, root, 80, 24)?;
         screen(&t, mouse, "No current task")?;
         open(&mut t, mouse, "4", "4 Config", "Storage: SQLite")?;
@@ -176,6 +177,15 @@ fn service(root: &Path) -> Result<Service> {
         root,
         None,
     )?)
+}
+/// Exercise setup and inheritance from an explicitly offline, unconfigured model set.
+fn offline_setup(root: &Path) -> Result {
+    let db = Database::open_in(&root.join("state/ktask-dev"))?;
+    db.connection().execute(
+        "INSERT INTO user_defaults(id,row_version,agent_network,check_before_task,check_timeout_ms,continuation,planner_approval,delivery_mode,models_configured) VALUES (1,1,0,1,600000,'queue','automatic','local',1)",
+        [],
+    )?;
+    Ok(())
 }
 fn screen(t: &Terminal, mouse: bool, label: &str) -> Result<String> {
     let rendered = t.screen(label, |s| s.contains(label))?;
@@ -277,6 +287,7 @@ fn real_configuration_forms_mouse_keyboard_restart_and_validation() -> Result {
     for mouse in [false, true] {
         let scratch = support::sandbox()?;
         let root = scratch.path();
+        offline_setup(root)?;
         let mut t = Terminal::open_real(BIN, root, 70, 22)?;
         screen(&t, mouse, "No current task")?;
         open(&mut t, mouse, "4", "4 Config", "Storage: SQLite")?;
@@ -419,7 +430,7 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
     let root = scratch.path();
     let mut a = service(root)?;
     let mut b = service(root)?;
-    let defaults = a.project_defaults()?;
+    let defaults = a.project_overrides()?;
     let configured = std::array::from_fn(|_| {
         Some(ModelConfig {
             provider: "codex".into(),
@@ -447,6 +458,7 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
     b.save_project_overrides(&configured, &updated)?;
     assert_eq!(a.task(id)?.unwrap().definition().definition, d);
     let mut check = ProjectCheck {
+        quick: false,
         id: None,
         name: "build".into(),
         command: "true".into(),
@@ -515,7 +527,7 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
     )?;
     assert_eq!(other.preferences(&config)?, before);
     assert!(other.project_checks()?.is_empty());
-    assert!(other.project_defaults()?.iter().all(Option::is_none));
+    assert!(other.project_overrides()?.iter().all(Option::is_none));
     Ok(())
 }
 
@@ -570,10 +582,6 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
         let project = root.join("project");
         std::fs::create_dir(&project)?;
         support::empty_repository(&project)?;
-        std::fs::write(
-            project.join("Makefile"),
-            "build:\n\tcc x.c\ncheck:\n\t./t\n",
-        )?;
         let at = |path: &Path| -> Result<Service> {
             Ok(Service::open(
                 Database::open_in(&root.join("state/ktask-dev"))?,
@@ -581,6 +589,12 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
                 None,
             )?)
         };
+        offline_setup(root)?;
+        at(&project)?;
+        std::fs::write(
+            project.join("Makefile"),
+            "build:\n\tcc x.c\ncheck:\n\t./t\n",
+        )?;
         let mut t = Terminal::open_project(BIN, root, &project, 110, 44)?;
         screen(&t, mouse, "Set up this project first")?;
         open(&mut t, mouse, "u", "u Readiness", "BLOCK · Project check")?;
@@ -691,10 +705,10 @@ fn new_projects_inherit_user_defaults_and_existing_ones_change_only_when_applied
     let scratch = support::sandbox()?;
     let root = scratch.path();
     let config = root.join("config/ktask-dev");
-    // Built-in defaults reproduce the behavior before user defaults existed.
+    // The first project uses the built-in defaults.
     let mut early = open_project(root, "early")?;
     assert_eq!(early.user_defaults()?, UserDefaults::default());
-    assert!(early.check_before_task()? && !early.agent_network()?);
+    assert!(early.check_before_task()? && early.agent_network()?);
     assert_eq!(early.delivery_config()?.version, 0);
     let early_prefs = early.preferences(&config)?;
     assert_eq!(
@@ -722,8 +736,8 @@ fn new_projects_inherit_user_defaults_and_existing_ones_change_only_when_applied
         assert!(early.save_user_defaults(&saved, &bad).is_err());
     }
     // A project that existed before keeps every setting.
-    assert!(early.check_before_task()? && !early.agent_network()?);
-    assert_eq!(early.delivery_config()?.mode, "local");
+    assert!(early.check_before_task()? && early.agent_network()?);
+    assert_eq!(early.delivery_config()?.mode, "direct");
     assert_eq!(early.preferences(&config)?, early_prefs);
     // Models are inherited, not copied: the project overrides nothing and now sees the
     // user defaults, which only tasks defined afterwards use.
@@ -758,7 +772,7 @@ fn assert_inherited(late: &Service, config: &Path, models: &Defaults) -> Result 
             delivery.remote.as_str(),
             delivery.base_branch.as_str()
         ),
-        ("pr", "origin", "main")
+        ("pr", "", "")
     );
     let prefs = late.preferences(config)?;
     assert_eq!(
@@ -776,6 +790,7 @@ fn apply_to_own_project(mut own: Service, config: &Path, models: &Defaults) -> R
     own.save_check(
         &[],
         &ProjectCheck {
+            quick: false,
             id: None,
             name: "check".into(),
             command: "make check".into(),
@@ -861,6 +876,7 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
     for mouse in [false, true] {
         let scratch = support::sandbox()?;
         let root = scratch.path();
+        offline_setup(root)?;
         let config = root.join("config/ktask-dev");
         let mut t = Terminal::open_real(BIN, root, 100, 70)?;
         screen(&t, mouse, "No current task")?;
@@ -980,10 +996,7 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
         open(&mut t, mouse, "\r", "Apply", "Edit project check")?;
         let form = t.current_screen();
         crate::support::record("FIRST CHECK FORM", mouse, &form);
-        assert_eq!(
-            dfield(&form, "Timeout (ms)").trim_matches(['│', ' ']),
-            "45000"
-        );
+        assert_eq!(dfield(&form, "Timeout (ms)").trim_matches(['│', ' ']), "");
         if mouse {
             t.click("Name")?;
             t.send("check")?;
@@ -994,8 +1007,38 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
         }
         apply(&mut t, mouse)?;
         assert_eq!(service.project_checks()?[0].timeout_ms, 45_000);
+
+        verify_quick_check(&mut t, mouse, &service)?;
         quit(&mut t)?;
     }
+    Ok(())
+}
+
+fn verify_quick_check(t: &mut Terminal, mouse: bool, service: &Service) -> Result {
+    open(t, mouse, "c", "c Checks", "Project checks")?;
+    open(t, mouse, "\r", "Apply", "Edit project check")?;
+    if mouse {
+        t.click("Name")?;
+        t.send("version-bump")?;
+        t.click("Command")?;
+        t.send("true")?;
+        t.click_after("Check class", "< Full >")?;
+    } else {
+        t.send("version-bump\ttrue\t\t\t\t ")?;
+    }
+    let quick = t.screen("quick check preset", |s| {
+        dfield(s, "Check class").contains("< Quick >")
+    })?;
+    crate::support::record("QUICK CHECK PRESET", mouse, &quick);
+    t.resize(80, 24)?;
+    let compact = t.screen("compact quick check preset", |s| {
+        s.contains("Edit project check") && dfield(s, "Check class").contains("< Quick >")
+    })?;
+    crate::support::record("QUICK CHECK PRESET", mouse, &compact);
+    apply(t, mouse)?;
+    let checks = service.project_checks()?;
+    assert!(checks[1].quick);
+    assert_eq!(checks[1].timeout_ms, 600_000);
     Ok(())
 }
 
@@ -1021,6 +1064,7 @@ fn applying_user_defaults_is_atomic_current_and_refused_during_live_work() -> Re
     own.save_check(
         &[],
         &ProjectCheck {
+            quick: false,
             id: None,
             name: "check".into(),
             command: "true".into(),
@@ -1093,7 +1137,7 @@ fn applying_user_defaults_is_atomic_current_and_refused_during_live_work() -> Re
         .to_string();
     assert!(error.contains("live attempt"), "{error}");
     assert_eq!(own.project_checks()?[0].timeout_ms, 1_000);
-    assert_eq!(own.delivery_config()?.mode, "local");
+    assert_eq!(own.delivery_config()?.mode, "direct");
     Ok(())
 }
 

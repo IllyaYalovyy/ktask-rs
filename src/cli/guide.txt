@@ -52,8 +52,9 @@ BEFORE THE FIRST RUN
   - Once per user and instance, save what new projects start with:
         ktask model-default execution --provider claude --model opus --effort high \
             --new-projects
-    Repeat for planning, review, validation and remediation; choose each role explicitly.
-    Then ktask defaults sets agent network, baseline checks, check timeout, run mode,
+    Fresh installs use Claude Opus for planning/review, Sonnet for execution/validation,
+    and Fable for remediation, all at high effort. Set a role to override it.
+    Use ktask defaults to override agent network, baseline checks, the full-check timeout, run mode,
     planner approval and delivery mode; ktask defaults --apply copies them to an existing
     project (without --apply it only shows what would change).
   - In each project, a Git repository root with at least one commit:
