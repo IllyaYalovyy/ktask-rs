@@ -370,6 +370,12 @@ impl Terminal {
         command.env("XDG_DATA_HOME", sandbox.join("data"));
         command.env("XDG_RUNTIME_DIR", sandbox.join("runtime"));
         command.env("TMPDIR", sandbox);
+        // Git words "not a repository" differently when its search for one crosses a mount
+        // point, which depends on where the sandbox lives. Stopping the search above the
+        // sandbox gives one wording everywhere and still finds a repository made inside it.
+        if let Some(above) = sandbox.parent() {
+            command.env("GIT_CEILING_DIRECTORIES", above);
+        }
         command.env(
             "PATH",
             format!("{}:/usr/bin:/bin", sandbox.join("bin").display()),
