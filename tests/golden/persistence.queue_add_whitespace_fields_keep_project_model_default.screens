@@ -38,7 +38,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │› #1   Pending  Default whitespace t… codex/default medium││Default whitespace task               │
-│                                                          ││#1 · Pending · AI                     │
+│                                                          ││#1 · Missing project check · AI       │
 │                                                          ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │
@@ -69,7 +69,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: Al│Effective defaults preview:                                                 │
 ╭ Queue · 1│Execution: codex/default / medium                                           │──────────╮
 │› #1   Pen│Review: claude/opus / high                                                  │          │
-│          │Validation: claude/sonnet / high                                            │          │
+│          │Validation: claude/sonnet / high                                            │ AI       │
 │          │Remediation: claude/fable / high                                            │          │
 │          │Execution provider/model                                                    │          │
 │          │codex/default▏                                                              │          │
@@ -100,7 +100,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: Al│▏                                                                           │
 ╭ Queue · 1│Goal                                                                        │──────────╮
 │› #1   Pen│                                                                            │          │
-│          │Acceptance check                                                            │          │
+│          │Acceptance check                                                            │ AI       │
 │          │                                                                            │          │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
@@ -131,7 +131,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │  #1   Pending  Default whitespace t… codex/default medium││Trimmed effort task                   │
-│› #2   Pending  Trimmed effort task   codex/default high  ││#2 · Pending · AI                     │
+│› #2   Pending  Trimmed effort task   codex/default high  ││#2 · Queued · AI                      │
 │                                                          ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │

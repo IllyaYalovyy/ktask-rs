@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Blocked setup
- Run blocked · u Read╭ Execution readiness ───────────────────────────────────────────────────────╮
+ Run blocked · Missin╭ Execution readiness ───────────────────────────────────────────────────────╮
 ╭ Status · Enter: det│Run blocked · 3 blocker(s)                                                  │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │OK · Execution state                                                        │                    │
@@ -43,7 +43,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Blocked setup
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │

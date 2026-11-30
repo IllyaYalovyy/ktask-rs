@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Needs a commit identity              ╭ Execution readiness ───────────────────────────────────────────────────────╮
- Run blocked · u Readiness shows causes a│Run blocked · 1 blocker(s)                                                  │
+ Run blocked · Git commit identity: Git u│Run blocked · 1 blocker(s)                                                  │
 ╭ Status · Enter: details ───────────────│                                                                            │────────────────────────────────────────╮
 │Pending · AI                            │OK · Execution state                                                        │                                        │
 │No attempts yet                         │OK · Project checks                                                         │                                        │

@@ -127,7 +127,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Queue · stopped · Next #2 · Stopped: Correct the effort
  #1 Stop invalid effort
- Run blocked · u Readiness shows causes and actions
+ Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultr
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
@@ -168,7 +168,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
  #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
- Run blocked · u Readiness show│Effective defaults preview:                                                 │
+ Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
 ╭ Status · Enter: details ─────│Execution: codex/execution / none                                           │──────────────────────────────╮
 │Pending · AI                  │Review: codex/review / none                                                 │                              │
 │Attempt 1                     │Validation: codex/validation / none                                         │                              │
@@ -209,7 +209,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
  #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
- Run blocked · u Readiness show│Effective defaults preview:                                                 │
+ Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
 ╭ Status · Enter: details ─────│Execution: codex/execution / none                                           │──────────────────────────────╮
 │Pending · AI                  │Review: codex/review / none                                                 │                              │
 │Attempt 1                     │Validation: codex/validation / none                                         │                              │
@@ -332,7 +332,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Queue · stopped · Next #2 · Stopped by owner
  #1 Stop invalid effort
- Run blocked · u Readiness shows causes and actions
+ Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultr
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
@@ -373,7 +373,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
  #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
- Run blocked · u Readiness show│Effective defaults preview:                                                 │
+ Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
 ╭ Status · Enter: details ─────│Execution: codex/execution / none                                           │──────────────────────────────╮
 │Pending · AI                  │Review: codex/review / none                                                 │                              │
 │Attempt 1                     │Validation: codex/validation / none                                         │                              │
@@ -414,7 +414,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
  #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
- Run blocked · u Readiness show│Effective defaults preview:                                                 │
+ Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
 ╭ Status · Enter: details ─────│Execution: codex/execution / none                                           │──────────────────────────────╮
 │Pending · AI                  │Review: codex/review / none                                                 │                              │
 │Attempt 1                     │Validation: codex/validation / none                                         │                              │

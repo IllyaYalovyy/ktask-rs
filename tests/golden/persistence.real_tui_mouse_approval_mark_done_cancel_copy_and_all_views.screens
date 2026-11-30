@@ -4,7 +4,7 @@
  Current #3 · Pending   |   Queue 1 · History 2
  Queue preference · last task · m: run mode in Current
  #3 Cancel and copy
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Persist a real task             │
 │No attempts yet             ││Proof: Survives restart               │
@@ -30,13 +30,13 @@ Copied to the queue as #3
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 ─────────────────────────╮╭ Details · click for full ╮
 │› #3   Pending  Cancel and copy         ││Cancel and copy           │
-│                                        ││#3 · Pending · AI         │
+│                                        ││#3 · Missing check and    │
+│                                        ││role models · AI          │
 │                                        ││                          │
 │                                        ││Goal: Persist a real task │
 │                                        ││                          │
 │                                        ││Check: Survives restart   │
 │                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]

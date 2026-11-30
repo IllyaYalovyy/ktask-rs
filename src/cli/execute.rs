@@ -4,16 +4,78 @@ use super::{
     output::{self, Reply},
 };
 use crate::application::{
-    self as app, Definition, ModelConfig, Service, Task, VersionedTask, settings, transfer,
+    self as app, Definition, ModelConfig, Service, Task, VersionedTask, settings,
+    situation::{Readiness, Runtime, Situation, TaskFacts},
+    transfer,
 };
 use serde_json::json;
 
-fn task_with_dependencies(service: &mut Service, id: i64) -> Result<Reply> {
-    let mut reply = Reply::task(&task(service, id)?);
-    if let Some(pause) = service
+fn task_situation(
+    service: &Service,
+    paths: &crate::instance::Paths,
+    task: &Task,
+    current: bool,
+    launch_capacity: bool,
+) -> Result<Situation> {
+    let facts = TaskFacts::of(task);
+    let registered = || -> crate::storage::Result<bool> {
+        Ok(crate::runner::registration::active(paths, service.project_id)?.is_some())
+    };
+    let runtime = if current {
+        Runtime::new(
+            registered()?,
+            crate::runner::registration::observer_alive(paths)?,
+            service.execution_session()?.as_ref(),
+            launch_capacity,
+        )
+    } else {
+        Runtime::default()
+    };
+    let initial = facts.situation(runtime, &Readiness::Unknown);
+    if current && initial == Situation::Queued {
+        let readiness = crate::readiness::inspect(service, Some(task), None).summary();
+        if registered()? != runtime.supervisor {
+            return Ok(facts.situation(
+                Runtime {
+                    supervisor: true,
+                    ..runtime
+                },
+                &Readiness::Unknown,
+            ));
+        }
+        return Ok(facts.situation(runtime, &readiness));
+    }
+    Ok(initial)
+}
+
+fn task_with_dependencies(
+    service: &mut Service,
+    paths: &crate::instance::Paths,
+    id: i64,
+) -> Result<Reply> {
+    let task = task(service, id)?;
+    let mut reply = Reply::task(&task);
+    let pause = service
         .launch_storage_pause()?
-        .filter(|pause| pause.task == id)
-    {
+        .filter(|pause| pause.task == id);
+    let situation = task_situation(
+        service,
+        paths,
+        &task,
+        service.current_id()? == Some(id),
+        pause.is_some(),
+    )?;
+    reply.data["situation"] = situation.report();
+    if situation.label() != task.state().label() {
+        reply.text.push_str(&format!(
+            "Execution: {}{}\n",
+            output::safe(situation.label()),
+            situation
+                .detail()
+                .map_or(String::new(), |detail| format!(" · {detail}")),
+        ));
+    }
+    if let Some(pause) = pause {
         reply.add_storage_pause(&pause);
     }
     let dependencies = service.dependencies(id)?;
@@ -522,6 +584,45 @@ fn defaults(
     })
 }
 
+fn list_reply(
+    service: &mut Service,
+    paths: &crate::instance::Paths,
+    scope: Scope,
+    search: Option<&str>,
+    filter: Option<Kind>,
+) -> Result<Reply> {
+    let mut rows = tasks(service, scope)?;
+    rows.retain(|t| {
+        filter.is_none_or(|k| t.definition().definition.kind == kind(k))
+            && search.is_none_or(|s| {
+                crate::application::search::matches(
+                    t.id,
+                    t.state(),
+                    &t.definition().definition.title,
+                    s,
+                )
+            })
+    });
+    let current_id = service.current_id()?;
+    let launch_capacity = service.launch_storage_pause()?;
+    let mut reply = Reply::list(&rows);
+    if let Some(entries) = reply.data["tasks"].as_array_mut() {
+        for (entry, task) in entries.iter_mut().zip(&rows) {
+            let situation = task_situation(
+                service,
+                paths,
+                task,
+                Some(task.id) == current_id,
+                launch_capacity
+                    .as_ref()
+                    .is_some_and(|pause| pause.task == task.id),
+            )?;
+            entry["situation"] = situation.report();
+        }
+    }
+    Ok(reply)
+}
+
 pub(super) fn command(
     service: &mut Service,
     config: &std::path::Path,
@@ -837,23 +938,9 @@ pub(super) fn command(
             scope,
             search,
             kind: filter,
-        } => {
-            let mut rows = tasks(service, *scope)?;
-            rows.retain(|t| {
-                filter.is_none_or(|k| t.definition().definition.kind == kind(k))
-                    && search.as_ref().is_none_or(|s| {
-                        crate::application::search::matches(
-                            t.id,
-                            t.state(),
-                            &t.definition().definition.title,
-                            s,
-                        )
-                    })
-            });
-            Ok(Reply::list(&rows))
-        }
+        } => list_reply(service, paths, *scope, search.as_deref(), *filter),
         Command::Show { id, manifest } => {
-            let mut reply = task_with_dependencies(service, *id)?;
+            let mut reply = task_with_dependencies(service, paths, *id)?;
             if *manifest {
                 add_manifest(service, *id, &mut reply)?;
             }
@@ -878,8 +965,8 @@ pub(super) fn command(
                 text: content,
             })
         }
-        Command::Current => match service.snapshot_brief()?.queue.first() {
-            Some(current) => task_with_dependencies(service, current.id),
+        Command::Current => match service.current_id()? {
+            Some(id) => task_with_dependencies(service, paths, id),
             None => Ok(Reply {
                 data: json!(null),
                 text: "No current task.\n".into(),

@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Offline Claude             ╭ Execution readiness ───────────────────────────────────────────────────────╮
- Run blocked · u Readiness show│Run blocked · 1 blocker(s)                                                  │
+ Run blocked · Writable workers│Run blocked · 1 blocker(s)                                                  │laude Code cannot enforce Agent
 ╭ Status · Enter: details ─────│                                                                            │──────────────────────────────╮
 │Pending · AI                  │OK · Execution state                                                        │                              │
 │No attempts yet               │OK · Project checks                                                         │                              │

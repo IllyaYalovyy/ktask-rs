@@ -48,13 +48,9 @@ impl App {
                 (matches!(self.view, View::Current | View::Queue)
                     || self.view == View::Config
                         && current.is_some_and(|t| t.status() == Status::NeedsDependency))
-                    && self.supervisor_alive != Some(true)
-                    && current.is_some_and(|t| {
-                        t.definition().kind.runs_ai()
-                            && t.status()
-                                .forward()
-                                .is_some_and(|step| step != TaskAction::Approve)
-                    })
+                    && self
+                        .forward_action()
+                        .is_some_and(|step| step != TaskAction::Approve)
             }
             Action::Answer => self.view == View::Current && allows(current, TaskAction::Answer),
             // A live run can be paused from every screen, not only Current.

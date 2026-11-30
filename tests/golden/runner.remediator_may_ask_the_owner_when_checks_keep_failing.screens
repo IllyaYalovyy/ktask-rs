@@ -14,8 +14,8 @@
 │Tokens 120 new · 80 cached · 20 out         │╰────────────────────────────────────────────────────╯
 │140 new tokens                              │╭ Report · attempt 1 · o: raw log ───────────────────╮
 │Budget 0 of 3 used                          ││Outcome: Waiting                                    │
-│Can run · u Readiness                       ││                                                    │
-│Repair      ✓ succeeded                     ││Worker claim (unverified):                          │
+│Repair      ✓ succeeded                     ││                                                    │
+│Checks      ✗ failed                        ││Worker claim (unverified):                          │
 ╰────────────────────────────────────────────╯│Verified result                                     │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                    │
 │• Supervisor yielded this attempt for resume││Supervisor check build · failed                     │
@@ -45,8 +45,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Tokens 120│                                                                            │──────────╯
 │140 new to│                                                                            │──────────╮
 │Budget 0 o│Answer                                                                      │          │
-│Can run · │▏                                                                           │          │
-│Repair    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Repair    │▏                                                                           │          │
+│Checks    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 ╰──────────│                                                                            │          │
 ╭ Activity │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │• Supervis│                                                                            │          │

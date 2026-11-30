@@ -7,7 +7,7 @@
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │  #1   Running  Running first          codex/fixture-model││Pending second                        │
-│› #2   Pending  Pending second         codex/fixture-model││#2 · Pending · AI                     │
+│› #2   Pending  Pending second         codex/fixture-model││#2 · Queued · AI                      │
 │                                                          ││                                      │
 │                                                          ││Goal: Persist a real task             │
 │                                                          ││                                      │
@@ -38,7 +38,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
 │  #1   Running  Running first           ││Pending second            │
-│› #2   Pending  Pending second          ││#2 · Pending · AI         │
+│› #2   Pending  Pending second          ││#2 · Queued · AI          │
 │                                        ││                          │
 │                                        ││Goal: Persist a real task │
 │                                        ││                          │

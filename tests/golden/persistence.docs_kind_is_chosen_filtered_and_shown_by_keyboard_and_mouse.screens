@@ -7,7 +7,7 @@
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │  #1   Pending  Plain AI task            unconfigured     ││Key docs                              │
-│› #2   Pending  [Docs] Key docs          codex/worker high││#2 · Pending · Docs                   │
+│› #2   Pending  [Docs] Key docs          codex/worker high││#2 · Queued · Docs                    │
 │                                                          ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │
@@ -38,7 +38,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 3 / 3 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │  #1   Pending  Plain AI task            unconfigured     ││Mouse docs                            │
-│  #2   Pending  [Docs] Key docs          codex/worker high││#3 · Pending · Docs                   │
+│  #2   Pending  [Docs] Key docs          codex/worker high││#3 · Queued · Docs                    │
 │› #3   Pending  [Docs] Mouse docs        codex/mouse      ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │
@@ -69,7 +69,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: Docs  |  Search: / to search
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │› #2   Pending  [Docs] Key docs          codex/worker high││Key docs                              │
-│  #3   Pending  [Docs] Mouse docs        codex/mouse      ││#2 · Pending · Docs                   │
+│  #3   Pending  [Docs] Mouse docs        codex/mouse      ││#2 · Queued · Docs                    │
 │                                                          ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │
@@ -100,7 +100,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: Docs  |  Search: / to search
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │› #2   Pending  [Docs] Key docs          codex/worker high││Key docs                              │
-│  #3   Pending  [Docs] Mouse docs        codex/mouse      ││#2 · Pending · Docs                   │
+│  #3   Pending  [Docs] Mouse docs        codex/mouse      ││#2 · Queued · Docs                    │
 │                                                          ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │

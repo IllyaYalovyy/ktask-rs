@@ -14,7 +14,7 @@
 │Tokens none reported yet                    │╰────────────────────────────────────────────────────────────────────────╯
 │none yet                                    │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
 │Budget 0 of 3 used                          ││                                                                        │
-│Run blocked (6) · u Readiness               ││                                                                        │
+│                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
@@ -77,7 +77,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │› #2   Needs input Other asking task               codex/fixture-model││Other asking task                             │
-│  #1   Pending     Asks the owner                  codex/fixture-model││#2 · Needs input · AI                         │
+│  #1   Pending     Asks the owner                  codex/fixture-model││#2 · Answer saved · AI                        │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -119,7 +119,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Tokens none reported yet                    │╰────────────────────────────────────────────────────────────────────────╯
 │none yet                                    │╭ Log · following · attempt 2 ───────────────────────────────────────────╮
 │Budget 0 of 3 used                          ││                                                                        │
-│Run blocked (6) · u Readiness               ││                                                                        │
+│                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                        │

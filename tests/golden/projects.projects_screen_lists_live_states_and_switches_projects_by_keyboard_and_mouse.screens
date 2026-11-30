@@ -1,10 +1,10 @@
 @@ STARTUP IN A PROJECT · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue preference · Next #112: Projects fixture 112 · m: run mode in Current
  #111 Projects fixture 111
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
 │Pending · AI                                ││Goal: Show this project among the others                      │
 │No attempts yet                             ││Proof: Listed on Projects                                     │
@@ -30,18 +30,18 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PROJECTS · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue preference · Next #112: Projects fixture 112 · m: run mode in Current
- Projects · 4 registered · 0 running · 1 need you
+ Projects · 4 registered · 0 running · 2 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
-│› * alpha-app  Ready          110 queued · #111 Projects fixtur…││alpha-app · open                          │
-│    beta-lib   Needs approval   1 queued · #221 Approve the bet…││/tmp/ktask-screens-----------------------/│
-│    delta-gone Missing folder   0 queued · No unfinished task   ││ktask-test-scratch/run-000000/alpha-app   │
-│    gamma-docs Idle             0 queued · No unfinished task   ││                                          │
-│                                                                ││State: Ready                              │
+│› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
+│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
+│    gamma-docs Idle                            0 queued · No un…││                                          │
+│                                                                ││State: Missing check and role models      │
 │                                                                ││Runner: not running                       │
 │                                                                ││Current: #111 Projects fixture 111 ·      │
 │                                                                ││Pending                                   │
@@ -61,18 +61,18 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ LIVE CHANGE · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ ktask-dev  / alpha-app   SQLite · real tasks   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue preference · Next #112: Projects fixture 112 · m: run mode in Current
- Projects · 4 registered · 0 running · 1 need you
+ Projects · 4 registered · 0 running · 3 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
-│› * alpha-app  Ready          110 queued · #111 Projects fixtur…││alpha-app · open                          │
-│    beta-lib   Needs approval   1 queued · #221 Approve the bet…││/tmp/ktask-screens-----------------------/│
-│    delta-gone Missing folder   0 queued · No unfinished task   ││ktask-test-scratch/run-000000/alpha-app   │
-│    gamma-docs Ready            1 queued · #222 Write the gamma…││                                          │
-│                                                                ││State: Ready                              │
+│› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
+│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
+│    gamma-docs Missing check and role models   1 queued · #222 …││                                          │
+│                                                                ││State: Missing check and role models      │
 │                                                                ││Runner: not running                       │
 │                                                                ││Current: #111 Projects fixture 111 ·      │
 │                                                                ││Pending                                   │
@@ -92,18 +92,18 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ LIVE RUNNER · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 1 running
+ ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 1 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue preference · Next #112: Projects fixture 112 · m: run mode in Current
- Projects · 4 registered · 1 running · 1 need you
+ Projects · 4 registered · 1 running · 2 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
-│› * alpha-app  Ready          110 queued · #111 Projects fixtur…││alpha-app · open                          │
-│    beta-lib   Needs approval   1 queued · #221 Approve the bet…││/tmp/ktask-screens-----------------------/│
-│    delta-gone Missing folder   0 queued · No unfinished task   ││ktask-test-scratch/run-000000/alpha-app   │
-│    gamma-docs Running          1 queued · #222 Write the gamma…││                                          │
-│                                                                ││State: Ready                              │
+│› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
+│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
+│    gamma-docs Starting                        1 queued · #222 …││                                          │
+│                                                                ││State: Missing check and role models      │
 │                                                                ││Runner: not running                       │
 │                                                                ││Current: #111 Projects fixture 111 ·      │
 │                                                                ││Pending                                   │
@@ -123,7 +123,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ OPENED ANOTHER PROJECT · 110x30 · keyboard+mouse
- ktask-dev  / beta-lib   SQLite · real tasks   Projects: 1 need you · 0 running
+ ktask-dev  / beta-lib   SQLite · real tasks   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #221 · Needs approval   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
@@ -154,17 +154,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MISSING FOLDER · 110x30 · keyboard+mouse
- ktask-dev  / beta-lib   SQLite · real tasks   Projects: 1 need you · 0 running
+ ktask-dev  / beta-lib   SQLite · real tasks   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #221 · Needs approval   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
- Projects · 4 registered · 0 running · 1 need you
+ Projects · 4 registered · 0 running · 3 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
-│    alpha-app  Ready          110 queued · #111 Projects fixtur…││delta-gone                                │
-│  * beta-lib   Needs approval   1 queued · #221 Approve the bet…││/tmp/ktask-screens-----------------------/│
-│›   delta-gone Missing folder   0 queued · No unfinished task   ││ktask-test-scratch/run-000000/delta-gone  │
-│    gamma-docs Ready            1 queued · #222 Write the gamma…││                                          │
+│    alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
+│  * beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│›   delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/delta-gone  │
+│    gamma-docs Missing check and role models   1 queued · #222 …││                                          │
 │                                                                ││State: Missing folder                     │
 │                                                                ││Runner: not running                       │
 │                                                                ││Current: No unfinished task               │
@@ -185,7 +185,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 delta-gone: folder is missing · restore /tmp/ktask-screens-----------------------/ktask-test-scratch/run-0000…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ RETURNED TO THE FIRST PROJECT · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ ktask-dev  / alpha-app   SQLite · real tasks   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue preference · Next #112: Projects fixture 112 · m: run mode in Current
@@ -193,7 +193,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 4 / 110 · Model ───────────────────────────────────────╮╭ Details · click for full ────────────────╮
 │  #111 Pending  Projects fixture 111                unconfigured││Projects fixture 114                      │
-│  #112 Pending  Projects fixture 112                unconfigured││#114 · Pending · AI                       │
+│  #112 Pending  Projects fixture 112                unconfigured││#114 · Queued · AI                        │
 │  #113 Pending  Projects fixture 113                unconfigured││                                          │
 │› #114 Pending  Projects fixture 114                unconfigured││Goal: Show this project among the others  │
 │  #115 Pending  Projects fixture 115                unconfigured││                                          │

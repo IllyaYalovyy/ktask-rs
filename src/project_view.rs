@@ -7,7 +7,7 @@ use crate::{
     instance::Paths,
     lens_ui,
     presentation::{
-        self as model, Status,
+        self as model,
         task_text::{self, Detail},
     },
     readiness::Readiness,
@@ -25,6 +25,8 @@ pub(crate) struct ProjectData {
     /// Newest first: (task id, message).
     pub events: Vec<(Option<i64>, String)>,
     pub supervisor_alive: bool,
+    pub observer_alive: bool,
+    pub runner_registered: bool,
 }
 
 pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, String> {
@@ -47,6 +49,11 @@ pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, 
             history: snapshot.history,
             events: snapshot.events,
             supervisor_alive,
+            runner_registered: crate::runner::registration::active(paths, service.project_id)
+                .map_err(|e| e.to_string())?
+                .is_some(),
+            observer_alive: crate::runner::registration::observer_alive(paths)
+                .map_err(|e| e.to_string())?,
         })
     })
 }
@@ -76,19 +83,6 @@ pub(crate) fn launch_issue(
     current.map_or(Ok(None), |id| {
         service.latest_launch_issue(id).map_err(|e| e.to_string())
     })
-}
-
-/// What blocks running the current task.
-pub(crate) fn inspect_readiness(
-    service: &Service,
-    current: Option<&domain::Task>,
-    supervisor_alive: bool,
-) -> Readiness {
-    crate::readiness::inspect(
-        service,
-        current.map(|task| (task.state(), task)),
-        supervisor_alive,
-    )
 }
 
 /// Replaces the screen's projection with `data`, keeping view, selection and scroll; a new
@@ -139,21 +133,25 @@ pub(crate) fn show(
 
 /// The Readiness dialog for the report on screen.
 pub(crate) fn readiness_dialog(screen: &Screen, launch_issue: Option<&str>) -> Dialog {
-    let report = screen.readiness.clone().unwrap_or_else(|| Readiness {
-        lines: vec!["BLOCK · Not inspected yet → Refresh before running".into()],
-        blockers: 1,
-        refresh_failed: false,
-    });
-    let mut body = format!(
-        "{} · {} blocker(s)\n\n{}",
-        if report.blockers == 0 {
-            "Can run"
-        } else {
-            "Run blocked"
-        },
-        report.blockers,
-        report.lines.join("\n")
-    );
+    let report = screen
+        .readiness
+        .clone()
+        .unwrap_or_else(|| Readiness::refresh_error("Not inspected yet"));
+    if report.live {
+        return Dialog::new(
+            DialogKind::Readiness,
+            "Execution readiness",
+            &report.lines.join("\n"),
+            vec![],
+        );
+    }
+    let heading = match screen.current_situation {
+        Some(domain::situation::Situation::Capacity) => "Capacity limit".into(),
+        Some(domain::situation::Situation::Answer) => "Needs input · answer to continue".into(),
+        _ if report.blockers == 0 => "Can run · 0 blocker(s)".into(),
+        _ => format!("Run blocked · {} blocker(s)", report.blockers),
+    };
+    let mut body = format!("{heading}\n\n{}", report.lines.join("\n"));
     if let Some(issue) = launch_issue
         && !report.refresh_failed
     {
@@ -491,14 +489,6 @@ pub(crate) fn find_label(section: EvidenceSection) -> Option<&'static str> {
         EvidenceSection::Transcripts => Some("Find transcript"),
         _ => None,
     }
-}
-
-/// The task a running supervisor is on, whose readiness cannot change until it ends.
-pub(crate) fn running(screen: &Screen) -> Option<usize> {
-    screen
-        .current()
-        .filter(|task| screen.supervisor_alive == Some(true) && task.status() == Status::Running)
-        .map(|task| task.id)
 }
 
 #[cfg(test)]

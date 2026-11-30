@@ -23,13 +23,10 @@ fn color(attention: Attention) -> Color {
         Attention::Running => ACCENT,
         Attention::NeedsOwner | Attention::Paused => WARN,
         Attention::Missing => BAD,
-        Attention::Ready => TEXT,
+        Attention::Waiting => ACCENT,
+        Attention::Ready | Attention::Queued => TEXT,
         Attention::Idle => MUTED,
     }
-}
-
-fn state(row: &Row) -> &'static str {
-    row.project.state_label(row.runner_alive)
 }
 
 /// The header's count across projects, shown once there is more than one.
@@ -37,9 +34,12 @@ pub(super) fn summary(app: &App) -> Span<'static> {
     if app.hub.rows.len() < 2 {
         return Span::raw("");
     }
-    let (running, needs) = app.hub.counts();
+    let (running, waiting, needs) = app.hub.counts();
     Span::styled(
-        format!("   Projects: {needs} need you · {running} running"),
+        format!(
+            "   Projects: {needs} need you · {running} running{}",
+            wait_count(waiting)
+        ),
         Style::new().fg(if needs > 0 {
             WARN
         } else if running > 0 {
@@ -48,6 +48,14 @@ pub(super) fn summary(app: &App) -> Span<'static> {
             MUTED
         }),
     )
+}
+
+fn wait_count(waiting: usize) -> String {
+    if waiting == 0 {
+        String::new()
+    } else {
+        format!(" · {waiting} waiting")
+    }
 }
 
 fn current(row: &Row) -> String {
@@ -70,14 +78,22 @@ fn details(app: &App, row: &Row) -> String {
         (Attention::NeedsOwner, _) => "Waiting for you · Enter opens it.",
         _ => "Enter opens it.",
     };
+    let state = format!("State: {}", row.label());
+    let folder = project.root.display();
+    let location = match row.situation.as_ref().and_then(|s| s.detail()) {
+        Some(detail) => format!("{state}\n{detail}\n{folder}"),
+        None => format!("{folder}\n\n{state}"),
+    };
     format!(
-        "{}{}\n{}\n\nState: {}\nRunner: {}\nCurrent: {}{}\nQueue: {} unfinished · History: {} finished\n\n{hint}",
+        "{}{}\n{location}\nRunner: {}\nCurrent: {}{}\nQueue: {} unfinished · History: {} finished\n\n{hint}",
         project.name,
         if open { " · open" } else { "" },
-        project.root.display(),
-        state(row),
         if row.runner_alive {
-            "working in the background"
+            if row.attention() == Attention::Running {
+                "working in the background"
+            } else {
+                "supervisor alive"
+            }
         } else {
             "not running"
         },
@@ -85,14 +101,17 @@ fn details(app: &App, row: &Row) -> String {
         project
             .current
             .as_ref()
-            .map_or(String::new(), |task| format!(" · {}", task.state.label())),
+            .map_or(String::new(), |task| format!(
+                " · {}",
+                task.facts.phase.label()
+            )),
         project.queued,
         project.finished,
     )
 }
 
 pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) {
-    let (running, needs) = app.hub.counts();
+    let (running, waiting, needs) = app.hub.counts();
     let hint = match (&app.hub.error, &app.hub.unregistered) {
         (Some(error), _) => Line::styled(format!(" Refresh failed: {error}"), Style::new().fg(BAD)),
         (None, Some(folder)) => Line::raw(format!(
@@ -105,8 +124,9 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         Paragraph::new(vec![
             Line::styled(
                 format!(
-                    " Projects · {} registered · {running} running · {needs} need you",
-                    app.hub.rows.len()
+                    " Projects · {} registered · {running} running · {needs} need you{}",
+                    app.hub.rows.len(),
+                    wait_count(waiting)
                 ),
                 Style::new().fg(ACCENT),
             ),
@@ -137,9 +157,12 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         .max()
         .unwrap_or(0)
         .min(NAME_WIDTH);
-    let state_width = app.hub.rows.iter().map(|row| state(row).len()).max();
-    let state_width = state_width.unwrap_or(0);
+    let state_width = app.hub.rows.iter().map(|row| width(row.label())).max();
     let row_width = list.width.saturating_sub(4) as usize;
+    let state_width = state_width
+        .unwrap_or(0)
+        .min(30)
+        .min(row_width.saturating_sub(name_width + 4));
     let items: Vec<_> = app
         .hub
         .rows
@@ -153,7 +176,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
                 " "
             };
             let prefix = format!("{marker} {name}{pad} ");
-            let label = format!("{:<state_width$} ", state(row));
+            let label = format!("{:<state_width$} ", shortened(row.label(), state_width));
             let rest = format!("{:>3} queued · {}", row.project.queued, current(row));
             // A narrow list keeps name and state; the details pane has the rest.
             let room = row_width.saturating_sub(width(&prefix) + width(&label));

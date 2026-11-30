@@ -14,8 +14,8 @@
 │Tokens 60 new · 40 cached · 10 out          │╰────────────────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ───────────────────╮
 │Budget 0 of 3 used                          ││Outcome: Waiting                                    │
-│Can run · u Readiness                       ││                                                    │
-│Execution   ✓ succeeded                     ││Worker claim (unverified):                          │
+│Execution   ✓ succeeded                     ││                                                    │
+│Repair      ✓ succeeded                     ││Worker claim (unverified):                          │
 ╰────────────────────────────────────────────╯│Need direction                                      │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                    │
 │• Supervisor yielded this attempt for resume││Remediation · waiting · codex/remediation verdict:  │
@@ -45,8 +45,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Tokens 60 │                                                                            │──────────╯
 │70 new tok│                                                                            │──────────╮
 │Budget 0 o│Answer                                                                      │          │
-│Can run · │▏                                                                           │          │
-│Execution │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Execution │▏                                                                           │          │
+│Repair    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 ╰──────────│                                                                            │          │
 ╭ Activity │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │• Supervis│                                                                            │verdict:  │
@@ -76,8 +76,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Tokens 60 │                                                                            │──────────╯
 │70 new tok│                                                                            │──────────╮
 │Budget 0 o│Answer                                                                      │          │
-│Can run · │▏                                                                           │          │
-│Execution │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Execution │▏                                                                           │          │
+│Repair    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 ╰──────────│                                                                            │          │
 ╭ Activity │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │• Supervis│                                                                            │verdict:  │

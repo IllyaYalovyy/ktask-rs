@@ -106,6 +106,11 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
             t.status(),
             Status::Running | Status::Paused | Status::NeedsInput
         );
+        if let Some(crate::application::situation::Situation::Provider(wait)) =
+            app.current_situation
+        {
+            return format!("Current #{} · {}", t.id, wait.label());
+        }
         let supervisor = match app.supervisor_alive.filter(|_| live) {
             Some(true) => " · supervisor alive",
             Some(false) => " · runner stopped",
@@ -196,6 +201,9 @@ fn stop_error(reason: &str) -> Option<&str> {
 }
 
 fn queue_progress(app: &App, width: u16) -> String {
+    if let Some(crate::application::situation::Situation::Provider(wait)) = app.current_situation {
+        return shortened(&format!(" {}", wait.detail()), width as usize);
+    }
     if let Some(session) = &app.execution_session {
         let mode = if session.mode == "queue" {
             "Queue"
@@ -324,14 +332,14 @@ fn controls(app: &App) -> Vec<(&'static str, Action)> {
 
 /// The forward move for the current task's state.
 fn run_label(app: &App) -> &'static str {
-    match app
-        .current()
-        .map(|task| (task.status(), task.awaits_answer()))
-    {
-        Some((Status::NeedsInput, true)) => "r Answer",
-        Some((Status::NeedsDependency, _)) => "r Recheck",
-        Some((Status::Paused | Status::NeedsInput, _)) => "r Resume",
-        Some((Status::Failed, _)) => "r Retry",
+    use crate::presentation::TaskAction;
+    match app.forward_action() {
+        Some(TaskAction::Answer) if app.current().is_some_and(|task| task.awaits_answer()) => {
+            "r Answer"
+        }
+        Some(TaskAction::Recheck) => "r Recheck",
+        Some(TaskAction::Resume | TaskAction::Answer) => "r Resume",
+        Some(TaskAction::Retry) => "r Retry",
         _ if app.auto_advance => "r Run queue",
         _ => "r Run one",
     }

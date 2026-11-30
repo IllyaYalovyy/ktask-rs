@@ -4,11 +4,7 @@
 //! its background supervisor.
 use crate::{
     app::{Action, App, Screen, View},
-    application::{
-        Service,
-        overview::{Attention, Project},
-        registry,
-    },
+    application::{Service, overview::Attention, registry},
     backend::Backend,
     dialog::{Dialog, DialogKind, Field},
     instance::{Instance, Paths},
@@ -26,17 +22,7 @@ pub(crate) const PROJECT_NAME: &str = "Project name";
 pub(crate) const NEW_FOLDER: &str = "New folder";
 pub(crate) const CONFIRM_NAME: &str = "Type the project name to delete it";
 
-#[derive(Clone, PartialEq, Eq)]
-pub(crate) struct Row {
-    pub project: Project,
-    pub runner_alive: bool,
-}
-
-impl Row {
-    pub fn attention(&self) -> Attention {
-        self.project.attention(self.runner_alive)
-    }
-}
+pub(crate) use crate::runner::registration::ListedProject as Row;
 
 type Workspace = (Box<dyn Backend>, Screen);
 
@@ -109,16 +95,7 @@ impl Hub {
         };
         let listed = crate::runner::registration::listed(&source.paths, &source.db);
         let (rows, error) = match listed {
-            Ok(listed) => (
-                listed
-                    .into_iter()
-                    .map(|(project, runner_alive)| Row {
-                        project,
-                        runner_alive,
-                    })
-                    .collect(),
-                None,
-            ),
+            Ok(listed) => (listed, None),
             Err(error) => (self.rows.clone(), Some(error.to_string())),
         };
         let changed = rows != self.rows || error != self.error;
@@ -158,15 +135,19 @@ impl Hub {
         self.position().map(|index| &self.rows[index])
     }
 
-    /// Projects with a live runner, and projects whose current task waits for the owner.
-    pub fn counts(&self) -> (usize, usize) {
+    /// Counts actual execution, automatic waits and work that needs intervention.
+    pub fn counts(&self) -> (usize, usize, usize) {
         let count = |wanted| {
             self.rows
                 .iter()
                 .filter(|row| row.attention() == wanted)
                 .count()
         };
-        (count(Attention::Running), count(Attention::NeedsOwner))
+        (
+            count(Attention::Running),
+            count(Attention::Waiting),
+            count(Attention::NeedsOwner),
+        )
     }
 
     fn navigate(&mut self, code: KeyCode, page: usize) {

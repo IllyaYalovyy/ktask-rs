@@ -4,15 +4,15 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
  #1 Wait for shared capacity
- Ready · r Run queue; checks and repair run automatically
+ Capacity limit · u Readiness · r Run after reclaiming space
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
+│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
+│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
+│                                            ││Waiting for storage capacity.                                           │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -47,15 +47,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
  #1 Wait for shared capacity
- Ready · r Run queue; checks and repair run automatically
+ Capacity limit · u Readiness · r Run after reclaiming space
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
+│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
+│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
+│                                            ││Waiting for storage capacity.                                           │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 │                                            ││                                                                        │
 │                    ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
 │                    │Storage capacity reserve reached. 2961408 of 1048576 bytes and 11 of 100000 │                    │
@@ -133,16 +133,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
  #1 Wait for shared capacity
- Ready · r Run queue; checks and repair run automatically
+ Capacity limit · u Readiness · r Run after reclaiming space
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
-│Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; │
-│                                            ││this pane follows its log.                               │
-│                                            ││Defaults and checks live in Config; c pins models for    │
-│                                            ││this task.                                               │
+│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
+│Budget 0 of 3 used                          │╭ Log · following ────────────────────────────────────────╮
+│                                            ││Waiting for storage capacity.                            │
+│                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
@@ -166,15 +166,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
  #1 Wait for shared capacity
- Ready · r Run queue; checks and repair run automatically
+ Capacity limit · u Readiness · r Run after reclaiming space
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
-│Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
-│Model codex/╭ Raise and resume ──────────────────────────────────────────────────────────╮─────────────╮
-│Budget 0 of │Storage capacity reserve reached. 2961408 of 1048576 bytes and 11 of 100000 │ supervisor; │
+│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
+│Budget 0 of ╭ Raise and resume ──────────────────────────────────────────────────────────╮─────────────╮
+│            │Storage capacity reserve reached. 2961408 of 1048576 bytes and 11 of 100000 │             │
 │            │files/directories projected at the pause.                                   │             │
-│            │                                                                            │odels for    │
+│            │                                                                            │             │
 │            │Raise storage_max_bytes from 1048576 bytes to 11845634 bytes                │             │
 │            │                                                                            │             │
 │            │                                                                            │             │

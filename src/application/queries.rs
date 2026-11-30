@@ -817,6 +817,28 @@ impl Service {
         tx.commit()?;
         Ok(task)
     }
+    /// A pending task and its definitions, without attempt history or output.
+    pub(crate) fn pending_for_readiness(&mut self, id: i64) -> Result<Option<Task>> {
+        let tx = self.db.connection_mut().transaction()?;
+        let task = tx
+            .query_row(
+                &format!(
+                    "SELECT {TASK_COLUMNS} FROM current_tasks WHERE project_id = ?1 AND id = ?2 AND status = 'ready'"
+                ),
+                params![self.project_id, id],
+                task_row,
+            )
+            .optional()?
+            .map(|mut task| -> Result<_> {
+                task.revisions = revisions(&tx, id)?;
+                require(!task.revisions.is_empty(), "Stored task has no revision")?;
+                Ok(task)
+            })
+            .transpose()?;
+        tx.commit()?;
+        Ok(task)
+    }
+
     /// Cursor-based event reads for scripts; ascending IDs and an explicit bounded page.
     pub fn events_after(&self, after: i64, limit: i64) -> Result<Vec<Event>> {
         require(

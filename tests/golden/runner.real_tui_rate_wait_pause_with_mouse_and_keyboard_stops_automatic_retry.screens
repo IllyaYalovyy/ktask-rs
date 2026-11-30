@@ -1,21 +1,21 @@
 @@ RATE WAIT · 100x30 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Supervisor preparing the next step · Run requested
+ Current #1 · Waiting for provider reset   |   Queue 1 · History 0
+ Until <date> · continues automatically
  #1 Rate limited
- Provider limit until <date> · resumes by itself · p Pause · s Stop
+ Waiting for provider reset · Until <date> · continues automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
-│Running · AI                                ││Goal: Create result.txt containing verified         │
+│Waiting for provider reset · AI             ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────╯
-│Resumes in <t>                              │╭ Log · following · attempt 1 · o: report ───────────╮
-│Model codex/execution / none                ││Execution started; results require checks, review   │
-│Active <t> · waited <t>                     ││and validation                                      │
-│Tokens none reported yet                    ││execution: codex/execution · new session            │
-│? new tokens                                ││{"error":{"message":"rate_limit                     │
-│Budget 0 of 3 used                          ││reached"},"type":"turn.failed"}                     │
-│Execution   ! waiting                       ││Automatic rate-limit backoff; Pause stops the       │
+│Resumes in <t>                              │╰────────────────────────────────────────────────────╯
+│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────╮
+│Active <t> · waited <t>                     ││Execution started; results require checks, review   │
+│Tokens none reported yet                    ││and validation                                      │
+│? new tokens                                ││execution: codex/execution · new session            │
+│Budget 0 of 3 used                          ││{"error":{"message":"rate_limit                     │
+│Execution   ! waiting                       ││reached"},"type":"turn.failed"}                     │
+│                                            ││Automatic rate-limit backoff; Pause stops the       │
 ╰────────────────────────────────────────────╯│scheduler without discarding the wait or session    │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                    │
 │• Provider rate limited; retrying <date>    ││                                                    │

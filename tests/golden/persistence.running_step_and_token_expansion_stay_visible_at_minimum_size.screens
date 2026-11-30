@@ -4,7 +4,7 @@
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Running usage
- AI implementing the task · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │

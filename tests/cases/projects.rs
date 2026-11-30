@@ -85,7 +85,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         let current = t.screen("the folder's own project opens on Current", |s| {
             s.contains("/ alpha-app")
                 && s.contains("Current #111 · Pending")
-                && s.contains("Projects: 1 need you · 0 running")
+                && s.contains("Projects: 2 need you · 0 running")
         })?;
         crate::support::record("STARTUP IN A PROJECT", mouse, &current);
 
@@ -100,22 +100,23 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
             t.send("0")?;
         }
         let listed = t.screen("projects listed", |s| {
-            s.contains("Projects · 4 registered · 0 running · 1 need you")
+            s.contains("Projects · 4 registered · 0 running · 2 need you")
                 && row(s, "gamma-docs").contains("Idle")
         })?;
         crate::support::record("PROJECTS", mouse, &listed);
         assert!(row(&listed, "alpha-app").contains("* alpha-app"));
-        assert!(row(&listed, "alpha-app").contains("Ready"));
+        assert!(row(&listed, "alpha-app").contains("Missing check and role models"));
         assert!(row(&listed, "alpha-app").contains("110 queued · #111"));
         assert!(row(&listed, "beta-lib").contains("Needs approval"));
-        assert!(row(&listed, "beta-lib").contains("1 queued · #221 Approve"));
+        assert!(row(&listed, "beta-lib").contains("1 queued · #221"));
         assert!(row(&listed, "delta-gone").contains("Missing folder"));
         assert!(!listed.contains("p Pause") && !listed.contains("a Add"));
 
         // Another process changes a project that is not open: the list follows.
         gamma.create(&[definition("Write the gamma guide")], None, true)?;
         let ready = t.screen("list follows another project's queue", |s| {
-            row(s, "gamma-docs").contains("Ready") && row(s, "gamma-docs").contains("#222")
+            row(s, "gamma-docs").contains("Missing check and role models")
+                && row(s, "gamma-docs").contains("#222")
         })?;
         crate::support::record("LIVE CHANGE", mouse, &ready);
         let runners = state(root).join("runners");
@@ -123,12 +124,14 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         let lease = fs::File::create(runners.join(format!("{}.lock", gamma.project_id)))?;
         lease.lock()?;
         let running = t.screen("list follows a runner lease", |s| {
-            row(s, "gamma-docs").contains("Running")
-                && s.contains("Projects: 1 need you · 1 running")
+            row(s, "gamma-docs").contains("Starting")
+                && s.contains("Projects: 2 need you · 1 running")
         })?;
         crate::support::record("LIVE RUNNER", mouse, &running);
         drop(lease);
-        t.screen("runner gone", |s| row(s, "gamma-docs").contains("Ready"))?;
+        t.screen("runner gone", |s| {
+            row(s, "gamma-docs").contains("Missing check and role models")
+        })?;
 
         if mouse {
             t.click("beta-lib")?;
@@ -332,11 +335,21 @@ fn projects_command_lists_every_project_without_registering_the_folder() -> Resu
     );
     assert_eq!(
         field("state"),
-        ["\"ready\"", "\"needs_owner\"", "\"missing\"", "\"idle\""]
+        [
+            "\"needs_owner\"",
+            "\"needs_owner\"",
+            "\"missing\"",
+            "\"idle\""
+        ]
     );
     assert_eq!(field("queued"), ["110", "1", "0", "0"]);
     assert_eq!(field("finished"), ["110", "0", "0", "0"]);
     assert_eq!(projects[0]["current"]["id"], 111);
+    assert_eq!(projects[0]["current"]["state"], "pending");
+    assert_eq!(
+        projects[0]["situation"]["label"],
+        "Missing check and role models"
+    );
     assert_eq!(projects[1]["current"]["state"], "needs_approval");
     assert_eq!(projects[1]["runner_alive"], false);
     assert!(projects[3]["current"].is_null());
@@ -617,7 +630,7 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
                 && row(s, "beta-lib").is_empty()
         })?;
         crate::support::record("DELETED", mouse, &deleted);
-        assert!(deleted.contains("Projects: 0 need you"));
+        assert!(deleted.contains("Projects: 1 need you"));
         assert!(beta_files.iter().all(|file| !file.exists()));
         assert!(gamma_files.iter().all(|file| file.exists()));
         assert_eq!(fs::read_to_string(root.join("beta-lib/source.rs"))?, "kept");
@@ -649,7 +662,7 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
         lease.lock()?;
         t.send("G")?;
         t.screen("gamma runs", |s| {
-            s.contains("Projects · 3 / 3") && s.contains("Runner: working in the background")
+            s.contains("Projects · 3 / 3") && s.contains("Runner: supervisor alive")
         })?;
         t.send("D")?;
         let running = t.screen("a running project is not deleted", |s| {

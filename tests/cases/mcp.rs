@@ -176,7 +176,7 @@ fn mcp_reads_one_project_and_files_a_draft_the_owner_can_review() -> Result {
     let shown = cli(root, &project, &["show", &id.to_string()])?;
     assert_eq!(shown["data"]["revisions"][0]["actor"], "ai: test-client");
 
-    let needs_approval = |screen: &str| screen.contains("Projects: 1 need you · 0 running");
+    let needs_approval = |screen: &str| screen.contains("Projects: 2 need you · 0 running");
     let draft_screen = tui.screen("MCP draft appears live", |screen| {
         screen.contains("Draft from MCP")
             && screen.contains("Needs approval")
@@ -192,7 +192,7 @@ fn mcp_reads_one_project_and_files_a_draft_the_owner_can_review() -> Result {
     let approved_screen = tui.screen("owner approves by keyboard", |screen| {
         screen.contains("approved by human: owner")
             && screen.contains("Pending")
-            && screen.contains("Projects: 0 need you · 0 running")
+            && screen.contains("Projects: 2 need you · 0 running")
     })?;
     crate::support::record("MCP DRAFT", false, &draft_screen);
     crate::support::record("MCP QUEUE", true, &queue_screen);

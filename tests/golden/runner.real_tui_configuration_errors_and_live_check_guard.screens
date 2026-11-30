@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Configuration preflight
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
@@ -27,7 +27,7 @@ command conflict: Configure an enabled check in Configuration > Check…
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Configuration preflight
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing execution model · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │

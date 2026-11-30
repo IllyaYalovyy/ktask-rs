@@ -372,7 +372,7 @@ fn check_fresh_git(service: &Service, root: &Path, task: &Task) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn check_startup_git(service: &Service, root: &Path, task: &Task) -> Result<()> {
+pub(crate) fn check_startup_git(service: &Service, root: &Path, task: &Task) -> Result<()> {
     if task.state() == State::Pending && !retains_task_work(service, task)? {
         check_fresh_git(service, root, task)?;
     }

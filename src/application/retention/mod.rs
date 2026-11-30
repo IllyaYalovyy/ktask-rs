@@ -39,6 +39,7 @@ pub(super) use capacity::{Standing, storage_standing};
 use database::{Reclamation, free_pages};
 pub(super) use database::{sync_wal, unsynced};
 pub use launch_pause::LaunchStoragePause;
+pub(super) use launch_pause::STORAGE_WAIT_PREFIX;
 pub(crate) use launch_pause::recover_legacy_storage_waits;
 pub(crate) use measure::ScanProgress;
 use measure::{Allocation, allocation, bounded_allocation_scan};

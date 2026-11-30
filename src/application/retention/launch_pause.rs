@@ -7,7 +7,7 @@ use super::{
 use crate::resource::{PauseLimit, StorageBudget};
 use rusqlite::Connection;
 
-const STORAGE_WAIT_PREFIX: &str = "Storage capacity reserve reached:";
+pub(in crate::application) const STORAGE_WAIT_PREFIX: &str = "Storage capacity reserve reached:";
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, serde::Deserialize)]
 pub struct LaunchStoragePause {

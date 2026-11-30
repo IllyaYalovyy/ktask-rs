@@ -30,13 +30,13 @@ Runs happen in a background supervisor; quitting this screen does not…
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 ─────────────────────────╮╭ Details · click for full ╮
 │› #1   Pending  Real durable task       ││Real durable task         │
-│                                        ││#1 · Pending · AI         │
+│                                        ││#1 · Missing project check│
+│                                        ││· AI                      │
 │                                        ││                          │
 │                                        ││Goal: Goal                │
 │                                        ││                          │
 │                                        ││Check: Check              │
 │                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
@@ -50,7 +50,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Real durable task
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Goal                            │
 │No attempts yet             ││Proof: Check                          │
@@ -73,7 +73,7 @@ command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Real durable task
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Goal                            │
 │No attempts yet             ││Proof: Check                          │

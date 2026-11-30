@@ -1,5 +1,5 @@
 @@ MCP DRAFT · 100x26 · keyboard
- ktask-dev  / project   SQLite · real tasks   Projects: 1 need you · 0 running
+ ktask-dev  / project   SQLite · real tasks   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs approval   |   Queue 1 · History 1
  Queue preference · last task · m: run mode in Current
@@ -26,7 +26,7 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MCP QUEUE · 100x26 · mouse
- ktask-dev  / project   SQLite · real tasks   Projects: 1 need you · 0 running
+ ktask-dev  / project   SQLite · real tasks   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs approval   |   Queue 1 · History 1
  Queue preference · last task · m: run mode in Current
@@ -53,12 +53,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MCP APPROVED · 100x26 · mouse
- ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
+ ktask-dev  / project   SQLite · real tasks   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 1
  Queue preference · last task · m: run mode in Current
  #3 Draft from MCP
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
 │Pending · AI                                ││Goal: Preserve read position                        │
 │No attempts yet                             ││Proof: The last row remains visible                 │

@@ -1,5 +1,10 @@
 //! Instance-local ownership for supervisor startup, execution, and shutdown.
 use crate::{
+    application::{
+        Service,
+        overview::{Attention, Project},
+        situation::{Readiness, Situation},
+    },
     instance::Paths,
     scratch::open_lock,
     storage::{Error, Result},
@@ -71,7 +76,11 @@ pub(crate) fn close_admission(paths: &Paths, deadline: Instant) -> Result<File> 
 }
 
 pub(crate) fn active(paths: &Paths, project: i64) -> Result<Option<File>> {
-    let lease = match File::open(lease_path(paths, project)) {
+    held(&lease_path(paths, project))
+}
+
+fn held(path: &std::path::Path) -> Result<Option<File>> {
+    let lease = match File::open(path) {
         Ok(lease) => lease,
         Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
         Err(error) => return Err(error.into()),
@@ -81,18 +90,69 @@ pub(crate) fn active(paths: &Paths, project: i64) -> Result<Option<File>> {
         .then_some(lease))
 }
 
-/// Every registered project by name, and whether its runner is alive.
-pub(crate) fn listed(
-    paths: &Paths,
-    db: &crate::storage::Database,
-) -> Result<Vec<(crate::application::overview::Project, bool)>> {
+pub(crate) fn observer_alive(paths: &Paths) -> Result<bool> {
+    Ok(held(&paths.state.join("runners/.observer.lock"))?.is_some())
+}
+
+#[derive(Clone, PartialEq, Eq)]
+pub(crate) struct ListedProject {
+    pub project: Project,
+    pub runner_alive: bool,
+    pub situation: Option<Situation>,
+}
+
+impl ListedProject {
+    pub fn attention(&self) -> Attention {
+        Attention::of(!self.project.root.is_dir(), self.situation.as_ref())
+    }
+
+    pub fn label(&self) -> &str {
+        if self.attention() == Attention::Missing {
+            return "Missing folder";
+        }
+        self.situation.as_ref().map_or("Idle", Situation::label)
+    }
+}
+
+/// Projects and CLI use the same liveness and read-only launch inspection as Current.
+pub(crate) fn listed(paths: &Paths, db: &crate::storage::Database) -> Result<Vec<ListedProject>> {
+    let observer = observer_alive(paths)?;
     crate::application::overview::projects(db)?
         .into_iter()
         .map(|project| {
-            let alive = active(paths, project.id)?.is_some();
-            Ok((project, alive))
+            let mut runner_alive = active(paths, project.id)?.is_some();
+            let situation = if let Some(current) = &project.current {
+                let initial = current.situation(runner_alive, observer, &Readiness::Unknown);
+                if initial == Situation::Queued && project.root.is_dir() {
+                    let readiness =
+                        pending_readiness(paths, &project, current.id).unwrap_or_default();
+                    runner_alive = active(paths, project.id)?.is_some();
+                    Some(current.situation(runner_alive, observer, &readiness))
+                } else {
+                    Some(initial)
+                }
+            } else {
+                None
+            };
+            Ok(ListedProject {
+                project,
+                runner_alive,
+                situation,
+            })
         })
         .collect()
+}
+
+fn pending_readiness(paths: &Paths, project: &Project, task: i64) -> Result<Readiness> {
+    let Some(db) = crate::storage::Database::open_existing(paths)? else {
+        return Ok(Readiness::Unknown);
+    };
+    let mut service = Service::for_inspection(db, project.id, project.name.clone());
+    Ok(service
+        .pending_for_readiness(task)?
+        .map_or(Readiness::Unknown, |task| {
+            crate::readiness::inspect(&service, Some(&task), None).summary()
+        }))
 }
 
 /// The project's runner lease, held so no runner starts; None while one is alive.

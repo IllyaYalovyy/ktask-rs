@@ -38,7 +38,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │› #1   Pending  Keyboard model task      codex/worker high││Keyboard model task                   │
-│                                                          ││#1 · Pending · AI                     │
+│                                                          ││#1 · Missing project check · AI       │
 │                                                          ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │
@@ -69,7 +69,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: Al│▏                                                                           │
 ╭ Queue · 1│Goal                                                                        │──────────╮
 │› #1   Pen│                                                                            │          │
-│          │Acceptance check                                                            │          │
+│          │Acceptance check                                                            │ AI       │
 │          │                                                                            │          │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
@@ -100,7 +100,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │  #1   Pending  Keyboard model task      codex/worker high││Mouse model task                      │
-│› #2   Pending  Mouse model task         codex/mouse low  ││#2 · Pending · AI                     │
+│› #2   Pending  Mouse model task         codex/mouse low  ││#2 · Queued · AI                      │
 │                                                          ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │
@@ -131,7 +131,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 3 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │› #3   Pending  Inserted model task      codex/insert max ││Inserted model task                   │
-│  #1   Pending  Keyboard model task      codex/worker high││#3 · Pending · AI                     │
+│  #1   Pending  Keyboard model task      codex/worker high││#3 · Missing project check · AI       │
 │  #2   Pending  Mouse model task         codex/mouse low  ││                                      │
 │                                                          ││Goal: Goal                            │
 │                                                          ││                                      │
@@ -162,7 +162,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: Al│▏                                                                           │
 ╭ Queue · 1│Goal                                                                        │──────────╮
 │› #3   Pen│                                                                            │          │
-│  #1   Pen│Acceptance check                                                            │          │
+│  #1   Pen│Acceptance check                                                            │ AI       │
 │  #2   Pen│                                                                            │          │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
@@ -193,7 +193,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 3 / 4 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │  #3   Pending  Inserted model … codex/insert max         ││Mouse inserted task                   │
-│  #1   Pending  Keyboard model … codex/worker high        ││#4 · Pending · AI                     │
+│  #1   Pending  Keyboard model … codex/worker high        ││#4 · Queued · AI                      │
 │› #4   Pending  Mouse inserted … codex/mouse-insert medium││                                      │
 │  #2   Pending  Mouse model task codex/mouse low          ││Goal: Goal                            │
 │                                                          ││                                      │

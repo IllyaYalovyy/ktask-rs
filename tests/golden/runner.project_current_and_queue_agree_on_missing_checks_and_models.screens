@@ -1,0 +1,240 @@
+@@ CURRENT SETUP BLOCKER · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue preference · Next #2: Later task readiness is unknown · m: run…
+ #1 Task missing launch setup
+ Run blocked · Missing check and role models · u Readiness
+╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+│Pending · AI                ││Goal: Create result.txt containing ve…│
+│No attempts yet             ││Proof: result.txt contains verified   │
+│Run blocked (5) · u Readines│╰──────────────────────────────────────╯
+│Model unconfigured / none   │╭ Log · following ─────────────────────╮
+│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
+╰────────────────────────────╯│each cause and a direct action.       │
+╭ Activity · #1 · l: all ────╮│Refresh after setup; Run retries from │
+│• #1 revision 2 saved       ││Current.                              │
+│• #1 created: Task missing  ││                                      │
+│  launch setup              ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
+[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not…
+@@ QUEUE SETUP BLOCKER · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue preference · Next #2: Later task readiness is unknown · m: run…
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
+│› #1   Pending  Task missing launch set…││Task missing launch setup │
+│  #2   Pending  Later task readiness is…││#1 · Missing check and    │
+│                                        ││role models · AI          │
+│                                        ││                          │
+│                                        ││Goal: Create result.txt   │
+│                                        ││containing verified       │
+│                                        ││                          │
+│                                        ││Check: result.txt contains│
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not…
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ QUEUE UNKNOWN READINESS · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue preference · Next #2: Later task readiness is unknown · m: run…
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
+│  #1   Pending  Task missing launch set…││Later task readiness is   │
+│› #2   Pending  Later task readiness is…││unknown                   │
+│                                        ││#2 · Queued · AI          │
+│                                        ││                          │
+│                                        ││Goal: Create result.txt   │
+│                                        ││containing verified       │
+│                                        ││                          │
+│                                        ││Check: result.txt contains│
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not…
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ PROJECTS SETUP BLOCKER · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue preference · Next #2: Later task readiness is unknown · m: run…
+ Projects · 1 registered · 0 running · 1 need you
+ Each project keeps its own queue and background runner
+╭ Projects · 1 / 1 · * open ─────────────╮╭ Project · click to open ─╮
+│› * project Missing check and role mod… ││project · open            │
+│                                        ││/tmp/ktask-screens--------│
+│                                        ││---------------/ktask-test│
+│                                        ││-scratch/run-000000/projec│
+│                                        ││t                         │
+│                                        ││                          │
+│                                        ││State: Missing check and  │
+│                                        ││role models               │
+│                                        ││Runner: not running       │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix]
+[? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not…
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ CURRENT SETUP BLOCKER · 120x36 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue preference · Next #2: Later task readiness is unknown · m: run mode in Current
+ #1 Task missing launch setup
+ Run blocked · Missing check and role models · u Readiness
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+│Pending · AI                                ││Goal: Create result.txt containing verified                             │
+│No attempts yet                             ││Proof: result.txt contains verified                                     │
+│Run blocked (5) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
+│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────────────────────────╮
+│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
+│                                            ││Refresh after setup; Run retries from Current.                          │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│                                                                        │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• #1 revision 2 saved                       ││                                                                        │
+│• #1 created: Task missing launch setup     ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ QUEUE SETUP BLOCKER · 120x36 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue preference · Next #2: Later task readiness is unknown · m: run mode in Current
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│› #1   Pending  Task missing launch setup              unconfigured   ││Task missing launch setup                     │
+│  #2   Pending  Later task readiness is unknown        codex/execution││#1 · Missing check and role models · AI       │
+│                                                                      ││                                              │
+│                                                                      ││Goal: Create result.txt containing verified   │
+│                                                                      ││                                              │
+│                                                                      ││Check: result.txt contains verified           │
+│                                                                      ││                                              │
+│                                                                      ││Attempts: 0 · none yet                        │
+│                                                                      ││                                              │
+│                                                                      ││Models:                                       │
+│                                                                      ││Execution: unconfigured / none                │
+│                                                                      ││Review: unconfigured / none                   │
+│                                                                      ││Validation: unconfigured / none               │
+│                                                                      ││Remediation: unconfigured / none              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ QUEUE UNKNOWN READINESS · 120x36 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue preference · Next #2: Later task readiness is unknown · m: run mode in Current
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│  #1   Pending  Task missing launch setup              unconfigured   ││Later task readiness is unknown               │
+│› #2   Pending  Later task readiness is unknown        codex/execution││#2 · Queued · AI                              │
+│                                                                      ││                                              │
+│                                                                      ││Goal: Create result.txt containing verified   │
+│                                                                      ││                                              │
+│                                                                      ││Check: result.txt contains verified           │
+│                                                                      ││                                              │
+│                                                                      ││Attempts: 0 · none yet                        │
+│                                                                      ││                                              │
+│                                                                      ││Models:                                       │
+│                                                                      ││Execution: codex/execution / none             │
+│                                                                      ││Review: codex/review / none                   │
+│                                                                      ││Validation: codex/validation / none           │
+│                                                                      ││Remediation: codex/remediation / none         │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ PROJECTS SETUP BLOCKER · 120x36 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue preference · Next #2: Later task readiness is unknown · m: run mode in Current
+ Projects · 1 registered · 0 running · 1 need you
+ Each project keeps its own queue and background runner
+╭ Projects · 1 / 1 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
+│› * project Missing check and role models   2 queued · #1 Task missin…││project · open                                │
+│                                                                      ││/tmp/ktask-screens-----------------------/ktas│
+│                                                                      ││k-test-scratch/run-000000/project             │
+│                                                                      ││                                              │
+│                                                                      ││State: Missing check and role models          │
+│                                                                      ││Runner: not running                           │
+│                                                                      ││Current: #1 Task missing launch setup ·       │
+│                                                                      ││Pending                                       │
+│                                                                      ││Queue: 2 unfinished · History: 0 finished     │
+│                                                                      ││                                              │
+│                                                                      ││This project is open · Enter returns to it.   │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
+
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

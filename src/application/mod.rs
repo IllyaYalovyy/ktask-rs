@@ -89,6 +89,7 @@ pub(crate) mod scoped;
 pub mod search;
 pub mod session;
 pub mod settings;
+pub(crate) mod situation;
 pub mod stop;
 pub(crate) mod task_query;
 pub mod usage_report;
@@ -520,7 +521,13 @@ impl Service {
     }
 
     pub(crate) fn registered(db: Database, project_id: i64, project_name: String) -> Result<Self> {
-        let service = Self {
+        let service = Self::for_inspection(db, project_id, project_name);
+        service.reconcile_artifact_reservations()?;
+        Ok(service)
+    }
+
+    pub(crate) fn for_inspection(db: Database, project_id: i64, project_name: String) -> Self {
+        Self {
             db,
             project_id,
             project_name,
@@ -529,9 +536,7 @@ impl Service {
             actor: Actor::default(),
             vacuum_failure: None,
             reported_evidence: Default::default(),
-        };
-        service.reconcile_artifact_reservations()?;
-        Ok(service)
+        }
     }
     pub fn set_actor(&mut self, actor: Actor) -> Result<()> {
         require(!actor.name.trim().is_empty(), "Actor name is required")?;

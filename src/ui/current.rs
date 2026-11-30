@@ -5,6 +5,7 @@ use super::{
 };
 use crate::{
     app::{Action, App},
+    application::situation::Situation,
     presentation::{Kind, Status, Task},
 };
 use ratatui::{
@@ -161,6 +162,15 @@ fn resource_lines(task: &Task, width: usize) -> Vec<Line<'static>> {
 fn status_lines(app: &App, task: &Task, width: usize, compact: bool) -> Vec<Line<'static>> {
     let status = task.status();
     let attempt = task.attempts.last();
+    let provider = matches!(app.current_situation, Some(Situation::Provider(_)));
+    let label = if provider {
+        app.current_situation
+            .as_ref()
+            .expect("provider wait")
+            .label()
+    } else {
+        status.label()
+    };
     let fitted = |lines: Vec<String>| {
         lines
             .into_iter()
@@ -168,29 +178,35 @@ fn status_lines(app: &App, task: &Task, width: usize, compact: bool) -> Vec<Line
             .collect::<Vec<_>>()
     };
     let mut lines = vec![Line::styled(
-        format!("{} · {}", status.label(), task.definition().kind.label()),
+        format!("{label} · {}", task.definition().kind.label()),
         Style::new().fg(status_color(status)).bold(),
     )];
     lines.extend(resource_lines(task, width));
     lines.extend(fitted(app.backend.status_progress(task)));
-    lines.extend(
-        app.backend
-            .status_step(task)
-            .map(|step| Line::styled(shortened(&step, width), Style::new().fg(ACCENT))),
-    );
+    if !provider {
+        lines.extend(
+            app.backend
+                .status_step(task)
+                .map(|step| Line::styled(shortened(&step, width), Style::new().fg(ACCENT))),
+        );
+    }
     lines.extend(why_lines(task, width));
     match status {
-        Status::Running if task.waiting_for_limit() => {
-            let seconds = attempt.and_then(|a| a.resume_at).map_or(0, |at| {
-                at.saturating_duration_since(std::time::Instant::now())
+        Status::Running
+            if provider || app.current_situation.is_none() && task.waiting_for_limit() =>
+        {
+            if let Some(at) = attempt.and_then(|a| a.resume_at) {
+                let seconds = at
+                    .saturating_duration_since(std::time::Instant::now())
                     .as_millis()
-                    .div_ceil(1000)
-            });
-            let seconds = crate::clock::format_remaining(seconds.try_into().unwrap_or(i64::MAX));
-            lines.push(Line::styled(
-                format!("Resumes in {seconds}"),
-                Style::new().fg(WARN),
-            ));
+                    .div_ceil(1000);
+                let seconds =
+                    crate::clock::format_remaining(seconds.try_into().unwrap_or(i64::MAX));
+                lines.push(Line::styled(
+                    format!("Resumes in {seconds}"),
+                    Style::new().fg(WARN),
+                ));
+            }
         }
         Status::NeedsInput => lines.push(Line::styled(
             if task.awaits_answer() {
@@ -205,7 +221,15 @@ fn status_lines(app: &App, task: &Task, width: usize, compact: bool) -> Vec<Line
     let readiness = app
         .readiness
         .as_ref()
-        .filter(|_| status != Status::Running && app.supervisor_alive != Some(true))
+        .filter(|report| {
+            !report.live
+                && status != Status::Running
+                && app.supervisor_alive != Some(true)
+                && !matches!(
+                    app.current_situation,
+                    Some(Situation::Capacity | Situation::Answer)
+                )
+        })
         .map(|readiness| {
             Line::styled(
                 if readiness.blockers == 0 {
@@ -487,6 +511,37 @@ fn until(task: &Task) -> String {
 
 /// One line that says what is happening and what the owner can do about it.
 fn situation(app: &App, task: &Task) -> (String, Color) {
+    if let Some(state) = &app.current_situation {
+        match state {
+            Situation::Provider(wait) => {
+                return (format!("{} · {}", wait.label(), wait.detail()), WARN);
+            }
+            Situation::SupervisorMissing => {
+                return (
+                    "Supervisor missing · Resume continues the attempt".into(),
+                    WARN,
+                );
+            }
+            Situation::Capacity if task.status() == Status::Paused => {
+                return (
+                    "Capacity limit · resolve it, then r Resume · s Stop returns it to Pending"
+                        .into(),
+                    WARN,
+                );
+            }
+            Situation::Setup(reason) => {
+                return (format!("Run blocked · {reason} · u Readiness"), WARN);
+            }
+            Situation::Queued => return ("Queued · u Readiness".into(), MUTED),
+            Situation::Starting if task.status() == Status::Pending => {
+                return (
+                    "Supervisor preparing the next task · p Pause stops the queue".into(),
+                    ACCENT,
+                );
+            }
+            _ => {}
+        }
+    }
     if let Some(draft) = task.draft() {
         return (
             format!(
@@ -510,7 +565,7 @@ fn situation(app: &App, task: &Task) -> (String, Color) {
             "Answer saved · r Resume continues the attempt · s Stop returns it to Pending".into(),
             WARN,
         ),
-        Status::Running if task.waiting_for_limit() => (
+        Status::Running if app.current_situation.is_none() && task.waiting_for_limit() => (
             format!(
                 "Provider limit{} · resumes by itself · p Pause · s Stop",
                 until(task)
@@ -544,6 +599,10 @@ fn situation(app: &App, task: &Task) -> (String, Color) {
         ),
         Status::Pending if app.readiness.as_ref().is_some_and(|r| r.blockers > 0) => (
             "Run blocked · u Readiness shows causes and actions".into(),
+            WARN,
+        ),
+        Status::Pending if app.current_situation == Some(Situation::Capacity) => (
+            "Capacity limit · u Readiness · r Run after reclaiming space".into(),
             WARN,
         ),
         Status::Pending => (app.backend.ready_situation(app.auto_advance).into(), MUTED),
@@ -603,6 +662,12 @@ fn draw_output(frame: &mut Frame, app: &mut App, output: Rect) {
                 "Human task: do the work, then D Mark done.".to_owned()
             } else if app.readiness.as_ref().is_some_and(|r| r.blockers > 0) {
                 "Run is blocked. Press u Readiness for each cause and a direct action. Refresh after setup; Run retries from Current.".to_owned()
+            } else if app.current_situation == Some(Situation::Queued) {
+                "Queued. Press u Readiness to inspect this task.".to_owned()
+            } else if app.current_situation == Some(Situation::Starting) {
+                "Supervisor preparing the task.".to_owned()
+            } else if app.current_situation == Some(Situation::Capacity) {
+                "Waiting for storage capacity.".to_owned()
             } else {
                 app.backend.idle_output().to_owned()
             },

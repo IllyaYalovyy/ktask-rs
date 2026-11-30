@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 External setup re╭ Execution readiness ───────────────────────────────────────────────────────╮
- Run blocked · u Read│Run blocked · 1 blocker(s)                                                  │
+ Run blocked · Missin│Run blocked · 1 blocker(s)                                                  │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
 │Pending · AI        │OK · Execution state                                                        │                    │
 │No attempts yet     │OK · Project checks                                                         │                    │
@@ -78,7 +78,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 External setup repair
- Run blocked · u Readiness shows causes and actions
+ Queued · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │

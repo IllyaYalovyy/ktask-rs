@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, m…
  #1 Invalid stored model
- Run blocked · u Readiness shows causes and actions
+ Run blocked · execution model: command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medi
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel        ┃
 ┃codex/typo-model                                                                                                      ┃
@@ -41,7 +41,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,…
  #1 Invalid stored model
- Run blocked · u Readiness shows causes and actions
+ Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, hi
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel           ┃
 ┃codex/typo-model                                                                                                      ┃
@@ -78,7 +78,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, …
  #1 Invalid stored model
- Run blocked · u Readiness shows causes and actions
+ Run blocked · validation model: command conflict: validation effort "hight" is invalidaccepted values: minimal, low, me
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel       ┃
 ┃codex/typo-model                                                                                                      ┃
@@ -115,7 +115,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh,…
  #1 Invalid stored model
- Run blocked · u Readiness shows causes and actions
+ Run blocked · remediation model: command conflict: remediation effort "hight" is invalidaccepted values: minimal, low,
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel      ┃
 ┃codex/typo-model                                                                                                      ┃

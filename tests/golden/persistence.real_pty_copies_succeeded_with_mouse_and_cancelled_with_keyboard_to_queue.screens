@@ -7,7 +7,7 @@
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │› #3   Pending  [Human] Succeeded before copy             unconfigured││Succeeded before copy                         │
-│  #2   Pending  Later pending                             unconfigured││#3 · Pending · Human                          │
+│  #2   Pending  Later pending                             unconfigured││#3 · Your task · Human                        │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -77,7 +77,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │  #2   Needs approval Later pending                       unconfigured││Cancelled before run                          │
-│› #3   Pending        [Human] Cancelled before run        unconfigured││#3 · Pending · Human                          │
+│› #3   Pending        [Human] Cancelled before run        unconfigured││#3 · Queued · Human                           │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │

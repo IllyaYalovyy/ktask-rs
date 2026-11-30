@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Commit identity is missing
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Git commit identity: Git user.name and user.email must
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
@@ -27,7 +27,7 @@ command conflict: Git commit identity is not configured for this proj…
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Commit identity is missing
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Git commit identity: Git user.name and user.email must be configured for this project · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │

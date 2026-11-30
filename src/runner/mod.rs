@@ -29,7 +29,7 @@ mod observer_diagnosis;
 mod output;
 pub(crate) mod process;
 pub(crate) mod provider;
-mod queue;
+pub(crate) mod queue;
 mod recovery;
 pub(crate) mod registration;
 pub mod remediation;

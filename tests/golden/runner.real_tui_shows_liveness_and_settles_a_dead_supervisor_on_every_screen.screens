@@ -37,7 +37,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  #1 Settle orphaned attempt
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
@@ -73,7 +73,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ─────────────────────────────────────────╮╭ Details · click for full ────────────────╮
 │› #1   Paused   Settle orphaned attempt          codex/execution││Settle orphaned attempt                   │
-│                                                                ││#1 · Paused · AI                          │
+│                                                                ││#1 · Supervisor missing · AI              │
 │                                                                ││                                          │
 │                                                                ││Goal: Create result.txt containing        │
 │                                                                ││verified                                  │

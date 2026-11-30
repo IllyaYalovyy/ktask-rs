@@ -7,7 +7,7 @@
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │  #2   Pending  Unstarted prerequisite        codex/fixture-model     ││Failed current                                │
-│› #1   Pending  Failed current                codex/fixture-model high││#1 · Pending · AI                             │
+│› #1   Pending  Failed current                codex/fixture-model high││#1 · Queued · AI                              │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -42,7 +42,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │› #2   Pending  Unstarted prerequisite             codex/fixture-model││Unstarted prerequisite                        │
-│                                                                      ││#2 · Pending · AI                             │
+│                                                                      ││#2 · Missing project check · AI               │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -77,7 +77,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │  #2   Pending  Unstarted prerequisite        codex/fixture-model     ││Failed current                                │
-│› #1   Pending  Failed current                codex/fixture-model high││#1 · Pending · AI                             │
+│› #1   Pending  Failed current                codex/fixture-model high││#1 · Queued · AI                              │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -112,7 +112,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │› #2   Pending  Unstarted prerequisite             codex/fixture-model││Unstarted prerequisite                        │
-│                                                                      ││#2 · Pending · AI                             │
+│                                                                      ││#2 · Missing project check · AI               │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │

@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 3 · History 0
  Queue preference · Next #2: Stays pending · m: run mode in Current
  #1 Cancel from current
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Persist a real task                                               │
 │No attempts yet                             ││Proof: Survives restart                                                 │
@@ -42,7 +42,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │› #2   Pending  Stays pending                             unconfigured││Stays pending                                 │
-│                                                                      ││#2 · Pending · AI                             │
+│                                                                      ││#2 · Missing check and role models · AI       │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │

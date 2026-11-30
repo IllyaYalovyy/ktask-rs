@@ -1,36 +1,36 @@
 @@ READINESS LIVE RATE WAIT · 120x36 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Run one · r╭ Execution readiness ───────────────────────────────────────────────────────╮
- #1 Readiness rate wa│Run blocked · 2 blocker(s)                                                  │
- Provider limit until│                                                                            │
-╭ Status · Enter: det│BLOCK · Execution state: The runner is working on it · p Pause, s Stop → v  │────────────────────╮
-│Running · AI        │Approve / w Answer / r Run                                                  │                    │
-│Attempt 1           │OK · Project checks                                                         │                    │
-│Step: Supervisor pre│OK · Approval                                                               │────────────────────╯
-│Resumes in <t>      │OK · Task                                                                   │────────────────────╮
-│Model codex/executio│OK · execution model                                                        │d validation        │
-│Active <t> · waited 0│OK · review model                                                           │                    │
-│Tokens none reported│OK · validation model                                                       │rn.failed"}         │
-│? new tokens        │OK · remediation model                                                      │ler without         │
-│Budget 0 of 3 used  │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│Execution   ! waitin│OK · Codex CLI                                                              │                    │
-│                    │OK · Read-only sandbox                                                      │                    │
-│                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
-│                    │BLOCK · Supervisor ownership: A live supervisor owns the workspace; wait    │                    │
-╰────────────────────│for release → wait for release                                              │                    │
-╭ Activity · #1 · l: │OK · Worker ownership                                                       │                    │
-│• Provider rate limi│OK · Workspace baseline                                                     │                    │
-│ <date> with the sam│                                                                            │                    │
-│• Workflow · Impleme│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│• Current task attem│no attempt.                                                                 │                    │
-│• #1 created: Readin│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+ Current #1 · Waiting for provider reset   |   Queue 1 · History 0
+ Until <date> · continues automatically
+ #1 Readiness rate wait
+ Waiting for provider reset · Until <date> · continues automatically
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+│Waiting for provider reset · AI             ││Goal: Create result.txt containing verified                             │
+│Attempt 1                                   ││Proof: result.txt contains verified                                     │
+│Resumes in <t>                              │╰────────────────────────────────────────────────────────────────────────╯
+│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
+│Active <t> · waited <t>                     ││Execution started; results require checks, review and validation        │
+│Tokens none reported╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│? new tokens        │Waiting for provider reset · Until <date> · continues automatically         │rn.failed"}         │
+│Budget 0 of 3 used  │                                                                            │ler without         │
+│Execution   ! waitin│                                                                            │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [p Pause] [u Refresh] [Close]                                    │                    │
 │                    │                                                                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-[Copy] [p Pause] [s S╰────────────────────────────────────────────────────────────────────────────╯eport] [a Add]
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[c Checks] [p Pause] [u Refresh] [Close]                                    │                    │
+╭ Activity · #1 · l: │                                                                            │                    │
+│• Provider rate limi│                                                                            │                    │
+│ <date> with the sam╰────────────────────────────────────────────────────────────────────────────╯                    │
+│• Workflow · Implement · repair round 0/10  ││                                                                        │
+│• Current task attempt recorded             ││                                                                        │
+│• #1 created: Readiness rate wait           ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them

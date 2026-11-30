@@ -42,7 +42,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │  #4   Pending  Replacement                               unconfigured││Done original                                 │
-│› #5   Pending  Done original                             unconfigured││#5 · Pending · AI                             │
+│› #5   Pending  Done original                             unconfigured││#5 · Queued · AI                              │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -112,7 +112,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 3 / 3 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │  #4   Pending  Replacement                               unconfigured││Cancelled original                            │
-│  #5   Pending  Done original                             unconfigured││#6 · Pending · AI                             │
+│  #5   Pending  Done original                             unconfigured││#6 · Queued · AI                              │
 │› #6   Pending  Cancelled original                        unconfigured││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -182,7 +182,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 4 / 4 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │  #4   Pending  Replacement                               unconfigured││Superseded original                           │
-│  #5   Pending  Done original                             unconfigured││#7 · Pending · AI                             │
+│  #5   Pending  Done original                             unconfigured││#7 · Queued · AI                              │
 │  #6   Pending  Cancelled original                        unconfigured││                                              │
 │› #7   Pending  Superseded original                       unconfigured││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -217,7 +217,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │› #5   Pending  Done original                             unconfigured││Done original                                 │
-│  #4   Pending  Replacement                               unconfigured││#5 · Pending · AI                             │
+│  #4   Pending  Replacement                               unconfigured││#5 · Missing check and role models · AI       │
 │                                                                      ││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -287,7 +287,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 3 / 3 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │  #5   Pending  Done original                             unconfigured││Cancelled original                            │
-│  #4   Pending  Replacement                               unconfigured││#6 · Pending · AI                             │
+│  #4   Pending  Replacement                               unconfigured││#6 · Queued · AI                              │
 │› #6   Pending  Cancelled original                        unconfigured││                                              │
 │                                                                      ││Goal: Persist a real task                     │
 │                                                                      ││                                              │
@@ -357,7 +357,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 4 / 4 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
 │  #5   Pending  Done original                             unconfigured││Superseded original                           │
-│  #4   Pending  Replacement                               unconfigured││#7 · Pending · AI                             │
+│  #4   Pending  Replacement                               unconfigured││#7 · Queued · AI                              │
 │  #6   Pending  Cancelled original                        unconfigured││                                              │
 │› #7   Pending  Superseded original                       unconfigured││Goal: Persist a real task                     │
 │                                                                      ││                                              │

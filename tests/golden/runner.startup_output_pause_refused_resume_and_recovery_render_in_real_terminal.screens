@@ -4,7 +4,7 @@
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
  #1 Inspect startup output pressure
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit output_bytes                          ││Proof: result.txt contains verified                                     │
@@ -39,7 +39,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
  #1 Inspect startup output pressure
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit output_bytes                          ││Proof: result.txt contains verified                                     │

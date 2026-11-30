@@ -4,7 +4,7 @@
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
@@ -27,7 +27,7 @@ Runs happen in a background supervisor; quitting this screen does not…
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
@@ -50,7 +50,7 @@ Runs happen in a background supervisor; quitting this screen does not…
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
@@ -73,7 +73,7 @@ Sent 12 characters via OSC 52 · F7: native selection fallback
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
@@ -96,7 +96,7 @@ Sent 12 characters via OSC 52 · F7: native selection fallback
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
@@ -127,7 +127,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
@@ -158,7 +158,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
@@ -189,7 +189,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
@@ -220,7 +220,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
@@ -243,7 +243,7 @@ Runs happen in a background supervisor; quitting this screen does not…
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
@@ -266,7 +266,7 @@ Runs happen in a background supervisor; quitting this screen does not…
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
@@ -289,7 +289,7 @@ Sent 12 characters via OSC 52 · F7: native selection fallback
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
@@ -312,7 +312,7 @@ Sent 12 characters via OSC 52 · F7: native selection fallback
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
@@ -343,7 +343,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
@@ -374,7 +374,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
@@ -405,7 +405,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Live log selection
- Supervisor preparing the next step · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │

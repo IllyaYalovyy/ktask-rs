@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Queue · waiting · Next #2 · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files…
  #1 Wait for shared capacity
- Run one selected · m Run mode to continue the queue
+ Capacity limit · u Readiness · r Run after reclaiming space
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Storage reserve wait: 2961408 of 1048576 bytes and 10 of 100000 files/directories projected at the pause.             ┃
 ┃Storage has room again. Run to continue.                                                                              ┃
@@ -12,11 +12,11 @@
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
+│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
+│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
+│                                            ││Waiting for storage capacity.                                           │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -90,7 +90,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Queue · waiting · Next #2 · Storage capacity reserve reached: <used> of 1048576 bytes and 10 …
  #1 Wait for shared capacity
- Run one selected · m Run mode to continue the queue
+ Capacity limit · u Readiness · r Run after reclaiming space
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Storage reserve wait: 2961408 of 1048576 bytes and 10 of 100000 files/directories projected at the     ┃
 ┃pause.                                                                                                 ┃
@@ -99,12 +99,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
-│Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; │
-│                                            ││this pane follows its log.                               │
-╰────────────────────────────────────────────╯│Defaults and checks live in Config; c pins models for    │
-╭ Activity · #1 · l: all ────────────────────╮│this task.                                               │
+│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
+│Budget 0 of 3 used                          │╭ Log · following ────────────────────────────────────────╮
+│                                            ││Waiting for storage capacity.                            │
+│                                            ││                                                         │
+╰────────────────────────────────────────────╯│                                                         │
+╭ Activity · #1 · l: all ────────────────────╮│                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │

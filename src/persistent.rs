@@ -4,7 +4,10 @@ use crate::{
     app::{Action, EvidenceSection, Screen, View},
     application::{
         self as domain, Definition, EvidenceCursor, EvidenceSearch, ModelConfig, Service,
-        VersionedTask, session::ExecutionSession, transfer,
+        VersionedTask,
+        session::ExecutionSession,
+        situation::{Next, Readiness, Runtime, TaskFacts},
+        transfer,
     },
     backend::{Backend, EvidenceAt},
     dialog::{Dialog, DialogKind, Field},
@@ -36,8 +39,6 @@ pub(crate) struct StoredWorkspace {
     /// Shown instead of "Saved to SQLite" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
-    /// The task whose live supervisor run `readiness` was inspected during, if any.
-    readiness_running: Option<usize>,
     pub(crate) review_required: bool,
 }
 
@@ -74,7 +75,6 @@ impl StoredWorkspace {
             pending_queue_launch: None,
             saved_notice: None,
             launch_issue: None,
-            readiness_running: None,
             review_required: false,
         };
         workspace.load_preferences(screen)?;
@@ -86,15 +86,16 @@ impl StoredWorkspace {
     }
 
     fn open_readiness(&mut self, screen: &mut Screen) {
-        self.readiness_running = None;
         if let Err(error) = self.reload(screen) {
-            screen.readiness = Some(crate::readiness::Readiness {
-                lines: vec![format!(
-                    "BLOCK · Refresh failed: {error} → Refresh before running"
-                )],
-                blockers: 1,
-                refresh_failed: true,
-            });
+            screen.readiness = Some(crate::readiness::Readiness::refresh_error(&format!(
+                "Refresh failed: {error}"
+            )));
+            if matches!(
+                screen.current_situation,
+                Some(domain::situation::Situation::Ready)
+            ) {
+                screen.current_situation = Some(domain::situation::Situation::Queued);
+            }
         }
         screen.dialog = Some(project_view::readiness_dialog(
             screen,
@@ -105,21 +106,25 @@ impl StoredWorkspace {
     pub(crate) fn reload(&mut self, screen: &mut Screen) -> Result<(), String> {
         let paths = screen.instance.paths().map_err(|error| error.to_string())?;
         let data = project_view::read(&mut self.service, &paths)?;
-        let alive = data.supervisor_alive;
+        let runtime = Runtime::new(
+            data.runner_registered,
+            data.observer_alive,
+            data.session.as_ref(),
+            data.launch_storage_pause
+                .as_ref()
+                .is_some_and(|pause| data.queue.first().is_some_and(|task| task.id == pause.task)),
+        );
         self.stored = project_view::show(screen, data)?;
         let current = screen.current().map(|task| task.id);
         self.launch_issue = project_view::launch_issue(&self.service, current.map(|id| id as i64))?;
-        // While the supervisor runs the current attempt, nothing readiness checks can change,
-        // and inspecting runs Git: inspect again once that run ends or another task is current.
-        let running = project_view::running(screen);
-        if running.is_none() || running != self.readiness_running {
-            screen.readiness = Some(project_view::inspect_readiness(
-                &self.service,
-                current.and_then(|id| self.stored.get(&id)),
-                alive,
-            ));
-        }
-        self.readiness_running = running;
+        let task = current.and_then(|id| self.stored.get(&id));
+        let facts = task.map(TaskFacts::of);
+        let initial = facts.map(|facts| facts.situation(runtime, &Readiness::Unknown));
+        let active = initial.as_ref().filter(|s| s.next() == Next::Automatic);
+        let readiness = crate::readiness::inspect(&self.service, task, active);
+        screen.current_situation =
+            facts.map(|facts| facts.situation(runtime, &readiness.summary()));
+        screen.readiness = Some(readiness);
         Ok(())
     }
 

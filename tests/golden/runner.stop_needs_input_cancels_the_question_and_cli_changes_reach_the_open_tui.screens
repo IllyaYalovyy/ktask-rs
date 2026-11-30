@@ -14,10 +14,10 @@
 │Tokens 60 new · 40 cached · 10 out          │╰────────────────────────────────────────────────────────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────────────────────────╮
 │Budget 0 of 3 used                          ││Outcome: Waiting                                                                            │
-│Can run · u Readiness                       ││                                                                                            │
-│Execution   ✓ succeeded                     ││Worker claim (unverified):                                                                  │
-│Repair      ✓ succeeded                     ││Need direction                                                                              │
-│Remediation ! waiting                       ││                                                                                            │
+│Execution   ✓ succeeded                     ││                                                                                            │
+│Repair      ✓ succeeded                     ││Worker claim (unverified):                                                                  │
+│Remediation ! waiting                       ││Need direction                                                                              │
+│                                            ││                                                                                            │
 │                                            ││Remediation · waiting · codex/remediation verdict: Owner action is required before delivery │
 ╰────────────────────────────────────────────╯│can continue                                                                                │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
@@ -55,10 +55,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Tokens 60 new · 40 cached · 10 out          │╰────────────────────────────────────────────────────────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────────────────────────╮
 │Budget 0 of 3 used            ╭ Stop #1 Stop waiting question ─────────────────────────────────────────────╮                              │
-│Can run · u Readiness         │The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
-│Execution   ✓ succeeded       │as a git stash (git stash pop restores them).                               │                              │
-│Repair      ✓ succeeded       │The task returns to Pending; Run starts it fresh with full limits.          │                              │
-│Remediation ! waiting         │                                                                            │                              │
+│Execution   ✓ succeeded       │The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
+│Repair      ✓ succeeded       │as a git stash (git stash pop restores them).                               │                              │
+│Remediation ! waiting         │The task returns to Pending; Run starts it fresh with full limits.          │                              │
+│                              │                                                                            │                              │
 │                              │Reason (optional)                                                           │n is required before delivery │
 ╰──────────────────────────────│▏                                                                           │                              │
 ╭ Activity · #1 · l: all ──────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │

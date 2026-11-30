@@ -5,6 +5,7 @@ use super::{
 };
 use crate::{
     app::{Action, App, View},
+    application::situation::Situation,
     backend::Column,
     presentation::{Kind, Status, Task, model_summary, role_models},
 };
@@ -124,11 +125,32 @@ fn details(app: &App, task: &Task) -> String {
         .last()
         .and_then(|attempt| attempt.truncated.as_ref())
         .map_or_else(String::new, |evidence| format!("\n{}", evidence.label()));
+    let status = if app.view == View::Queue && app.supervisor_alive.is_some() {
+        let situation = if app.current().is_some_and(|current| current.id == task.id) {
+            app.current_situation.as_ref()
+        } else if task.status() == Status::Pending {
+            Some(&Situation::Queued)
+        } else {
+            None
+        };
+        situation.map_or_else(
+            || task.status().label().into(),
+            |state| {
+                if let Some(detail) = state.detail() {
+                    format!("{} · {detail}", state.label())
+                } else {
+                    state.label().to_owned()
+                }
+            },
+        )
+    } else {
+        task.status().label().to_owned()
+    };
     format!(
         "{}\n#{} · {} · {}{}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
         task.definition().title,
         task.id,
-        task.status().label(),
+        status,
         task.definition().kind.label(),
         task.closed_at_ms.map_or(String::new(), |at| format!(
             " · finished {}",

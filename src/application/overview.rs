@@ -1,6 +1,10 @@
 //! Every registered project of this instance at a glance. Read-only and not scoped to one
 //! project: the Projects screen and `ktask projects` both list from here.
-use super::{Kind, lifecycle::State};
+use super::{
+    Kind,
+    lifecycle::State,
+    situation::{Activity, Next, Readiness, Runtime, Situation, TaskFacts, Wait},
+};
 use crate::storage::{Database, Result};
 use std::{ffi::OsString, os::unix::ffi::OsStringExt, path::PathBuf};
 
@@ -9,8 +13,10 @@ use std::{ffi::OsString, os::unix::ffi::OsStringExt, path::PathBuf};
 pub struct CurrentTask {
     pub id: i64,
     pub title: String,
-    pub kind: Kind,
-    pub state: State,
+    pub(crate) facts: TaskFacts,
+    pub(crate) session_paused: bool,
+    observer_enabled: bool,
+    pub(crate) launch_capacity: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -33,10 +39,14 @@ pub enum Attention {
     Running,
     /// The current task waits for the owner: an approval, answer, prerequisite or failure.
     NeedsOwner,
-    /// A run was paused, or its runner is gone, and continues on Resume.
+    /// A run was paused and continues on Resume.
     Paused,
     /// Pending work that Run would start.
     Ready,
+    /// The provider is holding work that will continue automatically.
+    Waiting,
+    /// Readiness has not been established.
+    Queued,
     /// Nothing queued.
     Idle,
 }
@@ -49,43 +59,52 @@ impl Attention {
             Self::NeedsOwner => "needs_owner",
             Self::Paused => "paused",
             Self::Ready => "ready",
+            Self::Waiting => "waiting",
+            Self::Queued => "queued",
             Self::Idle => "idle",
         }
     }
 }
 
-impl Project {
-    /// `runner_alive`: whether this project's supervisor holds its runner lease.
-    pub fn attention(&self, runner_alive: bool) -> Attention {
-        if !self.root.is_dir() {
-            return Attention::Missing;
-        }
-        let Some(current) = &self.current else {
-            return Attention::Idle;
-        };
-        match current.state {
-            State::NeedsApproval | State::NeedsInput | State::NeedsDependency | State::Failed => {
-                Attention::NeedsOwner
-            }
-            State::Running if runner_alive => Attention::Running,
-            State::Running | State::Paused => Attention::Paused,
-            // A queue run between two tasks has a pending current and a live runner.
-            _ if runner_alive => Attention::Running,
-            _ if current.kind == Kind::Human => Attention::NeedsOwner,
-            _ => Attention::Ready,
-        }
+impl CurrentTask {
+    pub(crate) fn situation(
+        &self,
+        supervisor: bool,
+        observer: bool,
+        readiness: &Readiness,
+    ) -> Situation {
+        self.facts.situation(
+            Runtime {
+                supervisor,
+                observer,
+                session_paused: self.session_paused,
+                observer_enabled: self.observer_enabled,
+                launch_capacity: self.launch_capacity,
+            },
+            readiness,
+        )
     }
+}
 
-    /// The row's state as the owner reads it.
-    pub fn state_label(&self, runner_alive: bool) -> &'static str {
-        match (self.attention(runner_alive), &self.current) {
-            (Attention::Missing, _) => "Missing folder",
-            (Attention::Idle, _) | (_, None) => "Idle",
-            (Attention::Running, _) => "Running",
-            (Attention::Ready, _) => "Ready",
-            (Attention::Paused, Some(task)) if task.state == State::Running => "Runner stopped",
-            (Attention::NeedsOwner, Some(task)) if task.state == State::Pending => "Your task",
-            (_, Some(task)) => task.state.label(),
+impl Attention {
+    pub(crate) fn of(missing: bool, situation: Option<&Situation>) -> Self {
+        if missing {
+            return Self::Missing;
+        }
+        let Some(situation) = situation else {
+            return Self::Idle;
+        };
+        match (situation.activity(), situation.next()) {
+            (Activity::Executing | Activity::Starting, _) => Self::Running,
+            (Activity::Waiting, Next::Automatic) => Self::Waiting,
+            (Activity::Waiting, Next::Owner) => Self::NeedsOwner,
+            _ => match situation {
+                Situation::Paused => Self::Paused,
+                Situation::Ready => Self::Ready,
+                Situation::Queued => Self::Queued,
+                _ if situation.next() == Next::Owner => Self::NeedsOwner,
+                _ => Self::Idle,
+            },
         }
     }
 }
@@ -124,128 +143,54 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
             row.get::<_, Option<i64>>(5)?,
         ))
     })?;
-    let mut current =
-        db.prepare("SELECT title, kind, status, wait_reason FROM task_details WHERE id = ?1")?;
+    let mut current = db.prepare(
+        "SELECT t.title,t.kind,t.status,t.attempt_state,t.wait_reason,t.resume_at_ms,
+                EXISTS(SELECT 1 FROM questions WHERE attempt_id=t.latest_attempt_id AND state='open'),
+                EXISTS(SELECT 1 FROM resource_pauses WHERE attempt_id=t.latest_attempt_id),
+                (SELECT report FROM attempts WHERE id=t.latest_attempt_id),
+                coalesce(s.state='paused',false),
+                s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')),
+                EXISTS(SELECT 1 FROM launch_storage_pauses p
+                       WHERE p.project_id=t.project_id AND p.task_id=t.id AND p.generation=s.generation
+                         AND (s.state IN ('running','paused') OR
+                              (s.state='waiting' AND substr(s.reason,1,length(?2))=?2)))
+         FROM task_details t LEFT JOIN execution_sessions s ON s.project_id=t.project_id
+         WHERE t.id=?1",
+    )?;
     let mut projects = Vec::new();
     for row in rows {
         let (mut project, id) = row?;
         if let Some(id) = id {
-            project.current = Some(current.query_row([id], |row| {
-                let kind: Option<String> = row.get(1)?;
-                let status: String = row.get(2)?;
-                let wait: Option<String> = row.get(3)?;
-                Ok(CurrentTask {
-                    id,
-                    title: row.get::<_, Option<String>>(0)?.unwrap_or_default(),
-                    kind: kind.as_deref().and_then(Kind::parse).unwrap_or(Kind::Ai),
-                    state: State::of(&status, wait.as_deref().filter(|_| status == "waiting")),
-                })
-            })?);
+            project.current = Some(current.query_row(
+                rusqlite::params![id, crate::application::retention::STORAGE_WAIT_PREFIX],
+                |row| {
+                    let kind: Option<String> = row.get(1)?;
+                    let status: String = row.get(2)?;
+                    let attempt: Option<String> = row.get(3)?;
+                    let wait: Option<String> = row.get(4)?;
+                    let report: Option<String> = row.get(8)?;
+                    let wait = wait
+                        .as_deref()
+                        .filter(|_| attempt.as_deref() == Some("waiting"));
+                    Ok(CurrentTask {
+                        id,
+                        title: row.get::<_, Option<String>>(0)?.unwrap_or_default(),
+                        facts: TaskFacts {
+                            kind: kind.as_deref().and_then(Kind::parse).unwrap_or(Kind::Ai),
+                            phase: State::of(&status, wait),
+                            wait: Wait::read(wait, row.get(5)?),
+                            question_open: row.get(6)?,
+                            capacity: row.get(7)?,
+                            orphaned: report.as_deref() == Some(super::session::ORPHANED),
+                        },
+                        session_paused: row.get(9)?,
+                        observer_enabled: row.get::<_, Option<bool>>(10)?.unwrap_or(false),
+                        launch_capacity: row.get(11)?,
+                    })
+                },
+            )?);
         }
         projects.push(project);
     }
     Ok(projects)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn project(current: Option<(Kind, State)>) -> Project {
-        Project {
-            id: 1,
-            name: "fixture".into(),
-            // Any directory that exists.
-            root: std::env::temp_dir(),
-            queued: i64::from(current.is_some()),
-            finished: 0,
-            current: current.map(|(kind, state)| CurrentTask {
-                id: 7,
-                title: "Task".into(),
-                kind,
-                state,
-            }),
-        }
-    }
-
-    #[test]
-    fn attention_follows_the_current_task_and_the_runner() {
-        let cases = [
-            (None, false, Attention::Idle, "Idle"),
-            (
-                Some((Kind::Ai, State::Pending)),
-                false,
-                Attention::Ready,
-                "Ready",
-            ),
-            (
-                Some((Kind::Ai, State::Pending)),
-                true,
-                Attention::Running,
-                "Running",
-            ),
-            (
-                Some((Kind::Human, State::Pending)),
-                false,
-                Attention::NeedsOwner,
-                "Your task",
-            ),
-            (
-                Some((Kind::Ai, State::Running)),
-                true,
-                Attention::Running,
-                "Running",
-            ),
-            (
-                Some((Kind::Ai, State::Running)),
-                false,
-                Attention::Paused,
-                "Runner stopped",
-            ),
-            (
-                Some((Kind::Ai, State::Paused)),
-                false,
-                Attention::Paused,
-                "Paused",
-            ),
-            (
-                Some((Kind::Ai, State::Failed)),
-                false,
-                Attention::NeedsOwner,
-                "Failed",
-            ),
-            // A question waits for the owner even while its runner is alive.
-            (
-                Some((Kind::Ai, State::NeedsInput)),
-                true,
-                Attention::NeedsOwner,
-                "Needs input",
-            ),
-            (
-                Some((Kind::Docs, State::NeedsApproval)),
-                false,
-                Attention::NeedsOwner,
-                "Needs approval",
-            ),
-            (
-                Some((Kind::Ai, State::NeedsDependency)),
-                false,
-                Attention::NeedsOwner,
-                "Needs dependency",
-            ),
-        ];
-        for (current, alive, attention, label) in cases {
-            let project = project(current);
-            assert_eq!(project.attention(alive), attention, "{current:?} {alive}");
-            assert_eq!(project.state_label(alive), label, "{current:?} {alive}");
-        }
-    }
-
-    #[test]
-    fn a_project_without_its_folder_is_missing_whatever_it_queued() {
-        let mut project = project(Some((Kind::Ai, State::Failed)));
-        project.root = std::env::temp_dir().join("ktask-overview-no-such-folder");
-        assert_eq!(project.attention(true), Attention::Missing);
-        assert_eq!(project.state_label(true), "Missing folder");
-    }
 }

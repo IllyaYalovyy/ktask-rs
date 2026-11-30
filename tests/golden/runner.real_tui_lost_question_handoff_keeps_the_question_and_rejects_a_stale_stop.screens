@@ -14,8 +14,8 @@
 │Tokens 60 new · 40 cached · 10 out          │╰──────────────────────────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
 │Budget 0 of 3 used                          ││Outcome: Waiting                                              │
-│Can run · u Readiness                       ││                                                              │
-│Execution   ✓ succeeded                     ││Worker claim (unverified):                                    │
+│Execution   ✓ succeeded                     ││                                                              │
+│Repair      ✓ succeeded                     ││Worker claim (unverified):                                    │
 ╰────────────────────────────────────────────╯│Need direction                                                │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                              │
 │• Which content?                            ││Remediation · waiting · codex/remediation verdict: Owner      │
@@ -47,8 +47,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Tokens 60 new ·│as a git stash (git stash pop restores them).                               │───────────────╯
 │70 new tokens +│The task returns to Pending; Run starts it fresh with full limits.          │───────────────╮
 │Budget 0 of 3 u│                                                                            │               │
-│Can run · u Rea│Reason (optional)                                                           │               │
-│Execution   ✓ s│▏                                                                           │               │
+│Execution   ✓ s│Reason (optional)                                                           │               │
+│Repair      ✓ s│▏                                                                           │               │
 ╰───────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 ╭ Activity · #1 │                                                                            │               │
 │• Which content│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ct: Owner      │
@@ -80,8 +80,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Tokens 60 new ·│as a git stash (git stash pop restores them).                               │───────────────╯
 │70 new tokens +│The task returns to Pending; Run starts it fresh with full limits.          │───────────────╮
 │Budget 0 of 3 u│                                                                            │               │
-│Can run · u Rea│Reason (optional)                                                           │               │
-│Execution   ✓ s│▏                                                                           │               │
+│Execution   ✓ s│Reason (optional)                                                           │               │
+│Repair      ✓ s│▏                                                                           │               │
 ╰───────────────│command conflict: Task changed elsewhere; refresh the task                  │               │
 ╭ Activity · #1 │                                                                            │               │
 │• Which content│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ct: Owner      │

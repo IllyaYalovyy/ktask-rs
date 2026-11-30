@@ -6660,8 +6660,8 @@ fn control_during_provider_wait(action: &str, issuer: &str) -> Result {
         caller.wait()?;
     } else {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
-        t.screen("provider limit running", |s| {
-            s.contains("Current #1 · Running")
+        t.screen("provider limit waiting", |s| {
+            s.contains("Current #1 · Waiting for provider reset")
         })?;
         let mouse = issuer == "mouse";
         if mouse {
@@ -11696,7 +11696,7 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
                 "LIVE WAIT",
                 false,
                 &live.screen("waiting supervisor alive", |s| {
-                    s.contains("Current #1 · Running · supervisor alive")
+                    s.contains("Current #1 · Waiting for provider reset")
                 })?,
             );
             live.send("q")?;
@@ -11733,6 +11733,17 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
         }
         t.send("1")?;
         t.screen("current resume control", |s| s.contains("[r Resume]"))?;
+        if state == "waiting" {
+            t.click("0 Projects")?;
+            let projects = t.screen("missing supervisor needs intervention", |s| {
+                s.contains("0 running · 1 need you") && s.contains("Supervisor missing")
+            })?;
+            crate::support::record("PROJECT SUPERVISOR MISSING", true, &projects);
+            t.click("1 Current")?;
+            t.screen("return to the paused attempt", |s| {
+                s.contains("Status · Enter: details")
+            })?;
+        }
         let after = f.ok(&["show", "1"])?;
         assert_eq!(after["state"], "paused");
         assert_eq!(before["attempts"][0]["id"], after["attempts"][0]["id"]);
@@ -12896,7 +12907,7 @@ fn real_tui_rate_wait_pause_with_mouse_and_keyboard_stops_automatic_retry() -> R
             "RATE WAIT",
             mouse,
             &t.screen("waiting", |s| {
-                s.contains("Current #1 · Running") && s.contains("Resumes in")
+                s.contains("Current #1 · Waiting for provider reset") && s.contains("Resumes in")
             })?,
         );
         if mouse {
@@ -12988,7 +12999,7 @@ fn real_tui_queue_runs_current_with_keyboard_and_mouse_in_both_modes() -> Result
             let selected = t.screen("later task selected while current remains first", |s| {
                 s.contains("› #2   Pending")
                     && s.contains("Current #1 · Pending")
-                    && s.contains("#2 · Pending · AI")
+                    && s.contains("#2 · Queued · AI")
             })?;
             crate::support::record(&format!("QUEUE BEFORE RUN queue={queue}"), mouse, &selected);
             if mouse {
@@ -13074,7 +13085,9 @@ fn real_tui_configuration_errors_and_live_check_guard() -> Result {
     )?;
     f.provider("rate")?;
     t.send("r")?;
-    t.screen("rate wait", |s| s.contains("Current #1 · Running"))?;
+    t.screen("rate wait", |s| {
+        s.contains("Current #1 · Waiting for provider reset")
+    })?;
     t.send("4c \r")?;
     t.screen("edit check", |s| s.contains("Edit project check"))?;
     t.send("\t\x01false\x13")?;
@@ -13111,7 +13124,7 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
             t.send("u")?;
         }
         let details = t.screen("provider blocker", |s| {
-            s.contains("codex executable not found")
+            s.contains("Execution readiness") && s.contains("codex executable not found")
         })?;
         assert!(details.contains("OK · Project checks"));
         assert!(details.contains("OK · Workspace baseline"));
@@ -13134,7 +13147,10 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
             t.send("r")?;
         }
         let failed = t.screen("launch failure", |s| {
-            s.contains("codex executable not found on PATH")
+            s.lines().any(|line| {
+                line.starts_with("command conflict:")
+                    && line.contains("codex executable not found on PATH")
+            })
         })?;
         crate::support::record("READINESS LAUNCH FAILED", mouse, &failed);
         assert!(
@@ -13344,6 +13360,114 @@ fn failed_current_with_a_dead_workers_marker_retries_without_losing_attempts() -
 }
 
 #[test]
+fn project_current_and_queue_agree_on_missing_checks_and_models() -> Result {
+    use ktask_rs_mk3::application::{Service, VersionedTask};
+    let f = Fixture::new()?;
+    f.add("Task missing launch setup")?;
+    f.add("Later task readiness is unknown")?;
+    let mut service = Service::open(f.db()?, &f.root, None)?;
+    let task = service.task(1)?.unwrap();
+    let mut missing = task.definition().definition.clone();
+    missing.models.fill(None);
+    service.revise(
+        VersionedTask {
+            id: 1,
+            version: task.version,
+        },
+        &missing,
+        true,
+    )?;
+    let checks = service.project_checks()?;
+    let mut disabled = checks[0].clone();
+    disabled.enabled = false;
+    service.save_check(&checks, &disabled)?;
+    let blocker = "Missing check and role models";
+    let current = f.ok(&["current"])?;
+    let listed = f.ok(&["list"])?;
+    let projects = f.ok(&["projects"])?;
+    assert_eq!(current["state"], "pending");
+    assert_eq!(current["situation"]["label"], blocker);
+    assert_eq!(current["situation"], listed["tasks"][0]["situation"]);
+    assert_eq!(current["situation"], projects["projects"][0]["situation"]);
+    assert_eq!(listed["tasks"][1]["situation"]["label"], "Queued");
+    for (width, height) in [(70, 22), (120, 36)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+            let current = t.screen("specific setup blocker on Current", |s| s.contains(blocker))?;
+            crate::support::record("CURRENT SETUP BLOCKER", mouse, &current);
+            if mouse {
+                t.click("2 Queue")?;
+            } else {
+                t.send("2")?;
+            }
+            let queue = t.screen("specific setup blocker on Queue", |s| {
+                s.contains("Queue · 1 / 2") && s.contains("Missing check and")
+            })?;
+            crate::support::record("QUEUE SETUP BLOCKER", mouse, &queue);
+            if mouse {
+                t.click_after("Queue · 1 / 2", "Later task")?;
+            } else {
+                t.send("j")?;
+            }
+            let queued = t.screen("later task readiness has not been inspected", |s| {
+                s.contains("Queue · 2 / 2") && s.contains("Queued")
+            })?;
+            crate::support::record("QUEUE UNKNOWN READINESS", mouse, &queued);
+            if mouse {
+                t.click("0 Projects")?;
+            } else {
+                t.send("0")?;
+            }
+            let projects = t.screen("specific setup blocker on Projects", |s| {
+                s.contains("0 running · 1 need you") && s.contains("Missing check and")
+            })?;
+            crate::support::record("PROJECTS SETUP BLOCKER", mouse, &projects);
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    let task = service.task(1)?.unwrap();
+    let good = service.task(2)?.unwrap();
+    service.revise(
+        VersionedTask {
+            id: 1,
+            version: task.version,
+        },
+        &good.definition().definition,
+        true,
+    )?;
+    let checks = service.project_checks()?;
+    let mut enabled = checks[0].clone();
+    enabled.enabled = true;
+    service.save_check(&checks, &enabled)?;
+    assert_eq!(f.ok(&["current"])?["situation"]["label"], "Ready");
+    assert_eq!(f.ok(&["projects"])?["projects"][0]["state"], "ready");
+
+    f.provider("slow-interrupt")?;
+    let mut run = Running(
+        f.process()
+            .args(["run", "--one"])
+            .stdout(Stdio::null())
+            .spawn()?,
+    );
+    f.state("running")?;
+    let projects = f.ok(&["projects"])?;
+    assert_eq!(projects["projects"][0]["state"], "running");
+    assert_eq!(
+        projects["projects"][0]["situation"]["activity"],
+        "executing"
+    );
+    assert_eq!(
+        projects["projects"][0]["situation"]["next_actor"],
+        "automatic"
+    );
+    f.ok(&["pause"])?;
+    assert!(run.0.wait()?.success());
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
     use ktask_rs_mk3::application::{Service, VersionedTask};
     for mouse in [false, true] {
@@ -13506,7 +13630,7 @@ fn readiness_offers_answer_and_the_answer_continues_the_attempt() -> Result {
         }
         // An open question's way forward is its answer.
         let waiting = t.screen("open question asks for the answer", |s| {
-            s.contains("Can run · 0 blocker") && s.contains("[r Answer] [u Refresh]")
+            s.contains("Needs input · answer to continue") && s.contains("[r Answer] [u Refresh]")
         })?;
         crate::support::record("READINESS QUESTION OPEN", mouse, &waiting);
         if mouse {
@@ -15260,6 +15384,70 @@ fn provider_errors_right_after_a_usage_limit_wait_keep_waiting_instead_of_failin
     Ok(())
 }
 
+fn quota_wait_views(t: &mut Terminal, mouse: bool) -> Result {
+    let current = t.screen("usage limit current", |s| {
+        s.contains("Waiting for provider reset")
+            && s.contains("Until Oct 26 2099 23:33 · continues automatically")
+            && s.contains("Resumes in 2")
+    })?;
+    crate::support::record("USAGE LIMIT CURRENT", mouse, &current);
+    let resets = current.split("Resumes in ").nth(1).unwrap_or_default();
+    assert!(
+        resets.split(' ').next().is_some_and(|n| n.ends_with('d')),
+        "status shows days, not raw seconds"
+    );
+    if mouse {
+        t.click("2 Queue")?;
+    } else {
+        t.send("2")?;
+    }
+    let queue = t.screen("quota wait on Queue", |s| {
+        s.contains("Queue · 1 / 1")
+            && s.contains("Until Oct 26 2099 23:33 · continues automatically")
+    })?;
+    crate::support::record("USAGE LIMIT QUEUE", mouse, &queue);
+    if mouse {
+        t.click("0 Projects")?;
+    } else {
+        t.send("0")?;
+    }
+    let projects = t.screen("quota wait on Projects", |s| {
+        s.contains("registered · 0 running · 0 need you · 1 waiting")
+            && s.contains("Oct 26 2099 23:33")
+            && s.contains("continues automatically")
+    })?;
+    crate::support::record("USAGE LIMIT PROJECTS", mouse, &projects);
+    t.resize(70, 22)?;
+    let projects = t.screen("quota timing fits the minimum Projects view", |s| {
+        s.lines().count() == 22
+            && s.contains("Oct 26 2099 23:33")
+            && s.contains("continues automatically")
+    })?;
+    crate::support::record("USAGE LIMIT PROJECTS", mouse, &projects);
+    if mouse {
+        t.click("2 Queue")?;
+    } else {
+        t.send("2")?;
+    }
+    let queue = t.screen("quota timing fits the minimum Queue view", |s| {
+        s.contains("Queue · 1 / 1")
+            && s.contains("Until Oct 26 2099 23:33 · continues automatically")
+    })?;
+    crate::support::record("USAGE LIMIT QUEUE", mouse, &queue);
+    if mouse {
+        t.click("1 Current")?;
+    } else {
+        t.send("1")?;
+    }
+    let current = t.screen("quota timing fits the minimum Current view", |s| {
+        s.contains("Status · Enter: details")
+            && s.contains("Until Oct 26 2099 23:33 · continues automatically")
+    })?;
+    crate::support::record("USAGE LIMIT CURRENT", mouse, &current);
+    t.resize(120, 36)?;
+    Ok(())
+}
+
 #[test]
 fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> Result {
     for mouse in [false, true] {
@@ -15277,6 +15465,14 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
         let offset = time::UtcOffset::local_offset_at(wall.assume_utc())?;
         let reset = wall.assume_offset(offset).unix_timestamp() * 1000;
         assert_eq!(task["attempts"][0]["resume_at_ms"], reset + 60_000);
+        assert_eq!(task["state"], "running");
+        assert_eq!(task["situation"]["activity"], "waiting");
+        assert_eq!(task["situation"]["next_actor"], "automatic");
+        assert_eq!(task["situation"]["resume_at_ms"], reset + 60_000);
+        let project = &f.ok(&["projects"])?["projects"][0];
+        assert_eq!(project["state"], "waiting");
+        assert_eq!(project["current"]["state"], "running");
+        assert_eq!(project["situation"], task["situation"]);
         assert!(
             task["attempts"][0]["report"]
                 .as_str()
@@ -15284,15 +15480,7 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
                 .contains("Provider usage limit; resumes Oct 26 2099 23:33")
         );
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
-        let current = t.screen("usage limit current", |s| {
-            s.contains("Provider limit until Oct 26 2099 23:33") && s.contains("Resumes in 2")
-        })?;
-        crate::support::record("USAGE LIMIT CURRENT", mouse, &current);
-        let resets = current.split("Resumes in ").nth(1).unwrap_or_default();
-        assert!(
-            resets.split(' ').next().is_some_and(|n| n.ends_with('d')),
-            "status shows days, not raw seconds"
-        );
+        quota_wait_views(&mut t, mouse)?;
         // The limit lifted early (credits bought): the owner pauses the wait, and Resume
         // asks the provider now.
         if mouse {
@@ -15304,6 +15492,9 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
             s.contains("Current #1 · Paused") && s.contains("[r Resume]")
         })?;
         assert!(run.0.wait()?.success());
+        let paused = f.ok(&["current"])?;
+        assert_eq!(paused["situation"]["label"], "Paused");
+        assert_eq!(paused["situation"]["next_actor"], "owner");
         if mouse {
             t.click("u Readiness")?;
         } else {
@@ -16224,7 +16415,7 @@ fn readiness_lets_the_owner_resume_a_rate_limit_wait_at_once() -> Result {
             t.send("u")?;
         }
         let live = t.screen("live rate wait readiness", |s| {
-            s.contains("The runner is working on it · p Pause, s Stop")
+            s.contains("Execution readiness") && s.contains("continues automatically")
         })?;
         crate::support::record("READINESS LIVE RATE WAIT", mouse, &live);
         t.send("\x1b")?;

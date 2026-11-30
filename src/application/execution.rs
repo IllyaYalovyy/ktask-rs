@@ -677,16 +677,22 @@ impl Service {
         Ok(PathBuf::from(OsString::from_vec(bytes)))
     }
     pub fn current_task(&mut self) -> Result<Option<Task>> {
-        let id = self
+        self.current_id()?
+            .map(|id| self.task(id))
+            .transpose()
+            .map(Option::flatten)
+    }
+
+    pub(crate) fn current_id(&self) -> Result<Option<i64>> {
+        Ok(self
             .db
             .connection()
             .query_row(
                 "SELECT id FROM current_tasks WHERE project_id = ?1",
                 [self.project_id],
-                |r| r.get(0),
+                |row| row.get(0),
             )
-            .optional()?;
-        id.map(|id| self.task(id)).transpose().map(Option::flatten)
+            .optional()?)
     }
     pub(crate) fn current_can_launch(&self, task: i64) -> Result<bool> {
         current_can_launch(self.db.connection(), self.project_id, task)

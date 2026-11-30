@@ -7,7 +7,7 @@
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
 │  #1   Failed   Failed current          ││Pending after failure     │
-│› #2   Pending  Pending after failure   ││#2 · Pending · AI         │
+│› #2   Pending  Pending after failure   ││#2 · Queued · AI          │
 │                                        ││                          │
 │                                        ││Goal: Persist a real task │
 │                                        ││                          │
@@ -53,7 +53,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
 │  #1   Failed   Failed current          ││Plan the implementation   │
-│› #3   Pending  Plan the implementation ││#3 · Pending · AI         │
+│› #3   Pending  Plan the implementation ││#3 · Queued · AI          │
 │  #4   Pending  Verify the result       ││                          │
 │                                        ││Goal: Implement the first │
 │                                        ││part                      │

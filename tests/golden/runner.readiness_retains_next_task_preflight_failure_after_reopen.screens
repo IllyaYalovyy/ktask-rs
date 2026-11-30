@@ -4,7 +4,7 @@
  Current #2 · Pending   |   Queue 1 · History 1
  Session: Queue · stopped · Configure all four task roles in Models (codex, claude or opencode); defaults only apply to…
  #2 Second task needs review model
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing review model · u Readiness
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Configure all four task roles in Models (codex, claude or opencode); defaults only apply to new tasks         ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
@@ -41,7 +41,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #2 · Pending   |   Queue 1 · History 1
  Session: Queue · sto╭ Execution readiness ───────────────────────────────────────────────────────╮faults only apply to…
  #2 Second task needs│Run blocked · 1 blocker(s)                                                  │
- Run blocked · u Read│                                                                            │
+ Run blocked · Missin│                                                                            │
 ┏ ■ EXECUTION STOPPED│OK · Execution state                                                        │━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Configure al│OK · Project checks                                                         │o new tasks         ┃
 ┃Not resolved automat│OK · Approval                                                               │                    ┃
@@ -78,7 +78,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #2 · Pending   |   Queue 1 · History 1
  Session: Queue · stopped · Configure all four task roles in Models (codex, claude or opencode); defaults only apply to…
  #2 Second task needs review model
- Ready · r Run queue; checks and repair run automatically
+ Supervisor preparing the next task · p Pause stops the queue
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Configure all four task roles in Models (codex, claude or opencode); defaults only apply to new tasks         ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
@@ -87,11 +87,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
+│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
+│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
+│                                            ││Supervisor preparing the task.                                          │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │

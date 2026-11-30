@@ -180,8 +180,9 @@ fn projects(paths: &crate::instance::Paths) -> Result<output::Reply> {
     };
     let mut text = String::new();
     let mut data = Vec::new();
-    for (project, alive) in &listed {
-        let attention = project.attention(*alive).name();
+    for row in &listed {
+        let project = &row.project;
+        let attention = row.attention().name();
         let current = project.current.as_ref();
         text.push_str(&format!(
             "{}\t{}\t{}\t{}\t{}\t{}\n",
@@ -191,10 +192,22 @@ fn projects(paths: &crate::instance::Paths) -> Result<output::Reply> {
             output::safe(&project.name),
             output::safe(&project.root.to_string_lossy()),
             current.map_or("-".into(), |task| format!(
-                "#{} {} · {}",
+                "#{} {} · {}{}",
                 task.id,
-                task.state.label(),
-                output::safe(&task.title)
+                task.facts.phase.label(),
+                output::safe(&task.title),
+                row.situation.as_ref().map_or_else(String::new, |s| {
+                    if s.label() == task.facts.phase.label() {
+                        String::new()
+                    } else {
+                        format!(
+                            " · {}{}",
+                            output::safe(s.label()),
+                            s.detail()
+                                .map_or(String::new(), |detail| format!(" · {detail}"))
+                        )
+                    }
+                })
             )),
         ));
         data.push(json!({
@@ -202,14 +215,15 @@ fn projects(paths: &crate::instance::Paths) -> Result<output::Reply> {
             "name": project.name,
             "root": project.root.to_string_lossy(),
             "state": attention,
-            "runner_alive": alive,
+            "runner_alive": row.runner_alive,
+            "situation": row.situation.as_ref().map(|s| s.report()),
             "queued": project.queued,
             "finished": project.finished,
             "current": current.map(|task| json!({
                 "id": task.id,
                 "title": task.title,
-                "kind": task.kind.as_str(),
-                "state": task.state,
+                "kind": task.facts.kind.as_str(),
+                "state": task.facts.phase,
             })),
         }));
     }

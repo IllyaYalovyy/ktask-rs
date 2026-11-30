@@ -4,7 +4,7 @@
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · supervisor absent · Workflow · Implement · repair round 0/10 · Supervisor absent; the nex…
  #1 Settle after guardian cleanup
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
 │Running · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
@@ -37,7 +37,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  #1 Settle after guardian cleanup
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │

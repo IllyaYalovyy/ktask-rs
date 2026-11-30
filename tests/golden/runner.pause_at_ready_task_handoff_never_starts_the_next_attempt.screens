@@ -10,9 +10,9 @@
 │No attempts yet                             ││Proof: result.txt contains verified                 │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────╯
 │Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────╮
-│                                            ││Run is blocked. Press u Readiness for each cause    │
-│                                            ││and a direct action. Refresh after setup; Run       │
-│                                            ││retries from Current.                               │
+│                                            ││Supervisor preparing the task.                      │
+│                                            ││                                                    │
+│                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │

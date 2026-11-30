@@ -1,7 +1,6 @@
 //! Read-only launch inspection for the Current Task screen.
 use crate::{
-    application::{ROLES, Service},
-    presentation::{Status, TaskAction},
+    application::{ROLES, Service, Task, lifecycle::Action as TaskAction, situation},
     runner::{provider::Provider, workspace},
 };
 use std::{fs::File, path::Path, process::Command};
@@ -25,19 +24,54 @@ fn git(root: &Path, args: &[&str]) -> Result<String, String> {
     Ok(String::from_utf8_lossy(&output.stdout).trim().into())
 }
 
-#[derive(Clone)]
+#[derive(Clone, Default)]
 pub(crate) struct Readiness {
     pub lines: Vec<String>,
     pub blockers: usize,
     pub refresh_failed: bool,
+    first_blocker: Option<String>,
+    missing_check: bool,
+    missing_models: bool,
+    pub live: bool,
 }
 
 impl Readiness {
+    pub fn refresh_error(reason: &str) -> Self {
+        Self {
+            lines: vec![format!("BLOCK · {reason} → Refresh before running")],
+            blockers: 1,
+            refresh_failed: true,
+            ..Self::default()
+        }
+    }
+
+    pub fn summary(&self) -> situation::Readiness {
+        use situation::Readiness::*;
+        if self.refresh_failed || self.live {
+            return Unknown;
+        }
+        if self.missing_check && self.missing_models {
+            return Blocked("Missing check and role models".into());
+        }
+        self.first_blocker
+            .as_ref()
+            .map_or(Ready, |reason| Blocked(reason.clone()))
+    }
+
     fn check(&mut self, name: &str, result: Result<(), String>, action: &str) {
         match result {
             Ok(()) => self.lines.push(format!("OK · {name}")),
             Err(reason) => {
                 self.blockers += 1;
+                self.missing_check |= name == "Project checks" && reason == "No enabled check";
+                self.missing_models |= name.ends_with(" model") && reason == "No model selected";
+                self.first_blocker.get_or_insert_with(|| match name {
+                    "Project checks" if self.missing_check => "Missing project check".into(),
+                    _ if name.ends_with(" model") && reason == "No model selected" => {
+                        format!("Missing {name}")
+                    }
+                    _ => format!("{name}: {reason}"),
+                });
                 self.lines
                     .push(format!("BLOCK · {name}: {reason} → {action}"));
             }
@@ -87,6 +121,8 @@ fn baseline(service: &Service, root: &Path, task: &crate::application::Task) -> 
     }
     git(root, &["rev-parse", "--verify", "HEAD"])
         .map_err(|_| "Initial Git commit required".to_owned())?;
+    crate::runner::queue::check_startup_git(service, root, task)
+        .map_err(|error| error.to_string())?;
     if workspace::is_clean(root).map_err(|error| error.to_string())? {
         return Ok(());
     }
@@ -133,15 +169,22 @@ fn writable_network(report: &mut Readiness, service: &Service, provider: Option<
 /// when there is no current task.
 pub(crate) fn inspect(
     service: &Service,
-    current: Option<(Status, &crate::application::Task)>,
-    supervisor_alive: bool,
+    current: Option<&Task>,
+    active: Option<&situation::Situation>,
 ) -> Readiness {
-    let mut report = Readiness {
-        lines: Vec::new(),
-        blockers: 0,
-        refresh_failed: false,
-    };
-    let Some((state, task)) = current else {
+    let mut report = Readiness::default();
+    if let Some(active) = active {
+        report.live = true;
+        report.lines.push(format!(
+            "{}{}",
+            active.label(),
+            active
+                .detail()
+                .map_or(String::new(), |detail| format!(" · {detail}"))
+        ));
+        return report;
+    }
+    let Some(task) = current else {
         if let Ok(root) = service.project_root() {
             commit_identity(&mut report, &root);
         }
@@ -175,43 +218,46 @@ pub(crate) fn inspect(
         writable_network(&mut report, service, provider);
         return report;
     };
+    let state = task.state();
     let definition = task.definition();
-    if let Ok(dependencies) = service.dependencies(task.id) {
-        for dependency in dependencies
-            .into_iter()
-            .filter(|dependency| dependency.probe_ready())
-        {
-            let name = format!(
-                "{} {}{} · {}",
-                dependency.requirement.kind,
-                dependency.requirement.item,
-                dependency
-                    .requirement
-                    .version
-                    .as_ref()
-                    .map_or(String::new(), |v| format!(" {v}")),
-                dependency.requirement.stage
-            );
-            if dependency.state == "satisfied" {
-                report.check(&name, Ok(()), "");
-            } else {
-                report.check(
-                    &name,
-                    Err(format!(
-                        "{} · {}",
-                        dependency.observed.as_deref().unwrap_or("Not checked"),
-                        dependency.requirement.reproduction
-                    )),
-                    "install/configure externally, then r Recheck",
+    match service.dependencies(task.id) {
+        Ok(dependencies) => {
+            for dependency in dependencies
+                .into_iter()
+                .filter(|dependency| dependency.probe_ready())
+            {
+                let name = format!(
+                    "{} {}{} · {}",
+                    dependency.requirement.kind,
+                    dependency.requirement.item,
+                    dependency
+                        .requirement
+                        .version
+                        .as_ref()
+                        .map_or(String::new(), |v| format!(" {v}")),
+                    dependency.requirement.stage
                 );
+                if dependency.state == "satisfied" {
+                    report.check(&name, Ok(()), "");
+                } else {
+                    report.check(
+                        &name,
+                        Err(format!(
+                            "{} · {}",
+                            dependency.observed.as_deref().unwrap_or("Not checked"),
+                            dependency.requirement.reproduction
+                        )),
+                        "install/configure externally, then r Recheck",
+                    );
+                }
             }
         }
+        Err(error) => return Readiness::refresh_error(&error.to_string()),
     }
     let root = service.project_root();
     report.check(
         "Execution state",
         match state.forward() {
-            _ if supervisor_alive => Err("The runner is working on it · p Pause, s Stop".into()),
             Some(TaskAction::Approve) => Err("Approve a revision before Run".into()),
             Some(_) => Ok(()),
             None => Err(state.refusal(TaskAction::Run)),

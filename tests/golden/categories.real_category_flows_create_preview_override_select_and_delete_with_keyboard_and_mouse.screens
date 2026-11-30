@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Existing
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
 │Pending · AI                                ││Goal: Goal with {{context}} kept literally          │
 │No attempts yet                             ││Proof: First; Second                                │
@@ -1356,7 +1356,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │› #1   Pending  Existing                      unconfigured││Existing                              │
-│                                                          ││#1 · Pending · AI                     │
+│                                                          ││#1 · Missing check and role models ·  │
+│                                                          ││AI                                    │
 │                                                          ││                                      │
 │                                                          ││Goal: Goal with {{context}} kept      │
 │                                                          ││literally                             │
@@ -1364,14 +1365,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││Check: First                          │
 │                                                          ││Second                                │
 │                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
 │          ╭ Add task ──────────────────────────────────────────────────────────────────╮          │
 │          │Save creates a task in SQLite. Blank execution fields use project defaults; │          │
-│          │with a new model, blank effort means none.                                  │ne        │
-│          │Needs review creates a draft.                                               │          │
-│          │Title                                                                       │one       │
-│          │▏                                                                           │none      │
-│          │Goal                                                                        │          │
+│          │with a new model, blank effort means none.                                  │          │
+│          │Needs review creates a draft.                                               │ne        │
+│          │Title                                                                       │          │
+│          │▏                                                                           │one       │
+│          │Goal                                                                        │none      │
 │          │                                                                            │          │
 │          │Acceptance check                                                            │          │
 │          │                                                                            │          │

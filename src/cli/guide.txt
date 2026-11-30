@@ -183,6 +183,11 @@ STATES ("state" in list, show and current; "actions" lists what each offers)
   exits 4 and names the state and the actions it offers. "status" keeps the stored
   value (new, ready, running, paused, waiting, failed, succeeded, succeeded_override,
   superseded, cancelled).
+  JSON list, show, current and projects include "situation" with an activity, display
+  label, next_actor and any scheduled provider continuation time in resume_at_ms. A quota wait keeps
+  the task's "state" as running and reports activity waiting and next_actor automatic.
+  Projects separates automatic waits from running work and reports queued when
+  readiness could not be established.
 
 WHEN EXECUTION STOPS ON A FAILED TASK
   Automatic repair stops only when the attempt budget or the task time limit is used up,

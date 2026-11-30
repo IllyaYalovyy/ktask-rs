@@ -4,7 +4,7 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Activity visibility
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Persist a real task             │
 │No attempts yet             ││Proof: Survives restart               │
@@ -27,7 +27,7 @@ Runs happen in a background supervisor; quitting this screen does not…
  Current #1 · Pending   |   Queue 1 · History 0
  Queue preference · last task · m: run mode in Current
  #1 Activity visibility
- Run blocked · u Readiness shows causes and actions
+ Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
 │Pending · AI                                ││Goal: Persist a real task                           │
 │No attempts yet                             ││Proof: Survives restart                             │

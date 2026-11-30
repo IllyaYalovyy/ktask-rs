@@ -30,13 +30,13 @@ Runs happen in a background supervisor; quitting this screen does not…
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
 │› #2   Pending  Plan the implementation ││Plan the implementation   │
-│  #3   Pending  Verify the result       ││#2 · Pending · AI         │
+│  #3   Pending  Verify the result       ││#2 · Missing project check│
+│                                        ││· AI                      │
 │                                        ││                          │
 │                                        ││Goal: Implement the first │
 │                                        ││part                      │
 │                                        ││                          │
 │                                        ││Check: First part works   │
-│                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]

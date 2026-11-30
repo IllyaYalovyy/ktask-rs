@@ -4,7 +4,7 @@
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guar…
  #1 Show what was left out
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit scratch_bytes                         ││Proof: result.txt contains verified                                     │
@@ -17,8 +17,8 @@
 │Tokens 60 new · 40 cached · 10 out          ││result.txt                                                              │
 │70 new tokens + 1 call(s) unreported        ││Check build: if [ ! -f "$HOME/proof-created" ]; then touch              │
 │Budget 0 of 3 used                          ││"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                │
-│Can run · u Readiness                       ││"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >   │
-│Execution   ✓ succeeded                     ││"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000   │
+│Execution   ✓ succeeded                     ││"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >   │
+│Checks      ! interrupted                   ││"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000   │
 ╰────────────────────────────────────────────╯│ms)                                                                     │
 ╭ Activity · #1 · l: all ────────────────────╮│Evidence truncated: 2 of 5 files archived, 3 not archived. Not archived │
 │• Supervisor yielded this attempt for resume││from proof-3.txt: over artifact_attempt_files (2).                      │
@@ -78,7 +78,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1…
  #1 Show what was left out
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ──────────────╮
 │Paused · AI                 ││Goal: Create result.txt containing verified     │
 │Limit scratch_bytes         ││Proof: result.txt contains verified             │
