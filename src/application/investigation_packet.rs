@@ -20,11 +20,7 @@ const TROUBLED_TASKS: usize = 3;
 fn rows(db: &Connection, path: &Path, sql: &str, params: impl rusqlite::Params) -> Result<usize> {
     let mut out = BufWriter::new(File::create(path)?);
     let mut statement = db.prepare(sql)?;
-    let names: Vec<String> = statement
-        .column_names()
-        .iter()
-        .map(|name| (*name).into())
-        .collect();
+    let names: Vec<String> = statement.column_names().map(String::from).collect();
     let mut found = statement.query(params)?;
     let mut count = 0;
     while let Some(row) = found.next()? {

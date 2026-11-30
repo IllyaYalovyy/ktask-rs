@@ -1,4 +1,4 @@
-.PHONY: run check golden install self-host
+.PHONY: run check audit golden install self-host
 
 # What the PTY tests recorded in the last run, compared with tests/golden.
 SCREENS := $(CURDIR)/target/screens
@@ -11,10 +11,16 @@ run:
 check:
 	cargo fmt --all -- --check
 	cargo clippy --locked --all-targets -- -D warnings
+	cargo deny --offline check bans licenses sources
 	rm -rf "$(SCREENS)"
 	$(SUITE) -- --show-output
 	cargo run --locked --quiet --example screens -- verify "$(SCREENS)"
 	cargo build --locked
+
+# Known vulnerabilities and unmaintained crates in the dependency tree. It needs the network
+# and its answer changes as advisories are published, so it is not part of `check`.
+audit:
+	cargo deny check advisories
 
 # Records every screen again and adopts the result as tests/golden. The test that reads the
 # approved set is left to `check`, so it cannot stop the set from being regenerated.

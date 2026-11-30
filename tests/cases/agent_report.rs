@@ -261,11 +261,7 @@ impl Fixture {
         let mut rows = String::new();
         for table in tables {
             let mut statement = db.prepare(&format!("SELECT * FROM {table}"))?;
-            let names: Vec<String> = statement
-                .column_names()
-                .iter()
-                .map(|name| (*name).into())
-                .collect();
+            let names: Vec<String> = statement.column_names().map(String::from).collect();
             let mut found = statement.query([])?;
             while let Some(row) = found.next()? {
                 rows.push_str(&table);

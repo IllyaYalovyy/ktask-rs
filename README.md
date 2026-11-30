@@ -241,8 +241,10 @@ The supervisor records sessions, normalized usage, checks and criterion evidence
 - `tests/cases/persistence.rs`: durable terminal flows, restart, conflicts, disk transfer, isolation
 - `tests/cases/cli.rs`: real-binary CLI contracts, concurrent writers, and live TUI interoperation
 
-Run `make check` for formatting, Clippy, terminal flows, golden screens, storage/migrations,
-isolation, cleanup, and build checks. `make golden` regenerates the golden screens.
+Run `make check` for formatting, Clippy, dependency licences and sources (`cargo deny`),
+terminal flows, golden screens, storage/migrations, isolation, cleanup, and build checks.
+`make audit` asks the RustSec database for vulnerable or unmaintained dependencies; it needs
+the network, so it is separate. `make golden` regenerates the golden screens.
 The normal tests use deterministic provider processes; the opt-in live test uses authenticated Codex.
 
 ## Configure ktask

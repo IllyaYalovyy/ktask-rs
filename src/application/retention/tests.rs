@@ -1996,14 +1996,14 @@ fn cleanup_holds_the_write_lock_only_briefly() -> Result<()> {
         longest_transaction: Duration::ZERO,
         probe_error: None,
     }));
-    service.db.connection().trace_v2(
+    service.db.connection_mut().trace_v2(
         rusqlite::trace::TraceEventCodes::SQLITE_TRACE_PROFILE
             | rusqlite::trace::TraceEventCodes::SQLITE_TRACE_STMT,
         Some(profile_cleanup_statement),
-    );
+    )?;
     // This also observes implicit transactions. NORMAL WAL commits defer durability syncs;
     // SQLite may still sync a restarted WAL header and reclaim frames at a checkpoint.
-    service.db.connection().commit_hook(Some(|| {
+    service.db.connection_mut().commit_hook(Some(|| {
         CLEANUP_LOCK_PROBE.with_borrow_mut(|probe| {
             if let Some(probe) = probe {
                 probe.commits += 1;

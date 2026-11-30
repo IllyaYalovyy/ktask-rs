@@ -1,5 +1,5 @@
 //! Local wall-clock conversion for provider reset times and their display.
-use chrono::{Datelike, Local, LocalResult, NaiveDate, TimeZone};
+use time::{Date, Month, OffsetDateTime, PrimitiveDateTime, Time, UtcOffset};
 
 const MONTHS: [&str; 12] = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
@@ -14,35 +14,61 @@ pub(crate) fn month(name: &str) -> Option<u32> {
         .map(|i| i as u32 + 1)
 }
 
-fn local(ms: i64) -> chrono::DateTime<Local> {
-    Local
-        .timestamp_millis_opt(ms)
-        .single()
-        .expect("epoch milliseconds map to one instant")
+/// The local UTC offset in force at `at`; UTC when the system cannot tell.
+fn offset_at(at: OffsetDateTime) -> UtcOffset {
+    UtcOffset::local_offset_at(at).unwrap_or(UtcOffset::UTC)
 }
 
-/// Epoch milliseconds for a local date and time, honouring the local time zone.
+fn local(ms: i64) -> OffsetDateTime {
+    let utc = OffsetDateTime::from_unix_timestamp_nanos(i128::from(ms) * 1_000_000)
+        .expect("epoch milliseconds map to one instant");
+    utc.to_offset(offset_at(utc))
+}
+
+/// Epoch milliseconds for a local date and time, honouring the local time zone. A time the
+/// clocks skip has no instant; a time they repeat means its first occurrence.
 pub(crate) fn local_ms(year: i32, month: u32, day: u32, hour: u32, minute: u32) -> Option<i64> {
-    let naive = NaiveDate::from_ymd_opt(year, month, day)?.and_hms_opt(hour, minute, 0)?;
-    match Local.from_local_datetime(&naive) {
-        LocalResult::Single(at) | LocalResult::Ambiguous(at, _) => Some(at.timestamp_millis()),
-        LocalResult::None => None,
-    }
+    let month = Month::try_from(u8::try_from(month).ok()?).ok()?;
+    let date = Date::from_calendar_date(year, month, u8::try_from(day).ok()?).ok()?;
+    let time = Time::from_hms(u8::try_from(hour).ok()?, u8::try_from(minute).ok()?, 0).ok()?;
+    let wall = PrimitiveDateTime::new(date, time);
+    // The offset a day either side covers both sides of a clock change; the larger offset
+    // gives the earlier instant, so it is tried first.
+    let around = wall.assume_utc();
+    let mut offsets = [
+        offset_at(around - time::Duration::DAY),
+        offset_at(around + time::Duration::DAY),
+    ];
+    offsets.sort_by_key(|offset| std::cmp::Reverse(offset.whole_seconds()));
+    offsets.into_iter().find_map(|offset| {
+        let at = wall.assume_offset(offset);
+        (offset_at(at) == offset).then(|| (at.unix_timestamp_nanos() / 1_000_000) as i64)
+    })
 }
 
 /// The local date of an instant as (year, month, day).
 pub(crate) fn local_date(ms: i64) -> (i32, u32, u32) {
     let at = local(ms);
-    (at.year(), at.month(), at.day())
+    (
+        at.year(),
+        u32::from(u8::from(at.month())),
+        u32::from(at.day()),
+    )
 }
 
 /// "Oct 26 23:32", with the year when it differs from `now_ms`'s year.
 pub(crate) fn format_local(ms: i64, now_ms: i64) -> String {
     let at = local(ms);
+    let day = format!(
+        "{} {}",
+        MONTHS[usize::from(u8::from(at.month())) - 1],
+        at.day()
+    );
+    let clock = format!("{:02}:{:02}", at.hour(), at.minute());
     if at.year() == local(now_ms).year() {
-        at.format("%b %-d %H:%M").to_string()
+        format!("{day} {clock}")
     } else {
-        at.format("%b %-d %Y %H:%M").to_string()
+        format!("{day} {} {clock}", at.year())
     }
 }
 

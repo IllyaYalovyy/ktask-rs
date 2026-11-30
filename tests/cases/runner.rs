@@ -476,9 +476,9 @@ fn declaration_after_a_successful_probe_invalidates_only_that_launch() -> Result
             .success()
     );
     RACE.with_borrow_mut(|race| race.declaration = Some(declaration("late-prerequisite")));
-    let db = f.db()?;
-    db.connection()
-        .trace_v2(TraceEventCodes::SQLITE_TRACE_STMT, Some(trace));
+    let mut db = f.db()?;
+    db.connection_mut()
+        .trace_v2(TraceEventCodes::SQLITE_TRACE_STMT, Some(trace))?;
     let mut service = Service::find(db, &f.root)?.ok_or("project")?;
     let paths = Paths {
         config: root.join("config/ktask-dev"),
@@ -15067,7 +15067,6 @@ fn provider_errors_right_after_a_usage_limit_wait_keep_waiting_instead_of_failin
 
 #[test]
 fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> Result {
-    use chrono::TimeZone;
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.provider("usage")?;
@@ -15076,10 +15075,12 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["status"], "waiting");
         assert_eq!(task["attempts_used"], 0);
-        let reset = chrono::Local
-            .with_ymd_and_hms(2099, 10, 26, 23, 32, 0)
-            .unwrap()
-            .timestamp_millis();
+        let wall = time::PrimitiveDateTime::new(
+            time::Date::from_calendar_date(2099, time::Month::October, 26)?,
+            time::Time::from_hms(23, 32, 0)?,
+        );
+        let offset = time::UtcOffset::local_offset_at(wall.assume_utc())?;
+        let reset = wall.assume_offset(offset).unix_timestamp() * 1000;
         assert_eq!(task["attempts"][0]["resume_at_ms"], reset + 60_000);
         assert!(
             task["attempts"][0]["report"]

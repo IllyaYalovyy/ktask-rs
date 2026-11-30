@@ -63,10 +63,10 @@ fn definition() -> Definition {
 /// counts the statements it runs.
 fn waiting(root: &Path, resume_in_ms: u64) -> Result<(Service, Run)> {
     let state = root.join("state");
-    let db = Database::open_in(&state)?;
+    let mut db = Database::open_in(&state)?;
     db.connection().pragma_update(None, "cache_size", 0)?;
-    db.connection()
-        .trace_v2(TraceEventCodes::SQLITE_TRACE_STMT, Some(count));
+    db.connection_mut()
+        .trace_v2(TraceEventCodes::SQLITE_TRACE_STMT, Some(count))?;
     let mut service = Service::open(db, root, None)?;
     let id = service.create(&[definition()], None, true)?[0];
     let mut last = None;

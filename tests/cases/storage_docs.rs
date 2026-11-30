@@ -202,11 +202,7 @@ fn run(
                 .unwrap_or_else(|| panic!("{name}: missing {parameter}"));
             statement.raw_bind_parameter(index, value)?;
         }
-        let names: Vec<_> = statement
-            .column_names()
-            .iter()
-            .map(|name| name.to_string())
-            .collect();
+        let names: Vec<_> = statement.column_names().map(str::to_string).collect();
         if names.is_empty() {
             statement.raw_execute()?;
         } else {
