@@ -28,7 +28,7 @@
 │  assessment: EOF wh│After fixing setup, Refresh here or press r on Current. Inspection creates  │1 column 0          │
 │• Workflow · Fix · r│no attempt.                                                                 │                    │
 │  Why: The check fai│Wheel / PgUp / PgDn: scroll · Esc: close                                    │onflict: Invalid    │
-│• Workflow · Plan fi│                                                                            │1 column 0          │
+│• Workflow · Remedia│                                                                            │1 column 0          │
 ╰────────────────────│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │────────────────────╯
 [Copy] [r Retry] [s S│                                                                            │[Enter Details]
 [o Log] [a Add] [i In│                                                                            │

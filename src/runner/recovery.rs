@@ -47,7 +47,7 @@ pub(super) fn run(
                 Outcome::FinalFailure(
                     "protocol",
                     format!(
-                        "Automatic recovery exhausted after 10 judge replans: {}",
+                        "Automatic recovery exhausted after 10 remediator replans: {}",
                         super::judge::describe(&judgment)
                     ),
                 )
@@ -59,8 +59,7 @@ pub(super) fn run(
         let reason = match &outcome {
             Outcome::DeliveryPreparationFailure(reason)
             | Outcome::DeliveryFailure(reason)
-            | Outcome::WorkerQuestion(reason)
-            | Outcome::NeedsFinalJudgment(reason) => reason.clone(),
+            | Outcome::WorkerQuestion(reason) => reason.clone(),
             Outcome::Failed("transport", _) if service.rate_waits(run)? > 0 => return Ok(outcome),
             Outcome::Failed(category, message) if would_stop(service, run, category, message)? => {
                 message.clone()
@@ -91,17 +90,6 @@ pub(super) fn run(
             false,
         )?;
         let answers = service.answers(run)?;
-        if matches!(outcome, Outcome::NeedsFinalJudgment(_)) {
-            let scope = format!(
-                "supervisor-final-judgment/{}",
-                recovery_key(&tree, &reason, &answers)
-            );
-            let prompt = format!(
-                "Task: {}. Goal: {}. Owner answers: {answers}\n{evidence}\nExecution would stop: {reason}\nCan the supervisor reasonably resolve this issue and resume? The ten repair rounds are exhausted. Review the remaining critical findings and identify the concrete reason the task must stop. Choose ask only for a specific product decision the owner alone can make and has not already answered. Otherwise choose escalate with the evidence and state what action is required to proceed.",
-                run.definition.title, run.definition.goal,
-            );
-            return final_judgment(service, run, ctx, &scope, &prompt, &reason);
-        }
         let attempts_used = service
             .task(run.task)?
             .ok_or_else(|| Error::Conflict("Current task disappeared".into()))?
@@ -256,57 +244,6 @@ pub(super) fn run(
         }
         failures = failures.saturating_add(1);
     }
-}
-
-fn final_judgment(
-    service: &mut Service,
-    run: &Run,
-    ctx: &mut Context<'_>,
-    scope: &str,
-    prompt: &str,
-    reason: &str,
-) -> Result<Outcome> {
-    let escalated = |why: &str| {
-        Outcome::FinalFailure("review", format!("{reason}\nRemediator: {}", why.trim()))
-    };
-    if let Some(decision) = service.completed_final_judgment(run, scope)? {
-        return Ok(match decision.question {
-            Some(question) => Outcome::Question(question),
-            None => escalated(&decision.reason),
-        });
-    }
-    let result = backoff::bounded(
-        service,
-        run,
-        ctx,
-        backoff::Notice {
-            failed: "Supervisor diagnosis unavailable",
-            retained: "checkpoint retained",
-        },
-        turn::operational_failure,
-        |service, ctx| match super::judge::final_validation_once(service, run, ctx, scope, prompt) {
-            Err(error) if super::resource_limit(&error).is_none() => {
-                Ok(Outcome::Failed("environment", error.to_string()))
-            }
-            result => result,
-        },
-    )?;
-    if let Some(limit) = ctx.deadline_outcome(run) {
-        return Ok(limit);
-    }
-    Ok(match result {
-        Outcome::Diagnosis(diagnosis::Judgment::Escalate { reason: why }) => {
-            service.note(
-                run,
-                &format!("Remediator cannot resolve this issue: {}", why.trim()),
-            )?;
-            escalated(&why)
-        }
-        Outcome::Failed(category, message) => {
-            Outcome::DiagnosisUnavailable("Final judgment", category, message)
-        }
-        other => other,
-    })
 }
 
 fn observer_handoff(

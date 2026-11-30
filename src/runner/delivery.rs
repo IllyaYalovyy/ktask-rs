@@ -1261,7 +1261,6 @@ pub(super) fn continue_integration(
             Ok(CommandResult::Exit(_, _, err)) if has_conflicts(&ctx.workspace.root)? => {
                 return Ok(Outcome::Changes {
                     report: format!("Rebase still needs conflict resolution: {err}"),
-                    critical: true,
                 });
             }
             Ok(CommandResult::Exit(_, _, err)) => {

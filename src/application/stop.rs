@@ -14,8 +14,11 @@ const FAILURE_STREAK: usize = 5;
 pub const BASELINE_RED: &str = "Checks fail before any work started";
 /// How an attempt whose worker could not make the checks pass is reported.
 pub const CHECKS_STILL_FAIL: &str = "Checks still fail";
-/// A persistent check failure survived both direct repair and a judged repair.
+/// Recorded by earlier versions, whose stopped tasks stay stopped.
 pub const CHECKS_NO_PROGRESS: &str = "Automatic check repair made no progress";
+const CRITICAL_FINDINGS_REMAIN: &str = "Critical findings remain after";
+/// The remediator used its turns without settling the task.
+pub const REMEDIATION_EXHAUSTED: &str = "Remediation did not finish the task";
 pub const CHECK_TIMEOUT_STOP: &str = "Supervisor check timeout needs attention";
 pub const CHECK_TIMEOUT_DIAGNOSIS_LIMIT: &str = "Check timeout diagnosis hit its stage time limit";
 
@@ -62,17 +65,14 @@ pub fn unresolvable(task: &Task) -> Option<Stop> {
             "The remediation model ran out of stage time while investigating the check. Raise the stage time limit before retrying.".to_owned(),
             "c Models: raise or switch off the stage time limit, then r Retry",
         )
-    } else if outcome.starts_with(CHECKS_NO_PROGRESS) {
+    } else if outcome.starts_with(REMEDIATION_EXHAUSTED)
+        || outcome.starts_with(CHECKS_NO_PROGRESS)
+        || outcome.starts_with(CRITICAL_FINDINGS_REMAIN)
+    {
         (
-            "Repeated checks on unchanged source still fail after direct repair and a remediation plan; automatic repair is stopped to avoid repeating ineffective work."
+            "The worker's rounds and the remediator's turns are used up; what to accept or change is your decision."
                 .to_owned(),
-            "Read the check and remediation evidence; resolve the blocker or change the task, then r Retry",
-        )
-    } else if outcome.starts_with("Critical findings remain after") {
-        (
-            "Ten repair rounds left critical findings; what to accept or change is your decision."
-                .to_owned(),
-            "Read the findings, then change the task or c Models and r Retry, or D Mark done",
+            "Read the latest findings, then e Edit the task or c Models and r Retry, or D Mark done",
         )
     } else if attempt.failure_category.as_deref() == Some("configuration") {
         (
@@ -82,7 +82,7 @@ pub fn unresolvable(task: &Task) -> Option<Stop> {
         )
     } else if outcome.starts_with("Automatic recovery exhausted") {
         (
-            "The failure judge replanned ten times without a passing attempt.".to_owned(),
+            "The remediator replanned ten times without a passing attempt.".to_owned(),
             "Read the latest judgment, then e Edit the task and r Retry",
         )
     } else if let Some(limit) = definition.timeout_ms.filter(|&limit| active_ms >= limit) {

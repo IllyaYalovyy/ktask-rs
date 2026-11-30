@@ -8,16 +8,30 @@
 - ktask is measured by delivered results: cost to result first, then time to result.
   Run project checks on the clean starting commit first. A red start enters bounded
   automatic repair with the failing evidence and original task goal; it is not a hard stop.
-  Repeated unchanged check failures get a remediation plan before stopping for no progress.
-- The normal lifecycle is implement → check → review → fix → validate within one attempt. Use
-  Sol for implementation and Astra for review, remediation (the failure judge) and validation in
-  this project. Sol applies each fix in its resumed implementation session.
-  A failing check goes straight back to the worker with its failing tests and errors; no judge.
-  Review and validation block only on critical findings (correctness, behavior, performance,
-  maintainability); minor findings are recorded and never cost a round. Critical findings go to
-  a read-only judge, which may repair, revise, insert or ask the owner. Every
-  fix round shows a one-line why. Persist phase and the ten-repair-round limit across
-  pause/resume. After ten rounds the failure judge decides. Preserve historical failed records.
+- The normal lifecycle is implement → check → review → final judge → fix within one attempt.
+  Use Sol for implementation and Astra for review, validation (the final judge) and remediation
+  in this project. Sol applies each fix in its resumed implementation session.
+  A failing check goes straight back to the worker with its failing tests and errors. After
+  three failed checks in a row the remediator takes over.
+- Reviewers advise; the final judge (the validation turn) decides. It validates the criteria and
+  gives every finding one verdict: a blocker goes back to the worker; a real finding outside the
+  task's scope (pre-existing, untouched code, hardening beyond the criteria) is deferred; a
+  nitpick is recorded. Only an in-scope blocker costs a round. Never let a review pull a task
+  beyond its goal. Every fix round shows a one-line why.
+- A deferred finding becomes a draft at the end of the queue, always a draft for the owner to
+  approve. The final judge sees the queue and never files what an open task already covers;
+  the same finding is filed once. Keep the queue free of duplicate, overlapping or conflicting
+  tasks.
+- The remediator takes over whenever the normal loop does not finish: blockers after ten
+  rounds, checks that keep failing, or a failed attempt. It has write access and settles the
+  task: accept the work when the goal is met, fix it itself (the supervisor reruns the checks),
+  send it back to the worker with a plan, revise the task, insert prerequisites, or give the
+  owner one clear question or action. It gets three decided turns per task; then the task stops
+  for the owner. Most tasks must finish without it. Persist phase, round and turn counts across
+  pause/resume. Preserve historical failed records.
+- A test count is a signal, never a verdict: the supervisor reports a drop to the final judge as
+  an advisory and forces nothing. Measure quality with standard tools and report formats, not
+  custom scripts or counts.
 
 - Agent fix (`ktask agent fix`, `runner::fix`) is the one owner-started way an agent repairs a
   project; ktask never starts it and it does not replace automatic remediation. It pauses the
@@ -84,13 +98,11 @@
   the evidence names one, pauses, and verifies on explicit recheck. Never install, provision,
   or change dependencies for a supervised project, including through an agent fix. Keep
   project-specific SDKs, emulators and provisioning out of ktask.
-- Judges never run anything: review holds the Clean Code bar on the diff, validation checks the
-  evidence is complete. A review or validation fix opens with a read-only judge; during normal
-  rounds apply its repair, revise or insert decision before a worker, and carry the
-  original task’s ten-round count across replans. Owner questions wait until critical findings
-  remain after ten rounds. Automatic recovery from actual failures retains all four judge
-  decisions. Permission and sandbox limits are never questions for the owner; missing local
-  prerequisites use the dependency wait.
+- Reviewers and the final judge are read-only and never run anything: review holds the Clean
+  Code bar on the diff, the final judge checks the evidence is complete. The remediator may
+  build, test and edit. Carry the original task's round count across replans. Permission and
+  sandbox limits are never questions for the owner; missing local prerequisites use the
+  dependency wait.
 - Normalize input_tokens to uncached input for every provider; cache read/write are disjoint.
 - Before switching tasks, preserve useful work, stop/reap workers, and clean owned scratch.
   Same-task retries may keep their workspace and reuse a compatible AI session. Never discard

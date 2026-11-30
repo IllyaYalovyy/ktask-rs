@@ -46,7 +46,6 @@ pub(super) fn run(
                     "Worktree changed {when}; check {} cannot verify a stable source state. Expected tree {tree}; observed tree {observed}; differing paths: {paths}. Make verification read-only with respect to project source.",
                     check.name
                 ),
-                critical: true,
             });
         }
         let mut check = check.clone();

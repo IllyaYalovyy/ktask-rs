@@ -443,8 +443,8 @@ pub fn active_role(task: &Task) -> usize {
         .and_then(|report| report.split(" · ").next());
     match phase.or(role) {
         Some("Review") => 1,
-        Some("Validate" | "Critical findings need a decision" | "Validation") => 2,
-        Some("Plan fixes" | "Remediation") => 3,
+        Some("Validate" | "Validation") => 2,
+        Some("Remediate" | "Check the remediator's fix" | "Remediation") => 3,
         _ => 0,
     }
 }
@@ -536,9 +536,9 @@ mod tests {
         assert_eq!(active_role(&task), 1);
         task.attempts.push(attempt(
             &[("Execution", "succeeded")],
-            "Workflow · Plan fixes · round 2",
+            "Workflow · Remediate · round 2",
         ));
-        assert_eq!(active_phase(&task), "Workflow · Plan fixes · round 2");
+        assert_eq!(active_phase(&task), "Workflow · Remediate · round 2");
         assert_eq!(active_role(&task), 3);
         task.attempts.push(attempt(&[("Checks", "running")], ""));
         assert_eq!(active_phase(&task), "Checking: Checks");

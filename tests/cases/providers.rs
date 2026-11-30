@@ -40,9 +40,13 @@ reply() {
 case "$prompt" in *"Independently verify a worker dependency request"*)
  reply '{"required":true,"reason":"The fixture acceptance procedure requires the named runtime and version."}';;
 esac
-case "$prompt" in *"You are the failure judge"*)
+case "$prompt" in *"You are the remediator"*)
  reply '{"judgment":{"action":"repair","plan":"Write verified to result.txt","reason":"The boundary was missing"}}';;
 esac
+if [ "$model" = validation ] && [ -f "$HOME/review-failed" ] && [ ! -f "$HOME/blocker-confirmed" ]; then
+ touch "$HOME/blocker-confirmed"
+ reply '{"outcome":"changes_requested","summary":"The boundary blocks","question":null,"criteria":[{"ordinal":1,"passed":false,"evidence":"Boundary fails"}],"findings":[{"severity":"critical","description":"result.txt:1: missing boundary; write verified"}]}'
+fi
 if [ "$mode" = question ] && [ "$model" = remediation ]; then
  reply '{"judgment":{"action":"escalate","reason":"Only the owner knows which content to use"}}'
 fi
@@ -233,7 +237,7 @@ fn claude_runs_every_role_with_read_only_judges_session_reuse_and_uncached_usage
         [
             "execution",
             "review",
-            "remediation",
+            "validation",
             "execution",
             "review",
             "validation"
@@ -243,7 +247,7 @@ fn claude_runs_every_role_with_read_only_judges_session_reuse_and_uncached_usage
         assert!(args.contains("--output-format stream-json") && args.contains("--json-schema"));
         assert!(args.contains(&format!("--model {model}")));
     }
-    // Reviewers and the failure judge are read-only; workers never ask for permission.
+    // Reviewers and the final judge are read-only; workers never ask for permission.
     let [execution, review, judge, repair, review_again, validation] = &calls[..] else {
         unreachable!()
     };
@@ -274,8 +278,36 @@ fn claude_runs_every_role_with_read_only_judges_session_reuse_and_uncached_usage
             [],
             |r| r.get::<_, i64>(0)
         )?,
-        4,
-        "execution (resumed by the repair), review, judge and validation sessions"
+        3,
+        "execution (resumed by the repair), review and final judge sessions"
+    );
+    f.no_scratch()?;
+
+    // The remediator is the one role besides the worker that may change the worktree.
+    let f = Fixture::new()?;
+    f.agent("claude", CLAUDE, "normal")?;
+    f.fail_checks(3)?;
+    f.add("Claude remediator")?;
+    f.ok(&["run", "--one"])?;
+    assert_eq!(f.ok(&["show", "1"])?["lifecycle"], "succeeded");
+    let calls = f.calls("claude")?;
+    let roles: Vec<_> = calls.iter().map(|(model, ..)| model.as_str()).collect();
+    assert_eq!(
+        roles,
+        [
+            "execution",
+            "execution",
+            "execution",
+            "remediation",
+            "execution",
+            "review",
+            "validation"
+        ]
+    );
+    let remediator = &calls[3].2;
+    assert!(
+        remediator.contains("--permission-mode bypassPermissions") && !read_only(remediator),
+        "{remediator}"
     );
     f.no_scratch()?;
     Ok(())

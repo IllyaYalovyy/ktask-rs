@@ -159,10 +159,7 @@ fn judge(
         return Ok(if decision.required {
             Outcome::Passed(reason)
         } else {
-            Outcome::Changes {
-                report: reason,
-                critical: false,
-            }
+            Outcome::Changes { report: reason }
         });
     }
     let message = "Dependency diagnosis did not return a complete decision";

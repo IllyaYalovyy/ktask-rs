@@ -92,7 +92,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  assessment: EOF whil│unknown · cache write 0 · output unknown · ? new tokens · provider time <t> │ 0                     │
 │• Workflow · Fix · rep│                                                                            │                       │
 │  Why: The check faile│#1 v8 · Failed · ai                                                         │flict: Invalid agent   │
-│• Workflow · Plan fixe│Archive worker evidence                                                     │ 0                     │
+│• Workflow · Remediate│Archive worker evidence                                                     │ 0                     │
 │• Current task attempt│Actions: Retry, Edit, Stop, Restart, Mark done                              │                       │
 │• command conflict: In│Current Revision 2 · Archive worker evidence                                │wner action is         │
 │  assessment: EOF whil│Find transcript                                                             │                       │
@@ -135,7 +135,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  assessment: EOF whil│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ 0                     │
 │• Workflow · Fix · rep│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                       │
 │  Why: The check faile│                                                                            │flict: Invalid agent   │
-│• Workflow · Plan fixe╰────────────────────────────────────────────────────────────────────────────╯ 0                     │
+│• Workflow · Remediate╰────────────────────────────────────────────────────────────────────────────╯ 0                     │
 │• Current task attempt recorded             ││                                                                             │
 │• command conflict: Invalid agent           ││Remediation · succeeded · codex/remediation verdict: Owner action is         │
 │  assessment: EOF while parsing a value at… ││required before delivery can continue                                        │

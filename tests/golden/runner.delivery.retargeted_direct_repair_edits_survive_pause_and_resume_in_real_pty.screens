@@ -9,26 +9,26 @@
 │Running · AI                                ││Goal: Create result.txt containing verified                                       │
 │Attempt 2                                   ││Proof: result.txt contains verified                                               │
 │Step: Repair                                │╰──────────────────────────────────────────────────────────────────────────────────╯
-│Why: The check failed on a missing file     │╭ Log · following · attempt 2 · o: report ─────────────────────────────────────────╮
-│Model codex/execution / none                ││Execution started; results require checks, review and validation                  │
-│Active <t>                                  ││Check build: reused passing result from attempt #1 step #2 · transcript:          │
-│Tokens 180 new · 120 cached · 30 out        ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/state/ktas│
-│210 new tokens + 1 call(s) unreported       ││k-dev/evidence/attempt-1/step-2.log                                               │
-│Budget 0 of 3 used                          ││review: codex/review · new session                                                │
-│Starting checks✓ succeeded                  ││Review verdict · complete: Verified result                                        │
-│Review      ✓ succeeded                     ││Review criterion verdict #1 · claimed pass: Inspected result.txt                  │
-│Validation  ✓ succeeded                     ││validation: codex/validation · new session                                        │
-│Remediation ✓ succeeded                     ││Validation verdict · complete: Verified result                                    │
+│Why: Remote rebase conflict. Preserve work  │╭ Log · following · attempt 2 · o: report ─────────────────────────────────────────╮
+│and resolve conflicting files without commi…││Execution started; results require checks, review and validation                  │
+│Model codex/execution / none                ││Check build: reused passing result from attempt #1 step #2 · transcript:          │
+│Active <t>                                  ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/state/ktas│
+│Tokens 120 new · 80 cached · 20 out         ││k-dev/evidence/attempt-1/step-2.log                                               │
+│140 new tokens + 1 call(s) unreported       ││review: codex/review · new session                                                │
+│Budget 0 of 3 used                          ││Review verdict · complete: Verified result                                        │
+│Starting checks✓ succeeded                  ││Review criterion verdict #1 · claimed pass: Inspected result.txt                  │
+│Review      ✓ succeeded                     ││validation: codex/validation · new session                                        │
+│Validation  ✓ succeeded                     ││Validation verdict · complete: Verified result                                    │
 ╰────────────────────────────────────────────╯│Validation criterion verdict #1 · claimed pass: Inspected result.txt              │
-╭ Activity · #1 · l: all ────────────────────╮│Changes requested · planning fix round 1/10 · Remote rebase conflict. Preserve    │
+╭ Activity · #1 · l: all ────────────────────╮│Changes requested · worker fixing, round 1/10 · Remote rebase conflict. Preserve  │
 │• Workflow · Fix · repair round 1/10        ││work and resolve conflicting files without committing. Supervisor will continue   │
-│  Why: The check failed on a missing file   ││the rebase. Git reported: Rebasing (1/1)error: could not apply xxxxxxx... ktask:  │
-│• Workflow · Plan fixes · repair round 1/10 ││task #1, attempt #1                                                               │
-│  Why: Remote rebase conflict. Preserve…    ││Fix planning: codex/remediation · read-only                                       │
-│• Workflow · Plan fixes · repair round 1/10 ││{"judgment":{"action":"repair","plan":"Rerun the check after writing              │
-│  Why: Remote rebase conflict. Preserve…    ││result.txt","reason":"The check failed on a missing file"}}                       │
-│• Workflow · Complete · repair round 0/10   ││repair: codex/execution · new session                                             │
+│  Why: Remote rebase conflict. Preserve…    ││the rebase. Git reported: Rebasing (1/1)error: could not apply xxxxxxx... ktask:  │
+│• Workflow · Fix · repair round 1/10        ││task #1, attempt #1                                                               │
+│  Why: Remote rebase conflict. Preserve…    ││repair: codex/execution · new session                                             │
+│• Workflow · Complete · repair round 0/10   ││                                                                                  │
 │• Workflow · Validate · repair round 0/10   ││                                                                                  │
+│• Workflow · Review · repair round 0/10     ││                                                                                  │
+│• Workflow · Check · repair round 0/10      ││                                                                                  │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
@@ -47,25 +47,25 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 2                                   ││Proof: result.txt contains verified                                               │
 │Model codex/execution / none                │╰──────────────────────────────────────────────────────────────────────────────────╯
 │Active <t> · waited <t>                     │╭ Log · following · attempt 2 · o: report ─────────────────────────────────────────╮
-│Tokens 180 new · 120 cached · 30 out        ││Execution started; results require checks, review and validation                  │
-│210 new tokens + 1 call(s) unreported       ││Check build: reused passing result from attempt #1 step #2 · transcript:          │
+│Tokens 120 new · 80 cached · 20 out         ││Execution started; results require checks, review and validation                  │
+│140 new tokens + 1 call(s) unreported       ││Check build: reused passing result from attempt #1 step #2 · transcript:          │
 │Budget 0 of 3 used                          ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/state/ktas│
 │Can run · u Readiness                       ││k-dev/evidence/attempt-1/step-2.log                                               │
 │Starting checks✓ succeeded                  ││review: codex/review · new session                                                │
 │Review      ✓ succeeded                     ││Review verdict · complete: Verified result                                        │
 │Validation  ✓ succeeded                     ││Review criterion verdict #1 · claimed pass: Inspected result.txt                  │
-│Remediation ✓ succeeded                     ││validation: codex/validation · new session                                        │
-│Repair      ! interrupted                   ││Validation verdict · complete: Verified result                                    │
+│Repair      ! interrupted                   ││validation: codex/validation · new session                                        │
+│                                            ││Validation verdict · complete: Verified result                                    │
 ╰────────────────────────────────────────────╯│Validation criterion verdict #1 · claimed pass: Inspected result.txt              │
-╭ Activity · #1 · l: all ────────────────────╮│Changes requested · planning fix round 1/10 · Remote rebase conflict. Preserve    │
+╭ Activity · #1 · l: all ────────────────────╮│Changes requested · worker fixing, round 1/10 · Remote rebase conflict. Preserve  │
 │• Supervisor yielded this attempt for resume││work and resolve conflicting files without committing. Supervisor will continue   │
 │• Paused; useful work and session retained  ││the rebase. Git reported: Rebasing (1/1)error: could not apply xxxxxxx... ktask:  │
 │• Pause requested; stopping worker          ││task #1, attempt #1                                                               │
-│• Workflow · Fix · repair round 1/10        ││Fix planning: codex/remediation · read-only                                       │
-│  Why: The check failed on a missing file   ││{"judgment":{"action":"repair","plan":"Rerun the check after writing              │
-│• Workflow · Plan fixes · repair round 1/10 ││result.txt","reason":"The check failed on a missing file"}}                       │
-│  Why: Remote rebase conflict. Preserve…    ││repair: codex/execution · new session                                             │
-│• Workflow · Plan fixes · repair round 1/10 ││                                                                                  │
+│• Workflow · Fix · repair round 1/10        ││repair: codex/execution · new session                                             │
+│  Why: Remote rebase conflict. Preserve…    ││                                                                                  │
+│• Workflow · Fix · repair round 1/10        ││                                                                                  │
+│  Why: Remote rebase conflict. Preserve…    ││                                                                                  │
+│• Workflow · Complete · repair round 0/10   ││                                                                                  │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]

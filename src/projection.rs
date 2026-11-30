@@ -52,7 +52,7 @@ fn project_revision(revision: &domain::Revision) -> Result<model::Revision, Stri
         repaired: false,
     })
 }
-/// An execution step after the failure judge's plan in the same attempt is a repair.
+/// An execution step after earlier work or a verdict on it in the same attempt is a repair.
 fn step_label(steps: &[domain::Step], index: usize) -> String {
     if let (Some(lens), "review") = (&steps[index].lens, steps[index].role.as_str()) {
         return format!("Review ({lens} lens)");
@@ -61,7 +61,7 @@ fn step_label(steps: &[domain::Step], index: usize) -> String {
         "execution"
             if steps[..index]
                 .iter()
-                .any(|s| matches!(s.role.as_str(), "remediation" | "execution")) =>
+                .any(|s| !matches!(s.role.as_str(), "check")) =>
         {
             "Repair"
         }

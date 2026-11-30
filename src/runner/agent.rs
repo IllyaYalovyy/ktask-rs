@@ -31,8 +31,11 @@ pub struct Finding {
 #[derive(Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum Severity {
+    /// A blocker: in scope for this task and it goes back to the worker.
     Critical,
     Minor,
+    /// Real but out of scope for this task: filed as a follow-up draft, never a fix round.
+    Deferred,
 }
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -95,11 +98,15 @@ impl ModelOverrides {
     }
 }
 
-/// Verdict of the failure judge that opens every repair attempt.
+/// Verdict of the remediator, which takes over when the normal loop did not finish a task.
 #[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Judgment {
-    /// Keep the task; the next worker turn follows this concrete plan.
+    /// The evidence shows the goal is met: the task completes with the current worktree.
+    Accept { reason: String },
+    /// The remediator repaired the worktree itself; the supervisor reruns the checks.
+    Fixed { summary: String, reason: String },
+    /// Back to the worker for another set of rounds, following this concrete plan.
     Repair { plan: String, reason: String },
     /// The task itself is wrong, unclear or too big: replace its definition.
     Revise {
@@ -128,6 +135,8 @@ pub fn judge_schema() -> Value {
     let model = json!({"type":"object","additionalProperties":false,"required":["provider","model","effort"],"properties":{"provider":{"type":"string"},"model":{"type":"string"},"effort":{"type":["string","null"]}}});
     let models = json!({"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"required":["execution","review","validation","remediation"],"properties":{"execution":{"anyOf":[model,{"type":"null"}]},"review":{"anyOf":[model,{"type":"null"}]},"validation":{"anyOf":[model,{"type":"null"}]},"remediation":{"anyOf":[model,{"type":"null"}]}}}]});
     json!({"type":"object","additionalProperties":false,"required":["judgment"],"properties":{"judgment":{"anyOf":[
+        {"type":"object","additionalProperties":false,"required":["action","reason"],"properties":{"action":{"type":"string","enum":["accept"]},"reason":{"type":"string"}}},
+        {"type":"object","additionalProperties":false,"required":["action","summary","reason"],"properties":{"action":{"type":"string","enum":["fixed"]},"summary":{"type":"string"},"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","plan","reason"],"properties":{"action":{"type":"string","enum":["repair"]},"plan":{"type":"string"},"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","title","goal","criteria","models","reason"],"properties":{"action":{"type":"string","enum":["revise"]},"title":{"type":"string"},"goal":{"type":"string"},"criteria":{"type":"array","minItems":1,"items":{"type":"string"}},"models":models,"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","tasks","reason"],"properties":{"action":{"type":"string","enum":["insert"]},"tasks":{"type":"array","minItems":1,"items":task},"reason":{"type":"string"}}},
@@ -165,10 +174,12 @@ pub fn parse_judgment(text: &str) -> Result<Judgment> {
         judgment: Judgment,
     }
     let response: Response = serde_json::from_str(text)
-        .map_err(|e| Error::Conflict(format!("Invalid failure judgment: {e}")))?;
+        .map_err(|e| Error::Conflict(format!("Invalid remediator judgment: {e}")))?;
     let judgment = response.judgment;
     let blank = |s: &str| s.trim().is_empty();
     let valid = match &judgment {
+        Judgment::Accept { reason } => !blank(reason),
+        Judgment::Fixed { summary, reason } => !blank(summary) && !blank(reason),
         Judgment::Repair { plan, reason } => !blank(plan) && !blank(reason),
         Judgment::Revise {
             title,
@@ -346,7 +357,7 @@ pub fn schema() -> Value {
     json!({"type":"object","additionalProperties":false,"required":["outcome","summary","question","criteria","findings"],"properties":{
         "outcome":{"type":"string","enum":["complete","changes_requested","blocked"]},
         "summary":{"type":"string"},"question":{"type":["string","null"]},
-        "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description"],"properties":{"severity":{"type":"string","enum":["critical","minor"]},"description":{"type":"string"}}}},
+        "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description"],"properties":{"severity":{"type":"string","enum":["critical","minor","deferred"]},"description":{"type":"string"}}}},
         "criteria":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["ordinal","passed","evidence"],"properties":{"ordinal":{"type":"integer"},"passed":{"type":"boolean"},"evidence":{"type":"string"}}}}
     }})
 }
@@ -363,8 +374,8 @@ pub fn nudge(role: &str, question: &str) -> String {
 Return the required structured response."
     )
 }
-/// The configured role whose model and session run a turn. A repair applies the failure
-/// judge's plan in the execution session, which already knows the change.
+/// The configured role whose model and session run a turn. A repair fixes blockers, failing
+/// checks or the remediator's plan in the execution session, which already knows the change.
 pub fn model_role(turn: &'static str) -> &'static str {
     if turn == "repair" { "execution" } else { turn }
 }
@@ -458,7 +469,7 @@ pub fn assessment(stream: &Stream, count: usize) -> Result<Assessment> {
 
 /// Label each line so a worker assertion stays identifiable in logs and copied output.
 pub fn display(reply: &str, role: &str) -> String {
-    // The next failure judge reads recorded judgments as structured evidence.
+    // The next remediator turn reads recorded judgments as structured evidence.
     // Preserve that payload exactly; execution and repair claims still receive
     // per-line labels below.
     if role == "remediation"
@@ -552,7 +563,7 @@ mod tests {
     }
 
     #[test]
-    fn judge_decides_among_repair_revise_insert_and_ask_only() {
+    fn remediator_decides_among_six_judgments_and_never_escalates_models() {
         let schema = judge_schema();
         let actions: Vec<_> = schema["properties"]["judgment"]["anyOf"]
             .as_array()
@@ -560,7 +571,10 @@ mod tests {
             .iter()
             .map(|variant| variant["properties"]["action"]["enum"][0].clone())
             .collect();
-        assert_eq!(actions, ["repair", "revise", "insert", "ask"]);
+        assert_eq!(
+            actions,
+            ["accept", "fixed", "repair", "revise", "insert", "ask"]
+        );
         let escalate = json!({"judgment":{"action":"escalate","model":{"provider":"codex","model":"any","effort":null},"reason":"Model"}});
         assert!(parse_judgment(&escalate.to_string()).is_err());
         let prompt = judge_prompt_for(

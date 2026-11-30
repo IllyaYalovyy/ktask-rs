@@ -12,7 +12,7 @@ use super::{
 };
 use crate::{
     application::{
-        ModelConfig, ROLES, Service,
+        Deferred, ModelConfig, ROLES, Service,
         execution::{Run, Step},
         has_golden_screens,
     },
@@ -73,6 +73,18 @@ pub(super) fn ai(
     role: &'static str,
     evidence: &str,
 ) -> Result<Outcome> {
+    ai_with_notes(service, run, ctx, role, evidence, "")
+}
+
+/// A turn of `role` whose prompt also carries `notes`, which it must not have to look up.
+pub(super) fn ai_with_notes(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    role: &'static str,
+    evidence: &str,
+    notes: &str,
+) -> Result<Outcome> {
     retry_turn(
         service,
         run,
@@ -80,6 +92,7 @@ pub(super) fn ai(
         Ask {
             role,
             evidence,
+            notes,
             nudge: None,
             lens: None,
             supervisor_repair: None,
@@ -101,6 +114,7 @@ pub(super) fn supervisor_repair(
         Ask {
             role: "repair",
             evidence: prompt,
+            notes: "",
             nudge: None,
             lens: None,
             supervisor_repair: Some(prompt),
@@ -124,6 +138,7 @@ pub(super) fn ai_lens(
         Ask {
             role: "review",
             evidence,
+            notes: "",
             nudge: None,
             lens: Some(lens),
             supervisor_repair: None,
@@ -224,6 +239,8 @@ fn ai_turn(
 struct Ask<'a> {
     role: &'static str,
     evidence: &'a str,
+    /// What the turn must read in its prompt itself, not in the evidence packet.
+    notes: &'a str,
     nudge: Option<&'a str>,
     lens: Option<&'a LensTurn<'a>>,
     supervisor_repair: Option<&'a str>,
@@ -242,6 +259,7 @@ fn answered_turn(
     let Ask {
         role,
         evidence,
+        notes,
         nudge,
         lens,
         ..
@@ -267,7 +285,7 @@ fn answered_turn(
         golden_screens,
     )?;
     let packet_context = format!(
-        "{packet_context}\nRead/search evidence: '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]. Use next_offset until eof. This command works in the read-only sandbox.\n",
+        "{packet_context}{notes}\nRead/search evidence: '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]. Use next_offset until eof. This command works in the read-only sandbox.\n",
         ctx.paths.executable.display()
     );
     let prompt = match (nudge, lens) {
@@ -311,16 +329,13 @@ fn answered_turn(
         Some(origin) => super::delivery::preparation_repair_result(service, run, ctx, &origin)?,
         None => None,
     };
-    let mut assessment = match agent::assessment(&stream, run.definition.criteria.len()) {
+    let assessment = match agent::assessment(&stream, run.definition.criteria.len()) {
         Ok(a) => a,
         Err(e) => {
             service.finish_step(step, false, &e.to_string())?;
             return Ok(Outcome::Failed("protocol", e.to_string()));
         }
     };
-    if role == "validation" && run.runs_checks() {
-        add_check_regressions(service, run, &mut assessment)?;
-    }
     if assessment.outcome == "blocked" {
         service.finish_assessment(step, false, &assessment.summary)?;
         let question = assessment.question.expect("validated");
@@ -408,29 +423,6 @@ impl Turn<'_> {
     }
 }
 
-/// A supervisor check that regressed since the last checkpoint is a critical finding, even
-/// when validation missed it.
-fn add_check_regressions(
-    service: &Service,
-    run: &Run,
-    assessment: &mut agent::Assessment,
-) -> Result<()> {
-    for reason in service.check_regressions(run)? {
-        assessment.findings.push(agent::Finding {
-            severity: agent::Severity::Critical,
-            description: reason,
-        });
-    }
-    if assessment
-        .findings
-        .iter()
-        .any(|finding| finding.severity == agent::Severity::Critical)
-    {
-        assessment.outcome = "changes_requested".into();
-    }
-    Ok(())
-}
-
 /// Records a decided assessment: criteria, findings and whether the work needs another round.
 fn record_assessment(
     service: &mut Service,
@@ -448,9 +440,9 @@ fn record_assessment(
             .iter()
             .any(|f| f.severity == agent::Severity::Critical)
         || assessment.outcome == "failed";
-    // Minor findings are recorded with the accepted result; only critical ones cost a round.
-    // A worker's self-assessment never does: the supervisor's checks and the independent
-    // judges are the gate, and the worker leaves the full check to the supervisor.
+    // Minor and deferred findings are recorded with the accepted result; only critical ones
+    // cost a round. A worker's self-assessment never does: the supervisor's checks and the
+    // independent judges are the gate, and the worker leaves the full check to the supervisor.
     let needs_work = critical && !matches!(role, "execution" | "repair");
     for criterion in &assessment.criteria {
         service.criterion(
@@ -466,12 +458,21 @@ fn record_assessment(
         None => assessment.summary.clone(),
     };
     for finding in &assessment.findings {
-        let severity = if finding.severity == agent::Severity::Critical {
-            "Critical"
-        } else {
-            "Minor"
+        let severity = match finding.severity {
+            agent::Severity::Critical => "Critical",
+            agent::Severity::Minor => "Minor",
+            agent::Severity::Deferred => "Deferred",
         };
         summary.push_str(&format!("\n{severity}: {}", finding.description));
+        // Only the final judge defers: its out-of-scope finding becomes a draft for the owner.
+        if role == "validation" && finding.severity == agent::Severity::Deferred {
+            let filed = match service.file_deferred(run, &finding.description)? {
+                Deferred::Filed(id) => format!("filed as draft #{id} at the end of the queue"),
+                Deferred::Queued(id) => format!("already queued as #{id}"),
+            };
+            service.note(run, &format!("Out-of-scope finding deferred: {filed}"))?;
+            summary.push_str(&format!(" ({filed})"));
+        }
     }
     if let Some(prompt) = ask.supervisor_repair {
         service.finish_supervisor_repair_assessment(step, prompt, &summary, preparation_tree)?;
@@ -484,7 +485,7 @@ fn record_assessment(
     })
     .to_string();
     Ok(if needs_work {
-        Outcome::Changes { report, critical }
+        Outcome::Changes { report }
     } else {
         Outcome::Passed(report)
     })

@@ -385,7 +385,7 @@ fn direct_delivery_reviews_and_publishes_owned_prerequisite_work() -> Result {
     let f = Fixture::new()?;
     let bare = remote(&f)?;
     f.ok(&["delivery", "--mode", "direct"])?;
-    f.fail_first_review()?;
+    f.fail_checks(3)?;
     f.provider("judge-insert")?;
     f.add("Retain unfinished work for the prerequisite")?;
     f.ok(&["run", "--queue"])?;
@@ -400,7 +400,7 @@ fn direct_delivery_reviews_and_publishes_owned_prerequisite_work() -> Result {
         history.contains("ktask: preserve unfinished task #1"),
         "{history}"
     );
-    let prompt = fs::read_to_string(f.scratch.path().join("second-review-prompt"))?;
+    let prompt = fs::read_to_string(f.scratch.path().join("first-review-prompt"))?;
     assert!(prompt.contains("ktask: preserve unfinished task #1"));
     Ok(())
 }
@@ -1040,8 +1040,12 @@ fn retargeted_direct_conflict_repairs_on_the_new_branch() -> Result {
         let count: i64 = db.connection().query_row("SELECT count(*) FROM attempt_steps WHERE attempt_id=(SELECT max(id) FROM attempts) AND role=?1", [role], |r| r.get(0))?;
         assert!(count >= 2, "{role}: {count}");
     }
-    let repairs: i64 = db.connection().query_row("SELECT count(*) FROM attempt_steps WHERE attempt_id=(SELECT max(id) FROM attempts) AND role='remediation'", [], |r|r.get(0))?;
-    assert!(repairs >= 1);
+    // The worker resolved the conflict itself; the remediator was not needed.
+    let turns = |role: &str| -> Result<i64> {
+        Ok(db.connection().query_row("SELECT count(*) FROM attempt_steps WHERE attempt_id=(SELECT max(id) FROM attempts) AND role=?1", [role], |r| r.get(0))?)
+    };
+    assert!(turns("execution")? >= 1);
+    assert_eq!(turns("remediation")?, 0);
     Ok(())
 }
 
@@ -1559,6 +1563,11 @@ fn delivery_config_rejects_invalid_refs_stale_edits_and_live_changes() -> Result
     Ok(())
 }
 fn advance_during_check(f: &Fixture, conflict: bool) -> Result {
+    advance_then(f, conflict, "")
+}
+/// The remote advances during the first check, which passes; `later` decides every check
+/// after it.
+fn advance_then(f: &Fixture, conflict: bool, later: &str) -> Result {
     let file = if conflict { "result.txt" } else { "remote.txt" };
     f.ok(&[
         "check-set",
@@ -1574,7 +1583,9 @@ if [ ! -f "$HOME/remote-advanced" ]; then
  git -C "$TMPDIR/peer" -c user.name=Peer -c user.email=peer@example.com commit -qm peer
  git -C "$TMPDIR/peer" push -q origin main || exit 4
  touch "$HOME/remote-advanced"
-fi"#
+ exit 0
+fi
+{later}"#
         ),
     ])?;
     Ok(())
@@ -1611,11 +1622,17 @@ exec /usr/bin/git "$@"
     one_attempt(&f)
 }
 #[test]
-fn conflict_judge_revise_and_insert_transfer_integration_ownership() -> Result {
+fn remediator_revise_and_insert_transfer_integration_ownership() -> Result {
     for mode in ["judge-revise", "judge-insert"] {
         let f = Fixture::new()?;
         remote(&f)?;
-        advance_during_check(&f, true)?;
+        // The worker resolves the conflict, but the merged work fails its checks three
+        // times in a row, so the remediator replans while the integration is still open.
+        advance_then(
+            &f,
+            true,
+            r#"n=$(cat "$HOME/merged-checks" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$HOME/merged-checks"; [ "$n" -gt 3 ]"#,
+        )?;
         f.provider(mode)?;
         let path = f.scratch.path().join("bin/codex");
         let script = fs::read_to_string(&path)?.replace(
@@ -1624,7 +1641,7 @@ fn conflict_judge_revise_and_insert_transfer_integration_ownership() -> Result {
         );
         support::write_executable(&path, script)?;
         f.ok(&["delivery", "--mode", "direct"])?;
-        f.add("Preserve conflict through judge replan")?;
+        f.add("Preserve conflict through remediator replan")?;
         f.ok(&["run"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded", "{mode}");
         assert_eq!(

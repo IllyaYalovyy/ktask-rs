@@ -1,8 +1,8 @@
 //! The supervisor. `queue` owns a run's session and picks what may start; `attempt` runs and
-//! settles one attempt; `cycle` drives its workflow phases; `turn` and `judge` run AI turns;
-//! `checks` runs project checks; `worker_io` streams a worker into the attempt; `backoff`
-//! bounds automatic retries and waits; `session` continues a detached supervisor; `log`
-//! keeps its runner log.
+//! settles one attempt; `cycle` drives its workflow phases; `turn` runs AI turns and `judge`
+//! the remediator; `checks` runs project checks; `worker_io` streams a worker into the
+//! attempt; `backoff` bounds automatic retries and waits; `session` continues a detached
+//! supervisor; `log` keeps its runner log.
 pub(crate) mod agent;
 mod attempt;
 mod backoff;
@@ -79,10 +79,10 @@ pub struct StorageResume {
 enum Outcome {
     Passed(String),
     Failed(&'static str, String),
-    /// Validation confirmed the remaining critical findings and the final judge owns them.
-    NeedsFinalJudgment(String),
-    /// The failure judge or the configured limit settled the failure.
+    /// The remediator or a configured limit settled the failure.
     FinalFailure(&'static str, String),
+    /// The remediator settled the work of this attempt: accepted, fixed, or back to the worker.
+    Remediated(agent::Judgment),
     /// The supervisor settled the blocker and explicitly recorded who may act next.
     ObserverStop {
         stop: Box<Outcome>,
@@ -91,7 +91,6 @@ enum Outcome {
     },
     Changes {
         report: String,
-        critical: bool,
     },
     CheckTimedOut,
     /// A read-only judgment on a check timeout or a storage-limit breach.
@@ -109,7 +108,7 @@ enum Outcome {
     Dependency(String),
     /// Provider rate or usage limit, with its own reset time when it names one.
     RateLimit(Option<i64>),
-    /// The failure judge changed the plan (task revised or work inserted);
+    /// The remediator changed the plan (task revised or work inserted);
     /// this attempt ends without spending budget, the plan is applied, and the loop goes on.
     Replanned(agent::Judgment),
 }

@@ -7,6 +7,10 @@ pub(crate) trait Decision {
 }
 
 pub const REPAIR_ROUNDS: i64 = 10;
+/// Failed supervisor checks in a row before the remediator takes over from the worker.
+pub const CHECK_FAILURES: i64 = 3;
+/// Decided remediator turns for one task before it stops for the owner.
+pub const REMEDIATOR_TURNS: i64 = 3;
 pub(crate) const BASELINE_FAILURE_NOTE: &str = "The starting checks failed before implementation. Repair their cause and complete the original task; baseline repair alone does not satisfy the goal.";
 
 stored_names! {
@@ -21,7 +25,11 @@ stored_names! {
         Check => "check",
         Review => "review",
         Validate => "validate",
+        // The supervisor checks the remediator's own fix; a pass completes the task.
+        VerifyFix => "verify_fix",
+        // Stored by earlier versions only: read back as Validate.
         Decide => "decide",
+        // Stored by earlier versions only: read back as Judge.
         FinalJudge => "final_judge",
         Complete => "complete",
     }
@@ -53,13 +61,13 @@ impl Progress {
         let phase = match self.phase {
             Phase::Baseline => "Starting checks",
             Phase::Implement => "Implement",
-            Phase::Judge => "Plan fixes",
+            Phase::Judge | Phase::FinalJudge => "Remediate",
             Phase::Fix => "Fix",
             Phase::Integrate => "Integrate remote changes",
             Phase::Check => "Check",
             Phase::Review => "Review",
-            Phase::Validate => "Validate",
-            Phase::Decide | Phase::FinalJudge => "Critical findings need a decision",
+            Phase::Validate | Phase::Decide => "Validate",
+            Phase::VerifyFix => "Check the remediator's fix",
             Phase::Replanned | Phase::Complete => "Complete",
         };
         let label = format!(
@@ -97,34 +105,42 @@ impl Service {
             .map_err(Into::into)
     }
 
-    /// The failed attempt that this attempt's opening failure judge recovers after automatic
-    /// check repair is exhausted: the task's previous attempt ended with checks still failing
-    /// after every repair round, and this attempt has run nothing but that judge. It is the
-    /// recovery of an actual failure, not a normal fix round, and keeps the repair count.
-    pub fn exhausted_check_recovery(&self, run: &Run, progress: &Progress) -> Result<Option<i64>> {
-        if progress.phase != Phase::Judge || progress.round != REPAIR_ROUNDS {
-            return Ok(None);
-        }
-        let connection = self.db.connection();
-        let previous = connection
-            .query_row(
-                "SELECT id,state,coalesce(outcome,'') FROM attempts WHERE task_id=?1 AND id<?2 ORDER BY id DESC LIMIT 1",
-                params![run.task, run.attempt],
-                |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?)),
-            )
-            .optional()?;
-        let Some((failed, state, outcome)) = previous else {
-            return Ok(None);
-        };
-        if state != "failed" || !outcome.starts_with(super::stop::CHECKS_STILL_FAIL) {
-            return Ok(None);
-        }
-        let worked: bool = connection.query_row(
+    /// Whether this attempt ran anything but the remediator: if not, the remediator that
+    /// opens it takes over from the task's previous failed attempt.
+    pub fn attempt_worked(&self, run: &Run) -> Result<bool> {
+        Ok(self.db.connection().query_row(
             "SELECT EXISTS(SELECT 1 FROM attempt_steps WHERE attempt_id=?1 AND role<>'remediation')",
             [run.attempt],
             |r| r.get(0),
-        )?;
-        Ok((!worked).then_some(failed))
+        )?)
+    }
+
+    /// Supervisor check rounds that failed in a row since the work was last reviewed or the
+    /// remediator last decided: the largest count of failures of one check.
+    pub fn consecutive_check_failures(&self, run: &Run) -> Result<i64> {
+        Ok(self.db.connection().query_row(
+            "SELECT coalesce(max(failures),0) FROM (SELECT count(*) AS failures FROM attempt_steps
+             WHERE attempt_id=?1 AND role='check' AND state='failed'
+               AND id>coalesce((SELECT max(id) FROM attempt_steps WHERE attempt_id=?1
+                 AND role IN ('review','validation','remediation')),0)
+             GROUP BY project_check_id)",
+            [run.attempt],
+            |r| r.get(0),
+        )?)
+    }
+
+    /// Remediator turns that reached a decision for this task since it was last started
+    /// or retried. A question for the owner is not a decision.
+    pub fn remediator_turns(&self, run: &Run) -> Result<i64> {
+        Ok(self.db.connection().query_row(
+            "SELECT count(*) FROM attempt_steps s
+             JOIN attempts a ON a.id=s.attempt_id JOIN tasks t ON t.id=a.task_id
+             JOIN ai_sessions x ON x.id=s.session_id
+             WHERE a.task_id=?1 AND a.number>t.counted_from AND s.role='remediation'
+               AND s.state='succeeded' AND x.provider_scope LIKE '%#remediator'",
+            [run.task],
+            |r| r.get(0),
+        )?)
     }
 
     /// Whether the task's latest attempt ended in a judge's replan, so its next attempt is
@@ -206,9 +222,15 @@ impl Service {
 }
 
 fn read_progress(r: &rusqlite::Row<'_>) -> rusqlite::Result<Progress> {
+    // Phases only earlier versions stored continue as their present equivalents.
+    let phase = match r.get(1)? {
+        Phase::Decide => Phase::Validate,
+        Phase::FinalJudge => Phase::Judge,
+        phase => phase,
+    };
     Ok(Progress {
         round: r.get(0)?,
-        phase: r.get(1)?,
+        phase,
         context: r.get(2)?,
         evidence: r.get(3)?,
         verified_tree: r.get(4)?,

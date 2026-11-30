@@ -55,6 +55,68 @@ fn insert_revision(
     Ok(())
 }
 
+/// What became of a finding the final judge deferred.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Deferred {
+    /// Filed as this new draft.
+    Filed(i64),
+    /// This open task already has the same title.
+    Queued(i64),
+}
+
+/// A task title for a deferred finding: its first sentence, kept short.
+fn deferred_title(description: &str) -> String {
+    const LIMIT: usize = 100;
+    let line = description.trim().lines().next().unwrap_or_default().trim();
+    let sentence = line.split_once(". ").map_or(line, |(first, _)| first);
+    let sentence = sentence.trim_end_matches('.');
+    if sentence.chars().count() <= LIMIT {
+        return sentence.to_owned();
+    }
+    let cut: String = sentence.chars().take(LIMIT).collect();
+    let cut = cut.rsplit_once(' ').map_or(cut.as_str(), |(head, _)| head);
+    format!("{cut}…")
+}
+
+/// Appends a draft to the end of the queue as follow-up work of `origin` (task, attempt).
+fn insert_follow_up(
+    tx: &Transaction<'_>,
+    project: i64,
+    (origin_task, origin_attempt): (i64, i64),
+    definition: &Definition,
+    actor: &str,
+) -> Result<i64> {
+    let key = ordering::keys_before(tx, project, None, 1)?.remove(0);
+    let now = now_ms();
+    tx.execute("INSERT INTO tasks(project_id,order_key,lifecycle,origin,origin_task_id,origin_attempt_id,created_at_ms,updated_at_ms) VALUES (?1,?2,'new','worker',?3,?4,?5,?5)",
+        params![project,key,origin_task,origin_attempt,now])?;
+    let id = tx.last_insert_rowid();
+    insert_revision(
+        tx,
+        id,
+        1,
+        definition,
+        false,
+        now,
+        &Actor {
+            kind: ActorKind::Ai,
+            name: actor.to_owned(),
+        },
+    )?;
+    event(
+        tx,
+        project,
+        id,
+        now,
+        "task.created",
+        &format!(
+            "#{id} follow-up draft from task #{origin_task}, attempt #{origin_attempt}: {}",
+            definition.title
+        ),
+    )?;
+    Ok(id)
+}
+
 impl Service {
     /// A worker capability can only append a draft to the end of the queue.
     pub fn file_follow_up(
@@ -85,37 +147,95 @@ impl Service {
             origin_task == expected_task && origin_attempt == expected_attempt,
             "Worker callback source changed",
         )?;
-        let key = ordering::keys_before(&tx, self.project_id, None, 1)?.remove(0);
-        let now = now_ms();
-        tx.execute("INSERT INTO tasks(project_id,order_key,lifecycle,origin,origin_task_id,origin_attempt_id,created_at_ms,updated_at_ms) VALUES (?1,?2,'new','worker',?3,?4,?5,?5)",
-            params![self.project_id,key,origin_task,origin_attempt,now])?;
-        let id = tx.last_insert_rowid();
-        insert_revision(
-            &tx,
-            id,
-            1,
-            definition,
-            false,
-            now,
-            &Actor {
-                kind: ActorKind::Ai,
-                name: format!("worker attempt #{origin_attempt}"),
-            },
-        )?;
-        event(
+        let id = insert_follow_up(
             &tx,
             self.project_id,
-            id,
-            now,
-            "task.created",
-            &format!(
-                "#{id} follow-up draft from task #{origin_task}, attempt #{origin_attempt}: {}",
-                definition.title
-            ),
+            (origin_task, origin_attempt),
+            definition,
+            &format!("worker attempt #{origin_attempt}"),
         )?;
         tx.commit()?;
         Ok(id)
     }
+    /// The open tasks of the queue other than `task`, for the final judge: a finding one of
+    /// them already covers is not deferred again.
+    pub fn queue_digest(&self, task: i64) -> Result<String> {
+        let mut statement = self.db.connection().prepare(
+            "SELECT id, title, lifecycle FROM task_details WHERE project_id=?1 AND id<>?2
+             AND lifecycle IN ('new','ready','blocked') ORDER BY order_key LIMIT 200",
+        )?;
+        let rows = statement
+            .query_map(params![self.project_id, task], |r| {
+                Ok(format!(
+                    "\n#{} {}{}",
+                    r.get::<_, i64>(0)?,
+                    r.get::<_, String>(1)?,
+                    if r.get::<_, String>(2)? == "new" {
+                        " (draft)"
+                    } else {
+                        ""
+                    }
+                ))
+            })?
+            .collect::<rusqlite::Result<String>>()?;
+        Ok(if rows.is_empty() {
+            "\nQueued tasks: none.".into()
+        } else {
+            format!("\nQueued tasks (never defer what one of these already covers):{rows}")
+        })
+    }
+
+    /// Files a finding the final judge deferred as a draft at the end of the queue, for the
+    /// owner to approve. An open task with the same title is the same finding: it is named
+    /// instead, so a finding raised in every round is filed once.
+    pub fn file_deferred(&mut self, run: &execution::Run, description: &str) -> Result<Deferred> {
+        let title = deferred_title(description);
+        let existing: Option<i64> = self
+            .db
+            .connection()
+            .query_row(
+                "SELECT id FROM task_details WHERE project_id=?1 AND lifecycle IN ('new','ready','blocked')
+                 AND lower(title)=lower(?2) ORDER BY id LIMIT 1",
+                params![self.project_id, title],
+                |r| r.get(0),
+            )
+            .optional()?;
+        if let Some(id) = existing {
+            return Ok(Deferred::Queued(id));
+        }
+        let definition = Definition {
+            title,
+            goal: format!(
+                "{}\n\nDeferred by the final judge while validating task #{} ({}): out of scope there.",
+                description.trim(),
+                run.task,
+                run.definition.title
+            ),
+            kind: run.definition.kind,
+            category: run.definition.category.clone(),
+            lenses: run.definition.lenses.clone(),
+            criteria: vec!["The finding is resolved, or shown with evidence not to apply.".into()],
+            models: self.defaults()?,
+            attempt_limit: Some(3),
+            timeout_ms: run.definition.timeout_ms,
+            stage_timeout_ms: run.definition.stage_timeout_ms,
+        };
+        self.validate_definition_models(&definition)?;
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let id = insert_follow_up(
+            &tx,
+            self.project_id,
+            (run.task, run.attempt),
+            &definition,
+            &format!("final judge, attempt #{}", run.attempt),
+        )?;
+        tx.commit()?;
+        Ok(Deferred::Filed(id))
+    }
+
     /// Automatic judge handoffs share one durable budget, including inserted prerequisites.
     pub fn automatic_replans(&self, task: i64) -> Result<i64> {
         let count = self.db.connection().query_row(
@@ -230,7 +350,7 @@ impl Service {
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         let (lifecycle, status) = checked(&tx, self.project_id, target)?;
-        // The failure judge applies its plan after ending the attempt it judged.
+        // The remediator applies its plan after ending the attempt it took over.
         require(
             lifecycle == "ready" && matches!(status.as_str(), "ready" | "failed"),
             "Only a stopped current task can be remediated",
@@ -378,7 +498,7 @@ impl Service {
         let actor = self.actor.clone();
         self.revise_as(target, definition, ready, &actor, None)
     }
-    /// A revision by an explicit actor, such as the failure judge, with its reason recorded.
+    /// A revision by an explicit actor, such as the remediator, with its reason recorded.
     pub fn revise_as(
         &mut self,
         target: VersionedTask,

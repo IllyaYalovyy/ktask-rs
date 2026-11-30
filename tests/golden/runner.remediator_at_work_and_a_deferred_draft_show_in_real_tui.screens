@@ -1,0 +1,62 @@
+@@ REMEDIATOR AT WORK · 100x30 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
+ Session: Queue · running · Workflow · Remediate · repair round 2/10 · Run requested
+ #1 Remediated task
+ Workflow · Remediate · repair round 2/10 · p Pause · s Stop
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+│Running · AI                                ││Goal: Create result.txt containing verified         │
+│Attempt 1                                   ││Proof: result.txt contains verified                 │
+│Step: Remediation                           │╰────────────────────────────────────────────────────╯
+│Why: Checks still fail after 3 attempts in  │╭ Log · following · attempt 1 · o: report ───────────╮
+│a row                                       ││Check build: n=$(cat                                │
+│Model codex/remediation / none              ││'/tmp/ktask-screens-----------------------/ktask-tes│
+│Active <t>                                  ││t-scratch/run-000000/check-runs' 2>/dev/null ||     │
+│Tokens 60 new · 40 cached · 10 out          ││echo 0); n=$((n + 1)); echo $n >                    │
+│70 new tokens + 1 call(s) unreported        ││'/tmp/ktask-screens-----------------------/ktask-tes│
+│Budget 0 of 3 used                          ││t-scratch/run-000000/check-runs'; [ $n -gt 3 ] || { │
+╰────────────────────────────────────────────╯│echo "check fails on run $n"; exit 7; } (timeout    │
+╭ Activity · #1 · l: all ────────────────────╮│3600000 ms)                                         │
+│• Workflow · Remediate · repair round 2/10  ││check fails on run 3                                │
+│  Why: Checks still fail after 3 attempts…  ││                                                    │
+│• Workflow · Check · repair round 2/10      ││Checks still fail after 3 attempts in a row · the   │
+│  Why: Check build failed (exit 7) · check… ││remediator takes over                               │
+│• Workflow · Fix · repair round 2/10        ││Remediation: codex/remediation                      │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details]
+[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+Supervisor started · close TUI safely · Pause stops execution
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ DEFERRED DRAFT IN QUEUE · 100x30 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Needs approval   |   Queue 1 · History 1
+ Session: Queue · waiting · Stopped: task #2 needs approval
+ Queue · 1 shown / 1 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
+│› #2   Needs approval Legacy export ignor… codex/execution││Legacy export ignores the boundary    │
+│                                                          ││case                                  │
+│                                                          ││#2 · Needs approval · AI              │
+│                                                          ││                                      │
+│                                                          ││Goal: Legacy export ignores the       │
+│                                                          ││boundary case. It predates this task; │
+│                                                          ││handle the boundary in export.txt and │
+│                                                          ││prove it with a test.                 │
+│                                                          ││                                      │
+│                                                          ││Deferred by the final judge while     │
+│                                                          ││validating task #1 (Remediated task): │
+│                                                          ││out of scope there.                   │
+│                                                          ││                                      │
+│                                                          ││Check: The finding is resolved, or    │
+│                                                          ││shown with evidence not to apply.     │
+│                                                          ││                                      │
+│                                                          ││Attempts: 0 · none yet                │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[Copy] [p Pause] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject] [c Models]
+[D Mark done] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
+[? Help] [q Quit]
+Supervisor started · close TUI safely · Pause stops execution
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

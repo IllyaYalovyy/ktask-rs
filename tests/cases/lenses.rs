@@ -427,13 +427,13 @@ fn assert_every_lens_ran_in_a_session_of_its_own(f: &Fixture) -> Result {
         6,
         "the configured review model ran each lens"
     );
-    assert_eq!(
-        turns("remediation"),
-        1,
-        "the failure judge planned one repair"
-    );
+    assert_eq!(turns("remediation"), 0, "the remediator was not needed");
     assert_eq!(turns("execution"), 2, "one implementation and one repair");
-    assert_eq!(turns("validation"), 1);
+    assert_eq!(
+        turns("validation"),
+        2,
+        "the final judge confirmed the blockers once, then accepted the repair"
+    );
     Ok(())
 }
 
@@ -468,7 +468,7 @@ fn assert_one_repair_covered_every_lens(f: &Fixture) -> Result {
         "SELECT repair_round FROM attempt_progress WHERE attempt_id=1",
     )?;
     assert_eq!(round, 1);
-    let repair_context = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
+    let repair_context = fs::read_to_string(f.scratch.path().join("prompt-final-judge"))?;
     for needed in [
         "[concurrency lens] result.txt:1: the concurrency defect is reachable",
         "[security lens] result.txt:1: the security defect is reachable",
@@ -480,7 +480,7 @@ fn assert_one_repair_covered_every_lens(f: &Fixture) -> Result {
     }
     assert!(
         !repair_context.contains("simplicity lens] result.txt:1: the simplicity"),
-        "only critical findings reach the judge's plan"
+        "only critical findings reach the final judge as blockers to weigh"
     );
     Ok(())
 }
@@ -650,7 +650,6 @@ fn several_critical_lenses_share_the_ten_repair_rounds_without_asking_the_owner(
     f.provider("lens-flow")?;
     set(&f, "lens-critical-concurrency", "always")?;
     set(&f, "lens-critical-security", "always")?;
-    set(&f, "lens-final-critical", "")?;
     f.ok(&[
         "add",
         "--title",
@@ -679,14 +678,14 @@ fn several_critical_lenses_share_the_ten_repair_rounds_without_asking_the_owner(
         task["attempts"][0]["outcome"]
             .as_str()
             .unwrap()
-            .contains("Critical findings remain after 10 repair rounds"),
+            .starts_with("Remediation did not finish the task after 3 remediator turns"),
         "{task}"
     );
     assert!(
         task["attempts"][0]["outcome"]
             .as_str()
             .unwrap()
-            .contains("Remediator: Owner action is required before delivery can continue"),
+            .contains("Blockers remain after 10 repair rounds"),
         "{task}"
     );
     // Two lenses asked for a repair eleven times (rounds 0 to 10) and got ten: the count
@@ -700,8 +699,10 @@ fn several_critical_lenses_share_the_ten_repair_rounds_without_asking_the_owner(
             &f,
             "SELECT count(*) FROM attempt_steps WHERE role='remediation'"
         )?,
-        11 // ten plans and one final escalation
+        3 // the remediator's three turns after round ten; fix rounds need no plan
     );
+    // The rounds the remediator handed back left the tree unchanged, so each lens's
+    // recorded verdict for that round and tree stood: no review was stored twice.
     assert_eq!(query::<i64>(&f, "SELECT count(*) FROM lens_reviews")?, 22);
     assert_eq!(
         query::<i64>(

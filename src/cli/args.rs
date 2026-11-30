@@ -1398,7 +1398,7 @@ pub enum CategoryAction {
         /// Template for validation turns, or @PATH.
         #[arg(long)]
         validation: Option<String>,
-        /// Template for the failure judge and repair turns, or @PATH.
+        /// Template for the remediator and repair turns, or @PATH.
         #[arg(long)]
         remediation: Option<String>,
         /// Reject a stale save; the version comes from show or list.

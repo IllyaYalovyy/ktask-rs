@@ -107,6 +107,8 @@ An active execution worker may use the supervisor's absolute executable and its 
 to file a follow-up draft at the end of the queue, preserving the order of existing work.
 The CLI sends the request through a guardian-owned endpoint in the worker's TMPDIR; only the
 guardian opens SQLite and applies it. The draft records both origin IDs and AI creator attribution.
+A finding the final judge deferred is filed by the supervisor as the same kind of draft, once:
+an open task with the same title is named instead.
 The same endpoint accepts a bounded missing-dependency request scoped to the live attempt; it
 cannot install or satisfy a prerequisite. The worker sandbox cannot write the supervisor's state
 root, and the endpoint accepts no other mutation.
@@ -130,7 +132,7 @@ PR URL fields record external side-effect boundaries. Preparation is part of the
 attempt, so its fetch can pause or retry. Pending push head and expected remote tip are
 reconciled before fetching a newer base; rebase completion and proof invalidation commit
 atomically. Handoff target/claim and repair-origin task retain integration ownership and
-the repair counter across applied judge revisions and prerequisites. After a supervisor crash,
+the repair counter across applied remediator revisions and prerequisites. After a supervisor crash,
 the runner compares Git state and remote refs with this intent before repeating a push or PR call. A
 published attempt still requires checks, read-only review and validation tied to its final
 tree; a rebase clears earlier proof and regenerates it. Delivery pauses retain the same attempt.
@@ -176,7 +178,7 @@ the active revision's configured limit. Paused and waiting time never enters act
 checks the attempt budget; resume checks elapsed active time and the wait deadline. The
 supervisor accounts active time with a monotonic clock, stops work at the limit, and flushes
 terminal evidence after worker shutdown. Individual check timeouts remain separate.
-Automatic judge replans share a durable ten-handoff budget with inserted prerequisites.
+Automatic remediator replans share a durable ten-handoff budget with inserted prerequisites.
 When prerequisites are inserted at an exhausted coding limit, one retry is reserved in a
 new ready revision; old attempts keep their original revision and limits.
 
@@ -521,13 +523,13 @@ including retention cleanup and empty output rows.
 
 ### attempt_progress
 
-Durable phase within one attempt. Initial implementation is round zero; at most ten repair rounds follow. Pause, rate waits and resume retain this row and the current evidence. Automatic revision/prerequisite handoffs carry the original task’s round count; only a successfully applied replan authorizes the successor worker. A changed source tree invalidates stale proof before review/validation or checkpointing. Findings do not close the attempt or consume another coding attempt. After every fix, current check/review/validation evidence is regenerated. Minor findings may be accepted only with all required criteria and checks satisfied; unresolved critical findings wait for a decision after round ten.
+Durable phase within one attempt. Initial implementation is round zero; at most ten repair rounds follow. Pause, rate waits and resume retain this row and the current evidence. Automatic revision/prerequisite handoffs carry the original task’s round count; only a successfully applied replan authorizes the successor worker. A changed source tree invalidates stale proof before review/validation or checkpointing. Findings do not close the attempt or consume another coding attempt. After every worker fix, current check/review/validation evidence is regenerated. Minor and deferred findings never block; when blockers remain after round ten, or checks keep failing, the remediator takes over in the same attempt, and its own fix is checked without another review.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
 | `attempt_id` | INTEGER | no | Owning attempt. |
 | `repair_round` | INTEGER | no | Zero for implementation, then 1 through 10. |
-| `phase` | TEXT | no | baseline (checks on the clean starting commit), implement, judge, replanned, fix, integrate, check, review, validate, decide, final_judge, complete. The final judge resumes from the saved critical validation evidence. |
+| `phase` | TEXT | no | baseline (checks on the clean starting commit), implement, judge, replanned, fix, integrate, check, review, validate, verify_fix, decide, final_judge, complete. judge is the remediator's turn, validate the final judge, and verify_fix the supervisor's checks on the remediator's own fix. decide and final_judge are written only by earlier versions and read back as validate and judge. |
 | `context` | TEXT | no | Current findings and authorized repair plan. |
 | `evidence` | TEXT | no | Current round's assessments and durable transcript references. |
 | `verified_tree` | TEXT | no | Git tree fingerprint binding the retained proof to source content. |
@@ -555,7 +557,7 @@ The most managed scratch any one worker of an attempt used, as its guardian meas
 
 Ordered phases inside an attempt. A completed assessment requesting fixes has state changes_requested; its provider call succeeded. Unmet criterion evidence uses needs_work, not a failed task. AI phases record session/provider/model and optional effort; tool checks record command context. Terminal steps require finish time. The two composite parent keys enforce exact revision/project references in criterion_results and model_calls; attempt_id/ordinal enforces phase order.
 
-Check counts sum completed Rust test-harness summaries in an actual check's retained transcript. All three counts are NULL when no supported summary was reported. A reused check step copies the passing source step's counts and exit code, records its source step in `reused_from_step_id`, and names the source attempt, step and retained transcript in its report. Reuse requires the same `source_tree`, `check_name`, command, working directory and timeout; a changed tree or check reruns, and a failed result never supplies a passing reuse. Review and validation see the current step's counts and the latest successful check from the checkpoint matching the attempt's base commit. Validation requests a repair when passed tests drop, ignored tests rise, or a previously counted check stops reporting counts.
+Check counts sum completed Rust test-harness summaries in an actual check's retained transcript. All three counts are NULL when no supported summary was reported. A reused check step copies the passing source step's counts and exit code, records its source step in `reused_from_step_id`, and names the source attempt, step and retained transcript in its report. Reuse requires the same `source_tree`, `check_name`, command, working directory and timeout; a changed tree or check reruns, and a failed result never supplies a passing reuse. Review and validation see the current step's counts and the latest successful check from the checkpoint matching the attempt's base commit. When passed tests drop, ignored tests rise, or a previously counted check stops reporting counts, the supervisor tells the final judge as an advisory; it forces no finding.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -587,7 +589,7 @@ Check counts sum completed Rust test-harness summaries in an actual check's reta
 | `started_at_ms` | INTEGER | no | Start time. |
 | `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
 | `report` | TEXT | yes | Human-readable summary/evidence; not a serialized entity. |
-| `final_question` | TEXT | yes | Owner question from a completed final remediation judgment. Reused from the same step if the attempt has not yet entered the wait. |
+| `final_question` | TEXT | yes | Retained, no longer written: the owner question of a final remediation judgment recorded by earlier versions. |
 
 - PK `(id)`.
 - FK `(project_check_id, project_id)` → `project_checks(id, project_id)`.
@@ -655,7 +657,7 @@ A work category exactly as a revision pinned it: the resolved name, the layer it
 | `execution_template` | TEXT | no | Nonblank execution template with its placeholders. |
 | `review_template` | TEXT | no | Nonblank review template. |
 | `validation_template` | TEXT | no | Nonblank validation template. |
-| `remediation_template` | TEXT | no | Nonblank template for the failure judge and repair turns. |
+| `remediation_template` | TEXT | no | Nonblank template for the remediator and repair turns. |
 | `created_at_ms` | INTEGER | no | Time of the first pin. |
 
 - PK `(id)`.
@@ -1155,7 +1157,7 @@ Time and cost one agent report or fix of a project may use. A missing row means 
 
 ### lens_review_findings
 
-The findings of one lens review, in the order the reviewer reported them. A critical finding makes the whole review critical; minor findings are kept with the accepted result and never cost a repair round.
+The findings of one lens review, in the order the reviewer reported them. A critical finding makes the whole review critical. Every finding is advice to the final judge, which decides what blocks; none costs a repair round by itself.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -1790,7 +1792,7 @@ Versioned definition, limits, and approval decision. Select the newest ready rev
 | `created_by` | TEXT | no | Nonblank creator identifier. |
 | `attempt_limit` | INTEGER | yes | Maximum charged attempts for the task across revisions; positive, NULL = unlimited. |
 | `attempt_timeout_ms` | INTEGER | yes | Task limit: cumulative active time across all attempts in milliseconds; positive, NULL = unlimited. Waiting/paused time is excluded. |
-| `stage_timeout_ms` | INTEGER | yes | Stage limit: longest one agent turn (execution, review, validation, judge or repair) may run without a result, in milliseconds; restarts with every turn; positive, NULL = unlimited. A stalled turn fails as a timeout without spending budget and is repaired automatically. |
+| `stage_timeout_ms` | INTEGER | yes | Stage limit: longest one agent turn (execution, review, validation, remediator or repair) may run without a result, in milliseconds; restarts with every turn; positive, NULL = unlimited. A stalled turn fails as a timeout without spending budget and is repaired automatically. |
 | `created_at_ms` | INTEGER | no | Creation time. |
 | `decided_at_ms` | INTEGER | yes | Decision time, not before creation. |
 | `decided_by_kind` | TEXT | yes | human, ai, system; NULL for draft. |
@@ -1811,10 +1813,10 @@ Stable task identity, readiness, and final resolution. Execution status exists o
 | `order_key` | TEXT | no | Canonical fractional string, BINARY execution order; never NULL. |
 | `lifecycle` | TEXT | no | new, ready, blocked, succeeded, succeeded_override, failed_skipped, superseded, cancelled, deleted. |
 | `origin` | TEXT | no | human, planner, remediator, import, worker. |
-| `origin_task_id` | INTEGER | yes | Source task for a worker draft; required only when origin is worker. |
-| `origin_attempt_id` | INTEGER | yes | Source attempt for a worker draft; required only when origin is worker. |
+| `origin_task_id` | INTEGER | yes | Source task for a follow-up draft (filed by a worker, or a finding the final judge deferred); required only when origin is worker. |
+| `origin_attempt_id` | INTEGER | yes | Source attempt for a follow-up draft; required only when origin is worker. |
 | `recovery_root_id` | INTEGER | yes | Original task whose automatic replan budget this prerequisite shares. |
-| `automatic_replans` | INTEGER | no | Number of automatic judge handoffs for the recovery root, at most ten. |
+| `automatic_replans` | INTEGER | no | Number of automatic remediator replans for the recovery root, at most ten. |
 | `reset_pending` | INTEGER | no | Stop returned the task to Pending; the next Run starts fresh. Cleared when a new attempt starts. |
 | `reset_worktree` | TEXT | yes | Unused; always NULL. Kept because V1 reconciliation cannot drop columns. |
 | `counted_from` | INTEGER | no | Attempts that existed when Run from Pending or Retry last restarted the limits; only later attempts count. Default 0. |
@@ -1870,7 +1872,7 @@ User-scope (`project_id` NULL) and project-scope work categories: how to execute
 | `execution_template` | TEXT | no | Nonblank execution template. |
 | `review_template` | TEXT | no | Nonblank review template. |
 | `validation_template` | TEXT | no | Nonblank validation template. |
-| `remediation_template` | TEXT | no | Nonblank template for the failure judge and repair turns. |
+| `remediation_template` | TEXT | no | Nonblank template for the remediator and repair turns. |
 | `row_version` | INTEGER | no | Positive optimistic guard, default 1. |
 | `created_at_ms` | INTEGER | no | Creation time. |
 | `updated_at_ms` | INTEGER | no | Last change time. |

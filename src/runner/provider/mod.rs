@@ -719,7 +719,8 @@ mod tests {
             };
             assert_eq!(Access::for_role(role), expected, "{role}");
         }
-        // A repair turn is an execution turn; the failure judge is the remediation role.
+        // A repair turn is an execution turn. The remediation role reads only by default;
+        // the remediator alone is given write access, by its own turn.
         assert_eq!(
             Access::for_role(crate::runner::agent::model_role("repair")),
             Access::Write

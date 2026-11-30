@@ -4,7 +4,7 @@
 //! Every lens reads the same review scope and evidence in a session of its own. A finished
 //! review is kept with the source state it judged, so pausing and resuming never repeats
 //! a lens for an unchanged tree. The reviews are aggregated into the one outcome the
-//! ordinary review would have produced; the repair budget and the failure judge are the
+//! ordinary review would have produced; the repair budget and the remediator are the
 //! attempt's own, never the lens's.
 use super::{Context, Outcome, agent, turn::ai_lens};
 use crate::{
@@ -171,10 +171,7 @@ fn aggregate(run: &Run, reviews: &[Review]) -> Outcome {
     })
     .to_string();
     if failed {
-        Outcome::Changes {
-            report,
-            critical: true,
-        }
+        Outcome::Changes { report }
     } else {
         Outcome::Passed(report)
     }
@@ -205,6 +202,7 @@ mod tests {
                     severity: match severity {
                         agent::Severity::Critical => agent::Severity::Critical,
                         agent::Severity::Minor => agent::Severity::Minor,
+                        agent::Severity::Deferred => agent::Severity::Deferred,
                     },
                     description: (*text).into(),
                 })
@@ -309,7 +307,7 @@ mod tests {
 
     #[test]
     fn one_critical_lens_requests_changes_and_every_finding_keeps_its_lens() {
-        let Outcome::Changes { report, critical } = aggregate(
+        let Outcome::Changes { report } = aggregate(
             &run(),
             &[
                 review("concurrency", true, "race at a.rs:1"),
@@ -319,7 +317,6 @@ mod tests {
         ) else {
             panic!("critical lenses request changes");
         };
-        assert!(critical);
         let value: serde_json::Value = serde_json::from_str(&report).unwrap();
         let assessment = &value["assessment"];
         let summary = assessment["summary"].as_str().unwrap();

@@ -1,9 +1,9 @@
 //! Findings are normal work within one durable attempt, not failed attempts.
 use super::{
-    Context, Outcome, check_timeout, checks, dependency, evidence,
-    judge::{judge, judge_attempt},
+    Context, Outcome, agent, check_timeout, checks, dependency, evidence,
+    judge::remediate,
     record_pause, resource_breach,
-    turn::ai,
+    turn::{ai, ai_with_notes},
     workspace::ReviewScope,
 };
 use crate::{
@@ -11,8 +11,8 @@ use crate::{
         Service,
         delivery::Stage,
         execution::{Check, Run},
-        progress::{Phase, Progress, REPAIR_ROUNDS},
-        stop::{CHECKS_NO_PROGRESS, CHECKS_STILL_FAIL},
+        progress::{CHECK_FAILURES, Phase, Progress, REPAIR_ROUNDS},
+        stop::CHECKS_STILL_FAIL,
     },
     storage::{Error, Result},
 };
@@ -24,7 +24,7 @@ pub(super) enum Opening {
     Fresh { verify: bool },
     /// Retry after a failure: the kept work is checked first, then reviewed as usual.
     Retry,
-    /// The supervisor's own repair after a failure or replan: the failure judge goes first.
+    /// The supervisor's own repair after a failure or replan: the remediator goes first.
     Repair,
 }
 
@@ -93,8 +93,10 @@ fn phases(
                 }
             }
         }
-        if matches!(progress.phase, Phase::Baseline | Phase::Check)
-            && let Some(timeout) = service.pending_check_timeout(run)?
+        if matches!(
+            progress.phase,
+            Phase::Baseline | Phase::Check | Phase::VerifyFix
+        ) && let Some(timeout) = service.pending_check_timeout(run)?
         {
             match check_timeout::resolve(service, run, ctx, progress, &timeout) {
                 Ok(Some(outcome)) => return Ok(outcome),
@@ -132,7 +134,7 @@ fn phases(
             .ok_or_else(|| Error::Conflict("Current task disappeared during execution".into()))?
             .attempts_used;
         let outcome = match progress.phase {
-            Phase::Fix if run.definition.attempt_limit.is_some_and(|limit| attempts_used >= limit) => Outcome::FinalFailure("protocol", "Coding attempt limit exhausted after the read-only failure judge; work and evidence retained. c Models raises the limit; r Retry restarts it.".into()),
+            Phase::Fix if run.definition.attempt_limit.is_some_and(|limit| attempts_used >= limit) => Outcome::FinalFailure("protocol", "Coding attempt limit exhausted; work and evidence retained. c Models raises the limit; r Retry restarts it.".into()),
             Phase::Implement | Phase::Fix => ai(
                 service,
                 run,
@@ -151,22 +153,14 @@ fn phases(
                 let base = review_range(service, run, ctx, &tree)?;
                 checks::run(service, run, ctx, checks, (&tree, base.base()))?
             }
-            Phase::Judge if progress.round == 0 => judge(service, run, ctx)?,
-            // After exhausted check repair the judge recovers the failed attempt itself;
-            // otherwise it plans the live attempt's next fix round.
-            Phase::Judge => {
-                let judged = service
-                    .exhausted_check_recovery(run, progress)?
-                    .unwrap_or(run.attempt);
-                judge_attempt(service, run, ctx, judged)?
-            }
-            Phase::Check if !run.runs_checks() => {
+            Phase::Judge | Phase::FinalJudge => remediate(service, run, ctx)?,
+            Phase::Check | Phase::VerifyFix if !run.runs_checks() => {
                 let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
                 let scope = review_scope(service, run, ctx, &tree)?;
                 progress.verified_tree = tree;
                 Outcome::Passed(scope)
             }
-            Phase::Check => {
+            Phase::Check | Phase::VerifyFix => {
                 let workers = ctx.scratch_root();
                 let before = ctx.workspace.fingerprint(&workers)?;
                 let base = review_range(service, run, ctx, &before)?;
@@ -175,7 +169,7 @@ fn phases(
                         let after = ctx.workspace.fingerprint(&workers)?;
                         if before != after {
                             let paths = ctx.workspace.tree_difference(&before, &after)?;
-                            Outcome::Changes { report: format!("Worktree changed during supervisor checks; their results do not verify a stable source state. Expected tree {before}; observed tree {after}; differing paths: {paths}. Make verification read-only with respect to project source."), critical: true }
+                            Outcome::Changes { report: format!("Worktree changed during supervisor checks; their results do not verify a stable source state. Expected tree {before}; observed tree {after}; differing paths: {paths}. Make verification read-only with respect to project source.") }
                         } else {
                             let scope = review_scope(service, run, ctx, &after)?;
                             progress.verified_tree = after;
@@ -196,19 +190,9 @@ fn phases(
                 &progress.verified_tree,
                 progress.round,
             )?,
-            Phase::Validate => ai(service, run, ctx, "validation", &progress.evidence)?,
-            Phase::Decide => ai(
-                service,
-                run,
-                ctx,
-                "validation",
-                &format!(
-                    "{}\nFinal decision after {REPAIR_ROUNDS} repair rounds. Independently revalidate each remaining finding against current code and recorded checks. Critical means a concrete correctness, safety, data-loss or mandatory acceptance defect. Minor polish may remain only if every mandatory criterion and supervisor check passes. Record minor findings explicitly. Do not request another repair or relax the goal. Recorded owner answers:\n{answers}",
-                    progress.evidence,
-                ),
-            )?,
-            Phase::FinalJudge => {
-                return Ok(Outcome::NeedsFinalJudgment(progress.evidence.clone()));
+            Phase::Validate | Phase::Decide => {
+                let notes = final_judge_notes(service, run, progress)?;
+                ai_with_notes(service, run, ctx, "validation", &progress.evidence, &notes)?
             }
             Phase::Complete => {
                 let minor = progress.evidence.matches("\nMinor: ").count();
@@ -217,16 +201,24 @@ fn phases(
                 } else {
                     "Independent review"
                 };
+                // A remediator's acceptance or fix is the verdict; otherwise the gates are.
+                let verdict = if progress.why.is_empty() {
+                    format!(
+                        "{gates} and validation passed after {} repair rounds",
+                        progress.round
+                    )
+                } else {
+                    progress.why.clone()
+                };
                 return Ok(Outcome::Passed(format!(
-                    "{gates} and validation passed after {} repair rounds{}",
-                    progress.round,
+                    "{verdict}{}",
                     match minor {
                         0 => String::new(),
                         n => format!("; {n} minor finding(s) recorded with the reviews"),
                     }
                 )));
             }
-            // A replanned attempt has ended; its successor opens with the judge.
+            // A replanned attempt has ended; its successor opens with the remediator.
             Phase::Replanned => return Err(Error::Conflict("Unknown workflow phase".into())),
         };
         if matches!(outcome, Outcome::CheckTimedOut | Outcome::Dependency(_)) {
@@ -280,14 +272,6 @@ fn phases(
                     progress.phase = Phase::Check;
                     progress.verified_tree.clear();
                 }
-                Phase::Judge => {
-                    let (reason, plan) = report.split_once('\n').unwrap_or((&report, ""));
-                    progress.why = reason.to_owned();
-                    progress
-                        .context
-                        .push_str(&format!("\nRepair plan from the failure judge:\n{plan}"));
-                    progress.phase = Phase::Fix;
-                }
                 Phase::Check => {
                     progress.evidence.push_str(&report);
                     progress.why.clear();
@@ -297,77 +281,77 @@ fn phases(
                     progress.evidence.push_str(&format!("\nreview: {report}"));
                     progress.phase = Phase::Validate;
                 }
+                Phase::VerifyFix => {
+                    progress.evidence.push_str(&report);
+                    progress.phase = Phase::Complete;
+                }
                 Phase::Validate | Phase::Decide => {
                     progress
                         .evidence
                         .push_str(&format!("\nvalidation: {report}"));
                     progress.phase = Phase::Complete;
                 }
-                Phase::Baseline | Phase::Replanned | Phase::FinalJudge | Phase::Complete => {
+                Phase::Baseline
+                | Phase::Judge
+                | Phase::FinalJudge
+                | Phase::Replanned
+                | Phase::Complete => {
                     unreachable!("phase checked above")
                 }
             },
-            Outcome::Changes { report, critical } => {
-                if progress.round == REPAIR_ROUNDS {
-                    if !critical
-                        && matches!(
-                            progress.phase,
-                            Phase::Review | Phase::Validate | Phase::Decide
-                        )
-                    {
-                        service.note(run, "Repair limit reached; only minor findings remain. Retaining them for independent acceptance.")?;
-                        progress.evidence.push_str(&format!("\n{}: {report}\nOnly minor findings remain; all mandatory criteria passed.", progress.phase));
-                        progress.phase = if progress.phase == Phase::Review {
-                            Phase::Validate
-                        } else {
-                            Phase::Complete
-                        };
-                    } else if progress.phase == Phase::Decide {
-                        progress.evidence = unresolved(&report);
-                        progress.phase = Phase::FinalJudge;
-                    } else if matches!(progress.phase, Phase::Review | Phase::Validate) {
-                        progress
-                            .evidence
-                            .push_str(&format!("\nLatest critical findings:\n{report}"));
-                        progress.phase = Phase::Decide;
-                    } else {
-                        return Ok(Outcome::FinalFailure("review", unresolved(&report)));
-                    }
-                } else {
-                    request_fixes(service, run, progress, &report)?;
-                }
+            Outcome::Remediated(judgment) => remediated(service, run, ctx, progress, judgment)?,
+            // Reviewers advise: their findings go to the final judge, never straight to a fix.
+            Outcome::Changes { report, .. } if progress.phase == Phase::Review => {
+                progress.evidence.push_str(&format!(
+                    "\nReviewers' findings (advice; the final judge decides which block):\n{report}"
+                ));
+                progress.phase = Phase::Validate;
             }
-            // A failing check needs no judgment: its summary goes straight to the worker.
-            // After ten rounds the attempt fails and the failure judge decides what next.
-            Outcome::Failed("check", report) => {
-                if progress.round == REPAIR_ROUNDS {
-                    return Ok(Outcome::Failed(
-                        "check",
-                        format!(
-                            "{CHECKS_STILL_FAIL} after {REPAIR_ROUNDS} repair rounds\n{report}"
-                        ),
-                    ));
-                }
-                let (repeated, judged) = service.repeated_check_failure(run)?;
-                if repeated >= 3 && judged {
-                    return Ok(Outcome::Failed(
-                        "check",
-                        format!(
-                            "{CHECKS_NO_PROGRESS}: the same check still fails on unchanged source after a remediation plan and repair. Work and evidence are retained.\n{report}"
-                        ),
-                    ));
-                }
-                if repeated >= 3 {
-                    request_fixes(
+            // A failing check needs no judgment: its summary goes straight to the worker,
+            // until the worker stops making it pass and the remediator takes over.
+            Outcome::Failed("check", report) | Outcome::Changes { report, .. }
+                if matches!(progress.phase, Phase::Check | Phase::VerifyFix) =>
+            {
+                if progress.phase == Phase::VerifyFix {
+                    escalate(
                         service,
                         run,
                         progress,
-                        &format!(
-                            "The same check failed {repeated} times on unchanged source. Diagnose why repairs made no progress, including external dependencies; do not repeat an ineffective fix.\n{report}"
-                        ),
+                        "The remediator's fix did not pass the checks",
+                        &report,
+                    )?;
+                } else if progress.round >= REPAIR_ROUNDS {
+                    escalate(
+                        service,
+                        run,
+                        progress,
+                        &format!("{CHECKS_STILL_FAIL} after {REPAIR_ROUNDS} repair rounds"),
+                        &report,
+                    )?;
+                } else if service.consecutive_check_failures(run)? >= CHECK_FAILURES {
+                    escalate(
+                        service,
+                        run,
+                        progress,
+                        &format!("{CHECKS_STILL_FAIL} after {CHECK_FAILURES} attempts in a row"),
+                        &report,
                     )?;
                 } else {
                     fix_checks(service, run, progress, &report)?;
+                }
+            }
+            // The final judge kept blockers: the worker fixes them, round after round.
+            Outcome::Changes { report, .. } => {
+                if progress.round >= REPAIR_ROUNDS {
+                    escalate(
+                        service,
+                        run,
+                        progress,
+                        &format!("Blockers remain after {REPAIR_ROUNDS} repair rounds"),
+                        &readable(&report),
+                    )?;
+                } else {
+                    request_fixes(service, run, progress, &report)?;
                 }
             }
             other => return Ok(other),
@@ -385,7 +369,7 @@ fn refresh_verified_proof(
 ) -> Result<()> {
     if !matches!(
         progress.phase,
-        Phase::Review | Phase::Validate | Phase::Decide | Phase::FinalJudge | Phase::Complete
+        Phase::Review | Phase::Validate | Phase::Decide | Phase::Complete
     ) {
         return Ok(());
     }
@@ -438,6 +422,103 @@ fn review_range(
     ctx.workspace.review_scope(base, tree)
 }
 
+/// What the final judge reads in its prompt besides the evidence: the round, the
+/// supervisor's advisories and the queue, so an out-of-scope finding is deferred once.
+fn final_judge_notes(service: &Service, run: &Run, progress: &Progress) -> Result<String> {
+    let mut notes = format!(
+        "This is repair round {} of {REPAIR_ROUNDS}.",
+        progress.round
+    );
+    if run.runs_checks() {
+        for advisory in service.check_regressions(run)? {
+            notes.push_str(&format!(
+                "\nSupervisor advisory (a signal to investigate, not a verdict): {advisory}"
+            ));
+        }
+    }
+    notes.push_str(&service.queue_digest(run.task)?);
+    Ok(notes)
+}
+
+/// Applies what the remediator decided for the work of this attempt.
+fn remediated(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    progress: &mut Progress,
+    judgment: agent::Judgment,
+) -> Result<()> {
+    let headline = |text: &str| {
+        text.lines()
+            .map(str::trim)
+            .find(|line| !line.is_empty())
+            .unwrap_or_default()
+            .to_owned()
+    };
+    match judgment {
+        agent::Judgment::Accept { reason } => {
+            progress.verified_tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+            progress
+                .evidence
+                .push_str(&format!("\nremediator: accepted the work: {reason}"));
+            progress.why = format!("Accepted by the remediator: {}", headline(&reason));
+            progress.phase = Phase::Complete;
+            service.note(run, &progress.why)
+        }
+        agent::Judgment::Fixed { summary, reason } => {
+            progress.context = format!("Remediator fix: {summary}\n{reason}");
+            progress.evidence.clone_from(&progress.context);
+            progress.verified_tree.clear();
+            progress.why = format!("Fixed by the remediator: {}", headline(&summary));
+            // A resolved conflict continues the rebase and is then verified like any change.
+            progress.phase = if service
+                .attempt_delivery(run)
+                .is_ok_and(|d| d.stage == Stage::Integrating)
+            {
+                Phase::Integrate
+            } else {
+                Phase::VerifyFix
+            };
+            service.note(run, &format!("{} · checking the fix", progress.why))
+        }
+        agent::Judgment::Repair { plan, reason } => {
+            // The plan gets a few rounds, never a whole new budget.
+            progress.round = progress.round.min(REPAIR_ROUNDS - CHECK_FAILURES);
+            progress.context = format!(
+                "The remediator sent the task back to the worker. Preserve useful work and the full goal.\nRepair plan from the remediator:\n{plan}"
+            );
+            progress.why = headline(&reason);
+            progress.phase = Phase::Fix;
+            service.note(
+                run,
+                &format!("Remediator: back to the worker · {}", progress.why),
+            )
+        }
+        agent::Judgment::Revise { .. }
+        | agent::Judgment::Insert { .. }
+        | agent::Judgment::Ask { .. } => Err(Error::Conflict(
+            "A replan or an owner question ends the remediator's turn".into(),
+        )),
+    }
+}
+
+/// The normal loop did not finish the task: the remediator takes over in this attempt.
+fn escalate(
+    service: &Service,
+    run: &Run,
+    progress: &mut Progress,
+    why: &str,
+    report: &str,
+) -> Result<()> {
+    progress.context = format!(
+        "The normal loop stopped: {why}. Work and evidence are retained.\nLatest evidence (verify it against the current worktree):\n{report}"
+    );
+    progress.phase = Phase::Judge;
+    progress.why = why.to_owned();
+    service.note(run, &format!("{why} · the remediator takes over"))
+}
+
+/// The final judge kept blockers: the worker fixes them in the next round.
 pub(super) fn request_fixes(
     service: &Service,
     run: &Run,
@@ -446,15 +527,15 @@ pub(super) fn request_fixes(
 ) -> Result<()> {
     progress.round += 1;
     progress.context = format!(
-        "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. Preserve useful work and the full goal.\nPrior failure context (scope only; not proof of current success):\n{report}",
+        "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. Fix the blockers below and nothing else; preserve useful work and the full goal.\nBlockers (scope only; not proof of current success):\n{report}",
         progress.round,
     );
-    progress.phase = Phase::Judge;
+    progress.phase = Phase::Fix;
     progress.why = finding_headline(report);
     service.note(
         run,
         &format!(
-            "Changes requested · planning fix round {}/{REPAIR_ROUNDS} · {}",
+            "Changes requested · worker fixing, round {}/{REPAIR_ROUNDS} · {}",
             progress.round, progress.why,
         ),
     )
@@ -495,39 +576,36 @@ pub(super) fn fix_checks(
     )
 }
 
-fn unresolved(report: &str) -> String {
-    let readable = serde_json::from_str::<serde_json::Value>(report)
-        .ok()
-        .map(|value| {
-            let assessment = &value["assessment"];
-            let mut text = assessment["summary"].as_str().unwrap_or(report).to_owned();
-            if let Some(findings) = assessment["findings"].as_array() {
-                for finding in findings {
-                    text.push_str(&format!(
-                        "\n- {}",
-                        finding["description"]
-                            .as_str()
-                            .unwrap_or("Recorded finding")
-                    ));
-                }
-            }
-            if let Some(criteria) = assessment["criteria"].as_array() {
-                for criterion in criteria.iter().filter(|c| c["passed"] == false) {
-                    text.push_str(&format!(
-                        "\nCriterion {}: {}",
-                        criterion["ordinal"],
-                        criterion["evidence"]
-                            .as_str()
-                            .unwrap_or("Missing required proof")
-                    ));
-                }
-            }
-            text
-        })
-        .unwrap_or_else(|| report.to_owned());
-    format!(
-        "Critical findings remain after {REPAIR_ROUNDS} repair rounds. Work and evidence are preserved; no additional repair worker will start automatically. Inspect the findings, change the task or its models if needed, then retry.\n{readable}"
-    )
+/// A recorded assessment as text: its summary, findings and failed criteria.
+fn readable(report: &str) -> String {
+    let Ok(value) = serde_json::from_str::<serde_json::Value>(report) else {
+        return report.to_owned();
+    };
+    let assessment = &value["assessment"];
+    let mut text = assessment["summary"].as_str().unwrap_or(report).to_owned();
+    for finding in assessment["findings"].as_array().into_iter().flatten() {
+        text.push_str(&format!(
+            "\n- {}",
+            finding["description"]
+                .as_str()
+                .unwrap_or("Recorded finding")
+        ));
+    }
+    for criterion in assessment["criteria"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|c| c["passed"] == false)
+    {
+        text.push_str(&format!(
+            "\nCriterion {}: {}",
+            criterion["ordinal"],
+            criterion["evidence"]
+                .as_str()
+                .unwrap_or("Missing required proof")
+        ));
+    }
+    text
 }
 
 fn opening_progress(

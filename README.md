@@ -107,26 +107,40 @@ fast, independent and intact, no scope creep, and the code at least as clean as 
 Validation judges the evidence: every configured check ran and exited zero, nothing was skipped,
 ignored, removed or weakened, and each criterion has proof. Both read; neither runs anything.
 
+Reviewers only advise. Their findings go to the **final judge**, the validation turn, which
+validates every criterion and gives each finding one severity. **Critical** is an in-scope
+blocker (a defect in code the task changed, a regression it caused, or an unmet mandatory
+criterion) and goes back to the worker as a fix round. **Deferred** is real but out of scope
+(pre-existing, untouched code, hardening beyond the criteria, a wider refactor): it is filed
+once as a draft at the end of the queue for you to approve, or names the open task that already
+covers it, and never blocks the task. **Minor** is recorded only. From round 3 on, a new problem
+in behaviour already examined is deferred unless a check fails or a mandatory criterion is
+concretely unmet.
+
 Checks are mechanical and cost no tokens. Before a task's first agent turn the supervisor runs
 the project checks on its clean starting commit. A red start goes to the worker to repair the
 cause and complete the original goal. A check that fails after work also goes to the worker with its
 failing test names, panic or assertion messages and compiler errors, read from the transcript
-without a model; the same summary is the failure's recorded reason. Three failures of the same
-check with matching diagnostics on unchanged source trigger a remediation plan. If its repair leaves the same failure,
-automatic recovery stops with the evidence instead of spending more tokens on identical work.
-Changed source or a passing check breaks this streak; the ten-round repair limit still applies.
+without a model; the same summary is the failure's recorded reason. After three failed checks
+in a row, or a failing check at round ten, the remediator takes over. Fewer passed or more
+ignored tests reach the final judge as a supervisor advisory: a signal to investigate, never an
+automatic finding.
 Provider and process-launch failures retain bounded retries and the infrastructure failure limit.
-Review and validation block
-only on critical findings, judged by their impact on correctness, behavior, performance or
-maintainability; minor findings are recorded and never cost a fix round. `ktask stats` reports
+`ktask stats` reports
 cost to result (time, new and cached tokens, repair rounds) per delivered task by execution
 model.
 
-A failed attempt is judged before the next one starts. The failure judge reads the evidence in
-a read-only turn of the remediation model and returns one decision: a repair plan, which the
-execution model applies in its resumed implementation session, a rewritten task when the definition itself is wrong, prerequisite tasks inserted before
-it, or a product question for the owner. Anything but a repair ends
-that attempt as interrupted, spending no budget, and the queue continues on the new plan.
+The **remediator** takes over when the normal loop does not finish: blockers remain after ten
+repair rounds, checks keep failing, or an attempt failed. It is a turn of the remediation model
+with write access (it can read, build, run tests and edit) and returns one judgment: **accept**
+(the goal is met; the task completes with the current worktree), **fixed** (it repaired the
+work itself; the supervisor reruns the checks and a pass completes the task without another
+review), **repair** (back to the worker with a concrete plan and at least three more rounds), a
+rewritten task when the definition itself is wrong, prerequisite tasks inserted before it, or
+one clear question or action for the owner. A rewrite or insertion ends that attempt as
+interrupted, spending no budget, and the queue continues on the new plan. The remediator gets
+three decided turns per task since the last Run or Retry (a question does not count); then the
+task stops with "Remediation did not finish the task" and you decide.
 Forms support paste, cursor editing, `Ctrl-A` to clear, `Ctrl-S` to apply, and `Esc` to cancel.
 Insertion/move dialogs offer Earlier/Later buttons (`Alt-Up/Down`) and show neighboring IDs.
 Mouse can be disabled in Configuration; keyboard controls always remain available.
@@ -152,8 +166,8 @@ of execution, ktask restores the original checkout and rejoins local history whe
 merge it cleanly. A conflicting tip remains recoverable at the ref named in the runner log.
 
 When the remote base advances, the supervisor rebases its checkpoint and reruns project checks,
-independent review and validation before pushing. A content conflict enters the ordinary
-read-only judge and repair cycle, retaining the same attempt and ten-round limit. Pause preserves
+independent review and validation before pushing. A content conflict goes straight to the
+worker as a fix round, retaining the same attempt and ten-round limit. Pause preserves
 the rebase and edited files; resume continues them. Network steps have bounded retries and keep
 their delivery intent if they stop. Remote synchronization accepts at most six changing targets
 per attempt, separately from coding repair rounds. Resume and automatic replans retain that
@@ -454,8 +468,8 @@ storage budget (`retention`) offers the same Raise and resume. Details:
 A task is one of three kinds. **AI** (default) is code work: the project checks run on the clean
 starting commit, after every implementation or fix, and gate review and validation. **Human**
 work is done by the owner and confirmed with Mark done. **Docs** is for documents, plans and
-other non-code files: it runs like an AI task (implement, independent review, fix rounds with
-the read-only judge, validation, commit and delivery) but never runs project checks. There is
+other non-code files: it runs like an AI task (implement, independent review, the final judge,
+fix rounds, commit and delivery) but never runs project checks. There is
 no green-baseline check, no check step, and the worker is told not to run tests or builds.
 Review and validation judge the written result against the goal and criteria (accuracy,
 completeness, consistency with the code and existing docs, clarity) instead of the Clean Code
@@ -472,7 +486,7 @@ templates and whether checks apply.
 
 A work category tells the AI turns how to do one kind of work. It is a name, a choice whether
 the project's checks apply, and one template each to **execute**, **review**, **validate** and
-**remediate** (the failure judge and the repair turns). ktask fills the task's title, goal,
+**remediate** (the remediator and the repair turns). ktask fills the task's title, goal,
 numbered criteria and the turn's runtime context into the template. Provider profiles stay
 separate: a profile says which model runs a role, a category says what that role is asked to do.
 
@@ -494,7 +508,7 @@ out is appended after it. Write `\{{` for a literal `{{`. Unknown or unclosed pl
 are reported when the category is saved.
 
 Supervisor rules are not part of a category. Around every template ktask adds its own fixed
-rules: read-only sandboxes for judges, evidence handling, no commits or branch changes,
+rules: read-only sandboxes for review and validation, evidence handling, no commits or branch changes,
 scratch only under `TMPDIR`, no questions about permissions, the follow-up callback, and the
 structured response with one evidence entry per criterion. Whether checks apply decides the
 check steps and which supervisor text a worker or judge receives, whatever the templates say.
@@ -525,7 +539,7 @@ selects one, and the Kind default applies while it reads Default.
 
 A task revision pins the category, its checks choice and its templates when it is defined, so
 editing or deleting a category never changes a running or resumed attempt; the next revision
-(an edit, or one the judge writes) pins the then-current templates. An attempted task keeps its
+(an edit, or one the remediator writes) pins the then-current templates. An attempted task keeps its
 category: naming a different one is refused, so switch by copying the task to a new one.
 
 ## Review lenses
@@ -540,11 +554,10 @@ read-only session on the configured review model, with the task's title, goal an
 the same review scope and evidence (the diff and the check results), and nothing from the other
 lenses. The review fixed rules still apply, and the category's general review is not run for the
 task, so choose a lens such as simplicity when you want that bar kept. Findings keep the lens
-that raised them. Only after **every** selected lens has finished does ktask act: a critical
-finding from any lens makes one repair request for that reviewed source state, through the
-usual failure judge and repair worker, and counts as one of the attempt's ten repair rounds
-however many lenses found something; minor observations are recorded and never trigger a
-repair. Lenses add no owner approval step. After a repair the new source state is reviewed by
+that raised them. Only after **every** selected lens has finished does ktask act: all their
+findings go together to the final judge, and a lens finding never starts a repair by itself.
+The blockers the final judge keeps make one fix round for that reviewed source state, one of
+the attempt's ten however many lenses found something. Lenses add no owner approval step. After a repair the new source state is reviewed by
 every lens again. A paused or interrupted attempt resumes without repeating a lens whose review
 of the unchanged source state is finished.
 
@@ -619,10 +632,10 @@ press `p` on any screen, or run `ktask pause`; it returns once the runner has ex
 From any directory, `ktask pause --all` pauses active runners in both `ktask` and `ktask-dev`.
 Before an upgrade, `ktask shutdown` also closes open TUIs.
 
-A failing check returns to the worker directly; critical review and validation findings go to a read-only judge
-that plans the fix. Each fix round shows a one-line **Why:** in
-Status and Activity, and regenerates proof; the ten-round limit applies, then the failure judge
-decides. A terminal failed attempt opens a separately recorded repair attempt.
+A failing check returns to the worker directly, and so does every blocker the final judge
+keeps. Each fix round shows a one-line **Why:** in
+Status and Activity, and regenerates proof; the ten-round limit applies, then the remediator
+takes over. A terminal failed attempt opens a separately recorded repair attempt.
 Two optional time limits, both off by default (Models, or `--task-limit` / `--stage-limit` with
 `off`, `on` or a duration such as `45m`): the **task limit** (6 h when on) caps active time across
 all attempts; the **stage limit** (30 min when on) caps one agent turn and restarts with every
@@ -630,11 +643,11 @@ result, so an agent cannot run long without returning anything. Inserted repairs
 failed task's limits. Insertion does not
 reset the original coding budget; Models/limits can grant additional attempts while keeping all
 failure evidence. Startup failures show the runner's error directly in the TUI and CLI.
-A failed attempt is repaired automatically: the next attempt opens with the read-only failure
-judge, and the queue keeps going. Automatic recovery stops when its limits are reached:
-the attempt budget or the task's time limit is used up, ten repair rounds left critical findings,
-the judge replanned ten times, a repeated unchanged check failure persists after a remediation
-plan and repair, or the provider/environment failed three attempts in a row
+A failed attempt is repaired automatically: the next attempt opens with the remediator, and
+the queue keeps going. Automatic recovery stops when its limits are reached:
+the attempt budget or the task's time limit is used up, the remediator used its three turns
+without settling the task or replanned ten times, or the provider/environment failed three
+attempts in a row
 (five failures of any kind when the budget is unlimited). Then Current shows a red
 **EXECUTION STOPPED** banner with the reason, why it was not resolved automatically, and what to
 do next. An unresolved failure never advances the queue. Human work/approval/questions stop
@@ -660,8 +673,9 @@ again at once, for example after buying credits; a limit that still holds record
 
 Every provider gets explicit per-role models, schema-checked structured results, session reuse,
 uncached input tokens with disjoint cache counts, and the same failure semantics: limits wait,
-infrastructure failures retry and never spend the coding budget. Execution and remediation may
-write; review, validation and every failure judge are read-only. Authentication always uses the
+infrastructure failures retry and never spend the coding budget. Execution and the remediator
+write; review, validation and the separate diagnoses (check timeout, storage breach, dependency
+verification, delivery failure) are read-only. Authentication always uses the
 provider's existing home (`~/.codex`, `~/.claude`, `~/.local/share/opencode`).
 - Codex: `codex exec --json`, sandbox `workspace-write` or `read-only`, `--output-schema`; user
   configuration/rules are not inherited and no approval/sandbox bypass flags are used.
@@ -763,7 +777,7 @@ and inspects the completed queue through mouse and keyboard terminal interaction
 ## Agent reports
 
 When something went wrong, ask ktask to investigate instead of logging in and prompting an AI to
-read logs. An agent report is owner-started, separate from the automatic failure judge, and wider
+read logs. An agent report is owner-started, separate from the automatic remediator, and wider
 in scope. It changes nothing: no file, task, attempt or setting, and it never disturbs a live
 attempt or its workspace, whether the runner is running, paused, failed or absent.
 

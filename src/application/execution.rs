@@ -55,11 +55,6 @@ pub(crate) struct ObserverStop<'a> {
     pub(crate) blocker: Option<&'a str>,
 }
 
-pub(crate) struct FinalJudgment {
-    pub(crate) reason: String,
-    pub(crate) question: Option<String>,
-}
-
 impl ObserverStop<'_> {
     pub(crate) const RETAINED: Self = Self {
         handoff: ObserverHandoff::Retained,
@@ -430,26 +425,6 @@ impl Service {
             params![attempt, self.project_id, stalled_checks],
             |r| r.get(0),
         )?)
-    }
-
-    /// Reads a completed decision after a pause or crash before attempt settlement.
-    pub(crate) fn completed_final_judgment(
-        &self,
-        run: &Run,
-        scope: &str,
-    ) -> Result<Option<FinalJudgment>> {
-        self.db
-            .connection()
-            .query_row(
-                "SELECT s.report,s.final_question FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
-             WHERE s.attempt_id=?1 AND s.role='remediation' AND s.state='succeeded'
-                AND substr(ai.provider_scope,-length(?2)-1)='#' || ?2
-             ORDER BY s.ordinal DESC LIMIT 1",
-                params![run.attempt, scope],
-                |r| Ok(FinalJudgment { reason: r.get(0)?, question: r.get(1)? }),
-            )
-            .optional()
-            .map_err(Into::into)
     }
 
     /// Record a deliberate handoff after the worker and its scratch have been cleaned.
@@ -1477,60 +1452,6 @@ impl Service {
             params![run.attempt,self.project_id,run.task,run.revision,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,source.step,source.counts.map(|c|c.passed),source.counts.map(|c|c.failed),source.counts.map(|c|c.ignored),now_ms(),report],
         )? == 1, "Could not record reused check")
     }
-    /// Consecutive failures of the latest check on the same source and definition.
-    /// Persisted steps make this survive pause/resume. Passing checks break the streak;
-    /// other checks in a multi-check suite do not hide a repeatedly failing check.
-    /// A judgment counts only if followed by a worker and another failed check.
-    pub fn repeated_check_failure(&self, run: &Run) -> Result<(usize, bool)> {
-        let mut stmt = self.db.connection().prepare(
-            "SELECT id,state,source_tree,command,working_directory,timeout_ms,exit_code,report
-             FROM attempt_steps WHERE attempt_id=?1 AND role='check' AND state IN ('succeeded','failed')
-               AND project_check_id=(SELECT project_check_id FROM attempt_steps
-                 WHERE attempt_id=?1 AND role='check' ORDER BY id DESC LIMIT 1)
-             ORDER BY id DESC",
-        )?;
-        let rows = stmt
-            .query_map([run.attempt], |r| {
-                Ok((
-                    r.get::<_, i64>(0)?,
-                    r.get::<_, String>(1)?,
-                    r.get::<_, Option<String>>(2)?,
-                    r.get::<_, String>(3)?,
-                    r.get::<_, String>(4)?,
-                    r.get::<_, i64>(5)?,
-                    r.get::<_, Option<i64>>(6)?,
-                    r.get::<_, Option<String>>(7)?
-                        .map(|report| super::stop::check_failure_identity(&report)),
-                ))
-            })?
-            .collect::<rusqlite::Result<Vec<_>>>()?;
-        let Some(latest) = rows.first().filter(|r| r.1 == "failed" && r.2.is_some()) else {
-            return Ok((0, false));
-        };
-        let streak: Vec<_> = rows
-            .iter()
-            .take_while(|r| {
-                r.1 == "failed"
-                    && r.2 == latest.2
-                    && r.3 == latest.3
-                    && r.4 == latest.4
-                    && r.5 == latest.5
-                    && r.6 == latest.6
-                    && r.7 == latest.7
-            })
-            .collect();
-        let oldest = streak.last().expect("latest failed check is in streak").0;
-        let judged = self.db.connection().query_row(
-            "SELECT EXISTS(SELECT 1 FROM attempt_steps j JOIN attempt_steps w
-               ON w.attempt_id=j.attempt_id AND w.role='execution' AND w.state='succeeded'
-               AND w.id>j.id AND w.id<?3
-             WHERE j.attempt_id=?1 AND j.role='remediation' AND j.state='succeeded' AND j.id>?2)",
-            params![run.attempt, oldest, latest.0],
-            |r| r.get(0),
-        )?;
-        Ok((streak.len(), judged))
-    }
-
     pub fn record_check_tree(&self, step: &Step, tree: &str) -> Result<()> {
         require(self.db.connection().execute("UPDATE attempt_steps SET source_tree=?2 WHERE id=?1 AND role='check' AND state IN ('succeeded','failed')", params![step.id,tree])? == 1, "Check result changed before recording its source tree")
     }
@@ -1832,10 +1753,10 @@ impl Service {
     }
     pub fn finish_step(&mut self, step: &Step, success: bool, report: &str) -> Result<()> {
         let state = if success { "succeeded" } else { "failed" };
-        self.complete_step(step, state, state, report, None, None)
+        self.complete_step(step, state, state, report, None)
     }
     pub(crate) fn interrupt_step(&mut self, step: &Step, report: &str) -> Result<()> {
-        self.complete_step(step, "interrupted", "interrupted", report, None, None)
+        self.complete_step(step, "interrupted", "interrupted", report, None)
     }
     pub fn finish_assessment(&mut self, step: &Step, needs_work: bool, report: &str) -> Result<()> {
         self.complete_step(
@@ -1847,7 +1768,6 @@ impl Service {
             },
             "succeeded",
             report,
-            None,
             None,
         )
     }
@@ -1864,7 +1784,6 @@ impl Service {
             "succeeded",
             report,
             Some((prompt, preparation_tree)),
-            None,
         )
     }
 
@@ -1881,15 +1800,6 @@ impl Service {
         )?)
     }
 
-    pub(crate) fn finish_final_judgment(
-        &mut self,
-        step: &Step,
-        report: &str,
-        question: Option<&str>,
-    ) -> Result<()> {
-        self.complete_step(step, "succeeded", "succeeded", report, None, question)
-    }
-
     fn complete_step(
         &mut self,
         step: &Step,
@@ -1897,7 +1807,6 @@ impl Service {
         call_state: &str,
         report: &str,
         supervisor_repair: Option<(&str, Option<&str>)>,
-        final_question: Option<&str>,
     ) -> Result<()> {
         let tx = self
             .db
@@ -1922,7 +1831,7 @@ impl Service {
                 )?;
             }
         }
-        tx.execute("UPDATE attempt_steps SET state=?2,report=?3,finished_at_ms=?4,final_question=?5 WHERE id=?1 AND state='running'", params![step.id,state,report,now_ms(),final_question])?;
+        tx.execute("UPDATE attempt_steps SET state=?2,report=?3,finished_at_ms=?4 WHERE id=?1 AND state='running'", params![step.id,state,report,now_ms()])?;
         let success = call_state == "succeeded";
         tx.execute("UPDATE model_calls SET state=?2,finished_at_ms=?3,error=?4 WHERE step_id=?1 AND state='running'", params![step.id,call_state,now_ms(),if success {None} else {Some(report)}])?;
         if success {

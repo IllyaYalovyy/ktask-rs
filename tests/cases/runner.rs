@@ -3184,6 +3184,13 @@ fn breaches(f: &Fixture) -> Result<Vec<BreachRow>> {
     Ok(rows)
 }
 
+/// The provider's turns in order, one role per line.
+fn invocations(f: &Fixture) -> Result<String> {
+    Ok(fs::read_to_string(
+        f.scratch.path().join("provider-invocations"),
+    )?)
+}
+
 fn repair_rounds(f: &Fixture) -> Result<i64> {
     Ok(f.db()?.connection().query_row(
         "SELECT coalesce((SELECT repair_round FROM attempt_progress WHERE attempt_id=1),0)",
@@ -7771,7 +7778,7 @@ exec /usr/bin/git "$@"
 }
 
 #[test]
-fn remote_content_conflict_uses_judge_and_repair_then_publishes_verified_merge() -> Result {
+fn remote_content_conflict_goes_to_the_worker_then_publishes_verified_merge() -> Result {
     let f = Fixture::new()?;
     f.provider("resolve-conflict")?;
     f.git(&["branch", "-M", "main"])?;
@@ -7812,8 +7819,12 @@ fi"#,
         fs::read_to_string(f.root.join("result.txt"))?,
         "remote\nverified\n"
     );
-    let calls = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
-    assert!(calls.contains("remediation"), "{calls}");
+    // The conflict is a blocker like any other: the worker resolves it and the merge is
+    // checked, reviewed and validated again.
+    assert_eq!(
+        invocations(&f)?,
+        "execution\nreview\nvalidation\nexecution\nreview\nvalidation\n"
+    );
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded");
     let attempts: i64 = f.db()?.connection().query_row(
@@ -8310,16 +8321,7 @@ case "$prompt" in *"Independently verify a worker dependency request"*)
  exit 0;;
 esac
 case "$prompt" in *"Can the supervisor reasonably resolve this issue and resume?"*)
- if [ -f "$HOME/final-judgment-scenario" ]; then
-  case "$(cat "$HOME/final-judgment-scenario")" in
-   outage) printf '%s\n' '{{"type":"turn.failed","error":{{"message":"connection reset"}}}}'; exit 2;;
-   owner)
-    case "$prompt" in
-     *"Keep the release gate"*) reply='{{\"action\":\"escalate\",\"reason\":\"The owner retained the release gate and its boundary proof is missing\"}}';;
-     *) reply='{{\"action\":\"ask\",\"question\":\"Which release boundary should we retain?\",\"reason\":\"Only the owner can choose the release boundary\"}}';;
-    esac;;
-  esac
- elif [ -f "$HOME/repair-delivery-fixture" ] && ! printf '%s' "$prompt" | grep -q "Rejected plan:"; then
+ if [ -f "$HOME/repair-delivery-fixture" ] && ! printf '%s' "$prompt" | grep -q "Rejected plan:"; then
   reply='{{\"action\":\"repair\",\"reason\":\"The checked release manifest is missing\",\"plan\":\"Write the approved release manifest\"}}'
  else
   reply='{{\"action\":\"escalate\",\"reason\":\"Owner action is required before delivery can continue\"}}'
@@ -8376,12 +8378,19 @@ printf debris > "$TMPDIR/generated/deep/file"
 case "$prompt" in *"Interactive Remediate action"*)
  printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"insert\",\"tasks\":[{{\"title\":\"Manual repair prerequisite\",\"goal\":\"Finish the preserved result\",\"criteria\":[\"result.txt contains verified\"]}}],\"reason\":\"Preserve the partial implementation before the repair\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0;;
 esac
-case "$prompt" in *"You are the failure judge"*)
+case "$prompt" in *"You are the remediator"*)
  printf '%s' "$prompt" > "$HOME/prompt-judge"
- if [ '{mode}' = sequential-pr ]; then
-  case "$prompt" in *"passed tests dropped from 5 at the previous checkpoint to 4"*)
-   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"repair\",\"plan\":\"Restore five passing tests and zero ignored tests\",\"reason\":\"\\nValidation rejected the recorded test-count regression\\nThe working tree has no diff from reviewed tree 0123abc\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0;;
-  esac
+ printf 'remediator\n' >> "$HOME/remediator-turns"
+ if [ -f "$HOME/remediator-hold" ]; then
+  touch "$HOME/remediator-started"
+  until [ -f "$HOME/remediator-released" ]; do sleep 0.05; done
+ fi
+ if [ -f "$HOME/remediator-accepts" ]; then
+  printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"accept\",\"reason\":\"The goal is met; the remaining finding is out of scope\\nresult.txt holds the verified result\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+ fi
+ if [ -f "$HOME/remediator-fixes" ]; then
+  cat "$HOME/remediator-fixes" > result.txt
+  printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"fixed\",\"summary\":\"Wrote the verified result\",\"reason\":\"The worker never wrote result.txt\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
  fi
  if [ '{mode}' = judge-error-once ] && [ ! -f "$HOME/judge-error" ]; then
   touch "$HOME/judge-error"
@@ -8396,6 +8405,18 @@ case "$prompt" in *"You are the failure judge"*)
   *) printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"repair\",\"plan\":\"Rerun the check after writing result.txt\",\"reason\":\"The check failed on a missing file\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0;;
  esac;;
 esac
+if [ "$model" = validation ] && [ '{mode}' != minor-required ]; then
+ case "$prompt" in *"final judge decides which block"*)
+  printf '%s' "$prompt" > "$HOME/prompt-final-judge"
+  if [ -f "$HOME/final-judge-defers" ]; then
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The finding is real but out of scope\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"deferred\",\"description\":\"Legacy export ignores the boundary case. It predates this task; handle the boundary in export.txt and prove it with a test.\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+  fi
+  if [ -f "$HOME/final-judge-dismisses" ]; then
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The reviewers finding is a nitpick\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"minor\",\"description\":\"result.txt:1: naming nitpick, not addressed\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+  fi
+  printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"changes_requested\",\"summary\":\"Confirmed the reviewers blocker\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":false,\"evidence\":\"The reviewers finding is real and in scope\"}}],\"findings\":[{{\"severity\":\"critical\",\"description\":\"result.txt:1: the reviewers finding is real and in scope; fix it\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0;;
+ esac
+fi
 reviews_failed=0; [ ! -f "$HOME/reviews-failed" ] || reviews_failed=$(cat "$HOME/reviews-failed")
 review_failures=1; [ ! -s "$HOME/fail-first-review" ] || review_failures=$(cat "$HOME/fail-first-review")
 if [ "$model" = review ] && [ -f "$HOME/fail-first-review" ] && [ "$reviews_failed" -lt "$review_failures" ]; then
@@ -8586,11 +8607,10 @@ case '{mode}' in
  minor-required|validation-critical)
   if [ '{mode}' = validation-critical ] && [ "$model" = validation ]; then printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Mandatory proof is missing\", \"question\": null, \"criteria\": [{{\"ordinal\": 1, \"passed\": false, \"evidence\": \"Required boundary behavior is not verified\"}}], \"findings\": [{{\"severity\": \"critical\", \"description\": \"result.txt:1: boundary case needs correction\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{}}}}'; exit 0; fi
   if [ '{mode}' = minor-required ]; then
-   case "$prompt" in *"Final decision after"*) printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Mandatory proof is missing\", \"question\": null, \"criteria\": [{{\"ordinal\": 1, \"passed\": false, \"evidence\": \"Required boundary behavior is not verified\"}}], \"findings\": [{{\"severity\": \"minor\", \"description\": \"result.txt:1: boundary case needs correction\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{}}}}'; exit 0;; esac
+   if [ "$model" = validation ]; then printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Mandatory proof is missing\", \"question\": null, \"criteria\": [{{\"ordinal\": 1, \"passed\": false, \"evidence\": \"Required boundary behavior is not verified\"}}], \"findings\": [{{\"severity\": \"minor\", \"description\": \"result.txt:1: boundary case needs correction\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{}}}}'; exit 0; fi
    if [ "$model" = review ]; then printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Mandatory proof is missing\", \"question\": null, \"criteria\": [{{\"ordinal\": 1, \"passed\": false, \"evidence\": \"Required boundary behavior is not verified\"}}], \"findings\": [{{\"severity\": \"minor\", \"description\": \"result.txt:1: boundary case needs correction\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{}}}}'; exit 0; fi
   fi;;
  lens-flow)
-  case "$prompt" in *"Final decision after"*) if [ -f "$HOME/lens-final-critical" ]; then printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Review findings to address\", \"question\": null, \"criteria\": [{{\"ordinal\": 1, \"passed\": false, \"evidence\": \"Critical lens finding remains\"}}], \"findings\": [{{\"severity\": \"critical\", \"description\": \"result.txt:1: the lens defect remains; apply the correction\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{"input_tokens": 100, "cached_input_tokens": 40, "output_tokens": 10}}}}'; exit 0; fi;; esac
   if [ "$model" = review ]; then
    lens=none
    case "$prompt" in
@@ -8614,7 +8634,6 @@ case '{mode}' in
    printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"'"$lens"' review passed\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"Inspected result.txt\"}}],\"findings\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
   fi;;
  review-critical|review-minor|pause-tenth|review-nine|reuse-unchanged|reuse-changed)
-  case "$prompt" in *"Final decision after"*) printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Review findings to address\", \"question\": null, \"criteria\": [{{\"ordinal\": 1, \"passed\": false, \"evidence\": \"Critical boundary case remains unhandled\"}}], \"findings\": [{{\"severity\": \"critical\", \"description\": \"result.txt:1: missing boundary handling produces incorrect results; implement the boundary case\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{"input_tokens": 100, "cached_input_tokens": 40, "output_tokens": 10}}}}'; exit 0;; esac
   if [ "$model" = review ]; then
    count=0; [ ! -f "$HOME/review-count" ] || count=$(cat "$HOME/review-count")
    count=$((count + 1)); printf '%s' "$count" > "$HOME/review-count"
@@ -8913,6 +8932,17 @@ esac"#,
             self.scratch.path().join("fail-first-review"),
             count.to_string(),
         )?;
+        Ok(())
+    }
+    /// The build check fails its first `count` runs. Three failures in a row hand the task
+    /// to the remediator.
+    fn fail_checks(&self, count: u32) -> Result {
+        let counter = self.scratch.path().join("check-runs");
+        let command = format!(
+            "n=$(cat '{0}' 2>/dev/null || echo 0); n=$((n + 1)); echo $n > '{0}'; [ $n -gt {count} ] || {{ echo \"check fails on run $n\"; exit 7; }}",
+            counter.display()
+        );
+        self.ok(&["check-set", "build", "--command", &command])?;
         Ok(())
     }
     fn fail_first_check(&self) -> Result {
@@ -9275,7 +9305,7 @@ fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
                         && (critical || crate::support::finished(s))
                         && {
                             if critical {
-                                s.contains("Critical findings remain")
+                                s.contains("Remediation did not finish the task")
                             } else {
                                 s.contains("Queue complete.")
                             }
@@ -9291,7 +9321,7 @@ fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
                 [],
                 |r| r.get(0),
             )?;
-            // Minor findings never cost a round; critical ones get all ten.
+            // Minor findings never cost a round; confirmed blockers get all ten.
             assert_eq!(round, if critical { 10 } else { 0 });
             assert_eq!(
                 db.connection().query_row(
@@ -9323,15 +9353,18 @@ fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
                     [],
                     |r| r.get::<_, i64>(0)
                 )?,
-                if critical { 11 } else { 0 }
+                // Ten rounds did not clear the blocker: the remediator had its three turns.
+                if critical { 3 } else { 0 }
             );
             let steps = task["attempts"][0]["steps"].as_array().unwrap();
             if critical {
-                assert!(
+                // The reviewer advised; the final judge is the one that blocked.
+                let requested = |role: &str| {
                     steps
                         .iter()
-                        .any(|s| s["role"] == "review" && s["state"] == "changes_requested")
-                );
+                        .any(|s| s["role"] == role && s["state"] == "changes_requested")
+                };
+                assert!(requested("review") && requested("validation"));
             } else {
                 let review = steps.iter().find(|s| s["role"] == "review").unwrap();
                 assert_eq!(review["state"], "succeeded", "{review}");
@@ -9348,7 +9381,7 @@ fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
                     task["attempts"][0]["outcome"]
                         .as_str()
                         .unwrap()
-                        .contains("10 repair rounds")
+                        .contains("Blockers remain after 10 repair rounds")
                 );
                 assert!(
                     f.ok(&["show", "2"])?["attempts"]
@@ -9414,12 +9447,12 @@ fn docs_task_skips_checks_but_is_reviewed_fixed_validated_and_committed() -> Res
         2,
         "the critical finding caused a second review"
     );
-    assert_eq!(steps("validation")?, 1);
     assert_eq!(
-        steps("remediation")?,
-        1,
-        "the read-only judge planned the fix round"
+        steps("validation")?,
+        2,
+        "the final judge confirmed the blocker, then accepted the fix"
     );
+    assert_eq!(steps("remediation")?, 0, "the remediator was not needed");
     let round: i64 = db.connection().query_row(
         "SELECT repair_round FROM attempt_progress WHERE attempt_id=1",
         [],
@@ -9442,8 +9475,10 @@ fn docs_task_skips_checks_but_is_reviewed_fixed_validated_and_committed() -> Res
         assert!(!prompt.contains("Clean Code"), "{role}");
         assert!(!prompt.contains("Supervisor check evidence"), "{role}");
     }
-    let judge = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
+    // The final judge that weighed the reviewer's finding held the same docs bar.
+    let judge = fs::read_to_string(f.scratch.path().join("prompt-final-judge"))?;
     assert!(judge.contains("This is a docs task") && !judge.contains("Clean Code"));
+    assert!(!f.scratch.path().join("prompt-judge").exists());
 
     // An AI task in the same project still records its checks.
     f.add("Code task")?;
@@ -9495,19 +9530,28 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
                 s.contains("Paused · runner stopped") && s.contains("r Resume")
             })?,
         );
+        // The blocker survives round ten, so the remediator takes over and accepts the work.
         f.provider("review-critical")?;
+        fs::write(f.scratch.path().join("remediator-accepts"), "")?;
         if mouse {
             t.click("r Resume")?;
         } else {
             t.send("r")?;
         }
-        f.state("failed")?;
+        f.state("succeeded")?;
         crate::support::record(
             "TENTH REVIEW RESUMED",
             mouse,
-            &t.screen("critical decision", |s| {
-                s.contains("Session: Queue · waiting") && s.contains("Critical findings remain")
+            &t.screen("accepted by the remediator", |s| {
+                s.contains("Queue complete.") && s.contains("History 1")
             })?,
+        );
+        let outcome = f.ok(&["show", "1"])?["attempts"][0]["outcome"].clone();
+        assert!(
+            outcome.as_str().unwrap().starts_with(
+                "Accepted by the remediator: The goal is met; the remaining finding is out of scope"
+            ),
+            "{outcome}"
         );
         let db = f.db()?;
         assert_eq!(
@@ -9529,7 +9573,7 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
                 [],
                 |r| r.get::<_, i64>(0)
             )?,
-            11 // ten repair plans and the final escalation
+            1 // only the remediator's acceptance: fix rounds need no plan
         );
         assert_eq!(
             db.connection()
@@ -9609,7 +9653,11 @@ fn mandatory_criteria_and_validation_findings_still_block_after_ten_rounds() -> 
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
         let outcome = task["attempts"][0]["outcome"].as_str().unwrap();
-        assert!(outcome.contains("Critical findings remain after 10 repair rounds"));
+        // Ten rounds, then each remediator turn sent it back for three more.
+        assert!(
+            outcome.starts_with("Remediation did not finish the task after 3 remediator turns")
+        );
+        assert!(outcome.contains("Blockers remain after 10 repair rounds"));
         assert!(outcome.contains("Required boundary behavior is not verified"));
         assert!(!outcome.contains("\"assessment\""));
         let db = f.db()?;
@@ -9626,7 +9674,7 @@ fn mandatory_criteria_and_validation_findings_still_block_after_ten_rounds() -> 
                     [],
                     |r| r.get::<_, i64>(0)
                 )?,
-                11
+                23
             );
         }
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
@@ -9646,7 +9694,7 @@ fn mandatory_criteria_and_validation_findings_still_block_after_ten_rounds() -> 
             &t.screen("full decision", |s| {
                 s.contains("Task details / attempts")
                     && (s.contains("Required boundary behavior")
-                        || s.contains("Critical findings remain"))
+                        || s.contains("Remediation did not finish"))
             })?,
         );
         t.send("\x1b")?;
@@ -9658,92 +9706,6 @@ fn mandatory_criteria_and_validation_findings_still_block_after_ten_rounds() -> 
         f.no_scratch()?;
     }
     Ok(())
-}
-
-#[test]
-fn final_judgment_recovers_an_outage_and_replays_a_completed_question() -> Result {
-    let f = Fixture::new()?;
-    f.provider("slow-review")?;
-    f.add("Preserve final validation through an unavailable judge and an owner decision")?;
-    let mut run = Running(f.process().args(["run", "--one"]).spawn()?);
-    f.await_review_progress("review started", |_| {
-        Ok(f.scratch.path().join("review-started").exists())
-    })?;
-    f.ok(&["pause"])?;
-    run.0.wait()?;
-    f.state("paused")?;
-    let mut db = f.db()?;
-    db.connection()
-        .execute("UPDATE attempt_progress SET repair_round=10", [])?;
-    f.provider("validation-critical")?;
-    let scenario = f.scratch.path().join("final-judgment-scenario");
-    fs::write(&scenario, "outage")?;
-    f.ok(&["resume"])?;
-    f.state("paused")?;
-    let paused = f.ok(&["show", "1"])?;
-    assert_eq!(paused["attempts_used"], 0);
-    assert!(
-        paused
-            .to_string()
-            .contains("Final judgment diagnosis unavailable (transport)")
-    );
-    let stored: (String, String) = db.connection().query_row(
-        "SELECT observer_handoff,phase FROM attempts JOIN attempt_progress ON attempt_progress.attempt_id=attempts.id",
-        [],
-        |r| Ok((r.get(0)?,r.get(1)?)),
-    )?;
-    assert_eq!(stored, ("retry_transport".into(), "final_judge".into()));
-    fs::write(&scenario, "owner")?;
-    f.ok(&["resume"])?;
-    f.state("waiting")?;
-    let waiting = f.ok(&["show", "1"])?;
-    assert!(
-        waiting
-            .to_string()
-            .contains("Which release boundary should we retain?")
-    );
-    assert!(
-        waiting
-            .to_string()
-            .contains("Only the owner can choose the release boundary")
-    );
-    let judgment_calls = || -> Result<i64> {
-        Ok(f.db()?.connection().query_row(
-            "SELECT count(*) FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id WHERE ai.provider_scope LIKE '%#supervisor-final-judgment/%'",
-            [],
-            |r| r.get(0),
-        )?)
-    };
-    let before_replay = judgment_calls()?;
-    // Reconstruct the durable boundary after the successful decision was committed,
-    // just before the attempt and owner question were placed in their wait.
-    let tx = db.connection_mut().transaction()?;
-    tx.execute("DELETE FROM questions WHERE state='open'", [])?;
-    tx.execute(
-        "UPDATE attempts SET state='paused',wait_reason=NULL,waiting_since_ms=NULL,resume_at_ms=NULL",
-        [],
-    )?;
-    tx.commit()?;
-    f.ok(&["resume"])?;
-    f.state("waiting")?;
-    assert_eq!(judgment_calls()?, before_replay);
-    f.ok(&["answer", "1", "--text", "Keep the release gate"])?;
-    f.state("failed")?;
-    let closed = f.ok(&["show", "1"])?;
-    assert_eq!(closed["attempts"].as_array().unwrap().len(), 1);
-    assert!(
-        closed
-            .to_string()
-            .contains("The owner retained the release gate and its boundary proof is missing")
-    );
-    assert_eq!(judgment_calls()?, before_replay + 1);
-    let steps: (i64,i64) = db.connection().query_row(
-        "SELECT count(*) FILTER (WHERE role='validation'),count(*) FILTER (WHERE role='execution') FROM attempt_steps",
-        [],
-        |r| Ok((r.get(0)?,r.get(1)?)),
-    )?;
-    assert_eq!(steps, (2, 1));
-    f.no_scratch()
 }
 
 #[test]
@@ -9835,7 +9797,7 @@ fn changing_source_while_review_is_paused_invalidates_saved_proof() -> Result {
 fn failed_repair_judge_is_repeated_before_a_retry_worker_runs() -> Result {
     let f = Fixture::new()?;
     f.provider("judge-error-once")?;
-    f.fail_first_review()?;
+    f.fail_checks(3)?;
     f.add("Retry the failed judge before repairing")?;
     let output = f.process().args(["run", "--one"]).output()?;
     assert_eq!(output.status.code(), Some(0));
@@ -9854,7 +9816,8 @@ fn failed_repair_judge_is_repeated_before_a_retry_worker_runs() -> Result {
         roles.lines().collect::<Vec<_>>(),
         [
             "execution",
-            "review",
+            "execution",
+            "execution",
             "remediation",
             "remediation",
             "execution",
@@ -9862,58 +9825,59 @@ fn failed_repair_judge_is_repeated_before_a_retry_worker_runs() -> Result {
             "validation"
         ]
     );
+    let worker = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
+    assert!(
+        worker
+            .contains("Repair plan from the remediator:\nRerun the check after writing result.txt"),
+        "{worker}"
+    );
     assert_eq!(
         db.connection().query_row(
             "SELECT repair_round FROM attempt_progress ORDER BY attempt_id DESC LIMIT 1",
             [],
             |r| r.get::<_, i64>(0)
         )?,
-        1
+        2
     );
     f.no_scratch()?;
     Ok(())
 }
 
 #[test]
-fn automatic_revisions_cannot_reset_the_ten_round_budget() -> Result {
+fn automatic_revisions_cannot_reset_the_remediator_budget() -> Result {
     let f = Fixture::new()?;
     f.provider("judge-revise-always")?;
-    // Each worker changes source, so the ten-round budget (not the unchanged-failure
-    // circuit breaker) must bound this run across automatic replans.
     fs::write(f.scratch.path().join("change-source-each-turn"), "")?;
-    f.add("Repeated revisions still have one repair budget")?;
+    f.add("Repeated revisions still have one remediator budget")?;
     f.ok(&["check-set", "build", "--command", "exit 7"])?;
     assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
     f.state("failed")?;
     let task = f.ok(&["show", "1"])?;
-    assert_eq!(task["selected_revision"], 11);
-    // Only the attempt whose worker spent ten rounds on the red check used coding budget.
-    assert_eq!(task["attempts_used"], 1);
-    // That attempt, ten revised attempts, and the one that exhausted automatic recovery.
-    assert_eq!(task["attempts"].as_array().unwrap().len(), 12);
+    // Three checks fail in a row, then each of the remediator's three turns revises the task.
+    assert_eq!(task["selected_revision"], 4);
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 4);
     let db = f.db()?;
     let count = |sql: &str| db.connection().query_row(sql, [], |r| r.get::<_, i64>(0));
-    assert_eq!(count("SELECT automatic_replans FROM tasks WHERE id=1")?, 10);
-    assert_eq!(count("SELECT max(repair_round) FROM attempt_progress")?, 10);
-    // The worker got its ten rounds on the failing check and no more after any revision.
+    assert_eq!(count("SELECT automatic_replans FROM tasks WHERE id=1")?, 3);
+    assert_eq!(count("SELECT max(repair_round) FROM attempt_progress")?, 2);
+    // No revision bought the worker another turn.
     assert_eq!(
         count("SELECT count(*) FROM attempt_steps WHERE role='execution'")?,
-        11
+        3
     );
-    // The eleventh read-only revision judgment reaches the replan limit and settles the task.
     assert_eq!(
         count("SELECT count(*) FROM attempt_steps WHERE role='remediation'")?,
-        11
+        3
     );
     assert_eq!(
         count(
-            "SELECT count(*) FROM attempts WHERE observer_handoff='final' AND outcome LIKE 'Automatic recovery exhausted after 10 judge replans:%'"
+            "SELECT count(*) FROM attempts WHERE observer_handoff='final' AND outcome LIKE 'Remediation did not finish the task after 3 remediator turns.%'"
         )?,
         1
     );
     assert_eq!(
         count("SELECT count(*) FROM attempts WHERE state='failed'")?,
-        2
+        1
     );
     f.no_scratch()?;
     Ok(())
@@ -10038,9 +10002,9 @@ fn reviewers_receive_current_proof_and_authorized_repair_context() -> Result {
         assert!(!prompt.contains(writable_checks));
         assert!(!prompt.contains("Previous attempt:"));
         assert!(prompt.contains("scope only; not proof of current success"));
-        // A red check went straight back to the worker; no judge planned this round.
+        // A red check went straight back to the worker; nobody planned this round.
         assert!(prompt.contains("Supervisor checks failed, repair round 1/10"));
-        assert!(!prompt.contains("Repair plan from the failure judge"));
+        assert!(!prompt.contains("Repair plan from the remediator"));
         assert!(
             f.packet_text(role, "artifacts.jsonl")?
                 .contains(failed_artifact.to_str().unwrap())
@@ -10138,7 +10102,7 @@ fn failing_supervisor_check_keeps_worker_claim_separate_in_cli_and_real_terminal
             screen.contains("Current #1")
                 && screen.contains("Worker claim (unverified)")
                 && screen.contains("all checks pass")
-                && screen.contains("Supervisor check build")
+                && screen.contains("Checks      ✗ failed")
         })?;
         crate::support::record("CLAIM CURRENT", mouse, &current);
         if mouse {
@@ -10146,10 +10110,10 @@ fn failing_supervisor_check_keeps_worker_claim_separate_in_cli_and_real_terminal
         } else {
             terminal.send("o")?;
         }
-        let mut log = terminal.screen("latest remediation in raw log", |screen| {
-            screen.contains("Log ·") && screen.contains("Remediator cannot resolve")
+        let mut log = terminal.screen("end of the attempt in raw log", |screen| {
+            screen.contains("Log ·") && screen.contains("Attempt failed (check)")
         })?;
-        // The final recovery decision follows the worker output. Scroll back to its claim.
+        // The end of the attempt follows the worker output. Scroll back to its claim.
         while !log.contains("Worker claim (unverified)") || !log.contains("all checks pass") {
             if mouse {
                 terminal.wheel(false, 80, 23)?;
@@ -10378,21 +10342,20 @@ fn failed_check_transcript_is_retained_for_remediation() -> Result {
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
     let db = f.db()?;
     let relative: String = db.connection().query_row(
-        "SELECT relative_path FROM artifacts ORDER BY id DESC LIMIT 1 OFFSET 1",
+        "SELECT relative_path FROM artifacts ORDER BY id DESC LIMIT 1 OFFSET 3",
         [],
         |r| r.get(0),
     )?;
     let artifact = f.scratch.path().join("state/ktask-dev").join(relative);
     assert!(prompt.contains(artifact.to_str().unwrap()));
-    assert_eq!(fs::read_to_string(artifact)?, "concrete failure evidence\n");
+    assert_eq!(
+        fs::read_to_string(&artifact)?,
+        "concrete failure evidence\n"
+    );
     let packet = fs::read_to_string(f.scratch.path().join("packet-remediation"))?;
     let manifest = fs::read_to_string(Path::new(packet.trim()).join("artifacts.jsonl"))?;
-    let latest: String = db.connection().query_row(
-        "SELECT relative_path FROM artifacts ORDER BY id DESC LIMIT 1",
-        [],
-        |r| r.get(0),
-    )?;
-    assert!(manifest.contains(&latest), "{manifest}");
+    // The last remediator turn read the transcript of the check that called it.
+    assert!(manifest.contains(artifact.to_str().unwrap()), "{manifest}");
     assert!(!f.scratch.path().join("prompt-review").exists());
     f.no_scratch()?;
     Ok(())
@@ -10487,8 +10450,21 @@ fn real_terminal_checkpoints_sparse_checkout_after_verified_checks() -> Result {
     Ok(())
 }
 
+/// The final judge's notes for the latest validation turn, as its prompt carried them.
+fn supervisor_advisories(f: &Fixture) -> Result<Vec<String>> {
+    Ok(
+        fs::read_to_string(f.scratch.path().join("prompt-validation"))?
+            .lines()
+            .filter_map(|line| {
+                line.strip_prefix("Supervisor advisory (a signal to investigate, not a verdict): ")
+            })
+            .map(str::to_owned)
+            .collect(),
+    )
+}
+
 #[test]
-fn real_binary_records_check_counts_and_rejects_regression_at_validation() -> Result {
+fn a_check_count_drop_reaches_the_final_judge_as_an_advisory_and_forces_nothing() -> Result {
     let f = Fixture::new()?;
     f.provider("sequential-pr")?;
     f.ok(&[
@@ -10510,93 +10486,39 @@ fn real_binary_records_check_counts_and_rejects_regression_at_validation() -> Re
     );
     fs::remove_file(f.scratch.path().join("first-review-prompt"))?;
     fs::remove_file(f.scratch.path().join("first-validation-prompt"))?;
+    assert!(supervisor_advisories(&f)?.is_empty());
 
     f.add("Regressed counts")?;
     f.ok(&["run", "--one"])?;
+    // The supervisor reports the drop; whether it blocks is the final judge's decision, and
+    // this one accepted the work.
     let second = f.ok(&["show", "2"])?;
-    let db = f.db()?;
-    let workflow_output: Vec<(i64, String, String)> = db.connection().prepare(
-        "SELECT sequence,stream,content FROM attempt_output WHERE attempt_id=(SELECT id FROM attempts WHERE task_id=2) ORDER BY sequence")?
-        .query_map([], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)))?
-        .collect::<rusqlite::Result<_>>()?;
-    let judge_prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))
-        .unwrap_or_else(|err| format!("<judge prompt unavailable: {err}>"));
+    assert_eq!(second["status"], "succeeded", "{second}");
     assert_eq!(
-        second["status"], "succeeded",
-        "task={second}; output={workflow_output:?}; judge_prompt={judge_prompt}"
-    );
-    assert!(
-        judge_prompt.contains("passed tests dropped from 5 at the previous checkpoint to 4"),
-        "repair was not triggered by validation's count regression: {judge_prompt}; output={workflow_output:?}"
+        supervisor_advisories(&f)?,
+        [
+            "Supervisor check build passed tests dropped from 5 at the previous checkpoint to 4",
+            "Supervisor check build ignored tests rose from 0 at the previous checkpoint to 1",
+        ]
     );
     let steps = second["attempts"][0]["steps"].as_array().unwrap();
-    let check_counts = steps
-        .iter()
-        .filter(|step| step["role"] == "check")
-        .map(|step| step["counts"].clone())
-        .collect::<Vec<_>>();
-    let check_trees: Vec<(String, Option<i64>)> = db.connection().prepare(
-        "SELECT source_tree,reused_from_step_id FROM attempt_steps WHERE role='check' ORDER BY id")?
-        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
-        .collect::<rusqlite::Result<_>>()?;
-    let (first_head, second_base): (String, String) = db.connection().query_row(
-        "SELECT first.head_commit,second.base_commit FROM attempts first JOIN attempts second ON second.task_id=2 WHERE first.task_id=1",
-        [],
-        |row| Ok((row.get(0)?, row.get(1)?)),
-    )?;
+    let roles: Vec<_> = steps.iter().map(|s| s["role"].as_str().unwrap()).collect();
+    assert_eq!(roles, ["execution", "check", "review", "validation"]);
+    assert!(steps.iter().all(|step| step["state"] == "succeeded"));
     assert_eq!(
-        check_trees.len(),
-        3,
-        "phases={steps:?}; trees={check_trees:?}; baseline={first_head} -> {second_base}; counts={check_counts:?}; output={workflow_output:?}; judge_prompt={judge_prompt}"
-    );
-    assert_ne!(
-        check_trees[0].0, check_trees[1].0,
-        "first and regressed source must differ"
-    );
-    assert_ne!(
-        check_trees[1].0, check_trees[2].0,
-        "repair must change source again"
-    );
-    assert!(check_trees.iter().all(|(_, reused)| reused.is_none()));
-    assert_eq!(
-        first_head, second_base,
-        "checkpoint must be the regression baseline"
-    );
-    assert_eq!(
-        check_counts[0],
+        steps[1]["counts"],
         serde_json::json!({"passed": 4, "failed": 0, "ignored": 1})
     );
     assert_eq!(
-        check_counts[1],
-        serde_json::json!({"passed": 5, "failed": 0, "ignored": 0})
+        f.db()?.connection().query_row(
+            "SELECT repair_round FROM attempt_progress p JOIN attempts a ON a.id=p.attempt_id WHERE a.task_id=2",
+            [],
+            |row| row.get::<_, i64>(0)
+        )?,
+        0
     );
-    let rejected = steps
-        .iter()
-        .find(|step| step["role"] == "validation" && step["state"] == "changes_requested")
-        .unwrap_or_else(|| panic!("validation rejection missing; phases={steps:?}; trees={check_trees:?}; baseline={first_head}; counts={check_counts:?}"));
-    let report = rejected["report"].as_str().unwrap();
-    assert!(
-        report.contains("passed tests dropped from 5 at the previous checkpoint to 4"),
-        "{report}"
-    );
-    assert!(
-        report.contains("ignored tests rose from 0 at the previous checkpoint to 1"),
-        "{report}"
-    );
-    println!("CHECK COUNT REGRESSION REJECTED\n{report}");
-    assert!(
-        judge_prompt.contains("The reason's first line is shown to the owner as this round's Why"),
-        "{judge_prompt}"
-    );
-    let fix_round: String = db.connection().query_row(
-        "SELECT message FROM events WHERE task_id=2 AND message LIKE 'Workflow · Fix%' ORDER BY id LIMIT 1",
-        [],
-        |row| row.get(0),
-    )?;
-    assert_eq!(
-        fix_round,
-        "Workflow · Fix · repair round 1/10\nWhy: Validation rejected the recorded test-count regression"
-    );
+    assert!(!f.scratch.path().join("prompt-judge").exists());
+    assert!(!f.scratch.path().join("prompt-repair-worker").exists());
     for role in ["review", "validation"] {
         let prompt = fs::read_to_string(f.scratch.path().join(format!("first-{role}-prompt")))?;
         assert!(
@@ -10711,7 +10633,7 @@ fn read_only_judges_cannot_change_source_evidence_configuration_or_supervisor() 
 }
 
 #[test]
-fn missing_counts_after_a_counted_checkpoint_request_validation_repair() -> Result {
+fn missing_counts_after_a_counted_checkpoint_reach_the_final_judge_as_an_advisory() -> Result {
     let f = Fixture::new()?;
     f.provider("sequential-pr")?;
     f.ok(&[
@@ -10726,15 +10648,14 @@ fn missing_counts_after_a_counted_checkpoint_request_validation_repair() -> Resu
     let steps = task["attempts"][0]["steps"].as_array().unwrap();
     let first_check = steps.iter().find(|step| step["role"] == "check").unwrap();
     assert!(first_check["counts"].is_null());
-    let validation = steps
-        .iter()
-        .find(|step| step["role"] == "validation" && step["state"] == "changes_requested")
-        .unwrap();
-    assert!(
-        validation["report"]
-            .as_str()
-            .unwrap()
-            .contains("reported no test counts")
+    // Missing counts are reported to the final judge, which accepted the work.
+    assert_eq!(task["status"], "succeeded", "{task}");
+    assert!(steps.iter().all(|step| step["state"] == "succeeded"));
+    let advisories = supervisor_advisories(&f)?;
+    assert_eq!(advisories.len(), 1, "{advisories:?}");
+    assert_eq!(
+        advisories[0],
+        "Supervisor check build reported no test counts; previous checkpoint recorded 5 passed, 0 failed, 0 ignored, so test coverage cannot be validated"
     );
     f.no_scratch()?;
     Ok(())
@@ -10943,7 +10864,7 @@ fn check_failure_is_real_and_remediation_stays_with_current() -> Result {
     assert_eq!(failed.status.code(), Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "failed");
-    // The same unchanged failure is bounded inside one attempt, with a judged repair.
+    // The failing check is bounded inside one attempt by the remediator's three turns.
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
     assert_eq!(task["attempts_used"], 1);
     assert!(
@@ -10954,25 +10875,24 @@ fn check_failure_is_real_and_remediation_stays_with_current() -> Result {
     );
     let db = f.db()?;
     let count = |sql: &str| db.connection().query_row(sql, [], |r| r.get::<_, i64>(0));
-    // Two direct repairs, then one independently planned repair.
+    // Three checks fail in a row before each remediator turn and after the last.
     assert_eq!(
         count("SELECT count(*) FROM attempt_steps WHERE attempt_id=1 AND role='execution'")?,
-        4
+        12
     );
-    // The same attempt records the repair plan and the final escalation.
     assert_eq!(
         count("SELECT count(*) FROM attempt_steps WHERE attempt_id=1 AND role='remediation'")?,
-        2
+        3
     );
     assert!(
         f.ok(&["show", "1"])?["attempts"][0]["outcome"]
             .as_str()
             .unwrap()
-            .starts_with("Automatic check repair made no progress")
+            .starts_with("Remediation did not finish the task after 3 remediator turns")
     );
     let worker_prompt = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
     assert!(
-        worker_prompt.contains("Repair plan from the failure judge"),
+        worker_prompt.contains("Supervisor checks failed, repair round 8/10"),
         "{worker_prompt}"
     );
     assert!(f.root.join("result.txt").exists());
@@ -10980,9 +10900,9 @@ fn check_failure_is_real_and_remediation_stays_with_current() -> Result {
     Ok(())
 }
 #[test]
-fn failure_judge_can_rewrite_the_task_without_spending_budget() -> Result {
+fn remediator_can_rewrite_the_task_without_spending_budget() -> Result {
     let f = Fixture::new()?;
-    f.fail_first_review()?;
+    f.fail_checks(3)?;
     f.add("Contradictory task")?;
     f.provider("judge-revise")?;
     let output = f.process().args(["run"]).output()?;
@@ -11010,28 +10930,27 @@ fn failure_judge_can_rewrite_the_task_without_spending_budget() -> Result {
             [],
             |r| r.get::<_, i64>(0)
         )?,
-        1
+        2
     );
     let (actor_kind, actor, reason): (String, String, String) = db.connection().query_row(
         "SELECT created_by_kind, created_by, change_reason FROM task_revisions WHERE task_id=1 AND revision=2",
         [],
         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
     )?;
-    assert_eq!((actor_kind.as_str(), actor.as_str()), ("ai", "judge"));
+    assert_eq!((actor_kind.as_str(), actor.as_str()), ("ai", "remediator"));
     assert_eq!(reason, "The goal contradicted the criteria");
     f.no_scratch()?;
     Ok(())
 }
 #[test]
-fn judge_evidence_stays_within_the_provider_input_limit() -> Result {
+fn remediator_evidence_stays_within_the_provider_input_limit() -> Result {
     let f = Fixture::new()?;
     f.provider("judge-noisy")?;
-    // Two critical reviews in one attempt: the second judge reads a 1.5 MB check transcript
-    // recorded after the first judge's decision.
-    f.fail_reviews(2)?;
+    // Two remediator turns in one attempt: the second reads a 1.5 MB check transcript
+    // recorded after the first one's decision.
     let counter = f.scratch.path().join("check-runs");
     let command = format!(
-        "test -f result.txt || exit 1; n=$(cat '{0}' 2>/dev/null || echo 0); n=$((n + 1)); echo $n > '{0}'; if [ $n = 2 ]; then head -c 1500000 /dev/zero | tr '\\0' x; echo; echo 'second check passes'; fi",
+        "test -f result.txt || exit 1; n=$(cat '{0}' 2>/dev/null || echo 0); n=$((n + 1)); echo $n > '{0}'; if [ $n = 5 ]; then head -c 1500000 /dev/zero | tr '\\0' x; echo; echo 'fifth check is noisy'; fi; [ $n -gt 6 ]",
         counter.display()
     );
     f.ok(&["check-set", "build", "--command", &command])?;
@@ -11039,7 +10958,8 @@ fn judge_evidence_stays_within_the_provider_input_limit() -> Result {
     f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["lifecycle"], "succeeded");
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
-    assert!(prompt.contains("You are the failure judge"));
+    assert!(prompt.contains("You are the remediator"));
+    assert!(prompt.contains("This is remediator turn 2 of 3 for this task."));
     let input = fs::read_to_string(f.scratch.path().join("input-remediation"))?;
     assert!(
         input.len() < 32 * 1024,
@@ -11055,11 +10975,11 @@ fn judge_evidence_stays_within_the_provider_input_limit() -> Result {
                 row["path"]
                     .as_str()
                     .and_then(|path| fs::read_to_string(path).ok())
-                    .is_some_and(|text| text.contains("second check passes"))
+                    .is_some_and(|text| text.contains("fifth check is noisy"))
             }),
         "complete noisy check remains accessible"
     );
-    assert!(prompt.contains("result.txt:1: boundary case is wrong"));
+    assert!(prompt.contains("Checks still fail after 3 attempts in a row"));
     let steps = f.packet_text("remediation", "steps.jsonl")?;
     assert!(
         steps
@@ -11072,12 +10992,10 @@ fn judge_evidence_stays_within_the_provider_input_limit() -> Result {
                     .and_then(|name| name.to_str())
                     .and_then(|name| f.packet_text("remediation", name).ok())
                     .is_some_and(|report| {
-                        report.contains(
-                            "Authorized repair plan:\nRerun the check after writing result.txt",
-                        )
+                        report.contains("Repair plan:\nRerun the check after writing result.txt")
                     })
             }),
-        "prior authorized plan remains in the complete step report"
+        "the first turn's plan remains in the complete step report"
     );
     assert!(
         f.packet_text("remediation", "steps.jsonl")?
@@ -11086,59 +11004,16 @@ fn judge_evidence_stays_within_the_provider_input_limit() -> Result {
     f.no_scratch()?;
     Ok(())
 }
-#[test]
-fn failure_judge_question_inside_the_ten_round_cycle_is_a_protocol_failure() -> Result {
-    let f = Fixture::new()?;
-    f.fail_first_review()?;
-    f.add("Ambiguous task")?;
-    f.provider("judge-ask")?;
-    let run = f.process().args(["--json", "run"]).output()?;
-    assert_eq!(run.status.code(), Some(4));
-    let error = String::from_utf8_lossy(&run.stderr);
-    assert!(
-        error.contains("owner questions wait for the final critical decision"),
-        "{error}"
-    );
-    let task = f.ok(&["show", "1"])?;
-    assert_eq!(task["state"], "failed");
-    let attempts = task["attempts"].as_array().unwrap();
-    assert_eq!(attempts.len(), 3);
-    for attempt in attempts {
-        assert_eq!(attempt["failure_category"], "protocol", "{attempt}");
-        assert_eq!(attempt["question"], Value::Null);
-    }
-    // A judge that asks instead of planning spends no coding budget and asks no one.
-    assert_eq!(task["attempts_used"], 0);
-    assert_eq!(
-        f.db()?
-            .connection()
-            .query_row("SELECT count(*) FROM questions", [], |r| r.get::<_, i64>(0))?,
-        0
-    );
-    // Recovering these protocol failures is still inside the ten-round cycle.
-    let judge = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
-    assert!(judge.contains("Do not ask the owner during these rounds"));
-    assert!(!judge.contains("Automatic check repair is exhausted"));
-    f.no_scratch()?;
-    Ok(())
-}
 /// The same owner action by mouse or by keyboard.
 fn press(t: &mut Terminal, mouse: bool, label: &str, keys: &str) -> Result {
     if mouse { t.click(label) } else { t.send(keys) }
 }
-/// The ten check-repair rounds were spent once: the failed attempt and its recovery both
-/// stand at round ten, neither reset nor extended, with only the expected agent turns.
-fn assert_exhausted_budget(f: &Fixture, executions: i64, judges: i64) -> Result {
+/// The question cost nothing: no failed attempt, one question, and only the expected turns.
+fn assert_remediator_turns(f: &Fixture, executions: i64, remediations: i64) -> Result {
     let db = f.db()?;
     let count = |sql: &str| db.connection().query_row(sql, [], |r| r.get::<_, i64>(0));
-    let rounds = "SELECT group_concat(repair_round) FROM (SELECT repair_round FROM attempt_progress ORDER BY attempt_id)";
-    let rounds: String = db.connection().query_row(rounds, [], |r| r.get(0))?;
-    assert_eq!(rounds, "10,10");
-    // No protocol error or repeated provider failure: the judge asked exactly once.
-    assert_eq!(
-        count("SELECT count(*) FROM attempts WHERE failure_category<>'check'")?,
-        0
-    );
+    assert_eq!(count("SELECT count(*) FROM attempts")?, 1);
+    assert_eq!(count("SELECT repair_round FROM attempt_progress")?, 2);
     assert_eq!(count("SELECT count(*) FROM questions")?, 1);
     assert_eq!(
         count("SELECT count(*) FROM attempt_steps WHERE role='execution'")?,
@@ -11146,68 +11021,58 @@ fn assert_exhausted_budget(f: &Fixture, executions: i64, judges: i64) -> Result 
     );
     assert_eq!(
         count("SELECT count(*) FROM attempt_steps WHERE role='remediation'")?,
-        judges
+        remediations
     );
     Ok(())
 }
 #[test]
-fn failure_judge_may_ask_the_owner_after_exhausted_check_repair() -> Result {
+fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
     const QUESTION: &str = "Keep or drop the legacy export?";
     for mouse in [false, true] {
         let f = Fixture::new()?;
         let _observer = hold_fixture_observer(&f)?;
         f.provider("judge-ask")?;
-        // Each worker changes source, so the ten-round budget (not the unchanged-failure
-        // circuit breaker) ends check repair. Only a worker given the answer passes the check.
+        // Only a worker given the answer passes the check.
         fs::write(f.scratch.path().join("change-source-each-turn"), "")?;
-        f.add("Exhaust check repair")?;
+        f.add("Checks keep failing")?;
         f.ok(&["check-set", "build", "--command", "test -f answered.txt"])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-        t.screen("current", |s| s.contains("Exhaust check repair"))?;
+        t.screen("current", |s| s.contains("Checks keep failing"))?;
         press(&mut t, mouse, "r Run queue", "r")?;
-        let waiting = t.screen("judge question", |s| {
+        let waiting = t.screen("remediator question", |s| {
             s.contains("Needs input · runner stopped") && s.contains("[r Answer]")
         })?;
-        crate::support::record("EXHAUSTED CHECK REPAIR QUESTION", mouse, &waiting);
+        crate::support::record("REMEDIATOR QUESTION", mouse, &waiting);
         assert!(waiting.contains(QUESTION), "{waiting}");
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["status"], "waiting");
         let attempts = task["attempts"].as_array().unwrap();
-        assert_eq!(attempts.len(), 2, "{task}");
-        assert_eq!(attempts[0]["failure_category"], "check");
-        let outcome = attempts[0]["outcome"].as_str().unwrap();
-        assert!(outcome.starts_with("Checks still fail after 10 repair rounds"));
-        assert_eq!(attempts[1]["question"], QUESTION);
-        let recovery = attempts[1]["id"].clone();
-        assert_exhausted_budget(&f, 11, 1)?;
-        // The judge read the failed attempt's own evidence, not the empty recovery attempt.
-        let judge = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
+        assert_eq!(attempts.len(), 1, "{task}");
+        assert_eq!(attempts[0]["question"], QUESTION);
+        assert_remediator_turns(&f, 3, 1)?;
+        let remediator = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
         for expected in [
-            "Attempt #1: failed",
-            "Checks still fail after 10 repair rounds",
-            "Automatic check repair is exhausted",
+            "Checks still fail after 3 attempts in a row",
+            "This is remediator turn 1 of 3 for this task.",
             "Permissions and sandbox limits are never questions",
-            "A missing local prerequisite uses the dependency wait and explicit recheck",
         ] {
-            assert!(judge.contains(expected), "{expected}: {judge}");
+            assert!(remediator.contains(expected), "{expected}: {remediator}");
         }
-        assert!(!judge.contains("Do not ask the owner during these rounds"));
         press(&mut t, mouse, "r Answer", "r")?;
         let form = t.screen("answer form", |s| {
             s.contains("Answer AI question") && s.contains(QUESTION)
         })?;
-        crate::support::record("ANSWER JUDGE QUESTION", mouse, &form);
+        crate::support::record("ANSWER REMEDIATOR QUESTION", mouse, &form);
         t.send("Human answer: keep it")?;
         t.screen("entered answer", |s| s.contains("Human answer: keep it"))?;
         press(&mut t, mouse, "Apply", "\r")?;
         let complete = t.screen("complete", |s| s.contains("Queue complete."))?;
-        crate::support::record("ANSWERED RECOVERY COMPLETE", mouse, &complete);
+        crate::support::record("ANSWERED REMEDIATION COMPLETE", mouse, &complete);
         let done = f.ok(&["show", "1"])?;
         assert_eq!(done["status"], "succeeded", "{done}");
-        assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
-        assert_eq!(done["attempts"][1]["id"], recovery);
-        // The answer resumed the same recovery: one judged repair turn, still round ten.
-        assert_exhausted_budget(&f, 12, 2)?;
+        // The answer resumed the same attempt: the remediator's second turn sent the task
+        // back to the worker, and a question is not one of its three decided turns.
+        assert_remediator_turns(&f, 4, 2)?;
         let answered = format!("{QUESTION}\nHuman answer: keep it");
         for prompt in ["prompt-judge", "prompt-repair-worker"] {
             let text = fs::read_to_string(f.scratch.path().join(prompt))?;
@@ -11312,7 +11177,7 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
         assert_eq!(after["lifecycle"], "succeeded");
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
-            "execution\nreview\nremediation\nexecution\nexecution\nreview\nvalidation\n"
+            "execution\nreview\nvalidation\nexecution\nexecution\nreview\nvalidation\n"
         );
         t.send("q")?;
         t.finish()?;
@@ -14311,7 +14176,7 @@ fn real_tui_current_run_mode_control_changes_saved_single_preference() -> Result
 #[test]
 fn automatic_prerequisite_preserves_work_and_original_repair_round() -> Result {
     let f = Fixture::new()?;
-    f.fail_first_review()?;
+    f.fail_checks(3)?;
     f.add("Original with useful unfinished work")?;
     f.ok(&["edit", "1", "--timeout-ms", "unlimited"])?;
     f.provider("judge-insert")?;
@@ -14332,11 +14197,11 @@ fn automatic_prerequisite_preserves_work_and_original_repair_round() -> Result {
         "Project Author <project@example.com>",
         "Project Author <project@example.com>",
     )?;
-    // The preserved implementation was committed before its review passed. Both the
-    // prerequisite's review (the second) and the resumed original's review must still cover
+    // The preserved implementation was committed before any review saw it. Both the
+    // prerequisite's review (the first) and the resumed original's review must still cover
     // it, from the first baseline.
     let baseline = f.git(&["rev-list", "--max-parents=0", "HEAD"])?;
-    for prompt in ["second-review-prompt", "prompt-review"] {
+    for prompt in ["first-review-prompt", "prompt-review"] {
         let prompt = fs::read_to_string(f.scratch.path().join(prompt))?;
         let scope = &prompt[prompt.find("Review scope").expect("review scope")..];
         assert!(
@@ -14352,7 +14217,7 @@ fn automatic_prerequisite_preserves_work_and_original_repair_round() -> Result {
     assert_eq!(fs::read_to_string(f.root.join("result.txt"))?, "verified\n");
     assert!(f.git(&["status", "--porcelain"])?.trim().is_empty());
     let db = f.db()?;
-    assert_eq!(db.connection().query_row("SELECT repair_round FROM attempt_progress p JOIN attempts a ON a.id=p.attempt_id WHERE a.task_id=1 ORDER BY a.id DESC LIMIT 1", [], |r| r.get::<_,i64>(0))?, 1);
+    assert_eq!(db.connection().query_row("SELECT repair_round FROM attempt_progress p JOIN attempts a ON a.id=p.attempt_id WHERE a.task_id=1 ORDER BY a.id DESC LIMIT 1", [], |r| r.get::<_,i64>(0))?, 2);
     let limit: Option<i64> = db.connection().query_row(
         "SELECT attempt_timeout_ms FROM task_revisions WHERE task_id=2",
         [],
@@ -14385,7 +14250,7 @@ fn exhausted_original_retries_with_restarted_limits_in_mouse_and_keyboard_tuis()
             mouse,
             &t.screen("failed current", |s| {
                 s.contains("EXECUTION STOPPED")
-                    && s.contains("Ten repair rounds left critical findings")
+                    && s.contains("the remediator's turns are used up")
                     && s.contains("Budget 1 of 1 used")
             })?,
         );
@@ -15272,10 +15137,10 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
 }
 
 #[test]
-fn zero_round_replan_rejudges_before_the_next_worker() -> Result {
+fn zero_round_replan_returns_to_the_remediator_before_the_next_worker() -> Result {
     let f = Fixture::new()?;
-    // The first attempt's three execution turns are malformed; the failure judge opening the
-    // repair attempt revises the task, and the one after that must be judged again.
+    // The first attempt's three execution turns are malformed; the remediator opening the
+    // repair attempt revises the task, and the one after that opens with the remediator again.
     f.provider("fail-first-attempt")?;
     let provider = f.scratch.path().join("bin/codex");
     let script = fs::read_to_string(&provider)?;
@@ -15294,9 +15159,9 @@ fn zero_round_replan_rejudges_before_the_next_worker() -> Result {
     let revised = steps
         .iter()
         .position(|(_, role, report)| {
-            role == "remediation" && report.contains("Task revised by the failure judge")
+            role == "remediation" && report.contains("Task revised by the remediator")
         })
-        .ok_or("no revision by the judge")?;
+        .ok_or("no revision by the remediator")?;
     let (_, role, report) = &steps[revised + 1];
     assert_eq!(role, "remediation", "{steps:?}");
     assert!(report.starts_with("Repair:"), "{steps:?}");
@@ -15489,7 +15354,7 @@ fn real_tui_preserves_large_output_and_full_review_evidence_through_queue() -> R
 }
 
 #[test]
-fn review_failure_is_judged_repaired_and_queue_continues_automatically() -> Result {
+fn review_failure_is_confirmed_repaired_and_queue_continues_automatically() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.provider("review-once")?;
@@ -15534,7 +15399,7 @@ fn review_failure_is_judged_repaired_and_queue_continues_automatically() -> Resu
         assert_eq!(f.ok(&["show", "2"])?["lifecycle"], "succeeded");
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
-            "execution\nreview\nremediation\nexecution\nreview\nvalidation\nexecution\nreview\nvalidation\n"
+            "execution\nreview\nvalidation\nexecution\nreview\nvalidation\nexecution\nreview\nvalidation\n"
         );
         f.no_scratch()?;
     }
@@ -15563,9 +15428,18 @@ fn review_converges_after_nine_repairs_with_a_single_attempt_budget() -> Result 
         )?,
         9
     );
+    // The final judge confirmed each blocker; the remediator was never needed.
     assert_eq!(
         db.connection().query_row(
             "SELECT count(*) FROM attempt_steps WHERE attempt_id=1 AND role='remediation'",
+            [],
+            |r| r.get::<_, i64>(0)
+        )?,
+        0
+    );
+    assert_eq!(
+        db.connection().query_row(
+            "SELECT count(*) FROM attempt_steps WHERE attempt_id=1 AND role='validation' AND state='changes_requested'",
             [],
             |r| r.get::<_, i64>(0)
         )?,
@@ -16611,91 +16485,317 @@ fn red_start_is_repaired_and_the_original_task_is_verified() -> Result {
 }
 
 #[test]
-fn terminal_check_failure_resumes_when_the_remediator_finds_a_repair() -> Result {
+fn remediator_fixes_the_work_itself_after_three_failed_checks() -> Result {
     let f = Fixture::new()?;
-    fs::write(f.scratch.path().join("repair-delivery-fixture"), "")?;
+    // Only the remediator's own content passes the check.
+    fs::write(f.scratch.path().join("remediator-fixes"), "remediated\n")?;
     f.ok(&[
         "check-set",
         "build",
         "--command",
-        "test -f release-manifest || { echo missing-manifest; exit 1; }",
+        "grep -q remediated result.txt || { echo 'not remediated'; exit 1; }",
     ])?;
-    f.add("Recover a missing release manifest after ordinary repairs fail")?;
+    f.add("Checks the worker cannot make pass")?;
     f.ok(&["run", "--one"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
     assert!(
-        task.to_string()
-            .contains("Automatic check repair made no progress")
+        task["attempts"][0]["outcome"]
+            .as_str()
+            .unwrap()
+            .contains("Fixed by the remediator: Wrote the verified result"),
+        "{task}"
     );
-    assert_eq!(f.git(&["show", "HEAD:release-manifest"])?, "ready\n");
+    // The supervisor checked the fix and nobody reviewed it again.
+    assert_eq!(
+        invocations(&f)?,
+        "execution\nexecution\nexecution\nremediation\n"
+    );
+    let db = f.db()?;
+    let phases: Vec<String> = db
+        .connection()
+        .prepare("SELECT message FROM events WHERE kind='workflow.progress' ORDER BY id")?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    let from = phases
+        .iter()
+        .position(|p| p.starts_with("Workflow · Remediate · repair round 2/10"))
+        .ok_or_else(|| format!("{phases:#?}"))?;
+    assert!(
+        phases[from..]
+            .iter()
+            .any(|p| p.starts_with("Workflow · Check the remediator's fix · repair round 2/10")),
+        "{phases:#?}"
+    );
+    assert_eq!(
+        db.connection().query_row(
+            "SELECT group_concat(role || ':' || state) FROM (SELECT role,state FROM attempt_steps ORDER BY id DESC LIMIT 2)",
+            [],
+            |r| r.get::<_, String>(0)
+        )?,
+        "check:succeeded,remediation:succeeded"
+    );
+    assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "remediated\n");
+    f.no_scratch()?;
     Ok(())
 }
 
 #[test]
-fn observer_repairs_stalled_checks_only_with_a_new_plan_and_remaining_round() -> Result {
-    for repeated in [false, true] {
-        let f = Fixture::new()?;
-        f.provider("observer-second-look")?;
-        if repeated {
-            fs::write(f.scratch.path().join("observer-repeat-plan"), "")?;
-        }
-        f.ok(&[
-            "check-set",
-            "build",
-            "--command",
-            "test -f observer-repaired || { echo 'Missing required marker'; exit 1; }",
-        ])?;
-        f.add("Recover unchanged failing checks with a new plan")?;
-        f.ok(&["run", "--queue", "--background"])?;
-        let db = f.db()?;
-        let assessment: String = support::eventually("second opinion after checks stop", || {
-            Ok(db
-                .connection()
-                .query_row(
-                    "SELECT message FROM events WHERE kind IN ('observer.assessed','observer.repair_approved')",
-                    [],
-                    |row| row.get(0),
+fn final_judge_overrules_a_reviewers_finding_without_a_fix_round() -> Result {
+    let f = Fixture::new()?;
+    f.fail_first_review()?;
+    fs::write(f.scratch.path().join("final-judge-dismisses"), "")?;
+    f.add("Reviewer nitpick")?;
+    f.add("Queued behind it")?;
+    f.ok(&["run", "--one"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    // The reviewer advised a change; the final judge decided it does not block.
+    assert_eq!(invocations(&f)?, "execution\nreview\nvalidation\n");
+    assert_eq!(repair_rounds(&f)?, 0);
+    assert!(!f.scratch.path().join("prompt-repair-worker").exists());
+    assert!(!f.scratch.path().join("prompt-judge").exists());
+    let states: Vec<_> = task["attempts"][0]["steps"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|s| (s["role"].as_str().unwrap(), s["state"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        states,
+        [
+            ("execution", "succeeded"),
+            ("check", "succeeded"),
+            ("review", "changes_requested"),
+            ("validation", "succeeded"),
+        ]
+    );
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-final-judge"))?;
+    for expected in [
+        "Reviewers' findings (advice; the final judge decides which block):",
+        "result.txt:1: boundary case is wrong",
+        "This is repair round 0 of 10.",
+        "Queued tasks (never defer what one of these already covers):\n#2 Queued behind it",
+    ] {
+        assert!(prompt.contains(expected), "{expected}: {prompt}");
+    }
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_queue() -> Result {
+    const TITLE: &str = "Legacy export ignores the boundary case";
+    let f = Fixture::new()?;
+    // The reviewers of both tasks raise the same finding, and the final judge defers both.
+    f.fail_reviews(2)?;
+    fs::write(f.scratch.path().join("final-judge-defers"), "")?;
+    f.add("First task")?;
+    f.add("Second task")?;
+    f.ok(&["run", "--one"])?;
+    let first = f.ok(&["show", "1"])?;
+    assert_eq!(first["status"], "succeeded", "{first}");
+    assert_eq!(invocations(&f)?, "execution\nreview\nvalidation\n");
+    assert_eq!(repair_rounds(&f)?, 0);
+    assert!(
+        first
+            .to_string()
+            .contains("Out-of-scope finding deferred: filed as draft #3 at the end of the queue"),
+        "{first}"
+    );
+    assert_eq!(first["follow_ups"][0]["id"], 3);
+    let queued = |f: &Fixture| -> Result<Vec<(i64, String)>> {
+        Ok(f.ok(&["list"])?["tasks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|row| {
+                (
+                    row["id"].as_i64().unwrap(),
+                    row["status"].as_str().unwrap().to_owned(),
                 )
-                .optional()?)
+            })
+            .collect())
+    };
+    // The draft waits for the owner behind everything already queued.
+    assert_eq!(queued(&f)?, [(2, "ready".into()), (3, "new".into())]);
+    let draft = f.ok(&["show", "3"])?;
+    assert_eq!(draft["lifecycle"], "new");
+    assert_eq!(draft["definition"]["title"], TITLE);
+    assert!(
+        draft["definition"]["goal"].as_str().unwrap().contains(
+            "Deferred by the final judge while validating task #1 (First task): out of scope there."
+        ),
+        "{draft}"
+    );
+    assert_eq!(draft["origin_task_id"], 1);
+    assert_eq!(draft["origin_attempt_id"], first["attempts"][0]["id"]);
+    assert_eq!(draft["revisions"][0]["lifecycle"], "draft");
+    assert_eq!(
+        draft["revisions"][0]["actor"],
+        format!("ai: final judge, attempt #{}", first["attempts"][0]["id"])
+    );
+
+    // The second task's final judge sees the draft in the queue; deferring the same finding
+    // again files nothing.
+    f.ok(&["run", "--one"])?;
+    let second = f.ok(&["show", "2"])?;
+    assert_eq!(second["status"], "succeeded", "{second}");
+    assert!(
+        second
+            .to_string()
+            .contains("Out-of-scope finding deferred: already queued as #3"),
+        "{second}"
+    );
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-final-judge"))?;
+    assert!(
+        prompt.contains(&format!(
+            "Queued tasks (never defer what one of these already covers):\n#3 {TITLE} (draft)"
+        )),
+        "{prompt}"
+    );
+    assert_eq!(queued(&f)?, [(3, "new".into())]);
+    assert_eq!(
+        f.db()?
+            .connection()
+            .query_row("SELECT count(*) FROM tasks", [], |r| r.get::<_, i64>(0))?,
+        3
+    );
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn remediator_accepts_work_whose_blockers_outlast_ten_rounds() -> Result {
+    let f = Fixture::new()?;
+    f.provider("review-critical")?;
+    fs::write(f.scratch.path().join("remediator-accepts"), "")?;
+    f.add("Blockers that never clear")?;
+    f.ok(&["run", "--one"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    assert!(
+        task["attempts"][0]["outcome"]
+            .as_str()
+            .unwrap()
+            .starts_with(
+                "Accepted by the remediator: The goal is met; the remaining finding is out of scope"
+            ),
+        "{task}"
+    );
+    assert_eq!(repair_rounds(&f)?, 10);
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("remediator-turns"))?
+            .lines()
+            .count(),
+        1
+    );
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
+    for expected in [
+        "Blockers remain after 10 repair rounds",
+        "This is remediator turn 1 of 3 for this task.",
+    ] {
+        assert!(prompt.contains(expected), "{expected}: {prompt}");
+    }
+    assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
+    assert_eq!(f.git(&["status", "--porcelain"])?, "");
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn remediator_acceptance_while_a_check_fails_still_commits_the_work() -> Result {
+    let f = Fixture::new()?;
+    fs::write(f.scratch.path().join("remediator-accepts"), "")?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        "echo 'external service unavailable'; exit 1",
+    ])?;
+    f.add("Accept despite an unrelated red check")?;
+    f.ok(&["run", "--one"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    assert_eq!(
+        invocations(&f)?,
+        "execution\nexecution\nexecution\nremediation\n"
+    );
+    assert!(
+        task["attempts"][0]["outcome"]
+            .as_str()
+            .unwrap()
+            .starts_with("Accepted by the remediator:"),
+        "{task}"
+    );
+    assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
+    assert_eq!(f.git(&["status", "--porcelain"])?, "");
+    assert_eq!(
+        f.git(&["log", "-1", "--format=%s"])?.trim(),
+        "ktask: task #1, attempt #1"
+    );
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
+    for mouse in [false, true] {
+        let f = Fixture::new()?;
+        // Three failed checks call the remediator, which is held while Current is read. The
+        // repaired work is then reviewed, and the final judge defers the reviewer's finding.
+        f.fail_checks(3)?;
+        f.fail_first_review()?;
+        fs::write(f.scratch.path().join("final-judge-defers"), "")?;
+        fs::write(f.scratch.path().join("remediator-hold"), "")?;
+        f.add("Remediated task")?;
+        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
+        t.screen("ready", |s| s.contains("r Run queue"))?;
+        press(&mut t, mouse, "r Run queue", "r")?;
+        support::eventually("remediator started", || {
+            Ok(f.scratch
+                .path()
+                .join("remediator-started")
+                .exists()
+                .then_some(()))
         })?;
-        if repeated {
-            assert!(assessment.contains("remedy already tried"), "{assessment}");
-            let task = f.ok(&["show", "1"])?;
-            assert_eq!(task["status"], "failed");
-            assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
-            assert!(!f.root.join("observer-repair-started").exists());
-        } else {
-            f.state("succeeded")?;
-            assert!(
-                assessment.contains("approves an in-scope recovery"),
-                "{assessment}"
-            );
-            let task = f.ok(&["show", "1"])?;
-            assert_eq!(task["attempts"].as_array().unwrap().len(), 2);
-            assert_eq!(task["attempts"][0]["state"], "failed");
-            assert!(
-                task["attempts"][0]["outcome"]
-                    .as_str()
-                    .unwrap_or_default()
-                    .contains("Automatic check repair made no progress")
-            );
-            let rounds: Vec<i64> = db
-                .connection()
-                .prepare("SELECT repair_round FROM attempt_progress ORDER BY attempt_id")?
-                .query_map([], |row| row.get(0))?
-                .collect::<rusqlite::Result<_>>()?;
-            assert_eq!(rounds[1], rounds[0] + 1, "{rounds:?}");
-        }
-        f.supervisor_stopped()?;
+        let working = t.screen("remediator at work", |s| {
+            s.contains("Workflow · Remediate · repair round 2/10")
+                && s.contains("Step: Remediation")
+                && s.contains("Checks still fail after 3 attempts in a row")
+        })?;
+        crate::support::record("REMEDIATOR AT WORK", mouse, &working);
+        fs::write(f.scratch.path().join("remediator-released"), "")?;
+        f.state("succeeded")?;
+        t.screen("task finished", |s| s.contains("History 1"))?;
+        press(&mut t, mouse, "2 Queue", "2")?;
+        let queue = t.screen("deferred draft in Queue", |s| {
+            s.contains("Queue · 1 shown / 1 total")
+                && s.contains("#2   Needs approval")
+                && s.contains("Deferred by the final judge while")
+        })?;
+        crate::support::record("DEFERRED DRAFT IN QUEUE", mouse, &queue);
+        let draft = f.ok(&["show", "2"])?;
+        assert_eq!(draft["lifecycle"], "new");
+        assert_eq!(draft["origin_task_id"], 1);
+        assert_eq!(
+            invocations(&f)?,
+            "execution\nexecution\nexecution\nremediation\nexecution\nreview\nvalidation\n"
+        );
+        t.send("q")?;
+        t.finish()?;
         f.no_scratch()?;
     }
     Ok(())
 }
 
+/// Three failed checks, then the remediator sends the task back: its three turns end the same way.
+const EXHAUSTED_REMEDIATION: &str = "execution\nexecution\nexecution\nremediation\nexecution\nexecution\nexecution\nremediation\nexecution\nexecution\nexecution\nremediation\nexecution\nexecution\nexecution\n";
+
 #[test]
-fn unchanged_check_failure_gets_one_judged_repair_then_stops() -> Result {
+fn checks_that_never_pass_stop_the_task_after_three_remediator_turns() -> Result {
     let f = Fixture::new()?;
     f.ok(&[
         "check-set",
@@ -16705,23 +16805,30 @@ fn unchanged_check_failure_gets_one_judged_repair_then_stops() -> Result {
     ])?;
     f.add("Diagnose a persistent external failure")?;
     f.add("Later work must wait")?;
-    assert_eq!(
-        f.process().args(["run", "--one"]).output()?.status.code(),
-        Some(4)
+    let run = f.process().args(["run", "--one"]).output()?;
+    assert_eq!(run.status.code(), Some(4));
+    let error = String::from_utf8_lossy(&run.stderr);
+    assert!(
+        error.contains("Remediation did not finish the task after 3 remediator turns")
+            && error.contains("what to accept or change is your decision"),
+        "{error}"
     );
     f.state("failed")?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(task["attempts"][0]["failure_category"], "check");
     assert!(
         task["attempts"][0]["outcome"]
             .as_str()
             .unwrap()
-            .starts_with("Automatic check repair made no progress")
+            .starts_with("Remediation did not finish the task after 3 remediator turns")
     );
-    let invocations = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
+    assert_eq!(invocations(&f)?, EXHAUSTED_REMEDIATION);
     assert_eq!(
-        invocations,
-        "execution\nexecution\nexecution\nremediation\nexecution\nremediation\n"
+        fs::read_to_string(f.scratch.path().join("remediator-turns"))?
+            .lines()
+            .count(),
+        3
     );
     assert_eq!(f.ok(&["show", "2"])?["status"], "ready");
     assert_eq!(f.git(&["log", "-1", "--format=%s"])?.trim(), "baseline");
@@ -16755,7 +16862,7 @@ fn transient_check_failure_recovers_after_remediation_without_source_changes() -
 }
 
 #[test]
-fn unchanged_failure_budget_survives_pause_during_post_judge_check() -> Result {
+fn remediator_budget_survives_pause_during_a_check() -> Result {
     let f = Fixture::new()?;
     f.ok(&[
         "check-set",
@@ -16765,17 +16872,17 @@ fn unchanged_failure_budget_survives_pause_during_post_judge_check() -> Result {
         n=0; [ ! -f "$HOME/check-count" ] || n=$(cat "$HOME/check-count")
         n=$((n+1)); echo "$n" > "$HOME/check-count"
         if [ "$n" -ge 4 ] && [ ! -f "$HOME/check-release" ]; then
-            touch "$HOME/post-judge-check"; sleep 60
+            touch "$HOME/post-remediation-check"; sleep 60
         fi
         echo 'external service unavailable'; exit 1
     "#,
     ])?;
     f.add("Keep the recovery budget across pause")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
-    support::eventually("post-judge check", || {
+    support::eventually("check after the remediator's first turn", || {
         Ok(f.scratch
             .path()
-            .join("post-judge-check")
+            .join("post-remediation-check")
             .exists()
             .then_some(()))
     })?;
@@ -16790,36 +16897,9 @@ fn unchanged_failure_budget_survives_pause_during_post_judge_check() -> Result {
         task["attempts"][0]["outcome"]
             .as_str()
             .unwrap()
-            .starts_with("Automatic check repair made no progress")
+            .starts_with("Remediation did not finish the task after 3 remediator turns")
     );
-    assert_eq!(
-        fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
-        "execution\nexecution\nexecution\nremediation\nexecution\nremediation\n"
-    );
-    f.no_scratch()?;
-    Ok(())
-}
-
-#[test]
-fn changing_check_diagnostics_allow_environment_repair_to_continue() -> Result {
-    let f = Fixture::new()?;
-    f.ok(&[
-        "check-set",
-        "build",
-        "--command",
-        r#"
-        n=0; [ ! -f "$HOME/check-count" ] || n=$(cat "$HOME/check-count")
-        n=$((n+1)); echo "$n" > "$HOME/check-count"
-        if [ "$n" -lt 6 ]; then echo "missing dependency $n"; exit 1; fi
-    "#,
-    ])?;
-    f.add("Resolve successive dependencies without source changes")?;
-    f.ok(&["run"])?;
-    f.state("succeeded")?;
-    assert!(
-        !f.scratch.path().join("prompt-judge").exists(),
-        "changing evidence is progress"
-    );
+    assert_eq!(invocations(&f)?, EXHAUSTED_REMEDIATION);
     f.no_scratch()?;
     Ok(())
 }
@@ -16934,7 +17014,7 @@ fn a_workers_own_doubts_go_to_the_checks_not_a_judge() -> Result {
     f.ok(&["run", "--one"])?;
     f.state("succeeded")?;
     // The worker left its criterion to the supervisor: the checks and independent judges
-    // decide, so no failure judge or repair worker runs.
+    // decide, so no remediator or repair worker runs.
     assert!(!f.scratch.path().join("prompt-judge").exists());
     assert!(!f.scratch.path().join("prompt-repair-worker").exists());
     let db = f.db()?;

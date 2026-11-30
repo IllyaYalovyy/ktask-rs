@@ -71,20 +71,20 @@ Runs happen in a background supervisor; quitting this screen does not…
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Task #1 stopped (review): Criti…
+ Session: Queue · waiting · Next #2 · Task #1 stopped (review): Remed…
  #1 Normal review and fix cycle
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Critical findings remain after 10 repair rounds. Work and   ┃
-┃evidence are preserved; no additional repair worker will start      ┃
-┃automatically. Inspect the findings, change the task or its models  ┃
-┃if needed, then retry.                                              ┃
+┃Reason: Remediation did not finish the task after 3 remediator      ┃
+┃turns. Work and evidence are retained.                              ┃
+┃Not resolved automatically: The worker's rounds and the remediator's┃
+┃turns are used up; what to accept or change is your decision.       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Failed · AI                 ││Goal: Create result.txt containing ve…│
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 ╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
-│• Critical findings remain  ││Outcome: Critical findings remain     │
+│• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 [Copy] [r Retry] [p Pause] [s Stop] [T Restart] [D Mark done]
 [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log]
@@ -187,27 +187,27 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Task #1 stopped (review): Critical findings remain after 10 repair rounds. Work a…
+ Session: Queue · waiting · Next #2 · Task #1 stopped (review): Remediation did not finish the task after 3 remediator …
  #1 Normal review and fix cycle
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Critical findings remain after 10 repair rounds. Work and evidence are preserved; no additional repair worker ┃
-┃will start automatically. Inspect the findings, change the task or its models if needed, then retry.                  ┃
-┃Not resolved automatically: Ten repair rounds left critical findings; what to accept or change is your decision.      ┃
-┃Next: Read the findings, then change the task or c Models and r Retry, or D Mark done                                 ┃
+┃Reason: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.                 ┃
+┃Not resolved automatically: The worker's rounds and the remediator's turns are used up; what to accept or change is   ┃
+┃your decision.                                                                                                        ┃
+┃Next: Read the latest findings, then e Edit the task or c Models and r Retry, or D Mark done                          ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Tokens 240 new · 160 cached · 40 out        │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
-│Active <t>                                  ││Outcome: Critical findings remain after 10 repair rounds. Work and      │
-╰────────────────────────────────────────────╯│evidence are preserved; no additional repair worker will start          │
-╭ Activity · #1 · l: all ────────────────────╮│automatically. Inspect the findings, change the task or its models if   │
-│• Critical findings remain after 10 repair  ││needed, then retry.                                                     │
-│  rounds. Work and evidence are preserved;… ││                                                                        │
-│• Workflow · Critical findings need a       ││Worker claim (unverified):                                              │
-│  decision · repair round 10/10             ││Verified result                                                         │
+│Model codex/validation / none               │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
+│Active <t>                                  ││Outcome: Remediation did not finish the task after 3 remediator turns.  │
+╰────────────────────────────────────────────╯│Work and evidence are retained.                                         │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• Remediation did not finish the task after ││Worker claim (unverified):                                              │
+│  3 remediator turns. Work and evidence are…││Verified result                                                         │
+│• Workflow · Remediate · repair round 10/10 ││                                                                        │
+│  Why: Blockers remain after 10 repair…     ││Review · fixes requested · codex/review verdict: Review findings to     │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
 [Copy] [r Retry] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]

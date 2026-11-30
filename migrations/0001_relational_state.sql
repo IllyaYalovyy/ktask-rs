@@ -494,7 +494,7 @@ CREATE UNIQUE INDEX ux_running_attempt_project ON attempts(project_id) WHERE sta
 CREATE TABLE attempt_progress (
     attempt_id INTEGER PRIMARY KEY REFERENCES attempts(id),
     repair_round INTEGER NOT NULL DEFAULT 0 CHECK (repair_round BETWEEN 0 AND 10),
-    phase TEXT NOT NULL CHECK (phase IN ('baseline','implement','judge','replanned','fix','integrate','check','review','validate','decide','final_judge','complete')),
+    phase TEXT NOT NULL CHECK (phase IN ('baseline','implement','judge','replanned','fix','integrate','check','review','validate','verify_fix','decide','final_judge','complete')),
     context TEXT NOT NULL DEFAULT '',
     evidence TEXT NOT NULL DEFAULT '',
     verified_tree TEXT NOT NULL DEFAULT '',

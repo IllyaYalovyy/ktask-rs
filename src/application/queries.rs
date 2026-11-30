@@ -768,7 +768,7 @@ impl Service {
         }
         Ok(evidence)
     }
-    /// A failure judge uses the structured review bundle, never raw output tails.
+    /// The remediator uses the structured review bundle, never raw output tails.
     pub fn attempt_evidence(
         &self,
         attempt: i64,

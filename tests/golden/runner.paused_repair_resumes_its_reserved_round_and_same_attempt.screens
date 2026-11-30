@@ -9,20 +9,20 @@
 │Running · AI                                ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Step: Repair                                │╰────────────────────────────────────────────────────╯
-│Why: The check failed on a missing file     │╭ Log · following · attempt 1 · o: report ───────────╮
-│Model codex/execution / none                ││Check build: test -f result.txt (timeout 3600000 ms)│
-│Active <t>                                  ││review: codex/review · new session                  │
-│Tokens 180 new · 120 cached · 30 out        ││Review verdict · changes requested: result.txt:1:   │
-│210 new tokens + 1 call(s) unreported       ││boundary case is wrong                              │
-│Budget 0 of 3 used                          ││Review criterion verdict #1 · needs work: Boundary  │
-│Execution   ✓ succeeded                     ││case fails                                          │
-╰────────────────────────────────────────────╯│Changes requested · planning fix round 1/10 ·       │
-╭ Activity · #1 · l: all ────────────────────╮│result.txt:1: boundary case is wrong                │
-│• Workflow · Fix · repair round 1/10        ││Fix planning: codex/remediation · read-only         │
-│  Why: The check failed on a missing file   ││{"judgment":{"action":"repair","plan":"Rerun the    │
-│• Workflow · Plan fixes · repair round 1/10 ││check after writing result.txt","reason":"The check │
-│  Why: result.txt:1: boundary case is wrong ││failed on a missing file"}}                         │
-│• Workflow · Review · repair round 0/10     ││repair: codex/execution · resume session            │
+│Why: Confirmed the reviewers blocker        │╭ Log · following · attempt 1 · o: report ───────────╮
+│Model codex/execution / none                ││review: codex/review · new session                  │
+│Active <t>                                  ││Review verdict · changes requested: result.txt:1:   │
+│Tokens 180 new · 120 cached · 30 out        ││boundary case is wrong                              │
+│210 new tokens + 1 call(s) unreported       ││Review criterion verdict #1 · needs work: Boundary  │
+│Budget 0 of 3 used                          ││case fails                                          │
+│Execution   ✓ succeeded                     ││validation: codex/validation · new session          │
+╰────────────────────────────────────────────╯│Validation verdict · changes requested: Confirmed   │
+╭ Activity · #1 · l: all ────────────────────╮│the reviewers blocker                               │
+│• Workflow · Fix · repair round 1/10        ││Validation criterion verdict #1 · needs work: The   │
+│  Why: Confirmed the reviewers blocker      ││reviewers finding is real and in scope              │
+│• Workflow · Validate · repair round 0/10   ││Changes requested · worker fixing, round 1/10 ·     │
+│• Workflow · Review · repair round 0/10     ││Confirmed the reviewers blocker                     │
+│• Workflow · Check · repair round 0/10      ││repair: codex/execution · resume session            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
 [Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details]
 [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
@@ -41,19 +41,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────╯
 │Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────╮
-│Tokens 180 new · 120 cached · 30 out        ││Check build: test -f result.txt (timeout 3600000 ms)│
-│210 new tokens + 1 call(s) unreported       ││review: codex/review · new session                  │
-│Budget 0 of 3 used                          ││Review verdict · changes requested: result.txt:1:   │
-│Can run · u Readiness                       ││boundary case is wrong                              │
-│Execution   ✓ succeeded                     ││Review criterion verdict #1 · needs work: Boundary  │
-│Checks      ✓ succeeded                     ││case fails                                          │
-╰────────────────────────────────────────────╯│Changes requested · planning fix round 1/10 ·       │
-╭ Activity · #1 · l: all ────────────────────╮│result.txt:1: boundary case is wrong                │
-│• Supervisor yielded this attempt for resume││Fix planning: codex/remediation · read-only         │
-│• Paused; useful work and session retained  ││{"judgment":{"action":"repair","plan":"Rerun the    │
-│• Pause requested; stopping worker          ││check after writing result.txt","reason":"The check │
-│• Workflow · Fix · repair round 1/10        ││failed on a missing file"}}                         │
-│  Why: The check failed on a missing file   ││repair: codex/execution · resume session            │
+│Tokens 180 new · 120 cached · 30 out        ││review: codex/review · new session                  │
+│210 new tokens + 1 call(s) unreported       ││Review verdict · changes requested: result.txt:1:   │
+│Budget 0 of 3 used                          ││boundary case is wrong                              │
+│Can run · u Readiness                       ││Review criterion verdict #1 · needs work: Boundary  │
+│Execution   ✓ succeeded                     ││case fails                                          │
+│Checks      ✓ succeeded                     ││validation: codex/validation · new session          │
+╰────────────────────────────────────────────╯│Validation verdict · changes requested: Confirmed   │
+╭ Activity · #1 · l: all ────────────────────╮│the reviewers blocker                               │
+│• Supervisor yielded this attempt for resume││Validation criterion verdict #1 · needs work: The   │
+│• Paused; useful work and session retained  ││reviewers finding is real and in scope              │
+│• Pause requested; stopping worker          ││Changes requested · worker fixing, round 1/10 ·     │
+│• Workflow · Fix · repair round 1/10        ││Confirmed the reviewers blocker                     │
+│  Why: Confirmed the reviewers blocker      ││repair: codex/execution · resume session            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
 [Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
 [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]

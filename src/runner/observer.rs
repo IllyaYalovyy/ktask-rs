@@ -428,6 +428,7 @@ fn stop_was_delegated(
     }
     if matches!(category, Some("check_timeout" | "configuration"))
         || evidence.starts_with("Critical findings remain after")
+        || evidence.starts_with(crate::application::stop::REMEDIATION_EXHAUSTED)
         || evidence.starts_with("Automatic recovery exhausted")
     {
         return false;

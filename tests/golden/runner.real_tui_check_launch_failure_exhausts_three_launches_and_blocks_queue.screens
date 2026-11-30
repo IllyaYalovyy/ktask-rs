@@ -94,7 +94,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  storage: Permission denied (os error 13)  ││Remediation · failed · codex/remediation verdict: storage: Permission   │
 │• storage: Permission denied (os error 13)  ││denied (os error 13)                                                    │
 │  Supervisor diagnosis unavailable…         ││                                                                        │
-│• Workflow · Plan fixes · repair round 0/10 ││Remediation · failed · codex/remediation verdict: storage: Permission   │
+│• Workflow · Remediate · repair round 0/10  ││Remediation · failed · codex/remediation verdict: storage: Permission   │
 │• Current task attempt recorded             ││denied (os error 13)                                                    │
 │• storage: Permission denied (os error 13)  ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
@@ -129,7 +129,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  storage: Permission denied (os error 13)  ││Remediation · failed · codex/remediation verdict: storage: Permission   │
 │• storage: Permission denied (os error 13)  ││denied (os error 13)                                                    │
 │  Supervisor diagnosis unavailable…         ││                                                                        │
-│• Workflow · Plan fixes · repair round 0/10 ││Remediation · failed · codex/remediation verdict: storage: Permission   │
+│• Workflow · Remediate · repair round 0/10  ││Remediation · failed · codex/remediation verdict: storage: Permission   │
 │• Current task attempt recorded             ││denied (os error 13)                                                    │
 │• storage: Permission denied (os error 13)  ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯

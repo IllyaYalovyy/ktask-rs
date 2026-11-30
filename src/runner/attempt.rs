@@ -570,7 +570,7 @@ fn settle(
             fail(service, launch, run, category, &message, disposition)
         }
         Outcome::Passed(_)
-        | Outcome::NeedsFinalJudgment(_)
+        | Outcome::Remediated(_)
         | Outcome::FinalFailure(..)
         | Outcome::ObserverStop { .. }
         | Outcome::DeliveryPreparationFailure(_)
@@ -629,7 +629,7 @@ fn wait_out_limit(
     Ok(Then::Return("Paused during a provider limit wait".into()))
 }
 
-/// The failure judge changed the plan: the attempt ends and the plan is applied, at most
+/// The remediator changed the plan: the attempt ends and the plan is applied, at most
 /// ten times per task.
 fn replan(
     service: &mut Service,
@@ -648,8 +648,8 @@ fn replan(
     Ok(Then::Continue)
 }
 
-/// A failed attempt is repaired automatically: the next attempt opens with the read-only
-/// failure judge. Only a failure no repair can change stops execution.
+/// A failed attempt is repaired automatically: the next attempt opens with the remediator.
+/// Only a failure no repair can change stops execution.
 fn fail(
     service: &mut Service,
     launch: &Launch<'_>,
