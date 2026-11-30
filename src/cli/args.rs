@@ -539,7 +539,8 @@ pub enum Command {
         #[arg(long, conflicts_with_all = ["project", "project_name"])]
         all: bool,
     },
-    /// Pause every runner and close the TUIs in both ktask instances for an upgrade.
+    /// Pause every runner and close the TUIs and MCP servers in both ktask instances for an
+    /// upgrade.
     Shutdown,
     /// List every registered project of this instance, from any working directory.
     ///

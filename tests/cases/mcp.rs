@@ -688,6 +688,40 @@ fn a_pinned_server_refuses_every_other_project() -> Result {
     server.finish()
 }
 
+/// A client keeps its server running for as long as the client lives, so the server must end
+/// by itself when the instance shuts down: otherwise an upgrade can never replace ktask.
+#[test]
+fn shutdown_ends_a_server_whose_client_is_still_connected() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let nowhere = root.join("nowhere");
+    std::fs::create_dir(&nowhere)?;
+    let mut server = Session::start(host(root, &nowhere, &[]))?;
+    assert_eq!(server.ok("projects", json!({}))?["count"], 0);
+
+    let reply = json_result(process(DEV, root).args(["--json", "shutdown"]).output()?, 0)?;
+    assert_eq!(reply["data"]["closed"], 1, "{reply}");
+    // The client never closed its end: the server ended on the request alone.
+    assert!(server.child.wait()?.success());
+    let text = process(DEV, root).arg("shutdown").output()?;
+    assert_eq!(
+        String::from_utf8(text.stdout)?,
+        "Shutdown complete. Paused 0 runner(s).\n"
+    );
+    server.finish()?;
+
+    // A server started afterwards works, and says so in the reply that ends it.
+    let mut next = Session::start(host(root, &nowhere, &[]))?;
+    assert_eq!(next.ok("projects", json!({}))?["count"], 0);
+    let text = process(DEV, root).arg("shutdown").output()?;
+    assert_eq!(
+        String::from_utf8(text.stdout)?,
+        "Shutdown complete. Paused 0 runner(s). Closed 1 window(s) and MCP server(s).\n"
+    );
+    assert!(next.child.wait()?.success());
+    next.finish()
+}
+
 #[test]
 fn mcp_startup_creates_nothing_and_registers_nothing() -> Result {
     let scratch = support::sandbox()?;

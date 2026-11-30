@@ -1,3 +1,5 @@
+//! Every long-lived ktask process of an instance (a TUI window, an MCP server) registers a
+//! session here, so `shutdown` can ask it to end and wait until it has.
 use std::{
     fs::{self, File, TryLockError},
     io,
@@ -16,10 +18,12 @@ const REQUEST: &str = "close";
 // The installer cannot replace the executable while any process still runs from it.
 static PROCESS_LEASE: OnceLock<File> = OnceLock::new();
 
-pub(crate) struct TuiSession(Scratch);
+pub(crate) struct Session(Scratch);
 
-impl TuiSession {
+impl Session {
     pub(crate) fn register(paths: &Paths) -> io::Result<Self> {
+        // The directory keeps the name older versions register under, so a shutdown also
+        // reaches their windows during an upgrade.
         let root = paths.runtime.join("tui");
         fs::create_dir_all(&root)?;
         let gate = open_lock(&root.join(".shutdown.lock"))?;
@@ -27,7 +31,7 @@ impl TuiSession {
             Ok(()) => {}
             Err(TryLockError::WouldBlock) => {
                 return Err(io::Error::other(
-                    "Instance shutdown is in progress; reopen the TUI when it finishes",
+                    "Instance shutdown is in progress; start ktask again when it finishes",
                 ));
             }
             Err(TryLockError::Error(error)) => return Err(error),
@@ -35,7 +39,7 @@ impl TuiSession {
         let session = Scratch::new_in_background(&root)?;
         PROCESS_LEASE
             .set(session.child_lease()?)
-            .map_err(|_| io::Error::other("This process already registered a TUI session"))?;
+            .map_err(|_| io::Error::other("This process already registered a session"))?;
         Ok(Self(session))
     }
 
@@ -48,14 +52,14 @@ impl TuiSession {
     }
 }
 
-/// The instance gate serializes shutdowns and prevents new TUI registrations
-/// while shutdown is in progress. Existing windows own separate lifetime leases.
-pub(crate) struct TuiShutdown {
+/// The instance gate serializes shutdowns and prevents new registrations while shutdown is
+/// in progress. Existing sessions own separate lifetime leases.
+pub(crate) struct Shutdown {
     _gate: File,
     sessions: Vec<File>,
 }
 
-impl TuiShutdown {
+impl Shutdown {
     pub(crate) fn request(paths: &Paths) -> io::Result<Self> {
         let root = paths.runtime.join("tui");
         fs::create_dir_all(&root)?;
@@ -63,7 +67,7 @@ impl TuiShutdown {
         wait_for_lock(
             || gate.try_lock(),
             Instant::now() + crate::runner::control::PATIENCE,
-            "Timed out waiting for the TUI shutdown gate",
+            "Timed out waiting for the shutdown gate",
         )?;
         Scratch::reclaim(&root)?;
         let mut sessions = Vec::new();
@@ -85,13 +89,18 @@ impl TuiShutdown {
         })
     }
 
+    /// How many live sessions were asked to end.
+    pub(crate) fn sessions(&self) -> usize {
+        self.sessions.len()
+    }
+
     pub(crate) fn wait(&self) -> io::Result<()> {
         let deadline = Instant::now() + crate::runner::control::PATIENCE;
         for lease in &self.sessions {
             wait_for_lock(
                 || lease.try_lock_shared(),
                 deadline,
-                "Timed out waiting for a TUI to close",
+                "Timed out waiting for a ktask window or MCP server to close",
             )?;
         }
         Ok(())
@@ -125,7 +134,7 @@ fn request_close(path: &Path) -> io::Result<Option<File>> {
     };
     match fs::write(path.join(REQUEST), []) {
         Ok(()) => Ok(Some(lease)),
-        // The TUI can quit naturally while shutdown is taking its snapshot.
+        // The session can end naturally while shutdown is taking its snapshot.
         Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(Some(lease)),
         Err(error) => Err(error),
     }

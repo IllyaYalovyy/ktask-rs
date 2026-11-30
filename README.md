@@ -632,7 +632,8 @@ current or marking Human work done also continues the queue. A saved interventio
 and compatible session. Closing the TUI does not stop the supervisor (the background runner):
 press `p` on any screen, or run `ktask pause`; it returns once the runner has exited. Start it again with `r` or `ktask run`.
 From any directory, `ktask pause --all` pauses active runners in both `ktask` and `ktask-dev`.
-Before an upgrade, `ktask shutdown` also closes open TUIs.
+Before an upgrade, `ktask shutdown` also closes open TUIs and ends running MCP servers; an
+MCP client starts its server again when it reconnects.
 
 A failing check returns to the worker directly, and so does every blocker the final judge
 keeps. Each fix round shows a one-line **Why:** in

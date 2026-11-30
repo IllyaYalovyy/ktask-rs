@@ -183,7 +183,7 @@ pub(crate) fn launch_tui(
     demo: bool,
 ) -> io::Result<()> {
     let paths = instance.paths()?;
-    let session = instance::TuiSession::register(&paths)?;
+    let session = instance::Session::register(&paths)?;
     let app = if demo {
         app::App::demo(instance)
     } else {
@@ -209,7 +209,7 @@ pub(crate) fn launch_tui(
         .and(session_cleanup)
 }
 
-fn terminal_session(app: app::App, session: &instance::TuiSession) -> io::Result<()> {
+fn terminal_session(app: app::App, session: &instance::Session) -> io::Result<()> {
     let mut terminal = ratatui::try_init()?;
     let mut input_restore = RestoreInput {
         keyboard_pushed: false,
@@ -255,7 +255,7 @@ impl Drop for RestoreInput {
 fn run(
     terminal: &mut ratatui::DefaultTerminal,
     mut app: app::App,
-    session: &instance::TuiSession,
+    session: &instance::Session,
 ) -> io::Result<()> {
     let mut captured = false;
     loop {

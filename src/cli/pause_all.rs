@@ -1,7 +1,7 @@
 use super::{Failure, Result, output};
 use crate::{
     application::{Service, investigation::AgentKind},
-    instance::{Instance, Paths, TuiShutdown},
+    instance::{Instance, Paths, Shutdown},
     runner::{control, investigate, registration, workspace::Workspace},
     storage::Database,
 };
@@ -207,7 +207,7 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
         match instance.paths() {
             Ok(paths) => {
                 if shutdown {
-                    match TuiShutdown::request(&paths) {
+                    match Shutdown::request(&paths) {
                         Ok(handle) => terminals.push((instance, handle)),
                         Err(error) => errors.push(context(error.into(), instance, None)),
                     }
@@ -217,6 +217,7 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
             Err(error) => errors.push(context(error.into(), instance, None)),
         }
     }
+    let closed: usize = terminals.iter().map(|(_, handle)| handle.sessions()).sum();
     for (instance, handle) in &terminals {
         if let Err(error) = handle.wait() {
             errors.push(context(error.into(), *instance, None));
@@ -287,6 +288,9 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
         .count();
     let reports = investigations.len() - fixes;
     let mut ended = String::new();
+    if closed > 0 {
+        ended.push_str(&format!(" Closed {closed} window(s) and MCP server(s)."));
+    }
     if reports > 0 {
         ended.push_str(&format!(" Stopped {reports} agent report(s)."));
     }
@@ -300,6 +304,9 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
     };
     let action = if shutdown { "shutdown" } else { "paused" };
     let mut data = json!({"action":action,"count":count,"runners":runners});
+    if shutdown {
+        data["closed"] = json!(closed);
+    }
     if !investigations.is_empty() {
         data["investigations"] = json!(investigations);
     }

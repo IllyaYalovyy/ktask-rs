@@ -65,11 +65,17 @@ live=""
 for proc in /proc/[0-9]*; do
     exe=$(readlink "$proc/exe" 2> /dev/null) || continue
     case "$exe" in
-        "$target" | "$target (deleted)") live="$live ${proc#/proc/}" ;;
+        "$target" | "$target (deleted)")
+            # Name what each process is, so the owner sees what keeps ktask running.
+            what=$(tr '\0' ' ' < "$proc/cmdline" 2> /dev/null) || what=""
+            live="$live
+  pid ${proc#/proc/}: ${what% }"
+            ;;
     esac
 done
 if [ -n "$live" ]; then
-    fail "ktask is running from $target (pid$live). Run ktask shutdown before reinstalling. If the installed version predates shutdown, run cargo run --locked --manifest-path \"$repo/Cargo.toml\" --bin ktask -- shutdown and quit any older ktask windows with q."
+    fail "ktask is running from $target:$live
+Run ktask shutdown before reinstalling; it ends windows, runners and MCP servers. A version before 0.68.2 leaves its MCP servers running: close the client that started each one, or kill the pid. If the installed version predates shutdown, run cargo run --locked --manifest-path \"$repo/Cargo.toml\" --bin ktask -- shutdown and quit any older ktask windows with q."
 fi
 
 echo "Installing $repo -> $target"

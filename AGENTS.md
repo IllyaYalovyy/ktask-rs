@@ -9,8 +9,9 @@
   Run project checks on the clean starting commit first. A red start enters bounded
   automatic repair with the failing evidence and original task goal; it is not a hard stop.
 - The normal lifecycle is implement → check → review → final judge → fix within one attempt.
-  Use Sol for implementation and Astra for review, validation (the final judge) and remediation
-  in this project. Sol applies each fix in its resumed implementation session.
+  In this project Sol (Codex) implements, Claude Opus reviews, and Claude Fable is the final
+  judge (validation) and the remediator: the models that judge the work come from a different
+  provider than the one that wrote it. Sol applies each fix in its resumed implementation session.
   A failing check goes straight back to the worker with its failing tests and errors. After
   three failed checks in a row the remediator takes over.
 - Reviewers advise; the final judge (the validation turn) decides. It validates the criteria and
@@ -93,6 +94,12 @@
   drafts separately. Store execution state only on attempts; derive the displayed task status.
   Keep per-role model/optional effort and attempt/time limits on each revision. Rate-limit
   waits resume the same attempt; infrastructure failures do not consume the coding budget.
+- Agent network is on by default: for new projects, in the user defaults, and for every agent
+  that can change a project (worker, remediator, agent fix). Never ship an Off default and
+  never make the owner switch it on. Off stays an explicit per-project choice.
+- Every long-lived ktask process registers an instance session (`instance::Session`), and
+  `ktask shutdown` ends them all: TUIs, runners, agent work and MCP servers. After it, nothing
+  may still run from the installed executable.
 - The owner manages project dependencies. When a build or test lacks a prerequisite, ktask
   explains what is missing and why, gives the owner the install command or manual step when
   the evidence names one, pauses, and verifies on explicit recheck. Never install, provision,

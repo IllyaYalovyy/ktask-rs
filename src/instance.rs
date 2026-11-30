@@ -1,6 +1,6 @@
-mod tui_shutdown;
+mod shutdown;
 
-pub(crate) use tui_shutdown::{TuiSession, TuiShutdown};
+pub(crate) use shutdown::{Session, Shutdown};
 
 use std::{env, io, path::PathBuf};
 

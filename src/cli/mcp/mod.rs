@@ -1,8 +1,14 @@
 //! Local JSON-RPC stdio transport serving every project of the instance.
 mod tools;
 
+use crate::instance::Session;
 use serde_json::{Map, Value, json};
-use std::io::{self, BufRead, Read, Write};
+use std::{
+    io::{self, BufRead, Read, Write},
+    sync::{Arc, Mutex, PoisonError},
+    thread,
+    time::Duration,
+};
 pub(super) use tools::Host;
 use tools::Tool;
 
@@ -15,7 +21,32 @@ const METHOD_NOT_FOUND: i32 = -32601;
 const INVALID_PARAMS: i32 = -32602;
 const NOT_INITIALIZED: i32 = -32002;
 
+/// How often the server looks for a shutdown request while its client is silent.
+const SHUTDOWN_POLL: Duration = Duration::from_millis(100);
+
+/// Ends the process when `shutdown` asks, between requests: the lock is the one a request
+/// holds until its response is written, so no client sees half an answer.
+fn end_on_shutdown(session: &Arc<Mutex<Option<Session>>>) {
+    let session = Arc::clone(session);
+    thread::spawn(move || {
+        loop {
+            thread::sleep(SHUTDOWN_POLL);
+            let mut held = session.lock().unwrap_or_else(PoisonError::into_inner);
+            let Some(live) = held.as_ref() else { return };
+            // An unreadable request file is no request; the next poll asks again.
+            if live.close_requested().unwrap_or(false) {
+                let closed = held.take().map_or(Ok(()), Session::close);
+                std::process::exit(i32::from(closed.is_err()));
+            }
+        }
+    });
+}
+
 pub(super) fn serve(host: Host) -> io::Result<()> {
+    // The client keeps this process alive for as long as it runs, so without a session an
+    // upgrade could never replace the executable.
+    let session = Arc::new(Mutex::new(Some(Session::register(&host.paths)?)));
+    end_on_shutdown(&session);
     let mut input = io::stdin().lock();
     let mut output = io::stdout().lock();
     let mut server = Server {
@@ -30,6 +61,7 @@ pub(super) fn serve(host: Host) -> io::Result<()> {
         .read_until(b'\n', &mut frame)?
         != 0
     {
+        let _answering = session.lock().unwrap_or_else(PoisonError::into_inner);
         let response = if frame.len() as u64 > MAX_FRAME_BYTES {
             if frame.last() != Some(&b'\n') {
                 input.skip_until(b'\n')?;
@@ -51,7 +83,11 @@ pub(super) fn serve(host: Host) -> io::Result<()> {
         }
         frame.clear();
     }
-    Ok(())
+    let ended = session
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .take();
+    ended.map_or(Ok(()), Session::close)
 }
 
 struct RpcError(i32, String);
