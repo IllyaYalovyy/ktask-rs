@@ -101,7 +101,9 @@
   never make the owner switch it on. Off stays an explicit per-project choice.
 - Every long-lived ktask process registers an instance session (`instance::Session`), and
   `ktask shutdown` ends them all: TUIs, runners, agent work and MCP servers. After it, nothing
-  may still run from the installed executable.
+  may still run from the installed executable. Files that processes of one instance coordinate
+  through live under its state directory, never under a path that depends on the environment
+  of whoever started the process.
 - The owner manages project dependencies. When a build or test lacks a prerequisite, ktask
   explains what is missing and why, gives the owner the install command or manual step when
   the evidence names one, pauses, and verifies on explicit recheck. Never install, provision,

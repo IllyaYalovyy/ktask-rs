@@ -10,11 +10,11 @@
 │Storage: SQLite output an╭ Storage retention ─────────────────────────────────────────────────────────╮ce limits.               │
 │Preferences: saved per pr│Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
 │                         │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
-│Mouse: Enabled           │Allocated: 1896448 bytes in 15 files/directories · eligible files: 0 ·      │                         │
+│Mouse: Enabled           │Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │                         │
 │Run mode: Continue queue │reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │                         │
 │Planner approval: Automat│RESERVE                                                                     │                         │
 │Delivery: local via origi│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
-│Dependencies: manual exte│5                                                                           │ is missing. CLI require │
+│Dependencies: manual exte│8                                                                           │ is missing. CLI require │
 │declares prerequisites be│Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │                         │
 │                         │bytes referenced by reused checks · 0 bytes of open work                    │                         │
 │Defaults apply to new tas│Other links retain 0 allocated bytes after eligible paths are removed.      │                         │
@@ -50,11 +50,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
            ╭ Storage retention ─────────────────────────────────────────────────────────╮
 ╭ Config ──│Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │──────────╮
 │Project: p│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │          │
-│Storage: S│Allocated: 1896448 bytes in 15 files/directories · eligible files: 0 ·      │hes · R:  │
+│Storage: S│Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │hes · R:  │
 │resource l│reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │          │
 │Preference│RESERVE                                                                     │          │
 │          │SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
-│Mouse: Ena│5                                                                           │          │
+│Mouse: Ena│8                                                                           │          │
 │Run mode: │Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │          │
 │Planner ap│bytes referenced by reused checks · 0 bytes of open work                    │          │
 │Delivery: │Other links retain 0 allocated bytes after eligible paths are removed.      │          │

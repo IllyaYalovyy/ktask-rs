@@ -719,7 +719,24 @@ fn shutdown_ends_a_server_whose_client_is_still_connected() -> Result {
         "Shutdown complete. Paused 0 runner(s). Closed 1 window(s) and MCP server(s).\n"
     );
     assert!(next.child.wait()?.success());
-    next.finish()
+    next.finish()?;
+
+    // A client may start its server without XDG_RUNTIME_DIR, as a desktop application does.
+    // A shutdown from a shell that has the variable must still find and end that server.
+    let mut detached = host(root, &nowhere, &[]);
+    detached.env_remove("XDG_RUNTIME_DIR");
+    let mut server = Session::start(detached)?;
+    assert_eq!(server.ok("projects", json!({}))?["count"], 0);
+    let reply = json_result(process(DEV, root).args(["--json", "shutdown"]).output()?, 0)?;
+    assert_eq!(reply["data"]["closed"], 1, "{reply}");
+    assert!(server.child.wait()?.success());
+    server.finish()
+}
+
+/// The development instance's database under a test's root. A server registers its session
+/// in the state directory, so the directory alone is no sign of stored data.
+fn database(root: &Path) -> std::path::PathBuf {
+    root.join("state/ktask-dev/ktask.sqlite3")
 }
 
 #[test]
@@ -745,7 +762,7 @@ fn mcp_startup_creates_nothing_and_registers_nothing() -> Result {
     )?;
     assert!(message.contains("projects tool"), "{message}");
     server.finish()?;
-    assert!(!root.join("state").exists(), "mcp created storage");
+    assert!(!database(root).exists(), "mcp created storage");
 
     // A pin must name a registered project, a human actor is refused, and workers cannot serve.
     for output in [
@@ -763,7 +780,7 @@ fn mcp_startup_creates_nothing_and_registers_nothing() -> Result {
         assert!(!output.status.success(), "{:?}", output.status);
         assert!(output.stdout.is_empty(), "{:?}", output.stdout);
         assert!(!output.stderr.is_empty());
-        assert!(!root.join("state").exists(), "mcp created storage");
+        assert!(!database(root).exists(), "mcp created storage");
     }
     let worker = host(root, &nowhere, &[])
         .arg("mcp")

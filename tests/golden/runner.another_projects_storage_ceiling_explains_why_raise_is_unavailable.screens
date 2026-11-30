@@ -1,12 +1,12 @@
 @@ SHARED STORAGE CEILING · 120x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
+ ktask-dev  / project   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
  #1 Wait for another project's budget
  Capacity limit · u Readiness · r Run after reclaiming space
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Storage reserve wait: 2961408 of 1048576 bytes and 11 of 100000 files/directories projected at the pause.             ┃
+┃Storage reserve wait: 2961408 of 1048576 bytes and 17 of 100000 files/directories projected at the pause.             ┃
 ┃Another project's storage_max_bytes caps the shared budget at 1048576 bytes. Raise it there to at least 5922817 bytes.┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -42,14 +42,14 @@
 Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ SHARED STORAGE CEILING · 105x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
+ ktask-dev  / project   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
  #1 Wait for another project's budget
  Capacity limit · u Readiness · r Run after reclaiming space
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Storage reserve wait: 2961408 of 1048576 bytes and 11 of 100000 files/directories projected at the     ┃
+┃Storage reserve wait: 2961408 of 1048576 bytes and 17 of 100000 files/directories projected at the     ┃
 ┃pause.                                                                                                 ┃
 ┃Another project's storage_max_bytes caps the shared budget at 1048576 bytes. Raise it there to at least┃
 ┃5922817 bytes.                                                                                         ┃

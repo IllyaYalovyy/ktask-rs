@@ -2041,8 +2041,10 @@ fn another_projects_storage_ceiling_explains_why_raise_is_unavailable() -> Resul
         } else {
             terminal.send("r")?;
         }
+        // The header's project counts refresh on their own clock, after the dialog opens.
         let blocked = terminal.screen("storage ceiling explanation", |s| {
             s.contains("Another project's storage_max_bytes caps the shared budget")
+                && s.contains("Projects: 1 need you")
         })?;
         assert!(!blocked.contains("[+ Raise and resume]"), "{blocked}");
         crate::support::record("SHARED STORAGE CEILING", mouse, &blocked);

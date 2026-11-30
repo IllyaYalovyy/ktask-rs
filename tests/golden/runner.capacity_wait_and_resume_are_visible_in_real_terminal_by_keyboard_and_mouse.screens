@@ -58,7 +58,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                    ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
-│                    │Storage capacity reserve reached. 2961408 of 1048576 bytes and 11 of 100000 │                    │
+│                    │Storage capacity reserve reached. 2961408 of 1048576 bytes and 17 of 100000 │                    │
 │                    │files/directories projected at the pause.                                   │                    │
 │                    │                                                                            │                    │
 │                    │Raise storage_max_bytes from 1048576 bytes to 11845634 bytes                │                    │
@@ -172,7 +172,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
 │Budget 0 of ╭ Raise and resume ──────────────────────────────────────────────────────────╮─────────────╮
-│            │Storage capacity reserve reached. 2961408 of 1048576 bytes and 11 of 100000 │             │
+│            │Storage capacity reserve reached. 2961408 of 1048576 bytes and 17 of 100000 │             │
 │            │files/directories projected at the pause.                                   │             │
 │            │                                                                            │             │
 │            │Raise storage_max_bytes from 1048576 bytes to 11845634 bytes                │             │

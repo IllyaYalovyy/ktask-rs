@@ -3,7 +3,7 @@
 use std::{
     fs::{self, File, TryLockError},
     io,
-    path::Path,
+    path::{Path, PathBuf},
     sync::OnceLock,
     thread,
     time::{Duration, Instant},
@@ -18,13 +18,31 @@ const REQUEST: &str = "close";
 // The installer cannot replace the executable while any process still runs from it.
 static PROCESS_LEASE: OnceLock<File> = OnceLock::new();
 
+/// Where sessions register. It is under the state directory because every process of an
+/// instance shares that directory, whatever environment started it: a client such as an
+/// editor may start `ktask mcp` without `XDG_RUNTIME_DIR`, and a shutdown from a shell must
+/// still find it.
+fn registry(paths: &Paths) -> PathBuf {
+    paths.state.join("run").join("tui")
+}
+
+/// Every place a running session may have registered: the registry, and the runtime
+/// directory that versions before 0.70.2 used when `XDG_RUNTIME_DIR` was set, so a shutdown
+/// before an upgrade reaches them too.
+fn registries(paths: &Paths) -> Vec<PathBuf> {
+    let mut roots = vec![registry(paths)];
+    let earlier = paths.runtime.join("tui");
+    if !roots.contains(&earlier) {
+        roots.push(earlier);
+    }
+    roots
+}
+
 pub(crate) struct Session(Scratch);
 
 impl Session {
     pub(crate) fn register(paths: &Paths) -> io::Result<Self> {
-        // The directory keeps the name older versions register under, so a shutdown also
-        // reaches their windows during an upgrade.
-        let root = paths.runtime.join("tui");
+        let root = registry(paths);
         fs::create_dir_all(&root)?;
         let gate = open_lock(&root.join(".shutdown.lock"))?;
         match gate.try_lock_shared() {
@@ -55,36 +73,39 @@ impl Session {
 /// The instance gate serializes shutdowns and prevents new registrations while shutdown is
 /// in progress. Existing sessions own separate lifetime leases.
 pub(crate) struct Shutdown {
-    _gate: File,
+    _gates: Vec<File>,
     sessions: Vec<File>,
 }
 
 impl Shutdown {
     pub(crate) fn request(paths: &Paths) -> io::Result<Self> {
-        let root = paths.runtime.join("tui");
-        fs::create_dir_all(&root)?;
-        let gate = open_lock(&root.join(".shutdown.lock"))?;
-        wait_for_lock(
-            || gate.try_lock(),
-            Instant::now() + crate::runner::control::PATIENCE,
-            "Timed out waiting for the shutdown gate",
-        )?;
-        Scratch::reclaim(&root)?;
+        let mut gates = Vec::new();
         let mut sessions = Vec::new();
-        for entry in fs::read_dir(&root)? {
-            let entry = entry?;
-            if !entry.file_name().to_string_lossy().starts_with("run-") {
-                continue;
-            }
-            match entry.file_type() {
-                Ok(kind) if kind.is_dir() => sessions.extend(request_close(&entry.path())?),
-                Ok(_) => {}
-                Err(error) if error.kind() == io::ErrorKind::NotFound => {}
-                Err(error) => return Err(error),
+        for root in registries(paths) {
+            fs::create_dir_all(&root)?;
+            let gate = open_lock(&root.join(".shutdown.lock"))?;
+            wait_for_lock(
+                || gate.try_lock(),
+                Instant::now() + crate::runner::control::PATIENCE,
+                "Timed out waiting for the shutdown gate",
+            )?;
+            gates.push(gate);
+            Scratch::reclaim(&root)?;
+            for entry in fs::read_dir(&root)? {
+                let entry = entry?;
+                if !entry.file_name().to_string_lossy().starts_with("run-") {
+                    continue;
+                }
+                match entry.file_type() {
+                    Ok(kind) if kind.is_dir() => sessions.extend(request_close(&entry.path())?),
+                    Ok(_) => {}
+                    Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+                    Err(error) => return Err(error),
+                }
             }
         }
         Ok(Self {
-            _gate: gate,
+            _gates: gates,
             sessions,
         })
     }
