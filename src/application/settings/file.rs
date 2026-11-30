@@ -69,7 +69,9 @@ pub struct Shared {
     pub profiles: Vec<Profile>,
     pub categories: Vec<Category>,
     pub lenses: Vec<Lens>,
-    pub build_cache: BuildCache,
+    // Read older settings exports without restoring retired cache policy.
+    #[serde(rename = "build_cache", skip_serializing, deserialize_with = "ignore")]
+    pub(super) retired_build_cache: (),
 }
 
 /// Models by role.
@@ -216,19 +218,8 @@ pub struct UserValues {
     pub default_profile: Option<Option<String>>,
 }
 
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default, deny_unknown_fields)]
-pub struct BuildCache {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub max_bytes: Option<u64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub max_files: Option<u64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub keep_generations: Option<u64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub grace_secs: Option<u64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub min_free_bytes: Option<u64>,
+fn ignore<'de, D: Deserializer<'de>>(value: D) -> std::result::Result<(), D::Error> {
+    serde::de::IgnoredAny::deserialize(value).map(|_| ())
 }
 
 /// A field that is present, even as null, differs from one the file does not name.
@@ -321,7 +312,6 @@ impl Shared {
             all.add(format!("shared model {role}"), model, Effect::Later);
         }
         all.group("shared user default", &self.user_defaults, Effect::Later);
-        all.group("shared build cache", &self.build_cache, Effect::Later);
     }
 }
 

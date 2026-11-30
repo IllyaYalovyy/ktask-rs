@@ -180,7 +180,8 @@ pub fn relocate(db: &mut Database, paths: &Paths, id: i64, folder: &Path) -> Res
         )));
     }
     let moved = tx.execute(
-        "UPDATE projects SET root_path = ?1 WHERE id = ?2",
+        "UPDATE projects SET root_path = ?1, cache_maintenance_command = NULL,
+         cache_maintenance_version = cache_maintenance_version+1 WHERE id = ?2",
         rusqlite::params![bytes, id],
     )?;
     require(moved == 1, "That project is no longer registered")?;

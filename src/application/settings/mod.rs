@@ -7,7 +7,6 @@
 //! computer (installed prerequisites, credentials) are not part of the file.
 use super::{Service, configuration, preferences, register, require, retention};
 use crate::{
-    build_cache,
     instance::Paths,
     runner::{registration, setup, workspace},
     storage::{self, Database, Error, Result},
@@ -134,10 +133,9 @@ impl Service {
     pub fn export_settings(&self, paths: &Paths) -> Result<Export> {
         let root = self.project_root()?;
         let preferences = self.preferences(&paths.config)?;
-        let cache = build_cache::policy(paths)?;
         // One read transaction, so the file never mixes two states of the settings.
         let snapshot = self.db.connection().unchecked_transaction()?;
-        let current = collect::collect(&snapshot, self.project_id, &preferences, cache)?;
+        let current = collect::collect(&snapshot, self.project_id, &preferences)?;
         let mut settings = folder::to_placeholders(&current, &root)?;
         settings.source_folder = root.to_str().map(str::to_owned);
         Ok(Export {
@@ -225,8 +223,8 @@ impl Request<'_> {
         let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let target = Target::of(&tx, &root, self.name)?;
         let files = FileSettings::read(&tx, self.paths, target.id)?;
-        let next_files = files.with(&settings)?;
-        let current = collect::collect(&tx, target.id, &files.preferences, files.build_cache)?;
+        let next_files = files.with(&settings);
+        let current = collect::collect(&tx, target.id, &files.preferences)?;
         let changes = compare(&settings, &current);
         // Held until the import ends, so no runner starts in between.
         let (_runner, blocked) = admit(&tx, self.paths, &target, &changes, mode)?;
@@ -379,19 +377,17 @@ fn idle(
 /// The settings kept in files beside the database.
 struct FileSettings {
     preferences: preferences::Preferences,
-    build_cache: build_cache::Policy,
 }
 
 impl FileSettings {
     fn read(db: &Connection, paths: &Paths, project: i64) -> Result<Self> {
         Ok(Self {
             preferences: preferences::read(db, project, &paths.config)?,
-            build_cache: build_cache::policy(paths)?,
         })
     }
 
     /// These with what `settings` names in their place, checked like any change.
-    fn with(&self, settings: &SettingsFile) -> Result<Self> {
+    fn with(&self, settings: &SettingsFile) -> Self {
         let values = &settings.project.preferences;
         let mut preferences = self.preferences.clone();
         preferences.mouse = values.mouse.unwrap_or(preferences.mouse);
@@ -399,20 +395,7 @@ impl FileSettings {
         preferences.planner_approval = values
             .planner_approval
             .unwrap_or(preferences.planner_approval);
-        let values = &settings.shared.build_cache;
-        let mut build_cache = self.build_cache;
-        build_cache.max_bytes = values.max_bytes.unwrap_or(build_cache.max_bytes);
-        build_cache.max_files = values.max_files.unwrap_or(build_cache.max_files);
-        build_cache.keep_generations = values
-            .keep_generations
-            .unwrap_or(build_cache.keep_generations);
-        build_cache.grace_secs = values.grace_secs.unwrap_or(build_cache.grace_secs);
-        build_cache.min_free_bytes = values.min_free_bytes.unwrap_or(build_cache.min_free_bytes);
-        build_cache.validate()?;
-        Ok(Self {
-            preferences,
-            build_cache,
-        })
+        Self { preferences }
     }
 
     /// Saves what differs in `next`; the returned guard undoes it unless kept.
@@ -427,10 +410,6 @@ impl FileSettings {
                 &self.preferences,
                 &next.preferences,
             )?;
-        }
-        if next.build_cache != self.build_cache {
-            restore.remember(paths.config.join(build_cache::POLICY_FILE))?;
-            build_cache::set_policy(paths, self.build_cache, next.build_cache)?;
         }
         Ok(restore)
     }

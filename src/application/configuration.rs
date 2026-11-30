@@ -1,7 +1,17 @@
 //! Project configuration uses relational rows and compare-before-write transactions.
 use super::*;
+use crate::instance::Paths;
 use rusqlite::Connection;
 use serde::Serialize;
+use std::{os::unix::ffi::OsStringExt, path::PathBuf};
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CacheMaintenance {
+    pub project: String,
+    pub root: PathBuf,
+    pub command: Option<String>,
+    pub version: i64,
+}
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct DeliveryConfig {
@@ -398,6 +408,54 @@ impl Service {
             params![self.project_id, enabled],
         )?;
         Ok(())
+    }
+
+    pub fn cache_maintenance(&self) -> Result<CacheMaintenance> {
+        Ok(self.db.connection().query_row(
+            "SELECT name,root_path,cache_maintenance_command,cache_maintenance_version FROM projects WHERE id=?1",
+            [self.project_id],
+            |r| Ok(CacheMaintenance {
+                project: r.get(0)?,
+                root: std::ffi::OsString::from_vec(r.get(1)?).into(),
+                command: r.get(2)?,
+                version: r.get(3)?,
+            }),
+        )?)
+    }
+
+    /// A local opt-in cannot change while a runner holds this project's registration.
+    pub fn save_cache_maintenance(
+        &self,
+        paths: &Paths,
+        expected: &CacheMaintenance,
+        command: Option<&str>,
+    ) -> Result<CacheMaintenance> {
+        require(
+            matches!(self.actor.kind, ActorKind::Human),
+            "Only the project owner can change cache maintenance",
+        )?;
+        if let Some(command) = command {
+            require(
+                !command.trim().is_empty() && !command.chars().any(char::is_control),
+                "Enter a nonempty shell command on one line",
+            )?;
+        }
+        let _idle =
+            crate::runner::registration::claim(paths, self.project_id)?.ok_or_else(|| {
+                Error::Conflict(
+                    "Stop the project's runner before changing cache maintenance".into(),
+                )
+            })?;
+        let updated = self.db.connection().execute(
+            "UPDATE projects SET cache_maintenance_command=?2, cache_maintenance_version=cache_maintenance_version+1
+             WHERE id=?1 AND cache_maintenance_version=?3 AND root_path=?4",
+            params![self.project_id, command, expected.version, expected.root.as_os_str().as_encoded_bytes()],
+        )?;
+        require(
+            updated == 1,
+            "Cache maintenance changed elsewhere; read it again",
+        )?;
+        self.cache_maintenance()
     }
     pub(crate) fn discover_checks(
         &mut self,

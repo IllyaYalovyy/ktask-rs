@@ -29,6 +29,9 @@ CREATE TABLE projects (
     check_before_task INTEGER NOT NULL DEFAULT 1 CHECK (check_before_task IN (0, 1)),
     -- Writable agent turns may use the network (offline mode requires provider enforcement).
     agent_network INTEGER NOT NULL DEFAULT 1 CHECK (agent_network IN (0, 1)),
+    -- An explicit local opt-in for a project-owned shell command. NULL leaves caches alone.
+    cache_maintenance_command TEXT CHECK (length(trim(cache_maintenance_command)) > 0),
+    cache_maintenance_version INTEGER NOT NULL DEFAULT 0 CHECK (cache_maintenance_version >= 0),
     -- Run mode and planner approval the project started with. They apply until the project
     -- saves its own preferences file; later changes to the user defaults never reach it.
     initial_continuation TEXT NOT NULL DEFAULT 'queue' CHECK (initial_continuation IN ('single', 'queue')),

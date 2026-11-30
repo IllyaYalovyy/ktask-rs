@@ -1,8 +1,8 @@
 //! One attempt of the current task: begun on a verified workspace, driven through its
 //! workflow and Git delivery, and settled into what the queue does next.
 use super::{
-    Context, Outcome, Workspace, backoff, cycle, delivery, holds_own_work, judge, record_pause,
-    resource_limit, worker_io::producer_notice, workspace,
+    Context, Outcome, Workspace, backoff, cycle, delivery, holds_own_work, judge, maintenance,
+    record_pause, resource_limit, worker_io::producer_notice, workspace,
 };
 use crate::{
     application::{
@@ -47,6 +47,7 @@ pub(super) enum Then {
 pub(super) struct Begun {
     run: Run,
     opening: cycle::Opening,
+    maintain_cache: bool,
     /// The control cursor the attempt resumes from.
     cursor: i64,
     /// Whether the attempt's delivery settings could be pinned.
@@ -62,6 +63,9 @@ pub(super) fn begin(
 ) -> Result<Begun> {
     let base = workspace.head()?;
     require_own_work(service, workspace, task, opening, &base)?;
+    let maintain_cache = matches!(opening, cycle::Opening::Fresh { .. })
+        && task.attempts.is_empty()
+        && !service.inherits_delivery_handoff(task.id)?;
     let token = format!("{}:{}:{}", service.project_id, std::process::id(), now_ms());
     let cursor = if matches!(task.status.as_str(), "paused" | "waiting") {
         service.pause_cursor(task.attempts.last().expect("live attempt").id)?
@@ -90,6 +94,7 @@ pub(super) fn begin(
     Ok(Begun {
         run,
         opening,
+        maintain_cache,
         cursor,
         delivery,
     })
@@ -226,6 +231,7 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
     let Begun {
         run,
         opening,
+        maintain_cache,
         cursor,
         delivery,
     } = begun;
@@ -238,12 +244,20 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
         prior_ms: run.active_ms,
         earlier_task_ms: service.earlier_task_active_ms(&run)?,
     };
-    let result = match service.install_observer_plan(&run, |service| {
-        cycle::progress_or_opening(service, &run, &context, opening)
-    }) {
-        Ok(()) => super::recovery::run(service, &run, &mut context, opening, delivery),
-        Err(_) if context.interrupted(service, &run)? => Ok(Outcome::Paused),
-        Err(error) => Err(error),
+    // Launch receipts are already durable. Maintenance has the workspace to itself and
+    // a resumed attempt will skip it, including after a lost runner.
+    let maintenance_interrupted =
+        maintain_cache && delivery.is_ok() && maintenance::run(service, &run, &context);
+    let result = if maintenance_interrupted {
+        Ok(Outcome::Paused)
+    } else {
+        match service.install_observer_plan(&run, |service| {
+            cycle::progress_or_opening(service, &run, &context, opening)
+        }) {
+            Ok(()) => super::recovery::run(service, &run, &mut context, opening, delivery),
+            Err(_) if context.interrupted(service, &run)? => Ok(Outcome::Paused),
+            Err(error) => Err(error),
+        }
     };
     // A breach outside the workflow, such as no room for the opening notice, pauses too.
     if let Err(Error::Breach(breach)) = &result {

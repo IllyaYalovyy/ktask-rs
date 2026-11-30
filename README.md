@@ -177,9 +177,9 @@ example `ktask delivery --mode pr --remote origin --base main --if-version 0`.
 Configuration → Storage previews retained output and check transcript bytes, sets the age
 of completed work eligible for cleanup, and applies cleanup after review. History marks
 pruned content; live work and unresolved failures retain their evidence.
-Configuration → Build cache (`b`) shows the same inventory, edits the cache bounds, previews and
-runs cleanup, and adopts the project's `target` after confirmation; see
-[docs/RESOURCE_LIMITS.md](docs/RESOURCE_LIMITS.md#build-caches-and-diagnostic-trees).
+Configuration → Build cache (`b`) shows the registered folder and lets you enable a
+project-owned maintenance command. Maintenance starts off. See
+[Project build caches](docs/RESOURCE_LIMITS.md#project-build-caches).
 Mouse, run-one/continue-queue, and planner approval preferences persist per project and instance.
 Break down uses the configured planning model and previews ordinary subtasks before applying them.
 
@@ -422,10 +422,10 @@ What the settings file carries:
   limits, agent report and fix limits, agent network, baseline checks and
   preferences (mouse, run mode, planner approval).
 - **Shared by every project of the instance** (import marks these `shared`): user defaults and
-  user models, all profiles, user categories and lenses, and build cache limits. Importing
+  user models, all profiles, user categories and lenses. Importing
   them on a computer with other projects changes what those inherit; check the preview.
 - **Not carried:** tasks and their history, the project name (the new folder's name, or
-  `--project-name`), installed prerequisites, credentials and Git remotes.
+  `--project-name`), installed prerequisites, credentials, Git remotes and local cache maintenance opt-ins.
 
 It is one readable, versioned JSON file. Paths inside the project are written as
 `${KTASK_PROJECT_ROOT}` and resolved against the importing folder; the recorded source folder
@@ -912,12 +912,9 @@ cargo run --locked -- approve 1 --if-version 1
 - Storage: `storage` previews logical output and artifact bytes; `storage --apply` removes
   eligible content. `retention DAYS [--if-version N]` sets the age policy (default 30 days;
   0 allows immediate cleanup of closed work). Both commands support `--json`.
-- Build caches: `cache` inventories owned caches, unowned ones (listed, never cleaned),
-  provider session storage (reported separately, never cleaned), exclusions and capacity
-  pressure. `cache adopt [PATH]` is the explicit opt-in that takes ownership of a Cargo
-  `target`; `cache clean [--apply]` previews or retires obsolete generations;
-  `cache limits [--max-bytes N --max-files N --keep-generations N --grace-secs N
-  --min-free-bytes N --if-version N]` shows or sets the finite bounds. All support `--json`.
+- Build caches: `cache` shows maintenance for the selected registered project.
+  `cache set --command COMMAND [--if-version N]` enables a project-owned command, and
+  `cache disable [--if-version N]` turns it off. All support `--json`.
 - Kinds: `add`/`edit --kind ai|human|docs`; `list --kind docs` filters; text `list` prints
   `ID, version, state, kind, title`, and JSON carries `"kind"` and `"category"`.
 - Categories: `category list|show|save|delete|preview|placeholders`, and `add`/`edit --category NAME`

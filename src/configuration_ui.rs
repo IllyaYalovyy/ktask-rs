@@ -68,7 +68,7 @@ impl StoredWorkspace {
         action: Action,
     ) -> Result<Dialog, String> {
         if action == Action::BuildCache {
-            return self.open_build_cache(screen);
+            return self.open_build_cache();
         }
         Ok(match action {
             Action::Storage => {

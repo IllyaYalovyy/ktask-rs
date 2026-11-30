@@ -13,7 +13,6 @@ mod actions;
 mod app;
 pub mod application;
 mod backend;
-pub mod build_cache;
 mod cache_ui;
 mod category_ui;
 mod cli;

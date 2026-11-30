@@ -6,7 +6,6 @@ use crate::{
         categories, configuration, fix::read_fix_limits, investigation::read_investigation_limits,
         lenses, preferences::Preferences, profiles, resource_limits, retention, user_defaults,
     },
-    build_cache,
     storage::Result,
 };
 use rusqlite::Connection;
@@ -98,7 +97,7 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
     })
 }
 
-fn shared_settings(db: &Connection, cache: build_cache::Policy) -> Result<Shared> {
+fn shared_settings(db: &Connection) -> Result<Shared> {
     let user = user_defaults::read_user_defaults(db)?;
     Ok(Shared {
         user_defaults: UserValues {
@@ -120,13 +119,7 @@ fn shared_settings(db: &Connection, cache: build_cache::Policy) -> Result<Shared
             .collect(),
         categories: categories_of(db, None)?,
         lenses: lenses_of(db, None)?,
-        build_cache: BuildCache {
-            max_bytes: Some(cache.max_bytes),
-            max_files: Some(cache.max_files),
-            keep_generations: Some(cache.keep_generations),
-            grace_secs: Some(cache.grace_secs),
-            min_free_bytes: Some(cache.min_free_bytes),
-        },
+        retired_build_cache: (),
     })
 }
 
@@ -134,11 +127,10 @@ pub(super) fn collect(
     db: &Connection,
     project: i64,
     preferences: &Preferences,
-    cache: build_cache::Policy,
 ) -> Result<SettingsFile> {
     Ok(SettingsFile {
         project: project_settings(db, project, preferences)?,
-        shared: shared_settings(db, cache)?,
+        shared: shared_settings(db)?,
         ..SettingsFile::new()
     })
 }

@@ -92,16 +92,41 @@ If the owner raises the limit above the measured use before a pending diagnosis 
 
 For budgets below 512 MiB, a new task starts only while at least half remains free for its startup records and subsequent recovery; in-step output and artifact admission retains a separate 25% recovery reserve. The launch reserve is capped at 256 MiB, and file-entry reserves at 256 entries. Cleanup can use recently closed evidence before the launch reserve is crossed, then continues with bounded SQLite page reclamation until starting work is safe.
 
-## Build caches and diagnostic trees
+## Project build caches
 
-Development builds multiply: Cargo keys artifacts by package version, so every version bump leaves a full set of test binaries, libraries, fingerprints and incremental state behind. ktask bounds what it can prove it owns and reports the rest.
+Projects own their toolchain caches, including the location, contents and pruning policy of
+Cargo targets. With maintenance off, ktask leaves project caches alone. ktask still reclaims
+its own abandoned scratch through run leases and preserves scratch with a live owner.
 
-**Ownership.** A directory is managed only when it holds `.ktask-cache-owner` *and* this instance's registry (`<cache>/owned-caches/`) has a registration with the same token, path, device and inode. A path, name or marker alone proves nothing; a copied, moved or symlinked tree loses ownership. Two things create ownership: the runner claims a missing or empty `target` of a Cargo project when Git ignores it (so markers never dirty the baseline), and `cache adopt [PATH]` is the explicit opt-in for an existing Cargo target (it refuses symlinks, Git metadata, non-Cargo directories, and anything containing the project or the supervisor executable). Existing unowned caches, other ktask instances' caches, and diagnostic trees such as `<tmp>/ktask-diag` are inventoried with their size and never cleaned.
+A project can supply a script or a build-system target for maintenance. To enable an existing
+project command, use Configuration → Build cache (`b`) or run:
 
-**Lifecycle.** At each runner safe point (the supervisor holds the workspace lease and no worker is live) and on `cache clean --apply`, ktask retires obsolete generations of owned caches and reclaims abandoned scratch. A generation is one version of a Cargo compilation unit, identified exactly as Cargo records it in `.fingerprint/<package>-<hash>/` or `build/<package>/<hash>/fingerprint/` (`lib-<t>`, `test-lib-<t>`, `bin-<t>`, `test-bin-<t>`, `test-integration-test-<t>`…), by what it produced (executable, library or metadata only, which tells `cargo build` from `cargo check`) and by whether clippy produced it (`# env-dep:CLIPPY_*` in its dependency-info). ktask keeps the newest `keep_generations` (default 3) of each of the project's own units, so build, check, clippy and test output of the current version all stay warm, and as many incremental directories per crate as units of that crate stay (at least `keep_generations`); registry dependencies are only evicted by capacity. Output whose fingerprint is gone cannot be reused by Cargo and is retired. If the cache still exceeds `max_bytes` (default 16 GiB) or `max_files` (default 400,000), the oldest remaining generations go first, but the newest generation of every unit always stays and the pass reports `STILL OVER LIMIT` instead of wiping the warm cache. A profile whose outputs pair with no fingerprint is reported as not recognized and left alone.
+```sh
+ktask --project /path/to/project cache set --command 'make cache-maintenance'
+ktask --project /path/to/project cache
+ktask --project /path/to/project cache disable
+```
 
-**Liveness.** Nothing is removed while Cargo holds the build or artifact lock for a profile (the pass is deferred and holds those locks while it runs, so a new build waits), while another cleanup holds `.ktask-cache.lock`, for any file a process has open, mapped or is executing (including the installed supervisor), for final outputs in a profile directory, for incremental sessions with a held lock, or for output newer than `grace_secs` (default 600). An interrupted cleanup removes a generation's fingerprint first, so what it leaves is output Cargo rebuilds anyway and the next pass retires it.
+The form, CLI and runner log show the command and project folder. The runner uses `/bin/sh -c`
+in the registered root after admitting the first attempt of a fresh task, before checks or
+agent work and while holding the project's workspace lease. Maintenance is skipped when
+continuing, retrying or taking over another task's in-progress delivery. The guardian uses
+ktask-owned scratch and applies the task's scratch and active-time limits. On interruption
+it stops and reaps the command and its descendants. A maintenance failure is logged with
+bounded diagnostics.
 
-**Configuration.** `<config>/build-cache.json`, versioned, edited through `cache limits` or Configuration → Build cache. Values: `max_bytes` 64 MiB–16 TiB, `max_files` 1,000–50,000,000, `keep_generations` 1–32, `grace_secs` 0–7 days, `min_free_bytes` (capacity-pressure floor on the cache filesystem).
+The project command must preserve current outputs, limit its writes to the project's cache
+and coordinate with external builds or any other project that can use the same cache. Use
+the toolchain's own cleanup and locking semantics or a lock shared by the project's build and
+maintenance commands. Make maintenance safe to interrupt and run again on a later fresh task.
+Moving the project to a new folder requires a fresh opt-in. The opt-in stays local to its
+registered checkout.
 
-**Provider storage** (`$CODEX_HOME` or `~/.codex`, `$CLAUDE_CONFIG_DIR` or `~/.claude`, Claude Code and OpenCode data/state directories) is inventoried separately as `excluded`. Resumable session IDs, credentials and other applications' data are never cleaned: no supported scoped cleanup can prove ownership and liveness. The inventory states that these and unowned caches grow outside the bound and lists them under capacity pressure rather than claiming a global limit.
+### Transition from managed Cargo targets
+
+Prior adoptions and automatic claims are retired. ktask leaves the targets, their
+`.ktask-cache-owner` markers, the instance's `owned-caches` registry and
+`build-cache.json` in place. Only a fresh owner opt-in authorizes a command. Old settings
+exports still import, with their retired build-cache limits ignored.
+Replace any use of `cache adopt`, `cache clean` or `cache limits` with a project-owned
+maintenance action and explicitly enable it for each registered checkout that needs it.

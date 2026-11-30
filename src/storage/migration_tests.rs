@@ -250,6 +250,45 @@ fn v1_reconciliation_adds_nullable_column_without_losing_rows() -> Result {
 }
 
 #[test]
+fn v1_registers_no_maintenance_authorization_for_existing_projects() -> Result {
+    let scratch = sandbox()?;
+    let prior = ALL[0]
+        .sql
+        .lines()
+        .filter(|line| !line.trim_start().starts_with("cache_maintenance_"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let mut db = Connection::open(scratch.path().join("ktask.sqlite3"))?;
+    apply(
+        &mut db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: Box::leak(prior.into_boxed_str()),
+        }],
+    )?;
+    db.execute(
+        "INSERT INTO projects(name, root_path, created_at_ms, transcript_recovery_cursor)
+         VALUES ('kept', x'2f776f726b', 1, 17)",
+        [],
+    )?;
+    drop(db);
+
+    for _ in 0..2 {
+        let db = Database::open_in(scratch.path())?;
+        assert_eq!(
+            db.connection().query_row(
+                "SELECT name, transcript_recovery_cursor, cache_maintenance_command, cache_maintenance_version FROM projects",
+                [],
+                |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?,
+                         r.get::<_, Option<String>>(2)?, r.get::<_, i64>(3)?)),
+            )?,
+            ("kept".into(), 17, None, 0),
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn v1_reconciliation_rejects_silent_row_loss_and_rolls_back() -> Result {
     let scratch = sandbox()?;
     let mut store = Database::open_in(scratch.path())?;

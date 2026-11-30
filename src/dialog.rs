@@ -87,7 +87,7 @@ pub enum DialogKind {
     RaiseStorage(Box<crate::application::retention::LaunchStoragePause>),
     Storage(crate::application::retention::Preview),
     StorageConfirm(crate::application::retention::Preview),
-    BuildCache(crate::build_cache::Policy),
+    BuildCache(crate::application::configuration::CacheMaintenance),
     BuildCacheConfirm(BuildCachePlan),
     Config,
     ResetConfig,
@@ -377,7 +377,7 @@ impl Dialog {
 
 /// What a confirmed Build cache dialog will do.
 #[derive(Clone, Debug)]
-pub enum BuildCachePlan {
-    Clean,
-    Adopt(std::path::PathBuf),
+pub struct BuildCachePlan {
+    pub expected: crate::application::configuration::CacheMaintenance,
+    pub command: Option<String>,
 }

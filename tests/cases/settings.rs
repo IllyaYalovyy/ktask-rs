@@ -196,7 +196,7 @@ fn configured_source() -> Result<Computer> {
     ])?;
     source.ok(&["retention", "7", "--max-files", "200000"])?;
     source.ok(&["init", "--agent-network", "on", "--check-before-task", "on"])?;
-    source.ok(&["cache", "limits", "--keep-generations", "5"])?;
+    source.ok(&["cache", "set", "--command", "make cache-maintenance"])?;
     source.ok(&["agent", "limits", "--time-limit-ms", "60000"])?;
     let service = source.service()?;
     let config = source.paths().config;
@@ -229,7 +229,6 @@ fn observed(computer: &Computer) -> Result<Vec<(String, Value)>> {
         vec!["lens", "show", "style"],
         vec!["lens", "defaults"],
         vec!["agent", "limits"],
-        vec!["cache", "limits"],
         vec!["storage"],
     ];
     commands
@@ -265,7 +264,6 @@ fn export_settings(source: &Computer, exported: &str) -> Result<Value> {
         "retention days",
         "report limits time_limit_ms",
         "preferences mouse",
-        "shared build cache keep_generations",
         "shared user default check_timeout_ms",
         "shared model planning",
     ] {
@@ -281,6 +279,8 @@ fn export_settings(source: &Computer, exported: &str) -> Result<Value> {
     let text = fs::read_to_string(exported)?;
     let file: Value = serde_json::from_str(&text)?;
     assert_eq!(file["format"], "ktask-settings");
+    assert!(!text.contains("cache-maintenance"));
+    assert!(file["shared"].get("build_cache").is_none());
     assert_eq!(file["source_folder"], source.folder());
     // The old folder appears only as that informational value.
     assert_eq!(text.matches(&source.folder()).count(), 1, "{text}");
@@ -389,6 +389,7 @@ fn a_project_moves_to_another_computer_and_runs_as_it_did() -> Result {
     let target = Computer::new("bob", "src/clones/app", Some(&source.clone))?;
     assert_ne!(target.folder(), source.folder());
     import_into_new_clone(&target, &exported)?;
+    assert!(target.ok(&["cache"])?["maintenance"]["command"].is_null());
     let after = observed(&target)?;
     for ((command, expected), (_, actual)) in before.iter().zip(&after) {
         assert_eq!(actual, expected, "ktask {command}");
@@ -738,7 +739,6 @@ fn unreadable_files_and_folders_are_refused_and_nothing_is_applied_in_part() -> 
         r#""project":{"profile":"Nobody"}"#,
         r#""project":{"lens_defaults":["nothing"]}"#,
         r#""project":{"models":{"review":{"provider":"gemini","model":"m"}}}"#,
-        r#""project":{"agent_network":true},"shared":{"build_cache":{"keep_generations":0}}"#,
     ] {
         let file = partial(&computer, "invalid.json", invalid)?;
         for preview in [None, Some("--preview")] {
@@ -760,16 +760,33 @@ fn unreadable_files_and_folders_are_refused_and_nothing_is_applied_in_part() -> 
     let config = computer.paths().config;
     let preferences = config.join("project-1.json");
     assert!(!preferences.exists());
-    fs::create_dir_all(config.join(".build-cache.lock"))?;
+    fs::create_dir_all(config.join("project-1.lock"))?;
     let file = partial(
         &computer,
         "files.json",
-        r#""project":{"agent_network":true,"preferences":{"mouse":false}},"shared":{"build_cache":{"grace_secs":1}}"#,
+        r#""project":{"agent_network":true,"preferences":{"mouse":false}}"#,
     )?;
     let (code, error) = computer.refused(&["settings-import", &file])?;
     assert_eq!(code, 1, "{error}");
     assert!(!preferences.exists());
     assert!(!computer.service()?.agent_network()?);
+    Ok(())
+}
+
+#[test]
+fn a_legacy_cache_policy_imports_other_settings_without_enabling_maintenance() -> Result {
+    let computer = Computer::new("erin", "app", None)?;
+    let file = partial(
+        &computer,
+        "legacy.json",
+        r#""project":{"agent_network":false},"shared":{"build_cache":{"keep_generations":0}}"#,
+    )?;
+    let report = computer.ok(&["settings-import", &file])?;
+    assert!(report["registers_project"].as_bool().unwrap());
+    assert_eq!(report["changes"].as_array().unwrap().len(), 1);
+    assert!(!computer.service()?.agent_network()?);
+    assert!(computer.ok(&["cache"])?["maintenance"]["command"].is_null());
+    assert!(!computer.paths().config.join("build-cache.json").exists());
     Ok(())
 }
 

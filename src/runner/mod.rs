@@ -23,6 +23,7 @@ pub(crate) mod investigate;
 mod judge;
 mod lens;
 mod log;
+mod maintenance;
 pub(crate) mod observer;
 mod observer_diagnosis;
 mod output;

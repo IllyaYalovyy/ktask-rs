@@ -18,6 +18,7 @@ use crate::{
     },
     instance::Paths,
     resource::PauseLimit,
+    scratch::Scratch,
     storage::{Error, Result},
 };
 use std::{
@@ -55,6 +56,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     // Before anything reclaims scratch: evidence a stopped guardian kept is archived now.
     evidence::finish(service, &workspace, &paths.cache.join("workers"))?;
     let stop = process::stopped()?;
+    reclaim_scratch(paths);
     let raising_storage = options.storage_resume.is_some();
     require_changed_cause(service, paths, &workspace, &stop, raising_storage)?;
     if raising_storage {
@@ -121,6 +123,17 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         }
     }
     result
+}
+
+/// Reclaim abandoned instance runs without touching scratch with a live lease.
+fn reclaim_scratch(paths: &Paths) {
+    for name in ["scratch", "workers"] {
+        match Scratch::reclaim(&paths.cache.join(name)) {
+            Ok(count) if count > 0 => note!("scratch: reclaimed {count} abandoned {name} run(s)"),
+            Ok(_) => {}
+            Err(error) => note!("scratch: could not reclaim abandoned {name} runs: {error}"),
+        }
+    }
 }
 
 /// Resume of a paused attempt that would only repeat a resource pause is refused before a
@@ -274,7 +287,6 @@ fn run_inner(
         if let Some(halt) = check_launch_capacity(service, stop, task.id)? {
             return Ok(halt);
         }
-        retire_build_generations(paths, workspace);
         let (task, revised) = adopt_revision(service, task)?;
         require_expected_task(expected, Some(&task))?;
         let Some(admitted) = service.authorize_dependencies_for_run(
@@ -569,20 +581,6 @@ fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String
         ),
     )?;
     Ok(None)
-}
-
-/// Safe point: this supervisor holds the workspace lease and no worker is live, so
-/// obsolete build generations in caches this instance owns can retire now.
-fn retire_build_generations(paths: &Paths, workspace: &Workspace) {
-    if let Some(done) = crate::build_cache::maintain(paths, &workspace.root) {
-        let freed: u64 = done.reports.iter().map(|r| r.freed_bytes).sum();
-        if freed > 0 || done.scratch_reclaimed > 0 {
-            note!(
-                "build cache: retired {freed} bytes of obsolete generations; {} abandoned scratch run(s) reclaimed",
-                done.scratch_reclaimed
-            );
-        }
-    }
 }
 
 /// A task edited while paused or waiting for an answer continues in a new attempt that uses

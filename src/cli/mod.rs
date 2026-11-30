@@ -432,10 +432,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             cli.json,
         );
     }
-    if let Command::Cache { action } = command {
-        let paths = instance.paths()?;
-        return emit(execute::cache(&paths, &root, action.as_ref())?, cli.json);
-    }
     // Import registers the folder inside its own transaction, and its preview registers
     // nothing, so neither opens the project first.
     if let Command::SettingsImport { file, preview } = command {
@@ -521,6 +517,12 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
     };
     let actor = actor(cli);
     service.set_actor(actor.clone())?;
+    if let Command::Cache { action } = command {
+        return emit(
+            execute::cache_maintenance(&service, &paths, &root, action.as_ref())?,
+            cli.json,
+        );
+    }
     if let Command::Agent { action } = command {
         return emit(agent::run(&mut service, &paths, actor, action)?, cli.json);
     }

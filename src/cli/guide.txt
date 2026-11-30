@@ -107,9 +107,9 @@ MOVING A PROJECT TO ANOTHER COMPUTER
   Settings: checks, role models, profiles, custom categories and lenses, default lenses,
   delivery, retention, project resource limits and ceilings, report and fix limits,
   network, baseline checks and preferences,
-  plus the instance's shared user defaults, user categories and lenses, profiles and build
-  cache limits (marked "shared": they reach every project of the instance). Never copied:
-  installed prerequisites, credentials. Paths inside the project are stored
+  plus the instance's shared user defaults, user categories and lenses and profiles (marked
+  "shared": they reach every project of the instance). Installed prerequisites, credentials
+  and local cache maintenance opt-ins stay on this computer. Paths inside the project are stored
   relative to its root; absolute paths outside it are kept and listed to confirm. Import is
   all or nothing, keeps settings the file does not name, never touches tasks or history, and
   repeating it changes nothing. Exit 4: malformed or newer file, not a Git repository root,
@@ -220,8 +220,8 @@ OUTPUT CONTRACT
   The runner cleans eligible closed evidence at queue handoffs and pauses new work
   when protected allocation leaves no capacity. storage previews physical SQLite,
   WAL, artifact, directory and runner log allocation before manual --apply.
-  cache lists owned/unowned build caches and provider storage; cache adopt opts a Cargo
-  target in, cache clean [--apply] retires obsolete generations, cache limits sets bounds.
+  cache shows maintenance for the selected project. cache set --command COMMAND enables
+  its project-owned command before fresh tasks, and cache disable turns it off.
 
   Without --json, output is human text and may change. With --json, stdout carries one
   line:  {"schema_version":1,"ok":true,"data":...}
