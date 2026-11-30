@@ -102,9 +102,14 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
 
 /// AI is the default kind; every other kind is tagged so the row shows it.
 fn tagged(task: &Task) -> String {
-    match task.definition().kind {
+    let title = match task.definition().kind {
         Kind::Ai => task.definition().title.clone(),
         kind => format!("[{}] {}", kind.label(), task.definition().title),
+    };
+    if task.stop_after_completion {
+        format!("[Stop after] {title}")
+    } else {
+        title
     }
 }
 
@@ -146,8 +151,13 @@ fn details(app: &App, task: &Task) -> String {
     } else {
         task.status().label().to_owned()
     };
+    let marker = if task.stop_after_completion {
+        "\nStop after completion"
+    } else {
+        ""
+    };
     format!(
-        "{}\n#{} · {} · {}{}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
+        "{}{marker}\n#{} · {} · {}{}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
         task.definition().title,
         task.id,
         status,

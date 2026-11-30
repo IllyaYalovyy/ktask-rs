@@ -624,6 +624,7 @@ impl Service {
             !human || !matches!(self.actor.kind, super::ActorKind::Ai),
             "Only the owner can mark Human work done",
         )?;
+        super::session::stop_after_completion(&tx, self.project_id, target.id, now)?;
         super::commands::close(
             &tx,
             self.project_id,
@@ -1932,6 +1933,7 @@ impl Service {
         }
         if state == "succeeded" {
             super::resource_limits::record_high_water(&tx, run.attempt)?;
+            super::session::stop_after_completion(&tx, self.project_id, run.task, now)?;
             tx.execute("UPDATE tasks SET lifecycle='succeeded',closed_at_ms=?2,resolved_by_kind='system',resolved_by='runner',resolution_reason=?3 WHERE id=?1",params![run.task,now,report])?;
             super::commands::lifecycle_event(
                 &tx,

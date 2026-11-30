@@ -43,12 +43,17 @@ impl Reply {
                     .iter()
                     .map(|t| {
                         format!(
-                            "{}\tv{}\t{}\t{}\t{}\n",
+                            "{}\tv{}\t{}\t{}\t{}{}\n",
                             t.id,
                             t.version,
                             t.state().label(),
                             t.definition().definition.kind.as_str(),
-                            safe(&t.definition().definition.title)
+                            safe(&t.definition().definition.title),
+                            if t.stop_after_completion {
+                                " [Stop after completion]"
+                            } else {
+                                ""
+                            }
                         )
                     })
                     .collect()
@@ -81,7 +86,7 @@ pub fn summary(task: &Task) -> Value {
         r.lifecycle == "draft" && (selected.lifecycle != "ready" || r.number > selected.number)
     });
     let state = task.state();
-    json!({"id":task.id,"version":task.version,"state":state,"actions":state.actions().iter().map(|a| a.label()).collect::<Vec<_>>(),"lifecycle":task.lifecycle,"status":task.status,"order_key":task.order_key,
+    json!({"id":task.id,"version":task.version,"state":state,"actions":state.actions().iter().map(|a| a.label()).collect::<Vec<_>>(),"lifecycle":task.lifecycle,"status":task.status,"order_key":task.order_key,"stop_after_completion":task.stop_after_completion,
         "title":selected.definition.title,"kind":selected.definition.kind,"category":selected.definition.category,"lenses":selected.definition.lenses,"selected_revision":selected.number,"pending_revision":pending.map(|r| r.number), "attempts_used":task.attempts_used,
         "origin_task_id":task.origin_task_id,"origin_attempt_id":task.origin_attempt_id,"follow_ups":task.follow_ups.iter().map(|(id,title)| json!({"id":id,"title":title})).collect::<Vec<_>>()})
 }

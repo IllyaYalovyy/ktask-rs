@@ -2,7 +2,7 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · <t> |   Queue 3 · History 0
- Run one preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -24,7 +24,7 @@
 │• Workspace #1: retained for same-task      ││                                                                        │
 │  retry/resume (mock)                       ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Current paused · later tasks will not start
@@ -33,7 +33,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs input · <t> |   Queue 1 · History 2
- Run one preference · last task · m: run mode in Current
+ Queue · last task
  #3 Choose the export format
  The worker needs your answer · r Answer · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -55,7 +55,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workspace #3: useful work checkpointed    ││                                                                        │
 │  (mock); existing attempts retained        ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
 [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Current task needs your answer
@@ -64,7 +64,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -86,7 +86,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 #3 completed · queue complete

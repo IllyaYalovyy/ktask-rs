@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Configuration preflight
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,15 +17,15 @@
 │  Configure an enabled…     ││                                      │
 │• #1 revision 2 saved       ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 command conflict: Configure an enabled check in Configuration > Check…
 @@ MISSING MODELS · 70x22 · keyboard
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Configuration preflight
  Run blocked · Missing execution model · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -40,8 +40,8 @@ command conflict: Configure an enabled check in Configuration > Check…
 │  Configure all four task…  ││                                      │
 │• command conflict:         ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 command conflict: Configure all four task roles in Models (codex, cla…
 @@ LIVE CHECK GUARD · 70x22 · keyboard

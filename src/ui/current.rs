@@ -22,6 +22,7 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     let mut controls = vec![
         (run_label(app), Action::Run),
         ("p Pause", Action::Pause),
+        (super::stop_after_label(app), Action::SetStopAfter),
         ("v Approve", Action::Approve),
         ("n Reject", Action::Reject),
         ("s Stop", Action::Stop),
@@ -33,7 +34,6 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
         ("e Edit", Action::Edit),
         ("b Break down", Action::Breakdown),
         ("u Readiness", Action::Readiness),
-        ("m Run mode", Action::Configure),
         ("Enter Details", Action::Inspect),
         (
             if showing_report(app) {
@@ -69,6 +69,12 @@ fn brief(task: &Task, width: u16) -> Vec<Line<'static>> {
             width.saturating_sub(2) as usize,
         )),
     ];
+    if task.stop_after_completion {
+        lines.insert(
+            0,
+            Line::styled("Stop after completion", Style::new().fg(WARN)),
+        );
+    }
     if !task.follow_ups.is_empty() {
         lines.push(Line::raw(shortened(
             &format!(
@@ -318,7 +324,9 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
     ])
     .areas(left);
     let [purpose, right] = Layout::vertical([
-        Constraint::Length(if task.follow_ups.is_empty() { 4 } else { 5 }),
+        Constraint::Length(
+            4 + u16::from(!task.follow_ups.is_empty()) + u16::from(task.stop_after_completion),
+        ),
         Constraint::Min(3),
     ])
     .areas(right);
@@ -605,7 +613,7 @@ fn situation(app: &App, task: &Task) -> (String, Color) {
             "Capacity limit · u Readiness · r Run after reclaiming space".into(),
             WARN,
         ),
-        Status::Pending => (app.backend.ready_situation(app.auto_advance).into(), MUTED),
+        Status::Pending => (app.backend.ready_situation().into(), MUTED),
         Status::NeedsApproval => ("Draft · v Approve / n Reject".into(), WARN),
         Status::Done | Status::Cancelled | Status::Superseded => ("Finished".into(), MUTED),
     }

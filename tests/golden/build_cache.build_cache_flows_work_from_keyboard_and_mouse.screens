@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
@@ -26,7 +26,7 @@
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -35,7 +35,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -45,7 +45,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via origin/master                                                                │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -58,6 +57,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -68,7 +68,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -78,19 +78,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preference│Project project                                                             │          │
 │          │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │Mouse: Ena│ect                                                                         │          │
-│Run mode: │Maintenance: Off                                                            │          │
-│Planner ap│The command runs from this folder before fresh tasks. The project owns its  │          │
-│Delivery: │cache and coordinates with other builds.                                    │          │
-│Dependenci│Project command (blank turns it off)                                        │ a        │
-│prerequisi│▏                                                                           │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│Defaults a│                                                                            │          │
-│u User def│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│f Profiles│                                                                            │          │
-│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
-│code, documents or art; override per project.                                                     │
+│Planner ap│Maintenance: Off                                                            │          │
+│Delivery: │The command runs from this folder before fresh tasks. The project owns its  │          │
+│Dependenci│cache and coordinates with other builds.                                    │ a        │
+│prerequisi│Project command (blank turns it off)                                        │          │
+│          │▏                                                                           │          │
+│Defaults a│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│u User def│                                                                            │          │
+│f Profiles│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│w Work cat│                                                                            │ediate    │
+│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -101,7 +101,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -111,19 +111,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preference╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
 │          │Project project                                                             │          │
 │Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Run mode: │ect                                                                         │          │
-│Planner ap│Run before fresh tasks from this folder                                     │          │
-│Delivery: │                                                                            │          │
-│Dependenci│make cache-maintenance                                                      │ a        │
-│prerequisi│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│          │                                                                            │          │
-│Defaults a│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│u User def│                                                                            │          │
-│f Profiles╰────────────────────────────────────────────────────────────────────────────╯          │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│Planner ap│ect                                                                         │          │
+│Delivery: │Run before fresh tasks from this folder                                     │          │
+│Dependenci│                                                                            │ a        │
+│prerequisi│make cache-maintenance                                                      │          │
+│          │Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│Defaults a│                                                                            │          │
+│u User def│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│f Profiles│                                                                            │          │
+│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -134,7 +134,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -144,7 +144,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via origin/master                                                                │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -157,6 +156,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -167,7 +167,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -177,19 +177,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preference│Project project                                                             │          │
 │          │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │Mouse: Ena│ect                                                                         │          │
-│Run mode: │Maintenance: On                                                             │          │
-│Planner ap│The command runs from this folder before fresh tasks. The project owns its  │          │
-│Delivery: │cache and coordinates with other builds.                                    │          │
-│Dependenci│Project command (blank turns it off)                                        │ a        │
-│prerequisi│make cache-maintenance▏                                                     │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│Defaults a│                                                                            │          │
-│u User def│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│f Profiles│                                                                            │          │
-│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
-│code, documents or art; override per project.                                                     │
+│Planner ap│Maintenance: On                                                             │          │
+│Delivery: │The command runs from this folder before fresh tasks. The project owns its  │          │
+│Dependenci│cache and coordinates with other builds.                                    │ a        │
+│prerequisi│Project command (blank turns it off)                                        │          │
+│          │make cache-maintenance▏                                                     │          │
+│Defaults a│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│u User def│                                                                            │          │
+│f Profiles│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│w Work cat│                                                                            │ediate    │
+│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -200,7 +200,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -210,19 +210,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preference╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
 │          │Project project                                                             │          │
 │Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Run mode: │ect                                                                         │          │
-│Planner ap│Stop running this command                                                   │          │
-│Delivery: │                                                                            │          │
-│Dependenci│make cache-maintenance                                                      │ a        │
-│prerequisi│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│          │                                                                            │          │
-│Defaults a│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│u User def│                                                                            │          │
-│f Profiles╰────────────────────────────────────────────────────────────────────────────╯          │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│Planner ap│ect                                                                         │          │
+│Delivery: │Stop running this command                                                   │          │
+│Dependenci│                                                                            │ a        │
+│prerequisi│make cache-maintenance                                                      │          │
+│          │Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│Defaults a│                                                                            │          │
+│u User def│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│f Profiles│                                                                            │          │
+│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -233,7 +233,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -243,7 +243,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via origin/master                                                                │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -256,6 +255,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -266,7 +266,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -276,19 +276,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preference│Project project                                                             │          │
 │          │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │Mouse: Ena│ect                                                                         │          │
-│Run mode: │Maintenance: On                                                             │          │
-│Planner ap│The command runs from this folder before fresh tasks. The project owns its  │          │
-│Delivery: │cache and coordinates with other builds.                                    │          │
-│Dependenci│Project command (blank turns it off)                                        │ a        │
-│prerequisi│make cache-maintenance▏                                                     │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│Defaults a│                                                                            │          │
-│u User def│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│f Profiles│                                                                            │          │
-│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
-│code, documents or art; override per project.                                                     │
+│Planner ap│Maintenance: On                                                             │          │
+│Delivery: │The command runs from this folder before fresh tasks. The project owns its  │          │
+│Dependenci│cache and coordinates with other builds.                                    │ a        │
+│prerequisi│Project command (blank turns it off)                                        │          │
+│          │make cache-maintenance▏                                                     │          │
+│Defaults a│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│u User def│                                                                            │          │
+│f Profiles│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│w Work cat│                                                                            │ediate    │
+│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -299,7 +299,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -309,19 +309,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preference╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
 │          │Project project                                                             │          │
 │Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Run mode: │ect                                                                         │          │
-│Planner ap│Stop running this command                                                   │          │
-│Delivery: │                                                                            │          │
-│Dependenci│make cache-maintenance                                                      │ a        │
-│prerequisi│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│          │                                                                            │          │
-│Defaults a│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│u User def│                                                                            │          │
-│f Profiles╰────────────────────────────────────────────────────────────────────────────╯          │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│Planner ap│ect                                                                         │          │
+│Delivery: │Stop running this command                                                   │          │
+│Dependenci│                                                                            │ a        │
+│prerequisi│make cache-maintenance                                                      │          │
+│          │Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│Defaults a│                                                                            │          │
+│u User def│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│f Profiles│                                                                            │          │
+│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -332,7 +332,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -342,7 +342,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via origin/master                                                                │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -355,6 +354,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -365,7 +365,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -375,19 +375,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preference│Project project                                                             │          │
 │          │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │Mouse: Ena│ect                                                                         │          │
-│Run mode: │Maintenance: Off                                                            │          │
-│Planner ap│The command runs from this folder before fresh tasks. The project owns its  │          │
-│Delivery: │cache and coordinates with other builds.                                    │          │
-│Dependenci│Project command (blank turns it off)                                        │ a        │
-│prerequisi│▏                                                                           │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│Defaults a│                                                                            │          │
-│u User def│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│f Profiles│                                                                            │          │
-│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
-│code, documents or art; override per project.                                                     │
+│Planner ap│Maintenance: Off                                                            │          │
+│Delivery: │The command runs from this folder before fresh tasks. The project owns its  │          │
+│Dependenci│cache and coordinates with other builds.                                    │ a        │
+│prerequisi│Project command (blank turns it off)                                        │          │
+│          │▏                                                                           │          │
+│Defaults a│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│u User def│                                                                            │          │
+│f Profiles│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│w Work cat│                                                                            │ediate    │
+│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -398,7 +398,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -435,7 +435,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -444,7 +444,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -453,7 +453,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
@@ -469,6 +468,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                                           │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.                                │
 │E Export settings and o Import settings move this project's settings to another computer.                                                 │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -490,7 +490,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -499,22 +499,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external ╭ Build cache ───────────────────────────────────────────────────────────────╮issing. CLI require declares  │
-│prerequisites before a task st│Project project                                                             │                              │
-│                              │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│Defaults apply to new tasks; e│ect                                                                         │                              │
-│u User defaults: what new proj│Maintenance: Off                                                            │                              │
-│f Profiles: named role models │The command runs from this folder before fresh tasks. The project owns its  │                              │
-│w Work categories: templates t│cache and coordinates with other builds.                                    │ts or art; override per       │
-│project.                      │Project command (blank turns it off)                                        │                              │
-│L Review lenses: opt-in specia│▏                                                                           │ default selection.           │
-│Checks: list, add, edit, enabl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│Keyboard remains available wit│                                                                            │                              │
-│i Report limits: time and cost│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│E Export settings and o Import│                                                                            │                              │
+│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
+│prerequisites before a task st╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│                              │Project project                                                             │                              │
+│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│u User defaults: what new proj│ect                                                                         │                              │
+│f Profiles: named role models │Maintenance: Off                                                            │                              │
+│w Work categories: templates t│The command runs from this folder before fresh tasks. The project owns its  │ts or art; override per       │
+│project.                      │cache and coordinates with other builds.                                    │                              │
+│L Review lenses: opt-in specia│Project command (blank turns it off)                                        │ default selection.           │
+│Checks: list, add, edit, enabl│▏                                                                           │                              │
+│Keyboard remains available wit│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│i Report limits: time and cost│                                                                            │                              │
+│E Export settings and o Import│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -536,7 +536,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -545,22 +545,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task st╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
-│                              │Project project                                                             │                              │
-│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│u User defaults: what new proj│ect                                                                         │                              │
-│f Profiles: named role models │Run before fresh tasks from this folder                                     │                              │
-│w Work categories: templates t│                                                                            │ts or art; override per       │
-│project.                      │make cache-maintenance                                                      │                              │
-│L Review lenses: opt-in specia│Enter / Ctrl-S: confirm · Esc: cancel                                       │ default selection.           │
-│Checks: list, add, edit, enabl│                                                                            │                              │
-│Keyboard remains available wit│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import╰────────────────────────────────────────────────────────────────────────────╯                              │
+│prerequisites before a task starts.                                                                                                       │
+│                              ╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
+│Defaults apply to new tasks; e│Project project                                                             │                              │
+│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│f Profiles: named role models │ect                                                                         │                              │
+│w Work categories: templates t│Run before fresh tasks from this folder                                     │ts or art; override per       │
+│project.                      │                                                                            │                              │
+│L Review lenses: opt-in specia│make cache-maintenance                                                      │ default selection.           │
+│Checks: list, add, edit, enabl│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│Keyboard remains available wit│                                                                            │                              │
+│i Report limits: time and cost│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│E Export settings and o Import│                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -582,7 +582,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -591,7 +591,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
@@ -607,6 +606,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                                           │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.                                │
 │E Export settings and o Import settings move this project's settings to another computer.                                                 │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -628,7 +628,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -637,22 +637,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external ╭ Build cache ───────────────────────────────────────────────────────────────╮issing. CLI require declares  │
-│prerequisites before a task st│Project project                                                             │                              │
-│                              │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│Defaults apply to new tasks; e│ect                                                                         │                              │
-│u User defaults: what new proj│Maintenance: On                                                             │                              │
-│f Profiles: named role models │The command runs from this folder before fresh tasks. The project owns its  │                              │
-│w Work categories: templates t│cache and coordinates with other builds.                                    │ts or art; override per       │
-│project.                      │Project command (blank turns it off)                                        │                              │
-│L Review lenses: opt-in specia│make cache-maintenance▏                                                     │ default selection.           │
-│Checks: list, add, edit, enabl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│Keyboard remains available wit│                                                                            │                              │
-│i Report limits: time and cost│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│E Export settings and o Import│                                                                            │                              │
+│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
+│prerequisites before a task st╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│                              │Project project                                                             │                              │
+│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│u User defaults: what new proj│ect                                                                         │                              │
+│f Profiles: named role models │Maintenance: On                                                             │                              │
+│w Work categories: templates t│The command runs from this folder before fresh tasks. The project owns its  │ts or art; override per       │
+│project.                      │cache and coordinates with other builds.                                    │                              │
+│L Review lenses: opt-in specia│Project command (blank turns it off)                                        │ default selection.           │
+│Checks: list, add, edit, enabl│make cache-maintenance▏                                                     │                              │
+│Keyboard remains available wit│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│i Report limits: time and cost│                                                                            │                              │
+│E Export settings and o Import│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -674,7 +674,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -683,22 +683,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task st╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
-│                              │Project project                                                             │                              │
-│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│u User defaults: what new proj│ect                                                                         │                              │
-│f Profiles: named role models │Stop running this command                                                   │                              │
-│w Work categories: templates t│                                                                            │ts or art; override per       │
-│project.                      │make cache-maintenance                                                      │                              │
-│L Review lenses: opt-in specia│Enter / Ctrl-S: confirm · Esc: cancel                                       │ default selection.           │
-│Checks: list, add, edit, enabl│                                                                            │                              │
-│Keyboard remains available wit│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import╰────────────────────────────────────────────────────────────────────────────╯                              │
+│prerequisites before a task starts.                                                                                                       │
+│                              ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│Defaults apply to new tasks; e│Project project                                                             │                              │
+│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│f Profiles: named role models │ect                                                                         │                              │
+│w Work categories: templates t│Stop running this command                                                   │ts or art; override per       │
+│project.                      │                                                                            │                              │
+│L Review lenses: opt-in specia│make cache-maintenance                                                      │ default selection.           │
+│Checks: list, add, edit, enabl│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│Keyboard remains available wit│                                                                            │                              │
+│i Report limits: time and cost│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│E Export settings and o Import│                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -720,7 +720,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -729,7 +729,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
@@ -745,6 +744,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                                           │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.                                │
 │E Export settings and o Import settings move this project's settings to another computer.                                                 │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -766,7 +766,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -775,22 +775,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external ╭ Build cache ───────────────────────────────────────────────────────────────╮issing. CLI require declares  │
-│prerequisites before a task st│Project project                                                             │                              │
-│                              │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│Defaults apply to new tasks; e│ect                                                                         │                              │
-│u User defaults: what new proj│Maintenance: On                                                             │                              │
-│f Profiles: named role models │The command runs from this folder before fresh tasks. The project owns its  │                              │
-│w Work categories: templates t│cache and coordinates with other builds.                                    │ts or art; override per       │
-│project.                      │Project command (blank turns it off)                                        │                              │
-│L Review lenses: opt-in specia│make cache-maintenance▏                                                     │ default selection.           │
-│Checks: list, add, edit, enabl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│Keyboard remains available wit│                                                                            │                              │
-│i Report limits: time and cost│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│E Export settings and o Import│                                                                            │                              │
+│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
+│prerequisites before a task st╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│                              │Project project                                                             │                              │
+│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│u User defaults: what new proj│ect                                                                         │                              │
+│f Profiles: named role models │Maintenance: On                                                             │                              │
+│w Work categories: templates t│The command runs from this folder before fresh tasks. The project owns its  │ts or art; override per       │
+│project.                      │cache and coordinates with other builds.                                    │                              │
+│L Review lenses: opt-in specia│Project command (blank turns it off)                                        │ default selection.           │
+│Checks: list, add, edit, enabl│make cache-maintenance▏                                                     │                              │
+│Keyboard remains available wit│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│i Report limits: time and cost│                                                                            │                              │
+│E Export settings and o Import│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -812,7 +812,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -821,22 +821,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task st╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
-│                              │Project project                                                             │                              │
-│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│u User defaults: what new proj│ect                                                                         │                              │
-│f Profiles: named role models │Stop running this command                                                   │                              │
-│w Work categories: templates t│                                                                            │ts or art; override per       │
-│project.                      │make cache-maintenance                                                      │                              │
-│L Review lenses: opt-in specia│Enter / Ctrl-S: confirm · Esc: cancel                                       │ default selection.           │
-│Checks: list, add, edit, enabl│                                                                            │                              │
-│Keyboard remains available wit│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import╰────────────────────────────────────────────────────────────────────────────╯                              │
+│prerequisites before a task starts.                                                                                                       │
+│                              ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│Defaults apply to new tasks; e│Project project                                                             │                              │
+│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│f Profiles: named role models │ect                                                                         │                              │
+│w Work categories: templates t│Stop running this command                                                   │ts or art; override per       │
+│project.                      │                                                                            │                              │
+│L Review lenses: opt-in specia│make cache-maintenance                                                      │ default selection.           │
+│Checks: list, add, edit, enabl│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│Keyboard remains available wit│                                                                            │                              │
+│i Report limits: time and cost│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│E Export settings and o Import│                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -858,7 +858,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -867,7 +867,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
@@ -894,6 +893,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
 [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
@@ -904,7 +904,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -913,22 +913,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
-│Run mode: Continue queue                                                                                                                  │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external ╭ Build cache ───────────────────────────────────────────────────────────────╮issing. CLI require declares  │
-│prerequisites before a task st│Project project                                                             │                              │
-│                              │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│Defaults apply to new tasks; e│ect                                                                         │                              │
-│u User defaults: what new proj│Maintenance: Off                                                            │                              │
-│f Profiles: named role models │The command runs from this folder before fresh tasks. The project owns its  │                              │
-│w Work categories: templates t│cache and coordinates with other builds.                                    │ts or art; override per       │
-│project.                      │Project command (blank turns it off)                                        │                              │
-│L Review lenses: opt-in specia│▏                                                                           │ default selection.           │
-│Checks: list, add, edit, enabl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│Keyboard remains available wit│                                                                            │                              │
-│i Report limits: time and cost│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│E Export settings and o Import│                                                                            │                              │
+│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
+│prerequisites before a task st╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│                              │Project project                                                             │                              │
+│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│u User defaults: what new proj│ect                                                                         │                              │
+│f Profiles: named role models │Maintenance: Off                                                            │                              │
+│w Work categories: templates t│The command runs from this folder before fresh tasks. The project owns its  │ts or art; override per       │
+│project.                      │cache and coordinates with other builds.                                    │                              │
+│L Review lenses: opt-in specia│Project command (blank turns it off)                                        │ default selection.           │
+│Checks: list, add, edit, enabl│▏                                                                           │                              │
+│Keyboard remains available wit│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│i Report limits: time and cost│                                                                            │                              │
+│E Export settings and o Import│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │

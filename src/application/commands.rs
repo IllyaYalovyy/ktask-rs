@@ -305,7 +305,7 @@ impl Service {
             event(&tx, self.project_id, id, now, "task.planned", reason)?;
             ids.push(id);
         }
-        tx.execute("UPDATE tasks SET lifecycle='superseded', closed_at_ms=max(created_at_ms,?2), resolution_reason=?3, resolved_by_kind='ai', resolved_by='planner' WHERE id=?1", params![target.id,now,reason])?;
+        tx.execute("UPDATE tasks SET lifecycle='superseded', stop_after_completion=0, closed_at_ms=max(created_at_ms,?2), resolution_reason=?3, resolved_by_kind='ai', resolved_by='planner' WHERE id=?1", params![target.id,now,reason])?;
         lifecycle_event(
             &tx,
             target.id,
@@ -605,7 +605,7 @@ impl Service {
                 [target.id],
             )?;
         } else {
-            tx.execute("UPDATE tasks SET lifecycle = 'cancelled', closed_at_ms = max(created_at_ms, ?2), resolution_reason = ?3, resolved_by_kind = ?4, resolved_by = ?5 WHERE id = ?1", params![target.id, now, reason, self.actor.kind.as_str(), self.actor.name])?;
+            tx.execute("UPDATE tasks SET lifecycle = 'cancelled', stop_after_completion=0, closed_at_ms = max(created_at_ms, ?2), resolution_reason = ?3, resolved_by_kind = ?4, resolved_by = ?5 WHERE id = ?1", params![target.id, now, reason, self.actor.kind.as_str(), self.actor.name])?;
             lifecycle_event(
                 &tx,
                 target.id,
@@ -660,6 +660,38 @@ impl Service {
             "task.moved",
             &format!("#{} moved", target.id),
         )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Set the scheduling marker on this exact unfinished task.
+    pub fn set_stop_after(&mut self, target: VersionedTask, enabled: bool) -> Result<()> {
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        allowed(&tx, self.project_id, target, Action::SetStopAfter)?;
+        let changed = tx.execute(
+            "UPDATE tasks SET stop_after_completion=?2 WHERE id=?1 AND stop_after_completion<>?2",
+            params![target.id, enabled],
+        )?;
+        if changed != 0 {
+            let now = now_ms();
+            // The marker is independent of definition and attempt admission. A marker edit
+            // can serialize with completion without invalidating an in-flight launch.
+            event(
+                &tx,
+                self.project_id,
+                target.id,
+                now,
+                "task.stop_after",
+                if enabled {
+                    "Stop after completion set"
+                } else {
+                    "Stop after completion cleared"
+                },
+            )?;
+        }
         tx.commit()?;
         Ok(())
     }
@@ -795,7 +827,7 @@ pub(super) fn close(
     reason: &str,
     now: i64,
 ) -> Result<()> {
-    tx.execute("UPDATE tasks SET lifecycle = ?2, closed_at_ms = max(created_at_ms, ?3), resolution_reason = ?4, resolved_by_kind = ?5, resolved_by = ?6 WHERE id = ?1", params![target.id, lifecycle, now, reason, actor.kind.as_str(), actor.name])?;
+    tx.execute("UPDATE tasks SET lifecycle = ?2, stop_after_completion=0, closed_at_ms = max(created_at_ms, ?3), resolution_reason = ?4, resolved_by_kind = ?5, resolved_by = ?6 WHERE id = ?1", params![target.id, lifecycle, now, reason, actor.kind.as_str(), actor.name])?;
     lifecycle_event(
         tx,
         target.id,

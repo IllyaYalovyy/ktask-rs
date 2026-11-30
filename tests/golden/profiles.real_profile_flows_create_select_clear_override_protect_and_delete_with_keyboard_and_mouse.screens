@@ -2,7 +2,7 @@
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
@@ -64,7 +64,7 @@
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -73,7 +73,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -83,7 +83,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -101,6 +100,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -144,7 +144,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -154,7 +154,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -162,16 +161,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│w Work cat│A profile maps roles to models the existing providers run; it does not add  │ediate    │
-│code, docu│providers. Precedence: user defaults, then the project's profile, then      │          │
-│L Review l│project overrides, then a task's own models.                                │n) and the│
-│project's │This project: no profile · new projects: no default profile                 │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│Effective models for tasks defined now:                                     │          │
-│i Report l│planning: claude/opus / high [project override]                             │ole in m  │
-│Defaults. │execution: claude/opus / high [project override]                            │          │
-│E Export s│review: claude/opus / high [project override]                               │.         │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work cat╭ Model profiles ────────────────────────────────────────────────────────────╮ediate    │
+│code, docu│A profile maps roles to models the existing providers run; it does not add  │          │
+│L Review l│providers. Precedence: user defaults, then the project's profile, then      │n) and the│
+│project's │project overrides, then a task's own models.                                │          │
+│Checks: li│This project: no profile · new projects: no default profile                 │          │
+│Keyboard r│                                                                            │          │
+│i Report l│Effective models for tasks defined now:                                     │ole in m  │
+│Defaults. │planning: claude/opus / high [project override]                             │          │
+│E Export s│execution: claude/opus / high [project override]                            │.         │
+│          │review: claude/opus / high [project override]                               │          │
 │          │validation: claude/opus / high [project override]                           │          │
 │          │remediation: claude/opus / high [project override]                          │          │
 │          │operator: claude/opus / high [project override]                             │          │
@@ -215,7 +215,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -225,24 +225,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
-│Planner ap╭ New profile ───────────────────────────────────────────────────────────────╮          │
-│Delivery: │Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
-│Dependenci│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │ a        │
-│prerequisi│provider's own spellings.                                                   │          │
-│          │A profile in use can change a role's model but not drop the role; Delete is │          │
-│Defaults a│refused while a project or the new-project default selects it.              │          │
-│u User def│Future tasks use the new values; existing revisions and attempts stay       │          │
-│f Profiles│pinned.                                                                     │          │
-│w Work cat│Profile name                                                                │ediate    │
-│code, docu│▏                                                                           │          │
-│L Review l│Action                                                                      │n) and the│
-│project's │< Save >   click / Space to change                                          │          │
-│Checks: li│planning provider/model                                                     │          │
-│Keyboard r│claude/opus                                                                 │          │
-│i Report l│planning effort (optional)                                                  │ole in m  │
-│Defaults. │high                                                                        │          │
-│E Export s│execution provider/model                                                    │.         │
+│Planner approval: Automatic                                                                       │
+│Delivery: ╭ New profile ───────────────────────────────────────────────────────────────╮          │
+│Dependenci│Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │ a        │
+│prerequisi│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
+│          │provider's own spellings.                                                   │          │
+│Defaults a│A profile in use can change a role's model but not drop the role; Delete is │          │
+│u User def│refused while a project or the new-project default selects it.              │          │
+│f Profiles│Future tasks use the new values; existing revisions and attempts stay       │          │
+│w Work cat│pinned.                                                                     │ediate    │
+│code, docu│Profile name                                                                │          │
+│L Review l│▏                                                                           │n) and the│
+│project's │Action                                                                      │          │
+│Checks: li│< Save >   click / Space to change                                          │          │
+│Keyboard r│planning provider/model                                                     │          │
+│i Report l│claude/opus                                                                 │ole in m  │
+│Defaults. │planning effort (optional)                                                  │          │
+│E Export s│high                                                                        │.         │
+│          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
@@ -286,7 +286,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -296,7 +296,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -314,6 +313,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -357,7 +357,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -367,24 +367,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │          ╭ Project model defaults ────────────────────────────────────────────────────╮          │
 │Mouse: Ena│Effective models for tasks defined now, and where each comes from (user     │          │
-│Run mode: │defaults, then the selected profile, then these overrides):                 │          │
-│Planner ap│planning: claude/opus / high [project override]                             │          │
-│Delivery: │execution: claude/opus / high [project override]                            │          │
-│Dependenci│review: claude/opus / high [project override]                               │ a        │
-│prerequisi│validation: claude/opus / high [project override]                           │          │
-│          │remediation: claude/opus / high [project override]                          │          │
-│Defaults a│operator: claude/opus / high [project override]                             │          │
-│u User def│New tasks copy these; existing revisions stay pinned. Break down uses the   │          │
-│f Profiles│planning model.                                                             │          │
-│w Work cat│The fields below are this project's own overrides: blank inherits the       │ediate    │
-│code, docu│profile or user default. "Start with these" also makes the models you set   │          │
-│L Review l│the user defaults for every project.                                        │n) and the│
-│project's │Use provider/model: codex/gpt-6-sol, claude/sonnet,                         │          │
-│Checks: li│opencode/anthropic/claude-sonnet-5-5.                                       │          │
-│Keyboard r│planning provider/model                                                     │          │
-│i Report l│claude/opus▏                                                                │ole in m  │
-│Defaults. │planning effort (optional)                                                  │          │
-│E Export s│high                                                                        │.         │
+│Planner ap│defaults, then the selected profile, then these overrides):                 │          │
+│Delivery: │planning: claude/opus / high [project override]                             │          │
+│Dependenci│execution: claude/opus / high [project override]                            │ a        │
+│prerequisi│review: claude/opus / high [project override]                               │          │
+│          │validation: claude/opus / high [project override]                           │          │
+│Defaults a│remediation: claude/opus / high [project override]                          │          │
+│u User def│operator: claude/opus / high [project override]                             │          │
+│f Profiles│New tasks copy these; existing revisions stay pinned. Break down uses the   │          │
+│w Work cat│planning model.                                                             │ediate    │
+│code, docu│The fields below are this project's own overrides: blank inherits the       │          │
+│L Review l│profile or user default. "Start with these" also makes the models you set   │n) and the│
+│project's │the user defaults for every project.                                        │          │
+│Checks: li│Use provider/model: codex/gpt-6-sol, claude/sonnet,                         │          │
+│Keyboard r│opencode/anthropic/claude-sonnet-5-5.                                       │          │
+│i Report l│planning provider/model                                                     │ole in m  │
+│Defaults. │claude/opus▏                                                                │          │
+│E Export s│planning effort (optional)                                                  │.         │
+│          │high                                                                        │          │
 │          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
@@ -428,7 +428,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -438,24 +438,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User def╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│f Profiles│A profile maps roles to models the existing providers run; it does not add  │          │
-│w Work cat│providers. Precedence: user defaults, then the project's profile, then      │ediate    │
-│code, docu│project overrides, then a task's own models.                                │          │
-│L Review l│This project: Anthropic · new projects: no default profile                  │n) and the│
-│project's │                                                                            │          │
-│Checks: li│Effective models for tasks defined now:                                     │          │
-│Keyboard r│planning: claude/opus / high [profile Anthropic]                            │          │
-│i Report l│execution: claude/opus / high [profile Anthropic]                           │ole in m  │
-│Defaults. │review: claude/opus / high [profile Anthropic]                              │          │
-│E Export s│validation: claude/opus / high [profile Anthropic]                          │.         │
+│u User defaults: what new projects start with; preview and apply them here.                       │
+│f Profiles╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│w Work cat│A profile maps roles to models the existing providers run; it does not add  │ediate    │
+│code, docu│providers. Precedence: user defaults, then the project's profile, then      │          │
+│L Review l│project overrides, then a task's own models.                                │n) and the│
+│project's │This project: Anthropic · new projects: no default profile                  │          │
+│Checks: li│                                                                            │          │
+│Keyboard r│Effective models for tasks defined now:                                     │          │
+│i Report l│planning: claude/opus / high [profile Anthropic]                            │ole in m  │
+│Defaults. │execution: claude/opus / high [profile Anthropic]                           │          │
+│E Export s│review: claude/opus / high [profile Anthropic]                              │.         │
+│          │validation: claude/opus / high [profile Anthropic]                          │          │
 │          │remediation: claude/opus / high [profile Anthropic]                         │          │
 │          │operator: claude/opus / high [profile Anthropic]                            │          │
 │          │                                                                            │          │
@@ -499,7 +499,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -509,24 +509,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
-│Planner ap╭ New profile ───────────────────────────────────────────────────────────────╮          │
-│Delivery: │Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
-│Dependenci│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │ a        │
-│prerequisi│provider's own spellings.                                                   │          │
-│          │A profile in use can change a role's model but not drop the role; Delete is │          │
-│Defaults a│refused while a project or the new-project default selects it.              │          │
-│u User def│Future tasks use the new values; existing revisions and attempts stay       │          │
-│f Profiles│pinned.                                                                     │          │
-│w Work cat│Profile name                                                                │ediate    │
-│code, docu│▏                                                                           │          │
-│L Review l│Action                                                                      │n) and the│
-│project's │< Save >   click / Space to change                                          │          │
-│Checks: li│planning provider/model                                                     │          │
-│Keyboard r│                                                                            │          │
-│i Report l│planning effort (optional)                                                  │ole in m  │
-│Defaults. │                                                                            │          │
-│E Export s│execution provider/model                                                    │.         │
+│Planner approval: Automatic                                                                       │
+│Delivery: ╭ New profile ───────────────────────────────────────────────────────────────╮          │
+│Dependenci│Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │ a        │
+│prerequisi│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
+│          │provider's own spellings.                                                   │          │
+│Defaults a│A profile in use can change a role's model but not drop the role; Delete is │          │
+│u User def│refused while a project or the new-project default selects it.              │          │
+│f Profiles│Future tasks use the new values; existing revisions and attempts stay       │          │
+│w Work cat│pinned.                                                                     │ediate    │
+│code, docu│Profile name                                                                │          │
+│L Review l│▏                                                                           │n) and the│
+│project's │Action                                                                      │          │
+│Checks: li│< Save >   click / Space to change                                          │          │
+│Keyboard r│planning provider/model                                                     │          │
+│i Report l│                                                                            │ole in m  │
+│Defaults. │planning effort (optional)                                                  │          │
+│E Export s│                                                                            │.         │
+│          │execution provider/model                                                    │          │
 │          │                                                                            │          │
 │          │execution effort (optional)                                                 │          │
 │          │                                                                            │          │
@@ -570,7 +570,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -580,7 +580,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -598,6 +597,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -641,7 +641,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -651,24 +651,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
-│Defaults a╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│u User def│A profile maps roles to models the existing providers run; it does not add  │          │
-│f Profiles│providers. Precedence: user defaults, then the project's profile, then      │          │
-│w Work cat│project overrides, then a task's own models.                                │ediate    │
-│code, docu│This project: Anthropic · new projects: no default profile                  │          │
-│L Review l│                                                                            │n) and the│
-│project's │Effective models for tasks defined now:                                     │          │
-│Checks: li│planning: claude/opus / high [profile Anthropic]                            │          │
-│Keyboard r│execution: claude/opus / high [profile Anthropic]                           │          │
-│i Report l│review: claude/opus / high [profile Anthropic]                              │ole in m  │
-│Defaults. │validation: claude/opus / high [profile Anthropic]                          │          │
-│E Export s│remediation: claude/opus / high [profile Anthropic]                         │.         │
+│Defaults apply to new tasks; existing revisions stay pinned.                                      │
+│u User def╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│f Profiles│A profile maps roles to models the existing providers run; it does not add  │          │
+│w Work cat│providers. Precedence: user defaults, then the project's profile, then      │ediate    │
+│code, docu│project overrides, then a task's own models.                                │          │
+│L Review l│This project: Anthropic · new projects: no default profile                  │n) and the│
+│project's │                                                                            │          │
+│Checks: li│Effective models for tasks defined now:                                     │          │
+│Keyboard r│planning: claude/opus / high [profile Anthropic]                            │          │
+│i Report l│execution: claude/opus / high [profile Anthropic]                           │ole in m  │
+│Defaults. │review: claude/opus / high [profile Anthropic]                              │          │
+│E Export s│validation: claude/opus / high [profile Anthropic]                          │.         │
+│          │remediation: claude/opus / high [profile Anthropic]                         │          │
 │          │operator: claude/opus / high [profile Anthropic]                            │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
@@ -712,7 +712,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -722,24 +722,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
-│Planner ap╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│Delivery: │This profile is used by project run-000000. Blank roles inherit the user    │          │
-│Dependenci│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │ a        │
-│prerequisi│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│          │spellings.                                                                  │          │
-│Defaults a│A profile in use can change a role's model but not drop the role; Delete is │          │
-│u User def│refused while a project or the new-project default selects it.              │          │
-│f Profiles│Future tasks use the new values; existing revisions and attempts stay       │          │
-│w Work cat│pinned.                                                                     │ediate    │
-│code, docu│Profile name                                                                │          │
-│L Review l│Anthropic▏                                                                  │n) and the│
-│project's │Action                                                                      │          │
-│Checks: li│< Save >   click / Space to change                                          │          │
-│Keyboard r│planning provider/model                                                     │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │planning effort (optional)                                                  │          │
-│E Export s│high                                                                        │.         │
+│Planner approval: Automatic                                                                       │
+│Delivery: ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│Dependenci│This profile is used by project run-000000. Blank roles inherit the user    │ a        │
+│prerequisi│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
+│          │opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│Defaults a│spellings.                                                                  │          │
+│u User def│A profile in use can change a role's model but not drop the role; Delete is │          │
+│f Profiles│refused while a project or the new-project default selects it.              │          │
+│w Work cat│Future tasks use the new values; existing revisions and attempts stay       │ediate    │
+│code, docu│pinned.                                                                     │          │
+│L Review l│Profile name                                                                │n) and the│
+│project's │Anthropic▏                                                                  │          │
+│Checks: li│Action                                                                      │          │
+│Keyboard r│< Save >   click / Space to change                                          │          │
+│i Report l│planning provider/model                                                     │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│planning effort (optional)                                                  │.         │
+│          │high                                                                        │          │
 │          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
@@ -783,7 +783,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -793,24 +793,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
-│Planner ap╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│Delivery: │This profile is used by project run-000000. Blank roles inherit the user    │          │
-│Dependenci│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │ a        │
-│prerequisi│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│          │spellings.                                                                  │          │
-│Defaults a│A profile in use can change a role's model but not drop the role; Delete is │          │
-│u User def│refused while a project or the new-project default selects it.              │          │
-│f Profiles│Future tasks use the new values; existing revisions and attempts stay       │          │
-│w Work cat│pinned.                                                                     │ediate    │
-│code, docu│Profile name                                                                │          │
-│L Review l│Anthropic                                                                   │n) and the│
-│project's │Action                                                                      │          │
-│Checks: li│< Delete profile >   click / Space to change                                │          │
-│Keyboard r│planning provider/model                                                     │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │planning effort (optional)                                                  │          │
-│E Export s│high                                                                        │.         │
+│Planner approval: Automatic                                                                       │
+│Delivery: ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│Dependenci│This profile is used by project run-000000. Blank roles inherit the user    │ a        │
+│prerequisi│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
+│          │opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│Defaults a│spellings.                                                                  │          │
+│u User def│A profile in use can change a role's model but not drop the role; Delete is │          │
+│f Profiles│refused while a project or the new-project default selects it.              │          │
+│w Work cat│Future tasks use the new values; existing revisions and attempts stay       │ediate    │
+│code, docu│pinned.                                                                     │          │
+│L Review l│Profile name                                                                │n) and the│
+│project's │Anthropic                                                                   │          │
+│Checks: li│Action                                                                      │          │
+│Keyboard r│< Delete profile >   click / Space to change                                │          │
+│i Report l│planning provider/model                                                     │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│planning effort (optional)                                                  │.         │
+│          │high                                                                        │          │
 │          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
@@ -854,7 +854,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -864,24 +864,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
-│Defaults a╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│u User def│A profile maps roles to models the existing providers run; it does not add  │          │
-│f Profiles│providers. Precedence: user defaults, then the project's profile, then      │          │
-│w Work cat│project overrides, then a task's own models.                                │ediate    │
-│code, docu│This project: Anthropic · new projects: no default profile                  │          │
-│L Review l│                                                                            │n) and the│
-│project's │Effective models for tasks defined now:                                     │          │
-│Checks: li│planning: claude/opus / high [profile Anthropic]                            │          │
-│Keyboard r│execution: claude/opus / high [profile Anthropic]                           │          │
-│i Report l│review: claude/opus / high [profile Anthropic]                              │ole in m  │
-│Defaults. │validation: claude/opus / high [profile Anthropic]                          │          │
-│E Export s│remediation: claude/opus / high [profile Anthropic]                         │.         │
+│Defaults apply to new tasks; existing revisions stay pinned.                                      │
+│u User def╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│f Profiles│A profile maps roles to models the existing providers run; it does not add  │          │
+│w Work cat│providers. Precedence: user defaults, then the project's profile, then      │ediate    │
+│code, docu│project overrides, then a task's own models.                                │          │
+│L Review l│This project: Anthropic · new projects: no default profile                  │n) and the│
+│project's │                                                                            │          │
+│Checks: li│Effective models for tasks defined now:                                     │          │
+│Keyboard r│planning: claude/opus / high [profile Anthropic]                            │          │
+│i Report l│execution: claude/opus / high [profile Anthropic]                           │ole in m  │
+│Defaults. │review: claude/opus / high [profile Anthropic]                              │          │
+│E Export s│validation: claude/opus / high [profile Anthropic]                          │.         │
+│          │remediation: claude/opus / high [profile Anthropic]                         │          │
 │          │operator: claude/opus / high [profile Anthropic]                            │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
@@ -925,7 +925,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -935,7 +935,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -953,6 +952,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -996,7 +996,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1006,24 +1006,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User def╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│f Profiles│A profile maps roles to models the existing providers run; it does not add  │          │
-│w Work cat│providers. Precedence: user defaults, then the project's profile, then      │ediate    │
-│code, docu│project overrides, then a task's own models.                                │          │
-│L Review l│This project: no profile · new projects: no default profile                 │n) and the│
-│project's │                                                                            │          │
-│Checks: li│Effective models for tasks defined now:                                     │          │
-│Keyboard r│planning: claude/opus / high [user defaults]                                │          │
-│i Report l│execution: claude/sonnet / high [user defaults]                             │ole in m  │
-│Defaults. │review: claude/opus / high [user defaults]                                  │          │
-│E Export s│validation: claude/sonnet / high [user defaults]                            │.         │
+│u User defaults: what new projects start with; preview and apply them here.                       │
+│f Profiles╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│w Work cat│A profile maps roles to models the existing providers run; it does not add  │ediate    │
+│code, docu│providers. Precedence: user defaults, then the project's profile, then      │          │
+│L Review l│project overrides, then a task's own models.                                │n) and the│
+│project's │This project: no profile · new projects: no default profile                 │          │
+│Checks: li│                                                                            │          │
+│Keyboard r│Effective models for tasks defined now:                                     │          │
+│i Report l│planning: claude/opus / high [user defaults]                                │ole in m  │
+│Defaults. │execution: claude/sonnet / high [user defaults]                             │          │
+│E Export s│review: claude/opus / high [user defaults]                                  │.         │
+│          │validation: claude/sonnet / high [user defaults]                            │          │
 │          │remediation: claude/fable / high [user defaults]                            │          │
 │          │operator: claude/fable / high [remediation model]                           │          │
 │          │                                                                            │          │
@@ -1067,7 +1067,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1077,24 +1077,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
-│Planner ap╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│Delivery: │This profile is unused. Blank roles inherit the user defaults. Use          │          │
-│Dependenci│provider/model: codex/gpt-6-sol, claude/opus,                               │ a        │
-│prerequisi│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│          │spellings.                                                                  │          │
-│Defaults a│A profile in use can change a role's model but not drop the role; Delete is │          │
-│u User def│refused while a project or the new-project default selects it.              │          │
-│f Profiles│Future tasks use the new values; existing revisions and attempts stay       │          │
-│w Work cat│pinned.                                                                     │ediate    │
-│code, docu│Profile name                                                                │          │
-│L Review l│Anthropic▏                                                                  │n) and the│
-│project's │Action                                                                      │          │
-│Checks: li│< Save >   click / Space to change                                          │          │
-│Keyboard r│planning provider/model                                                     │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │planning effort (optional)                                                  │          │
-│E Export s│high                                                                        │.         │
+│Planner approval: Automatic                                                                       │
+│Delivery: ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│Dependenci│This profile is unused. Blank roles inherit the user defaults. Use          │ a        │
+│prerequisi│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
+│          │opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│Defaults a│spellings.                                                                  │          │
+│u User def│A profile in use can change a role's model but not drop the role; Delete is │          │
+│f Profiles│refused while a project or the new-project default selects it.              │          │
+│w Work cat│Future tasks use the new values; existing revisions and attempts stay       │ediate    │
+│code, docu│pinned.                                                                     │          │
+│L Review l│Profile name                                                                │n) and the│
+│project's │Anthropic▏                                                                  │          │
+│Checks: li│Action                                                                      │          │
+│Keyboard r│< Save >   click / Space to change                                          │          │
+│i Report l│planning provider/model                                                     │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│planning effort (optional)                                                  │.         │
+│          │high                                                                        │          │
 │          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
@@ -1138,7 +1138,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1148,7 +1148,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -1166,6 +1165,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1209,7 +1209,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1219,7 +1219,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -1227,16 +1226,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│w Work cat│A profile maps roles to models the existing providers run; it does not add  │ediate    │
-│code, docu│providers. Precedence: user defaults, then the project's profile, then      │          │
-│L Review l│project overrides, then a task's own models.                                │n) and the│
-│project's │This project: no profile · new projects: no default profile                 │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│Effective models for tasks defined now:                                     │          │
-│i Report l│planning: claude/opus / high [user defaults]                                │ole in m  │
-│Defaults. │execution: claude/sonnet / high [user defaults]                             │          │
-│E Export s│review: claude/opus / high [user defaults]                                  │.         │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work cat╭ Model profiles ────────────────────────────────────────────────────────────╮ediate    │
+│code, docu│A profile maps roles to models the existing providers run; it does not add  │          │
+│L Review l│providers. Precedence: user defaults, then the project's profile, then      │n) and the│
+│project's │project overrides, then a task's own models.                                │          │
+│Checks: li│This project: no profile · new projects: no default profile                 │          │
+│Keyboard r│                                                                            │          │
+│i Report l│Effective models for tasks defined now:                                     │ole in m  │
+│Defaults. │planning: claude/opus / high [user defaults]                                │          │
+│E Export s│execution: claude/sonnet / high [user defaults]                             │.         │
+│          │review: claude/opus / high [user defaults]                                  │          │
 │          │validation: claude/sonnet / high [user defaults]                            │          │
 │          │remediation: claude/fable / high [user defaults]                            │          │
 │          │operator: claude/fable / high [remediation model]                           │          │
@@ -1280,7 +1280,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1290,24 +1290,24 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
-│Planner ap╭ Profile Qwen ──────────────────────────────────────────────────────────────╮          │
-│Delivery: │This profile is unused. Blank roles inherit the user defaults. Use          │          │
-│Dependenci│provider/model: codex/gpt-6-sol, claude/opus,                               │ a        │
-│prerequisi│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│          │spellings.                                                                  │          │
-│Defaults a│A profile in use can change a role's model but not drop the role; Delete is │          │
-│u User def│refused while a project or the new-project default selects it.              │          │
-│f Profiles│Future tasks use the new values; existing revisions and attempts stay       │          │
-│w Work cat│pinned.                                                                     │ediate    │
-│code, docu│Profile name                                                                │          │
-│L Review l│Qwen▏                                                                       │n) and the│
-│project's │Action                                                                      │          │
-│Checks: li│< Save >   click / Space to change                                          │          │
-│Keyboard r│planning provider/model                                                     │          │
-│i Report l│                                                                            │ole in m  │
-│Defaults. │planning effort (optional)                                                  │          │
-│E Export s│                                                                            │.         │
+│Planner approval: Automatic                                                                       │
+│Delivery: ╭ Profile Qwen ──────────────────────────────────────────────────────────────╮          │
+│Dependenci│This profile is unused. Blank roles inherit the user defaults. Use          │ a        │
+│prerequisi│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
+│          │opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│Defaults a│spellings.                                                                  │          │
+│u User def│A profile in use can change a role's model but not drop the role; Delete is │          │
+│f Profiles│refused while a project or the new-project default selects it.              │          │
+│w Work cat│Future tasks use the new values; existing revisions and attempts stay       │ediate    │
+│code, docu│pinned.                                                                     │          │
+│L Review l│Profile name                                                                │n) and the│
+│project's │Qwen▏                                                                       │          │
+│Checks: li│Action                                                                      │          │
+│Keyboard r│< Save >   click / Space to change                                          │          │
+│i Report l│planning provider/model                                                     │ole in m  │
+│Defaults. │                                                                            │          │
+│E Export s│planning effort (optional)                                                  │.         │
+│          │                                                                            │          │
 │          │execution provider/model                                                    │          │
 │          │opencode/vendor/qwen                                                        │          │
 │          │execution effort (optional)                                                 │          │
@@ -1351,7 +1351,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1361,7 +1361,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -1379,6 +1378,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

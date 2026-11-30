@@ -26,7 +26,7 @@
 │                                            ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -59,7 +59,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Current task attempt recorded             ││                                                              │
 │• #1 created: Observed execution            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
@@ -92,7 +92,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution

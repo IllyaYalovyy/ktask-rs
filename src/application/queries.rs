@@ -14,7 +14,7 @@ pub struct Event {
     pub message: String,
 }
 
-const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason, attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id, counted_from, closed_at_ms";
+const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason, attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id, counted_from, closed_at_ms, stop_after_completion";
 pub(super) const TASK_ORDER: &str = "CASE WHEN closed_at_ms IS NULL THEN 0 ELSE 1 END, CASE WHEN attempt_state = 'running' THEN 0 ELSE 1 END, closed_at_ms DESC, CASE WHEN closed_at_ms IS NOT NULL THEN id END DESC, order_key";
 pub struct WaitingResume {
     pub resume_at_ms: Option<i64>,
@@ -43,6 +43,7 @@ fn task_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<Task> {
         attempts: Vec::new(),
         counted_from: r.get(10)?,
         closed_at_ms: r.get(11)?,
+        stop_after_completion: r.get(12)?,
     })
 }
 fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {
@@ -880,32 +881,11 @@ impl Service {
         let mut queue = Vec::new();
         let mut history = Vec::new();
         {
-            let mut stmt = tx.prepare_cached(&format!("SELECT id, row_version, lifecycle, status, order_key, resolution_reason, attempts_used, closed_at_ms, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id, counted_from FROM task_details WHERE project_id = ?1 ORDER BY {TASK_ORDER}"))?;
-            let rows = stmt.query_map([self.project_id], |r| {
-                Ok((
-                    Task {
-                        id: r.get(0)?,
-                        version: r.get(1)?,
-                        lifecycle: r.get(2)?,
-                        status: r.get(3)?,
-                        order_key: r.get(4)?,
-                        origin_task_id: r.get(9)?,
-                        origin_attempt_id: r.get(10)?,
-                        follow_ups: Vec::new(),
-                        resolution_reason: r.get(5)?,
-                        resolved_by: r.get(8)?,
-                        lifecycle_events: Vec::new(),
-                        attempts_used: r.get(6)?,
-                        revisions: Vec::new(),
-                        attempts: Vec::new(),
-                        counted_from: r.get(11)?,
-                        closed_at_ms: r.get(7)?,
-                    },
-                    r.get::<_, Option<i64>>(7)?,
-                ))
-            })?;
+            let mut stmt = tx.prepare_cached(&format!("SELECT {TASK_COLUMNS} FROM task_details WHERE project_id = ?1 ORDER BY {TASK_ORDER}"))?;
+            let rows = stmt.query_map([self.project_id], task_row)?;
             for row in rows {
-                let (mut task, closed) = row?;
+                let mut task = row?;
+                let closed = task.closed_at_ms;
                 task.revisions = revisions(&tx, task.id)?;
                 require(
                     !task.revisions.is_empty(),
@@ -931,9 +911,12 @@ impl Service {
             stmt.query_map([self.project_id], |r| Ok((r.get(0)?, r.get(1)?)))?
                 .collect::<rusqlite::Result<Vec<_>>>()?
         };
+        // A marked completion moves the task to History and stops the session together.
+        let session = super::session::read_session(&tx, self.project_id)?;
         tx.commit()?;
         self.observed_data_version = version;
         Ok(Snapshot {
+            session,
             queue,
             history,
             events,

@@ -2,7 +2,7 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue pref╭ Add task ──────────────────────────────────────────────────────────────────╮
+ Queue · Ne╭ Add task ──────────────────────────────────────────────────────────────────╮
  Queue · 12│Title, goal, and acceptance check are required.                             │
  Filter: Al│Blank execution fields use defaults; with a new model, blank effort means   │
 ╭ Queue · 1│none.                                                                       │──────────╮
@@ -22,16 +22,16 @@
 │  #14  Pen│                                                                            │          │
 │  #15  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 ╰──────────│                                                                            │──────────╯
-[Copy] [r R╰────────────────────────────────────────────────────────────────────────────╯]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+[Copy] [r R╰────────────────────────────────────────────────────────────────────────────╯t]
+[D Mark done] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
+[? Help] [q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ POSITION PREVIEW · 100x28 · keyboard
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 121 · History 121
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  Queue · 121 shown / 121 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 121 / 121 · Model ───────────────────────────────╮╭ Details · click for full ────────────╮
@@ -51,8 +51,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #120 Pending  Instance isolation · case … economy medium││Remediation: capable / high           │
 │› #242 Pending  Renamed task                economy medium││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done]
-[x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear]
-[S Stats] [? Help] [q Quit]
+[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models]
+[D Mark done] [x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 #241 copied to the queue as #242
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

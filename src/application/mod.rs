@@ -368,6 +368,7 @@ pub struct Task {
     pub lifecycle: String,
     pub status: String,
     pub order_key: String,
+    pub stop_after_completion: bool,
     pub origin_task_id: Option<i64>,
     pub origin_attempt_id: Option<i64>,
     pub follow_ups: Vec<(i64, String)>,
@@ -410,6 +411,7 @@ impl Task {
     }
 }
 pub struct Snapshot {
+    pub(crate) session: Option<session::ExecutionSession>,
     pub queue: Vec<Task>,
     pub history: Vec<Task>,
     /// Newest first: (task id, message).
@@ -636,14 +638,13 @@ fn register(tx: &Connection, root: &Path, name: Option<&str>) -> Result<(i64, St
     )?;
     let user = user_defaults::read_user_defaults(tx)?;
     tx.execute(
-        "INSERT INTO projects(name, root_path, created_at_ms, check_before_task, agent_network, initial_continuation, initial_planner_approval, profile_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, (SELECT default_profile_id FROM user_defaults WHERE id = 1))",
+        "INSERT INTO projects(name, root_path, created_at_ms, check_before_task, agent_network, initial_planner_approval, profile_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, (SELECT default_profile_id FROM user_defaults WHERE id = 1))",
         params![
             name,
             root.as_os_str().as_encoded_bytes(),
             now_ms(),
             user.check_before_task,
             user.agent_network,
-            user.continuation.name(),
             user.planner_approval.name()
         ],
     )?;

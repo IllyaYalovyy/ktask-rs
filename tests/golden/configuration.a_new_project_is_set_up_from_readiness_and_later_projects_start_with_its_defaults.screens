@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -38,7 +38,7 @@
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -47,7 +47,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -83,7 +83,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -92,7 +92,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -128,7 +128,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -137,7 +137,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -173,7 +173,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -182,7 +182,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -218,7 +218,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Project configuration saved
@@ -227,7 +227,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -263,7 +263,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Project configuration saved
@@ -272,7 +272,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 ╭ Project model defaults ────────────────────────────────────────────────────╮
  No current task│Effective models for tasks defined now, and where each comes from (user     │
- Queue preferenc│defaults, then the selected profile, then these overrides):                 │
+ Queue · no queu│defaults, then the selected profile, then these overrides):                 │
  Current Task   │planning: unconfigured [unset]                                              │
                 │execution: unconfigured [unset]                                             │
 ╭ Ready ────────│review: unconfigured [unset]                                                │───────────────╮
@@ -317,7 +317,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 ╭ Project model defaults ────────────────────────────────────────────────────╮
  No current task│Effective models for tasks defined now, and where each comes from (user     │
- Queue preferenc│defaults, then the selected profile, then these overrides):                 │
+ Queue · no queu│defaults, then the selected profile, then these overrides):                 │
  Current Task   │planning: unconfigured [unset]                                              │
                 │execution: unconfigured [unset]                                             │
 ╭ Ready ────────│review: unconfigured [unset]                                                │───────────────╮
@@ -362,7 +362,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -398,7 +398,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Project configuration saved
@@ -407,7 +407,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -443,7 +443,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Project configuration saved
@@ -452,7 +452,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -462,7 +462,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: local via origin/master                                                                           │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -479,6 +478,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                             │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
 │E Export settings and o Import settings move this project's settings to another computer.                   │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -497,38 +497,38 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Project: project                                                                                            │
 │Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource   │
-│limits.        ╭ Project preferences ───────────────────────────────────────────────────────╮               │
-│Preferences: sa│Saved per project in this instance. Keyboard stays available.               │               │
-│               │This policy controls new breakdown and repair tasks.                        │               │
-│Mouse: Enabled │Run mode applies to the next Run/resume/retry.                              │               │
-│Run mode: Conti│Agent network applies to execution and repair workers. On permits network   │               │
-│Planner approva│access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │               │
-│Delivery: local│Claude Code and OpenCode cannot enforce Off, so their writable turns are    │               │
-│Dependencies: m│blocked.                                                                    │erequisite is  │
-│missing. CLI re│Check before task runs the project checks on a task's clean starting        │               │
-│               │commit; a red start enters bounded automatic repair with the original task  │               │
-│Defaults apply │goal.                                                                       │               │
-│u User defaults│Mouse                                                                       │               │
-│f Profiles: nam│< Enabled >   click / Space to change                                       │               │
-│w Work categori│Planner approval                                                            │e code,        │
-│documents or ar│< Automatic >   click / Space to change                                     │               │
-│L Review lenses│Run mode                                                                    │d the project's│
-│default selecti│< Continue queue >   click / Space to change                                │               │
-│Checks: list, a│Agent network                                                               │               │
-│Keyboard remain│< Off >   click / Space to change                                           │               │
-│i Report limits│Check before task                                                           │n m Defaults.  │
-│E Export settin│< On >   click / Space to change                                            │               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│limits.                                                                                                     │
+│Preferences: sa╭ Project preferences ───────────────────────────────────────────────────────╮               │
+│               │Saved per project in this instance. Keyboard stays available.               │               │
+│Mouse: Enabled │This policy controls new breakdown and repair tasks.                        │               │
+│Planner approva│Agent network applies to execution and repair workers. On permits network   │               │
+│Delivery: local│access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │               │
+│Dependencies: m│Claude Code and OpenCode cannot enforce Off, so their writable turns are    │erequisite is  │
+│missing. CLI re│blocked.                                                                    │               │
+│               │Check before task runs the project checks on a task's clean starting        │               │
+│Defaults apply │commit; a red start enters bounded automatic repair with the original task  │               │
+│u User defaults│goal.                                                                       │               │
+│f Profiles: nam│Mouse                                                                       │               │
+│w Work categori│< Enabled >   click / Space to change                                       │e code,        │
+│documents or ar│Planner approval                                                            │               │
+│L Review lenses│< Automatic >   click / Space to change                                     │d the project's│
+│default selecti│Agent network                                                               │               │
+│Checks: list, a│< Off >   click / Space to change                                           │               │
+│Keyboard remain│Check before task                                                           │               │
+│i Report limits│< On >   click / Space to change                                            │n m Defaults.  │
+│E Export settin│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 │               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -542,7 +542,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -552,7 +552,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: local via origin/master                                                                           │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -569,6 +568,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                             │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
 │E Export settings and o Import settings move this project's settings to another computer.                   │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

@@ -2,7 +2,7 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #241 · Pending   |   Queue 121 · History 120
- Run one preference · Next #1: Recover a failed check · m: run mode i…
+ Queue · Next #1: Recover a failed check
  #241 Repair first
  Ready · r Run starts a simulated attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,8 +17,8 @@
 │  work preserved · retry…   ││                                      │
 │• Workspace #241: useful    ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run one] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
 @@ HANDOFF EVENTS · 70x22 · keyboard
@@ -36,8 +36,8 @@ Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
 │retained                                                            │
 │#241 saved · mock workspace                                         │
 │Configuration applied · session only                                │
-│Configuration applied · session only                                │
 │Check failed · #1                                                   │
+│Execution stopped                                                   │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │

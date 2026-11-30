@@ -71,6 +71,10 @@ impl App {
                             && task.status().allows(TaskAction::Restart)
                     })
             }
+            Action::SetStopAfter => {
+                matches!(self.view, View::Current | View::Queue)
+                    && allows(selected, TaskAction::SetStopAfter)
+            }
             Action::MarkDone => queue_or_current && allows(selected, TaskAction::MarkDone),
             Action::CancelTask => queue_or_current && allows(selected, TaskAction::Cancel),
             Action::Supersede | Action::Breakdown => {
@@ -133,6 +137,7 @@ impl App {
             Action::Stop => TaskAction::Stop,
             Action::Restart => TaskAction::Restart,
             Action::MarkDone => TaskAction::MarkDone,
+            Action::SetStopAfter => TaskAction::SetStopAfter,
             Action::CancelTask => TaskAction::Cancel,
             Action::Supersede | Action::Breakdown => TaskAction::Supersede,
             Action::CopyToQueue => TaskAction::CopyToQueue,
@@ -328,9 +333,11 @@ impl App {
                 }
             }
             Action::Copy => unreachable!("handled before selection is cleared"),
-            Action::Run | Action::Pause | Action::Approve | Action::Readiness => {
-                self.backend.act(&mut self.screen, action)
-            }
+            Action::Run
+            | Action::Pause
+            | Action::Approve
+            | Action::Readiness
+            | Action::SetStopAfter => self.backend.act(&mut self.screen, action),
             Action::Stats => match self.backend.stats(&self.screen) {
                 Ok(dialog) => self.dialog = Some(dialog),
                 Err(error) => self.message(error),

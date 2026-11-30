@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Blocked setup
  Run blocked · Missin╭ Execution readiness ───────────────────────────────────────────────────────╮
 ╭ Status · Enter: det│Run blocked · 3 blocker(s)                                                  │────────────────────╮
@@ -28,12 +28,12 @@
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │                    │
+│                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -41,7 +41,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Blocked setup
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -71,8 +71,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

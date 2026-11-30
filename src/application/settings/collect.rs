@@ -68,8 +68,8 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
         agent_network: Some(agent_network),
         check_before_task: Some(check_before_task),
         preferences: PreferenceValues {
+            legacy_run_mode: (),
             mouse: Some(preferences.mouse),
-            run_mode: Some(preferences.continuation),
             planner_approval: Some(preferences.planner_approval),
         },
         categories: categories_of(db, Some(id))?,
@@ -101,10 +101,10 @@ fn shared_settings(db: &Connection) -> Result<Shared> {
     let user = user_defaults::read_user_defaults(db)?;
     Ok(Shared {
         user_defaults: UserValues {
+            legacy_run_mode: (),
             agent_network: Some(user.agent_network),
             check_before_task: Some(user.check_before_task),
             check_timeout_ms: Some(user.check_timeout_ms),
-            run_mode: Some(user.continuation),
             planner_approval: Some(user.planner_approval),
             delivery_mode: Some(user.delivery_mode),
             default_profile: Some(user.default_profile),

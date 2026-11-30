@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Verify a local text file without Android
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -22,8 +22,8 @@
 │• All prerequisites verified; Run resumes   ││                                                    │
 │  the task                                  ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
+[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -51,7 +51,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -60,7 +60,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Verify a local text file without Android
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
@@ -97,7 +97,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -143,7 +143,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution

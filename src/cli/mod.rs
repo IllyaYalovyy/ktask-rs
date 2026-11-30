@@ -582,9 +582,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             reason,
         )?;
         let message = if *background {
-            let queue = service.preferences(&paths.config)?.continuation
-                == application::preferences::Continuation::Queue;
-            crate::runner::background(&mut service, &paths, queue, false)?;
+            crate::runner::background(&mut service, &paths, true, false)?;
             "Runner started; inspect Current in the TUI".to_owned()
         } else {
             crate::runner::run(&mut service, &paths, &crate::runner::Options::default())?
@@ -598,7 +596,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         );
     }
     if let Command::Run {
-        queue,
+        queue: _,
         one,
         background,
         notify,
@@ -625,7 +623,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                 storage_resume = Some(crate::runner::StorageResume {
                     pause: pause.clone(),
                     value: *to,
-                    queue_override: if *queue || *one { Some(*queue) } else { None },
+                    queue_override: Some(!*one),
                 });
             } else {
                 let current = service
@@ -639,24 +637,8 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                 ));
             }
         }
-        let resuming = storage_pause.is_some()
-            || service
-                .current_task()?
-                .is_some_and(|task| matches!(task.status.as_str(), "paused" | "waiting"));
-        let queue = *queue
-            || (!*one
-                && if resuming {
-                    service.execution_session()?.map_or(
-                        service.preferences(&paths.config)?.continuation
-                            == application::preferences::Continuation::Queue,
-                        |session| session.mode == "queue",
-                    )
-                } else {
-                    service.preferences(&paths.config)?.continuation
-                        == application::preferences::Continuation::Queue
-                });
         let options = crate::runner::Options {
-            queue,
+            queue: !*one,
             notify: *notify,
             continue_session: *continue_session,
             observed_launch: observed_launch.clone(),

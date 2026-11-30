@@ -29,35 +29,11 @@ impl PlannerApproval {
             .find(|value| value.name() == name)
     }
 }
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Continuation {
-    Single,
-    /// The supervisor keeps taking the next task until something needs the owner.
-    #[default]
-    Queue,
-}
-impl Continuation {
-    /// The name stored in SQLite and shown by the CLI.
-    pub const fn name(self) -> &'static str {
-        match self {
-            Self::Single => "single",
-            Self::Queue => "queue",
-        }
-    }
-    pub fn parse(name: &str) -> Option<Self> {
-        [Self::Single, Self::Queue]
-            .into_iter()
-            .find(|value| value.name() == name)
-    }
-}
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Preferences {
     pub version: u64,
     pub mouse: bool,
     pub planner_approval: PlannerApproval,
-    pub continuation: Continuation,
 }
 impl Default for Preferences {
     fn default() -> Self {
@@ -65,10 +41,19 @@ impl Default for Preferences {
             version: 0,
             mouse: true,
             planner_approval: PlannerApproval::default(),
-            continuation: Continuation::default(),
         }
     }
 }
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SavedPreferences {
+    version: u64,
+    mouse: bool,
+    planner_approval: PlannerApproval,
+    #[serde(rename = "continuation", default)]
+    _legacy_continuation: Option<serde::de::IgnoredAny>,
+}
+
 /// Where one project's preferences are saved below the instance's `config` directory.
 pub(super) fn path(config: &Path, project: i64) -> PathBuf {
     config.join(format!("project-{project}.json"))
@@ -77,24 +62,23 @@ pub(super) fn path(config: &Path, project: i64) -> PathBuf {
 /// The saved file, or what the project started with from the user defaults.
 pub(super) fn read(db: &Connection, project: i64, config: &Path) -> Result<Preferences> {
     match fs::read(path(config, project)) {
-        Ok(data) => serde_json::from_slice(&data)
-            .map_err(|e| Error::Conflict(format!("Invalid preferences: {e}"))),
+        Ok(data) => {
+            let saved: SavedPreferences = serde_json::from_slice(&data)
+                .map_err(|e| Error::Conflict(format!("Invalid preferences: {e}")))?;
+            Ok(Preferences {
+                version: saved.version,
+                mouse: saved.mouse,
+                planner_approval: saved.planner_approval,
+            })
+        }
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            let (continuation, approval): (Continuation, PlannerApproval) = db.query_row(
-                "SELECT initial_continuation, initial_planner_approval FROM projects WHERE id=?1",
+            let approval: String = db.query_row(
+                "SELECT initial_planner_approval FROM projects WHERE id=?1",
                 [project],
-                |r| {
-                    let continuation: String = r.get(0)?;
-                    let approval: String = r.get(1)?;
-                    Ok((
-                        Continuation::parse(&continuation).unwrap_or_default(),
-                        PlannerApproval::parse(&approval).unwrap_or_default(),
-                    ))
-                },
+                |r| r.get(0),
             )?;
             Ok(Preferences {
-                continuation,
-                planner_approval: approval,
+                planner_approval: PlannerApproval::parse(&approval).unwrap_or_default(),
                 ..Preferences::default()
             })
         }

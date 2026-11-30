@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Commit identity is missing
  Run blocked · Git commit identity: Git user.name and user.email must
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,15 +17,15 @@
 │  commit identity is not…   ││                                      │
 │• #1 created: Commit        ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 command conflict: Git commit identity is not configured for this proj…
 @@ STARTUP ERROR · 120x30 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Commit identity is missing
  Run blocked · Git commit identity: Git user.name and user.email must be configured for this project · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -47,8 +47,8 @@ command conflict: Git commit identity is not configured for this proj…
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 command conflict: Git commit identity is not configured for this project; run git config user.name 'Your Name' && git c…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

@@ -6,7 +6,7 @@ use ktask_rs_mk3::application::{
     categories::{self, Category, Templates},
     configuration::{Defaults, MODEL_ROLES, ProjectCheck},
     lenses::Lens,
-    preferences::{Continuation, PlannerApproval, Preferences},
+    preferences::{PlannerApproval, Preferences},
     user_defaults::UserDefaults,
 };
 
@@ -207,7 +207,6 @@ fn configured_source() -> Result<Computer> {
             version: 0,
             mouse: false,
             planner_approval: PlannerApproval::ReviewRequired,
-            continuation: Continuation::Single,
         },
     )?;
     Ok(source)
@@ -1117,10 +1116,10 @@ fn demo_settings_move_through_memory_files_without_a_database() -> Result {
             press(&mut t, mouse, "o", "o Import settings")?;
             shown(&t, case, "IMPORT", "/demo/settings.json")?;
             press(&mut t, mouse, "\x13", "Apply")?;
-            let preview = shown(&t, case, "PREVIEW", "2 to change, 1 left")?;
+            let preview = shown(&t, case, "PREVIEW", "1 to change, 1 left")?;
             assert!(preview.contains("preview · simulated"), "{preview}");
             press(&mut t, mouse, "\x13", "Apply")?;
-            shown(&t, case, "IMPORTED", "Continue queue: Disabled")?;
+            shown(&t, case, "IMPORTED", "Planner approval: Review required")?;
 
             // The exported session settings are read back from memory.
             press(&mut t, mouse, "o", "o Import settings")?;
@@ -1129,9 +1128,9 @@ fn demo_settings_move_through_memory_files_without_a_database() -> Result {
             })?;
             type_path(&mut t, case, "/demo/my-settings.json")?;
             press(&mut t, mouse, "\x13", "Apply")?;
-            shown(&t, case, "PREVIEW BACK", "2 to change, 1 left")?;
+            shown(&t, case, "PREVIEW BACK", "1 to change, 1 left")?;
             press(&mut t, mouse, "\x13", "Apply")?;
-            shown(&t, case, "RESTORED", "Continue queue: Enabled")?;
+            shown(&t, case, "RESTORED", "Planner approval: Automatic")?;
 
             press(&mut t, mouse, "o", "o Import settings")?;
             t.screen("import form", |s| s.contains("Import settings · in-memory"))?;

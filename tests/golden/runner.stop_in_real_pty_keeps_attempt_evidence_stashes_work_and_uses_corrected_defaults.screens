@@ -34,7 +34,7 @@
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix]
 [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -75,7 +75,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
@@ -116,7 +116,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
@@ -157,7 +157,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started                        ││                                                                                            │
 │• Current task attempt recorded             ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
@@ -198,7 +198,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started          │Remediation provider/model                                                  │                              │
 │• Current task attempt recorde│codex/remediation                                                           │                              │
 ╰──────────────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────────────────────────╯
-[Copy] [r Run queue] [D Mark do│                                                                            │[m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [│                                                                            │adiness] [Enter Details]
 [o Log] [a Add] [i Investigate]│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
                                │                                                                            │
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
@@ -239,7 +239,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started          │Project defaults                                                            │                              │
 │• Current task attempt recorde│< Apply current project defaults >   click / Space to change                │                              │
 ╰──────────────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────────────────────────╯
-[Copy] [r Run queue] [D Mark do│                                                                            │[m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [│                                                                            │adiness] [Enter Details]
 [o Log] [a Add] [i Investigate]│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
                                │                                                                            │
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
@@ -280,7 +280,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -362,7 +362,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started                        ││                                                                                            │
 │• Current task attempt recorded             ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
@@ -403,7 +403,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started          │Remediation provider/model                                                  │                              │
 │• Current task attempt recorde│codex/remediation                                                           │                              │
 ╰──────────────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────────────────────────╯
-[Copy] [r Run queue] [D Mark do│                                                                            │[m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [│                                                                            │adiness] [Enter Details]
 [o Log] [a Add] [i Investigate]│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
                                │                                                                            │
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
@@ -444,7 +444,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started          │Project defaults                                                            │                              │
 │• Current task attempt recorde│< Apply current project defaults >   click / Space to change                │                              │
 ╰──────────────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────────────────────────╯
-[Copy] [r Run queue] [D Mark do│                                                                            │[m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [│                                                                            │adiness] [Enter Details]
 [o Log] [a Add] [i Investigate]│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
                                │                                                                            │
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯

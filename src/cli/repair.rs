@@ -95,7 +95,6 @@ fn scope(command: &Command) -> Scope {
             agent_network: None,
             check_before_task: None,
             check_timeout_ms: None,
-            run_mode: None,
             planner_approval: None,
             delivery_mode: None,
             apply,
@@ -147,6 +146,7 @@ fn scope(command: &Command) -> Scope {
             _ => Refused("a fix does not start, stop or reconfigure agent runs"),
         },
         Command::Done { .. }
+        | Command::StopAfter { .. }
         | Command::Cancel { .. }
         | Command::Supersede { .. }
         | Command::Reject { .. }
@@ -257,7 +257,6 @@ fn settings(service: &Service, paths: &Paths) -> Result<BTreeMap<String, String>
         service.check_before_task()?.to_string(),
     );
     let preferences = service.preferences(&paths.config)?;
-    found.insert("run mode".into(), preferences.continuation.name().into());
     found.insert(
         "planner approval".into(),
         preferences.planner_approval.name().into(),
@@ -587,7 +586,7 @@ mod tests {
                 "claude",
                 "--new-projects",
             ],
-            &["defaults", "--run-mode", "one"],
+            &["defaults", "--check-before-task", "off"],
             &["retention", "0"],
             &["storage", "--apply"],
             &["profile", "delete", "x"],

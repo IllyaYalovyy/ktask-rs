@@ -2,9 +2,9 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Next task · m: run mode in Current
+ Queue · Next #2: Next task
  #1 Normal review and fix cycle
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
@@ -17,8 +17,8 @@
 │• #1 created: Normal review ││pins models for this task.            │
 │  and fix cycle             ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ REVIEW LOOP DECISION critical=false · 70x22 · keyboard
@@ -40,17 +40,17 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats]
+[? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
 @@ REVIEW LOOP READY critical=true · 70x22 · keyboard
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Next task · m: run mode in Current
+ Queue · Next #2: Next task
  #1 Normal review and fix cycle
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
@@ -63,8 +63,8 @@ Supervisor started · close TUI safely · Pause stops execution
 │• #1 created: Normal review ││pins models for this task.            │
 │  and fix cycle             ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ REVIEW LOOP DECISION critical=true · 70x22 · keyboard
@@ -86,17 +86,17 @@ Runs happen in a background supervisor; quitting this screen does not…
 ╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
 │• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [p Pause] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Retry] [p Pause] [B Stop after] [s Stop] [T Restart]
+[D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
+[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 @@ REVIEW LOOP READY critical=false · 120x30 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Next task · m: run mode in Current
+ Queue · Next #2: Next task
  #1 Normal review and fix cycle
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
@@ -116,8 +116,8 @@ Supervisor started · close TUI safely · Pause stops execution
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -147,7 +147,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -156,9 +156,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Next task · m: run mode in Current
+ Queue · Next #2: Next task
  #1 Normal review and fix cycle
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
@@ -178,8 +178,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -209,7 +209,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Remediate · repair round 10/10 ││                                                                        │
 │  Why: Blockers remain after 10 repair…     ││Review · fixes requested · codex/review verdict: Review findings to     │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Retry] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution

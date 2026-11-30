@@ -48,7 +48,7 @@ BEFORE THE FIRST RUN
             --new-projects
     Fresh installs use Claude Opus for planning/review, Sonnet for execution/validation,
     and Fable for remediation, all at high effort. Set a role to override it.
-    Use ktask defaults to override agent network, baseline checks, the full-check timeout, run mode,
+    Use ktask defaults to override agent network, baseline checks, the full-check timeout,
     planner approval and delivery mode; ktask defaults --apply copies them to an existing
     project (without --apply it only shows what would change).
   - In each project, a Git repository root with at least one commit:

@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -11,23 +11,23 @@
 │Preferences: saved p│A new lens starts as a copy of the security lens; change what differs.      │                    │
 │                    │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
 │Mouse: Enabled      │Task fields and context are always delivered; a placeholder only chooses    │                    │
-│Run mode: Continue q│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│Planner approval: Au│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
-│Delivery: local via │The supervisor's rules, evidence handling and response schema are added     │                    │
-│Dependencies: manual│around every lens and cannot be edited here.                                │isite is missing.   │
-│CLI require declares│Save in the project scope to override a user or built-in lens of the same   │                    │
-│                    │name for this project only. Preview shows the effective prompt for an       │                    │
-│Defaults apply to ne│example task (select a task first to preview its content), with             │                    │
-│u User defaults: wha│runtime-only parts labelled; nothing is saved until Save.                   │                    │
-│f Profiles: named ro│Lens name                                                                   │                    │
-│w Work categories: t│▏                                                                           │e, documents or art;│
-│override per project│Action                                                                      │                    │
-│L Review lenses: opt│< Save >   click / Space to change                                          │ project's default  │
-│selection.          │Save in                                                                     │                    │
-│Checks: list, add, e│< User scope >   click / Space to change                                    │                    │
-│Keyboard remains ava│Description                                                                 │                    │
-│i Report limits: tim│                                                                            │efaults.            │
-│E Export settings an│Instructions                                                                │                    │
+│Planner approval: Au│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│Delivery: local via │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│Dependencies: manual│The supervisor's rules, evidence handling and response schema are added     │isite is missing.   │
+│CLI require declares│around every lens and cannot be edited here.                                │                    │
+│                    │Save in the project scope to override a user or built-in lens of the same   │                    │
+│Defaults apply to ne│name for this project only. Preview shows the effective prompt for an       │                    │
+│u User defaults: wha│example task (select a task first to preview its content), with             │                    │
+│f Profiles: named ro│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│w Work categories: t│Lens name                                                                   │e, documents or art;│
+│override per project│▏                                                                           │                    │
+│L Review lenses: opt│Action                                                                      │ project's default  │
+│selection.          │< Save >   click / Space to change                                          │                    │
+│Checks: list, add, e│Save in                                                                     │                    │
+│Keyboard remains ava│< User scope >   click / Space to change                                    │                    │
+│i Report limits: tim│Description                                                                 │efaults.            │
+│E Export settings an│                                                                            │                    │
+│                    │Instructions                                                                │                    │
 │                    │Specialist review through the security lens: trust boundaries. Look at where│                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -47,7 +47,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -56,23 +56,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p│A new lens starts as a copy of the security lens; change what differs.      │                    │
 │                    │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
 │Mouse: Enabled      │Task fields and context are always delivered; a placeholder only chooses    │                    │
-│Run mode: Continue q│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│Planner approval: Au│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
-│Delivery: local via │The supervisor's rules, evidence handling and response schema are added     │                    │
-│Dependencies: manual│around every lens and cannot be edited here.                                │isite is missing.   │
-│CLI require declares│Save in the project scope to override a user or built-in lens of the same   │                    │
-│                    │name for this project only. Preview shows the effective prompt for an       │                    │
-│Defaults apply to ne│example task (select a task first to preview its content), with             │                    │
-│u User defaults: wha│runtime-only parts labelled; nothing is saved until Save.                   │                    │
-│f Profiles: named ro│Lens name                                                                   │                    │
-│w Work categories: t│Lock misuse                                                                 │e, documents or art;│
-│override per project│Action                                                                      │                    │
-│L Review lenses: opt│< Save >   click / Space to change                                          │ project's default  │
-│selection.          │Save in                                                                     │                    │
-│Checks: list, add, e│< User scope >   click / Space to change                                    │                    │
-│Keyboard remains ava│Description                                                                 │                    │
-│i Report limits: tim│                                                                            │efaults.            │
-│E Export settings an│Instructions                                                                │                    │
+│Planner approval: Au│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│Delivery: local via │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│Dependencies: manual│The supervisor's rules, evidence handling and response schema are added     │isite is missing.   │
+│CLI require declares│around every lens and cannot be edited here.                                │                    │
+│                    │Save in the project scope to override a user or built-in lens of the same   │                    │
+│Defaults apply to ne│name for this project only. Preview shows the effective prompt for an       │                    │
+│u User defaults: wha│example task (select a task first to preview its content), with             │                    │
+│f Profiles: named ro│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│w Work categories: t│Lens name                                                                   │e, documents or art;│
+│override per project│Lock misuse                                                                 │                    │
+│L Review lenses: opt│Action                                                                      │ project's default  │
+│selection.          │< Save >   click / Space to change                                          │                    │
+│Checks: list, add, e│Save in                                                                     │                    │
+│Keyboard remains ava│< User scope >   click / Space to change                                    │                    │
+│i Report limits: tim│Description                                                                 │efaults.            │
+│E Export settings an│                                                                            │                    │
+│                    │Instructions                                                                │                    │
 │                    │Check {{nope}}▏                                                             │                    │
 │                    │command conflict: The lens instructions: Unknown placeholder {{nope}};      │                    │
 │                    │valid placeholders are {{title}}, {{goal}}, {{criteria}}, {{category}},     │                    │
@@ -92,7 +92,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ New lens ──────────────────────────────────────────────────────────────────╮
  No current task   | │Preview of the Lock misuse lens prompt for an example task (select a task   │
- Queue preference · n│first to preview its content). Nothing is saved.                            │
+ Queue · no queued wo│first to preview its content). Nothing is saved.                            │
  Config              │                                                                            │
                      │== Review lens Lock misuse (user scope) for work category code; example     │
 ╭ Config ────────────│task content filled in; the model reads the supervisor rules first ==       │────────────────────╮
@@ -101,23 +101,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p│Criteria:                                                                   │                    │
 │                    │1. First example criterion                                                  │                    │
 │Mouse: Enabled      │2. Second example criterion                                                 │                    │
-│Run mode: Continue q│Context:                                                                    │                    │
-│Planner approval: Au│[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
-│Delivery: local via │review scope, check results, evidence paths, earlier findings, the repair   │                    │
-│Dependencies: manual│plan and answered questions]                                                │isite is missing.   │
-│CLI require declares│                                                                            │                    │
+│Planner approval: Au│Context:                                                                    │                    │
+│Delivery: local via │[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
+│Dependencies: manual│review scope, check results, evidence paths, earlier findings, the repair   │isite is missing.   │
+│CLI require declares│plan and answered questions]                                                │                    │
 │                    │                                                                            │                    │
-│Defaults apply to ne│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
-│u User defaults: wha│Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
-│f Profiles: named ro│files, and you must not ask to; nobody will change it or grant permission.  │                    │
-│w Work categories: t│Evidence packets and artifact paths in Context are read-only. Read the      │e, documents or art;│
-│override per project│criterion map and latest result/finding records before deciding, then       │                    │
-│L Review lenses: opt│inspect their exact sources on demand. Never accept an executor claim,      │ project's default  │
-│selection.          │stale evidence or a summary alone as proof. Search and page with the        │                    │
-│Checks: list, add, e│evidence command instead of dumping whole files. A visual criterion         │                    │
-│Keyboard remains ava│requires inspecting the actual rendering: images opened at useful           │                    │
-│i Report limits: tim│resolution, or recorded terminal screens read as text. The supervisor check │efaults.            │
-│E Export settings an│Lens name                                                                   │                    │
+│Defaults apply to ne│                                                                            │                    │
+│u User defaults: wha│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
+│f Profiles: named ro│Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
+│w Work categories: t│files, and you must not ask to; nobody will change it or grant permission.  │e, documents or art;│
+│override per project│Evidence packets and artifact paths in Context are read-only. Read the      │                    │
+│L Review lenses: opt│criterion map and latest result/finding records before deciding, then       │ project's default  │
+│selection.          │inspect their exact sources on demand. Never accept an executor claim,      │                    │
+│Checks: list, add, e│stale evidence or a summary alone as proof. Search and page with the        │                    │
+│Keyboard remains ava│evidence command instead of dumping whole files. A visual criterion         │                    │
+│i Report limits: tim│requires inspecting the actual rendering: images opened at useful           │efaults.            │
+│E Export settings an│resolution, or recorded terminal screens read as text. The supervisor check │                    │
+│                    │Lens name                                                                   │                    │
 │                    │Lock misuse                                                                 │                    │
 │                    │Action                                                                      │                    │
 │                    │< Preview prompt >   click / Space to change                                │                    │
@@ -137,7 +137,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -146,7 +146,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue queue                                                                                              │
 │Planner approval: Automatic                                                                                           │
 │Delivery: local via origin/main                                                                                       │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
@@ -163,6 +162,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

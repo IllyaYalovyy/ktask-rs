@@ -22,8 +22,8 @@
 │• executable missing-runtime-tool 1.2.3:    ││                                                    │
 │  fixture tool: command not found           ││Supervisor outcome: Stopped by owner                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [m Run mode] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
+[b Break down] [u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats]
 [? Help] [q Quit]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

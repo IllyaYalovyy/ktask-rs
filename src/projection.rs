@@ -252,6 +252,7 @@ pub(crate) fn project_task(task: &domain::Task) -> Result<model::Task, String> {
     let stored_status = task.state();
     Ok(model::Task {
         id: task.id as usize,
+        stop_after_completion: task.stop_after_completion,
         origin: task
             .origin_task_id
             .zip(task.origin_attempt_id)

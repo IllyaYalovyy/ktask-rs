@@ -4,7 +4,7 @@
  Current #2 · Pending   |   Queue 1 · History 1
  Session: Run one · stopped · Run one completed the current task
  #2 Must wait for another Run
- Run one selected · m Run mode to continue the queue
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
@@ -24,7 +24,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run one] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [m Run mode]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
 [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them

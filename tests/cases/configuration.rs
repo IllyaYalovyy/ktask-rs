@@ -3,7 +3,7 @@ use ktask_rs_mk3::{
     application::{
         ModelConfig, Service,
         configuration::{Defaults, DeliveryConfig, MODEL_ROLES, ProjectCheck},
-        preferences::{Continuation, PlannerApproval},
+        preferences::PlannerApproval,
         user_defaults::UserDefaults,
     },
     storage::Database,
@@ -378,24 +378,21 @@ fn real_configuration_forms_mouse_keyboard_restart_and_validation() -> Result {
         open(&mut t, mouse, "e", "e Preferences", "Project preferences")?;
         if mouse {
             t.click("Planner approval")?;
-            t.click("< Continue queue >")?;
         } else {
-            t.send("\t \t ")?;
+            t.send("\t ")?;
         }
         cancel(&mut t, mouse)?;
         assert_eq!(
             service(root)?
                 .preferences(&root.join("config/ktask-dev"))?
-                .continuation,
-            Continuation::Queue,
-            "continuing the queue is the default; cancel keeps it"
+                .planner_approval,
+            PlannerApproval::Automatic
         );
         open(&mut t, mouse, "e", "e Preferences", "Project preferences")?;
         if mouse {
             t.click("Planner approval")?;
-            t.click("< Continue queue >")?;
         } else {
-            t.send("\t \t ")?;
+            t.send("\t ")?;
         }
         apply(&mut t, mouse)?;
         open(&mut t, mouse, "e", "e Preferences", "Project preferences")?;
@@ -411,7 +408,6 @@ fn real_configuration_forms_mouse_keyboard_restart_and_validation() -> Result {
         screen(&t, mouse, "No current task")?;
         t.send("4")?;
         let restored = screen(&t, mouse, "Mouse: Disabled")?;
-        assert!(restored.contains("Run mode: Run one"));
         assert!(restored.contains("Planner approval: Review required"));
         t.send("e")?; // Keyboard re-enables mouse.
         screen(&t, mouse, "Project preferences")?;
@@ -513,7 +509,6 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
     let mut next = before.clone();
     next.mouse = false;
     next.planner_approval = PlannerApproval::ReviewRequired;
-    next.continuation = Continuation::Queue;
     let saved = a.save_preferences(&config, &before, &next)?;
     assert!(b.save_preferences(&config, &before, &before).is_err());
     assert_eq!(b.preferences(&config)?, saved);
@@ -563,7 +558,7 @@ fn real_configuration_rejects_stale_open_forms() -> Result {
     let config = root.join("config/ktask-dev");
     let original = other.preferences(&config)?;
     let mut next = original.clone();
-    next.continuation = Continuation::Queue;
+    next.planner_approval = PlannerApproval::ReviewRequired;
     other.save_preferences(&config, &original, &next)?;
     t.send(" \x13")?;
     screen(&t, false, "Preferences changed elsewhere")?;
@@ -641,7 +636,7 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
             t.click_after("Agent network", "< Off >")?;
             t.click_after("Check before task", "< On >")?;
         } else {
-            t.send("\t\t\t \t ")?;
+            t.send("\t\t \t ")?;
         }
         // A field's value is the line after its own label (help text mentions both names).
         let choice = |s: &str, label: &str| -> String {
@@ -693,7 +688,6 @@ fn user_values(from: &UserDefaults) -> UserDefaults {
         agent_network: true,
         check_before_task: false,
         check_timeout_ms: 90_000,
-        continuation: Continuation::Single,
         planner_approval: PlannerApproval::ReviewRequired,
         delivery_mode: "pr".into(),
         ..from.clone()
@@ -711,10 +705,7 @@ fn new_projects_inherit_user_defaults_and_existing_ones_change_only_when_applied
     assert!(early.check_before_task()? && early.agent_network()?);
     assert_eq!(early.delivery_config()?.version, 0);
     let early_prefs = early.preferences(&config)?;
-    assert_eq!(
-        (early_prefs.continuation, early_prefs.planner_approval),
-        (Continuation::Queue, PlannerApproval::Automatic)
-    );
+    assert_eq!(early_prefs.planner_approval, PlannerApproval::Automatic);
     // One save sets every reusable setting and every role's claude/high model.
     let models: Defaults = std::array::from_fn(|_| claude("opus"));
     let expected = early.user_defaults()?;
@@ -749,14 +740,13 @@ fn new_projects_inherit_user_defaults_and_existing_ones_change_only_when_applied
     // Later changes never reach a registered project, even one that saved nothing.
     let again = UserDefaults {
         agent_network: false,
-        continuation: Continuation::Queue,
         ..saved.clone()
     };
     early.save_user_defaults(&saved, &again)?;
     assert!(late.agent_network()?);
     assert_eq!(
-        late.preferences(&config)?.continuation,
-        Continuation::Single
+        late.preferences(&config)?.planner_approval,
+        PlannerApproval::ReviewRequired
     );
     apply_to_own_project(late, &config, &models)
 }
@@ -775,10 +765,7 @@ fn assert_inherited(late: &Service, config: &Path, models: &Defaults) -> Result 
         ("pr", "", "")
     );
     let prefs = late.preferences(config)?;
-    assert_eq!(
-        (prefs.continuation, prefs.planner_approval),
-        (Continuation::Single, PlannerApproval::ReviewRequired)
-    );
+    assert_eq!(prefs.planner_approval, PlannerApproval::ReviewRequired);
     assert!(prefs.mouse && prefs.version == 0);
     assert!(late.project_checks()?.is_empty());
     Ok(())
@@ -834,13 +821,6 @@ fn apply_to_own_project(mut own: Service, config: &Path, models: &Defaults) -> R
     assert!(!row("agent network").changes);
     assert_eq!(row("check timeout").current, "1000 ms");
     assert_eq!(row("check timeout").default, "90000 ms");
-    assert_eq!(
-        (
-            row("run mode").current.as_str(),
-            row("run mode").default.as_str()
-        ),
-        ("single", "queue")
-    );
     assert_eq!(row("delivery mode").current, "pr");
     assert!(
         row("execution model").changes
@@ -866,7 +846,6 @@ fn apply_to_own_project(mut own: Service, config: &Path, models: &Defaults) -> R
         (delivery.remote.as_str(), delivery.base_branch.as_str()),
         ("upstream", "trunk")
     );
-    assert_eq!(own.preferences(config)?.continuation, Continuation::Queue);
     assert_eq!(own.task(id)?.unwrap().definition().definition, definition);
     Ok(())
 }
@@ -890,7 +869,6 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
             "Agent network",
             "Baseline checks",
             "Timeout (ms)",
-            "Run mode",
             "Planner approval",
             "Mode",
             "After saving",
@@ -911,7 +889,6 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
             t.click_after("Baseline checks", "< On >")?;
             t.click("Timeout (ms)")?;
             t.send("\x0145000")?;
-            t.click_after("Run mode", "< Continue queue >")?;
             t.click_after("Planner approval", "< Automatic >")?;
             t.click_after("Mode", "< Local >")?;
             t.click_after("After saving", "< Only save >")?;
@@ -919,7 +896,7 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
             for _ in MODEL_ROLES {
                 t.send("\x01claude/opus\t\x01high\t")?;
             }
-            t.send(" \t \t\x0145000\t \t \t \t ")?; // network, baseline, timeout, run, planner, delivery
+            t.send(" \t \t\x0145000\t \t \t ")?; // network, baseline, timeout, planner, delivery
             t.send("\t ")?;
         }
         let filled = t.screen("filled", |s| {
@@ -929,7 +906,6 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
         for (label, shown) in [
             ("Agent network", "< On >"),
             ("Baseline checks", "< Off >"),
-            ("Run mode", "< Run one >"),
             ("Planner approval", "< Review required >"),
             ("Mode", "< Direct push >"),
         ] {
@@ -945,7 +921,6 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
         for line in [
             "agent network: off -> on",
             "baseline checks: on -> off",
-            "run mode: queue -> single",
             "planner approval: automatic -> review_required",
             "delivery mode: local -> direct",
             "execution model:",
@@ -974,10 +949,10 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
             std::array::from_fn(|_| claude("opus"))
         );
         assert_eq!(
-            service.preferences(&config)?.continuation,
-            Continuation::Single
+            service.preferences(&config)?.planner_approval,
+            PlannerApproval::ReviewRequired
         );
-        screen(&t, mouse, "Run mode: Run one")?;
+        screen(&t, mouse, "Planner approval: Review required")?;
         // Reopening shows the saved values.
         open(
             &mut t,

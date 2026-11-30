@@ -860,7 +860,15 @@ fn cli_copies_done_task_as_new_pending_and_keeps_its_history() -> Result {
 fn cli_walks_the_task_state_machine_with_exact_refusals() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();
-    let pending = ["Run", "Edit", "Move", "Cancel", "Supersede", "Mark done"];
+    let pending = [
+        "Run",
+        "Edit",
+        "Move",
+        "Cancel",
+        "Supersede",
+        "Mark done",
+        "Set or clear stop after completion",
+    ];
     let closed = ["Copy to queue"];
     let listed = |scope: &str| -> Result<Vec<(i64, String, Vec<String>)>> {
         let list = json(root, &["list", "--scope", scope], 0)?;
@@ -917,7 +925,7 @@ fn cli_walks_the_task_state_machine_with_exact_refusals() -> Result {
     );
     refused(
         &["copy", "3"],
-        "Copy to queue is not available for a pending task; it offers Run, Edit, Move, Cancel, Supersede, Mark done",
+        "Copy to queue is not available for a pending task; it offers Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop after completion",
     )?;
     refused(
         &["supersede", "3", "--by", "3"],
@@ -1520,7 +1528,7 @@ fn cli_running_guards_and_marking_failed_done_keep_attempts_immutable() -> Resul
     json(root, &["move", "1"], 4)?;
     assert_eq!(
         json(root, &["cancel", "1"], 4)?["error"]["message"],
-        "Cancel is not available for a running task; it offers Pause, Stop, Restart, Mark done"
+        "Cancel is not available for a running task; it offers Pause, Stop, Restart, Mark done, Set or clear stop after completion"
     );
     json(root, &["edit", "1", "--title", "Unsafe"], 4)?;
     json(
@@ -1555,7 +1563,14 @@ fn cli_running_guards_and_marking_failed_done_keep_attempts_immutable() -> Resul
     assert_eq!(failed["data"]["state"], "failed");
     assert_eq!(
         failed["data"]["actions"],
-        serde_json::json!(["Retry", "Edit", "Stop", "Restart", "Mark done"])
+        serde_json::json!([
+            "Retry",
+            "Edit",
+            "Stop",
+            "Restart",
+            "Mark done",
+            "Set or clear stop after completion"
+        ])
     );
     let receipt = json(root, &["done", "1", "--reason", "Accepted evidence"], 0)?;
     assert!(receipt["data"]["stash"].is_null(), "{receipt}");
@@ -2218,8 +2233,6 @@ fn save_defaults_for_new_projects(projects: &Projects, first: &str) -> Result {
             "off",
             "--check-timeout-ms",
             "45000",
-            "--run-mode",
-            "one",
             "--planner-approval",
             "review-required",
             "--delivery-mode",
@@ -2434,7 +2447,7 @@ fn fresh_instances_register_with_repository_checks_delivery_and_models() -> Resu
         }
         let settings = call(&["defaults"])?;
         assert_eq!(settings["defaults"]["delivery_mode"], "direct");
-        assert_eq!(settings["defaults"]["continuation"], "queue");
+        assert!(settings["defaults"].get("continuation").is_none());
         assert_eq!(settings["defaults"]["agent_network"], true);
         for (role, model) in [
             ("planning", "opus"),

@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs approval   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Approval readines╭ Execution readiness ───────────────────────────────────────────────────────╮
  Pending revision 1 ·│Run blocked · 2 blocker(s)                                                  │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
@@ -30,7 +30,7 @@
 │                    │[c Checks] [m Models] [v Approve] [u Refresh] [Close]                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Copy] [v Approve] [n╰────────────────────────────────────────────────────────────────────────────╯etails] [a Add]
+[Copy] [B Stop after]╰────────────────────────────────────────────────────────────────────────────╯ Details] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -39,9 +39,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Approval readiness
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt                                                 │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
@@ -67,8 +67,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Saved to SQLite
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

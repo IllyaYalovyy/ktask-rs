@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Stop missing dependency
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -22,8 +22,8 @@
 │• #1 created: Stop missing dependency       ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
+[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
 [q Quit]
 #1 stopped · back to Pending
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

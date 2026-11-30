@@ -753,7 +753,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
             "security",
         ])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
         support::eventually("security lens started", || {
             Ok(f.scratch

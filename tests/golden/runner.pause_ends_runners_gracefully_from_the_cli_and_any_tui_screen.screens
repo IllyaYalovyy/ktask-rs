@@ -26,8 +26,8 @@
 │                                                                ││unknown · cache write unknown · output    │
 │                                                                ││unknown · ? new tokens                    │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export] [Enter Details]
-[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
+[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -59,8 +59,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││unknown · cache write unknown · output    │
 │                                                                ││unknown · ? new tokens                    │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Resume] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

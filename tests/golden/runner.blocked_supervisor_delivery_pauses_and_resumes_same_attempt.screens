@@ -6,13 +6,13 @@
  #1 Keep blocked outcome
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Tokens none reported yet                    ││Execution started; results require checks, review and validation        │
-│? new tokens                                ││execution: codex/execution · new session                                │
-│Budget 0 of 3 used                          ││                                                                        │
+│Paused · AI                                 ││Stop after completion                                                   │
+│Attempt 1                                   ││Goal: Create result.txt containing verified                             │
+│Model codex/execution / none                ││Proof: result.txt contains verified                                     │
+│Active <t> · waited <t>                     │╰────────────────────────────────────────────────────────────────────────╯
+│Tokens none reported yet                    │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
+│? new tokens                                ││Execution started; results require checks, review and validation        │
+│Budget 0 of 3 used                          ││execution: codex/execution · new session                                │
 │Can run · u Readiness                       ││                                                                        │
 │Execution   ! interrupted                   ││                                                                        │
 │                                            ││                                                                        │
@@ -21,6 +21,7 @@
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• Stop after completion set                 ││                                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Resource limit: managed scratch exceeded; ││                                                                        │
 │  worker stopped and its scratch deleted,…  ││                                                                        │
@@ -28,10 +29,9 @@
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Keep blocked outcome          ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [B Clear stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
+[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -39,7 +39,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Session: Run one · stopped · Run one completed the current task
+ Stopped after task #1 completed
  History · 1 shown / 1 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮

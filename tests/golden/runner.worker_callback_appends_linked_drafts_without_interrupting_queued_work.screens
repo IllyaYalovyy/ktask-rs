@@ -24,8 +24,8 @@
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details]
+[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -55,15 +55,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                             ││Validation: codex/validation / none     │
 │                                                             ││Remediation: codex/remediation / none   │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import]
+[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ FOLLOW-UP RUNNING SOURCE DETAIL · 105x30 · keyboard
  ktask-dev  / project   SQLite · real tasks
  0 Projects  ╭ Task details / attempts ───────────────────────────────────────────────────╮
- Current #1 ·│Actions: Pause, Stop, Restart, Mark done                                    │
+ Current #1 ·│Actions: Pause, Stop, Restart, Mark done, Set or clear stop after completion│
  Session: Que│Current Revision 1 · Origin task                                            │ted
  #1 Origin ta│Approval: ready · human: owner · Category: code (built-in, checks apply)    │
  Workflow · I│Goal: Create result.txt containing verified                                 │
@@ -86,8 +86,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │            │Find output                                                                 │             │
 │            │▏                                                                           │             │
 ╰────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │─────────────╯
-[Copy] [p Pau│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ls] [o Report]
-[a Add] [i In│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
+[Copy] [p Pau│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ails]
+[o Report] [a│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
              │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -110,8 +110,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  repair round 0/10         ││session                               │
 │• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ FOLLOW-UP APPENDED QUEUE · 70x22 · mouse
@@ -132,9 +132,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││verified                  │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop]
+[T Restart] [D Mark done] [o Import] [E Export] [Enter Details]
+[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ FOLLOW-UP RUNNING SOURCE DETAIL · 70x22 · mouse
@@ -186,7 +186,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [p Pause] [B Stop after] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -217,19 +217,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                             ││                                        │
 │                                                             ││                                        │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject] [c Models] [D Mark done]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject] [c Models]
+[D Mark done] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
+[q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ FOLLOW-UP DETAIL KEYBOARD · 105x30 · keyboard
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Needs approval   |   Queue 2 · History 2
- Session: Que╭ Task details / attempts ───────────────────────────────────────────────────╮
- Queue · 2 sh│#3 v1 · Needs approval · ai                                                 │
- Filter: All │Discovered follow-up                                                        │
-╭ Queue · 1 /│Actions: Approve, Reject, Edit, Move, Mark done                             │─────────────╮
+ Current #3 ·╭ Task details / attempts ───────────────────────────────────────────────────╮
+ Session: Que│#3 v1 · Needs approval · ai                                                 │
+ Queue · 2 sh│Discovered follow-up                                                        │
+ Filter: All │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │
+╭ Queue · 1 /│completion                                                                  │─────────────╮
 │› #3   Needs│Current Revision 1 · Discovered follow-up                                   │             │
 │  #4   Needs│Approval: draft · ai: worker attempt #1 · Category: code (built-in, checks  │             │
 │            │apply)                                                                      │             │
@@ -248,9 +248,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 ╰────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │─────────────╯
-[Copy] [p Pau│[Refresh] [Up] [Down] [Close] [Copy]                                        │Mark done]
-[o Import] [E╰────────────────────────────────────────────────────────────────────────────╯[q Quit]
-
+[Copy] [p Pau│[Refresh] [Up] [Down] [Close] [Copy]                                        │ [c Models]
+[D Mark done]╰────────────────────────────────────────────────────────────────────────────╯ats] [? Help]
+[q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ FOLLOW-UP HISTORY MOUSE · 105x30 · mouse

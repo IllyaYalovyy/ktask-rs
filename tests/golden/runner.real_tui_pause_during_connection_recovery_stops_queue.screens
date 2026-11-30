@@ -17,8 +17,8 @@
 │  repair round 0/10         ││retry 1/2 after 1s · same attempt,    │
 │• Supervisor started        ││work retained; Pause cancels          │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 @@ RETRY PAUSED · 70x22 · keyboard+mouse
@@ -40,7 +40,7 @@ Supervisor started · close TUI safely · Pause stops execution
 │  attempt for resume        ││retry 1/2 after 1s · same attempt,    │
 │• Paused; useful work and   ││work retained; Pause cancels          │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Pause requested

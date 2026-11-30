@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,8 +17,8 @@
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LARGE USAGE DETAILS FIRST · 70x22 · keyboard+mouse
@@ -155,8 +155,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LARGE USAGE STATS 197,530,864,218 · 70x22 · keyboard+mouse
@@ -178,8 +178,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LARGE USAGE STATS 175,308,642,196 · 70x22 · keyboard+mouse
@@ -201,8 +201,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LARGE USAGE STATS 153,086,421,974 · 70x22 · keyboard+mouse
@@ -224,8 +224,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LARGE USAGE DETAILS EXACT 246,913,578,024 · 70x22 · mouse
@@ -324,7 +324,7 @@ Runs happen in a background supervisor; quitting this screen does not…
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -361,7 +361,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -370,7 +370,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
 ╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
@@ -397,17 +397,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │                                                                            │          │
 │          │#1 v3 · Failed · ai                                                         │          │
 │          │Failed current                                                              │          │
-│          │Actions: Retry, Edit, Stop, Restart, Mark done                              │          │
+│          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
+│          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 ╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Run mode]
+[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
 [Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
            │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
@@ -416,7 +416,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
 ╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
@@ -443,17 +443,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │                                                                            │          │
 │          │#1 v3 · Failed · ai                                                         │          │
 │          │Failed current                                                              │          │
-│          │Actions: Retry, Edit, Stop, Restart, Mark done                              │          │
+│          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
+│          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 ╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Run mode]
+[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
 [Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
            │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
@@ -462,7 +462,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
 ╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
@@ -489,17 +489,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │                                                                            │          │
 │          │#1 v3 · Failed · ai                                                         │          │
 │          │Failed current                                                              │          │
-│          │Actions: Retry, Edit, Stop, Restart, Mark done                              │          │
+│          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
+│          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 ╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Run mode]
+[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
 [Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
            │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
@@ -508,7 +508,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
 ╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
@@ -535,17 +535,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │                                                                            │          │
 │          │#1 v3 · Failed · ai                                                         │          │
 │          │Failed current                                                              │          │
-│          │Actions: Retry, Edit, Stop, Restart, Mark done                              │          │
+│          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
+│          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 ╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Run mode]
+[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
 [Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
            │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
@@ -554,7 +554,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
 ╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
@@ -581,17 +581,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │                                                                            │          │
 │          │#1 v3 · Failed · ai                                                         │          │
 │          │Failed current                                                              │          │
-│          │Actions: Retry, Edit, Stop, Restart, Mark done                              │          │
+│          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
+│          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 ╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Run mode]
+[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
 [Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
            │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
@@ -600,7 +600,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -637,7 +637,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -646,7 +646,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -683,7 +683,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -692,7 +692,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -729,7 +729,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -738,7 +738,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -775,7 +775,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -784,7 +784,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  History · 1 shown / 1 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
@@ -1014,7 +1014,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  History · 1 shown / 1 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details · click for full ───────╮
@@ -1060,7 +1060,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Filter: Al│                                                                            │
 ╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
@@ -1106,7 +1106,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Filter: Al│                                                                            │
 ╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
@@ -1152,7 +1152,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Filter: Al│                                                                            │
 ╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
@@ -1198,7 +1198,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Filter: Al│                                                                            │
 ╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
@@ -1244,7 +1244,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue pref│Outcome: Failed check with review finding                                   │
+ Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Filter: Al│                                                                            │
 ╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮

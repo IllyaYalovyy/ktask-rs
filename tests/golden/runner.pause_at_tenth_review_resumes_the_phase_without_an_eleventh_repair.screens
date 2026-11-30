@@ -24,7 +24,7 @@
 │• Workflow · Fix · repair round 10/10       ││state/ktask-dev/evidence/attempt-1/step-2.log                           │
 │  Why: Confirmed the reviewers blocker      ││review: codex/review · resume session                                   │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -55,7 +55,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Review · repair round 10/10    ││state/ktask-dev/evidence/attempt-1/step-2.log                           │
 │• Workflow · Check · repair round 10/10     ││review: codex/review · resume session                                   │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
 [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
@@ -86,7 +86,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution

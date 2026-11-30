@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Readiness recovery
  Run blocked · Codex CLI: command conflict: codex executable not found on PATH · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -30,8 +30,8 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -39,7 +39,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Readiness recover╭ Execution readiness ───────────────────────────────────────────────────────╮
  Run blocked · Codex │Run blocked · 1 blocker(s)                                                  │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
@@ -64,11 +64,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │                    │
+│                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Run queue] ╰────────────────────────────────────────────────────────────────────────────╯eadiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Sto╰────────────────────────────────────────────────────────────────────────────╯own] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -76,7 +76,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Readiness recovery
  Run blocked · Codex CLI: command conflict: codex executable not found on PATH · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -104,8 +104,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 command conflict: codex executable not found on PATH
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -113,7 +113,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · l╭ Execution readiness ───────────────────────────────────────────────────────╮
+ Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
  #1 Readiness recover│Run blocked · 1 blocker(s)                                                  │
  Run blocked · Codex │                                                                            │
 ╭ Status · Enter: det│OK · Execution state                                                        │────────────────────╮
@@ -139,10 +139,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │                    │
+│                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D╰────────────────────────────────────────────────────────────────────────────╯
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad╰────────────────────────────────────────────────────────────────────────────╯
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -150,9 +150,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · l╭ Execution readiness ───────────────────────────────────────────────────────╮
+ Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
  #1 Readiness recover│Can run · 0 blocker(s)                                                      │
- Ready · r Run queue;│                                                                            │
+ Ready · r Run; check│                                                                            │
 ╭ Status · Enter: det│OK · Execution state                                                        │────────────────────╮
 │Pending · AI        │OK · Project checks                                                         │                    │
 │No attempts yet     │OK · Approval                                                               │                    │
@@ -175,11 +175,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │                    │
+│                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Run queue] ╰────────────────────────────────────────────────────────────────────────────╯eadiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Sto╰────────────────────────────────────────────────────────────────────────────╯own] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -215,7 +215,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution

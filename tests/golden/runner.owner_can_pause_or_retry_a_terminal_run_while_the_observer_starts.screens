@@ -26,8 +26,8 @@
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Queue continuation pending
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -37,7 +37,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Instance observer could not continue: command conflict: Git commit identity …
  #1 Wait for shared capacity
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
@@ -59,8 +59,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
+[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Queue continuation ended before a supervisor started
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -92,7 +92,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                       │
 │                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -135,7 +135,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [m Run mode]
+[Copy] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
 [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Queue continuation pending
@@ -146,7 +146,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Instance observer could not continue: command conflict: Git commit identity is not configur…
  #1 Wait for shared capacity
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
@@ -178,8 +178,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Queue continuation ended before a supervisor started
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -221,7 +221,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -254,8 +254,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -297,8 +297,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

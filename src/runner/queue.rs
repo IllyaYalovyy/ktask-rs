@@ -111,14 +111,14 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     {
         let _ = session::continue_pending_session(service, paths);
     } else {
-        match halted(service, &stop) {
-            Ok(None) => {
+        match session_paused(service) {
+            Ok(false) if !stop.load(Ordering::Relaxed) => {
                 super::checks::archive_pending(service, paths, &stop);
                 if !stop.load(Ordering::Relaxed) {
                     service.compact_retained_evidence();
                 }
             }
-            Ok(Some(_)) => {}
+            Ok(_) => {}
             Err(error) => note!("Transcript recovery deferred ({error})"),
         }
     }
@@ -187,7 +187,7 @@ fn settle_session(service: &mut Service, result: &Result<String>) -> Result<bool
     let Some(session) = service.execution_session()? else {
         return Ok(false);
     };
-    if session.state == "paused" {
+    if session.state == "paused" || session.stopped_after_task.is_some() {
         return Ok(false);
     }
     let (state, reason) = session_end(service, &session, result)?;
@@ -331,7 +331,10 @@ fn run_inner(
             }
         }
         let opening = opening(service, workspace, &task, revised, repair)?;
-        let begun = attempt::begin(service, workspace, &task, opening)?;
+        let begun = match attempt::begin(service, workspace, &task, opening) {
+            Ok(begun) => begun,
+            Err(error) => return completion_stop(service)?.ok_or(error),
+        };
         expected = None;
         observed_target = None;
         let announce = options.notify && !notified;
@@ -354,7 +357,7 @@ fn run_inner(
         match attempt::run(service, launch, begun)? {
             Then::Continue => {}
             Then::Repair => repairing = true,
-            Then::Return(message) => return Ok(message),
+            Then::Return(message) => return Ok(completion_stop(service)?.unwrap_or(message)),
         }
     }
 }
@@ -396,6 +399,12 @@ fn open_session(service: &mut Service, options: &Options) -> Result<bool> {
         // The observer reservation was adopted under the leases before preflight.
         service.clear_launch_storage_pause()?;
         Ok(true)
+    } else if options.continue_session && !options.queue {
+        require(
+            service.resume_single_intervention()?,
+            "The answered task no longer has an active single-task handoff",
+        )?;
+        Ok(false)
     } else if options.continue_session {
         require(
             service
@@ -420,14 +429,24 @@ fn session_paused(service: &Service) -> Result<bool> {
         .is_some_and(|s| s.state == "paused"))
 }
 
-/// Why no next task starts: the owner paused the session or the runner was stopped.
+fn completion_stop(service: &Service) -> Result<Option<String>> {
+    Ok(service
+        .execution_session()?
+        .filter(|session| session.stopped_after_task.is_some())
+        .map(|session| session.reason))
+}
+
+/// Why no next task starts, checked before preparing each attempt.
 fn halted(service: &Service, stop: &AtomicBool) -> Result<Option<String>> {
-    Ok(if session_paused(service)? {
+    let session = service.execution_session()?;
+    Ok(if session.as_ref().is_some_and(|s| s.state == "paused") {
         Some(PAUSED.into())
     } else if stop.load(Ordering::Relaxed) {
         Some(STOPPED.into())
     } else {
-        None
+        session
+            .filter(|s| s.stopped_after_task.is_some())
+            .map(|s| s.reason)
     })
 }
 

@@ -11,22 +11,22 @@
 │Preferences: saved per pr│Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
 │                         │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
 │Mouse: Enabled           │Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │                         │
-│Run mode: Continue queue │reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │                         │
-│Planner approval: Automat│RESERVE                                                                     │                         │
-│Delivery: local via origi│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
-│Dependencies: manual exte│8                                                                           │ is missing. CLI require │
-│declares prerequisites be│Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │                         │
-│                         │bytes referenced by reused checks · 0 bytes of open work                    │                         │
-│Defaults apply to new tas│Other links retain 0 allocated bytes after eligible paths are removed.      │                         │
-│u User defaults: what new│                                                                            │                         │
-│f Profiles: named role mo│Retain completed attempts (days)                                            │                         │
-│w Work categories: templa│30▏                                                                         │cuments or art; override │
-│per project.             │Action                                                                      │                         │
-│L Review lenses: opt-in s│< Save policy >   click / Space to change                                   │ect's default selection. │
-│Checks: list, add, edit, │Maximum allocated bytes                                                     │                         │
-│Keyboard remains availabl│1961984                                                                     │                         │
-│i Report limits: time and│Maximum files and directories                                               │ts.                      │
-│E Export settings and o I│100000                                                                      │                         │
+│Planner approval: Automat│reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │                         │
+│Delivery: local via origi│RESERVE                                                                     │                         │
+│Dependencies: manual exte│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │ is missing. CLI require │
+│declares prerequisites be│8                                                                           │                         │
+│                         │Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │                         │
+│Defaults apply to new tas│bytes referenced by reused checks · 0 bytes of open work                    │                         │
+│u User defaults: what new│Other links retain 0 allocated bytes after eligible paths are removed.      │                         │
+│f Profiles: named role mo│                                                                            │                         │
+│w Work categories: templa│Retain completed attempts (days)                                            │cuments or art; override │
+│per project.             │30▏                                                                         │                         │
+│L Review lenses: opt-in s│Action                                                                      │ect's default selection. │
+│Checks: list, add, edit, │< Save policy >   click / Space to change                                   │                         │
+│Keyboard remains availabl│Maximum allocated bytes                                                     │                         │
+│i Report limits: time and│1961984                                                                     │ts.                      │
+│E Export settings and o I│Maximum files and directories                                               │                         │
+│                         │100000                                                                      │                         │
 │                         │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                         │
 │                         │                                                                            │                         │
 │                         │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                         │
@@ -55,22 +55,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preference│RESERVE                                                                     │          │
 │          │SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
 │Mouse: Ena│8                                                                           │          │
-│Run mode: │Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │          │
-│Planner ap│bytes referenced by reused checks · 0 bytes of open work                    │          │
-│Delivery: │Other links retain 0 allocated bytes after eligible paths are removed.      │          │
-│Dependenci│                                                                            │ a        │
-│prerequisi│Retain completed attempts (days)                                            │          │
-│          │30▏                                                                         │          │
-│Defaults a│Action                                                                      │          │
-│u User def│< Save policy >   click / Space to change                                   │          │
-│f Profiles│Maximum allocated bytes                                                     │          │
-│w Work cat│1961984                                                                     │ediate    │
-│code, docu│Maximum files and directories                                               │          │
-│L Review l│100000                                                                      │n) and the│
-│project's │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│i Report l│                                                                            │ole in m  │
+│Planner ap│Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │          │
+│Delivery: │bytes referenced by reused checks · 0 bytes of open work                    │          │
+│Dependenci│Other links retain 0 allocated bytes after eligible paths are removed.      │ a        │
+│prerequisi│                                                                            │          │
+│          │Retain completed attempts (days)                                            │          │
+│Defaults a│30▏                                                                         │          │
+│u User def│Action                                                                      │          │
+│f Profiles│< Save policy >   click / Space to change                                   │          │
+│w Work cat│Maximum allocated bytes                                                     │ediate    │
+│code, docu│1961984                                                                     │          │
+│L Review l│Maximum files and directories                                               │n) and the│
+│project's │100000                                                                      │          │
+│Checks: li│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Keyboard r│                                                                            │          │
+│i Report l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ole in m  │
+│Defaults. │                                                                            │          │
 ╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]

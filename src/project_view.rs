@@ -39,11 +39,10 @@ pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, 
             crate::runner::control::settle(service, paths).map_err(|e| e.to_string())?;
             crate::runner::control::finish_pending(service).map_err(|e| e.to_string())?;
         }
-        let session = service.execution_session().map_err(|e| e.to_string())?;
-        let launch_storage_pause = service.launch_storage_pause().map_err(|e| e.to_string())?;
         let snapshot = service.snapshot_brief().map_err(|e| e.to_string())?;
+        let launch_storage_pause = service.launch_storage_pause().map_err(|e| e.to_string())?;
         Ok(ProjectData {
-            session,
+            session: snapshot.session,
             launch_storage_pause,
             queue: snapshot.queue,
             history: snapshot.history,

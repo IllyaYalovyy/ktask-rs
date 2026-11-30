@@ -18,14 +18,14 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN APPLIED · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 2 · History 1
- Queue preference · Next #3: Verify the result · m: run mode in Curre…
+ Queue · Next #3: Verify the result
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
@@ -38,7 +38,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││                          │
 │                                        ││Check: First part works   │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
 [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -64,14 +64,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN CANCELLED · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Pending original
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -86,8 +86,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  original                  ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN stopped=false approval=ReviewRequired cancel=false PROPOSAL · 70x22 · keyboard+mouse
@@ -110,14 +110,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN APPLIED #2 · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Needs approval   |   Queue 2 · History 1
- Run one preference · Next #3: Verify the result · m: run mode in Cur…
+ Queue · Next #3: Verify the result
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
@@ -129,11 +129,11 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││                          │
 │                                        ││Check: First part works   │
 │                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject]
-[c Models] [D Mark done] [o Import] [E Export] [Enter Details]
-[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [v Approve]
+[n Reject] [c Models] [D Mark done] [o Import] [E Export]
+[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
+[q Quit]
 Saved to SQLite
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ BREAKDOWN stopped=false approval=ReviewRequired cancel=true PROPOSAL · 70x22 · keyboard+mouse
@@ -156,14 +156,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN CANCELLED #2 · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Run one preference · last task · m: run mode in Current
+ Queue · last task
  #1 Pending original
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -178,8 +178,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  original                  ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run one] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN stopped=true approval=Automatic cancel=false PROPOSAL · 70x22 · keyboard+mouse
@@ -202,14 +202,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN APPLIED #3 · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 2 · History 1
- Queue preference · Next #3: Verify the result · m: run mode in Curre…
+ Queue · Next #3: Verify the result
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
@@ -222,7 +222,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││                          │
 │                                        ││Check: First part works   │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
 [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -248,14 +248,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN CANCELLED #3 · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -270,8 +270,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  Run starts fresh          ││verdict: review structured finding    │
 │• Failed check with review  ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN stopped=true approval=ReviewRequired cancel=false PROPOSAL · 70x22 · keyboard+mouse
@@ -294,14 +294,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN APPLIED #4 · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Needs approval   |   Queue 2 · History 1
- Run one preference · Next #3: Verify the result · m: run mode in Cur…
+ Queue · Next #3: Verify the result
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
@@ -313,11 +313,11 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││                          │
 │                                        ││Check: First part works   │
 │                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject]
-[c Models] [D Mark done] [o Import] [E Export] [Enter Details]
-[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [v Approve]
+[n Reject] [c Models] [D Mark done] [o Import] [E Export]
+[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
+[q Quit]
 Saved to SQLite
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ BREAKDOWN stopped=true approval=ReviewRequired cancel=true PROPOSAL · 70x22 · keyboard+mouse
@@ -340,14 +340,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ BREAKDOWN CANCELLED #4 · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Run one preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -362,7 +362,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  Run starts fresh          ││verdict: review structured finding    │
 │• Failed check with review  ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run one] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…

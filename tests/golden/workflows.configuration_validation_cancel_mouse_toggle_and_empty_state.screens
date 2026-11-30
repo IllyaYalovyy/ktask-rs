@@ -2,28 +2,28 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue pref╭ Configuration ─────────────────────────────────────────────────────────────╮
- Config    │Mouse and keyboard are supported equally.                                   │
-           │Changing Demo dataset resets this mock workspace only.                      │
-╭ Config ──│Mouse                                                                       │──────────╮
-│Mouse: Ena│< Enabled >   click / Space to change                                       │          │
-│Simulation│Step delay (ms)                                                             │          │
-│Planner ap│400                                                                         │          │
-│Continue q│Demo dataset                                                                │          │
-│Same-task │< Keep >   click / Space to change                                          │          │
-│Cleanup: S│Planner approval                                                            │          │
-│          │< Automatic >   click / Space to change                                     │          │
-│Demo datas│Cleanup simulation                                                          │          │
-│Configure │< Success >   click / Space to change                                       │          │
-│Keyboard r│Same-task retry                                                             │          │
+ Queue · Next #2: Approve the queue interaction
+ Config    ╭ Configuration ─────────────────────────────────────────────────────────────╮
+           │Mouse and keyboard are supported equally.                                   │
+╭ Config ──│Changing Demo dataset resets this mock workspace only.                      │──────────╮
+│Mouse: Ena│Mouse                                                                       │          │
+│Simulation│< Enabled >   click / Space to change                                       │          │
+│Planner ap│Step delay (ms)                                                             │          │
+│Same-task │400                                                                         │          │
+│Cleanup: S│Demo dataset                                                                │          │
+│          │< Keep >   click / Space to change                                          │          │
+│Demo datas│Planner approval                                                            │          │
+│Configure │< Automatic >   click / Space to change                                     │          │
+│Keyboard r│Cleanup simulation                                                          │          │
+│          │< Success >   click / Space to change                                       │          │
+│          │Same-task retry                                                             │          │
 │          │< Keep useful work >   click / Space to change                              │          │
-│          │Continue queue                                                              │          │
-│          │< Enabled >   click / Space to change                                       │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
-╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[Copy] [e C│                                                                            │ [S Stats]
-[? Help] [q╰────────────────────────────────────────────────────────────────────────────╯
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+╰──────────│                                                                            │──────────╯
+[Copy] [e C╰────────────────────────────────────────────────────────────────────────────╯ [S Stats]
+[? Help] [q Quit]
 
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -31,7 +31,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
@@ -51,7 +51,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Configuration applied · session only

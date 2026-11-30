@@ -58,6 +58,7 @@ pub enum Action {
     Stop,
     Restart,
     MarkDone,
+    SetStopAfter,
     /// Raise the limit a paused task waits on, then resume it.
     RaiseResume,
     /// Configuration's resource limits.
@@ -253,7 +254,6 @@ pub struct Screen {
     /// Events the Activity panel shows for the current task.
     pub task_events: Vec<String>,
     pub mouse_enabled: bool,
-    pub auto_advance: bool,
     pub(crate) execution_session: Option<crate::application::session::ExecutionSession>,
     pub(crate) launch_storage_pause: Option<crate::application::retention::LaunchStoragePause>,
     pub readiness: Option<crate::readiness::Readiness>,
@@ -370,7 +370,6 @@ impl Screen {
             events: Vec::new(),
             task_events: Vec::new(),
             mouse_enabled: true,
-            auto_advance: true,
             execution_session: None,
             launch_storage_pause: None,
             readiness: None,
@@ -664,7 +663,7 @@ impl App {
                 KeyCode::Char('+') => self
                     .enabled(Action::RaiseResume)
                     .then_some(Action::RaiseResume),
-                KeyCode::Char('m') => Some(Action::Configure),
+                KeyCode::Char('B') => Some(Action::SetStopAfter),
                 KeyCode::Char('p') => Some(Action::Pause),
                 KeyCode::Char('s') => Some(Action::Stop),
                 KeyCode::Char('T') => Some(Action::Restart),
@@ -692,6 +691,7 @@ impl App {
             View::History if code == KeyCode::Char('F') => Some(Action::InspectSection(5)),
             View::Queue | View::History => match code {
                 KeyCode::Char('r') if self.view == View::Queue => Some(Action::Run),
+                KeyCode::Char('B') if self.view == View::Queue => Some(Action::SetStopAfter),
                 KeyCode::Char('/') => Some(Action::Search),
                 KeyCode::Char('f') => Some(Action::Filter),
                 KeyCode::Char('e') => Some(Action::Edit),

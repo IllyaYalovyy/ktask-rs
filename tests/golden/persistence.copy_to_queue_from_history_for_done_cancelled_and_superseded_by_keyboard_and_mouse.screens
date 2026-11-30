@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #4 · Pending   |   Queue 1 · History 3
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  History · 3 shown / 3 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 3 / 3 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
@@ -37,7 +37,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #4 · Pending   |   Queue 2 · History 3
- Queue preference · Next #5: Done original · m: run mode in Current
+ Queue · Next #5: Done original
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -63,7 +63,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
 [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Copied to the queue as #5
@@ -72,7 +72,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #4 · Pending   |   Queue 2 · History 3
- Queue preference · Next #5: Done original · m: run mode in Current
+ Queue · Next #5: Done original
  History · 3 shown / 3 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 2 / 3 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
@@ -107,7 +107,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #4 · Pending   |   Queue 3 · History 3
- Queue preference · Next #5: Done original · m: run mode in Current
+ Queue · Next #5: Done original
  Queue · 3 shown / 3 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 3 / 3 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -133,7 +133,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
 [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Copied to the queue as #6
@@ -142,7 +142,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #4 · Pending   |   Queue 3 · History 3
- Queue preference · Next #5: Done original · m: run mode in Current
+ Queue · Next #5: Done original
  History · 3 shown / 3 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 3 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
@@ -177,7 +177,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #4 · Pending   |   Queue 4 · History 3
- Queue preference · Next #5: Done original · m: run mode in Current
+ Queue · Next #5: Done original
  Queue · 4 shown / 4 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 4 / 4 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -203,7 +203,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
 [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Copied to the queue as #7
@@ -212,7 +212,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #5 · Pending   |   Queue 2 · History 3
- Queue preference · Next #4: Replacement · m: run mode in Current
+ Queue · Next #4: Replacement
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -238,7 +238,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
 [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Copied to the queue as #5
@@ -247,7 +247,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #5 · Pending   |   Queue 2 · History 3
- Queue preference · Next #4: Replacement · m: run mode in Current
+ Queue · Next #4: Replacement
  History · 3 shown / 3 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 2 / 3 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
@@ -282,7 +282,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #5 · Pending   |   Queue 3 · History 3
- Queue preference · Next #4: Replacement · m: run mode in Current
+ Queue · Next #4: Replacement
  Queue · 3 shown / 3 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 3 / 3 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -308,7 +308,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
 [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Copied to the queue as #6
@@ -317,7 +317,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #5 · Pending   |   Queue 3 · History 3
- Queue preference · Next #4: Replacement · m: run mode in Current
+ Queue · Next #4: Replacement
  History · 3 shown / 3 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 3 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
@@ -352,7 +352,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #5 · Pending   |   Queue 4 · History 3
- Queue preference · Next #4: Replacement · m: run mode in Current
+ Queue · Next #4: Replacement
  Queue · 4 shown / 4 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 4 / 4 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -378,7 +378,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
 [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Copied to the queue as #7

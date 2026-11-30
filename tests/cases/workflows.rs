@@ -314,20 +314,19 @@ fn selecting_modal_text_does_not_stop_the_underlying_log() -> Result {
         })?;
         let log = location(&running, "Log · following")?;
 
-        let help = key(&mut t, "?", "m run mode")?;
-        let (word_x, word_y) = location(&help, "m run mode")?;
-        let phrase = (word_x + 1, word_y);
+        let help = key(&mut t, "?", "B stop after")?;
+        let phrase = location(&help, "stop after")?;
         assert!(
             phrase.0 >= log.0 && phrase.1 > log.1,
             "log={log:?}, phrase={phrase:?}\n{help}"
         );
         let selected = select(
             &mut t,
-            |t| drag(t, phrase, (phrase.0 + 8, phrase.1)),
+            |t| drag(t, phrase, (phrase.0 + 9, phrase.1)),
             |h| h.contains(&phrase),
         )?;
         crate::support::record("MODAL MOUSE SELECTED", true, &selected);
-        assert!(mouse_copy(&mut t)?.contains("run mode"));
+        assert!(mouse_copy(&mut t)?.contains("stop after"));
         t.click("Close")?;
         let after_mouse = t.screen("log still follows after modal mouse selection", |s| {
             s.contains("Log · following") && !s.contains("Keyboard help")
@@ -414,7 +413,6 @@ fn guided(t: &mut Terminal) -> Result {
     key(t, "\t\t ", "< Guided >")?;
     key(t, "\x13", "Reset mock workspace?")?;
     key(t, "\x13", "Configuration applied")?;
-    key(t, "e\t\t\t\t\t\t \r", "Continue queue: Disabled")?;
     current(t, "1", "Queue 3")?;
     Ok(())
 }
@@ -742,7 +740,7 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     closed(&t, "Stop #1", "Current #1 · Paused")?;
     click(&mut t, "s Stop", "Stop #1 Recover a failed check")?;
     click(&mut t, "Apply", "Current #1 · Pending")?;
-    click(&mut t, "r Run one", "Current #1 · Running")?;
+    click(&mut t, "r Run", "Current #1 · Running")?;
     t.screen("fresh run failed", |s| {
         s.contains("Current #1 · Failed") && s.contains("Attempt 3")
     })?;
@@ -755,7 +753,7 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
         "Mark done #2 Approve the queue interaction",
     )?;
     click(&mut t, "Apply", "Current #3 · Pending")?;
-    click(&mut t, "r Run one", "Current #3 · Running")?;
+    click(&mut t, "r Run", "Current #3 · Running")?;
     let open_question = t.screen("question", |s| {
         s.contains("Current #3 · Needs input") && s.contains("Which export format")
     })?;
@@ -1129,8 +1127,9 @@ fn all_dialog_types_fit_at_minimum_and_mouse_search_cancel() -> Result {
 }
 
 /// Every enabled control must be on screen, so a mouse user can reach it at any size.
-const PENDING_QUEUE_CONTROLS: [&str; 6] = [
+const PENDING_QUEUE_CONTROLS: [&str; 7] = [
     "Copy",
+    "B Stop after",
     "S Stats",
     "Esc Clear",
     "/ Search",

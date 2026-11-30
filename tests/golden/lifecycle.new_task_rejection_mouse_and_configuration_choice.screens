@@ -1,4 +1,4 @@
-@@ CONFIG FIRST PAGE · 70x22 · mouse
+@@ CONFIG BEFORE CHOICE · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
 ╭ Configuration ─────────────────────────────────────────────────────╮
 │Mouse and keyboard are supported equally.                           │
@@ -17,15 +17,17 @@
 │< Keep useful work >   click / Space to change                      │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ CONFIG SECOND PAGE · 70x22 · mouse
+@@ CONFIG AFTER CHOICE · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
 ╭ Configuration ─────────────────────────────────────────────────────╮
 │Mouse and keyboard are supported equally.                           │
 │Changing Demo dataset resets this mock workspace only.              │
+│Mouse                                                               │
+│< Enabled >   click / Space to change                               │
 │Step delay (ms)                                                     │
 │400                                                                 │
 │Demo dataset                                                        │
@@ -36,11 +38,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │< Success >   click / Space to change                               │
 │Same-task retry                                                     │
 │< Clean after checkpoint >   click / Space to change                │
-│Continue queue                                                      │
-│< Enabled >   click / Space to change                               │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

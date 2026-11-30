@@ -114,6 +114,9 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
         },
         total.cost_label()
     );
+    if task.stop_after_completion {
+        text.push_str("Stop after completion\n");
+    }
     if let (Some(origin), Some(attempt)) = (task.origin_task_id, task.origin_attempt_id) {
         text.push_str(&format!(
             "Follow-up from task #{origin}, attempt #{attempt}\n"
@@ -313,6 +316,7 @@ mod tests {
             lifecycle: "open".into(),
             status: "failed".into(),
             order_key: "a".into(),
+            stop_after_completion: false,
             origin_task_id: Some(2),
             origin_attempt_id: Some(5),
             follow_ups: vec![(9, "Later\twork".into())],

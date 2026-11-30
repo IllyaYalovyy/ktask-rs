@@ -29,7 +29,7 @@
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -47,7 +47,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue queue                                                                                              │
 │Planner approval: Automatic                                                                                           │
 │Delivery: local via origin/main                                                                                       │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
@@ -64,6 +63,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]

@@ -2,7 +2,7 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 120 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -24,8 +24,8 @@
 │  #16  Pending  Failure recovery · case 16              economy medium││                                              │
 │  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import]
+[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -33,7 +33,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 122 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  Queue · 122 shown / 122 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 3 / 122 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -55,8 +55,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #14  Pending  Keyboard navigation · case 14           economy medium││                                              │
 │  #15  Pending  Search matching · case 15               economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Imported 2 tasks · simulated files only
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

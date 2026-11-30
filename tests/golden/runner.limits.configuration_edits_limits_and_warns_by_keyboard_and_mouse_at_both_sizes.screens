@@ -11,23 +11,23 @@
 │Preferences: saved p│Project values override instance defaults. A change applies to the next     │                    │
 │                    │step of a paused attempt. Value / ceiling · source · most a successful task │                    │
 │Mouse: Enabled      │used:                                                                       │                    │
-│Run mode: Continue q│scratch_bytes: 4294967296 / 17179869184 · default · used 12288              │                    │
-│Planner approval: Au│scratch_entries: 200000 / 800000 · default · used 7                         │                    │
-│Delivery: local via │artifact_file_bytes: 134217728 / 536870912 · default · used 1               │                    │
-│Dependencies: manual│artifact_attempt_bytes: 1073741824 / 4294967296 · default · used 3          │isite is missing.   │
-│CLI require declares│artifact_attempt_files: 4096 / 16384 · default · used 4                     │                    │
-│                    │output_bytes: 67108864 / 268435456 · default · used 664                     │                    │
-│Defaults apply to ne│output_rows: 100000 / 400000 · default · used 8                             │                    │
-│u User defaults: wha│runner_log_bytes: 8388608 / 33554432 · default                              │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│Limit to edit                                                               │e, documents or art;│
-│override per project│< scratch_bytes >   click / Space to change                                 │                    │
-│L Review lenses: opt│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│Keyboard remains ava│                                                                            │                    │
-│i Report limits: tim╰────────────────────────────────────────────────────────────────────────────╯efaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
+│Planner approval: Au│scratch_bytes: 4294967296 / 17179869184 · default · used 12288              │                    │
+│Delivery: local via │scratch_entries: 200000 / 800000 · default · used 7                         │                    │
+│Dependencies: manual│artifact_file_bytes: 134217728 / 536870912 · default · used 1               │isite is missing.   │
+│CLI require declares│artifact_attempt_bytes: 1073741824 / 4294967296 · default · used 3          │                    │
+│                    │artifact_attempt_files: 4096 / 16384 · default · used 4                     │                    │
+│Defaults apply to ne│output_bytes: 67108864 / 268435456 · default · used 664                     │                    │
+│u User defaults: wha│output_rows: 100000 / 400000 · default · used 8                             │                    │
+│f Profiles: named ro│runner_log_bytes: 8388608 / 33554432 · default                              │                    │
+│w Work categories: t│                                                                            │e, documents or art;│
+│override per project│Limit to edit                                                               │                    │
+│L Review lenses: opt│< scratch_bytes >   click / Space to change                                 │ project's default  │
+│selection.          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│Checks: list, add, e│                                                                            │                    │
+│Keyboard remains ava│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│i Report limits: tim│                                                                            │efaults.            │
+│E Export settings an╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
@@ -48,23 +48,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮                    │
 │                    │In force: 4096 (default) · ceiling 16384 · built-in 4096 · used 4           │                    │
 │Mouse: Enabled      │Values are bytes or counts.                                                 │                    │
-│Run mode: Continue q│The ceiling bounds automatic extensions and Raise and resume.               │                    │
-│Planner approval: Au│Project value (blank = inherit)                                             │                    │
-│Delivery: local via │▏                                                                           │                    │
-│Dependencies: manual│Project ceiling (blank = inherit)                                           │isite is missing.   │
-│CLI require declares│                                                                            │                    │
-│                    │Instance default value (blank = built-in)                                   │                    │
-│Defaults apply to ne│                                                                            │                    │
-│u User defaults: wha│Instance default ceiling (blank = built-in)                                 │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
+│Planner approval: Au│The ceiling bounds automatic extensions and Raise and resume.               │                    │
+│Delivery: local via │Project value (blank = inherit)                                             │                    │
+│Dependencies: manual│▏                                                                           │isite is missing.   │
+│CLI require declares│Project ceiling (blank = inherit)                                           │                    │
+│                    │                                                                            │                    │
+│Defaults apply to ne│Instance default value (blank = built-in)                                   │                    │
+│u User defaults: wha│                                                                            │                    │
+│f Profiles: named ro│Instance default ceiling (blank = built-in)                                 │                    │
+│w Work categories: t│                                                                            │e, documents or art;│
+│override per project│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│Checks: list, add, e│                                                                            │                    │
+│Keyboard remains ava╰────────────────────────────────────────────────────────────────────────────╯                    │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
@@ -86,7 +86,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue queue                                                                                              │
 │Planner approval: Automatic                                                                                           │
 │Delivery: local via origin/main                                                                                       │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
@@ -103,6 +102,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
@@ -123,23 +123,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p│used:                                                                       │                    │
 │                    │scratch_bytes: 4294967296 / 17179869184 · default · used 12288              │                    │
 │Mouse: Enabled      │scratch_entries: 200000 / 800000 · default · used 7                         │                    │
-│Run mode: Continue q│artifact_file_bytes: 134217728 / 536870912 · default · used 1               │                    │
-│Planner approval: Au│artifact_attempt_bytes: 1073741824 / 4294967296 · default · used 3          │                    │
-│Delivery: local via │artifact_attempt_files: 6 / 24 · project · used 4                           │                    │
-│Dependencies: manual│output_bytes: 67108864 / 268435456 · default · used 664                     │isite is missing.   │
-│CLI require declares│output_rows: 100000 / 400000 · default · used 8                             │                    │
-│                    │runner_log_bytes: 8388608 / 33554432 · default                              │                    │
-│Defaults apply to ne│Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
-│u User defaults: wha│successful task needed                                                      │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│Limit to edit                                                               │e, documents or art;│
-│override per project│< scratch_bytes >   click / Space to change                                 │                    │
-│L Review lenses: opt│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│Keyboard remains ava│                                                                            │                    │
-│i Report limits: tim╰────────────────────────────────────────────────────────────────────────────╯efaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
+│Planner approval: Au│artifact_file_bytes: 134217728 / 536870912 · default · used 1               │                    │
+│Delivery: local via │artifact_attempt_bytes: 1073741824 / 4294967296 · default · used 3          │                    │
+│Dependencies: manual│artifact_attempt_files: 6 / 24 · project · used 4                           │isite is missing.   │
+│CLI require declares│output_bytes: 67108864 / 268435456 · default · used 664                     │                    │
+│                    │output_rows: 100000 / 400000 · default · used 8                             │                    │
+│Defaults apply to ne│runner_log_bytes: 8388608 / 33554432 · default                              │                    │
+│u User defaults: wha│Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
+│f Profiles: named ro│successful task needed                                                      │                    │
+│w Work categories: t│                                                                            │e, documents or art;│
+│override per project│Limit to edit                                                               │                    │
+│L Review lenses: opt│< scratch_bytes >   click / Space to change                                 │ project's default  │
+│selection.          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│Checks: list, add, e│                                                                            │                    │
+│Keyboard remains ava│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│i Report limits: tim│                                                                            │efaults.            │
+│E Export settings an╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
@@ -160,23 +160,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p│In force: 6 (project) · ceiling 24 · built-in 4096 · used 4                 │                    │
 │                    │Values are bytes or counts.                                                 │                    │
 │Mouse: Enabled      │The ceiling bounds automatic extensions and Raise and resume.               │                    │
-│Run mode: Continue q│Project value (blank = inherit)                                             │                    │
-│Planner approval: Au│6▏                                                                          │                    │
-│Delivery: local via │Project ceiling (blank = inherit)                                           │                    │
-│Dependencies: manual│                                                                            │isite is missing.   │
-│CLI require declares│Instance default value (blank = built-in)                                   │                    │
-│                    │                                                                            │                    │
-│Defaults apply to ne│Instance default ceiling (blank = built-in)                                 │                    │
-│u User defaults: wha│                                                                            │                    │
-│f Profiles: named ro│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│w Work categories: t│                                                                            │e, documents or art;│
-│override per project│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│L Review lenses: opt│                                                                            │ project's default  │
-│selection.          ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Checks: list, add, edit, enable or disable.                                                                           │
+│Planner approval: Au│Project value (blank = inherit)                                             │                    │
+│Delivery: local via │6▏                                                                          │                    │
+│Dependencies: manual│Project ceiling (blank = inherit)                                           │isite is missing.   │
+│CLI require declares│                                                                            │                    │
+│                    │Instance default value (blank = built-in)                                   │                    │
+│Defaults apply to ne│                                                                            │                    │
+│u User defaults: wha│Instance default ceiling (blank = built-in)                                 │                    │
+│f Profiles: named ro│                                                                            │                    │
+│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
+│override per project│                                                                            │                    │
+│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
+│selection.          │                                                                            │                    │
+│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
@@ -197,7 +197,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue queue                                                                                              │
 │Planner approval: Automatic                                                                                           │
 │Delivery: local via origin/main                                                                                       │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
@@ -214,6 +213,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
@@ -286,8 +286,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                  │
 │                                                                              │
 │Mouse: Enabled                                                                │
-│Run mode: Continue queue                                                      │
 │Planner approval: Automatic                                                   │
+│Delivery: local via origin/main                                               │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
@@ -361,8 +361,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                  │
 │                                                                              │
 │Mouse: Enabled                                                                │
-│Run mode: Continue queue                                                      │
 │Planner approval: Automatic                                                   │
+│Delivery: local via origin/main                                               │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]

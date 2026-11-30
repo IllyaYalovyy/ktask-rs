@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -11,23 +11,23 @@
 │Preferences: saved p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │                    │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Mouse: Enabled      │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Run mode: Continue q│Allocated: 876544 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│Planner approval: Au│reusable SQLite: 0 · protected: 876544 bytes                                │                    │
-│Delivery: direct via│SQLite: 815104 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
-│Dependencies: manual│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │isite is missing.   │
-│CLI require declares│referenced by reused checks · 0 bytes of open work                          │                    │
-│                    │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
-│Defaults apply to ne│                                                                            │                    │
-│u User defaults: wha│Retain completed attempts (days)                                            │                    │
-│f Profiles: named ro│30▏                                                                         │                    │
-│w Work categories: t│Action                                                                      │e, documents or art;│
-│override per project│< Save policy >   click / Space to change                                   │                    │
-│L Review lenses: opt│Maximum allocated bytes                                                     │ project's default  │
-│selection.          │8589934592                                                                  │                    │
-│Checks: list, add, e│Maximum files and directories                                               │                    │
-│Keyboard remains ava│100000                                                                      │                    │
-│i Report limits: tim│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │efaults.            │
-│E Export settings an│                                                                            │                    │
+│Planner approval: Au│Allocated: 876544 bytes in 10 files/directories · eligible files: 0 ·       │                    │
+│Delivery: direct via│reusable SQLite: 0 · protected: 876544 bytes                                │                    │
+│Dependencies: manual│SQLite: 815104 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │isite is missing.   │
+│CLI require declares│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
+│                    │referenced by reused checks · 0 bytes of open work                          │                    │
+│Defaults apply to ne│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
+│u User defaults: wha│                                                                            │                    │
+│f Profiles: named ro│Retain completed attempts (days)                                            │                    │
+│w Work categories: t│30▏                                                                         │e, documents or art;│
+│override per project│Action                                                                      │                    │
+│L Review lenses: opt│< Save policy >   click / Space to change                                   │ project's default  │
+│selection.          │Maximum allocated bytes                                                     │                    │
+│Checks: list, add, e│8589934592                                                                  │                    │
+│Keyboard remains ava│Maximum files and directories                                               │                    │
+│i Report limits: tim│100000                                                                      │efaults.            │
+│E Export settings an│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -45,7 +45,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -54,23 +54,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │                    │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Mouse: Enabled      │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Run mode: Continue q│Allocated: 876544 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│Planner approval: Au│reusable SQLite: 0 · protected: 876544 bytes                                │                    │
-│Delivery: direct via│SQLite: 815104 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
-│Dependencies: manual│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │isite is missing.   │
-│CLI require declares│referenced by reused checks · 0 bytes of open work                          │                    │
-│                    │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
-│Defaults apply to ne│                                                                            │                    │
-│u User defaults: wha│Retain completed attempts (days)                                            │                    │
-│f Profiles: named ro│30                                                                          │                    │
-│w Work categories: t│Action                                                                      │e, documents or art;│
-│override per project│< Save policy >   click / Space to change                                   │                    │
-│L Review lenses: opt│Maximum allocated bytes                                                     │ project's default  │
-│selection.          │bad▏                                                                        │                    │
-│Checks: list, add, e│Maximum files and directories                                               │                    │
-│Keyboard remains ava│100000                                                                      │                    │
-│i Report limits: tim│Bytes must be an integer                                                    │efaults.            │
-│E Export settings an│                                                                            │                    │
+│Planner approval: Au│Allocated: 876544 bytes in 10 files/directories · eligible files: 0 ·       │                    │
+│Delivery: direct via│reusable SQLite: 0 · protected: 876544 bytes                                │                    │
+│Dependencies: manual│SQLite: 815104 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │isite is missing.   │
+│CLI require declares│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
+│                    │referenced by reused checks · 0 bytes of open work                          │                    │
+│Defaults apply to ne│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
+│u User defaults: wha│                                                                            │                    │
+│f Profiles: named ro│Retain completed attempts (days)                                            │                    │
+│w Work categories: t│30                                                                          │e, documents or art;│
+│override per project│Action                                                                      │                    │
+│L Review lenses: opt│< Save policy >   click / Space to change                                   │ project's default  │
+│selection.          │Maximum allocated bytes                                                     │                    │
+│Checks: list, add, e│bad▏                                                                        │                    │
+│Keyboard remains ava│Maximum files and directories                                               │                    │
+│i Report limits: tim│100000                                                                      │efaults.            │
+│E Export settings an│Bytes must be an integer                                                    │                    │
+│                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -88,7 +88,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -97,23 +97,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │                    │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Mouse: Enabled      │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Run mode: Continue q│Allocated: 884736 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│Planner approval: Au│reusable SQLite: 0 · protected: 884736 bytes                                │                    │
-│Delivery: direct via│SQLite: 815104 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
-│Dependencies: manual│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │isite is missing.   │
-│CLI require declares│referenced by reused checks · 0 bytes of open work                          │                    │
-│                    │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
-│Defaults apply to ne│                                                                            │                    │
-│u User defaults: wha│Retain completed attempts (days)                                            │                    │
-│f Profiles: named ro│30▏                                                                         │                    │
-│w Work categories: t│Action                                                                      │e, documents or art;│
-│override per project│< Save policy >   click / Space to change                                   │                    │
-│L Review lenses: opt│Maximum allocated bytes                                                     │ project's default  │
-│selection.          │2097152                                                                     │                    │
-│Checks: list, add, e│Maximum files and directories                                               │                    │
-│Keyboard remains ava│500                                                                         │                    │
-│i Report limits: tim│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │efaults.            │
-│E Export settings an│                                                                            │                    │
+│Planner approval: Au│Allocated: 884736 bytes in 10 files/directories · eligible files: 0 ·       │                    │
+│Delivery: direct via│reusable SQLite: 0 · protected: 884736 bytes                                │                    │
+│Dependencies: manual│SQLite: 815104 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 4 │isite is missing.   │
+│CLI require declares│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
+│                    │referenced by reused checks · 0 bytes of open work                          │                    │
+│Defaults apply to ne│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
+│u User defaults: wha│                                                                            │                    │
+│f Profiles: named ro│Retain completed attempts (days)                                            │                    │
+│w Work categories: t│30▏                                                                         │e, documents or art;│
+│override per project│Action                                                                      │                    │
+│L Review lenses: opt│< Save policy >   click / Space to change                                   │ project's default  │
+│selection.          │Maximum allocated bytes                                                     │                    │
+│Checks: list, add, e│2097152                                                                     │                    │
+│Keyboard remains ava│Maximum files and directories                                               │                    │
+│i Report limits: tim│500                                                                         │efaults.            │
+│E Export settings an│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -131,7 +131,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ───────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -141,7 +141,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                           │
 │                                                                                                       │
 │Mouse: Enabled                                                                                         │
-│Run mode: Continue queue                                                                               │
 │Planner approval: Automatic                                                                            │
 │Delivery: direct via /                                                                                 │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite│
@@ -154,6 +153,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │documents or art; override per project.                                                                │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the     │
 │project's default selection.                                                                           │
+│Checks: list, add, edit, enable or disable.                                                            │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -164,7 +164,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config      ╭ Storage retention ─────────────────────────────────────────────────────────╮
              │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
 ╭ Config ────│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
@@ -174,73 +174,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences:│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │            │referenced by reused checks · 0 bytes of open work                          │             │
 │Mouse: Enabl│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
-│Run mode: Co│                                                                            │             │
-│Planner appr│Retain completed attempts (days)                                            │             │
-│Delivery: di│30▏                                                                         │             │
-│Dependencies│Action                                                                      │ prerequisite│
-│is missing. │< Save policy >   click / Space to change                                   │             │
-│            │Maximum allocated bytes                                                     │             │
-│Defaults app│3145728                                                                     │             │
-│u User defau│Maximum files and directories                                               │             │
-│f Profiles: │600                                                                         │             │
-│w Work categ│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │iate code,   │
-│documents or│                                                                            │             │
-│L Review len│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ and the     │
-│project's de│                                                                            │             │
-╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ KEYBOARD INVALID FILE BUDGET · 105x32 · keyboard
- ktask-dev  / project   SQLite · real tasks
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
- Config      ╭ Storage retention ─────────────────────────────────────────────────────────╮
-             │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
-╭ Config ────│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│Project: pro│Allocated: 892928 bytes in 10 files/directories · eligible files: 0 ·       │             │
-│Storage: SQL│reusable SQLite: 0 · protected: 892928 bytes                                │s · R:       │
-│resource lim│SQLite: 815104 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
-│Preferences:│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
-│            │referenced by reused checks · 0 bytes of open work                          │             │
-│Mouse: Enabl│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
-│Run mode: Co│                                                                            │             │
-│Planner appr│Retain completed attempts (days)                                            │             │
-│Delivery: di│30                                                                          │             │
-│Dependencies│Action                                                                      │ prerequisite│
-│is missing. │< Save policy >   click / Space to change                                   │             │
-│            │Maximum allocated bytes                                                     │             │
-│Defaults app│3145728                                                                     │             │
-│u User defau│Maximum files and directories                                               │             │
-│f Profiles: │bad▏                                                                        │             │
-│w Work categ│Files must be an integer                                                    │iate code,   │
-│documents or│                                                                            │             │
-│L Review len│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ and the     │
-│project's de│                                                                            │             │
-╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ KEYBOARD CAPACITY STATUS · 105x32 · keyboard
- ktask-dev  / project   SQLite · real tasks
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue prefer╭ Storage retention ─────────────────────────────────────────────────────────╮
- Config      │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
-             │Artifacts: 0 logical bytes · 0 distinct bytes                               │
-╭ Config ────│Allocated: 5087232 bytes in 11 files/directories · eligible files: 0 ·      │─────────────╮
-│Project: pro│reusable SQLite: 0 · protected: 5087232 bytes · WORK PAUSED AT CAPACITY     │             │
-│Storage: SQL│RESERVE                                                                     │s · R:       │
-│resource lim│SQLite: 815104 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
-│Preferences:│directories: 4                                                              │             │
-│            │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
-│Mouse: Enabl│referenced by reused checks · 0 bytes of open work                          │             │
-│Run mode: Co│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
 │Planner appr│                                                                            │             │
 │Delivery: di│Retain completed attempts (days)                                            │             │
 │Dependencies│30▏                                                                         │ prerequisite│
@@ -253,6 +186,73 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │documents or│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │             │
 │L Review len│                                                                            │ and the     │
 │project's de│[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
+│Checks: list│                                                                            │             │
+╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
+[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+Project configuration saved
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ KEYBOARD INVALID FILE BUDGET · 105x32 · keyboard
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Config      ╭ Storage retention ─────────────────────────────────────────────────────────╮
+             │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
+╭ Config ────│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
+│Project: pro│Allocated: 892928 bytes in 10 files/directories · eligible files: 0 ·       │             │
+│Storage: SQL│reusable SQLite: 0 · protected: 892928 bytes                                │s · R:       │
+│resource lim│SQLite: 815104 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│Preferences:│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
+│            │referenced by reused checks · 0 bytes of open work                          │             │
+│Mouse: Enabl│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
+│Planner appr│                                                                            │             │
+│Delivery: di│Retain completed attempts (days)                                            │             │
+│Dependencies│30                                                                          │ prerequisite│
+│is missing. │Action                                                                      │             │
+│            │< Save policy >   click / Space to change                                   │             │
+│Defaults app│Maximum allocated bytes                                                     │             │
+│u User defau│3145728                                                                     │             │
+│f Profiles: │Maximum files and directories                                               │             │
+│w Work categ│bad▏                                                                        │iate code,   │
+│documents or│Files must be an integer                                                    │             │
+│L Review len│                                                                            │ and the     │
+│project's de│[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
+│Checks: list│                                                                            │             │
+╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
+[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+Project configuration saved
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ KEYBOARD CAPACITY STATUS · 105x32 · keyboard
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no q╭ Storage retention ─────────────────────────────────────────────────────────╮
+ Config      │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
+             │Artifacts: 0 logical bytes · 0 distinct bytes                               │
+╭ Config ────│Allocated: 5087232 bytes in 11 files/directories · eligible files: 0 ·      │─────────────╮
+│Project: pro│reusable SQLite: 0 · protected: 5087232 bytes · WORK PAUSED AT CAPACITY     │             │
+│Storage: SQL│RESERVE                                                                     │s · R:       │
+│resource lim│SQLite: 815104 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
+│Preferences:│directories: 4                                                              │             │
+│            │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
+│Mouse: Enabl│referenced by reused checks · 0 bytes of open work                          │             │
+│Planner appr│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
+│Delivery: di│                                                                            │             │
+│Dependencies│Retain completed attempts (days)                                            │ prerequisite│
+│is missing. │30▏                                                                         │             │
+│            │Action                                                                      │             │
+│Defaults app│< Save policy >   click / Space to change                                   │             │
+│u User defau│Maximum allocated bytes                                                     │             │
+│f Profiles: │3145728                                                                     │             │
+│w Work categ│Maximum files and directories                                               │iate code,   │
+│documents or│600                                                                         │             │
+│L Review len│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ and the     │
+│project's de│                                                                            │             │
+│Checks: list│[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
 ╰────────────│                                                                            │─────────────╯
 [Copy] [m Def╰────────────────────────────────────────────────────────────────────────────╯ Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]

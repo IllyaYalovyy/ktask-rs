@@ -205,6 +205,9 @@ fn queue_progress(app: &App, width: u16) -> String {
         return shortened(&format!(" {}", wait.detail()), width as usize);
     }
     if let Some(session) = &app.execution_session {
+        if session.stopped_after_task.is_some() && session.state == "stopped" {
+            return shortened(&format!(" {}", session.reason), width as usize);
+        }
         let mode = if session.mode == "queue" {
             "Queue"
         } else {
@@ -260,11 +263,6 @@ fn queue_progress(app: &App, width: u16) -> String {
             width as usize,
         );
     }
-    let mode = if app.auto_advance {
-        "Queue preference"
-    } else {
-        "Run one preference"
-    };
     let next = app.queue.get(1).map_or_else(
         || {
             if app.queue.is_empty() {
@@ -276,10 +274,7 @@ fn queue_progress(app: &App, width: u16) -> String {
         },
         |task| format!("Next #{}: {}", task.id, task.definition().title),
     );
-    shortened(
-        &format!(" {mode} · {next} · m: run mode in Current"),
-        width as usize,
-    )
+    shortened(&format!(" Queue · {next}"), width as usize)
 }
 
 fn controls(app: &App) -> Vec<(&'static str, Action)> {
@@ -287,6 +282,7 @@ fn controls(app: &App) -> Vec<(&'static str, Action)> {
         View::Current => current::controls(app),
         View::Queue => vec![
             (run_label(app), Action::Run),
+            (stop_after_label(app), Action::SetStopAfter),
             ("a Add", Action::Add),
             ("i Insert", Action::Insert),
             ("e Edit", Action::Edit),
@@ -340,8 +336,18 @@ fn run_label(app: &App) -> &'static str {
         Some(TaskAction::Recheck) => "r Recheck",
         Some(TaskAction::Resume | TaskAction::Answer) => "r Resume",
         Some(TaskAction::Retry) => "r Retry",
-        _ if app.auto_advance => "r Run queue",
-        _ => "r Run one",
+        _ => "r Run",
+    }
+}
+
+fn stop_after_label(app: &App) -> &'static str {
+    if app
+        .selected_task()
+        .is_some_and(|task| task.stop_after_completion)
+    {
+        "B Clear stop after"
+    } else {
+        "B Stop after"
     }
 }
 

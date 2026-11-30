@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -12,7 +12,6 @@
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -29,6 +28,7 @@
 │Keyboard remains available with mouse disabled.                                                             │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
 │E Export settings and o Import settings move this project's settings to another computer.                   │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -45,7 +45,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -55,7 +55,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -78,6 +77,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -88,7 +88,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 ╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue preferenc│Outcome: Failed check with review finding                                   │
+ Queue · no queu│Outcome: Failed check with review finding                                   │
  History · 1 sho│Output page 1 / 1 · chunk 1 / 1 · 33 records · newest first · snapshot #81  │
  Filter: All  | │PARTIALLY PRUNED: 174 stored output bytes were removed by retention;        │
 ╭ History · 1 / │remaining records are shown.                                                │full ──────────╮

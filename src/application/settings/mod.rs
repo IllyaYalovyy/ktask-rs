@@ -391,7 +391,6 @@ impl FileSettings {
         let values = &settings.project.preferences;
         let mut preferences = self.preferences.clone();
         preferences.mouse = values.mouse.unwrap_or(preferences.mouse);
-        preferences.continuation = values.run_mode.unwrap_or(preferences.continuation);
         preferences.planner_approval = values
             .planner_approval
             .unwrap_or(preferences.planner_approval);

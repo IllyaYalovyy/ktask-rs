@@ -2,11 +2,8 @@
 //! so a file that names only some of them leaves the rest as they are.
 use crate::{
     application::{
-        ModelConfig,
-        categories::Templates,
-        configuration::MODEL_ROLES,
-        preferences::{Continuation, PlannerApproval},
-        require,
+        ModelConfig, categories::Templates, configuration::MODEL_ROLES,
+        preferences::PlannerApproval, require,
     },
     resource::{Limit, Stored},
     storage::{Error, Result},
@@ -160,8 +157,13 @@ pub struct Profile {
 pub struct PreferenceValues {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mouse: Option<bool>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub run_mode: Option<Continuation>,
+    // Older exports may carry a run mode. Read it for compatibility and discard it.
+    #[serde(
+        rename = "run_mode",
+        skip_serializing,
+        deserialize_with = "ignore_legacy"
+    )]
+    pub legacy_run_mode: (),
     #[serde(skip_serializing_if = "Option::is_none")]
     pub planner_approval: Option<PlannerApproval>,
 }
@@ -207,8 +209,13 @@ pub struct UserValues {
     pub check_before_task: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub check_timeout_ms: Option<i64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub run_mode: Option<Continuation>,
+    // Older exports may carry a run mode. Read it for compatibility and discard it.
+    #[serde(
+        rename = "run_mode",
+        skip_serializing,
+        deserialize_with = "ignore_legacy"
+    )]
+    pub legacy_run_mode: (),
     #[serde(skip_serializing_if = "Option::is_none")]
     pub planner_approval: Option<PlannerApproval>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -315,6 +322,10 @@ impl Shared {
     }
 }
 
+fn ignore_legacy<'de, D: serde::Deserializer<'de>>(input: D) -> std::result::Result<(), D::Error> {
+    serde::de::IgnoredAny::deserialize(input).map(|_| ())
+}
+
 impl Project {
     fn add_to(&self, all: &mut Entries) {
         use Effect::{Check, Delivery, Later, Runner};
@@ -326,7 +337,6 @@ impl Project {
         all.optional("check before task", &self.check_before_task, Runner);
         let preferences = &self.preferences;
         all.optional("preferences mouse", &preferences.mouse, Later);
-        all.optional("preferences run_mode", &preferences.run_mode, Runner);
         let approval = &preferences.planner_approval;
         all.optional("preferences planner_approval", approval, Runner);
         for category in &self.categories {

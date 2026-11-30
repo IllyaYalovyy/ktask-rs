@@ -2,7 +2,7 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue pref╭ Add task ──────────────────────────────────────────────────────────────────╮
+ Queue · Ne╭ Add task ──────────────────────────────────────────────────────────────────╮
  Queue · 12│Title, goal, and acceptance check are required.                             │
  Filter: Al│Blank execution fields use defaults; with a new model, blank effort means   │
 ╭ Queue · 1│none.                                                                       │──────────╮
@@ -22,8 +22,8 @@
 │  #14  Pen│                                                                            │          │
 │  #15  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 ╰──────────│                                                                            │──────────╯
-[Copy] [r R╰────────────────────────────────────────────────────────────────────────────╯]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+[Copy] [r R╰────────────────────────────────────────────────────────────────────────────╯t]
+[D Mark done] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
+[? Help] [q Quit]
 Sent 9 characters via OSC 52 · F7: native selection fallback
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

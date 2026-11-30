@@ -2,7 +2,7 @@
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────╮
@@ -17,8 +17,8 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats]
+[? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not…
 @@ Project model defaults · 70x22 · keyboard
@@ -71,7 +71,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
@@ -81,8 +81,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
-│Run mode: Continue queue                                            │
 │Planner approval: Automatic                                         │
+│Delivery: direct via /                                              │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
@@ -140,7 +140,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
@@ -150,8 +150,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
-│Run mode: Continue queue                                            │
 │Planner approval: Automatic                                         │
+│Delivery: direct via /                                              │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
@@ -164,14 +164,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
-│Run mode applies to the next Run/resume/retry.                      │
 │Agent network applies to execution and repair workers. On permits   │
+│network access with Codex, Claude Code and OpenCode. Off is         │
+│enforced by Codex; Claude Code and OpenCode cannot enforce Off, so  │
+│their writable turns are blocked.                                   │
 │Mouse                                                               │
 │< Enabled >   click / Space to change                               │
 │Planner approval                                                    │
 │< Automatic >   click / Space to change                             │
-│Run mode                                                            │
-│< Continue queue >   click / Space to change                        │
 │Agent network                                                       │
 │< On >   click / Space to change                                    │
 │Check before task                                                   │
@@ -187,14 +187,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
-│Run mode applies to the next Run/resume/retry.                      │
 │Agent network applies to execution and repair workers. On permits   │
+│network access with Codex, Claude Code and OpenCode. Off is         │
+│enforced by Codex; Claude Code and OpenCode cannot enforce Off, so  │
+│their writable turns are blocked.                                   │
 │Mouse                                                               │
 │< Disabled >   click / Space to change                              │
 │Planner approval                                                    │
 │< Automatic >   click / Space to change                             │
-│Run mode                                                            │
-│< Continue queue >   click / Space to change                        │
 │Agent network                                                       │
 │< On >   click / Space to change                                    │
 │Check before task                                                   │
@@ -209,7 +209,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
@@ -219,8 +219,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
-│Run mode: Continue queue                                            │
 │Planner approval: Automatic                                         │
+│Delivery: direct via /                                              │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]

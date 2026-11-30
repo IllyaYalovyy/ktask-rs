@@ -22,8 +22,8 @@
 ╭ Activity · #1 · l: all ────────────────────╮│Codex for codex/execution (exit 2):       │
 │• execution effort rejected by Codex for    ││{"error":{"message":"HTTP 400 invalid     │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[m Run mode] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
+[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
 [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,15 +17,15 @@
 │  recorded                  ││                                      │
 │• #1 created: Large current ││LAST LOG MARKER                       │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ POINTER FLOOD · 70x22 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  Queue · 201 shown / 201 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 201 ───────────────────────╮╭ Details · click for full ╮
@@ -39,16 +39,16 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  #8   Pending  Pending 6               ││                          │
 │  #9   Pending  Pending 7               ││Attempts: 1 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop]
+[T Restart] [D Mark done] [o Import] [E Export] [Enter Details]
+[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ KEYBOARD QUEUE · 70x22 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  Queue · 201 shown / 201 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 201 ───────────────────────╮╭ Details · click for full ╮
@@ -62,16 +62,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #8   Pending  Pending 6               ││                          │
 │  #9   Pending  Pending 7               ││Attempts: 1 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop]
+[T Restart] [D Mark done] [o Import] [E Export] [Enter Details]
+[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ CURRENT CACHE UPDATED · 70x22 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -86,15 +86,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  recorded                  ││LAST LOG MARKER                       │
 │• #1 created: Large current ││NEW OUTPUT INVALIDATES CACHE          │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ CURRENT REFRESH DURING HOVER · 70x22 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -109,15 +109,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  recorded                  ││NEW OUTPUT INVALIDATES CACHE          │
 │• #1 created: Large current ││OUTPUT DURING CONTINUOUS HOVER        │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LARGE CURRENT · 120x30 · keyboard
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -139,7 +139,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                            ││                                                                        │
 │                                            ││LAST LOG MARKER                                                         │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -148,7 +148,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  Queue · 201 shown / 201 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -170,8 +170,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #16  Pending  Pending 14                         unconfigured       ││0 calls · uncached unknown · cache read       │
 │  #17  Pending  Pending 15                         unconfigured       ││unknown · cache write unknown · output unknown│
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export] [Enter Details] [f Filter]
-[/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
+[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -179,7 +179,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  Queue · 201 shown / 201 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -201,8 +201,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #16  Pending  Pending 14                         unconfigured       ││0 calls · uncached unknown · cache read       │
 │  #17  Pending  Pending 15                         unconfigured       ││unknown · cache write unknown · output unknown│
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export] [Enter Details] [f Filter]
-[/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
+[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -210,7 +210,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -232,7 +232,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││LAST LOG MARKER                                                         │
 │                                            ││NEW OUTPUT INVALIDATES CACHE                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -241,7 +241,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue preference · Next #2: Pending 0 · m: run mode in Current
+ Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -263,7 +263,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││NEW OUTPUT INVALIDATES CACHE                                            │
 │                                            ││OUTPUT DURING CONTINUOUS HOVER                                          │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them

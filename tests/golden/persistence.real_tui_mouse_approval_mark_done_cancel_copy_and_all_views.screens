@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #3 Cancel and copy
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,15 +17,15 @@
 │  copy                      ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Copied to the queue as #3
 @@ REAL 2 Queue · 70x22 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Queue · 1 shown / 1 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 ─────────────────────────╮╭ Details · click for full ╮
@@ -38,7 +38,7 @@ Copied to the queue as #3
 │                                        ││Check: Survives restart   │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
 [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -48,7 +48,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  History · 2 shown / 2 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────╮
@@ -71,7 +71,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
@@ -81,8 +81,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
-│Run mode: Continue queue                                            │
 │Planner approval: Automatic                                         │
+│Delivery: direct via /                                              │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
@@ -94,7 +94,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  About
 
 ╭ About ─────────────────────────────────────────────────────────────╮
@@ -117,7 +117,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
- Queue preference · last task · m: run mode in Current
+ Queue · last task
 ╭ Project statistics · SQLite ───────────────────────────────────────╮
 │Queue: 1                                                            │
 │History: 2                                                          │
@@ -140,7 +140,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
- Queue preference · last task · m: run mode in Current
+ Queue · last task
 ╭ Project events ────────────────────────────────────────────────────╮
 │#3 created: Cancel and copy                                         │
 │#2 cancelled: Cancelled by owner                                    │

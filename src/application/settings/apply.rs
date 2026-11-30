@@ -121,7 +121,6 @@ fn user_settings(tx: &Transaction<'_>, shared: &Shared) -> Result<()> {
     next.agent_network = values.agent_network.unwrap_or(next.agent_network);
     next.check_before_task = values.check_before_task.unwrap_or(next.check_before_task);
     next.check_timeout_ms = values.check_timeout_ms.unwrap_or(next.check_timeout_ms);
-    next.continuation = values.run_mode.unwrap_or(next.continuation);
     next.planner_approval = values.planner_approval.unwrap_or(next.planner_approval);
     if let Some(mode) = &values.delivery_mode {
         next.delivery_mode.clone_from(mode);

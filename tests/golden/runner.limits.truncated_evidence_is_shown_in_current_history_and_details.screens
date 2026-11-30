@@ -30,8 +30,8 @@
 │• Evidence truncated: 2 of 5 files          ││                                                                        │
 │  archived, 3 not archived. Not archived…   ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [+ Raise and resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
+[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -93,8 +93,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Resource limit: managed   ││use is not something a worker repair would      │
 │  scratch exceeded 1048576… ││change"}}                                       │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report]
+[Copy] [r Resume] [+ Raise and resume] [B Stop after] [s Stop] [T Restart]
+[D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 @@ evidence-history · 80x24 · keyboard+mouse

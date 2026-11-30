@@ -13,8 +13,8 @@
 │Pending)                                                            │
 │Current: D mark done, x cancel pending, R supersede pending         │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
-│Current: w answer, o report / raw log, u readiness, m run mode      │
-│Queue: a add, i insert, e edit, m move, b break down, r run current │
+│Current: w answer, o report / raw log, u readiness, B stop after    │
+│completion                                                          │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -25,7 +25,7 @@ Current running · simulation only
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -40,15 +40,15 @@ Current running · simulation only
 │  simulation only           ││                                      │
 │• Workspace #1: retained    ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
-Sent 9 characters via OSC 52 · F7: native selection fallback
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]
+Sent 10 characters via OSC 52 · F7: native selection fallback
 @@ MODAL KEYBOARD CLOSED · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -63,15 +63,15 @@ Sent 9 characters via OSC 52 · F7: native selection fallback
 │  simulation only           ││                                      │
 │• Workspace #1: retained    ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
-Sent 9 characters via OSC 52 · F7: native selection fallback
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]
+Sent 10 characters via OSC 52 · F7: native selection fallback
 @@ MODAL MOUSE SELECTED · 120x30 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Curre╭ Keyboard help ─────────────────────────────────────────────────────────────╮
  Current #1 · Running│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
- Queue preference · N│Tab / Shift-Tab: next / previous screen                                     │
+ Queue · Next #2: App│Tab / Shift-Tab: next / previous screen                                     │
  #1 Recover a failed │Click tabs, rows, buttons, and fields; wheel scrolls.                       │
  Running (simulated) │Drag body text to select; click Copy or press F6 for OSC 52.                │
 ╭ Status · Enter: det│Ctrl-Shift-C copies selection when terminal reports modifiers.              │────────────────────╮
@@ -81,10 +81,10 @@ Sent 9 characters via OSC 52 · F7: native selection fallback
 │Model economy / medi│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │────────────────────╮
 │Cost <cost> (mock)  │Current: D mark done, x cancel pending, R supersede pending                 │(mock)              │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│                    │Current: w answer, o report / raw log, u readiness, m run mode              │                    │
+│                    │Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
-│                    │Queue: c models/limits; v approve; n reject                                 │                    │
+│                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
 ╰────────────────────│Queue/History: / search, f filter, Esc clear                                │                    │
 ╭ Activity · l: all ─│History: C copy to queue, V reviews, F failures                             │                    │
 │• Current running · │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
@@ -93,7 +93,7 @@ Sent 9 characters via OSC 52 · F7: native selection fallback
 │• Configuration appl│Details: s summary, v reviews, f failures, g results, o output, t           │                    │
 │• Check failed · #1 │transcripts                                                                 │                    │
 ╰────────────────────│Wheel / PgUp / PgDn: scroll · Esc: close                                    │────────────────────╯
-[Copy] [p Pause] [s S│                                                                            │dd] [i Investigate]
+[Copy] [p Pause] [B S│                                                                            │ Add] [i Investigate]
 [f Fix] [S Stats] [? │[Copy] [Close] [Up] [Down]                                                  │
                      │                                                                            │
 Current running · sim╰────────────────────────────────────────────────────────────────────────────╯
@@ -102,7 +102,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -124,16 +124,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 
-Sent 9 characters via OSC 52 · F7: native selection fallback
+Sent 10 characters via OSC 52 · F7: native selection fallback
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MODAL KEYBOARD CLOSED · 120x30 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -155,8 +155,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 
-Sent 9 characters via OSC 52 · F7: native selection fallback
+Sent 10 characters via OSC 52 · F7: native selection fallback
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

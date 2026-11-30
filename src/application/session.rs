@@ -7,6 +7,7 @@ use super::{
 use sha2::{Digest, Sha256};
 
 const LAUNCH_CLAIM_GRACE_MS: i64 = 30_000;
+const LEGACY_INTERVENTION: &str = "Intervention resolved; Run one awaits explicit Run or Resume";
 
 pub(crate) const ORPHANED: &str =
     "The supervisor stopped unexpectedly; Resume continues this attempt";
@@ -28,6 +29,7 @@ pub struct ExecutionSession {
     pub mode: String,
     pub state: String,
     pub reason: String,
+    pub(crate) stopped_after_task: Option<i64>,
     pub(crate) observer_enabled: bool,
     pub(crate) intervention_launch_reserved: bool,
     event_cursor: i64,
@@ -81,7 +83,7 @@ pub(super) fn start_session(db: &rusqlite::Connection, project: i64, queue: bool
              p.observer_plan_task,p.observer_plan_revision
          FROM (SELECT 1) LEFT JOIN retained_plan p ON true WHERE true
          ON CONFLICT(project_id) DO UPDATE SET generation=generation+1,mode=excluded.mode,
-         state='running',reason='Run requested',updated_at_ms=excluded.updated_at_ms,
+         state='running',reason='Run requested',updated_at_ms=excluded.updated_at_ms,stopped_after_task=NULL,
          observer_enabled=excluded.observer_enabled,observer_key=NULL,observer_retry_at_ms=NULL,observer_claimed_at_ms=NULL,
          observer_diagnosis_key=excluded.observer_diagnosis_key,observer_plan=excluded.observer_plan,
          observer_repair_key=excluded.observer_repair_key,observer_repair_before_workflow=excluded.observer_repair_before_workflow,
@@ -109,6 +111,29 @@ pub(super) fn revoke_observer(
     Ok(())
 }
 
+/// Closing a marked task withdraws queue intent and invalidates any observer reservation
+/// in the same write transaction that removes the task from the queue.
+pub(super) fn stop_after_completion(
+    tx: &Transaction<'_>,
+    project: i64,
+    task: i64,
+    now: i64,
+) -> Result<()> {
+    let consumed = tx.execute(
+        "UPDATE tasks SET stop_after_completion=0 WHERE id=?1 AND project_id=?2 AND stop_after_completion=1",
+        params![task, project],
+    )?;
+    if consumed == 1 {
+        revoke_observer(tx, project, None)?;
+        tx.execute(
+            "UPDATE execution_sessions SET state='stopped', stopped_after_task=?2, reason=?3, updated_at_ms=?4
+             WHERE project_id=?1",
+            params![project, task, format!("Stopped after task #{task} completed"), now],
+        )?;
+    }
+    Ok(())
+}
+
 pub(crate) fn recovery_blocker(report: &str) -> String {
     let diagnostic = super::stop::check_failure_identity(report.trim());
     format!("{:x}", Sha256::digest(diagnostic))
@@ -123,31 +148,35 @@ pub(crate) fn recovery_repair_key(tree: &str, blocker: &str, plan: &str) -> Stri
     format!("{:x}", Sha256::digest(identity.to_string()))
 }
 
+pub(super) fn read_session(
+    db: &rusqlite::Connection,
+    project: i64,
+) -> Result<Option<ExecutionSession>> {
+    Ok(db.query_row(
+        "SELECT generation,mode,state,reason,
+            mode='queue' AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested')),
+            state='running' AND reason='Intervention resolved; continuing queue' AND updated_at_ms>?2,
+            (SELECT coalesce(max(id),0) FROM events WHERE project_id=s.project_id), stopped_after_task
+         FROM execution_sessions s WHERE project_id=?1",
+        params![project, now_ms() - LAUNCH_CLAIM_GRACE_MS],
+        |row| {
+            Ok(ExecutionSession {
+                generation: row.get(0)?,
+                mode: row.get(1)?,
+                state: row.get(2)?,
+                reason: row.get(3)?,
+                observer_enabled: row.get(4)?,
+                intervention_launch_reserved: row.get(5)?,
+                event_cursor: row.get(6)?,
+                stopped_after_task: row.get(7)?,
+            })
+        },
+    ).optional()?)
+}
+
 impl Service {
     pub fn execution_session(&self) -> Result<Option<ExecutionSession>> {
-        self.db
-            .connection()
-            .query_row(
-                "SELECT generation,mode,state,reason,
-                    mode='queue' AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested')),
-                    state='running' AND reason='Intervention resolved; continuing queue' AND updated_at_ms>?2,
-                    (SELECT coalesce(max(id),0) FROM events WHERE project_id=s.project_id)
-                 FROM execution_sessions s WHERE project_id=?1",
-                params![self.project_id, now_ms() - LAUNCH_CLAIM_GRACE_MS],
-                |row| {
-                    Ok(ExecutionSession {
-                        generation: row.get(0)?,
-                        mode: row.get(1)?,
-                        state: row.get(2)?,
-                        reason: row.get(3)?,
-                        observer_enabled: row.get(4)?,
-                        intervention_launch_reserved: row.get(5)?,
-                        event_cursor: row.get(6)?,
-                    })
-                },
-            )
-            .optional()
-            .map_err(Into::into)
+        read_session(self.db.connection(), self.project_id)
     }
 
     /// A queue already shown by the terminal can own a competing launch. Only the
@@ -582,7 +611,7 @@ impl Service {
              SET state=CASE WHEN EXISTS(SELECT 1 FROM current_tasks WHERE project_id=?1)
                             THEN 'stopped' ELSE 'completed' END,
                  reason=CASE WHEN EXISTS(SELECT 1 FROM current_tasks WHERE project_id=?1)
-                             THEN 'Intervention resolved; Run one awaits explicit Run or Resume'
+                             THEN ?3
                              ELSE 'Queue complete' END,
                  updated_at_ms=?2
              WHERE project_id=?1 AND mode='one'
@@ -592,9 +621,25 @@ impl Service {
                         JOIN questions question ON question.attempt_id=current.latest_attempt_id
                         WHERE current.project_id=?1 AND current.status='waiting'
                           AND question.state='answered'))) ",
-            params![self.project_id, now_ms()],
+            params![self.project_id, now_ms(), LEGACY_INTERVENTION],
         )?;
         Ok(())
+    }
+
+    /// Adopt a legacy answer handoff without opening a new session or clearing a stop.
+    pub(crate) fn resume_single_intervention(&mut self) -> Result<bool> {
+        Ok(self.db.connection().execute(
+            "UPDATE execution_sessions SET state='running',reason='Intervention resolved; continuing task',
+                updated_at_ms=?2
+             WHERE project_id=?1 AND mode='one' AND state='stopped' AND reason=?3
+               AND stopped_after_task IS NULL AND EXISTS (
+                   SELECT 1 FROM current_tasks t JOIN questions q ON q.attempt_id=t.latest_attempt_id
+                   WHERE t.project_id=?1 AND t.status='waiting' AND q.state='answered'
+                       AND NOT EXISTS (
+                           SELECT 1 FROM questions open WHERE open.attempt_id=t.latest_attempt_id AND open.state='open'
+                       ))",
+            params![self.project_id, now_ms(), LEGACY_INTERVENTION],
+        )? == 1)
     }
 
     /// A failed launch may only return its own reservation to waiting. A
@@ -620,7 +665,7 @@ impl Service {
         require(!reason.trim().is_empty(), "Execution reason is required")?;
         self.db.connection().execute(
             "UPDATE execution_sessions SET state=?2,reason=?3,updated_at_ms=?4
-             WHERE project_id=?1 AND (state!='paused' OR ?2='paused')",
+             WHERE project_id=?1 AND stopped_after_task IS NULL AND (state!='paused' OR ?2='paused')",
             params![self.project_id, state, reason, now_ms()],
         )?;
         Ok(())
@@ -667,17 +712,16 @@ impl Service {
         let requested = before
             .as_ref()
             .is_some_and(|(state, _)| state == "resume_requested");
-        let intervention_stopped = before.as_ref().is_some_and(|(state, reason)| {
-            state == "stopped"
-                && reason == "Intervention resolved; Run one awaits explicit Run or Resume"
-        });
+        let intervention_stopped = before
+            .as_ref()
+            .is_some_and(|(state, reason)| state == "stopped" && reason == LEGACY_INTERVENTION);
         if !matches!(
             before.as_ref().map(|(state, _)| state.as_str()),
             Some("paused" | "resume_requested" | "completed")
         ) && !intervention_stopped
         {
             tx.execute("UPDATE execution_sessions SET state=?2,reason=?3,updated_at_ms=?4,observer_claimed_at_ms=NULL,
-                observer_enabled=CASE WHEN ?2='completed' THEN 0 ELSE observer_enabled END WHERE project_id=?1", params![self.project_id,state,reason,now_ms()])?;
+                observer_enabled=CASE WHEN ?2='completed' THEN 0 ELSE observer_enabled END WHERE project_id=?1 AND stopped_after_task IS NULL", params![self.project_id,state,reason,now_ms()])?;
         }
         tx.commit()?;
         Ok(requested)
@@ -738,6 +782,107 @@ pub(super) fn authorize_recovery_repair(tx: &Transaction<'_>, run: &Run, key: &s
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn marked_success_revokes_observer_claim_and_attempt_admission_across_restart() -> Result<()> {
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let root = scratch.path().join("project");
+        let state = scratch.path().join("state");
+        std::fs::create_dir(&root)?;
+        let open = || Service::open(Database::open_in(&state)?, &root, None);
+        let mut runner = open()?;
+        let definition = Definition {
+            title: "Queue stop boundary".into(),
+            goal: "Revoke launch authorization when marked work completes".into(),
+            kind: Kind::Ai,
+            category: None,
+            lenses: None,
+            criteria: vec!["The next attempt cannot start without an explicit Run".into()],
+            models: std::array::from_fn(|_| {
+                Some(ModelConfig {
+                    provider: "codex".into(),
+                    model: "fixture".into(),
+                    effort: None,
+                })
+            }),
+            attempt_limit: Some(1),
+            timeout_ms: None,
+            stage_timeout_ms: None,
+        };
+        runner.create(&[definition.clone(), definition], None, true)?;
+        let current = |service: &mut Service| -> Result<VersionedTask> {
+            let task = service.current_task()?.expect("current task");
+            Ok(VersionedTask {
+                id: task.id,
+                version: task.version,
+            })
+        };
+        let first = current(&mut runner)?;
+        runner.set_stop_after(first, true)?;
+        runner.start_execution_session(true)?;
+        let observer = open()?;
+        let generation = observer.execution_session()?.unwrap().generation;
+        let old_claim = observer
+            .claim_observed_launch(generation, first, "reserved before completion", None, None)?
+            .expect("in-flight claim");
+        let failed = runner.begin_run(first, "first", "base", true)?;
+        runner.finish_run(&failed, "failed", Some("check"), "retryable", None)?;
+        drop(runner);
+
+        let mut runner = open()?;
+        assert!(runner.task(first.id)?.unwrap().stop_after_completion);
+        let retry = current(&mut runner)?;
+        let run = runner.begin_run(retry, "retry", "base", true)?;
+        let mut terminal = open()?;
+        let running = terminal.snapshot_brief()?;
+        assert_eq!(running.queue[0].id, first.id);
+        assert!(running.queue[0].stop_after_completion);
+        assert!(running.session.unwrap().stopped_after_task.is_none());
+        runner.finish_run(&run, "succeeded", None, "done", None)?;
+        // Interrupt between the committed completion and any runner handoff or settlement.
+        drop(runner);
+
+        assert!(terminal.externally_changed()?);
+        let stopped = terminal.snapshot_brief()?;
+        assert_ne!(stopped.queue[0].id, first.id);
+        assert_eq!(stopped.history[0].id, first.id);
+        assert_eq!(stopped.session.unwrap().stopped_after_task, Some(first.id));
+
+        let mut observer = open()?;
+        let session = observer.execution_session()?.unwrap();
+        assert_eq!(session.generation, generation);
+        assert_eq!(session.state, "stopped");
+        assert_eq!(session.stopped_after_task, Some(first.id));
+        assert!(!session.observer_enabled);
+        assert!(!observer.task(first.id)?.unwrap().stop_after_completion);
+        let next = current(&mut observer)?;
+        assert_ne!(next.id, first.id);
+        assert!(observer.start_observed_launch(&old_claim).is_err());
+        assert!(
+            observer
+                .claim_observed_launch(generation, next, "successor", None, None)?
+                .is_none()
+        );
+        assert!(Service::observed_projects(&observer.db)?.is_empty());
+        let error = match observer.begin_run(next, "stale runner", "base", true) {
+            Ok(_) => panic!("Attempt started after the queue stop"),
+            Err(error) => error,
+        };
+        assert!(error.to_string().contains("paused or stopped"), "{error}");
+        assert!(observer.task(next.id)?.unwrap().attempts.is_empty());
+
+        observer.start_execution_session(true)?;
+        assert!(
+            observer
+                .execution_session()?
+                .unwrap()
+                .stopped_after_task
+                .is_none()
+        );
+        observer.begin_run(next, "explicit run", "base", true)?;
+        Ok(())
+    }
 
     #[test]
     fn observer_reclaims_launch_lost_before_a_task_was_adopted() -> Result<()> {

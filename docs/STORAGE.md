@@ -60,10 +60,9 @@ A runner that died leaves its attempt running; whoever next holds the workspace 
 TUI's refresh or `run`) settles it to paused with its work kept.
 
 `default_models` and the one-row `user_defaults` hold what a newly registered project starts
-with (five role models, agent network, baseline checks, check timeout, run mode, planner
-approval, delivery mode, default profile). Registration copies the settings into the project;
-run mode and planner approval land in `projects.initial_*` and apply until the project saves
-its own preferences file. Existing projects change settings only through
+with (five role models, agent network, baseline checks, check timeout, planner approval,
+delivery mode, default profile). Registration copies the settings into the project. The
+initial planner approval applies until the project saves its own preferences file. Existing projects change settings only through
 `apply_user_defaults`, after `defaults_preview`.
 
 Role models are resolved, not copied. For each of the five roles the first layer that sets it
@@ -244,6 +243,7 @@ erDiagram
     projects ||--o| evidence_sweep : "project_id"
     projects ||--o| instance_runner_log_baselines : "project_id"
     projects ||--o| execution_sessions : "project_id"
+    tasks o|--o{ execution_sessions : "stopped_after_task"
     execution_sessions ||--o| launch_storage_pauses : "project_id"
     tasks ||--o{ launch_storage_pauses : "task_id"
     projects ||--o| pending_controls : "project_id"
@@ -858,10 +858,11 @@ is removed when its attempt directory is gone.
 
 ### execution_sessions
 
-One project-scoped execution policy. The mode records the actual started run, separate
-from the saved preference used for the next explicit Run. A waiting queue resumes after
-an authorized intervention; paused and Run one sessions require another Run. The
-workspace lease and explicit worker recovery still govern execution.
+One project-scoped execution intent. Ordinary Run opens a queue session. The one mode
+retains the intent of existing sessions and the legacy CLI flag. A waiting queue resumes
+after an authorized intervention. Completing marked work clears the task marker, revokes
+observer claims and records the stop in the same transaction that closes the task. Both attempt
+admission and observer launch honor the durable stop until an explicit Run opens a new session.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -872,6 +873,7 @@ workspace lease and explicit worker recovery still govern execution.
 | `reason` | TEXT | no | Durable reason for the current scheduler state. |
 | `updated_at_ms` | INTEGER | no | Last state change time. |
 | `observer_enabled` | INTEGER | yes | Whether this project has a queue run the owner wants to continue. NULL derives intent from earlier session state. |
+| `stopped_after_task` | INTEGER | yes | Task whose completion stopped this session. An explicit Run clears it. |
 | `observer_key` | TEXT | yes | Identity of the most recent observer launch claim. |
 | `observer_claimed_at_ms` | INTEGER | yes | Time of the most recent observer launch reservation. |
 | `observer_retry_at_ms` | INTEGER | yes | Earliest next retry of a transient failure. |
@@ -884,6 +886,7 @@ workspace lease and explicit worker recovery still govern execution.
 
 - PK `(project_id)`.
 - FK `(project_id)` → `projects(id)`.
+- FK `(stopped_after_task)` → `tasks(id)`.
 
 ### launch_storage_pauses
 
@@ -1525,7 +1528,7 @@ Registered checkout. Names and canonical native root paths are independently uni
 | `agent_network` | INTEGER | no | 1 (default) enables network for writable agent turns. |
 | `cache_maintenance_command` | TEXT | yes | Owner-selected shell command for this checkout. NULL (default) disables maintenance. Moving the registration to another folder clears the command. |
 | `cache_maintenance_version` | INTEGER | no | Nonnegative version for guarding concurrent edits. Defaults to 0 and advances on edits and folder moves. |
-| `initial_continuation` | TEXT | no | Run mode (single or queue) the project started with; applies until it saves its own preferences. |
+| `initial_continuation` | TEXT | no | Earlier run preference. Retained for V1 reconciliation and ignored. |
 | `initial_planner_approval` | TEXT | no | Planner approval (automatic or review_required) the project started with; applies until it saves its own preferences. |
 | `profile_id` | INTEGER | yes | Selected model profile; NULL inherits the user defaults alone. New projects start with `user_defaults.default_profile_id`. A selected profile cannot be deleted. |
 | `transcript_recovery_cursor` | INTEGER | no | Last step considered in the historical transcript recovery sweep. |
@@ -1812,6 +1815,7 @@ Stable task identity, readiness, and final resolution. Execution status exists o
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
 | `id` | INTEGER | no | Stable row ID. |
+| `stop_after_completion` | INTEGER | no | Marked unfinished task stops queue advancement on completion. Defaults to 0. |
 | `project_id` | INTEGER | no | Owning project. |
 | `order_key` | TEXT | no | Canonical fractional string, BINARY execution order; never NULL. |
 | `lifecycle` | TEXT | no | new, ready, blocked, succeeded, succeeded_override, failed_skipped, superseded, cancelled, deleted. |
@@ -1852,7 +1856,7 @@ The one row of reusable settings a newly registered project starts with; row_ver
 | `agent_network` | INTEGER | no | Starting `projects.agent_network`. |
 | `check_before_task` | INTEGER | no | Starting `projects.check_before_task`. |
 | `check_timeout_ms` | INTEGER | no | Default full-check timeout in milliseconds. The factory value is 3600000. |
-| `continuation` | TEXT | no | Starting run mode: single or queue. |
+| `continuation` | TEXT | no | Earlier run preference. Retained for V1 reconciliation and ignored. |
 | `planner_approval` | TEXT | no | Starting planner approval: automatic or review_required. |
 | `delivery_mode` | TEXT | no | Starting delivery mode: local, direct or pr. |
 | `models_configured` | INTEGER | no | A saved model set explicitly defines or clears each role. Fresh instances use the built-in Claude roles. |

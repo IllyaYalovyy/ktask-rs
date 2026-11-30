@@ -32,8 +32,7 @@ CREATE TABLE projects (
     -- An explicit local opt-in for a project-owned shell command. NULL leaves caches alone.
     cache_maintenance_command TEXT CHECK (length(trim(cache_maintenance_command)) > 0),
     cache_maintenance_version INTEGER NOT NULL DEFAULT 0 CHECK (cache_maintenance_version >= 0),
-    -- Run mode and planner approval the project started with. They apply until the project
-    -- saves its own preferences file; later changes to the user defaults never reach it.
+    -- Retained for V1 reconciliation; ignored by execution.
     initial_continuation TEXT NOT NULL DEFAULT 'queue' CHECK (initial_continuation IN ('single', 'queue')),
     initial_planner_approval TEXT NOT NULL DEFAULT 'automatic' CHECK (initial_planner_approval IN ('automatic', 'review_required')),
     -- The model profile this project inherits from; NULL inherits the user defaults alone.
@@ -112,6 +111,7 @@ CREATE TABLE execution_sessions (
     reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
     updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0),
     observer_enabled INTEGER CHECK (observer_enabled IN (0,1)),
+    stopped_after_task INTEGER REFERENCES tasks(id),
     observer_key TEXT,
     observer_claimed_at_ms INTEGER CHECK (observer_claimed_at_ms >= 0),
     observer_retry_at_ms INTEGER CHECK (observer_retry_at_ms >= 0),
@@ -227,7 +227,8 @@ CREATE TABLE user_defaults (
     agent_network INTEGER NOT NULL CHECK (agent_network IN (0, 1)),
     check_before_task INTEGER NOT NULL CHECK (check_before_task IN (0, 1)),
     check_timeout_ms INTEGER NOT NULL CHECK (check_timeout_ms > 0),
-    continuation TEXT NOT NULL CHECK (continuation IN ('single', 'queue')),
+    -- Retained for V1 reconciliation; ignored by execution.
+    continuation TEXT NOT NULL DEFAULT 'queue' CHECK (continuation IN ('single', 'queue')),
     planner_approval TEXT NOT NULL CHECK (planner_approval IN ('automatic', 'review_required')),
     delivery_mode TEXT NOT NULL CHECK (delivery_mode IN ('local', 'direct', 'pr')),
     -- A saved model set may explicitly clear roles that have factory defaults.
@@ -252,6 +253,7 @@ CREATE TABLE project_checks (
 
 CREATE TABLE tasks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    stop_after_completion INTEGER NOT NULL DEFAULT 0 CHECK (stop_after_completion IN (0,1)),
     project_id INTEGER NOT NULL REFERENCES projects(id),
     order_key TEXT COLLATE BINARY NOT NULL CHECK (length(order_key) > 0
         AND order_key NOT GLOB '*[^0-9a-f]*' AND substr(order_key, -1) <> '0'),
@@ -269,7 +271,7 @@ CREATE TABLE tasks (
     row_version INTEGER NOT NULL DEFAULT 1 CHECK (row_version > 0),
     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
     updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
-    closed_at_ms INTEGER CHECK (closed_at_ms >= created_at_ms),
+    closed_at_ms INTEGER CHECK (closed_at_ms >= created_at_ms AND (closed_at_ms IS NULL OR stop_after_completion = 0)),
     resolution_reason TEXT,
     resolved_by_kind TEXT CHECK (resolved_by_kind IN ('human', 'ai', 'system')),
     resolved_by TEXT,

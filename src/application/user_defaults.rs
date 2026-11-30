@@ -8,7 +8,7 @@
 //! defaults.
 use super::{
     configuration::{self, DeliveryConfig, MODEL_ROLES},
-    preferences::{Continuation, PlannerApproval},
+    preferences::PlannerApproval,
     *,
 };
 use rusqlite::Connection;
@@ -24,7 +24,6 @@ pub struct UserDefaults {
     pub agent_network: bool,
     pub check_before_task: bool,
     pub check_timeout_ms: i64,
-    pub continuation: Continuation,
     pub planner_approval: PlannerApproval,
     pub delivery_mode: String,
     /// Name of the profile a newly registered project selects.
@@ -38,7 +37,6 @@ impl Default for UserDefaults {
             agent_network: true,
             check_before_task: true,
             check_timeout_ms: DEFAULT_CHECK_TIMEOUT_MS,
-            continuation: Continuation::default(),
             planner_approval: PlannerApproval::default(),
             delivery_mode: "direct".into(),
             default_profile: None,
@@ -84,20 +82,18 @@ pub(super) fn validate_user_defaults(value: &UserDefaults) -> Result<()> {
 pub(super) fn read_user_defaults(db: &Connection) -> Result<UserDefaults> {
     Ok(db
         .query_row(
-            "SELECT row_version,agent_network,check_before_task,check_timeout_ms,continuation,planner_approval,delivery_mode,(SELECT name FROM model_profiles WHERE id=default_profile_id) FROM user_defaults WHERE id=1",
+            "SELECT row_version,agent_network,check_before_task,check_timeout_ms,planner_approval,delivery_mode,(SELECT name FROM model_profiles WHERE id=default_profile_id) FROM user_defaults WHERE id=1",
             [],
             |r| {
-                let continuation: String = r.get(4)?;
-                let approval: String = r.get(5)?;
+                let approval: String = r.get(4)?;
                 Ok(UserDefaults {
                     version: r.get(0)?,
                     agent_network: r.get(1)?,
                     check_before_task: r.get(2)?,
                     check_timeout_ms: r.get(3)?,
-                    continuation: Continuation::parse(&continuation).unwrap_or_default(),
                     planner_approval: PlannerApproval::parse(&approval).unwrap_or_default(),
-                    delivery_mode: r.get(6)?,
-                    default_profile: r.get(7)?,
+                    delivery_mode: r.get(5)?,
+                    default_profile: r.get(6)?,
                 })
             },
         )
@@ -134,13 +130,12 @@ pub(super) fn write_user_defaults(
         None => None,
     };
     tx.execute(
-        "INSERT INTO user_defaults(id,row_version,agent_network,check_before_task,check_timeout_ms,continuation,planner_approval,delivery_mode,default_profile_id) VALUES (1,?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT(id) DO UPDATE SET row_version=excluded.row_version,agent_network=excluded.agent_network,check_before_task=excluded.check_before_task,check_timeout_ms=excluded.check_timeout_ms,continuation=excluded.continuation,planner_approval=excluded.planner_approval,delivery_mode=excluded.delivery_mode,default_profile_id=excluded.default_profile_id",
+        "INSERT INTO user_defaults(id,row_version,agent_network,check_before_task,check_timeout_ms,planner_approval,delivery_mode,default_profile_id) VALUES (1,?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(id) DO UPDATE SET row_version=excluded.row_version,agent_network=excluded.agent_network,check_before_task=excluded.check_before_task,check_timeout_ms=excluded.check_timeout_ms,planner_approval=excluded.planner_approval,delivery_mode=excluded.delivery_mode,default_profile_id=excluded.default_profile_id",
         params![
             version,
             value.agent_network,
             value.check_before_task,
             value.check_timeout_ms,
-            value.continuation.name(),
             value.planner_approval.name(),
             value.delivery_mode,
             profile
@@ -319,11 +314,8 @@ impl Service {
             [project],
         )?;
         tx.commit()?;
-        if saved.continuation != user.continuation
-            || saved.planner_approval != user.planner_approval
-        {
+        if saved.planner_approval != user.planner_approval {
             let value = preferences::Preferences {
-                continuation: user.continuation,
                 planner_approval: user.planner_approval,
                 ..saved.clone()
             };
@@ -420,11 +412,6 @@ fn preview_rows(
             on_off(user.check_before_task).into(),
         ),
         row("check timeout", current_timeout, default_timeout),
-        row(
-            "run mode",
-            preferences.continuation.name().into(),
-            user.continuation.name().into(),
-        ),
         row(
             "planner approval",
             preferences.planner_approval.name().into(),

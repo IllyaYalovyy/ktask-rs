@@ -30,7 +30,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -67,8 +67,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export] [Enter Details] [f Filter]
-[/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
+[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -150,9 +150,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││containing verified       │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [p Pause] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop]
+[T Restart] [D Mark done] [o Import] [E Export] [Enter Details]
+[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ USAGE LIMIT CURRENT · 70x22 · keyboard+mouse
@@ -174,8 +174,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  resumes <date>99 <date>…  ││stops the scheduler without           │
 │• Workflow · Implement ·    ││discarding the wait or session        │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ USAGE LIMIT READINESS · 120x36 · keyboard+mouse
@@ -210,7 +210,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │• Workflow · Impleme│[c Checks] [m Models] [r Resume] [u Refresh] [Close]                        │                    │
 │• Current task attem│                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Resume] [s ╰────────────────────────────────────────────────────────────────────────────╯ [Enter Details]
+[Copy] [r Resume] [B ╰────────────────────────────────────────────────────────────────────────────╯s] [Enter Details]
 [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
@@ -219,7 +219,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
+ Session: Queue · complete · no queued work
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -247,7 +247,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution

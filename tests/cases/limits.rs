@@ -294,9 +294,9 @@ fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> 
         for mouse in [false, true] {
             let f = paused_producer_fixture("Raise and resume the pause")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-            t.screen("task ready", |s| s.contains("[r Run queue]"))?;
+            t.screen("task ready", |s| s.contains("[r Run]"))?;
             if mouse {
-                t.click("r Run queue")?;
+                t.click("r Run")?;
             } else {
                 t.send("r")?;
             }
@@ -1059,9 +1059,9 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
         for mouse in [false, true] {
             let f = paused_by_storage_fixture("Raise the storage budget")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-            t.screen("task ready", |s| s.contains("[r Run queue]"))?;
+            t.screen("task ready", |s| s.contains("[r Run]"))?;
             if mouse {
-                t.click("r Run queue")?;
+                t.click("r Run")?;
             } else {
                 t.send("r")?;
             }

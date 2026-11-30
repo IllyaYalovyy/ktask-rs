@@ -353,9 +353,6 @@ pub enum Command {
         /// Time allowed for one run of a check.
         #[arg(long, value_parser=positive)]
         check_timeout_ms: Option<i64>,
-        /// one runs a single task; queue continues until something needs the owner.
-        #[arg(long, value_parser=["one", "queue"])]
-        run_mode: Option<String>,
         /// Whether the planner's and remediator's tasks need the owner's approval.
         #[arg(long, value_parser=["automatic", "review-required"])]
         planner_approval: Option<String>,
@@ -388,7 +385,7 @@ pub enum Command {
     ///
     /// A new project starts with the user defaults: the models saved by model-default
     /// --new-projects and the settings saved by the defaults command (agent network,
-    /// baseline checks, check timeout, run mode, planner approval, delivery mode). Options
+    /// baseline checks, check timeout, planner approval, delivery mode). Options
     /// given here override them for this project. Never copied from another project: the
     /// check command, directories, remote and base branch; the output lists what is left to
     /// set. Without --check-command, a project that has no check gets one detected from its files:
@@ -458,11 +455,11 @@ pub enum Command {
     /// checkout changes in a named Git stash before starting work.
     #[command(visible_aliases = ["resume", "retry"])]
     Run {
-        /// Continue the queue (the default); overrides a saved Run one preference.
-        #[arg(long)]
+        /// Compatibility alias for ordinary Run.
+        #[arg(long, hide = true)]
         queue: bool,
         /// Stop after current succeeds; failures still receive bounded remediation.
-        #[arg(long, conflicts_with = "queue")]
+        #[arg(long, hide = true, conflicts_with = "queue")]
         one: bool,
         /// Start a detached supervisor and return once it is running.
         #[arg(long)]
@@ -481,6 +478,14 @@ pub enum Command {
         /// Omit VALUE to use the proposal, or when both storage budgets need raising.
         #[arg(long, value_name = "VALUE", num_args = 0..=1)]
         raise: Option<Option<u64>>,
+    },
+    /// Stop the queue when this exact task completes. Use --clear to remove the marker.
+    StopAfter {
+        #[command(flatten)]
+        target: Target,
+        /// Remove the stop-after-completion marker from this task.
+        #[arg(long)]
+        clear: bool,
     },
     /// Show and change the resource limits.
     ///
@@ -611,7 +616,7 @@ pub enum Command {
     },
     /// Answer the question a task needs input on; the task continues at once.
     ///
-    /// Run one then stops after that task; an active queue session continues with the next.
+    /// An active queue session continues unless the task has a stop-after marker.
     Answer {
         #[command(flatten)]
         target: Target,
@@ -883,7 +888,7 @@ pub enum Command {
     /// revisions. Paths are resolved against this folder; absolute paths outside the project
     /// are kept and listed for you to confirm. Settings marked "shared" apply to every
     /// project of the instance. Changing what a running attempt uses (checks, delivery,
-    /// agent network, baseline checks, run mode, planner approval, retention, resource
+    /// agent network, baseline checks, planner approval, retention, resource
     /// limits) requires the runner to be paused.
     SettingsImport {
         /// File written by settings-export.

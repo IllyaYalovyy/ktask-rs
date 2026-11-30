@@ -18,7 +18,7 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LIVE PROGRESS · 70x22 · keyboard+mouse
@@ -117,7 +117,7 @@ Agent report #1 started · closing keeps it running
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project · click to open ─╮
@@ -209,7 +209,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 2 / 2 · * open ─────────────╮╭ Project · click to open ─╮
@@ -416,9 +416,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Explain me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Be investigated                                                   │
 │No attempts yet                             ││Proof: Reported                                                         │
@@ -444,8 +444,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -453,9 +453,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Explain me
- Ready · r Run queue;╭ Agent report #1 · Running · project ───────────────────────────────────────╮
+ Ready · r Run; check╭ Agent report #1 · Running · project ───────────────────────────────────────╮
 ╭ Status · Enter: det│Agent report #1 · Running                                                   │────────────────────╮
 │Pending · AI        │Question: Why is it waiting?                                                │                    │
 │No attempts yet     │Task: the current task                                                      │                    │
@@ -481,8 +481,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │[Copy] [s Stop] [Older] [Newer] [b Reports] [Up] [Down] [Close]             │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Agent report #1 started · closing keeps it running
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -490,9 +490,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
- Ready · r Run queue;│Fixture account of what happened.                                           │
+ Ready · r Run; check│Fixture account of what happened.                                           │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
@@ -518,8 +518,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Usage: tokens in 100 · cache read 20 · cache write 0 · out 30               │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 ╰────────────────────│f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
                      │                                                                            │
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -527,9 +527,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
- Ready · r Run queue;│Fixture account of what happened.                                           │
+ Ready · r Run; check│Fixture account of what happened.                                           │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
@@ -555,8 +555,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Usage: tokens in 100 · cache read 20 · cache write 0 · out 30               │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 ╰────────────────────│f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
                      │                                                                            │
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -564,9 +564,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
- Ready · r Run queue;│Fixture account of what happened.                                           │
+ Ready · r Run; check│Fixture account of what happened.                                           │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
@@ -592,8 +592,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Usage: tokens in 100 · cache read 20 · cache write 0 · out 30               │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 ╰────────────────────│f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
                      │                                                                            │
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -601,7 +601,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
@@ -638,7 +638,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
@@ -675,7 +675,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 0 need you
  Each project keeps i╭ Agent report #2 · Running · another ───────────────────────────────────────╮
 ╭ Projects · 1 / 2 · │Agent report #2 · Running                                                   │────────────────────╮
@@ -712,7 +712,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registe╭ Agent report #2 · Stopped · another ───────────────────────────────────────╮
  Each project keeps i│Agent report #2 · Stopped                                                   │
 ╭ Projects · 1 / 2 · │NOT A FINISHED REPORT: Stopped by owner                                     │────────────────────╮
@@ -749,7 +749,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
@@ -786,7 +786,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
@@ -823,7 +823,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
  Each project keeps i│Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
@@ -860,7 +860,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #3 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #3 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
  Each project keeps i│Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
@@ -897,7 +897,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
  Each project keeps i│Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
@@ -934,7 +934,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #3 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #3 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
  Each project keeps i│Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
@@ -971,7 +971,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -980,23 +980,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
 │                    │What one report or fix of this project may use; running ones keep theirs.   │                    │
 │Mouse: Enabled      │Codex reports no cost, so only the time limit bounds it.                    │                    │
-│Run mode: Continue q│The model is the operator role in m Defaults; unset, the remediation model. │                    │
-│Planner approval: Au│Time limit per report (minutes)                                             │                    │
-│Delivery: local via │15▏                                                                         │                    │
-│Dependencies: manual│Cost limit per report (USD)                                                 │isite is missing.   │
-│CLI require declares│2.00                                                                        │                    │
-│                    │Time limit per fix (minutes)                                                │                    │
-│Defaults apply to ne│30                                                                          │                    │
-│u User defaults: wha│Cost limit per fix (USD)                                                    │                    │
-│f Profiles: named ro│5.00                                                                        │                    │
-│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
+│Planner approval: Au│The model is the operator role in m Defaults; unset, the remediation model. │                    │
+│Delivery: local via │Time limit per report (minutes)                                             │                    │
+│Dependencies: manual│15▏                                                                         │isite is missing.   │
+│CLI require declares│Cost limit per report (USD)                                                 │                    │
+│                    │2.00                                                                        │                    │
+│Defaults apply to ne│Time limit per fix (minutes)                                                │                    │
+│u User defaults: wha│30                                                                          │                    │
+│f Profiles: named ro│Cost limit per fix (USD)                                                    │                    │
+│w Work categories: t│5.00                                                                        │e, documents or art;│
+│override per project│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│Checks: list, add, e│                                                                            │                    │
+│Keyboard remains ava╰────────────────────────────────────────────────────────────────────────────╯                    │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
@@ -1008,9 +1008,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Explain me
- Ready · r Run queue;╭ Agent report #1 · Running · project ───────────────────────────────────────╮
+ Ready · r Run; check╭ Agent report #1 · Running · project ───────────────────────────────────────╮
 ╭ Status · Enter: det│Agent report #1 · Running                                                   │────────────────────╮
 │Pending · AI        │Question: Explain the current state                                         │                    │
 │No attempts yet     │Task: the current task                                                      │                    │
@@ -1036,8 +1036,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │[Copy] [s Stop] [Older] [Newer] [b Reports] [Up] [Down] [Close]             │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Agent report #1 started · closing keeps it running
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1045,9 +1045,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
- Ready · r Run queue;│Fixture account of what happened.                                           │
+ Ready · r Run; check│Fixture account of what happened.                                           │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
@@ -1073,8 +1073,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Usage: tokens in 100 · cache read 20 · cache write 0 · out 30               │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 ╰────────────────────│f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
                      │                                                                            │
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1082,9 +1082,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
- Ready · r Run queue;│Fixture account of what happened.                                           │
+ Ready · r Run; check│Fixture account of what happened.                                           │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
@@ -1110,8 +1110,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Usage: tokens in 100 · cache read 20 · cache write 0 · out 30               │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 ╰────────────────────│f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
                      │                                                                            │
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1119,9 +1119,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
- Ready · r Run queue;│Fixture account of what happened.                                           │
+ Ready · r Run; check│Fixture account of what happened.                                           │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
@@ -1147,8 +1147,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Usage: tokens in 100 · cache read 20 · cache write 0 · out 30               │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 ╰────────────────────│f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
                      │                                                                            │
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1156,7 +1156,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
@@ -1193,7 +1193,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
  Each project keeps i│Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
@@ -1230,7 +1230,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks   Projects: 0 need you · 0 running
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
  Each project keeps i│Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮

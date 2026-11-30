@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,15 +17,15 @@
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ PERSISTENT GOAL SELECTED · 70x22 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -40,15 +40,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ PERSISTENT RAW LOG · 70x22 · mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -63,8 +63,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  finding                   ││                                      │
 │• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Sent 15 characters via OSC 52 · F7: native selection fallback
 @@ PERSISTENT EVIDENCE DIALOG · 70x22 · mouse

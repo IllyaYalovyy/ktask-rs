@@ -1,4 +1,4 @@
-@@ RUN ONE AFTER QUEUE STORAGE WAIT · 120x42 · keyboard+mouse
+@@ MARKER AFTER QUEUE STORAGE WAIT · 120x42 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
@@ -10,12 +10,12 @@
 ┃Storage has room again. Run to continue.                                                                              ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
+│Pending · AI                                ││Stop after completion                                                   │
+│No attempts yet                             ││Goal: Create result.txt containing verified                             │
+│Model codex/execution / none                ││Proof: result.txt contains verified                                     │
+│Budget 0 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Log · following ───────────────────────────────────────────────────────╮
 │                                            ││Waiting for storage capacity.                                           │
-│                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -25,6 +25,7 @@
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• Stop after completion set                 ││                                                                        │
 │• #1 created: Wait for shared capacity      ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -34,20 +35,19 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run one] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [p Pause] [B Clear stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
-Project configuration saved
+Stop after completion set
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ RUN ONE STOPPED BEFORE SUCCESSOR · 120x42 · keyboard+mouse
+@@ MARKER STOPPED BEFORE SUCCESSOR · 120x42 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Session: Run one · stopped · Run one completed the current task
+ Stopped after task #1 completed
  #2 Successor stays ready
- Run one selected · m Run mode to continue the queue
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
@@ -79,12 +79,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run one] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [m Run mode]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
 [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ RUN ONE AFTER QUEUE STORAGE WAIT · 105x32 · keyboard+mouse
+@@ MARKER AFTER QUEUE STORAGE WAIT · 105x32 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
@@ -97,33 +97,33 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ┃Storage has room again. Run to continue.                                                               ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
-│Pending · AI                                ││Goal: Create result.txt containing verified              │
-│No attempts yet                             ││Proof: result.txt contains verified                      │
-│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ────────────────────────────────────────╮
+│Pending · AI                                ││Stop after completion                                    │
+│No attempts yet                             ││Goal: Create result.txt containing verified              │
+│Model codex/execution / none                ││Proof: result.txt contains verified                      │
+│Budget 0 of 3 used                          │╰─────────────────────────────────────────────────────────╯
+│                                            │╭ Log · following ────────────────────────────────────────╮
 │                                            ││Waiting for storage capacity.                            │
-│                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+│• Stop after completion set                 ││                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
-│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run one] [p Pause] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [p Pause] [B Clear stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
+[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
-Project configuration saved
+Stop after completion set
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ RUN ONE STOPPED BEFORE SUCCESSOR · 105x32 · keyboard+mouse
+@@ MARKER STOPPED BEFORE SUCCESSOR · 105x32 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Session: Run one · stopped · Run one completed the current task
+ Stopped after task #1 completed
  #2 Successor stays ready
- Run one selected · m Run mode to continue the queue
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
@@ -145,8 +145,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run one] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

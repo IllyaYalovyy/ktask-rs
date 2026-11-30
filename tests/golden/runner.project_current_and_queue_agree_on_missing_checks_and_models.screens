@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Later task readiness is unknown · m: run…
+ Queue · Next #2: Later task readiness is unknown
  #1 Task missing launch setup
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,15 +17,15 @@
 │• #1 created: Task missing  ││                                      │
 │  launch setup              ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ QUEUE SETUP BLOCKER · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Later task readiness is unknown · m: run…
+ Queue · Next #2: Later task readiness is unknown
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
@@ -38,7 +38,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││                          │
 │                                        ││Check: result.txt contains│
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
 [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -48,7 +48,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Later task readiness is unknown · m: run…
+ Queue · Next #2: Later task readiness is unknown
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
@@ -61,7 +61,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││                          │
 │                                        ││Check: result.txt contains│
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
 [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -71,7 +71,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Later task readiness is unknown · m: run…
+ Queue · Next #2: Later task readiness is unknown
  Projects · 1 registered · 0 running · 1 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 1 · * open ─────────────╮╭ Project · click to open ─╮
@@ -94,7 +94,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Later task readiness is unknown · m: run mode in Current
+ Queue · Next #2: Later task readiness is unknown
  #1 Task missing launch setup
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -122,8 +122,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -131,7 +131,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Later task readiness is unknown · m: run mode in Current
+ Queue · Next #2: Later task readiness is unknown
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -159,7 +159,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
 [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -168,7 +168,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Later task readiness is unknown · m: run mode in Current
+ Queue · Next #2: Later task readiness is unknown
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -196,7 +196,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
 [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -205,7 +205,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
- Queue preference · Next #2: Later task readiness is unknown · m: run mode in Current
+ Queue · Next #2: Later task readiness is unknown
  Projects · 1 registered · 0 running · 1 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 1 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮

@@ -200,6 +200,7 @@ pub struct Task {
     // stopped failure is Pending while its failed attempt stays as recorded.
     pub stored_status: Option<Status>,
     pub stored_budget: Option<usize>,
+    pub stop_after_completion: bool,
     pub id: usize,
     pub origin: Option<(usize, usize)>,
     pub follow_ups: Vec<(usize, String)>,
@@ -221,6 +222,7 @@ impl Task {
         Self {
             stored_status: None,
             stored_budget: None,
+            stop_after_completion: false,
             id,
             origin: None,
             follow_ups: Vec::new(),

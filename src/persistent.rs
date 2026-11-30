@@ -370,17 +370,6 @@ impl StoredWorkspace {
             }
             return;
         }
-        let resume = screen
-            .current()
-            .is_some_and(|task| matches!(task.status(), Status::Paused | Status::NeedsInput));
-        let queue = if resume {
-            screen
-                .execution_session
-                .as_ref()
-                .map_or(screen.auto_advance, |session| session.mode == "queue")
-        } else {
-            screen.auto_advance
-        };
         let result = screen
             .instance
             .paths()
@@ -389,7 +378,6 @@ impl StoredWorkspace {
                 crate::runner::background_from_terminal(
                     &mut self.service,
                     &paths,
-                    queue,
                     screen.execution_session.as_ref(),
                 )
                 .map_err(|e| e.to_string())
@@ -984,6 +972,27 @@ impl Backend for StoredWorkspace {
                 }
                 return;
             }
+            Action::SetStopAfter => {
+                let task = screen.selected_task().expect("enabled task");
+                let enabled = !task.stop_after_completion;
+                let saved = self.target(task.id).and_then(|target| {
+                    self.service
+                        .set_stop_after(target, enabled)
+                        .map_err(|e| e.to_string())
+                });
+                match saved {
+                    Ok(()) => self.committed(
+                        screen,
+                        if enabled {
+                            "Stop after completion set"
+                        } else {
+                            "Stop after completion cleared"
+                        },
+                    ),
+                    Err(error) => screen.message(error),
+                }
+                return;
+            }
             Action::Approve => {
                 let id = screen.selected_task().expect("enabled task").id;
                 self.target(id).and_then(|target| {
@@ -1129,7 +1138,7 @@ impl Backend for StoredWorkspace {
                     storage_resume: Some(crate::runner::StorageResume {
                         pause: (**pause).clone(),
                         value: None,
-                        queue_override: None,
+                        queue_override: Some(true),
                     }),
                     ..Default::default()
                 },
@@ -1333,17 +1342,12 @@ impl Backend for StoredWorkspace {
             .map(|warning| format!("Limit warning: {warning}.\n"))
             .collect();
         format!(
-            "Project: {}\n{warnings}Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.\nPreferences: saved per project and instance.\n\nMouse: {}\nRun mode: {}\nPlanner approval: {}\nDelivery: {} via {}/{}\nDependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares prerequisites before a task starts.\n\nDefaults apply to new tasks; existing revisions stay pinned.\nu User defaults: what new projects start with; preview and apply them here.\nf Profiles: named role models to reuse; select one here or as the new-project default.\nw Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per project.\nL Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.\nChecks: list, add, edit, enable or disable.\nKeyboard remains available with mouse disabled.\ni Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.\nE Export settings and o Import settings move this project's settings to another computer.",
+            "Project: {}\n{warnings}Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.\nPreferences: saved per project and instance.\n\nMouse: {}\nPlanner approval: {}\nDelivery: {} via {}/{}\nDependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares prerequisites before a task starts.\n\nDefaults apply to new tasks; existing revisions stay pinned.\nu User defaults: what new projects start with; preview and apply them here.\nf Profiles: named role models to reuse; select one here or as the new-project default.\nw Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per project.\nL Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.\nChecks: list, add, edit, enable or disable.\nKeyboard remains available with mouse disabled.\ni Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.\nE Export settings and o Import settings move this project's settings to another computer.",
             screen.project_name,
             if screen.mouse_enabled {
                 "Enabled"
             } else {
                 "Disabled"
-            },
-            if screen.auto_advance {
-                "Continue queue"
-            } else {
-                "Run one"
             },
             if self.review_required {
                 "Review required"

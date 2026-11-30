@@ -2,7 +2,7 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs approval   |   Queue 3 · History 0
- Run one preference · Next #2: Approve the queue interaction · m: run…
+ Queue · Next #2: Approve the queue interaction
  #1 Review planned work
  Pending revision 1 · needs approval · v Approve / n Reject
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,15 +17,15 @@
 │  session only              ││                                      │
 │• Mock workspace reset      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [B Stop after] [v Approve] [n Reject] [D Mark done] [c Models]
+[e Edit] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]
 Configuration applied · session only
 @@ REJECT REVISION · 70x22 · mouse
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs approval   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Ready inputs
 ╭ Reject pending revision ───────────────────────────────────────────╮
 │Previous approved inputs remain usable. With no approved revision,  │
@@ -40,7 +40,7 @@ Configuration applied · session only
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [B Stop after] [v Approve] [n Reject] [D Mark done] [c Models]
+[e Edit] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…

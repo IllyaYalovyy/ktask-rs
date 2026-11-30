@@ -2,7 +2,7 @@
 use crate::{
     app::{Action, Catalog, EvidenceSection, Screen, View},
     application::{
-        preferences::{Continuation, PlannerApproval},
+        preferences::PlannerApproval,
         settings::{PreferenceValues, Report, SettingsFile, compare},
     },
     backend::{Backend, Column, EvidenceAt},
@@ -22,7 +22,6 @@ const STEP_DELAY: &str = "Step delay (ms)";
 const DATASET: &str = "Demo dataset";
 const CLEANUP: &str = "Cleanup simulation";
 const RETRY: &str = "Same-task retry";
-const CONTINUE: &str = "Continue queue";
 
 pub(crate) struct DemoWorkspace {
     files: BTreeMap<String, String>,
@@ -31,6 +30,7 @@ pub(crate) struct DemoWorkspace {
     review_required: bool,
     cleanup_fail_once: bool,
     clean_retry: bool,
+    queue_running: bool,
     last_workspace: Option<usize>,
 }
 
@@ -55,6 +55,7 @@ impl DemoWorkspace {
             review_required: false,
             cleanup_fail_once: false,
             clean_retry: false,
+            queue_running: false,
             last_workspace: Some(1),
         }
     }
@@ -86,6 +87,7 @@ impl DemoWorkspace {
             ));
         }
         self.last_workspace = Some(id);
+        self.queue_running = true;
         let task = screen.queue.first_mut().expect("current");
         if resume {
             if let Some(attempt) = task.attempts.last_mut() {
@@ -106,6 +108,10 @@ impl DemoWorkspace {
 
     fn complete_current(&mut self, screen: &mut Screen, result: &str) {
         let mut task = screen.queue.remove(0);
+        let stopped = std::mem::take(&mut task.stop_after_completion);
+        if stopped {
+            self.queue_running = false;
+        }
         task.resolution = Some(Status::Done);
         if task.attempts.is_empty() {
             task.attempts
@@ -128,6 +134,8 @@ impl DemoWorkspace {
             task.id,
             if screen.queue.is_empty() {
                 "queue complete"
+            } else if stopped {
+                "queue stopped here"
             } else {
                 "next task ready"
             }
@@ -138,7 +146,7 @@ impl DemoWorkspace {
         screen.show_log = false;
         screen.log_offset = 0;
         screen.reconcile();
-        if (screen.auto_advance || repaired.is_some())
+        if self.queue_running
             && screen.current().is_some_and(|t| {
                 t.definition().kind.runs_ai()
                     && (t.status() == Status::Pending
@@ -177,7 +185,7 @@ impl DemoWorkspace {
         screen.record(format!(
             "#{id} revision {number} approved by Human · ready for execution"
         ));
-        if screen.auto_advance
+        if self.queue_running
             && screen
                 .current()
                 .is_some_and(|t| t.id == id && t.definition().kind.runs_ai())
@@ -263,6 +271,7 @@ impl DemoWorkspace {
         revision.actor = format!("Human rejected: {reason}");
         if task.ready().is_none() {
             let mut task = screen.queue.remove(index);
+            task.stop_after_completion = false;
             task.resolution = Some(Status::Cancelled);
             task.resolution_reason = format!("Human: {reason}");
             screen.history.insert(0, task);
@@ -307,12 +316,21 @@ impl DemoWorkspace {
                     "#{id} stopped · changes stashed (mock) · Run starts it fresh"
                 ));
             }
-            DialogKind::MarkDone(id) => close(
-                screen,
-                id,
-                Status::Done,
-                &note(dialog.get(forms::REASON), "Marked done"),
-            )?,
+            DialogKind::MarkDone(id) => {
+                let marked = screen
+                    .task(id)
+                    .is_some_and(|task| task.stop_after_completion);
+                close(
+                    screen,
+                    id,
+                    Status::Done,
+                    &note(dialog.get(forms::REASON), "Marked done"),
+                )?;
+                if marked {
+                    self.queue_running = false;
+                }
+            }
+
             DialogKind::CancelTask(id) => close(
                 screen,
                 id,
@@ -448,6 +466,7 @@ impl DemoWorkspace {
             .position(|t| t.id == id && matches!(t.status(), Status::Pending | Status::Failed))
             .ok_or("Only pending or failed current work can be broken down")?;
         let mut original = screen.queue.remove(index);
+        original.stop_after_completion = false;
         original.resolution = Some(Status::Superseded);
         original.resolution_reason = "Replaced by planner subtasks".into();
         let tasks: Vec<_> = (0..2)
@@ -518,11 +537,7 @@ impl DemoWorkspace {
         let mut settings = SettingsFile::new();
         settings.project.preferences = PreferenceValues {
             mouse: Some(screen.mouse_enabled),
-            run_mode: Some(if screen.auto_advance {
-                Continuation::Queue
-            } else {
-                Continuation::Single
-            }),
+            legacy_run_mode: (),
             planner_approval: Some(if self.review_required {
                 PlannerApproval::ReviewRequired
             } else {
@@ -598,9 +613,6 @@ impl DemoWorkspace {
     fn import_settings_file(&mut self, screen: &mut Screen, settings: &SettingsFile) {
         let values = &settings.project.preferences;
         screen.mouse_enabled = values.mouse.unwrap_or(screen.mouse_enabled);
-        if let Some(mode) = values.run_mode {
-            screen.auto_advance = mode == Continuation::Queue;
-        }
         if let Some(approval) = values.planner_approval {
             self.review_required = approval == PlannerApproval::ReviewRequired;
         }
@@ -628,9 +640,9 @@ impl DemoWorkspace {
         self.review_required = dialog.get(forms::PLANNER_APPROVAL) == "Review required";
         self.cleanup_fail_once = dialog.get(CLEANUP) == "Fail next switch";
         self.clean_retry = dialog.get(RETRY) == "Clean after checkpoint";
-        screen.auto_advance = dialog.get(CONTINUE) == "Enabled";
         self.tick_ms = delay;
         if dataset != "Keep" {
+            self.queue_running = false;
             (screen.queue, screen.history) = mock::dataset(&dataset);
             screen.queue_catalog = Catalog::default();
             screen.history_catalog = Catalog::default();
@@ -671,7 +683,6 @@ impl DemoWorkspace {
                     &["Keep useful work", "Clean after checkpoint"],
                     self.clean_retry,
                 ),
-                choice(CONTINUE, &["Disabled", "Enabled"], screen.auto_advance),
             ],
         )
     }
@@ -767,7 +778,23 @@ impl Backend for DemoWorkspace {
                 screen.dialog = Self::answer_form(screen);
             }
             Action::Run => self.start_current(screen),
+            Action::SetStopAfter => {
+                let id = screen.selected_task().expect("enabled task").id;
+                let task = screen
+                    .queue
+                    .iter_mut()
+                    .find(|task| task.id == id)
+                    .expect("queue task");
+                task.stop_after_completion = !task.stop_after_completion;
+                let change = if task.stop_after_completion {
+                    "set"
+                } else {
+                    "cleared"
+                };
+                screen.record(format!("#{id} stop after completion {change}"));
+            }
             Action::Pause => {
+                self.queue_running = false;
                 if let Some(task) = screen.queue.first_mut()
                     && let Some(attempt) = task.attempts.last_mut()
                 {
@@ -1101,11 +1128,10 @@ impl Backend for DemoWorkspace {
         let on = |on: bool, yes: &'static str, no: &'static str| if on { yes } else { no };
         if screen.view == View::Config {
             format!(
-                "Mouse: {}\nSimulation step delay: {} ms\nPlanner approval: {}\nContinue queue: {}\nSame-task retry: {}\nCleanup: {}\n\nDemo datasets: Large, Guided, Empty, Waits, Approvals.\nConfigure edits these session-only settings.\nKeyboard remains available with mouse disabled.",
+                "Mouse: {}\nSimulation step delay: {} ms\nPlanner approval: {}\nSame-task retry: {}\nCleanup: {}\n\nDemo datasets: Large, Guided, Empty, Waits, Approvals.\nConfigure edits these session-only settings.\nKeyboard remains available with mouse disabled.",
                 on(screen.mouse_enabled, "Enabled", "Disabled"),
                 self.tick_ms,
                 on(self.review_required, "Review required", "Automatic"),
-                on(screen.auto_advance, "Enabled", "Disabled"),
                 on(
                     self.clean_retry,
                     "Clean after checkpoint",
@@ -1167,7 +1193,7 @@ impl Backend for DemoWorkspace {
         "Running (simulated)".into()
     }
 
-    fn ready_situation(&self, _auto_advance: bool) -> &'static str {
+    fn ready_situation(&self) -> &'static str {
         "Ready · r Run starts a simulated attempt"
     }
 
@@ -1297,6 +1323,7 @@ fn close(screen: &mut Screen, id: usize, status: Status, reason: &str) -> Result
         attempt.state = Status::Pending;
         attempt.outcome = format!("Ended: {reason}");
     }
+    task.stop_after_completion = false;
     task.resolution = Some(status);
     task.resolution_reason = format!("Human: owner · {reason}");
     screen.history.insert(0, task);

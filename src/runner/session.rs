@@ -60,6 +60,9 @@ fn continue_session_inner(
     let Some(session) = service.execution_session()? else {
         return Ok(false);
     };
+    if session.stopped_after_task.is_some() {
+        return Ok(false);
+    }
     if session.mode == "one" {
         if !intervention {
             return Ok(false);
@@ -138,7 +141,7 @@ fn resume_answered(service: &mut Service, paths: &Paths) -> Result<bool> {
     {
         return Ok(false);
     }
-    background(service, paths, false, false)?;
+    background(service, paths, false, true)?;
     Ok(true)
 }
 
@@ -168,16 +171,14 @@ pub(crate) enum TerminalLaunch {
 pub(crate) fn background_from_terminal(
     service: &mut Service,
     paths: &Paths,
-    queue: bool,
     previous: Option<&ExecutionSession>,
 ) -> Result<TerminalLaunch> {
-    let previous = previous.filter(|_| queue);
     if let Some(previous) = previous
         && let Some(launch) = terminal_queue_start(service, paths, previous)?
     {
         return Ok(launch);
     }
-    match background(service, paths, queue, false) {
+    match background(service, paths, true, false) {
         Ok(()) => Ok(TerminalLaunch::Admitted),
         Err(error) => {
             if matches!(&error, Error::Conflict(message) if message == WORKSPACE_BUSY)

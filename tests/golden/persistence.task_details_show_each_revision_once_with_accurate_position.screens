@@ -2,15 +2,16 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs approval   |   Queue 1 · History 0
- Queue preference · last task ·╭ Task details / attempts ───────────────────────────────────────────────────╮
+ Queue · last task             ╭ Task details / attempts ───────────────────────────────────────────────────╮
  #1 Current ready revision     │#1 v3 · Needs approval · ai                                                 │
  Pending revision 3 · needs app│Current ready revision                                                      │
-╭ Status · Enter: details ─────│Actions: Approve, Reject, Edit, Move, Mark done                             │──────────────────────────────╮
-│Needs approval · AI           │Current Revision 2 · Current ready revision                                 │                              │
-│No attempts yet               │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
-│Run blocked (10) · u Readiness│Goal: Approved goal                                                         │──────────────────────────────╯
-│Model unconfigured / none     │Acceptance: 1: Survives restart                                             │──────────────────────────────╮
-│Budget 0 of 3 used            │execution: unconfigured                                                     │action. Refresh after setup;  │
+╭ Status · Enter: details ─────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │──────────────────────────────╮
+│Needs approval · AI           │completion                                                                  │                              │
+│No attempts yet               │Current Revision 2 · Current ready revision                                 │                              │
+│Run blocked (10) · u Readiness│Approval: ready · human: owner · Category: code (built-in, checks apply)    │──────────────────────────────╯
+│Model unconfigured / none     │Goal: Approved goal                                                         │──────────────────────────────╮
+│Budget 0 of 3 used            │Acceptance: 1: Survives restart                                             │action. Refresh after setup;  │
+│                              │execution: unconfigured                                                     │                              │
 │                              │review: unconfigured                                                        │                              │
 │                              │validation: unconfigured                                                    │                              │
 │                              │remediation: unconfigured                                                   │                              │
@@ -18,12 +19,12 @@
 │                              │Task usage: none yet                                                        │                              │
 │                              │Earlier Revision 1 · Original revision                                      │                              │
 │                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
-│                              │Goal: Persist a real task                                                   │                              │
-╰──────────────────────────────│Acceptance: 1: Survives restart                                             │                              │
-╭ Activity · #1 · l: all ──────│execution: unconfigured                                                     │                              │
-│• #1 revision 3 saved         │review: unconfigured                                                        │                              │
-│• #1 revision 2 saved         │validation: unconfigured                                                    │                              │
-│• #1 created: Original revisio│remediation: unconfigured                                                   │                              │
+╰──────────────────────────────│Goal: Persist a real task                                                   │                              │
+╭ Activity · #1 · l: all ──────│Acceptance: 1: Survives restart                                             │                              │
+│• #1 revision 3 saved         │execution: unconfigured                                                     │                              │
+│• #1 revision 2 saved         │review: unconfigured                                                        │                              │
+│• #1 created: Original revisio│validation: unconfigured                                                    │                              │
+│                              │remediation: unconfigured                                                   │                              │
 │                              │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                              │
 │                              │Newer draft revision 3 (needs approval)                                     │                              │
 │                              │Revision 3 · Unapproved newer draft                                         │                              │
@@ -40,10 +41,9 @@
 │                              │▏                                                                           │                              │
 │                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
-│                              │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                              │
-╰──────────────────────────────│[Refresh] [Up] [Down] [Close] [Copy]                                        │──────────────────────────────╯
-[Copy] [v Approve] [n Reject] [╰────────────────────────────────────────────────────────────────────────────╯ Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+╰──────────────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────────────────────────╯
+[Copy] [B Stop after] [v Approv│[Refresh] [Up] [Down] [Close] [Copy]                                        │[a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]    ╰────────────────────────────────────────────────────────────────────────────╯
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

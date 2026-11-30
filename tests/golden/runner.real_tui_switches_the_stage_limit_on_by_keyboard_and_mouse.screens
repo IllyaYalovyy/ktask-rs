@@ -2,9 +2,9 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Task models and limits ────────────────────────────────────────────────────╮
  Current #1 · Pending│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
- Queue preference · l│means unconfigured.                                                         │
+ Queue · last task   │means unconfigured.                                                         │
  #1 Limit me         │Apply current project defaults replaces all four role settings on Save.     │
- Ready · r Run queue;│Effective defaults preview:                                                 │
+ Ready · r Run; check│Effective defaults preview:                                                 │
 ╭ Status · Enter: det│Execution: codex/execution / none                                           │────────────────────╮
 │Pending · AI        │Review: codex/review / none                                                 │                    │
 │No attempts yet     │Validation: codex/validation / none                                         │                    │
@@ -34,8 +34,8 @@
 │                    │Stage time limit (one agent turn)                                           │                    │
 │                    │< Off >   click / Space to change                                           │                    │
 ╰────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
                      │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

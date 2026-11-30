@@ -30,7 +30,7 @@
 │  Why: The check fai│Wheel / PgUp / PgDn: scroll · Esc: close                                    │onflict: Invalid    │
 │• Workflow · Remedia│                                                                            │1 column 0          │
 ╰────────────────────│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │────────────────────╯
-[Copy] [r Retry] [s S│                                                                            │[Enter Details]
+[Copy] [r Retry] [B S│                                                                            │] [Enter Details]
 [o Log] [a Add] [i In│                                                                            │
                      ╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -67,7 +67,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution

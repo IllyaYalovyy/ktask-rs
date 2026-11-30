@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Running usage
  Supervisor missing · Resume continues the attempt
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -17,9 +17,9 @@
 │  recorded                  ││                                      │
 │• #1 created: Running usage ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
+[S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ RUNNING USAGE DETAILS MINIMUM · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks

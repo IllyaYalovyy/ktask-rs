@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Offline Claude             ╭ Execution readiness ───────────────────────────────────────────────────────╮
  Run blocked · Writable workers│Run blocked · 1 blocker(s)                                                  │laude Code cannot enforce Agent
 ╭ Status · Enter: details ─────│                                                                            │──────────────────────────────╮
@@ -30,11 +30,11 @@
 │                              │no attempt.                                                                 │                              │
 │                              │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                              │
 │                              │                                                                            │                              │
-│                              │[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │                              │
+│                              │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                              │
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────╰────────────────────────────────────────────────────────────────────────────╯──────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -43,36 +43,36 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project              ╭ Project preferences ───────────────────────────────────────────────────────╮                              │
-│Storage: SQLite output and ins│Saved per project in this instance. Keyboard stays available.               │mits.                         │
-│Preferences: saved per project│This policy controls new breakdown and repair tasks.                        │                              │
-│                              │Run mode applies to the next Run/resume/retry.                              │                              │
+│Project: project                                                                                                                          │
+│Storage: SQLite output and ins╭ Project preferences ───────────────────────────────────────────────────────╮mits.                         │
+│Preferences: saved per project│Saved per project in this instance. Keyboard stays available.               │                              │
+│                              │This policy controls new breakdown and repair tasks.                        │                              │
 │Mouse: Enabled                │Agent network applies to execution and repair workers. On permits network   │                              │
-│Run mode: Continue queue      │access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │                              │
-│Planner approval: Automatic   │Claude Code and OpenCode cannot enforce Off, so their writable turns are    │                              │
-│Delivery: local via origin/mai│blocked.                                                                    │                              │
-│Dependencies: manual external │Check before task runs the project checks on a task's clean starting        │issing. CLI require declares  │
-│prerequisites before a task st│commit; a red start enters bounded automatic repair with the original task  │                              │
-│                              │goal.                                                                       │                              │
-│Defaults apply to new tasks; e│Mouse                                                                       │                              │
-│u User defaults: what new proj│< Enabled >   click / Space to change                                       │                              │
-│f Profiles: named role models │Planner approval                                                            │                              │
-│w Work categories: templates t│< Automatic >   click / Space to change                                     │ts or art; override per       │
-│project.                      │Run mode                                                                    │                              │
-│L Review lenses: opt-in specia│< Continue queue >   click / Space to change                                │ default selection.           │
-│Checks: list, add, edit, enabl│Agent network                                                               │                              │
-│Keyboard remains available wit│< Off >   click / Space to change                                           │                              │
-│i Report limits: time and cost│Check before task                                                           │                              │
-│E Export settings and o Import│< Off >   click / Space to change                                           │                              │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│Planner approval: Automatic   │access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │                              │
+│Delivery: local via origin/mai│Claude Code and OpenCode cannot enforce Off, so their writable turns are    │                              │
+│Dependencies: manual external │blocked.                                                                    │issing. CLI require declares  │
+│prerequisites before a task st│Check before task runs the project checks on a task's clean starting        │                              │
+│                              │commit; a red start enters bounded automatic repair with the original task  │                              │
+│Defaults apply to new tasks; e│goal.                                                                       │                              │
+│u User defaults: what new proj│Mouse                                                                       │                              │
+│f Profiles: named role models │< Enabled >   click / Space to change                                       │                              │
+│w Work categories: templates t│Planner approval                                                            │ts or art; override per       │
+│project.                      │< Automatic >   click / Space to change                                     │                              │
+│L Review lenses: opt-in specia│Agent network                                                               │ default selection.           │
+│Checks: list, add, edit, enabl│< Off >   click / Space to change                                           │                              │
+│Keyboard remains available wit│Check before task                                                           │                              │
+│i Report limits: time and cost│< Off >   click / Space to change                                           │                              │
+│E Export settings and o Import│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]

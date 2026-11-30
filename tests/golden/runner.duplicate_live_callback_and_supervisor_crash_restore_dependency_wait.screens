@@ -22,8 +22,8 @@
 │  baseline: fixture tool: command not found ││                                                    │
 │• executable fixture-rg: The supervisor's   ││Supervisor outcome: executable fixture-rg: fixture  │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [s Stop] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Recheck] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details] [o Log]
+[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

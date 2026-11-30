@@ -154,12 +154,8 @@ pub(crate) trait Backend {
         model::active_phase(task)
     }
     /// The situation of a pending current task that can run.
-    fn ready_situation(&self, auto_advance: bool) -> &'static str {
-        if auto_advance {
-            "Ready · r Run queue; checks and repair run automatically"
-        } else {
-            "Run one selected · m Run mode to continue the queue"
-        }
+    fn ready_situation(&self) -> &'static str {
+        "Ready · r Run; checks and repair run automatically"
     }
     /// The output pane of a current task with no attempt that can run.
     fn idle_output(&self) -> &'static str {

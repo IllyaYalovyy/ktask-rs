@@ -1061,7 +1061,7 @@ fn retargeted_direct_branch_serves_the_next_queued_task_in_real_pty() -> Result 
     f.add("Second queued task uses alternate")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 130, 36)?;
     let ready = t.screen("two queued tasks", |s| {
-        s.contains("Queue 2") && s.contains("r Run queue")
+        s.contains("Queue 2") && s.contains("r Run")
     })?;
     t.send("r")?;
     let done = t.screen("queue completed", |s| {
@@ -1103,7 +1103,7 @@ fn retargeted_direct_repair_edits_survive_pause_and_resume_in_real_pty() -> Resu
     assert!(source.contains(before));
     support::write_executable(&script, source.replace(before, "printf 'remote\\nverified\\n' > result.txt\n touch \"$HOME/conflict-repair-started\"\n sleep 30"))?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 130, 36)?;
-    t.screen("retargeted task ready", |s| s.contains("r Run queue"))?;
+    t.screen("retargeted task ready", |s| s.contains("r Run"))?;
     t.send("r")?;
     support::eventually("edited conflict repair", || {
         Ok((f.scratch.path().join("conflict-repair-started").exists()
@@ -1255,7 +1255,7 @@ fn stopped_checkpoint_delivery_change_runs_from_real_pty_with_keyboard_and_mouse
         let remote_before = f.git(&["ls-remote", "origin", "refs/heads/main"])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 35)?;
         t.screen("stopped current", |s| {
-            s.contains("Retain verified checkpoint") && s.contains("r Run queue")
+            s.contains("Retain verified checkpoint") && s.contains("r Run")
         })?;
         if mouse {
             t.click("4 Config")?;
@@ -1281,8 +1281,8 @@ fn stopped_checkpoint_delivery_change_runs_from_real_pty_with_keyboard_and_mouse
         let saved = t.screen("local delivery saved", |s| s.contains("Delivery: local"))?;
         if mouse {
             t.click("1 Current")?;
-            t.screen("current navigation", |s| s.contains("r Run queue"))?;
-            t.click("r Run queue")?;
+            t.screen("current navigation", |s| s.contains("r Run"))?;
+            t.click("r Run")?;
         } else {
             t.send("1r")?;
         }
@@ -1333,9 +1333,9 @@ exec /usr/bin/git "$@"
         f.ok(&["delivery", "--mode", "direct"])?;
         f.add("Pause Git preparation")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 35)?;
-        t.screen("run available", |s| s.contains("r Run queue"))?;
+        t.screen("run available", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }

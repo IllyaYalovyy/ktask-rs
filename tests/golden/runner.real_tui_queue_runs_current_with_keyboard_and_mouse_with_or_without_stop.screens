@@ -1,0 +1,324 @@
+@@ CURRENT BEFORE RUN marked=false · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 3 · History 0
+ Queue · Next #2: Selected later task
+ #1 First configured task
+ Ready · r Run; checks and repair run automatically
+╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+│Pending · AI                ││Goal: Create result.txt containing ve…│
+│No attempts yet             ││Proof: result.txt contains verified   │
+│Can run · u Readiness       │╰──────────────────────────────────────╯
+│Model codex/execution / none│╭ Log · following ─────────────────────╮
+│Budget 0 of 3 used          ││Ready. r starts an attempt in the     │
+╰────────────────────────────╯│background supervisor; this pane      │
+╭ Activity · #1 · l: all ────╮│follows its log.                      │
+│• #1 created: First         ││Defaults and checks live in Config; c │
+│  configured task           ││pins models for this task.            │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
+[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not…
+@@ QUEUE BEFORE RUN marked=false · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 3 · History 0
+ Queue · Next #2: Selected later task
+ Queue · 3 shown / 3 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
+│  #1   Pending  First configured task   ││Selected later task       │
+│› #2   Pending  Selected later task     ││#2 · Queued · AI          │
+│  #3   Pending  Task after the marker   ││                          │
+│                                        ││Goal: Create result.txt   │
+│                                        ││containing verified       │
+│                                        ││                          │
+│                                        ││Check: result.txt contains│
+│                                        ││verified                  │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not…
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ RUN RESULT marked=false · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 3
+ Session: Queue · complete · no queued work
+ Queue · 0 shown / 0 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 0 / 0 ─────────────────────────╮╭ Details · click for full ╮
+│No tasks here.                          ││Nothing selected.         │
+│                                        ││                          │
+│                                        ││                          │
+│                                        ││                          │
+│                                        ││                          │
+│                                        ││                          │
+│                                        ││                          │
+│                                        ││                          │
+│                                        ││                          │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Copy] [a Add] [i Insert] [o Import] [E Export] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
+
+Supervisor started · close TUI safely · Pause stops execution
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ CURRENT BEFORE RUN marked=true · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 3 · History 0
+ Queue · Next #2: Selected later task
+ #1 First configured task
+ Ready · r Run; checks and repair run automatically
+╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+│Pending · AI                ││Goal: Create result.txt containing ve…│
+│No attempts yet             ││Proof: result.txt contains verified   │
+│Can run · u Readiness       │╰──────────────────────────────────────╯
+│Model codex/execution / none│╭ Log · following ─────────────────────╮
+│Budget 0 of 3 used          ││Ready. r starts an attempt in the     │
+╰────────────────────────────╯│background supervisor; this pane      │
+╭ Activity · #1 · l: all ────╮│follows its log.                      │
+│• #1 created: First         ││Defaults and checks live in Config; c │
+│  configured task           ││pins models for this task.            │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
+[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not…
+@@ QUEUE BEFORE RUN marked=true · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 3 · History 0
+ Queue · Next #2: Selected later task
+ Queue · 3 shown / 3 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
+│  #1   Pending  First configured task   ││Selected later task       │
+│› #2   Pending  [Stop after] Selected l…││Stop after completion     │
+│  #3   Pending  Task after the marker   ││#2 · Queued · AI          │
+│                                        ││                          │
+│                                        ││Goal: Create result.txt   │
+│                                        ││containing verified       │
+│                                        ││                          │
+│                                        ││Check: result.txt contains│
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Copy] [r Run] [B Clear stop after] [a Add] [i Insert] [e Edit]
+[m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[R Supersede] [o Import] [E Export] [Enter Details] [f Filter]
+[/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+Stop after completion set
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ RUN RESULT marked=true · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #3 · Pending   |   Queue 1 · History 2
+ Stopped after task #2 completed
+ Queue · 1 shown / 1 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 1 / 1 ─────────────────────────╮╭ Details · click for full ╮
+│› #3   Pending  Task after the marker   ││Task after the marker     │
+│                                        ││#3 · Ready · AI           │
+│                                        ││                          │
+│                                        ││Goal: Create result.txt   │
+│                                        ││containing verified       │
+│                                        ││                          │
+│                                        ││Check: result.txt contains│
+│                                        ││verified                  │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
+Supervisor started · close TUI safely · Pause stops execution
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ CURRENT BEFORE RUN marked=false · 120x30 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 3 · History 0
+ Queue · Next #2: Selected later task
+ #1 First configured task
+ Ready · r Run; checks and repair run automatically
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+│Pending · AI                                ││Goal: Create result.txt containing verified                             │
+│No attempts yet                             ││Proof: result.txt contains verified                                     │
+│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
+│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
+│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
+│                                            ││follows its log.                                                        │
+│                                            ││Defaults and checks live in Config; c pins models for this task.        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│                                                                        │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• #1 created: First configured task         ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ QUEUE BEFORE RUN marked=false · 120x30 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 3 · History 0
+ Queue · Next #2: Selected later task
+ Queue · 3 shown / 3 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 3 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│  #1   Pending  First configured task                  codex/execution││Selected later task                           │
+│› #2   Pending  Selected later task                    codex/execution││#2 · Queued · AI                              │
+│  #3   Pending  Task after the marker                  codex/execution││                                              │
+│                                                                      ││Goal: Create result.txt containing verified   │
+│                                                                      ││                                              │
+│                                                                      ││Check: result.txt contains verified           │
+│                                                                      ││                                              │
+│                                                                      ││Attempts: 0 · none yet                        │
+│                                                                      ││                                              │
+│                                                                      ││Models:                                       │
+│                                                                      ││Execution: codex/execution / none             │
+│                                                                      ││Review: codex/review / none                   │
+│                                                                      ││Validation: codex/validation / none           │
+│                                                                      ││Remediation: codex/remediation / none         │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ RUN RESULT marked=false · 120x30 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 3
+ Session: Queue · complete · no queued work
+ Queue · 0 shown / 0 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 0 / 0 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│No tasks here.                                                        ││Nothing selected.                             │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[Copy] [a Add] [i Insert] [o Import] [E Export] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+
+
+Supervisor started · close TUI safely · Pause stops execution
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ CURRENT BEFORE RUN marked=true · 120x30 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 3 · History 0
+ Queue · Next #2: Selected later task
+ #1 First configured task
+ Ready · r Run; checks and repair run automatically
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+│Pending · AI                                ││Goal: Create result.txt containing verified                             │
+│No attempts yet                             ││Proof: result.txt contains verified                                     │
+│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
+│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
+│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
+│                                            ││follows its log.                                                        │
+│                                            ││Defaults and checks live in Config; c pins models for this task.        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│                                                                        │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• #1 created: First configured task         ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ QUEUE BEFORE RUN marked=true · 120x30 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 3 · History 0
+ Queue · Next #2: Selected later task
+ Queue · 3 shown / 3 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 3 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│  #1   Pending  First configured task                  codex/execution││Selected later task                           │
+│› #2   Pending  [Stop after] Selected later task       codex/execution││Stop after completion                         │
+│  #3   Pending  Task after the marker                  codex/execution││#2 · Queued · AI                              │
+│                                                                      ││                                              │
+│                                                                      ││Goal: Create result.txt containing verified   │
+│                                                                      ││                                              │
+│                                                                      ││Check: result.txt contains verified           │
+│                                                                      ││                                              │
+│                                                                      ││Attempts: 0 · none yet                        │
+│                                                                      ││                                              │
+│                                                                      ││Models:                                       │
+│                                                                      ││Execution: codex/execution / none             │
+│                                                                      ││Review: codex/review / none                   │
+│                                                                      ││Validation: codex/validation / none           │
+│                                                                      ││Remediation: codex/remediation / none         │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[Copy] [r Run] [B Clear stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done]
+[x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
+[q Quit]
+Stop after completion set
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ RUN RESULT marked=true · 120x30 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #3 · Pending   |   Queue 1 · History 2
+ Stopped after task #2 completed
+ Queue · 1 shown / 1 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│› #3   Pending  Task after the marker                  codex/execution││Task after the marker                         │
+│                                                                      ││#3 · Ready · AI                               │
+│                                                                      ││                                              │
+│                                                                      ││Goal: Create result.txt containing verified   │
+│                                                                      ││                                              │
+│                                                                      ││Check: result.txt contains verified           │
+│                                                                      ││                                              │
+│                                                                      ││Attempts: 0 · none yet                        │
+│                                                                      ││                                              │
+│                                                                      ││Models:                                       │
+│                                                                      ││Execution: codex/execution / none             │
+│                                                                      ││Review: codex/review / none                   │
+│                                                                      ││Validation: codex/validation / none           │
+│                                                                      ││Remediation: codex/remediation / none         │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
+[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+
+Supervisor started · close TUI safely · Pause stops execution
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

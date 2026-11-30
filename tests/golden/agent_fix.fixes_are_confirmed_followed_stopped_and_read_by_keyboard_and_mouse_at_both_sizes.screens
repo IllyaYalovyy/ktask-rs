@@ -64,7 +64,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ SCROLLED TO write product code · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ confirm · 70x22 · keyboard+mouse
@@ -110,7 +110,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LIVE FIX · 70x22 · keyboard+mouse
@@ -317,7 +317,7 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Agent fix #2 started · closing keeps it running
 @@ REPORT WITH FIX BUTTON · 70x22 · keyboard+mouse
@@ -386,7 +386,7 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Agent fix #2 started · closing keeps it running
 @@ SECOND FIX · 70x22 · keyboard+mouse
@@ -623,9 +623,9 @@ Agent fix #2 started · closing keeps it running
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Repair me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
@@ -651,8 +651,8 @@ Agent fix #2 started · closing keeps it running
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -660,9 +660,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Repair me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
@@ -688,8 +688,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -697,9 +697,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Repair me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
@@ -725,8 +725,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -734,9 +734,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Repair me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
@@ -762,8 +762,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -771,9 +771,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Repair me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
@@ -799,8 +799,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -808,9 +808,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Running · project ──────────────────────────────────────────╮
  Current #1 · Pending│Cost: not reported (limit $5.00) · time limit 30m 00s                       │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Repair me        │VERIFICATION                                                                │
- Ready · r Run queue;│Not verified yet.                                                           │
+ Ready · r Run; check│Not verified yet.                                                           │
 ╭ Status · Enter: det│- check build: before failed · after not run (before: exit 1)               │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │STEPS                                                                       │                    │
@@ -836,8 +836,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │exit 0                                                                      │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -845,9 +845,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Running · project ──────────────────────────────────────────╮
  Current #1 · Pending│Cost: not reported (limit $5.00) · time limit 30m 00s                       │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Repair me        │VERIFICATION                                                                │
- Ready · r Run queue;│Not verified yet.                                                           │
+ Ready · r Run; check│Not verified yet.                                                           │
 ╭ Status · Enter: det│- check build: before failed · after not run (before: exit 1)               │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │STEPS                                                                       │                    │
@@ -873,8 +873,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │exit 0                                                                      │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -882,9 +882,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue preference · l│The runner stays paused (ktask run continues).                              │
+ Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
- Ready · r Run queue;│AGENT SUMMARY                                                               │
+ Ready · r Run; check│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
@@ -910,8 +910,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -919,9 +919,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue preference · l│The runner stays paused (ktask run continues).                              │
+ Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
- Ready · r Run queue;│AGENT SUMMARY                                                               │
+ Ready · r Run; check│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
@@ -947,8 +947,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -956,9 +956,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue preference · l│The runner stays paused (ktask run continues).                              │
+ Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
- Ready · r Run queue;│AGENT SUMMARY                                                               │
+ Ready · r Run; check│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
@@ -984,8 +984,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -993,9 +993,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue preference · l│The runner stays paused (ktask run continues).                              │
+ Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
- Ready · r Run queue;│AGENT SUMMARY                                                               │
+ Ready · r Run; check│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
@@ -1021,8 +1021,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1030,9 +1030,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue preference · l│The runner stays paused (ktask run continues).                              │
+ Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
- Ready · r Run queue;│AGENT SUMMARY                                                               │
+ Ready · r Run; check│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
@@ -1058,8 +1058,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1067,9 +1067,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue preference · l│The runner stays paused (ktask run continues).                              │
+ Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
- Ready · r Run queue;│AGENT SUMMARY                                                               │
+ Ready · r Run; check│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
@@ -1095,8 +1095,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1104,9 +1104,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Repair me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
@@ -1132,8 +1132,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Agent fix #2 started · closing keeps it running
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1141,9 +1141,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue preference · l│                                                                            │
+ Queue · last task   │                                                                            │
  #1 Repair me        │WHAT HAPPENED                                                               │
- Ready · r Run queue;│The check command is wrong.                                                 │
+ Ready · r Run; check│The check command is wrong.                                                 │
 ╭ Status · Enter: det│                                                                            │────────────────────╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │It names a missing file.                                                    │                    │
@@ -1169,8 +1169,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │                    │limit bounds it                                                             │                    │
 ╰────────────────────│f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
                      │                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1178,9 +1178,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Repair me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
@@ -1206,8 +1206,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Agent fix #2 started · closing keeps it running
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1215,9 +1215,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Repair me
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
@@ -1243,8 +1243,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
+[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Agent fix #2 started · closing keeps it running
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1252,9 +1252,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #3 · Running · project ──────────────────────────────────────────╮
  Current #1 · Pending│Not verified yet.                                                           │
- Queue preference · l│- check build: before passed · after not run (before: exit 0)               │
+ Queue · last task   │- check build: before passed · after not run (before: exit 0)               │
  #1 Repair me        │                                                                            │
- Ready · r Run queue;│STEPS                                                                       │
+ Ready · r Run; check│STEPS                                                                       │
 ╭ Status · Enter: det│1. [applied] supervisor: Pause the project runner — no runner was running;  │────────────────────╮
 │Pending · AI        │none starts while the fix works                                             │                    │
 │No attempts yet     │2. [left for the owner] supervisor: Decide whether to keep the check — the  │                    │
@@ -1280,8 +1280,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │exit 0                                                                      │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
                      │                                                                            │
 Agent fix #3 started ╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1289,9 +1289,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #3 · Stopped                                                      │
- Queue preference · l│NOT DONE: Stopped by owner                                                  │
+ Queue · last task   │NOT DONE: Stopped by owner                                                  │
  #1 Repair me        │The runner stays paused.                                                    │
- Ready · r Run queue;│                                                                            │
+ Ready · r Run; check│                                                                            │
 ╭ Status · Enter: det│VERIFICATION                                                                │────────────────────╮
 │Pending · AI        │Not verified: the fix ended before its verification                         │                    │
 │No attempts yet     │- check build: before passed · after not run (before: exit 0)               │                    │
@@ -1317,8 +1317,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │When verified: continue the queue                                           │                    │
 │                    │Requested by human: owner                                                   │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1326,9 +1326,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue preference · l│The runner stays paused (ktask run continues).                              │
+ Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
- Ready · r Run queue;│AGENT SUMMARY                                                               │
+ Ready · r Run; check│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
@@ -1354,8 +1354,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1363,9 +1363,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #3 · Stopped                                                      │
- Queue preference · l│NOT DONE: Stopped by owner                                                  │
+ Queue · last task   │NOT DONE: Stopped by owner                                                  │
  #1 Repair me        │The runner stays paused.                                                    │
- Ready · r Run queue;│                                                                            │
+ Ready · r Run; check│                                                                            │
 ╭ Status · Enter: det│VERIFICATION                                                                │────────────────────╮
 │Pending · AI        │Not verified: the fix ended before its verification                         │                    │
 │No attempts yet     │- check build: before passed · after not run (before: exit 0)               │                    │
@@ -1391,8 +1391,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │When verified: continue the queue                                           │                    │
 │                    │Requested by human: owner                                                   │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run queue] │                                                                            │eadiness]
-[m Run mode] [Enter D│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
+[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
+[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -1400,7 +1400,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 1 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 1 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
@@ -1437,7 +1437,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #3 · Stopped                                                      │
- Queue preference · l│NOT DONE: Stopped by owner                                                  │
+ Queue · last task   │NOT DONE: Stopped by owner                                                  │
  Projects · 1 registe│The runner stays paused.                                                    │
  Each project keeps i│                                                                            │
 ╭ Projects · 1 / 1 · │VERIFICATION                                                                │────────────────────╮
@@ -1474,7 +1474,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1483,23 +1483,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
 │                    │What one report or fix of this project may use; running ones keep theirs.   │                    │
 │Mouse: Enabled      │Codex reports no cost, so only the time limit bounds it.                    │                    │
-│Run mode: Continue q│The model is the operator role in m Defaults; unset, the remediation model. │                    │
-│Planner approval: Au│Time limit per report (minutes)                                             │                    │
-│Delivery: local via │15▏                                                                         │                    │
-│Dependencies: manual│Cost limit per report (USD)                                                 │isite is missing.   │
-│CLI require declares│2.00                                                                        │                    │
-│                    │Time limit per fix (minutes)                                                │                    │
-│Defaults apply to ne│30                                                                          │                    │
-│u User defaults: wha│Cost limit per fix (USD)                                                    │                    │
-│f Profiles: named ro│5.00                                                                        │                    │
-│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
+│Planner approval: Au│The model is the operator role in m Defaults; unset, the remediation model. │                    │
+│Delivery: local via │Time limit per report (minutes)                                             │                    │
+│Dependencies: manual│15▏                                                                         │isite is missing.   │
+│CLI require declares│Cost limit per report (USD)                                                 │                    │
+│                    │2.00                                                                        │                    │
+│Defaults apply to ne│Time limit per fix (minutes)                                                │                    │
+│u User defaults: wha│30                                                                          │                    │
+│f Profiles: named ro│Cost limit per fix (USD)                                                    │                    │
+│w Work categories: t│5.00                                                                        │e, documents or art;│
+│override per project│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│Checks: list, add, e│                                                                            │                    │
+│Keyboard remains ava╰────────────────────────────────────────────────────────────────────────────╯                    │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]

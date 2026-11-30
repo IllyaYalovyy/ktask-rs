@@ -14,7 +14,7 @@ fn planner_subtasks_need_approval_only_by_policy() -> Result {
     key(&mut t, "j", "› #242 ")?;
     key(&mut t, "nDiscard duplicate\r", "revision 1 rejected")?;
     current(&mut t, "1", "Current #241 · Pending")?;
-    click(&mut t, "r Run one", "Current #241 · Running")?;
+    click(&mut t, "r Run", "Current #241 · Running")?;
     quit(&mut t)
 }
 
@@ -23,7 +23,7 @@ fn automatic_queue_continues_but_stops_for_human_and_questions() -> Result {
     let mut t = open()?;
     // Waits: #1 succeeds after a provider wait, #2 is Human work, #3 asks a question.
     dataset(&mut t, "    ", "< Waits >")?;
-    configure(&mut t, "\t\x01100\t\t\t\t\t ", "Continue queue: Enabled")?;
+    configure(&mut t, "\t\x01100", "Simulation step delay: 100 ms")?;
     key(&mut t, "aFollow-up\tGoal\tCheck\r", "Queue 4 · History 0")?;
     current(&mut t, "1", "Current #1 · Pending")?;
     key(&mut t, "r", "Current #1 · Running")?;
@@ -71,13 +71,8 @@ fn focused(s: &str, label: &str) -> bool {
     lines.next().is_some_and(|line| line.contains('▏'))
 }
 fn open() -> Result<Terminal> {
-    let mut t = Terminal::open(70, 22)?;
+    let t = Terminal::open(70, 22)?;
     t.screen("startup", |s| s.contains("Current #1 · Failed"))?;
-    // These interaction tests explicitly use Run one; the queue-default flow is tested separately.
-    configure(&mut t, "\t\t\t\t\t\t ", "Continue queue: Disabled")?;
-    t.screen("single task interaction mode", |s| {
-        s.contains("Run one preference")
-    })?;
     Ok(t)
 }
 fn quit(t: &mut Terminal) -> Result {
@@ -348,7 +343,7 @@ fn timed_wait_keeps_attempt_session_and_active_time() -> Result {
 }
 
 #[test]
-fn new_task_rejection_mouse_and_configuration_field_paging() -> Result {
+fn new_task_rejection_mouse_and_configuration_choice() -> Result {
     let mut t = open()?;
     dataset(&mut t, "     ", "< Approvals >")?;
     click(&mut t, "n Reject", "Reject pending revision")?;
@@ -356,15 +351,13 @@ fn new_task_rejection_mouse_and_configuration_field_paging() -> Result {
     click(&mut t, "Apply", "Current #2 · Pending")?;
     key(&mut t, "4e", "Planner approval")?;
     crate::support::record(
-        "CONFIG FIRST PAGE",
+        "CONFIG BEFORE CHOICE",
         true,
         &t.screen("first page", |s| s.contains("Cleanup simulation"))?,
     );
-    click(&mut t, "Fields +", "Continue queue")?;
     click(&mut t, "Same-task retry", "< Clean after checkpoint >")?;
-    click(&mut t, "Continue queue", "< Enabled >")?;
     crate::support::record(
-        "CONFIG SECOND PAGE",
+        "CONFIG AFTER CHOICE",
         true,
         &t.screen("second page", |s| {
             s.contains("Keep useful work") || s.contains("Clean after checkpoint")

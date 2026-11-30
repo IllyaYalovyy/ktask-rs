@@ -4,7 +4,7 @@ use crate::{
     application::{
         ModelConfig,
         configuration::{Defaults, DeliveryConfig, MODEL_ROLES, ProjectCheck},
-        preferences::{Continuation, PlannerApproval, Preferences},
+        preferences::{PlannerApproval, Preferences},
         user_defaults::{DefaultsRow, UserDefaults},
     },
     dialog::{Dialog, DialogKind, Field},
@@ -28,7 +28,6 @@ const STATE: &str = "State";
 const MODE: &str = "Mode";
 const REMOTE: &str = "Git remote";
 const BASE: &str = "Base branch";
-const RUN_MODE: &str = "Run mode";
 const NETWORK: &str = "Agent network";
 const CHECK_FIRST: &str = "Check before task";
 const BASELINE: &str = "Baseline checks";
@@ -60,7 +59,6 @@ impl StoredWorkspace {
     fn use_preferences(&mut self, screen: &mut Screen, saved: &Preferences) {
         screen.mouse_enabled = saved.mouse;
         self.review_required = saved.planner_approval == PlannerApproval::ReviewRequired;
-        screen.auto_advance = saved.continuation == Continuation::Queue;
     }
     pub(crate) fn open_project_config(
         &mut self,
@@ -182,15 +180,6 @@ impl StoredWorkspace {
                     ),
                     Field::text(TIMEOUT, &saved.check_timeout_ms.to_string()),
                     Field::choice(
-                        RUN_MODE,
-                        &["Run one", "Continue queue"],
-                        if saved.continuation == Continuation::Queue {
-                            "Continue queue"
-                        } else {
-                            "Run one"
-                        },
-                    ),
-                    Field::choice(
                         PLANNER,
                         &["Automatic", "Review required"],
                         if saved.planner_approval == PlannerApproval::ReviewRequired {
@@ -268,15 +257,6 @@ impl StoredWorkspace {
                 let fields = vec![
                     forms::mouse(saved.mouse),
                     forms::planner_approval(self.review_required),
-                    Field::choice(
-                        RUN_MODE,
-                        &["Run one", "Continue queue"],
-                        if screen.auto_advance {
-                            "Continue queue"
-                        } else {
-                            "Run one"
-                        },
-                    ),
                     Field::choice(NETWORK, &["Off", "On"], if network { "On" } else { "Off" }),
                     Field::choice(
                         CHECK_FIRST,
@@ -287,7 +267,7 @@ impl StoredWorkspace {
                 Dialog::new(
                     DialogKind::Preferences(saved),
                     "Project preferences",
-                    "Saved per project in this instance. Keyboard stays available.\nThis policy controls new breakdown and repair tasks.\nRun mode applies to the next Run/resume/retry.\nAgent network applies to execution and repair workers. On permits network access with Codex, Claude Code and OpenCode. Off is enforced by Codex; Claude Code and OpenCode cannot enforce Off, so their writable turns are blocked.\nCheck before task runs the project checks on a task's clean starting commit; a red start enters bounded automatic repair with the original task goal.",
+                    "Saved per project in this instance. Keyboard stays available.\nThis policy controls new breakdown and repair tasks.\nAgent network applies to execution and repair workers. On permits network access with Codex, Claude Code and OpenCode. Off is enforced by Codex; Claude Code and OpenCode cannot enforce Off, so their writable turns are blocked.\nCheck before task runs the project checks on a task's clean starting commit; a red start enters bounded automatic repair with the original task goal.",
                     fields,
                 )
             }
@@ -406,11 +386,6 @@ impl StoredWorkspace {
                         .trim()
                         .parse()
                         .map_err(|_| "Check timeout must be a positive integer (ms)")?,
-                    continuation: if dialog.get(RUN_MODE) == "Continue queue" {
-                        Continuation::Queue
-                    } else {
-                        Continuation::Single
-                    },
                     planner_approval: if dialog.get(PLANNER) == "Review required" {
                         PlannerApproval::ReviewRequired
                     } else {
@@ -574,11 +549,6 @@ impl StoredWorkspace {
                         PlannerApproval::ReviewRequired
                     } else {
                         PlannerApproval::Automatic
-                    },
-                    continuation: if dialog.get(RUN_MODE) == "Continue queue" {
-                        Continuation::Queue
-                    } else {
-                        Continuation::Single
                     },
                 };
                 let paths = screen.instance.paths().map_err(|e| e.to_string())?;

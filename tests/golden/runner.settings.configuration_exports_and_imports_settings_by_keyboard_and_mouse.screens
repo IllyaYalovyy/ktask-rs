@@ -2,7 +2,7 @@
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
@@ -12,8 +12,8 @@
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
-│Run mode: Continue queue                                            │
 │Planner approval: Automatic                                         │
+│Delivery: direct via origin/master                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
@@ -25,7 +25,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
 ╭ Export settings · disk ────────────────────────────────────────────╮
 │Writes every setting of this project, and the shared settings it    │
 │uses, to one file. Tasks have their own Export in Queue. Paths      │
@@ -48,7 +48,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
@@ -58,20 +58,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
-│Run mode: Continue queue                                            │
 │Planner approval: Automatic                                         │
+│Delivery: direct via origin/master                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
 [b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 31 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ EXPORT AGAIN · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
 ╭ Export settings · disk ────────────────────────────────────────────╮
 │Writes every setting of this project, and the shared settings it    │
 │uses, to one file. Tasks have their own Export in Queue. Paths      │
@@ -88,13 +88,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╰────────────────────────────────────────────────────────────────────╯
 [b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 31 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ CONFIRM OVERWRITE · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 ╭ Overwrite file? ───────────────────────────────────────────────────╮
 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000│
@@ -111,13 +111,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
 [b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 31 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ IMPORT FORM · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
@@ -134,12 +134,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
 [b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 31 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
 ╭ Import settings preview ───────────────────────────────────────────╮
-│Preview, nothing applied yet: 0 to add, 2 to change, 29 left as     │
+│Preview, nothing applied yet: 0 to add, 2 to change, 27 left as     │
 │they are                                                            │
 │Folder:                                                             │
 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000│
@@ -162,8 +162,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW END · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
 ╭ Import settings preview ───────────────────────────────────────────╮
+│- unchanged check before task: true                                 │
 │- unchanged preferences mouse: true                                 │
-│- unchanged preferences run_mode: queue                             │
 │- unchanged preferences planner_approval: automatic                 │
 │- unchanged default lenses: []                                      │
 │- unchanged delivery base_branch: master                            │
@@ -186,7 +186,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
@@ -196,8 +196,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
-│Run mode: Continue queue                                            │
 │Planner approval: Automatic                                         │
+│Delivery: direct via origin/master                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
@@ -209,7 +209,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
@@ -232,7 +232,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
@@ -255,7 +255,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -264,7 +264,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue queue                                                                                              │
 │Planner approval: Automatic                                                                                           │
 │Delivery: direct via origin/master                                                                                    │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
@@ -281,6 +280,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
@@ -292,7 +292,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -301,23 +301,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue q╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
-│Planner approval: Au│Writes every setting of this project, and the shared settings it uses, to   │                    │
-│Delivery: direct via│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
-│Dependencies: manual│are written relative to it; credentials stay here.                          │isite is missing.   │
-│CLI require declares│Keep the file outside the project: an untracked file stops the next run.    │                    │
-│                    │Destination                                                                 │                    │
-│Defaults apply to ne│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│u User defaults: wha│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt╰────────────────────────────────────────────────────────────────────────────╯ project's default  │
-│selection.                                                                                                            │
+│Planner approval: Au╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
+│Delivery: direct via│Writes every setting of this project, and the shared settings it uses, to   │                    │
+│Dependencies: manual│one file. Tasks have their own Export in Queue. Paths inside the project    │isite is missing.   │
+│CLI require declares│are written relative to it; credentials stay here.                          │                    │
+│                    │Keep the file outside the project: an untracked file stops the next run.    │                    │
+│Defaults apply to ne│Destination                                                                 │                    │
+│u User defaults: wha│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│f Profiles: named ro│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│w Work categories: t│                                                                            │e, documents or art;│
+│override per project│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │Checks: list, add, edit, enable or disable.                                                                           │
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
@@ -329,7 +329,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -338,7 +338,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue queue                                                                                              │
 │Planner approval: Automatic                                                                                           │
 │Delivery: direct via origin/master                                                                                    │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
@@ -356,17 +355,18 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 │                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
 [Esc Back] [? Help] [q Quit]
-Exported 31 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ EXPORT AGAIN · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -375,35 +375,35 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue q╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
-│Planner approval: Au│Writes every setting of this project, and the shared settings it uses, to   │                    │
-│Delivery: direct via│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
-│Dependencies: manual│are written relative to it; credentials stay here.                          │isite is missing.   │
-│CLI require declares│Keep the file outside the project: an untracked file stops the next run.    │                    │
-│                    │Destination                                                                 │                    │
-│Defaults apply to ne│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│u User defaults: wha│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt╰────────────────────────────────────────────────────────────────────────────╯ project's default  │
-│selection.                                                                                                            │
+│Planner approval: Au╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
+│Delivery: direct via│Writes every setting of this project, and the shared settings it uses, to   │                    │
+│Dependencies: manual│one file. Tasks have their own Export in Queue. Paths inside the project    │isite is missing.   │
+│CLI require declares│are written relative to it; credentials stay here.                          │                    │
+│                    │Keep the file outside the project: an untracked file stops the next run.    │                    │
+│Defaults apply to ne│Destination                                                                 │                    │
+│u User defaults: wha│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│f Profiles: named ro│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│w Work categories: t│                                                                            │e, documents or art;│
+│override per project│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │Checks: list, add, edit, enable or disable.                                                                           │
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 │                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
 [Esc Back] [? Help] [q Quit]
-Exported 31 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ CONFIRM OVERWRITE · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -412,35 +412,35 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue q╭ Overwrite file? ───────────────────────────────────────────────────────────╮                    │
-│Planner approval: Au│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│                    │
-│Delivery: direct via│/gina/app-ktask-settings.json                                               │                    │
-│Dependencies: manual│Confirm replaces this file. Cancel keeps its contents.                      │isite is missing.   │
-│CLI require declares│                                                                            │                    │
+│Planner approval: Au╭ Overwrite file? ───────────────────────────────────────────────────────────╮                    │
+│Delivery: direct via│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│                    │
+│Dependencies: manual│/gina/app-ktask-settings.json                                               │isite is missing.   │
+│CLI require declares│Confirm replaces this file. Cancel keeps its contents.                      │                    │
 │                    │                                                                            │                    │
 │Defaults apply to ne│                                                                            │                    │
-│u User defaults: wha│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt╰────────────────────────────────────────────────────────────────────────────╯ project's default  │
-│selection.                                                                                                            │
+│u User defaults: wha│                                                                            │                    │
+│f Profiles: named ro│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│w Work categories: t│                                                                            │e, documents or art;│
+│override per project│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │Checks: list, add, edit, enable or disable.                                                                           │
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 │                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
 [Esc Back] [? Help] [q Quit]
-Exported 31 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ IMPORT FORM · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -449,35 +449,35 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue q╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│Planner approval: Au│Reads a file written by Export settings. A preview shows every setting      │                    │
-│Delivery: direct via│before anything changes.                                                    │                    │
-│Dependencies: manual│Import replaces the settings the file names and keeps the rest; tasks and   │isite is missing.   │
-│CLI require declares│history stay.                                                               │                    │
-│                    │Source                                                                      │                    │
-│Defaults apply to ne│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│u User defaults: wha│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt╰────────────────────────────────────────────────────────────────────────────╯ project's default  │
-│selection.                                                                                                            │
+│Planner approval: Au╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│Delivery: direct via│Reads a file written by Export settings. A preview shows every setting      │                    │
+│Dependencies: manual│before anything changes.                                                    │isite is missing.   │
+│CLI require declares│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│                    │history stay.                                                               │                    │
+│Defaults apply to ne│Source                                                                      │                    │
+│u User defaults: wha│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│f Profiles: named ro│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│w Work categories: t│                                                                            │e, documents or art;│
+│override per project│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │Checks: list, add, edit, enable or disable.                                                                           │
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 │                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
 [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
 [Esc Back] [? Help] [q Quit]
-Exported 31 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Curre╭ Import settings preview ───────────────────────────────────────────────────╮
- No current task   | │Preview, nothing applied yet: 0 to add, 2 to change, 29 left as they are    │
- Queue preference · n│Folder:                                                                     │
+ No current task   | │Preview, nothing applied yet: 0 to add, 2 to change, 27 left as they are    │
+ Queue · no queued wo│Folder:                                                                     │
  Config              │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│
                      │/gina/app                                                                   │
 ╭ Config ────────────│Project: app                                                                │────────────────────╮
@@ -486,72 +486,72 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved p│{"command":"false","directory":".","enabled":true,"name":"build","quick":fal│                    │
 │                    │se,"timeout_ms":3600000} -> {"command":"test -d                             │                    │
 │Mouse: Enabled      │.","directory":".","enabled":true,"name":"build","quick":false,"timeout_ms":│                    │
-│Run mode: Continue q│3600000}                                                                    │                    │
-│Planner approval: Au│- change resource limit output_rows:                                        │                    │
-│Delivery: direct via│{"ceiling":4000,"extended":null,"value":2000} ->                            │                    │
-│Dependencies: manual│{"ceiling":3000,"extended":null,"value":1000}                               │isite is missing.   │
-│CLI require declares│- unchanged shared model execution:                                         │                    │
-│                    │{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
-│Defaults apply to ne│- unchanged shared model planning:                                          │                    │
-│u User defaults: wha│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
-│f Profiles: named ro│- unchanged shared model remediation:                                       │                    │
-│w Work categories: t│{"effort":"high","model":"fable","provider":"claude"}                       │e, documents or art;│
-│override per project│- unchanged shared model review:                                            │                    │
-│L Review lenses: opt│{"effort":"high","model":"opus","provider":"claude"}                        │ project's default  │
-│selection.          │- unchanged shared model validation:                                        │                    │
-│Checks: list, add, e│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
-│Keyboard remains ava│- unchanged shared user default agent_network: true                         │                    │
-│i Report limits: tim│- unchanged shared user default check_before_task: true                     │efaults.            │
-│E Export settings an│- unchanged shared user default check_timeout_ms: 3600000                   │                    │
+│Planner approval: Au│3600000}                                                                    │                    │
+│Delivery: direct via│- change resource limit output_rows:                                        │                    │
+│Dependencies: manual│{"ceiling":4000,"extended":null,"value":2000} ->                            │isite is missing.   │
+│CLI require declares│{"ceiling":3000,"extended":null,"value":1000}                               │                    │
+│                    │- unchanged shared model execution:                                         │                    │
+│Defaults apply to ne│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│u User defaults: wha│- unchanged shared model planning:                                          │                    │
+│f Profiles: named ro│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│w Work categories: t│- unchanged shared model remediation:                                       │e, documents or art;│
+│override per project│{"effort":"high","model":"fable","provider":"claude"}                       │                    │
+│L Review lenses: opt│- unchanged shared model review:                                            │ project's default  │
+│selection.          │{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│Checks: list, add, e│- unchanged shared model validation:                                        │                    │
+│Keyboard remains ava│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│i Report limits: tim│- unchanged shared user default agent_network: true                         │efaults.            │
+│E Export settings an│- unchanged shared user default check_before_task: true                     │                    │
+│                    │- unchanged shared user default check_timeout_ms: 3600000                   │                    │
 │                    │- unchanged shared user default default_profile: none                       │                    │
 ╰────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │────────────────────╯
 [Copy] [m Defaults] [│                                                                            │ [g Git delivery]
 [k Storage] [R Limits│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ Preferences]
 [Esc Back] [? Help] [│                                                                            │
-Exported 31 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
+Exported 29 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW END · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Curre╭ Import settings preview ───────────────────────────────────────────────────╮
- No current task   | │- unchanged shared model review:                                            │
- Queue preference · n│{"effort":"high","model":"opus","provider":"claude"}                        │
- Config              │- unchanged shared model validation:                                        │
-                     │{"effort":"high","model":"sonnet","provider":"claude"}                      │
-╭ Config ────────────│- unchanged shared user default agent_network: true                         │────────────────────╮
-│Project: app        │- unchanged shared user default check_before_task: true                     │                    │
-│Storage: SQLite outp│- unchanged shared user default check_timeout_ms: 3600000                   │esource limits.     │
-│Preferences: saved p│- unchanged shared user default default_profile: none                       │                    │
-│                    │- unchanged shared user default delivery_mode: direct                       │                    │
-│Mouse: Enabled      │- unchanged shared user default planner_approval: automatic                 │                    │
-│Run mode: Continue q│- unchanged shared user default run_mode: queue                             │                    │
-│Planner approval: Au│- unchanged selected profile: none                                          │                    │
-│Delivery: direct via│- unchanged agent network: true                                             │                    │
-│Dependencies: manual│- unchanged check before task: true                                         │isite is missing.   │
-│CLI require declares│- unchanged preferences mouse: true                                         │                    │
-│                    │- unchanged preferences run_mode: queue                                     │                    │
-│Defaults apply to ne│- unchanged preferences planner_approval: automatic                         │                    │
-│u User defaults: wha│- unchanged default lenses: []                                              │                    │
-│f Profiles: named ro│- unchanged delivery base_branch: master                                    │                    │
-│w Work categories: t│- unchanged delivery mode: direct                                           │e, documents or art;│
-│override per project│- unchanged delivery remote: origin                                         │                    │
-│L Review lenses: opt│- unchanged retention days: 30                                              │ project's default  │
-│selection.          │- unchanged retention max_bytes: 8589934592                                 │                    │
-│Checks: list, add, e│- unchanged retention max_files: 100000                                     │                    │
-│Keyboard remains ava│- unchanged report limits cost_limit_microusd: 2000000                      │                    │
-│i Report limits: tim│- unchanged report limits time_limit_ms: 900000                             │efaults.            │
-│E Export settings an│- unchanged fix limits cost_limit_microusd: 5000000                         │                    │
+ No current task   | │- unchanged shared model remediation:                                       │
+ Queue · no queued wo│{"effort":"high","model":"fable","provider":"claude"}                       │
+ Config              │- unchanged shared model review:                                            │
+                     │{"effort":"high","model":"opus","provider":"claude"}                        │
+╭ Config ────────────│- unchanged shared model validation:                                        │────────────────────╮
+│Project: app        │{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│Storage: SQLite outp│- unchanged shared user default agent_network: true                         │esource limits.     │
+│Preferences: saved p│- unchanged shared user default check_before_task: true                     │                    │
+│                    │- unchanged shared user default check_timeout_ms: 3600000                   │                    │
+│Mouse: Enabled      │- unchanged shared user default default_profile: none                       │                    │
+│Planner approval: Au│- unchanged shared user default delivery_mode: direct                       │                    │
+│Delivery: direct via│- unchanged shared user default planner_approval: automatic                 │                    │
+│Dependencies: manual│- unchanged selected profile: none                                          │isite is missing.   │
+│CLI require declares│- unchanged agent network: true                                             │                    │
+│                    │- unchanged check before task: true                                         │                    │
+│Defaults apply to ne│- unchanged preferences mouse: true                                         │                    │
+│u User defaults: wha│- unchanged preferences planner_approval: automatic                         │                    │
+│f Profiles: named ro│- unchanged default lenses: []                                              │                    │
+│w Work categories: t│- unchanged delivery base_branch: master                                    │e, documents or art;│
+│override per project│- unchanged delivery mode: direct                                           │                    │
+│L Review lenses: opt│- unchanged delivery remote: origin                                         │ project's default  │
+│selection.          │- unchanged retention days: 30                                              │                    │
+│Checks: list, add, e│- unchanged retention max_bytes: 8589934592                                 │                    │
+│Keyboard remains ava│- unchanged retention max_files: 100000                                     │                    │
+│i Report limits: tim│- unchanged report limits cost_limit_microusd: 2000000                      │efaults.            │
+│E Export settings an│- unchanged report limits time_limit_ms: 900000                             │                    │
+│                    │- unchanged fix limits cost_limit_microusd: 5000000                         │                    │
 │                    │- unchanged fix limits time_limit_ms: 1800000                               │                    │
 ╰────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │────────────────────╯
 [Copy] [m Defaults] [│                                                                            │ [g Git delivery]
 [k Storage] [R Limits│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ Preferences]
 [Esc Back] [? Help] [│                                                                            │
-Exported 31 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
+Exported 29 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ IMPORTED · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -560,7 +560,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue queue                                                                                              │
 │Planner approval: Automatic                                                                                           │
 │Delivery: direct via origin/master                                                                                    │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
@@ -577,6 +576,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
@@ -588,7 +588,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -597,23 +597,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue q╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│Planner approval: Au│Reads a file written by Export settings. A preview shows every setting      │                    │
-│Delivery: direct via│before anything changes.                                                    │                    │
-│Dependencies: manual│Import replaces the settings the file names and keeps the rest; tasks and   │isite is missing.   │
-│CLI require declares│history stay.                                                               │                    │
-│                    │Source                                                                      │                    │
-│Defaults apply to ne│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
-│u User defaults: wha│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt╰────────────────────────────────────────────────────────────────────────────╯ project's default  │
-│selection.                                                                                                            │
+│Planner approval: Au╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│Delivery: direct via│Reads a file written by Export settings. A preview shows every setting      │                    │
+│Dependencies: manual│before anything changes.                                                    │isite is missing.   │
+│CLI require declares│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│                    │history stay.                                                               │                    │
+│Defaults apply to ne│Source                                                                      │                    │
+│u User defaults: wha│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
+│f Profiles: named ro│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│w Work categories: t│                                                                            │e, documents or art;│
+│override per project│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │Checks: list, add, edit, enable or disable.                                                                           │
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
@@ -625,7 +625,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -634,23 +634,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Run mode: Continue q╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│Planner approval: Au│Reads a file written by Export settings. A preview shows every setting      │                    │
-│Delivery: direct via│before anything changes.                                                    │                    │
-│Dependencies: manual│Import replaces the settings the file names and keeps the rest; tasks and   │isite is missing.   │
-│CLI require declares│history stay.                                                               │                    │
-│                    │Source                                                                      │                    │
-│Defaults apply to ne│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
-│u User defaults: wha│command conflict: Settings file format 2 is newer than this ktask reads     │                    │
-│f Profiles: named ro│(1); upgrade ktask to import it                                             │                    │
-│w Work categories: t│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt╰────────────────────────────────────────────────────────────────────────────╯ project's default  │
-│selection.                                                                                                            │
+│Planner approval: Au╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│Delivery: direct via│Reads a file written by Export settings. A preview shows every setting      │                    │
+│Dependencies: manual│before anything changes.                                                    │isite is missing.   │
+│CLI require declares│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│                    │history stay.                                                               │                    │
+│Defaults apply to ne│Source                                                                      │                    │
+│u User defaults: wha│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
+│f Profiles: named ro│command conflict: Settings file format 2 is newer than this ktask reads     │                    │
+│w Work categories: t│(1); upgrade ktask to import it                                             │e, documents or art;│
+│override per project│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│L Review lenses: opt│                                                                            │ project's default  │
+│selection.          ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │Checks: list, add, edit, enable or disable.                                                                           │
 │Keyboard remains available with mouse disabled.                                                                       │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
+│                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]

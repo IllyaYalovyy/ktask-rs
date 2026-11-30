@@ -17,8 +17,8 @@
 │  repair round 0/10         ││                                      │
 │• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness]
-[m Run mode] [Enter Details] [o Report] [a Add] [i Investigate]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate]
 [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ LIVE USAGE PAUSED · 70x22 · keyboard+mouse
@@ -40,7 +40,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │  attempt for resume        ││                                      │
 │• Paused; useful work and   ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Pause requested

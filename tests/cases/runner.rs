@@ -1055,6 +1055,7 @@ fn declared_rg_waits_before_any_attempt_and_blocks_queue() -> Result {
     let f = Fixture::new()?;
     f.add("Needs ripgrep")?;
     f.add("Later work")?;
+    f.ok(&["stop-after", "1"])?;
     f.ok(&["init", "--check-before-task", "on"])?;
     f.ok(&[
         "require",
@@ -1082,6 +1083,7 @@ fn declared_rg_waits_before_any_attempt_and_blocks_queue() -> Result {
     let current = f.ok(&["current"])?;
     assert_eq!(current["id"], 1);
     assert_eq!(current["state"], "needs_dependency");
+    assert_eq!(current["stop_after_completion"], true);
     assert!(current["attempts"].as_array().unwrap().is_empty());
     assert!(
         f.ok(&["show", "2"])?["attempts"]
@@ -1097,13 +1099,15 @@ fn declared_rg_waits_before_any_attempt_and_blocks_queue() -> Result {
     )?;
     assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
     assert_eq!(f.ok(&["current"])?["state"], "pending");
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    assert_eq!(f.ok(&["current"])?["stop_after_completion"], true);
+    let resumed = f.process().args(["run"]).output()?;
     assert!(
         resumed.status.success(),
         "{}",
         String::from_utf8_lossy(&resumed.stderr)
     );
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    assert_eq!(f.ok(&["show", "1"])?["stop_after_completion"], false);
     assert!(
         f.ok(&["show", "2"])?["attempts"]
             .as_array()
@@ -1721,7 +1725,7 @@ exec /usr/bin/bwrap "$@"
         s.contains("Wait for shared capacity")
     })?;
     if mouse {
-        terminal.click("r Run queue")?;
+        terminal.click("r Run")?;
     } else {
         terminal.send("r")?;
     }
@@ -1745,7 +1749,7 @@ fn collide_with_observed_capacity_resume(
     };
     fs::write(root.join(gate), "")?;
     if mouse {
-        terminal.click("r Run queue")?;
+        terminal.click("r Run")?;
     } else {
         terminal.send("r")?;
     }
@@ -1775,7 +1779,7 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
             s.contains("Wait for shared capacity")
         })?;
         if mouse {
-            terminal.click("r Run queue")?;
+            terminal.click("r Run")?;
         } else {
             terminal.send("r")?;
         }
@@ -1832,12 +1836,12 @@ fn capacity_wait_resumes_with_ordinary_run_after_an_external_budget_increase() -
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         let run = |terminal: &mut Terminal| {
             if mouse {
-                terminal.click("r Run queue")
+                terminal.click("r Run")
             } else {
                 terminal.send("r")
             }
         };
-        terminal.screen("capacity task ready", |s| s.contains("[r Run queue]"))?;
+        terminal.screen("capacity task ready", |s| s.contains("[r Run]"))?;
         run(&mut terminal)?;
         terminal.screen("capacity waits for an external increase", |s| {
             s.contains("Storage capacity reserve reached") && s.contains("[+ Raise and resume]")
@@ -1846,7 +1850,7 @@ fn capacity_wait_resumes_with_ordinary_run_after_an_external_budget_increase() -
 
         f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
         terminal.screen("Current reflects the new budget", |s| {
-            s.contains("Storage has room again. Run to continue.") && s.contains("[r Run queue]")
+            s.contains("Storage has room again. Run to continue.") && s.contains("[r Run]")
         })?;
         run(&mut terminal)?;
         let resumed = terminal.screen("ordinary run completed the queue", |s| {
@@ -1866,7 +1870,7 @@ fn capacity_wait_resumes_with_ordinary_run_after_an_external_budget_increase() -
 }
 
 #[test]
-fn ordinary_run_one_does_not_continue_the_queue_after_a_storage_wait() -> Result {
+fn stop_after_completion_survives_a_storage_wait() -> Result {
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
         let f = launch_capacity_fixture()?;
         let _observer = hold_fixture_observer(&f)?;
@@ -1875,46 +1879,33 @@ fn ordinary_run_one_does_not_continue_the_queue_after_a_storage_wait() -> Result
 
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         terminal.screen("waiting Queue session", |screen| {
-            screen.contains("Session: Queue · waiting") && screen.contains("[r Run queue]")
+            screen.contains("Session: Queue · waiting") && screen.contains("[r Run]")
         })?;
-        if mouse {
-            terminal.click("m Run mode")?;
-        } else {
-            terminal.send("m")?;
-        }
-        terminal.screen("run mode preferences", |screen| {
-            screen.contains("Project preferences") && screen.contains("< Continue queue >")
-        })?;
-        if mouse {
-            terminal.click("< Continue queue >")?;
-            terminal.click("Apply")?;
-        } else {
-            terminal.send("\t\t \x13")?;
-        }
-        terminal.screen("Run one selected during the Queue wait", |screen| {
-            screen.contains("Session: Queue · waiting") && screen.contains("[r Run one]")
+        press(&mut terminal, mouse, "B Stop after", "B")?;
+        terminal.screen("marked during the storage wait", |screen| {
+            screen.contains("[B Clear stop after]")
         })?;
         f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
-        let ready = terminal.screen("Run one visible with room to run", |screen| {
+        let ready = terminal.screen("Marked task has room to run", |screen| {
             screen.contains("Session: Queue · waiting")
-                && screen.contains("[r Run one]")
+                && screen.contains("[B Clear stop after]")
                 && screen.contains("Storage has room again. Run to continue.")
         })?;
-        crate::support::record("RUN ONE AFTER QUEUE STORAGE WAIT", mouse, &ready);
+        crate::support::record("MARKER AFTER QUEUE STORAGE WAIT", mouse, &ready);
         if mouse {
-            terminal.click("r Run one")?;
+            terminal.click("r Run")?;
         } else {
             terminal.send("r")?;
         }
         let result = terminal.screen("ordinary run settled", |screen| {
-            screen.contains("Session: Run one · stopped") || support::finished(screen)
+            screen.contains("Stopped after task #1 completed")
         })?;
         let successor = f.ok(&["show", "2"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         assert_eq!(successor["status"], "ready", "{result}");
         assert_eq!(successor["attempts"], serde_json::json!([]));
         assert!(result.contains("Current #2 · Pending"), "{result}");
-        crate::support::record("RUN ONE STOPPED BEFORE SUCCESSOR", mouse, &result);
+        crate::support::record("MARKER STOPPED BEFORE SUCCESSOR", mouse, &result);
         terminal.send("q")?;
         terminal.finish()?;
         f.no_scratch()?;
@@ -2035,9 +2026,9 @@ fn another_projects_storage_ceiling_explains_why_raise_is_unavailable() -> Resul
         )?;
 
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-        terminal.screen("ready", |s| s.contains("[r Run queue]"))?;
+        terminal.screen("ready", |s| s.contains("[r Run]"))?;
         if mouse {
-            terminal.click("r Run queue")?;
+            terminal.click("r Run")?;
         } else {
             terminal.send("r")?;
         }
@@ -2059,7 +2050,8 @@ fn another_projects_storage_ceiling_explains_why_raise_is_unavailable() -> Resul
 fn cli_raise_resumes_launch_storage_wait_and_applies_both_budgets() -> Result {
     let f = Fixture::new()?;
     f.add("Wait for both storage budgets")?;
-    f.add("Leave queued after Run one")?;
+    f.add("Leave queued after marked task")?;
+    f.ok(&["stop-after", "1"])?;
     f.ok(&[
         "retention",
         "30",
@@ -2363,7 +2355,7 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
         );
         if !pause {
             if mouse {
-                terminal.click("r Run queue")?;
+                terminal.click("r Run")?;
             } else {
                 terminal.send("r")?;
             }
@@ -2473,8 +2465,7 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
             supervisor.0.kill()?;
             assert!(!supervisor.0.wait()?.success());
             let waiting = terminal.screen("Pause waits for the remaining worker lease", |s| {
-                s.contains("Pause requested; no later task will start")
-                    && s.contains("[r Run queue]")
+                s.contains("Pause requested; no later task will start") && s.contains("[r Run]")
             })?;
             crate::support::record("CRASHED PAUSE STILL PENDING", mouse, &waiting);
             drop(worker);
@@ -3795,6 +3786,7 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
         f.no_scratch()?;
 
         // Taller than the History details, so none is lost when a long attempt time wraps.
+        f.ok(&["stop-after", "1"])?;
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
         let paused = terminal.screen("blocked delivery resource pause", |screen| {
             screen.contains("[r Resume]") && screen.contains("managed scratch exceeded")
@@ -3812,7 +3804,7 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
             terminal.send("3")?;
         }
         let history = terminal.screen("blocked delivery recovered history", |screen| {
-            screen.contains("Session: Run one · stopped")
+            screen.contains("Stopped after task #1 completed")
                 && screen.contains("History · 1 shown")
                 && screen.contains("Keep blocked outcome")
                 && screen.contains("Done")
@@ -3979,10 +3971,10 @@ fn startup_output_pause_refused_resume_and_recovery_render_in_real_terminal() ->
             &[("KTASK_OUTPUT_BYTES", "1")],
         )?;
         t.screen("startup resource task ready", |s| {
-            s.contains("Inspect startup output pressure") && s.contains("r Run queue")
+            s.contains("Inspect startup output pressure") && s.contains("r Run")
         })?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -4594,7 +4586,7 @@ struct StopEvidence {
 fn start_and_pause_worker(f: &Fixture, t: &mut Terminal, mouse: bool) -> Result<StopEvidence> {
     t.screen("pending current", |s| s.contains("Stop invalid effort"))?;
     if mouse {
-        t.click("r Run queue")?;
+        t.click("r Run")?;
     } else {
         t.send("r")?;
     }
@@ -4712,7 +4704,7 @@ fn stop_current(t: &mut Terminal, mouse: bool, title: &str, reason: &str) -> Res
 }
 
 /// Clicks the readiness dialog's forward button, which is labelled for the task's state
-/// and run mode like the Current one.
+/// and offers the same action as Current.
 fn click_readiness_forward(t: &mut Terminal) -> Result {
     let screen = t.current_screen();
     let (row, line) = screen
@@ -4868,7 +4860,7 @@ fn stop_and_correct_task(
 
 fn run_stopped_task_and_inspect_history(f: &Fixture, t: &mut Terminal, mouse: bool) -> Result {
     if mouse {
-        t.click("r Run queue")?;
+        t.click("r Run")?;
     } else {
         t.send("r")?;
     }
@@ -4989,7 +4981,7 @@ fn stop_needs_input_cancels_the_question_and_cli_changes_reach_the_open_tui() ->
             s.contains("Stop waiting question")
         })?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -5145,7 +5137,7 @@ fn stop_running_task_in_real_pty_reaps_worker_stashes_changes_and_runs_fresh() -
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
         t.screen("ready current", |s| s.contains("Current #1 · Pending"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -5189,7 +5181,7 @@ fn stop_running_task_in_real_pty_reaps_worker_stashes_changes_and_runs_fresh() -
         // A new Run starts fresh: a new attempt and session, its limits counted from it.
         f.provider("normal")?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -5236,7 +5228,7 @@ fn run_after_stop_preserves_unrelated_edits_in_real_pty() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
         t.screen("ready current", |s| s.contains("Current #1 · Pending"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -5256,7 +5248,7 @@ fn run_after_stop_preserves_unrelated_edits_in_real_pty() -> Result {
         fs::write(f.root.join("README.md"), "owner unstaged edit\n")?;
         f.provider("normal")?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -9297,9 +9289,9 @@ fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
             crate::support::record(
                 &format!("REVIEW LOOP READY critical={critical}"),
                 mouse,
-                &t.screen("ready", |s| s.contains("r Run queue"))?,
+                &t.screen("ready", |s| s.contains("r Run"))?,
             );
-            press(&mut t, mouse, "r Run queue", "r")?;
+            press(&mut t, mouse, "r Run", "r")?;
             if critical {
                 f.await_critical_review_decision()?;
             }
@@ -9510,7 +9502,7 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
         f.provider("pause-tenth")?;
         f.add("Preserve tenth round across resume")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
         f.await_review_progress("tenth review started", |_| {
             Ok(f.scratch.path().join("tenth-review-started").exists())
@@ -9613,7 +9605,7 @@ fn explicitly_selected_execution_model_can_fill_each_judge_role() -> Result {
             ])?;
             f.ok(&["init"])?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
-            t.screen("ready", |s| s.contains("r Run queue"))?;
+            t.screen("ready", |s| s.contains("r Run"))?;
             if mouse {
                 t.click("u Readiness")?;
             } else {
@@ -9626,10 +9618,10 @@ fn explicitly_selected_execution_model_can_fill_each_judge_role() -> Result {
             crate::support::record(&format!("EXPLICIT MODEL READINESS {role}"), mouse, &screen);
             t.send("\x1b")?;
             t.screen("ready again", |s| {
-                s.contains("r Run queue") && !s.contains("Execution readiness")
+                s.contains("r Run") && !s.contains("Execution readiness")
             })?;
             if mouse {
-                t.click("r Run queue")?;
+                t.click("r Run")?;
             } else {
                 t.send("r")?;
             }
@@ -9727,7 +9719,7 @@ fn changing_source_while_review_is_paused_invalidates_saved_proof() -> Result {
     ])?;
     f.add("Recheck source edited while paused")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
-    t.screen("ready", |s| s.contains("r Run queue"))?;
+    t.screen("ready", |s| s.contains("r Run"))?;
     t.send("r")?;
     support::eventually("review started", || {
         Ok(f.scratch
@@ -10378,7 +10370,7 @@ fn real_terminal_checkpoints_attribute_change_after_verified_checks() -> Result 
     f.add("Checkpoint attribute change")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 35)?;
     t.screen("attribute task ready", |s| {
-        s.contains("Checkpoint attribute change") && s.contains("r Run queue")
+        s.contains("Checkpoint attribute change") && s.contains("r Run")
     })?;
     t.send("r")?;
     t.screen("attribute task left the queue", |s| {
@@ -10426,7 +10418,7 @@ fn real_terminal_checkpoints_sparse_checkout_after_verified_checks() -> Result {
     f.add("Checkpoint sparse worktree")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 35)?;
     t.screen("sparse task ready", |s| {
-        s.contains("Checkpoint sparse worktree") && s.contains("r Run queue")
+        s.contains("Checkpoint sparse worktree") && s.contains("r Run")
     })?;
     t.send("r")?;
     t.screen("sparse task left the queue", |s| {
@@ -11045,7 +11037,7 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
         f.ok(&["check-set", "build", "--command", "test -f answered.txt"])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("current", |s| s.contains("Checks keep failing"))?;
-        press(&mut t, mouse, "r Run queue", "r")?;
+        press(&mut t, mouse, "r Run", "r")?;
         let waiting = t.screen("remediator question", |s| {
             s.contains("Needs input · runner stopped") && s.contains("[r Answer]")
         })?;
@@ -11132,7 +11124,7 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
         f.fail_first_review()?;
         f.add("Pause and resume repair")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
         support::eventually("repair worker started", || {
             Ok(f.scratch
@@ -11199,7 +11191,7 @@ fn resume_continues_the_paused_attempt_after_the_owner_commits_on_top() -> Resul
         f.provider("dirty-live")?;
         f.add("Continue after owner commit")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
         f.dirty_worker()?;
         t.screen("running", |s| s.contains("[p Pause]"))?;
@@ -11463,7 +11455,7 @@ fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mous
             })?;
             crate::support::record("ATTEMPT STOPPED", mouse, &stopped);
             assert!(stopped.contains("Stopped: Not worth answering"));
-            assert!(stopped.contains("[r Run queue]") && stopped.contains("[x Cancel]"));
+            assert!(stopped.contains("[r Run]") && stopped.contains("[x Cancel]"));
             assert!(!stopped.contains("Question from the worker"));
             t.send("o")?;
             t.screen("raw log", |s| {
@@ -11859,7 +11851,7 @@ fn real_tui_runner_mouse_pause_keyboard_resume_and_live_history() -> Result {
     f.add("Observed execution")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
     t.screen("ready", |s| s.contains("Observed execution"))?;
-    t.click("r Run queue")?;
+    t.click("r Run")?;
     crate::support::record(
         "RUNNING",
         true,
@@ -12076,9 +12068,9 @@ fn failed_attempts_are_repaired_automatically_and_real_stops_show_a_red_banner()
         f.add("Repaired without the owner")?;
         f.add("Runs next")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -12109,9 +12101,9 @@ fn failed_attempts_are_repaired_automatically_and_real_stops_show_a_red_banner()
         f.add("Too little time")?;
         f.ok(&["edit", "1", "--timeout-ms", "200"])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -12182,7 +12174,7 @@ fn real_tui_switches_the_stage_limit_on_by_keyboard_and_mouse() -> Result {
         let f = Fixture::new()?;
         f.add("Limit me")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 40)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         if mouse {
             t.click("c Models")?;
         } else {
@@ -12233,7 +12225,7 @@ fn queue_shows_the_model_each_task_will_use_by_keyboard_and_mouse() -> Result {
         }
         f.ok(&args.iter().map(String::as_str).collect::<Vec<_>>())?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 36)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         if mouse {
             t.click("2 Queue")?;
         } else {
@@ -12349,7 +12341,7 @@ fn real_tui_question_answer_mouse_and_keyboard_automatically_resume() -> Result 
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("current", |s| s.contains("Ask owner"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -12904,7 +12896,7 @@ fn real_tui_rate_wait_pause_with_mouse_and_keyboard_stops_automatic_retry() -> R
         t.screen("current", |s| s.contains("Rate limited"))?;
         t.send("4")?;
         t.screen("queue continuation is the default", |s| {
-            s.contains("Run mode: Continue queue")
+            s.contains("Planner approval:") && !s.contains("Run mode")
         })?;
         t.send("1")?;
         t.send("r")?;
@@ -12949,89 +12941,69 @@ fn dead_guardian_marker_is_cleared_automatically_before_execution() -> Result {
 }
 
 #[test]
-fn real_tui_queue_runs_current_with_keyboard_and_mouse_in_both_modes() -> Result {
-    for mouse in [false, true] {
-        for queue in [false, true] {
-            let f = Fixture::new()?;
-            f.add("First configured task")?;
-            f.add("Second configured task")?;
-            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
-            t.screen("startup", |s| s.contains("First configured task"))?;
-            if mouse {
-                t.click("4 Config")?;
-            } else {
-                t.send("4")?;
-            }
-            t.screen("configuration", |s| s.contains("e Preferences"))?;
-            if mouse {
-                t.click("e Preferences")?;
-            } else {
-                t.send("e")?;
-            }
-            crate::support::record(
-                &format!("RUN PREFERENCES queue={queue}"),
-                mouse,
-                &t.screen("preferences", |s| s.contains("Project preferences"))?,
-            );
-            // Continuing the queue is the default; running one task is the opt-in.
-            if !queue {
+fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() -> Result {
+    for (columns, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            for marked in [false, true] {
+                let f = Fixture::new()?;
+                f.add("First configured task")?;
+                f.add("Selected later task")?;
+                f.add("Task after the marker")?;
+                let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, columns, rows)?;
+                t.screen("startup", |s| s.contains("First configured task"))?;
+                crate::support::record(
+                    &format!("CURRENT BEFORE RUN marked={marked}"),
+                    mouse,
+                    &t.screen("current ready to run", |s| {
+                        s.contains("[r Run]") && s.contains("First configured task")
+                    })?,
+                );
+                press(&mut t, mouse, "2 Queue", "2")?;
+                t.screen("queue open", |s| shows_view(s, "Queue"))?;
                 if mouse {
-                    t.click("< Continue queue >")?;
+                    t.click("#2   Pending  Selected later task")?;
                 } else {
-                    t.send("\t\t ")?;
+                    t.send("j")?;
                 }
-            }
-            if mouse {
-                t.click("Apply")?;
-            } else {
-                t.send("\x13")?;
-            }
-            t.screen("saved", |s| s.contains("Project configuration saved"))?;
-            t.send("q")?;
-            t.finish()?;
-            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
-            t.screen("restart", |s| s.contains("First configured task"))?;
-            if mouse {
-                t.click("2 Queue")?;
-                t.screen("queue run control", |s| {
-                    shows_view(s, "Queue")
-                        && s.contains(if queue { "r Run queue" } else { "r Run one" })
+                t.screen("later task selected", |s| {
+                    s.contains("› #2   Pending") && s.contains("Current #1 · Pending")
                 })?;
-                t.click("#2   Pending  Second configured task")?;
-            } else {
-                t.send("2j")?;
-            }
-            let selected = t.screen("later task selected while current remains first", |s| {
-                s.contains("› #2   Pending")
-                    && s.contains("Current #1 · Pending")
-                    && s.contains("#2 · Queued · AI")
-            })?;
-            crate::support::record(&format!("QUEUE BEFORE RUN queue={queue}"), mouse, &selected);
-            if mouse {
-                t.click(if queue { "r Run queue" } else { "r Run one" })?;
-            } else {
-                t.send("r")?;
-            }
-            let final_screen = t.screen("run mode outcome", |s| {
-                if queue {
-                    s.contains("Queue 0") && s.contains("History 2")
-                } else {
-                    s.contains("Second configured task")
-                        && s.contains("History 1")
-                        && s.contains("Session: Run one · stopped")
+                if marked {
+                    press(&mut t, mouse, "B Stop after", "B")?;
                 }
-            })?;
-            crate::support::record(&format!("RUN RESULT queue={queue}"), mouse, &final_screen);
-            assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
-            let second = f.ok(&["show", "2"])?;
-            assert_eq!(second["status"], if queue { "succeeded" } else { "ready" });
-            assert_eq!(
-                second["attempts"].as_array().unwrap().len(),
-                usize::from(queue)
-            );
-            t.send("q")?;
-            t.finish()?;
-            f.no_scratch()?;
+                let selected = t.screen("later task marker", |s| {
+                    s.contains("› #2   Pending  [Stop after]") == marked
+                        && s.contains("› #2   Pending")
+                        && s.contains("Current #1 · Pending")
+                })?;
+                crate::support::record(
+                    &format!("QUEUE BEFORE RUN marked={marked}"),
+                    mouse,
+                    &selected,
+                );
+                assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], marked);
+                press(&mut t, mouse, "r Run", "r")?;
+                let result = t.screen("queue run outcome", |s| {
+                    if marked {
+                        s.contains("Stopped after task #2 completed")
+                            && s.contains("History 2")
+                            && s.contains("Current #3 · Pending")
+                    } else {
+                        s.contains("Queue 0") && s.contains("History 3")
+                    }
+                })?;
+                crate::support::record(&format!("RUN RESULT marked={marked}"), mouse, &result);
+                assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+                assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+                assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], false);
+                assert_eq!(
+                    f.ok(&["show", "3"])?["status"],
+                    if marked { "ready" } else { "succeeded" }
+                );
+                t.send("q")?;
+                t.finish()?;
+                f.no_scratch()?;
+            }
         }
     }
     Ok(())
@@ -13147,7 +13119,7 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
             !s.contains("Task models and limits")
         })?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -13494,7 +13466,7 @@ fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
         t.screen("first task ready", |s| s.contains("First task succeeds"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -13778,13 +13750,13 @@ fn real_tui_recovers_connection_and_checks_then_continues_queue() -> Result {
         f.add("Recover connection and failed check")?;
         f.add("Continue without another Run")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-        let ready = t.screen("queue overview", |s| s.contains("r Run queue"))?;
+        let ready = t.screen("queue overview", |s| s.contains("r Run"))?;
         crate::support::record("AUTONOMOUS QUEUE", mouse, &ready);
         assert!(ready.contains("Goal: Create result.txt"));
         assert!(ready.contains("Proof: result.txt contains verified"));
         assert!(ready.contains("Next #2: Continue without another Run"));
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -13841,9 +13813,9 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
             ])?;
             f.add("Continue after owner gate")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
-            t.screen("first current", |s| s.contains("r Run queue"))?;
+            t.screen("first current", |s| s.contains("r Run"))?;
             if mouse {
-                t.click("r Run queue")?;
+                t.click("r Run")?;
             } else {
                 t.send("r")?;
             }
@@ -13914,21 +13886,11 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
             if human { "ready" } else { "draft" },
         ])?;
         f.add("Work after gate")?;
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         if !queue {
-            // The saved preference controls the next explicit Run, not a prior session.
-            let service = ktask_rs_mk3::application::Service::open(f.db()?, &f.root, None)?;
-            let config = f.scratch.path().join("config/ktask-dev");
-            let old = service.preferences(&config)?;
-            let mut single = old.clone();
-            single.continuation = ktask_rs_mk3::application::preferences::Continuation::Single;
-            service.save_preferences(&config, &old, &single)?;
-            drop(service);
-            t.send("q")?;
-            t.finish()?;
-            t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
+            f.ok(&["stop-after", "1"])?;
         }
-        let label = if queue { "r Run queue" } else { "r Run one" };
+        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
+        let label = "r Run";
         t.screen("start", |s| s.contains(label))?;
         if mouse {
             t.click(label)?;
@@ -13941,7 +13903,7 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
                 && s.contains(if queue {
                     "Session: Queue · waiting"
                 } else {
-                    "Session: Run one · stopped"
+                    "Stopped after task #1 completed"
                 })
         })?;
         crate::support::record(
@@ -13957,7 +13919,7 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
             if queue {
                 s.contains("History 3") && s.contains("Session: Queue · complete")
             } else {
-                s.contains("Session: Run one · stopped")
+                s.contains("Stopped after task #1 completed")
                     && s.contains(if human { "Current #3" } else { "Current #2" })
             }
         })?;
@@ -13986,7 +13948,7 @@ fn two_windows_share_one_session_and_pause_blocks_handoff() -> Result {
     f.add("Must not start after pause")?;
     let mut first = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     let mut second = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-    first.screen("ready", |s| s.contains("r Run queue"))?;
+    first.screen("ready", |s| s.contains("r Run"))?;
     first.send("r")?;
     let live = second.screen("shared live session", |s| {
         s.contains("Current #1 · Running")
@@ -14222,11 +14184,9 @@ fn final_human_mark_done_completes_queue_session_with_mouse_and_keyboard() -> Re
             "human",
         ])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-        t.screen("ready before final owner gate", |s| {
-            s.contains("r Run queue")
-        })?;
+        t.screen("ready before final owner gate", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -14254,21 +14214,12 @@ fn final_human_mark_done_completes_queue_session_with_mouse_and_keyboard() -> Re
 
 #[test]
 fn run_one_answer_continues_that_task_and_never_the_next() -> Result {
-    use ktask_rs_mk3::application::{Service, preferences::Continuation};
-
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Question in Run one")?;
     f.add("Must wait for another Run")?;
-    let service = Service::open(f.db()?, &f.root, None)?;
-    let config = f.scratch.path().join("config/ktask-dev");
-    let old = service.preferences(&config)?;
-    let mut single = old.clone();
-    single.continuation = Continuation::Single;
-    service.save_preferences(&config, &old, &single)?;
-    drop(service);
+    f.ok(&["run", "--one", "--background"])?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
-    t.send("r")?;
     t.screen("run one question", |s| {
         s.contains("Current #1 · Needs input") && s.contains("Session: Run one · waiting")
     })?;
@@ -14370,25 +14321,41 @@ fn cli_intervention_records_lease_inspection_failure_on_reopened_screen() -> Res
 }
 
 #[test]
-fn cli_run_modes_share_preferences_and_allow_explicit_overrides() -> Result {
-    use ktask_rs_mk3::application::{Service, preferences::Continuation};
-    for explicit_queue in [false, true] {
+fn cli_run_ignores_saved_mode_and_accepts_legacy_flags() -> Result {
+    for extra in [None, Some("--queue"), Some("--one")] {
         let f = Fixture::new()?;
         f.add("First CLI task")?;
         f.add("Second CLI task")?;
-        let service = Service::open(f.db()?, &f.root, None)?;
         let config = f.scratch.path().join("config/ktask-dev");
+        fs::create_dir_all(&config)?;
+        fs::write(
+            config.join("project-1.json"),
+            r#"{"version":4,"mouse":true,"planner_approval":"review_required","continuation":"single"}"#,
+        )?;
+        let db = f.db()?;
+        db.connection()
+            .execute("UPDATE projects SET initial_continuation='single'", [])?;
+        let service = Service::open(db, &f.root, None)?;
         let original = service.preferences(&config)?;
-        let mut saved = original.clone();
-        if explicit_queue {
-            saved.continuation = Continuation::Single;
-        }
-        service.save_preferences(&config, &original, &saved)?;
-        f.ok(&["run", if explicit_queue { "--queue" } else { "--one" }])?;
+        assert_eq!(original.version, 4);
+        service.save_preferences(&config, &original, &original)?;
+        assert!(!fs::read_to_string(config.join("project-1.json"))?.contains("continuation"));
+
+        let mut args = vec!["run"];
+        args.extend(extra);
+        f.ok(&args)?;
         assert_eq!(
             f.ok(&["show", "2"])?["status"],
-            if explicit_queue { "succeeded" } else { "ready" }
+            if extra == Some("--one") {
+                "ready"
+            } else {
+                "succeeded"
+            }
         );
+        if extra == Some("--one") {
+            f.ok(&["run"])?;
+            assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+        }
         f.no_scratch()?;
     }
     Ok(())
@@ -14402,7 +14369,7 @@ fn real_tui_pause_during_connection_recovery_stops_queue() -> Result {
         f.add("Pause connection recovery")?;
         f.add("Must remain pending")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
         let held = pause_supervisor_in_backoff(&f, 1)?;
         crate::support::record(
@@ -14437,62 +14404,190 @@ fn real_tui_pause_during_connection_recovery_stops_queue() -> Result {
 }
 
 #[test]
-fn real_tui_current_run_mode_control_changes_saved_single_preference() -> Result {
-    use ktask_rs_mk3::application::{Service, preferences::Continuation};
-    for mouse in [false, true] {
-        let f = Fixture::new()?;
-        f.add("First visible mode task")?;
-        f.add("Second visible mode task")?;
-        let service = Service::open(f.db()?, &f.root, None)?;
-        let config = f.scratch.path().join("config/ktask-dev");
-        let original = service.preferences(&config)?;
-        let mut single = original.clone();
-        single.continuation = Continuation::Single;
-        service.save_preferences(&config, &original, &single)?;
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
-        crate::support::record(
-            "SAVED SINGLE MODE",
-            mouse,
-            &t.screen("single visible", |s| {
-                s.contains("r Run one") && s.contains("Run one selected")
-            })?,
-        );
-        if mouse {
-            t.click("m Run mode")?;
-        } else {
-            t.send("m")?;
+fn cli_stop_after_follows_task_identity_and_expires_without_transferring() -> Result {
+    let f = Fixture::new()?;
+    for title in [
+        "Before the stop",
+        "Moved marker",
+        "Still pending",
+        "Cancelled marker",
+        "Superseded marker",
+    ] {
+        f.add(title)?;
+    }
+    for id in ["2", "4", "5"] {
+        assert_eq!(f.ok(&["stop-after", id])?["stop_after_completion"], true);
+    }
+    // Clearing is idempotent and visible in both list and show.
+    f.ok(&["stop-after", "2", "--clear"])?;
+    f.ok(&["stop-after", "2", "--clear"])?;
+    assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], false);
+    f.ok(&["stop-after", "2"])?;
+    f.ok(&["move", "2", "--before", "1"])?;
+    let list = f.ok(&["list"])?;
+    assert_eq!(list["tasks"][0]["id"], 2);
+    assert_eq!(list["tasks"][0]["stop_after_completion"], true);
+    assert_eq!(list["tasks"][1]["stop_after_completion"], false);
+
+    f.ok(&["cancel", "4"])?;
+    f.ok(&["supersede", "5", "--by", "3"])?;
+    for id in ["3", "4", "5"] {
+        assert_eq!(f.ok(&["show", id])?["stop_after_completion"], false);
+    }
+    f.ok(&["copy", "4"])?;
+    f.add("New work")?;
+    for id in ["6", "7"] {
+        assert_eq!(f.ok(&["show", id])?["stop_after_completion"], false);
+    }
+
+    let result = f.ok(&["run"])?;
+    assert_eq!(result["message"], "Stopped after task #2 completed");
+    assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], false);
+    assert_eq!(f.ok(&["show", "1"])?["attempts"], serde_json::json!([]));
+    f.ok(&["run"])?;
+    assert_eq!(f.ok(&["show", "7"])?["status"], "succeeded");
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn cli_marked_human_completion_stops_active_queue() -> Result {
+    let f = Fixture::new()?;
+    f.add("Verified work before acknowledgment")?;
+    f.ok(&[
+        "add",
+        "--title",
+        "Human acknowledgment",
+        "--goal",
+        "Approve delivery",
+        "--criterion",
+        "The owner approves",
+        "--kind",
+        "human",
+    ])?;
+    f.add("Successor")?;
+    f.ok(&["run"])?;
+    let service = Service::open(f.db()?, &f.root, None)?;
+    assert_eq!(service.execution_session()?.unwrap().state, "waiting");
+    f.ok(&["stop-after", "2"])?;
+    f.ok(&["done", "2"])?;
+    assert_eq!(
+        service.execution_session()?.unwrap().reason,
+        "Stopped after task #2 completed"
+    );
+    assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], false);
+    assert_eq!(f.ok(&["show", "3"])?["attempts"], serde_json::json!([]));
+    f.ok(&["run"])?;
+    assert_eq!(f.ok(&["show", "3"])?["status"], "succeeded");
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn observer_recovers_interrupted_marked_task_and_stops_before_successor() -> Result {
+    use nix::sys::signal::Signal;
+    let f = Fixture::new()?;
+    f.add("Interrupted marked task")?;
+    f.add("Successor waits for Run")?;
+    f.provider("slow-interrupt")?;
+    f.ok(&["run", "--background"])?;
+    support::eventually("execution worker is live", || {
+        Ok(f.scratch
+            .path()
+            .join("interrupt-pid")
+            .exists()
+            .then_some(()))
+    })?;
+    let first = f.ok(&["current"])?;
+    let attempt = &first["attempts"][0]["id"];
+    for (set, flag) in [(true, None), (false, Some("--clear")), (true, None)] {
+        let mut args = vec!["stop-after", "1"];
+        args.extend(flag);
+        assert_eq!(f.ok(&args)?["stop_after_completion"], set);
+        assert_eq!(f.ok(&["current"])?["stop_after_completion"], set);
+    }
+    f.provider("normal")?;
+    f.scratch.signal_process(Signal::SIGKILL, |command| {
+        command.split_whitespace().any(|arg| arg == "--notify")
+    })?;
+    let db = f.db()?;
+    support::eventually(
+        "live observer recovers the task and records the stop",
+        || {
+            let stopped: bool = db.connection().query_row(
+                "SELECT state='stopped' AND stopped_after_task=1 AND observer_enabled=0
+               FROM execution_sessions WHERE project_id=1",
+                [],
+                |row| row.get(0),
+            )?;
+            Ok(stopped.then_some(()))
+        },
+    )?;
+    f.supervisor_stopped()?;
+    let finished = f.ok(&["show", "1"])?;
+    assert_eq!(finished["status"], "succeeded");
+    assert_eq!(finished["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(&finished["attempts"][0]["id"], attempt);
+    assert_eq!(finished["stop_after_completion"], false);
+    assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+    f.ok(&["run"])?;
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            f.provider("slow-interrupt")?;
+            f.add("Task with a mutable completion stop")?;
+            f.add("Starts on the next Run")?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("unmarked", |s| s.contains("[B Stop after]"))?;
+            press(&mut t, mouse, "B Stop after", "B")?;
+            let marked = t.screen("marked Current", |s| {
+                s.contains("Stop after completion") && s.contains("[B Clear stop after]")
+            })?;
+            crate::support::record("CURRENT MARKED", mouse, &marked);
+            press(&mut t, mouse, "r Run", "r")?;
+            t.screen("running", |s| {
+                s.contains("Current #1 · Running") && s.contains("[B Clear stop after]")
+            })?;
+            press(&mut t, mouse, "B Clear stop after", "B")?;
+            let cleared = t.screen("cleared while running", |s| {
+                s.contains("Current #1 · Running") && s.contains("[B Stop after]")
+            })?;
+            crate::support::record("RUNNING CLEARED", mouse, &cleared);
+            assert_eq!(f.ok(&["current"])?["stop_after_completion"], false);
+            press(&mut t, mouse, "B Stop after", "B")?;
+            let running = t.screen("marked while running", |s| {
+                s.contains("Current #1 · Running") && s.contains("[B Clear stop after]")
+            })?;
+            crate::support::record("RUNNING MARKED", mouse, &running);
+            press(&mut t, mouse, "p Pause", "p")?;
+            let paused = t.screen("paused while marked", |s| {
+                s.contains("Current #1 · Paused") && s.contains("[B Clear stop after]")
+            })?;
+            crate::support::record("PAUSED MARKED", mouse, &paused);
+            t.send("q")?;
+            t.finish()?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("restart retains marker", |s| {
+                s.contains("[B Clear stop after]") && s.contains("r Resume")
+            })?;
+            assert_eq!(f.ok(&["current"])?["stop_after_completion"], true);
+            t.send("q")?;
+            t.finish()?;
+            f.provider("normal")?;
+            f.ok(&["run"])?;
+            assert_eq!(f.ok(&["show", "1"])?["stop_after_completion"], false);
+            assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+            f.ok(&["run"])?;
+            assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+            f.no_scratch()?;
         }
-        crate::support::record(
-            "CURRENT MODE FORM",
-            mouse,
-            &t.screen("mode form", |s| s.contains("Project preferences"))?,
-        );
-        if mouse {
-            t.click("< Run one >")?;
-            t.click("Apply")?;
-        } else {
-            t.send("\t\t \x13")?;
-        }
-        t.screen("queue visible", |s| s.contains("r Run queue"))?;
-        assert_eq!(
-            service.preferences(&config)?.continuation,
-            Continuation::Queue
-        );
-        if mouse {
-            t.click("r Run queue")?;
-        } else {
-            t.send("r")?;
-        }
-        crate::support::record(
-            "MODE CHANGED RESULT",
-            mouse,
-            &t.screen("queue finished", |s| {
-                s.contains("Queue complete.") && s.contains("History 2")
-            })?,
-        );
-        t.send("q")?;
-        t.finish()?;
-        f.no_scratch()?;
     }
     Ok(())
 }
@@ -14716,8 +14811,8 @@ fn real_tui_individual_check_timeout_remains_separate_from_task_deadline() -> Re
             assert!(f.ok(&["show", "1"])?["definition"]["timeout_ms"].is_null());
         }
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("check timeout fixture ready", |s| s.contains("r Run queue"))?;
-        press(&mut t, mouse, "r Run queue", "r")?;
+        t.screen("check timeout fixture ready", |s| s.contains("r Run"))?;
+        press(&mut t, mouse, "r Run", "r")?;
         crate::support::record(
             "INDIVIDUAL CHECK TIMEOUT",
             mouse,
@@ -14810,8 +14905,8 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
             "1000",
         ])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("check timeout fixture ready", |s| s.contains("r Run queue"))?;
-        press(&mut t, mouse, "r Run queue", "r")?;
+        t.screen("check timeout fixture ready", |s| s.contains("r Run"))?;
+        press(&mut t, mouse, "r Run", "r")?;
         support::eventually("timeout judge read the transcript", || {
             Ok(f.scratch
                 .path()
@@ -15630,7 +15725,7 @@ fn background_startup_returns_actual_error_in_cli_and_tui() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         t.screen("pending", |s| s.contains("Commit identity is missing"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -15695,10 +15790,10 @@ fn real_tui_preserves_large_output_and_full_review_evidence_through_queue() -> R
         crate::support::record(
             "LARGE EVIDENCE START",
             mouse,
-            &t.screen("ready", |s| s.contains("r Run queue"))?,
+            &t.screen("ready", |s| s.contains("r Run"))?,
         );
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -15757,10 +15852,10 @@ fn review_failure_is_confirmed_repaired_and_queue_continues_automatically() -> R
         crate::support::record(
             "REVIEW RECOVERY START",
             mouse,
-            &t.screen("ready", |s| s.contains("r Run queue"))?,
+            &t.screen("ready", |s| s.contains("r Run"))?,
         );
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -15926,9 +16021,9 @@ fn real_tui_check_launch_failure_recovers_same_attempt_and_continues_queue() -> 
         let binary = f.fail_check_launch()?;
         let mut t =
             Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("launch fixture ready", |s| s.contains("r Run queue"))?;
+        t.screen("launch fixture ready", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -15984,9 +16079,9 @@ fn real_tui_check_launch_failure_exhausts_three_launches_and_blocks_queue() -> R
         let binary = f.fail_check_launch()?;
         let mut t =
             Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("launch fixture ready", |s| s.contains("r Run queue"))?;
+        t.screen("launch fixture ready", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -16071,9 +16166,9 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
         let binary = f.fail_check_launch()?;
         let mut t =
             Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("launch fixture ready", |s| s.contains("r Run queue"))?;
+        t.screen("launch fixture ready", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -16194,11 +16289,9 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
         ])?;
         let mut t =
             Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("deadline launch fixture ready", |s| {
-            s.contains("r Run queue")
-        })?;
+        t.screen("deadline launch fixture ready", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -16374,7 +16467,7 @@ fn readiness_refreshes_external_models_and_reports_reload_errors() -> Result {
             s.contains("BLOCK · Refresh failed:")
         })?;
         assert!(!error.contains("Can run · 0 blocker"));
-        assert!(!error.contains("[r Run queue]"));
+        assert!(!error.contains("[r Run]"));
         crate::support::record("READINESS REFRESH ERROR", mouse, &error);
         db.connection()
             .execute_batch("ALTER TABLE unavailable_sessions RENAME TO execution_sessions")?;
@@ -16688,7 +16781,7 @@ fn pause_ends_runners_gracefully_from_the_cli_and_any_tui_screen() -> Result {
         f.provider("overlap")?;
         f.add("Pause from Queue")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
+        t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
         t.screen("running", |s| s.contains("Running · supervisor alive"))?;
         if mouse {
@@ -16740,7 +16833,7 @@ fn two_projects_run_at_once_and_stay_separate() -> Result {
     a.screen("first project", |s| s.contains("Alpha task"))?;
     b.screen("second project", |s| s.contains("Beta task"))?;
     a.send("r")?;
-    b.click("r Run queue")?;
+    b.click("r Run")?;
     // Each execution waits for the release, so both are inside a provider turn at once.
     let started = support::eventually("both executions running", || {
         let started =
@@ -16837,9 +16930,9 @@ fn red_start_is_repaired_and_the_original_task_is_verified() -> Result {
         assert!(matches!(on.status.code(), Some(0 | 4)));
         f.add("Repair the starting checks and finish the original goal")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
-        t.screen("red baseline ready", |s| s.contains("r Run queue"))?;
+        t.screen("red baseline ready", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run queue")?;
+            t.click("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -17172,8 +17265,8 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         fs::write(f.scratch.path().join("remediator-hold"), "")?;
         f.add("Remediated task")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-        t.screen("ready", |s| s.contains("r Run queue"))?;
-        press(&mut t, mouse, "r Run queue", "r")?;
+        t.screen("ready", |s| s.contains("r Run"))?;
+        press(&mut t, mouse, "r Run", "r")?;
         support::eventually("remediator started", || {
             Ok(f.scratch
                 .path()

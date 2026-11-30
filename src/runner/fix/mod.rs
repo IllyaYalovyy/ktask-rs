@@ -28,7 +28,6 @@ use crate::{
             FixClass, Investigation, InvestigationLimits, InvestigationState, NewInvestigation,
             ProgressKind,
         },
-        preferences::Continuation,
     },
     cli::repair,
     instance::{Instance, Paths},
@@ -646,18 +645,8 @@ fn finish(fixing: &mut Fixing, hold: FixHold, ended: Ended) -> Result<()> {
 
 /// The owner's `--resume`: the same detached runner `ktask run` starts.
 fn resume(fixing: &mut Fixing) -> Result<()> {
-    let queue = match fixing.service.execution_session()? {
-        Some(session) => session.mode == "queue",
-        None => {
-            fixing
-                .service
-                .preferences(&fixing.paths.config)?
-                .continuation
-                == Continuation::Queue
-        }
-    };
     fixing.service.set_actor(fixing.request.requester.clone())?;
-    let started = super::background(&mut fixing.service, &fixing.paths, queue, false);
+    let started = super::background(&mut fixing.service, &fixing.paths, true, false);
     fixing.service.set_actor(fix_actor(fixing.id))?;
     started
 }

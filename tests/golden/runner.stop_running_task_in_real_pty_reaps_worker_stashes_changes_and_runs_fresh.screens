@@ -34,7 +34,7 @@
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix]
 [S Stats] [? Help] [q Quit]
 
 Supervisor started · close TUI safely · Pause stops execution
@@ -75,10 +75,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [s Stop] [T Restart] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix]
+[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix]
 [S Stats] [? Help] [q Quit]
 
-#1: Edit is not available for a running task; it offers Pause, Stop, Restart, Mark done
+#1: Edit is not available for a running task; it offers Pause, Stop, Restart, Mark done, Set or clear stop after completion
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ RUNNING STOP PENDING · 140x40 · keyboard
  ktask-dev  / project   SQLite · real tasks
@@ -86,7 +86,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · stopped · Stopped: Wrong approach
  #1 Running stop
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
@@ -116,7 +116,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #1 revision 2 saved                       ││                                                                                            │
 │• #1 created: Running stop                  ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
@@ -127,7 +127,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · stopped · Stopped by owner
  #1 Running stop
- Ready · r Run queue; checks and repair run automatically
+ Ready · r Run; checks and repair run automatically
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
@@ -157,7 +157,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #1 revision 2 saved                       ││                                                                                            │
 │• #1 created: Running stop                  ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)

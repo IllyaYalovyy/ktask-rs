@@ -22,9 +22,9 @@
 │• #1 created: Pause before an owner answer  ││verdict: Owner action is required before  │
 │                                            ││delivery can continue                     │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Answer] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [m Run mode] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+[Copy] [r Answer] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models]
+[e Edit] [u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats]
+[? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ QUEUE PAUSED WHILE WAITING · 90x28 · keyboard+mouse
@@ -51,8 +51,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Current task attempt recorded             ││verdict: Owner action is required before  │
 │• #1 created: Pause before an owner answer  ││delivery can continue                     │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Answer] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[m Run mode] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
+[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
+[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
 [q Quit]
 Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -80,8 +80,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started                        ││Supervisor outcome: Which content?        │
 │• Current task attempt recorded             ││                                          │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[m Run mode] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
+[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
 [q Quit]
 Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -113,8 +113,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #1 created: Pause before an owner answer  ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [p Pause] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Answer] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
+[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -146,7 +146,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Current task attempt recorded             ││                                                              │
 │• #1 created: Pause before an owner answer  ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
@@ -179,7 +179,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started                        ││                                                              │
 │• Current task attempt recorded             ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested

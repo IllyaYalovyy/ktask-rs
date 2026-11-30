@@ -536,14 +536,13 @@ fn defaults(
         (false, preview.clone())
     };
     let mut text = format!(
-        "User defaults v{}{}\nAgent network: {}\nBaseline checks: {}\nFull-check timeout: {} ms\nQuick-check timeout: {} ms\nRun mode: {}\nPlanner approval: {}\nDelivery mode: {}\n",
+        "User defaults v{}{}\nAgent network: {}\nBaseline checks: {}\nFull-check timeout: {} ms\nQuick-check timeout: {} ms\nPlanner approval: {}\nDelivery mode: {}\n",
         value.version,
         if saved { " (saved)" } else { "" },
         on_off(value.agent_network),
         on_off(value.check_before_task),
         value.check_timeout_ms,
         app::user_defaults::QUICK_CHECK_TIMEOUT_MS,
-        value.continuation.name(),
         value.planner_approval.name(),
         value.delivery_mode
     );
@@ -674,13 +673,12 @@ pub(super) fn command(
             agent_network,
             check_before_task,
             check_timeout_ms,
-            run_mode,
             planner_approval,
             delivery_mode,
             if_version,
             apply,
         } => {
-            use crate::application::preferences::{Continuation, PlannerApproval};
+            use crate::application::preferences::PlannerApproval;
             let current = service.user_defaults()?;
             if let Some(version) = if_version
                 && *version != current.version
@@ -700,13 +698,6 @@ pub(super) fn command(
             }
             if let Some(timeout) = check_timeout_ms {
                 value.check_timeout_ms = *timeout;
-            }
-            if let Some(mode) = run_mode {
-                value.continuation = if mode == "one" {
-                    Continuation::Single
-                } else {
-                    Continuation::Queue
-                };
             }
             if let Some(approval) = planner_approval {
                 value.planner_approval = if approval == "review-required" {
@@ -780,6 +771,21 @@ pub(super) fn command(
             let (_, target) = target(service, input)?;
             let saved = crate::runner::control::stop(service, target, reason)?;
             saved_receipt(service, "stopped", target.id, saved.stash)
+        }
+        Command::StopAfter {
+            target: input,
+            clear,
+        } => {
+            let (_, target) = target(service, input)?;
+            service.set_stop_after(target, !clear)?;
+            Ok(Reply {
+                data: json!({"id": target.id, "stop_after_completion": !clear}),
+                text: format!(
+                    "#{}: stop after completion {}\n",
+                    target.id,
+                    if *clear { "cleared" } else { "set" }
+                ),
+            })
         }
         Command::Done {
             target: input,

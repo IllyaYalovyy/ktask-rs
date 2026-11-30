@@ -26,9 +26,9 @@
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [+ Raise and resume] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
+[Copy] [r Run] [+ Raise and resume] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models]
+[e Edit] [b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
+[q Quit]
 Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MISSING GIT DIRECTORY READINESS · 105x32 · keyboard
@@ -59,9 +59,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │            │                                                                            │             │
 │            │Wheel / PgUp / PgDn: scroll · Esc: close                                    │             │
 ╰────────────│                                                                            │─────────────╯
-[Copy] [r Run│[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │ [e Edit]
-[b Break down│                                                                            │S Stats]
-[? Help] [q Q│                                                                            │
+[Copy] [r Run│[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │c Models]
+[e Edit] [b B│                                                                            │ats] [? Help]
+[q Quit]     │                                                                            │
 Pause request╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MISSING GIT DIRECTORY PAUSED · 120x42 · mouse
@@ -102,8 +102,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [+ Raise and resume] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [+ Raise and resume] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
+[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -141,12 +141,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [r Run queue] [u Refresh] [Close]                     │                    │
+│                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[Copy] [r Run queue] [+ Raise and resume] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [+ Raise and resume] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
+[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Pause requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

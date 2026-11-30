@@ -22,8 +22,8 @@
 │• executable missing-runtime-tool required  ││                                                    │
 │  for execution: fixture tool: command not… ││Supervisor outcome: executable missing-runtime-tool │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [s Stop] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Recheck] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details] [o Log]
+[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -51,8 +51,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• executable missing-runtime-tool:          ││fixture acceptance procedure requires the named     │
 │  Requested version 1.2.3. The fixture…     ││runtime and version.                                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
+[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Dependencies verified · r Resume continues the task
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -60,7 +60,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs dependency   |   Queue 1 · History 0
- Session: Run one · waiting · Waiting for dependency on task #1; use dependency recheck after setup
+ Session: Queue · waiting · Waiting for dependency on task #1; use dependency recheck after setup
  #1 Resume dependency in Current
  Dependency setup needed · r Recheck after setup · u Readiness · s Stop
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -80,8 +80,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• executable missing-runtime-tool 1.2.3:    ││                                                    │
 │  fixture tool: command not found           ││Supervisor outcome: Prerequisite probe did not      │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [s Stop] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Recheck] [p Pause] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details]
+[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Dependency not verified · u Readiness shows the observed result
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -89,7 +89,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed af…
+ Session: Queue · complete · no queued work
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
@@ -109,7 +109,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Supervisor started · close TUI safely · Pause stops execution

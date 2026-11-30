@@ -2,7 +2,7 @@
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #2 Waiting task
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
@@ -24,8 +24,8 @@
 │                                            ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -33,7 +33,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 1 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
@@ -64,7 +64,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #2 Waiting task
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
@@ -86,8 +86,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[m Run mode] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
+[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -95,7 +95,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Queue · 1 shown / 1 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 · Model ─────────────────────────────────────────╮╭ Details · click for full ────────────────╮
@@ -117,16 +117,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
-[q Quit]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done]
+[x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
+[? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ 3 History · 110x30 · keyboard+mouse
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  History · 1 shown / 1 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 1 · Finished Attempts Time Usage ──────────────────────╮╭ Details · click for full ──────────╮
@@ -157,7 +157,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -167,7 +167,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: direct via /                                                                                      │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -178,6 +177,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │f Profiles: named role models to reuse; select one here or as the new-project default.                      │
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
 │documents or art; override per project.                                                                     │
+│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -188,7 +188,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  About
 
 ╭ About ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -219,7 +219,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 1 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
@@ -250,7 +250,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 1 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
@@ -281,7 +281,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
  0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
  Current #2 · Pe│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
- Queue preferenc│Tab / Shift-Tab: next / previous screen                                     │
+ Queue · last ta│Tab / Shift-Tab: next / previous screen                                     │
  Projects · 2 re│Click tabs, rows, buttons, and fields; wheel scrolls.                       │
  Each project ke│Drag body text to select; click Copy or press F6 for OSC 52.                │
 ╭ Projects · 1 /│Ctrl-Shift-C copies selection when terminal reports modifiers.              │───────────────╮
@@ -291,10 +291,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │               │
 │               │Current: D mark done, x cancel pending, R supersede pending                 │le models      │
 │               │Current: c models/limits, e edit, b break down; v approve, n reject         │               │
-│               │Current: w answer, o report / raw log, u readiness, m run mode              │Pending        │
+│               │Current: w answer, o report / raw log, u readiness, B stop after completion │Pending        │
 │               │Queue: a add, i insert, e edit, m move, b break down, r run current         │ry: 1 finished │
 │               │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │               │
-│               │Queue: c models/limits; v approve; n reject                                 │r returns to   │
+│               │Queue: c models/limits, B stop after completion, v approve, n reject        │r returns to   │
 │               │Queue/History: / search, f filter, Esc clear                                │               │
 │               │History: C copy to queue, V reviews, F failures                             │               │
 │               │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │               │
@@ -312,7 +312,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #2 Waiting task
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -327,15 +327,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                            ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ 0 Projects · 70x22 · keyboard+mouse
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 1 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project · click to open ─╮
@@ -358,7 +358,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #2 Waiting task
  Run blocked · Missing check and role models · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -373,15 +373,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                            ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ 2 Queue · 70x22 · keyboard+mouse
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Queue · 1 shown / 1 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 ─────────────────────────╮╭ Details · click for full ╮
@@ -394,7 +394,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││                          │
 │                                        ││Check: Listed on Projects │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
 [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -404,7 +404,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  History · 1 shown / 1 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
@@ -427,7 +427,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
@@ -437,8 +437,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
-│Run mode: Continue queue                                            │
 │Planner approval: Automatic                                         │
+│Delivery: direct via /                                              │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
@@ -450,7 +450,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  About
 
 ╭ About ─────────────────────────────────────────────────────────────╮
@@ -473,7 +473,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 1 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project · click to open ─╮
@@ -496,7 +496,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Projects · 2 registered · 0 running · 1 need you
  Each project keeps its own queue and background runner
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project · click to open ─╮
@@ -530,8 +530,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Pending)                                                            │
 │Current: D mark done, x cancel pending, R supersede pending         │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
-│Current: w answer, o report / raw log, u readiness, m run mode      │
-│Queue: a add, i insert, e edit, m move, b break down, r run current │
+│Current: w answer, o report / raw log, u readiness, B stop after    │
+│completion                                                          │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │

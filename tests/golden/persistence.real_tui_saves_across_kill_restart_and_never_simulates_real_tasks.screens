@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ─────────────────────────────────────────────────────────────╮
@@ -17,15 +17,15 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats]
+[? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not…
 @@ REAL ADD · 70x22 · keyboard
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Queue · 1 shown / 1 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 1 ─────────────────────────╮╭ Details · click for full ╮
@@ -38,7 +38,7 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││Check: Check              │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
 [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -48,7 +48,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Real durable task
  Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -63,15 +63,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  rev-parse…                ││                                      │
 │• #1 revision 2 saved       ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
 @@ REAL RESTART · 70x22 · keyboard
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  #1 Real durable task
  Run blocked · Missing project check · u Readiness
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -86,7 +86,7 @@ command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
 │  rev-parse…                ││                                      │
 │• #1 revision 2 saved       ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run queue] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
+[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…

@@ -98,7 +98,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             t.send("2")?;
         }
         let queue = t.screen("dependency queue", |s| {
-            s.contains("Queue ·") && s.contains("Dependency fixture 111")
+            s.contains("Queue · 110 shown") && s.contains("Dependency fixture 111")
         })?;
         crate::support::record("DEPENDENCY QUEUE", mouse, &queue);
         if mouse {
@@ -4074,7 +4074,7 @@ fn breakdown_proposal() -> serde_json::Value {
 
 #[test]
 fn breakdown_pty_keyboard_mouse_pending_stopped_approval_cancel() -> Result {
-    use ktask_rs_mk3::application::preferences::{Continuation, PlannerApproval, Preferences};
+    use ktask_rs_mk3::application::preferences::{PlannerApproval, Preferences};
     for mouse in [false, true] {
         for stopped in [false, true] {
             for approval in [PlannerApproval::Automatic, PlannerApproval::ReviewRequired] {
@@ -4105,7 +4105,6 @@ fn breakdown_pty_keyboard_mouse_pending_stopped_approval_cancel() -> Result {
                                 version: 0,
                                 mouse: true,
                                 planner_approval: approval,
-                                continuation: Continuation::Single,
                             },
                         )?;
                     }
@@ -6222,7 +6221,7 @@ fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_s
     for (cols, rows) in [(100, 30), (70, 22)] {
         let mut t = terminal_at(root, cols, rows)?;
         t.screen("running current", |s| s.contains("Current #1 · Running"))?;
-        key(&mut t, "2", "Queue · ")?;
+        key(&mut t, "2", "Queue · 2 shown")?;
         let screen = key(&mut t, "j", "› #2 ")?;
         crate::support::record("RUNNING PENDING QUEUE", false, &screen);
         assert!(screen.contains("Pending"), "{screen}");
@@ -6230,6 +6229,7 @@ fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_s
         for label in [
             "Copy",
             "p Pause",
+            "B Stop after",
             "Esc Clear",
             "S Stats",
             "/ Search",

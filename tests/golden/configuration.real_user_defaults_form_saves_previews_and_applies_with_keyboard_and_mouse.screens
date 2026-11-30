@@ -2,7 +2,7 @@
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Current Task
 
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
@@ -64,7 +64,7 @@
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [m Run mode] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -73,7 +73,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -83,7 +83,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: local via /                                                                             │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -101,6 +100,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -144,34 +144,35 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
 │Project: run-000000                                                                               │
-│Storage: S╭ User defaults for new projects ────────────────────────────────────────────╮hes · R:  │
-│resource l│Saved once for this user and instance. A project registered later starts    │          │
-│Preference│with them and selects the default profile; existing projects, tasks and     │          │
-│          │attempts keep their own settings.                                           │          │
-│Mouse: Ena│Blank model clears a role. A profile or project override takes precedence   │          │
-│Run mode: │over these models. Never inherited: the check command, directories, remote  │          │
-│Planner ap│and base branch.                                                            │          │
-│Delivery: │Choose "Preview applying to this project" to see this project's values      │          │
-│Dependenci│beside these before anything changes.                                       │ a        │
-│prerequisi│planning provider/model                                                     │          │
-│          │▏                                                                           │          │
-│Defaults a│planning effort (optional)                                                  │          │
-│u User def│                                                                            │          │
-│f Profiles│execution provider/model                                                    │          │
+│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│Preference│Saved once for this user and instance. A project registered later starts    │          │
+│          │with them and selects the default profile; existing projects, tasks and     │          │
+│Mouse: Ena│attempts keep their own settings.                                           │          │
+│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
+│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
+│Dependenci│and base branch.                                                            │ a        │
+│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
+│          │beside these before anything changes.                                       │          │
+│Defaults a│planning provider/model                                                     │          │
+│u User def│▏                                                                           │          │
+│f Profiles│planning effort (optional)                                                  │          │
 │w Work cat│                                                                            │ediate    │
-│code, docu│execution effort (optional)                                                 │          │
+│code, docu│execution provider/model                                                    │          │
 │L Review l│                                                                            │n) and the│
-│project's │review provider/model                                                       │          │
+│project's │execution effort (optional)                                                 │          │
 │Checks: li│                                                                            │          │
-│Keyboard r│review effort (optional)                                                    │          │
+│Keyboard r│review provider/model                                                       │          │
 │i Report l│                                                                            │ole in m  │
-│Defaults. │validation provider/model                                                   │          │
+│Defaults. │review effort (optional)                                                    │          │
 │E Export s│                                                                            │.         │
+│          │validation provider/model                                                   │          │
+│          │                                                                            │          │
 │          │validation effort (optional)                                                │          │
 │          │                                                                            │          │
 │          │remediation provider/model                                                  │          │
@@ -188,8 +189,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │< On >   click / Space to change                                            │          │
 │          │Timeout (ms)                                                                │          │
 │          │600000                                                                      │          │
-│          │Run mode                                                                    │          │
-│          │< Continue queue >   click / Space to change                                │          │
 │          │Planner approval                                                            │          │
 │          │< Automatic >   click / Space to change                                     │          │
 │          │Mode                                                                        │          │
@@ -205,6 +204,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -215,34 +215,35 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
 │Project: run-000000                                                                               │
-│Storage: S╭ User defaults for new projects ────────────────────────────────────────────╮hes · R:  │
-│resource l│Saved once for this user and instance. A project registered later starts    │          │
-│Preference│with them and selects the default profile; existing projects, tasks and     │          │
-│          │attempts keep their own settings.                                           │          │
-│Mouse: Ena│Blank model clears a role. A profile or project override takes precedence   │          │
-│Run mode: │over these models. Never inherited: the check command, directories, remote  │          │
-│Planner ap│and base branch.                                                            │          │
-│Delivery: │Choose "Preview applying to this project" to see this project's values      │          │
-│Dependenci│beside these before anything changes.                                       │ a        │
-│prerequisi│planning provider/model                                                     │          │
+│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│Preference│Saved once for this user and instance. A project registered later starts    │          │
+│          │with them and selects the default profile; existing projects, tasks and     │          │
+│Mouse: Ena│attempts keep their own settings.                                           │          │
+│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
+│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
+│Dependenci│and base branch.                                                            │ a        │
+│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
+│          │beside these before anything changes.                                       │          │
+│Defaults a│planning provider/model                                                     │          │
+│u User def│claude/opus                                                                 │          │
+│f Profiles│planning effort (optional)                                                  │          │
+│w Work cat│high                                                                        │ediate    │
+│code, docu│execution provider/model                                                    │          │
+│L Review l│claude/opus                                                                 │n) and the│
+│project's │execution effort (optional)                                                 │          │
+│Checks: li│high                                                                        │          │
+│Keyboard r│review provider/model                                                       │          │
+│i Report l│claude/opus                                                                 │ole in m  │
+│Defaults. │review effort (optional)                                                    │          │
+│E Export s│high                                                                        │.         │
+│          │validation provider/model                                                   │          │
 │          │claude/opus                                                                 │          │
-│Defaults a│planning effort (optional)                                                  │          │
-│u User def│high                                                                        │          │
-│f Profiles│execution provider/model                                                    │          │
-│w Work cat│claude/opus                                                                 │ediate    │
-│code, docu│execution effort (optional)                                                 │          │
-│L Review l│high                                                                        │n) and the│
-│project's │review provider/model                                                       │          │
-│Checks: li│claude/opus                                                                 │          │
-│Keyboard r│review effort (optional)                                                    │          │
-│i Report l│high                                                                        │ole in m  │
-│Defaults. │validation provider/model                                                   │          │
-│E Export s│claude/opus                                                                 │.         │
 │          │validation effort (optional)                                                │          │
 │          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
@@ -259,8 +260,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │< Off >   click / Space to change                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │45000                                                                       │          │
-│          │Run mode                                                                    │          │
-│          │< Run one >   click / Space to change                                       │          │
 │          │Planner approval                                                            │          │
 │          │< Review required >   click / Space to change                               │          │
 │          │Mode                                                                        │          │
@@ -276,6 +275,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -286,7 +286,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -296,7 +296,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: local via /                                                                             │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -305,15 +304,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
 │f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work cat╭ Apply user defaults to this project? ──────────────────────────────────────╮ediate    │
-│code, docu│Defaults saved for new projects. This project keeps its settings unless you │          │
-│L Review l│apply them.                                                                 │n) and the│
-│project's │Applying keeps check commands, remote and base branch, and changes no       │          │
-│Checks: li│existing task or attempt.                                                   │          │
-│Keyboard r│                                                                            │          │
-│i Report l│profile: none (unchanged)                                                   │ole in m  │
-│Defaults. │planning model: claude/opus / high (unchanged)                              │          │
-│E Export s│execution model: claude/opus / high (unchanged)                             │.         │
+│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│code, docu╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
+│L Review l│Defaults saved for new projects. This project keeps its settings unless you │n) and the│
+│project's │apply them.                                                                 │          │
+│Checks: li│Applying keeps check commands, remote and base branch, and changes no       │          │
+│Keyboard r│existing task or attempt.                                                   │          │
+│i Report l│                                                                            │ole in m  │
+│Defaults. │profile: none (unchanged)                                                   │          │
+│E Export s│planning model: claude/opus / high (unchanged)                              │.         │
+│          │execution model: claude/opus / high (unchanged)                             │          │
 │          │review model: claude/opus / high (unchanged)                                │          │
 │          │validation model: claude/opus / high (unchanged)                            │          │
 │          │remediation model: claude/opus / high (unchanged)                           │          │
@@ -321,7 +321,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │agent network: off -> on                                                    │          │
 │          │baseline checks: on -> off                                                  │          │
 │          │check timeout: no checks (unchanged)                                        │          │
-│          │run mode: queue -> single                                                   │          │
 │          │planner approval: automatic -> review_required                              │          │
 │          │delivery mode: local -> direct                                              │          │
 │          │Project settings                                                            │          │
@@ -331,6 +330,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -357,7 +357,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -367,7 +367,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: local via /                                                                             │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -376,15 +375,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
 │f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work cat╭ Apply user defaults to this project? ──────────────────────────────────────╮ediate    │
-│code, docu│Defaults saved for new projects. This project keeps its settings unless you │          │
-│L Review l│apply them.                                                                 │n) and the│
-│project's │Applying keeps check commands, remote and base branch, and changes no       │          │
-│Checks: li│existing task or attempt.                                                   │          │
-│Keyboard r│                                                                            │          │
-│i Report l│profile: none (unchanged)                                                   │ole in m  │
-│Defaults. │planning model: claude/opus / high (unchanged)                              │          │
-│E Export s│execution model: claude/opus / high (unchanged)                             │.         │
+│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│code, docu╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
+│L Review l│Defaults saved for new projects. This project keeps its settings unless you │n) and the│
+│project's │apply them.                                                                 │          │
+│Checks: li│Applying keeps check commands, remote and base branch, and changes no       │          │
+│Keyboard r│existing task or attempt.                                                   │          │
+│i Report l│                                                                            │ole in m  │
+│Defaults. │profile: none (unchanged)                                                   │          │
+│E Export s│planning model: claude/opus / high (unchanged)                              │.         │
+│          │execution model: claude/opus / high (unchanged)                             │          │
 │          │review model: claude/opus / high (unchanged)                                │          │
 │          │validation model: claude/opus / high (unchanged)                            │          │
 │          │remediation model: claude/opus / high (unchanged)                           │          │
@@ -392,7 +392,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │agent network: off -> on                                                    │          │
 │          │baseline checks: on -> off                                                  │          │
 │          │check timeout: no checks (unchanged)                                        │          │
-│          │run mode: queue -> single                                                   │          │
 │          │planner approval: automatic -> review_required                              │          │
 │          │delivery mode: local -> direct                                              │          │
 │          │Project settings                                                            │          │
@@ -402,6 +401,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -428,7 +428,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -438,7 +438,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -456,6 +455,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -495,11 +495,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 User defaults applied to this project
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Run mode: Run one · 100x70 · keyboard+mouse
+@@ Planner approval: Review required · 100x70 · keyboard+mouse
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -509,7 +509,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -527,6 +526,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
 │E Export settings and o Import settings move this project's settings to another computer.         │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -570,34 +570,35 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
 │Project: run-000000                                                                               │
-│Storage: S╭ User defaults for new projects ────────────────────────────────────────────╮hes · R:  │
-│resource l│Saved once for this user and instance. A project registered later starts    │          │
-│Preference│with them and selects the default profile; existing projects, tasks and     │          │
-│          │attempts keep their own settings.                                           │          │
-│Mouse: Ena│Blank model clears a role. A profile or project override takes precedence   │          │
-│Run mode: │over these models. Never inherited: the check command, directories, remote  │          │
-│Planner ap│and base branch.                                                            │          │
-│Delivery: │Choose "Preview applying to this project" to see this project's values      │          │
-│Dependenci│beside these before anything changes.                                       │ a        │
-│prerequisi│planning provider/model                                                     │          │
-│          │claude/opus▏                                                                │          │
-│Defaults a│planning effort (optional)                                                  │          │
-│u User def│high                                                                        │          │
-│f Profiles│execution provider/model                                                    │          │
-│w Work cat│claude/opus                                                                 │ediate    │
-│code, docu│execution effort (optional)                                                 │          │
-│L Review l│high                                                                        │n) and the│
-│project's │review provider/model                                                       │          │
-│Checks: li│claude/opus                                                                 │          │
-│Keyboard r│review effort (optional)                                                    │          │
-│i Report l│high                                                                        │ole in m  │
-│Defaults. │validation provider/model                                                   │          │
-│E Export s│claude/opus                                                                 │.         │
+│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│Preference│Saved once for this user and instance. A project registered later starts    │          │
+│          │with them and selects the default profile; existing projects, tasks and     │          │
+│Mouse: Ena│attempts keep their own settings.                                           │          │
+│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
+│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
+│Dependenci│and base branch.                                                            │ a        │
+│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
+│          │beside these before anything changes.                                       │          │
+│Defaults a│planning provider/model                                                     │          │
+│u User def│claude/opus▏                                                                │          │
+│f Profiles│planning effort (optional)                                                  │          │
+│w Work cat│high                                                                        │ediate    │
+│code, docu│execution provider/model                                                    │          │
+│L Review l│claude/opus                                                                 │n) and the│
+│project's │execution effort (optional)                                                 │          │
+│Checks: li│high                                                                        │          │
+│Keyboard r│review provider/model                                                       │          │
+│i Report l│claude/opus                                                                 │ole in m  │
+│Defaults. │review effort (optional)                                                    │          │
+│E Export s│high                                                                        │.         │
+│          │validation provider/model                                                   │          │
+│          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
 │          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
@@ -614,8 +615,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │< Off >   click / Space to change                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │45000                                                                       │          │
-│          │Run mode                                                                    │          │
-│          │< Run one >   click / Space to change                                       │          │
 │          │Planner approval                                                            │          │
 │          │< Review required >   click / Space to change                               │          │
 │          │Mode                                                                        │          │
@@ -631,6 +630,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -641,7 +641,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -651,7 +651,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -667,8 +666,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Checks: list, add, edit, enable or disable.                                                       │
 │Keyboard remains available with mouse disabled.                                                   │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults. ╭ Project checks ────────────────────────────────────────────────────────────╮          │
-│E Export s│Select a check, then Apply to edit or enable/disable.                       │.         │
+│Defaults.                                                                                         │
+│E Export s╭ Project checks ────────────────────────────────────────────────────────────╮.         │
+│          │Select a check, then Apply to edit or enable/disable.                       │          │
 │          │No checks configured.                                                       │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
@@ -712,7 +712,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -722,7 +722,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -734,12 +733,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's ╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Checks: li│Leave the timeout blank to use the selected class default.                  │          │
-│Keyboard r│Checks cannot change during running, paused or waiting attempts.            │          │
-│i Report l│Name                                                                        │ole in m  │
-│Defaults. │▏                                                                           │          │
-│E Export s│Command                                                                     │.         │
+│project's default selection.                                                                      │
+│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│Keyboard r│Leave the timeout blank to use the selected class default.                  │          │
+│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
+│Defaults. │Name                                                                        │          │
+│E Export s│▏                                                                           │.         │
+│          │Command                                                                     │          │
 │          │                                                                            │          │
 │          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
@@ -783,7 +783,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -793,7 +793,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -805,12 +804,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's ╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Checks: li│Leave the timeout blank to use the selected class default.                  │          │
-│Keyboard r│Checks cannot change during running, paused or waiting attempts.            │          │
-│i Report l│Name                                                                        │ole in m  │
-│Defaults. │▏                                                                           │          │
-│E Export s│Command                                                                     │.         │
+│project's default selection.                                                                      │
+│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│Keyboard r│Leave the timeout blank to use the selected class default.                  │          │
+│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
+│Defaults. │Name                                                                        │          │
+│E Export s│▏                                                                           │.         │
+│          │Command                                                                     │          │
 │          │                                                                            │          │
 │          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
@@ -854,7 +854,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -864,7 +864,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -915,6 +914,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -925,7 +925,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -935,7 +935,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -951,8 +950,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Checks: list, add, edit, enable or disable.                                                       │
 │Keyboard remains available with mouse disabled.                                                   │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults. ╭ Project checks ────────────────────────────────────────────────────────────╮          │
-│E Export s│Select a check, then Apply to edit or enable/disable.                       │.         │
+│Defaults.                                                                                         │
+│E Export s╭ Project checks ────────────────────────────────────────────────────────────╮.         │
+│          │Select a check, then Apply to edit or enable/disable.                       │          │
 │          │check [enabled]: true                                                       │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
@@ -996,7 +996,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1006,7 +1006,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -1018,12 +1017,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's ╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Checks: li│Leave the timeout blank to use the selected class default.                  │          │
-│Keyboard r│Checks cannot change during running, paused or waiting attempts.            │          │
-│i Report l│Name                                                                        │ole in m  │
-│Defaults. │▏                                                                           │          │
-│E Export s│Command                                                                     │.         │
+│project's default selection.                                                                      │
+│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│Keyboard r│Leave the timeout blank to use the selected class default.                  │          │
+│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
+│Defaults. │Name                                                                        │          │
+│E Export s│▏                                                                           │.         │
+│          │Command                                                                     │          │
 │          │                                                                            │          │
 │          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
@@ -1067,7 +1067,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1077,7 +1077,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Run one                                                                                 │
 │Planner approval: Review required                                                                 │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -1089,12 +1088,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's ╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Checks: li│Leave the timeout blank to use the selected class default.                  │          │
-│Keyboard r│Checks cannot change during running, paused or waiting attempts.            │          │
-│i Report l│Name                                                                        │ole in m  │
-│Defaults. │version-bump                                                                │          │
-│E Export s│Command                                                                     │.         │
+│project's default selection.                                                                      │
+│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│Keyboard r│Leave the timeout blank to use the selected class default.                  │          │
+│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
+│Defaults. │Name                                                                        │          │
+│E Export s│version-bump                                                                │.         │
+│          │Command                                                                     │          │
 │          │true                                                                        │          │
 │          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
@@ -1163,7 +1163,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / run-000000   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Run one preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────╮
@@ -1173,10 +1173,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                  │
 │                                                                              │
 │Mouse: Enabled                                                                │
-│Run mode: Run one                                                             │
 │Planner approval: Review required                                             │
 │Delivery: direct via /                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r   │
+│Recheck when a prerequisite is missing. CLI require declares prerequisites    │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]

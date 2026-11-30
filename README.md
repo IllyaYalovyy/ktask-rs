@@ -92,7 +92,7 @@ tree against the worker's recorded changes before continuing delivery.
 The observer checks startup prerequisites directly. For example, when a missing Git identity
 is restored, the queue can start on its next preflight check. Local dependency probes time the
 running command and preserve its exit status and diagnostics through cleanup. An explicit Pause or Stop
-withdraws permission to continue. Run one keeps single-task recovery under the supervisor.
+withdraws permission to continue. Completing a task marked Stop after also withdraws that permission.
 
 Workers do not get to ask for permission. Review and validation run in a read-only sandbox by
 design and are told so; every role is told that permissions, sandbox limits and tooling are never
@@ -183,7 +183,7 @@ pruned content; live work and unresolved failures retain their evidence.
 Configuration → Build cache (`b`) shows the registered folder and lets you enable a
 project-owned maintenance command. Maintenance starts off. See
 [Project build caches](docs/RESOURCE_LIMITS.md#project-build-caches).
-Mouse, run-one/continue-queue, and planner approval preferences persist per project and instance.
+Mouse and planner approval preferences persist per project and instance.
 Break down uses the configured planning model and previews ordinary subtasks before applying them.
 
 Agent execution, shell checks, independent AI review/validation, and bounded remediation are real.
@@ -293,7 +293,7 @@ ktask profile default Anthropic                 # new projects start with it (or
 
 ```sh
 ktask defaults --agent-network on --check-before-task on --check-timeout-ms 3600000 \
-    --run-mode queue --planner-approval automatic --delivery-mode direct  # all options optional
+    --planner-approval automatic --delivery-mode direct  # all options optional
 ktask defaults           # show the saved defaults and what they would change in this project
 ktask defaults --apply   # apply them to an existing project
 ```
@@ -423,7 +423,7 @@ What the settings file carries:
 - **The project:** checks (in order, including disabled ones), role models, the selected
   profile, project categories and lenses, default lenses, delivery, retention and storage
   limits, agent report and fix limits, agent network, baseline checks and
-  preferences (mouse, run mode, planner approval).
+  preferences (mouse and planner approval).
 - **Shared by every project of the instance** (import marks these `shared`): user defaults and
   user models, all profiles, user categories and lenses. Importing
   them on a computer with other projects changes what those inherit; check the preview.
@@ -619,18 +619,22 @@ installed supervisor. Tests and `ktask-dev` use separate databases; execution in
 repository is mutually exclusive across instances. Use private checkouts for concurrent test runs.
 
 Open **Configuration → Defaults** to set models, **Checks** to add an enabled check,
-and **Preferences** to select Continue queue (default) or Run one. Check edits are blocked
+and **Preferences** to set mouse support and planner approval. Check edits are blocked
 during running, paused, or waiting attempts. Cancel and invalid edits leave saved values unchanged;
 stale forms must be reopened. Defaults and checks use relational SQLite rows; preferences use
 a typed, atomically replaced file under the instance config directory.
 
 Defaults apply to new tasks only; see [Configure ktask](#configure-ktask) for existing tasks.
-In Current, **Run** starts a detached supervisor using the saved run mode. Run one stops after
-current succeeds; Continue queue advances after verified success. The Run button names its mode;
-**m Run mode** opens preferences directly from Current. The global strip shows that preference
-and the next task; Current shows the goal, proof required, and the active supervisor phase.
-Answering a question continues that task at once in either mode. In queue mode, approving
-current or marking Human work done also continues the queue. A saved intervention stays saved if starting fails; the footer explains the blocker.
+In Current, **Run** starts a detached supervisor that continues in queue order after verified
+success. Press **B** or click **Stop after** on Current or on a selected Queue task to stop the
+run when that task completes. Use the same control to clear its marker. You can edit the marker
+while work is running. It follows the task when moved and survives pauses, retries, waits and
+restarts. Completion consumes it, including **Mark done**. Cancelling or superseding a task
+discards its marker. New tasks and copies start without a marker. Another Run can continue
+with the next task.
+Answering a question resumes that task. Approving current or marking Human work done
+continues an active queue unless a stop took effect. A saved intervention stays saved if starting
+fails. The footer explains the blocker.
 **Pause** stops/reaps workers before recording paused state; **Run/resume** retains the attempt
 and compatible session. Closing the TUI does not stop the supervisor (the background runner):
 press `p` on any screen, or run `ktask pause`; it returns once the runner has exited. Start it again with `r` or `ktask run`.
@@ -659,9 +663,15 @@ attempts in a row
 do next. An unresolved failure never advances the queue. Human work/approval/questions stop
 automatic work.
 
-CLI: `run` follows the saved run mode (Continue queue by default); `run --queue`
-forces queue execution, `run --one` stops after current, and `--background` detaches. `resume` and
-`retry` are aliases that still target only current. `pause` stops the runner and waits for it;
+Use `ktask stop-after ID` to place a marker and `ktask stop-after ID --clear` to remove it.
+`current`, `show` and `list` expose it as `stop_after_completion` in JSON. `run` continues in
+queue order and `--background` detaches. `resume` and `retry` still start with current.
+For script compatibility, `run --queue` is an alias for `run` and `run --one` keeps its
+invocation-scoped single-task behavior. In-progress sessions retain their original intent.
+Plain Run always requests a queue session. Old saved run preferences and settings exports are
+read without applying their run mode, and `defaults --run-mode` has been removed.
+
+`pause` stops the runner and waits for it;
 `answer ID --text TEXT` saves an answer and the task continues. `stop ID` returns a live task to
 Pending and prints the stash holding its changes; `done ID --reason TEXT` marks any unfinished task
 done. `cancel ID`, `supersede ID --by 3,4` and `copy ID [--before ID]` manage pending and finished

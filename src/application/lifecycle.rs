@@ -32,6 +32,7 @@ pub enum Action {
     Pause,
     Stop,
     MarkDone,
+    SetStopAfter,
     Cancel,
     Supersede,
     CopyToQueue,
@@ -83,13 +84,13 @@ impl State {
     pub fn actions(self) -> &'static [Action] {
         use Action::*;
         match self {
-            Self::NeedsApproval => &[Approve, Reject, Edit, Move, MarkDone],
-            Self::Pending => &[Run, Edit, Move, Cancel, Supersede, MarkDone],
-            Self::Running => &[Pause, Stop, Restart, MarkDone],
-            Self::Paused => &[Resume, Edit, Stop, Restart, MarkDone],
-            Self::NeedsInput => &[Answer, Edit, Stop, Restart, MarkDone],
-            Self::NeedsDependency => &[Recheck, Stop, MarkDone],
-            Self::Failed => &[Retry, Edit, Stop, Restart, MarkDone],
+            Self::NeedsApproval => &[Approve, Reject, Edit, Move, MarkDone, SetStopAfter],
+            Self::Pending => &[Run, Edit, Move, Cancel, Supersede, MarkDone, SetStopAfter],
+            Self::Running => &[Pause, Stop, Restart, MarkDone, SetStopAfter],
+            Self::Paused => &[Resume, Edit, Stop, Restart, MarkDone, SetStopAfter],
+            Self::NeedsInput => &[Answer, Edit, Stop, Restart, MarkDone, SetStopAfter],
+            Self::NeedsDependency => &[Recheck, Stop, MarkDone, SetStopAfter],
+            Self::Failed => &[Retry, Edit, Stop, Restart, MarkDone, SetStopAfter],
             Self::Done | Self::Cancelled | Self::Superseded => &[CopyToQueue],
         }
     }
@@ -141,6 +142,7 @@ impl Action {
             Self::Pause => "Pause",
             Self::Stop => "Stop",
             Self::MarkDone => "Mark done",
+            Self::SetStopAfter => "Set or clear stop after completion",
             Self::Cancel => "Cancel",
             Self::Supersede => "Supersede",
             Self::CopyToQueue => "Copy to queue",
@@ -207,7 +209,7 @@ mod tests {
         assert_eq!(State::of("succeeded_override", None), State::Done);
         assert_eq!(
             State::Running.refusal(Action::Cancel),
-            "Cancel is not available for a running task; it offers Pause, Stop, Restart, Mark done"
+            "Cancel is not available for a running task; it offers Pause, Stop, Restart, Mark done, Set or clear stop after completion"
         );
     }
 }

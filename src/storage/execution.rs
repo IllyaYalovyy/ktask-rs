@@ -18,6 +18,21 @@ fn require(condition: bool, message: &str) -> Result<()> {
     }
 }
 
+fn require_queue_admission(tx: &Transaction<'_>, task: i64) -> Result<()> {
+    let halted: bool = tx.query_row(
+        "SELECT EXISTS (
+             SELECT 1 FROM execution_sessions s JOIN tasks t ON t.project_id=s.project_id
+             WHERE t.id=?1 AND (s.state='paused' OR s.stopped_after_task IS NOT NULL)
+         )",
+        [task],
+        |row| row.get(0),
+    )?;
+    require(
+        !halted,
+        "Queue was paused or stopped before attempt admission",
+    )
+}
+
 fn changed(tx: &Transaction<'_>, task: i64, now: i64, kind: &str, message: &str) -> Result<()> {
     tx.execute(
         "UPDATE tasks SET row_version = row_version + 1, updated_at_ms = ?2 WHERE id = ?1",
@@ -59,7 +74,7 @@ impl Database {
                 "task is stale, not current, not ready, or its attempt budget is exhausted".into(),
             )
         })?;
-        require(!tx.query_row("SELECT EXISTS(SELECT 1 FROM execution_sessions WHERE project_id=?1 AND state='paused')", [project], |r| r.get::<_,bool>(0))?, "Queue was paused before this attempt started")?;
+        require_queue_admission(&tx, command.task_id)?;
         require(
             kind != "human",
             "Human tasks require acknowledgment, not AI execution",
@@ -110,7 +125,7 @@ impl Database {
         let tx = self
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        require(!tx.query_row("SELECT EXISTS(SELECT 1 FROM execution_sessions WHERE project_id=(SELECT project_id FROM tasks WHERE id=?1) AND state='paused')", [command.task_id], |r| r.get::<_,bool>(0))?, "Queue was paused before this attempt resumed")?;
+        require_queue_admission(&tx, command.task_id)?;
         let changed_rows = tx.execute(
             "UPDATE attempts SET state = 'running', wait_reason = NULL, waiting_since_ms = NULL, resume_at_ms = NULL,
                  observer_handoff = 'retained', observer_blocker = NULL

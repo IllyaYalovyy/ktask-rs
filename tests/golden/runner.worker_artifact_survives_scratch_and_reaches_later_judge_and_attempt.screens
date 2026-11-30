@@ -24,7 +24,7 @@
 │• Workflow ·│Find transcript                                                             │             │
 │  Why: The c│▏                                                                           │             │
 ╰────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │─────────────╯
-[Copy] [r Ret│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │n mode]
+[Copy] [r Ret│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │eadiness]
 [Enter Detail│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │
              │[Up] [Down] [Close] [Copy]                                                  │
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
@@ -55,7 +55,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow ·│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 │  Why: The c│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │             │
 ╰────────────│                                                                            │─────────────╯
-[Copy] [r Ret╰────────────────────────────────────────────────────────────────────────────╯n mode]
+[Copy] [r Ret╰────────────────────────────────────────────────────────────────────────────╯eadiness]
 [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -93,12 +93,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Fix · rep│                                                                            │                       │
 │  Why: The check faile│#1 v8 · Failed · ai                                                         │flict: Invalid agent   │
 │• Workflow · Remediate│Archive worker evidence                                                     │ 0                     │
-│• Current task attempt│Actions: Retry, Edit, Stop, Restart, Mark done                              │                       │
-│• command conflict: In│Current Revision 2 · Archive worker evidence                                │wner action is         │
+│• Current task attempt│Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │                       │
+│• command conflict: In│completion                                                                  │wner action is         │
 │  assessment: EOF whil│Find transcript                                                             │                       │
 │• Workflow · Fix · rep│▏                                                                           │                       │
 ╰──────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │───────────────────────╯
-[Copy] [r Retry] [s Sto│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │nter Details] [o Log]
+[Copy] [r Retry] [B Sto│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │[Enter Details] [o Log]
 [a Add] [i Investigate]│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │
                        │[Up] [Down] [Close] [Copy]                                                  │
 Runs happen in a backgr╰────────────────────────────────────────────────────────────────────────────╯
@@ -141,7 +141,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  assessment: EOF while parsing a value at… ││required before delivery can continue                                        │
 │• Workflow · Fix · repair round 0/10        ││                                                                             │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Log]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them

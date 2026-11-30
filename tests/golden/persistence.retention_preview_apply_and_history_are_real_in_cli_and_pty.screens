@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -12,7 +12,6 @@
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -29,6 +28,7 @@
 │Keyboard remains available with mouse disabled.                                                             │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
 │E Export settings and o Import settings move this project's settings to another computer.                   │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -45,7 +45,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -55,23 +55,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: sa│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │               │Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
 │Mouse: Enabled │Allocated: 856064 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 851968 bytes                                │               │
-│Planner approva│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │               │
-│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
-│missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│               │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
-│Defaults apply │                                                                            │               │
-│u User defaults│Retain completed attempts (days)                                            │               │
-│f Profiles: nam│0▏                                                                          │               │
-│w Work categori│Action                                                                      │e code,        │
-│documents or ar│< Save policy >   click / Space to change                                   │               │
-│L Review lenses│Maximum allocated bytes                                                     │d the project's│
-│default selecti│8589934592                                                                  │               │
-│Checks: list, a│Maximum files and directories                                               │               │
-│Keyboard remain│100000                                                                      │               │
-│i Report limits│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │n m Defaults.  │
-│E Export settin│                                                                            │               │
+│Planner approva│reusable SQLite: 0 · protected: 851968 bytes                                │               │
+│Delivery: direc│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │               │
+│Dependencies: m│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │erequisite is  │
+│missing. CLI re│referenced by reused checks · 19 bytes of open work                         │               │
+│               │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│Defaults apply │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
+│u User defaults│                                                                            │               │
+│f Profiles: nam│Retain completed attempts (days)                                            │               │
+│w Work categori│0▏                                                                          │e code,        │
+│documents or ar│Action                                                                      │               │
+│L Review lenses│< Save policy >   click / Space to change                                   │d the project's│
+│default selecti│Maximum allocated bytes                                                     │               │
+│Checks: list, a│8589934592                                                                  │               │
+│Keyboard remain│Maximum files and directories                                               │               │
+│i Report limits│100000                                                                      │n m Defaults.  │
+│E Export settin│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
@@ -88,7 +88,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -98,7 +98,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -115,6 +114,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                             │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
 │E Export settings and o Import settings move this project's settings to another computer.                   │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -131,7 +131,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -141,23 +141,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: sa│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
 │               │Allocated: 864256 bytes in 14 files/directories · eligible files: 4096 ·    │               │
 │Mouse: Enabled │reusable SQLite: 0 · protected: 860160 bytes                                │               │
-│Run mode: Conti│SQLite: 815104 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
-│Planner approva│6                                                                           │               │
-│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
-│missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│               │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
-│Defaults apply │                                                                            │               │
-│u User defaults│Retain completed attempts (days)                                            │               │
-│f Profiles: nam│0▏                                                                          │               │
-│w Work categori│Action                                                                      │e code,        │
-│documents or ar│< Save policy >   click / Space to change                                   │               │
-│L Review lenses│Maximum allocated bytes                                                     │d the project's│
-│default selecti│8589934592                                                                  │               │
-│Checks: list, a│Maximum files and directories                                               │               │
-│Keyboard remain│100000                                                                      │               │
-│i Report limits│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │n m Defaults.  │
-│E Export settin│                                                                            │               │
+│Planner approva│SQLite: 815104 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│Delivery: direc│6                                                                           │               │
+│Dependencies: m│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │erequisite is  │
+│missing. CLI re│referenced by reused checks · 19 bytes of open work                         │               │
+│               │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│Defaults apply │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
+│u User defaults│                                                                            │               │
+│f Profiles: nam│Retain completed attempts (days)                                            │               │
+│w Work categori│0▏                                                                          │e code,        │
+│documents or ar│Action                                                                      │               │
+│L Review lenses│< Save policy >   click / Space to change                                   │d the project's│
+│default selecti│Maximum allocated bytes                                                     │               │
+│Checks: list, a│8589934592                                                                  │               │
+│Keyboard remain│Maximum files and directories                                               │               │
+│i Report limits│100000                                                                      │n m Defaults.  │
+│E Export settin│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
@@ -174,7 +174,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -184,23 +184,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: sa│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
 │               │Allocated: 864256 bytes in 14 files/directories · eligible files: 4096 ·    │               │
 │Mouse: Enabled │reusable SQLite: 0 · protected: 860160 bytes                                │               │
-│Run mode: Conti│SQLite: 815104 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
-│Planner approva│6                                                                           │               │
-│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
-│missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│               │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
-│Defaults apply │                                                                            │               │
-│u User defaults│Retain completed attempts (days)                                            │               │
-│f Profiles: nam│0                                                                           │               │
-│w Work categori│Action                                                                      │e code,        │
-│documents or ar│< Apply preview >   click / Space to change                                 │               │
-│L Review lenses│Maximum allocated bytes                                                     │d the project's│
-│default selecti│8589934592                                                                  │               │
-│Checks: list, a│Maximum files and directories                                               │               │
-│Keyboard remain│100000                                                                      │               │
-│i Report limits│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │n m Defaults.  │
-│E Export settin│                                                                            │               │
+│Planner approva│SQLite: 815104 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│Delivery: direc│6                                                                           │               │
+│Dependencies: m│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │erequisite is  │
+│missing. CLI re│referenced by reused checks · 19 bytes of open work                         │               │
+│               │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│Defaults apply │Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
+│u User defaults│                                                                            │               │
+│f Profiles: nam│Retain completed attempts (days)                                            │               │
+│w Work categori│0                                                                           │e code,        │
+│documents or ar│Action                                                                      │               │
+│L Review lenses│< Apply preview >   click / Space to change                                 │d the project's│
+│default selecti│Maximum allocated bytes                                                     │               │
+│Checks: list, a│8589934592                                                                  │               │
+│Keyboard remain│Maximum files and directories                                               │               │
+│i Report limits│100000                                                                      │n m Defaults.  │
+│E Export settin│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
@@ -217,7 +217,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -227,23 +227,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: direc╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
-│Dependencies: m│Delete 78 bytes of output and transcripts from 1 completed attempt(s)?      │erequisite is  │
-│missing. CLI re│This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
-│               │                                                                            │               │
-│Defaults apply │Task #1 attempt #1: 33 output + 45 artifact bytes                           │               │
-│u User defaults│                                                                            │               │
+│Delivery: direct via origin/master                                                                          │
+│Dependencies: m╭ Delete stored evidence? ───────────────────────────────────────────────────╮erequisite is  │
+│missing. CLI re│Delete 78 bytes of output and transcripts from 1 completed attempt(s)?      │               │
+│               │This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
+│Defaults apply │                                                                            │               │
+│u User defaults│Task #1 attempt #1: 33 output + 45 artifact bytes                           │               │
 │f Profiles: nam│                                                                            │               │
-│w Work categori│Enter / Ctrl-S: delete evidence · Esc: cancel                               │e code,        │
-│documents or ar│                                                                            │               │
-│L Review lenses│[Copy] [Delete evidence] [Cancel] [Up] [Down]                               │d the project's│
-│default selecti│                                                                            │               │
-│Checks: list, a╰────────────────────────────────────────────────────────────────────────────╯               │
-│Keyboard remains available with mouse disabled.                                                             │
+│w Work categori│                                                                            │e code,        │
+│documents or ar│Enter / Ctrl-S: delete evidence · Esc: cancel                               │               │
+│L Review lenses│                                                                            │d the project's│
+│default selecti│[Copy] [Delete evidence] [Cancel] [Up] [Down]                               │               │
+│Checks: list, a│                                                                            │               │
+│Keyboard remain╰────────────────────────────────────────────────────────────────────────────╯               │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
 │E Export settings and o Import settings move this project's settings to another computer.                   │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -260,7 +260,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -270,7 +270,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -293,6 +292,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -303,7 +303,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
- Queue preference · last task · m: run mode in Current
+ Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -313,55 +313,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: sa│Retained: 19 logical bytes · eligible: 0 bytes in 0 attempt(s)              │               │
 │               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
 │Mouse: Enabled │Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 847872 bytes                                │               │
-│Planner approva│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
-│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│Dependencies: m│referenced by reused checks · 19 bytes of open work                         │erequisite is  │
-│missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│               │                                                                            │               │
-│Defaults apply │Retain completed attempts (days)                                            │               │
-│u User defaults│0▏                                                                          │               │
-│f Profiles: nam│Action                                                                      │               │
-│w Work categori│< Save policy >   click / Space to change                                   │e code,        │
-│documents or ar│Maximum allocated bytes                                                     │               │
-│L Review lenses│8589934592                                                                  │d the project's│
-│default selecti│Maximum files and directories                                               │               │
-│Checks: list, a│100000                                                                      │               │
-│Keyboard remain│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│i Report limits│                                                                            │n m Defaults.  │
-│E Export settin│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Cleaned 1 attempt(s), 78 bytes
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ RETENTION KEYBOARD PREVIEW SCREEN · 110x42 · keyboard
- ktask-dev  / project   SQLite · real tasks
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Queue preference · no queued work · m: run mode in Current
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                            │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource   │
-│limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
-│Preferences: sa│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
-│               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Mouse: Enabled │Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 847872 bytes                                │               │
-│Planner approva│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
-│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
-│missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│               │Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
+│Planner approva│reusable SQLite: 0 · protected: 847872 bytes                                │               │
+│Delivery: direc│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│Dependencies: m│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │erequisite is  │
+│missing. CLI re│referenced by reused checks · 19 bytes of open work                         │               │
+│               │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
 │Defaults apply │                                                                            │               │
 │u User defaults│Retain completed attempts (days)                                            │               │
 │f Profiles: nam│0▏                                                                          │               │
@@ -379,6 +335,50 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+Cleaned 1 attempt(s), 78 bytes
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ RETENTION KEYBOARD PREVIEW SCREEN · 110x42 · keyboard
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 2
+ Queue · no queued work
+ Config
+
+╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Project: project                                                                                            │
+│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource   │
+│limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
+│Preferences: sa│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
+│               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
+│Mouse: Enabled │Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│Planner approva│reusable SQLite: 0 · protected: 847872 bytes                                │               │
+│Delivery: direc│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│Dependencies: m│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │erequisite is  │
+│missing. CLI re│referenced by reused checks · 0 bytes of open work                          │               │
+│               │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│Defaults apply │Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
+│u User defaults│                                                                            │               │
+│f Profiles: nam│Retain completed attempts (days)                                            │               │
+│w Work categori│0▏                                                                          │e code,        │
+│documents or ar│Action                                                                      │               │
+│L Review lenses│< Save policy >   click / Space to change                                   │d the project's│
+│default selecti│Maximum allocated bytes                                                     │               │
+│Checks: list, a│8589934592                                                                  │               │
+│Keyboard remain│Maximum files and directories                                               │               │
+│i Report limits│100000                                                                      │n m Defaults.  │
+│E Export settin│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│               │                                                                            │               │
+│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│               │                                                                            │               │
+│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -389,7 +389,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -399,23 +399,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: sa│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
 │Mouse: Enabled │Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 847872 bytes                                │               │
-│Planner approva│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
-│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
-│missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│               │Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
-│Defaults apply │                                                                            │               │
-│u User defaults│Retain completed attempts (days)                                            │               │
-│f Profiles: nam│0                                                                           │               │
-│w Work categori│Action                                                                      │e code,        │
-│documents or ar│< Apply preview >   click / Space to change                                 │               │
-│L Review lenses│Maximum allocated bytes                                                     │d the project's│
-│default selecti│8589934592                                                                  │               │
-│Checks: list, a│Maximum files and directories                                               │               │
-│Keyboard remain│100000                                                                      │               │
-│i Report limits│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │n m Defaults.  │
-│E Export settin│                                                                            │               │
+│Planner approva│reusable SQLite: 0 · protected: 847872 bytes                                │               │
+│Delivery: direc│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│Dependencies: m│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │erequisite is  │
+│missing. CLI re│referenced by reused checks · 0 bytes of open work                          │               │
+│               │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│Defaults apply │Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
+│u User defaults│                                                                            │               │
+│f Profiles: nam│Retain completed attempts (days)                                            │               │
+│w Work categori│0                                                                           │e code,        │
+│documents or ar│Action                                                                      │               │
+│L Review lenses│< Apply preview >   click / Space to change                                 │d the project's│
+│default selecti│Maximum allocated bytes                                                     │               │
+│Checks: list, a│8589934592                                                                  │               │
+│Keyboard remain│Maximum files and directories                                               │               │
+│i Report limits│100000                                                                      │n m Defaults.  │
+│E Export settin│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
@@ -432,7 +432,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -442,23 +442,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
-│Delivery: direc╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
-│Dependencies: m│Delete 19 bytes of output and transcripts from 1 completed attempt(s)?      │erequisite is  │
-│missing. CLI re│This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
-│               │                                                                            │               │
-│Defaults apply │Task #2 attempt #2: 19 output + 0 artifact bytes                            │               │
-│u User defaults│                                                                            │               │
+│Delivery: direct via origin/master                                                                          │
+│Dependencies: m╭ Delete stored evidence? ───────────────────────────────────────────────────╮erequisite is  │
+│missing. CLI re│Delete 19 bytes of output and transcripts from 1 completed attempt(s)?      │               │
+│               │This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
+│Defaults apply │                                                                            │               │
+│u User defaults│Task #2 attempt #2: 19 output + 0 artifact bytes                            │               │
 │f Profiles: nam│                                                                            │               │
-│w Work categori│Enter / Ctrl-S: delete evidence · Esc: cancel                               │e code,        │
-│documents or ar│                                                                            │               │
-│L Review lenses│[Copy] [Delete evidence] [Cancel] [Up] [Down]                               │d the project's│
-│default selecti│                                                                            │               │
-│Checks: list, a╰────────────────────────────────────────────────────────────────────────────╯               │
-│Keyboard remains available with mouse disabled.                                                             │
+│w Work categori│                                                                            │e code,        │
+│documents or ar│Enter / Ctrl-S: delete evidence · Esc: cancel                               │               │
+│L Review lenses│                                                                            │d the project's│
+│default selecti│[Copy] [Delete evidence] [Cancel] [Up] [Down]                               │               │
+│Checks: list, a│                                                                            │               │
+│Keyboard remain╰────────────────────────────────────────────────────────────────────────────╯               │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
 │E Export settings and o Import settings move this project's settings to another computer.                   │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -475,7 +475,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -485,7 +485,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -508,6 +507,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
 [g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
@@ -518,7 +518,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 ╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task│Attempt 1 / 1 · #2 · revision 1 · failed                                    │
- Queue preferenc│Outcome: Keep live evidence                                                 │
+ Queue · no queu│Outcome: Keep live evidence                                                 │
  History · 2 sho│Output page 1 / 1 · chunk 1 / 1 · 0 records · newest first · snapshot #0    │
  Filter: All  | │PRUNED: stored output was removed by retention.                             │
 ╭ History · 1 / │                                                                            │full ──────────╮
@@ -561,7 +561,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -571,23 +571,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: sa│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │               │
 │               │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
 │Mouse: Enabled │Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Run mode: Conti│reusable SQLite: 0 · protected: 847872 bytes                                │               │
-│Planner approva│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
-│Delivery: direc│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│Dependencies: m│referenced by reused checks · 0 bytes of open work                          │erequisite is  │
-│missing. CLI re│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│               │                                                                            │               │
-│Defaults apply │Retain completed attempts (days)                                            │               │
-│u User defaults│5▏                                                                          │               │
-│f Profiles: nam│Action                                                                      │               │
-│w Work categori│< Save policy >   click / Space to change                                   │e code,        │
-│documents or ar│Maximum allocated bytes                                                     │               │
-│L Review lenses│8589934592                                                                  │d the project's│
-│default selecti│Maximum files and directories                                               │               │
-│Checks: list, a│100000                                                                      │               │
-│Keyboard remain│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│i Report limits│                                                                            │n m Defaults.  │
-│E Export settin│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│Planner approva│reusable SQLite: 0 · protected: 847872 bytes                                │               │
+│Delivery: direc│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│Dependencies: m│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │erequisite is  │
+│missing. CLI re│referenced by reused checks · 0 bytes of open work                          │               │
+│               │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│Defaults apply │                                                                            │               │
+│u User defaults│Retain completed attempts (days)                                            │               │
+│f Profiles: nam│5▏                                                                          │               │
+│w Work categori│Action                                                                      │e code,        │
+│documents or ar│< Save policy >   click / Space to change                                   │               │
+│L Review lenses│Maximum allocated bytes                                                     │d the project's│
+│default selecti│8589934592                                                                  │               │
+│Checks: list, a│Maximum files and directories                                               │               │
+│Keyboard remain│100000                                                                      │               │
+│i Report limits│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │n m Defaults.  │
+│E Export settin│                                                                            │               │
+│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
 │                                                                                                            │
@@ -604,7 +604,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
- Queue preference · no queued work · m: run mode in Current
+ Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -614,7 +614,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
 │Mouse: Enabled                                                                                              │
-│Run mode: Continue queue                                                                                    │
 │Planner approval: Automatic                                                                                 │
 │Delivery: direct via origin/master                                                                          │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
@@ -631,6 +630,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                             │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
 │E Export settings and o Import settings move this project's settings to another computer.                   │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

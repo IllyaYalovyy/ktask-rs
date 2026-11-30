@@ -2,7 +2,7 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -24,7 +24,7 @@
 │                                            ││Expected 240 tasks; received 239.                                       │
 │                                            ││Execution stopped after a failing check.                                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Mock workspace · changes last only for this session
@@ -33,7 +33,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 120 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
@@ -55,8 +55,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #16  Pending  Failure recovery · case 16              economy medium││                                              │
 │  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import]
+[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -64,7 +64,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
  Filter: All  |  Search: / to search
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────────────╮╭ Details · click for full ──────────────╮
@@ -95,20 +95,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
 │Simulation step delay: 400 ms                                                                                         │
 │Planner approval: Automatic                                                                                           │
-│Continue queue: Enabled                                                                                               │
 │Same-task retry: Keep useful work                                                                                     │
 │Cleanup: Success (mock)                                                                                               │
 │                                                                                                                      │
 │Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
 │Configure edits these session-only settings.                                                                          │
 │Keyboard remains available with mouse disabled.                                                                       │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -126,7 +126,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  About
 
 ╭ About ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -157,7 +157,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
@@ -172,15 +172,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Execution stopped         ││Execution stopped after a failing     │
 │• Stopped for a decision    ││check.                                │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 @@ MINIMUM 2 Queue · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 120 ───────────────────────╮╭ Details · click for full ╮
@@ -192,18 +192,18 @@ Mock workspace · changes last only for this session
 │  #6   Pending  Instance isolation · ca…││                          │
 │  #7   Pending  Queue pagination · case…││Check: All 240 tasks are  │
 │  #8   Pending  Keyboard navigation · c…││reachable.                │
-│  #9   Pending  Search matching · case 9││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Retry] [a Add] [i Insert] [e Edit] [c Models] [s Stop]
-[T Restart] [D Mark done] [o Import] [E Export] [Enter Details]
-[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [c Models]
+[s Stop] [T Restart] [D Mark done] [o Import] [E Export]
+[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
+[q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MINIMUM 3 History · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
  Filter: All  |  Search: / to search
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────╮
@@ -226,19 +226,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                      │
 │Simulation step delay: 400 ms                                       │
 │Planner approval: Automatic                                         │
-│Continue queue: Enabled                                             │
 │Same-task retry: Keep useful work                                   │
 │Cleanup: Success (mock)                                             │
 │                                                                    │
 │Demo datasets: Large, Guided, Empty, Waits, Approvals.              │
 │Configure edits these session-only settings.                        │
+│Keyboard remains available with mouse disabled.                     │
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [e Configure] [i Report limits] [E Export settings]
 [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
@@ -249,7 +249,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  About
 
 ╭ About ─────────────────────────────────────────────────────────────╮
@@ -272,7 +272,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Curre╭ Keyboard help ─────────────────────────────────────────────────────────────╮
  Current #1 · Failed │0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
- Queue preference · N│Tab / Shift-Tab: next / previous screen                                     │
+ Queue · Next #2: App│Tab / Shift-Tab: next / previous screen                                     │
  About               │Click tabs, rows, buttons, and fields; wheel scrolls.                       │
                      │Drag body text to select; click Copy or press F6 for OSC 52.                │
 ╭ About ─────────────│Ctrl-Shift-C copies selection when terminal reports modifiers.              │────────────────────╮
@@ -282,10 +282,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │A visual workspace f│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
 │                    │Current: D mark done, x cancel pending, R supersede pending                 │                    │
 │MOCK DATA: tasks, mo│Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│are simulated; no ba│Current: w answer, o report / raw log, u readiness, m run mode              │                    │
+│are simulated; no ba│Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │Development and prod│Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
-│Use --paths to inspe│Queue: c models/limits; v approve; n reject                                 │                    │
+│Use --paths to inspe│Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
 │                    │Queue/History: / search, f filter, Esc clear                                │                    │
 │                    │History: C copy to queue, V reviews, F failures                             │                    │
 │                    │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │

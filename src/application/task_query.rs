@@ -25,6 +25,7 @@ pub(crate) struct Summary {
     lifecycle: String,
     status: String,
     pub state: State,
+    stop_after_completion: bool,
     actions: Vec<&'static str>,
     order_key: String,
     title: String,
@@ -64,7 +65,7 @@ const SUMMARY_COLUMNS: &str = "
     origin_task_id, origin_attempt_id, pending_revision,
     coalesce(revision, pending_revision, (SELECT max(revision) FROM task_revisions WHERE task_id = id)),
     coalesce(title, (SELECT title FROM task_revisions WHERE task_id = id ORDER BY revision DESC LIMIT 1)),
-    coalesce(kind, (SELECT kind FROM task_revisions WHERE task_id = id ORDER BY revision DESC LIMIT 1))";
+    coalesce(kind, (SELECT kind FROM task_revisions WHERE task_id = id ORDER BY revision DESC LIMIT 1)), stop_after_completion";
 
 fn summary(row: &Row<'_>) -> rusqlite::Result<Summary> {
     let status: String = row.get(3)?;
@@ -76,6 +77,7 @@ fn summary(row: &Row<'_>) -> rusqlite::Result<Summary> {
         lifecycle: row.get(2)?,
         status,
         state,
+        stop_after_completion: row.get(13)?,
         actions: state
             .actions()
             .iter()
@@ -143,7 +145,7 @@ impl Service {
         let row = tx.query_row(
             &format!("SELECT {SUMMARY_COLUMNS}, latest_attempt_id, resolution_reason FROM {view} WHERE project_id = ?1{filter}"),
             parameters,
-            |row| Ok((summary(row)?, row.get::<_, Option<i64>>(13)?, row.get(14)?)),
+            |row| Ok((summary(row)?, row.get::<_, Option<i64>>(14)?, row.get(15)?)),
         ).optional()?;
         let Some((summary, attempt_id, resolution_reason)) = row else {
             return Ok(None);

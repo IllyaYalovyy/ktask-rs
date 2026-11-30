@@ -17,8 +17,8 @@
 ╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
 │• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ MANDATORY DECISION DETAILS minor-required · 70x22 · keyboard
@@ -63,8 +63,8 @@ Runs happen in a background supervisor; quitting this screen does not…
 ╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
 │• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 @@ MANDATORY DECISION DETAILS validation-critical · 70x22 · mouse

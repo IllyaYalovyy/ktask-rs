@@ -63,6 +63,7 @@ const BY_PROJECT: [&str; 30] = [
     "project_investigation_limits",
     "pending_controls",
     "launch_storage_pauses",
+    "execution_sessions",
     "events",
     "model_calls",
     "attempt_steps",
@@ -76,7 +77,6 @@ const BY_PROJECT: [&str; 30] = [
     "review_lenses",
     "work_categories",
     "project_models",
-    "execution_sessions",
     "project_delivery",
     // Retained, unused tables: rows written by earlier versions still name the project.
     "provision_consents",

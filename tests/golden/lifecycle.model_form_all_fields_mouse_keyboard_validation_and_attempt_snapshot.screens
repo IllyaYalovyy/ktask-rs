@@ -20,7 +20,7 @@
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Configuration applied · session only
+Mock workspace · changes last only for this session
 @@ MODEL LIMITS · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
 ╭ Task models and limits ────────────────────────────────────────────╮
@@ -43,4 +43,4 @@ Configuration applied · session only
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Configuration applied · session only
+Mock workspace · changes last only for this session

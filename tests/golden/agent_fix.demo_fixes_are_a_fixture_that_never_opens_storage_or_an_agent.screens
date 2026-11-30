@@ -64,7 +64,7 @@ Mock workspace · changes last only for this session
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [a Add]
+[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 @@ DEMO RUNNING · 70x22 · keyboard+mouse
@@ -186,7 +186,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -214,7 +214,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││Expected 240 tasks; received 239.                                       │
 │                                            ││Execution stopped after a failing check.                                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Mock workspace · changes last only for this session
@@ -223,7 +223,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -251,7 +251,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││Expected 240 tasks; received 239.                                       │
 │                                            ││Execution stopped after a failing check.                                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Mock workspace · changes last only for this session
@@ -260,7 +260,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
@@ -288,7 +288,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││Expected 240 tasks; received 239.                                       │
 │                                            ││Execution stopped after a failing check.                                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode] [Enter Details]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
 [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Mock workspace · changes last only for this session
@@ -297,7 +297,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · N╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮
+ Queue · Next #2: App╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮
  #1 Recover a failed │Agent fix #4 · Running                                                      │
  Failed · r Retry kee│                                                                            │
 ╭ Status · Enter: det│From: Carry out report #1                                                   │────────────────────╮
@@ -325,7 +325,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │────────────────────╯
-[Copy] [r Retry] [s S│                                                                            │[Enter Details]
+[Copy] [r Retry] [B S│                                                                            │] [Enter Details]
 [a Add] [i Investigat╰────────────────────────────────────────────────────────────────────────────╯
 
 Agent fix #4 started · closing keeps it running
@@ -334,7 +334,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Curre╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮
  Current #1 · Failed │Agent fix #4 · Running                                                      │
- Queue preference · N│                                                                            │
+ Queue · Next #2: App│                                                                            │
  #1 Recover a failed │From: Carry out report #1                                                   │
  Failed · r Retry kee│When verified: leave the runner paused                                      │
 ╭ Status · Enter: det│Requested by human: owner                                                   │────────────────────╮
@@ -362,7 +362,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Retry] [s S│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │[Enter Details]
+[Copy] [r Retry] [B S│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │] [Enter Details]
 [a Add] [i Investigat│                                                                            │
                      ╰────────────────────────────────────────────────────────────────────────────╯
 Agent fix #4 started · closing keeps it running
@@ -371,7 +371,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Curre╭ Agent fix #4 · Done · demo workspace ──────────────────────────────────────╮
  Current #1 · Failed │Agent fix #4 · Done                                                         │
- Queue preference · N│The runner stays paused (ktask run continues).                              │
+ Queue · Next #2: App│The runner stays paused (ktask run continues).                              │
  #1 Recover a failed │                                                                            │
  Failed · r Retry kee│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│The simulated check command was corrected.                                  │────────────────────╮
@@ -399,7 +399,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $5.00) · time limit 30m 00s                       │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Retry] [s S│                                                                            │[Enter Details]
+[Copy] [r Retry] [B S│                                                                            │] [Enter Details]
 [a Add] [i Investigat│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #4 started ╰────────────────────────────────────────────────────────────────────────────╯
@@ -408,7 +408,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Curre╭ Agent fix #3 · Done · demo workspace ──────────────────────────────────────╮
  Current #1 · Failed │Agent fix #3 · Done                                                         │
- Queue preference · N│The runner stays paused (ktask run continues).                              │
+ Queue · Next #2: App│The runner stays paused (ktask run continues).                              │
  #1 Recover a failed │                                                                            │
  Failed · r Retry kee│AGENT SUMMARY                                                               │
 ╭ Status · Enter: det│The simulated check command was corrected.                                  │────────────────────╮
@@ -436,7 +436,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $5.00) · time limit 30m 00s                       │                    │
 ╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Retry] [s S│                                                                            │[Enter Details]
+[Copy] [r Retry] [B S│                                                                            │] [Enter Details]
 [a Add] [i Investigat│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
                      │                                                                            │
 Agent fix #4 started ╰────────────────────────────────────────────────────────────────────────────╯
@@ -445,7 +445,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run mode in Current
+ Queue · Next #2: Approve the queue interaction
  Projects · 0 registered · 0 running · 0 need you
  Each project keeps its own queue and background runner
 ╭ Projects ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮

@@ -2,7 +2,7 @@
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
 ╭ Stop #1 Recover a failed check ────────────────────────────────────╮
 │The worker stops and this attempt ends. Its uncommitted changes are │
@@ -17,15 +17,15 @@
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 @@ MINIMUM DIALOG Mark done #1 Recover a failed check · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
 ╭ Mark done #1 Recover a failed check ───────────────────────────────╮
 │Records the task as done by your decision and moves it to History.  │
@@ -40,8 +40,8 @@ Mock workspace · changes last only for this session
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 @@ MINIMUM DIALOG Edit task · 70x22 · mouse
@@ -64,7 +64,7 @@ Mock workspace · changes last only for this session
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [a Add]
+[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 @@ MINIMUM DIALOG Add task · 70x22 · mouse
@@ -109,8 +109,8 @@ Mock workspace · changes last only for this session
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [m Run mode] [Enter Details] [a Add]
+[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
+[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 @@ MINIMUM DIALOG Keyboard help · 70x22 · mouse
@@ -128,8 +128,8 @@ Mock workspace · changes last only for this session
 │Pending)                                                            │
 │Current: D mark done, x cancel pending, R supersede pending         │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
-│Current: w answer, o report / raw log, u readiness, m run mode      │
-│Queue: a add, i insert, e edit, m move, b break down, r run current │
+│Current: w answer, o report / raw log, u readiness, B stop after    │
+│completion                                                          │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -163,7 +163,7 @@ Mock workspace · changes last only for this session
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
 ╭ Cancel #2 Approve the queue interaction ───────────────────────────╮
 │The task moves to History as cancelled. Copy to queue brings it     │
@@ -177,16 +177,16 @@ Mock workspace · changes last only for this session
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MINIMUM DIALOG Supersede #2 Approve the queue interaction · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
 ╭ Supersede #2 Approve the queue interaction ────────────────────────╮
 │Name the tasks that replace this one. It moves to History as        │
@@ -200,16 +200,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MINIMUM DIALOG Mark done #2 Approve the queue interaction · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
 ╭ Mark done #2 Approve the queue interaction ────────────────────────╮
 │Records the task as done by your decision and moves it to History.  │
@@ -223,16 +223,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MINIMUM DIALOG Break down task · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
 ╭ Break down task · capable model (mock) ────────────────────────────╮
 │Replace #2 in place with the edited subtasks below.                 │
@@ -246,16 +246,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MINIMUM DIALOG Move pending task · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
 ╭ Move pending task ─────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
@@ -269,9 +269,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]               │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MINIMUM DIALOG Insert task · 70x22 · mouse
@@ -301,7 +301,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
 ╭ Import · in-memory demo files ─────────────────────────────────────╮
 │Available: /demo/import.tsv (valid), /demo/invalid.tsv              │
@@ -315,16 +315,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MINIMUM DIALOG Export · in-memory · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
 ╭ Export · in-memory demo files ─────────────────────────────────────╮
 │Writes to the session's virtual file shelf, NOT disk.               │
@@ -338,16 +338,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MINIMUM DIALOG Copy to queue · 70x22 · mouse
  ktask-dev  / demo workspace   MOCK DATA · session only
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue preference · Next #2: Approve the queue interaction · m: run m…
+ Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
 ╭ Copy to queue #121 Queue pagination · case 121 ────────────────────╮
 │Adds a new pending task with the same definition. The original      │
@@ -385,7 +385,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │< Keep useful work >   click / Space to change                      │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

@@ -30,7 +30,7 @@
 │                    │[c Checks] [m Models] [r Answer] [u Refresh] [Close]                        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Answer] [s ╰────────────────────────────────────────────────────────────────────────────╯ [Enter Details]
+[Copy] [r Answer] [B ╰────────────────────────────────────────────────────────────────────────────╯s] [Enter Details]
 [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them

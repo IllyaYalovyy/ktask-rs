@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
- Queue preference · Next #112: Dependency fixture 112 · m: run mode in Current
+ Queue · Next #112: Dependency fixture 112
  #111 Dependency fixture 111
  Dependency setup needed · r Recheck after setup · u Readiness · s Stop
 ╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
@@ -22,7 +22,7 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [s Stop] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [a Add]
+[Copy] [r Recheck] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details] [a Add]
 [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -31,7 +31,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects╭ Execution readiness ───────────────────────────────────────────────────────╮
  Current #1│Run blocked · 10 blocker(s)                                                 │
- Queue pref│                                                                            │
+ Queue · Ne│                                                                            │
  #111 Depen│BLOCK · executable                                                          │
  Dependency│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fixt│
 ╭ Status · │ure-rg 14.1.1 · baseline: MISSING: No such file or directory (os error 2) · │──────────╮
@@ -51,7 +51,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │configured for this project → git config user.name 'Your Name' && git       │          │
 │          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 ╰──────────│                                                                            │──────────╯
-[Copy] [r R│[c Checks] [r Recheck] [u Refresh] [Close]                                  │dd]
+[Copy] [r R│[c Checks] [r Recheck] [u Refresh] [Close]                                  │ Add]
 [i Investig│                                                                            │
            │                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
- Queue preference · Next #112: Dependency fixture 112 · m: run mode in Current
+ Queue · Next #112: Dependency fixture 112
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
@@ -70,7 +70,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
 │Mouse: Enabled                                                                                    │
-│Run mode: Continue queue                                                                          │
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
@@ -78,6 +77,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [r Recheck current] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits] [b Build cache]
@@ -89,7 +89,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
- Queue preference · Next #112: Dependency fixture 112 · m: run mode in Current
+ Queue · Next #112: Dependency fixture 112
  Queue · 110 shown / 110 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 1 / 110 · Model ─────────────────────────────────╮╭ Details · click for full ────────────╮
@@ -109,8 +109,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #124 Pending          Dependency fixture 1… unconfigured││Remediation: unconfigured / none      │
 │  #125 Pending          Dependency fixture 1… unconfigured││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Recheck] [a Add] [i Insert] [s Stop] [D Mark done] [o Import] [E Export] [Enter Details]
-[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+[Copy] [r Recheck] [B Stop after] [a Add] [i Insert] [s Stop] [D Mark done] [o Import] [E Export]
+[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
 
 Dependency not verified · u Readiness shows the observed result
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -118,7 +118,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
- Queue preference · Next #112: Dependency fixture 112 · m: run mode in Current
+ Queue · Next #112: Dependency fixture 112
  History · 110 shown / 110 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 110 · Finished Attempts Time Usage ─────────────╮╭ Details · click for full ───────╮

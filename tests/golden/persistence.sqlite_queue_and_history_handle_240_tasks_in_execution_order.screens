@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #121 · Pending   |   Queue 120 · History 120
- Queue preference · Next #122: Durable task 122 · m: run mode in Curr…
+ Queue · Next #122: Durable task 122
  Queue · 120 shown / 120 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 120 / 120 ─────────────────────╮╭ Details · click for full ╮
@@ -15,7 +15,7 @@
 │  #239 Pending  Durable task 239        ││                          │
 │› #240 Pending  Durable task 240        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run queue] [a Add] [i Insert] [e Edit] [m Move]
+[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
 [b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
 [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
 [Esc Clear] [S Stats] [? Help] [q Quit]
@@ -25,7 +25,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #121 · Pending   |   Queue 120 · History 120
- Queue preference · Next #122: Durable task 122 · m: run mode in Curr…
+ Queue · Next #122: Durable task 122
  History · 120 shown / 120 total · closed tasks
  Filter: All  |  Search: / to search
 ╭ History · 1 / 120 · Finished Attempts Time Usage ──────────────────╮

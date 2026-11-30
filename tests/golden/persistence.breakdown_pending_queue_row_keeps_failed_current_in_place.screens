@@ -2,7 +2,7 @@
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 2 · History 0
- Queue preference · Next #2: Pending after failure · m: run mode in C…
+ Queue · Next #2: Pending after failure
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
@@ -15,10 +15,10 @@
 │                                        ││                          │
 │                                        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Retry] [a Add] [i Insert] [e Edit] [m Move] [b Break down]
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ BREAKDOWN QUEUE PROPOSAL · 70x22 · keyboard+mouse
@@ -41,14 +41,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[? Help] [q Quit]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ BREAKDOWN QUEUE APPLIED · 70x22 · keyboard+mouse
  ktask-dev  / project   SQLite · real tasks
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 3 · History 1
- Queue preference · Next #3: Plan the implementation · m: run mode in…
+ Queue · Next #3: Plan the implementation
  Queue · 3 shown / 3 total · execution order
  Filter: All  |  Search: / to search
 ╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
@@ -61,9 +61,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││Check: First part works   │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Retry] [a Add] [i Insert] [e Edit] [m Move] [b Break down]
-[c Models] [D Mark done] [x Cancel] [R Supersede] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
+[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
+[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
+[Esc Clear] [S Stats] [? Help] [q Quit]
 Saved to SQLite
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
