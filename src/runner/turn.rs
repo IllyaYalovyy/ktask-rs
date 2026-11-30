@@ -57,24 +57,6 @@ pub(crate) fn provider_invocation(
     })
 }
 
-fn protect_installations(
-    invocation: &mut Invocation,
-    access: Access,
-    policy: &sandbox::WorkspaceWrite<'_>,
-    installations: &[PathBuf],
-) -> Result<()> {
-    if access == Access::Write {
-        if !installations.is_empty() {
-            invocation.sandbox = Some(policy.provider_mount()?);
-        }
-    } else if let Some(mount) = invocation.sandbox.as_mut() {
-        for path in installations {
-            mount.protect(path)?;
-        }
-    }
-    Ok(())
-}
-
 /// The model configured for `role`, one of [`ROLES`].
 pub(super) fn role_model<'r>(run: &'r Run, role: &str) -> Option<&'r ModelConfig> {
     ROLES
@@ -189,9 +171,6 @@ fn ai_turn(
     let Ask {
         role, nudge, lens, ..
     } = ask;
-    if let Some(wait) = ctx.environment_wait(service, run, "before the provider turn")? {
-        return Ok(wait);
-    }
     let configured = agent::model_role(role);
     let model = role_model(run, configured).expect("preflight models");
     let turn = Turn {
@@ -199,11 +178,7 @@ fn ai_turn(
         model,
         provider: Provider::of(model)?,
     };
-    let scope = format!(
-        "{}|environment:{}",
-        turn.provider.auth_scope()?,
-        ctx.tools.fingerprint
-    );
+    let scope = turn.provider.auth_scope()?;
     // A lens review starts its own session; its nudge continues that same session.
     let step = match lens.filter(|_| nudge.is_none()) {
         Some(_) => service.start_independent_step(run, configured, model, &scope)?,
@@ -292,9 +267,7 @@ fn answered_turn(
         golden_screens,
     )?;
     let packet_context = format!(
-        "{packet_context}\nResolved project tools: {}. Environment fingerprint: {}.\nRead/search evidence: '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]. Use next_offset until eof. This command works in the read-only sandbox.\n",
-        ctx.tools.description,
-        ctx.tools.fingerprint,
+        "{packet_context}\nRead/search evidence: '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]. Use next_offset until eof. This command works in the read-only sandbox.\n",
         ctx.paths.executable.display()
     );
     let prompt = match (nudge, lens) {
@@ -403,16 +376,10 @@ impl Turn<'_> {
     ) -> Result<Invocation> {
         let access = Access::for_role(self.role);
         let network = access == Access::Write && service.agent_network()?;
-        let policy = sandbox::WorkspaceWrite::new(
-            &ctx.workspace.root,
-            &ctx.tools.writable_roots,
-            &ctx.tools.installations,
-            network,
-        );
         if access == Access::Write {
             self.provider.writable_network(network)?;
         }
-        let mut launch = self.provider.launch(
+        let launch = self.provider.launch(
             self.model,
             step.provider_session.as_deref(),
             access,
@@ -420,26 +387,6 @@ impl Turn<'_> {
             &agent::schema(),
             prompt,
         );
-        if access == Access::Write
-            && self.provider == Provider::Codex
-            && !policy.codex_roots().is_empty()
-        {
-            let position = launch
-                .args
-                .iter()
-                .position(|arg| arg == "resume")
-                .unwrap_or(launch.args.len() - 1);
-            launch.args.splice(
-                position..position,
-                [
-                    "-c".into(),
-                    format!(
-                        "sandbox_workspace_write.writable_roots={}",
-                        serde_json::to_string(policy.codex_roots()).expect("root JSON")
-                    ),
-                ],
-            );
-        }
         let mut invocation = provider_invocation(
             self.provider,
             launch,
@@ -449,35 +396,12 @@ impl Turn<'_> {
             ctx.scratch_root(),
             ctx.workspace.worker_lock.clone(),
         )?;
-        if access == Access::Write {
-            invocation.env.extend(ctx.tools.env.clone());
-            if let Some((_, wrappers)) = ctx
-                .tools
-                .env
-                .iter()
-                .find(|(key, _)| key == "KTASK_ANDROID_WRAPPER_DIR")
-                && let Some((_, path)) = invocation.env.iter_mut().find(|(key, _)| key == "PATH")
-            {
-                *path = format!("{wrappers}:{path}");
-            }
-        }
-        protect_installations(&mut invocation, access, &policy, &ctx.tools.installations)?;
         invocation.callback = (access == Access::Write).then(|| callback::Capability {
             project: ctx.workspace.root.clone(),
             state: ctx.paths.state.clone(),
             task: run.task,
             attempt: run.attempt,
             token: run.token.clone(),
-            environment_fingerprint: ctx.tools.fingerprint.clone(),
-            environment_path: ctx
-                .tools
-                .env
-                .iter()
-                .find(|(key, _)| key == "PATH")
-                .map_or_else(
-                    || std::env::var("PATH").unwrap_or_default(),
-                    |(_, value)| value.clone(),
-                ),
             fix: None,
         });
         Ok(invocation)
@@ -628,76 +552,5 @@ fn exit_failure(run: &Run, stream: &provider::Stream, role: &str, code: i32) -> 
                 }
             },
         ),
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::{fs, net::TcpListener};
-
-    #[test]
-    fn android_provider_launch_keeps_api_transport_and_denies_agent_host_transport() -> Result<()> {
-        let root = tempfile::tempdir_in(std::env::temp_dir())?;
-        let sdk = root.path().join("sdk");
-        let scratch = root.path().join("scratch");
-        fs::create_dir_all(sdk.join("platform-tools"))?;
-        fs::create_dir_all(&scratch)?;
-        fs::write(sdk.join("platform-tools/adb"), b"fixture")?;
-        let sentinel = TcpListener::bind("127.0.0.1:0")?;
-        sentinel.set_nonblocking(true)?;
-        let port = sentinel.local_addr()?.port();
-        let paths = Paths {
-            config: root.path().join("config"),
-            state: root.path().join("state"),
-            cache: root.path().join("cache"),
-            data: root.path().join("data"),
-            runtime: root.path().join("runtime"),
-            executable: std::env::current_exe()?,
-        };
-        let mut invocation = provider_invocation(
-            Provider::Codex,
-            provider::Launch {
-                args: vec![],
-                env: vec![],
-                schema_file: None,
-                prompt: String::new(),
-            },
-            Access::Write,
-            root.path(),
-            &paths,
-            scratch.clone(),
-            root.path().join("worker.lock"),
-        )?;
-        let installations = vec![sdk];
-        let policy = sandbox::WorkspaceWrite::new(root.path(), &[], &installations, false);
-        protect_installations(&mut invocation, Access::Write, &policy, &installations)?;
-        invocation.executable = "/bin/bash".into();
-        invocation.args = vec!["-c".into(), format!("echo api >/dev/tcp/127.0.0.1/{port}")];
-        let provider = invocation.sandbox.expect("provider sandbox");
-        assert!(
-            provider
-                .command(&invocation.executable, &scratch)
-                .args(&invocation.args)
-                .status()?
-                .success()
-        );
-        assert!(
-            sentinel.accept().is_ok(),
-            "provider could not reach API sentinel"
-        );
-        let child = policy.probe_mount()?;
-        assert!(
-            !child
-                .command(&invocation.executable, &scratch)
-                .args(&invocation.args)
-                .status()?
-                .success()
-        );
-        assert!(
-            sentinel.accept().is_err(),
-            "agent child reached unrelated host sentinel"
-        );
-        Ok(())
     }
 }

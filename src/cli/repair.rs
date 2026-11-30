@@ -4,7 +4,7 @@
 use super::{
     args::{
         AgentAction, Approval, CategoryAction, CategoryScope, Cli, Command, LensAction,
-        ProfileAction, Target, ToolAction,
+        ProfileAction, Target,
     },
     execute,
     output::Reply,
@@ -142,16 +142,6 @@ fn scope(command: &Command) -> Scope {
             } => Change,
             _ => Refused(INSTANCE_WIDE),
         },
-        Command::Tool { action } => match action {
-            ToolAction::List | ToolAction::ProvisionStatus => Read,
-            ToolAction::Register { .. } | ToolAction::Bind { .. } | ToolAction::Unbind { .. } => {
-                Change
-            }
-            ToolAction::ProvisionConsent { .. } | ToolAction::ProvisionMode { .. } => {
-                Refused("only a human consents to licenses and provisioning")
-            }
-            _ => Refused("managed provisioning and shared tool generations stay with the owner"),
-        },
         Command::Agent { action } => match action {
             AgentAction::List | AgentAction::Show { .. } => Read,
             _ => Refused("a fix does not start, stop or reconfigure agent runs"),
@@ -279,12 +269,6 @@ fn settings(service: &Service, paths: &Paths) -> Result<BTreeMap<String, String>
             format!("{} (ceiling {})", setting.value, setting.ceiling),
         );
     }
-    for tool in service.tools()?.into_iter().filter(|tool| tool.bound) {
-        found.insert(
-            format!("tool {}", tool.name),
-            format!("{} at {}", tool.version, tool.path.display()),
-        );
-    }
     Ok(found)
 }
 
@@ -348,7 +332,6 @@ pub(crate) fn run(
     };
     if !change {
         let reply = match &command {
-            Command::Tool { action } => execute::tool(service, paths, action),
             Command::Agent { action } => {
                 super::agent::run(service, paths, crate::application::Actor::default(), action)
             }
@@ -430,20 +413,14 @@ fn apply(
     match result {
         Ok(Some(answer)) => answer,
         Err(error) => failed(error),
-        Ok(None) => {
-            let reply = match command {
-                Command::Tool { action } => execute::tool(service, paths, action),
-                command => execute::command(service, &paths.config, &paths.cache, paths, command),
-            };
-            match reply {
-                Ok(reply) => applied(if json {
-                    reply.data.to_string()
-                } else {
-                    reply.text
-                }),
-                Err(failure) => Answer::Failed(failure.message),
-            }
-        }
+        Ok(None) => match execute::command(service, &paths.config, &paths.cache, paths, command) {
+            Ok(reply) => applied(if json {
+                reply.data.to_string()
+            } else {
+                reply.text
+            }),
+            Err(failure) => Answer::Failed(failure.message),
+        },
     }
 }
 
@@ -615,7 +592,6 @@ mod tests {
             &["storage", "--apply"],
             &["profile", "delete", "x"],
             &["category", "delete", "x"],
-            &["tool", "provision-consent", "x", "1"],
             &["agent", "fix", "again"],
             &["agent", "stop", "1"],
             &["limits", "output_rows", "--value", "9", "--instance"],

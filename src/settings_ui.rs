@@ -16,7 +16,7 @@ fn export_form(destination: &str) -> Dialog {
     Dialog::new(
         DialogKind::SettingsExport,
         "Export settings · disk",
-        "Writes every setting of this project, and the shared settings it uses, to one file. Tasks have their own Export in Queue. Paths inside the project are written relative to it; tools, registrations and credentials stay here.\nKeep the file outside the project: an untracked file stops the next run.",
+        "Writes every setting of this project, and the shared settings it uses, to one file. Tasks have their own Export in Queue. Paths inside the project are written relative to it; credentials stay here.\nKeep the file outside the project: an untracked file stops the next run.",
         vec![Field::text(forms::DESTINATION, destination)],
     )
 }

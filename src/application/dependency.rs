@@ -6,7 +6,6 @@ use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, 
 use serde::{Deserialize, Serialize};
 use std::{
     fs,
-    io::Read,
     os::unix::fs::{FileTypeExt, OpenOptionsExt, PermissionsExt},
     path::{Path, PathBuf},
     process::{Command, ExitCode},
@@ -76,11 +75,8 @@ enum ProbePurpose {
 impl Requirement {
     fn validate(&self) -> Result<()> {
         require(
-            matches!(
-                self.kind.as_str(),
-                "executable" | "sdk_component" | "capability"
-            ),
-            "Requirement kind must be executable, sdk_component or capability",
+            matches!(self.kind.as_str(), "executable" | "capability"),
+            "Requirement kind must be executable or capability",
         )?;
         require(
             matches!(self.scope.as_str(), "task" | "project" | "host"),
@@ -115,14 +111,6 @@ impl Requirement {
                 "Executable must be a name on PATH or an absolute path",
             )?;
         }
-        if self.kind == "sdk_component" {
-            require(
-                self.item.split(';').all(|part| {
-                    !part.is_empty() && part != "." && part != ".." && !part.contains('/')
-                }),
-                "SDK component must use sdkmanager semicolon segments",
-            )?;
-        }
         if self.kind == "capability" {
             require(
                 Path::new(&self.item).is_absolute(),
@@ -130,7 +118,7 @@ impl Requirement {
             )?;
             require(
                 self.version.is_none(),
-                "Capability paths do not have a version; declare a versioned executable or SDK component separately",
+                "Capability paths do not have a version; declare a versioned executable separately",
             )?;
         }
         Ok(())
@@ -138,18 +126,6 @@ impl Requirement {
 }
 
 impl Service {
-    /// Record a live environment loss before the runner settles into dependency wait.
-    /// The guardian has already reaped any subprocess before that settlement.
-    pub fn request_tool_environment_wait(&mut self, run: &Run, reason: &str) -> Result<()> {
-        let tx = self
-            .db
-            .connection_mut()
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        require(tx.query_row("SELECT EXISTS(SELECT 1 FROM attempts WHERE id=?1 AND task_id=?2 AND project_id=?3 AND execution_token=?4 AND state='running')",params![run.attempt,run.task,self.project_id,run.token],|r|r.get::<_,bool>(0))?,"Tool environment wait lost its attempt")?;
-        tx.execute("INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,created_at_ms) VALUES (?1,?2,?3,'registered_tool','environment','project','execution',?4,'system','ktask','waiting',?4,?5) ON CONFLICT DO UPDATE SET attempt_id=excluded.attempt_id,reproduction=excluded.reproduction,state='waiting',observed=excluded.observed,checked_at_ms=NULL",params![self.project_id,run.task,run.attempt,reason,now_ms()])?;
-        tx.commit()?;
-        Ok(())
-    }
     pub fn dependencies(&self, task: i64) -> Result<Vec<Dependency>> {
         task_dependencies(self.db.connection(), self.project_id, task)
     }
@@ -176,8 +152,6 @@ impl Service {
         attempt: i64,
         token: &str,
         req: &Requirement,
-        environment: &str,
-        effective_path: &str,
     ) -> Result<i64> {
         req.validate()?;
         require(
@@ -202,44 +176,12 @@ impl Service {
             || lower.contains("operation not permitted")
             || lower.contains("read-only file system")
             || lower.contains("command not found");
-        let bound = if denied { self.tools()? } else { Vec::new() };
-        let host_present = if req.kind == "executable" {
-            executable_on_path_in(
-                &req.item,
-                &self.project_root()?,
-                std::ffi::OsStr::new(effective_path),
-            )
-            .is_ok()
-        } else if req.kind == "sdk_component" {
-            std::env::var_os("ANDROID_SDK_ROOT")
-                .or_else(|| std::env::var_os("ANDROID_HOME"))
-                .is_some_and(|root| {
-                    PathBuf::from(root)
-                        .join(req.item.replace(';', "/"))
-                        .exists()
-                })
-                || bound.iter().any(|tool| {
-                    tool.bound
-                        && tool.ready
-                        && tool.name == "android-sdk"
-                        && tool.components.contains(&req.item)
-                })
-        } else {
-            false
-        };
-        let observed = (denied && host_present).then(|| {
-            format!(
-                "PROVIDER_DENIED|{environment}|Host tool is present and the worker reported it inaccessible"
-            )
-        });
-        self.insert_requirement(
-            task,
-            Some(attempt),
-            Some(token),
-            None,
-            req,
-            observed.as_deref(),
-        )
+        let host_present = req.kind == "executable"
+            && executable_on_path(&req.item, &self.project_root()?).is_ok();
+        let observed = (denied && host_present).then_some(
+            "PROVIDER_DENIED|Host tool is present and the worker reported it inaccessible",
+        );
+        self.insert_requirement(task, Some(attempt), Some(token), None, req, observed)
     }
 
     fn insert_requirement(
@@ -348,7 +290,6 @@ impl Service {
         &self,
         dependency: &Dependency,
         paths: &Paths,
-        tools: &super::tools::ResolvedTools,
     ) -> Result<String> {
         let scratch = crate::scratch::Scratch::new(&paths.cache.join("workers"))?;
         let result = probe(
@@ -356,21 +297,14 @@ impl Service {
             scratch.path(),
             &self.project_root()?,
             &paths.executable,
-            &tools.env,
-            Some(ProbePolicy::Restricted {
-                writable_roots: &tools.writable_roots,
-                installations: &tools.installations,
-                network: self.agent_network()?,
-            }),
+            Some(self.agent_network()?),
         );
-        Ok(preserve_provider_denial(
-            result,
-            dependency.observed.as_deref(),
-            Some(&tools.fingerprint),
+        Ok(
+            preserve_provider_denial(result, dependency.observed.as_deref())
+                .chars()
+                .take(1024)
+                .collect(),
         )
-        .chars()
-        .take(1024)
-        .collect())
     }
 
     /// Record the independent decision while the same supervisor still owns the attempt.
@@ -471,25 +405,12 @@ impl Service {
 
     /// Every launch checks declared prerequisites in its own environment. A recorded
     /// dependency wait still needs an explicit Recheck before another launch is allowed.
-    pub fn admit_dependencies_for_run(
-        &mut self,
-        target: VersionedTask,
-        scratch_root: &Path,
-        supervisor: &Path,
-        paths: &Paths,
-    ) -> Result<bool> {
-        Ok(self
-            .authorize_dependencies_for_run(target, scratch_root, supervisor, paths)?
-            .is_some())
-    }
-
     /// Return the exact version whose prerequisites passed admission.
     pub(crate) fn authorize_dependencies_for_run(
         &mut self,
         target: VersionedTask,
         scratch_root: &Path,
         supervisor: &Path,
-        paths: &Paths,
     ) -> Result<Option<VersionedTask>> {
         let current = self
             .current_task()?
@@ -517,36 +438,10 @@ impl Service {
             ),
             "Prerequisite admission needs a runnable current task",
         )?;
-        self.ensure_requirement_bindings(target.id, scratch_root, supervisor, paths)?;
-        if let Some((name, id)) = self.unready_bound_tool()? {
-            self.wait_for_registered_tool(target,&name,&format!("Bound tool {name} generation #{id} is missing or changed; refresh or rebind it, then Recheck"))?;
-            return Ok(None);
-        }
-        if self
-            .tools()?
-            .iter()
-            .any(|tool| tool.name == "android-sdk" && tool.bound)
-        {
-            let readiness = self.resolve_tools(paths).map(|_| ());
-            if let Err(error) = readiness {
-                self.wait_for_registered_tool(
-                    target,
-                    "android-sdk",
-                    &format!("Android runtime unavailable: {error}; repair setup, then Recheck"),
-                )?;
-                return Ok(None);
-            }
-        }
         if dependencies.is_empty() {
             return Ok(Some(target));
         }
-        self.probe_dependencies(
-            target,
-            scratch_root,
-            supervisor,
-            paths,
-            ProbePurpose::Admission,
-        )
+        self.probe_dependencies(target, scratch_root, supervisor, ProbePurpose::Admission)
     }
 
     /// Called only after the guardian has stopped and reaped the worker. This freezes the
@@ -574,10 +469,9 @@ impl Service {
         target: VersionedTask,
         scratch_root: &Path,
         supervisor: &Path,
-        paths: &Paths,
     ) -> Result<bool> {
         Ok(self
-            .recheck_dependency_version(target, scratch_root, supervisor, paths)?
+            .recheck_dependency_version(target, scratch_root, supervisor)?
             .is_some())
     }
 
@@ -586,7 +480,6 @@ impl Service {
         target: VersionedTask,
         scratch_root: &Path,
         supervisor: &Path,
-        paths: &Paths,
     ) -> Result<Option<VersionedTask>> {
         let current = self
             .current_task()?
@@ -608,12 +501,10 @@ impl Service {
             !self.dependencies(target.id)?.is_empty(),
             "No requirements to recheck",
         )?;
-        self.ensure_requirement_bindings(target.id, scratch_root, supervisor, paths)?;
         self.probe_dependencies(
             target,
             scratch_root,
             supervisor,
-            paths,
             ProbePurpose::ExplicitRecheck,
         )
     }
@@ -623,63 +514,30 @@ impl Service {
         target: VersionedTask,
         scratch_root: &Path,
         supervisor: &Path,
-        paths: &Paths,
         purpose: ProbePurpose,
     ) -> Result<Option<VersionedTask>> {
         let dependencies = self.dependencies(target.id)?;
         let scratch = crate::scratch::Scratch::new(scratch_root)?;
         let project = self.project_root()?;
-        let resolved = self.resolve_tools(paths);
         let worker_network = self.agent_network()?;
         let mut all_pass = true;
         let mut changed = purpose == ProbePurpose::ExplicitRecheck;
         let mut results = Vec::new();
         let mut unmet = Vec::new();
         for dependency in dependencies.into_iter().filter(Dependency::probe_ready) {
-            let result: String = if dependency.requirement.kind == "registered_tool" {
-                resolved.as_ref().map_or_else(
-                    |error| format!("MISSING: {error}"),
-                    |_| "OK: bound tool generation verified".into(),
-                )
-            } else if let Ok(tools) = &resolved {
-                let provider_denial = dependency
-                    .observed
-                    .as_deref()
-                    .and_then(|value| value.strip_prefix("PROVIDER_DENIED|"))
-                    .and_then(|value| value.split_once('|'))
-                    .is_some();
-                probe(
-                    &dependency.requirement,
-                    scratch.path(),
-                    &project,
-                    supervisor,
-                    &tools.env,
-                    if provider_denial {
-                        Some(ProbePolicy::Restricted {
-                            writable_roots: &tools.writable_roots,
-                            installations: &tools.installations,
-                            network: worker_network,
-                        })
-                    } else if tools.installations.is_empty() {
-                        None
-                    } else {
-                        Some(ProbePolicy::Protected(&tools.installations))
-                    },
-                )
-            } else {
-                format!(
-                    "MISSING: {}",
-                    resolved.as_ref().err().expect("tool resolution failed")
-                )
-            };
-            let result = preserve_provider_denial(
-                result,
-                dependency.observed.as_deref(),
-                resolved
-                    .as_ref()
-                    .ok()
-                    .map(|tools| tools.fingerprint.as_str()),
+            // A worker-reported denial is probed inside the worker's own restrictions.
+            let provider_denial = dependency
+                .observed
+                .as_deref()
+                .is_some_and(|value| value.starts_with("PROVIDER_DENIED|"));
+            let result = probe(
+                &dependency.requirement,
+                scratch.path(),
+                &project,
+                supervisor,
+                provider_denial.then_some(worker_network),
             );
+            let result = preserve_provider_denial(result, dependency.observed.as_deref());
             let result: String = result.chars().take(1024).collect();
             let passed = result.starts_with("OK:");
             let state = if passed { "satisfied" } else { "waiting" };
@@ -739,46 +597,16 @@ impl Service {
             version,
         }))
     }
-
-    fn wait_for_registered_tool(
-        &mut self,
-        target: VersionedTask,
-        name: &str,
-        reason: &str,
-    ) -> Result<()> {
-        let tx = self
-            .db
-            .connection_mut()
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let now = now_ms();
-        require(tx.execute("UPDATE tasks SET row_version=row_version+1,updated_at_ms=?3 WHERE id=?1 AND row_version=?2",params![target.id,target.version,now])?==1,"Current task changed before tool wait")?;
-        tx.execute("INSERT INTO task_requirements(project_id,task_id,kind,item,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,checked_at_ms,created_at_ms) VALUES (?1,?2,'registered_tool',?3,'project','baseline',?4,'system','ktask','waiting',?4,?5,?5) ON CONFLICT DO UPDATE SET state='waiting',observed=excluded.observed,checked_at_ms=excluded.checked_at_ms,reproduction=excluded.reproduction",params![self.project_id,target.id,name,reason,now])?;
-        tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL,report=?3,observer_handoff='retained',observer_blocker=NULL WHERE task_id=?1 AND (state='paused' OR (state='waiting' AND wait_reason IN ('rate_limit','provider_unavailable')))",params![target.id,now,reason])?;
-        tx.execute("UPDATE execution_sessions SET state='waiting',reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')",params![self.project_id,reason,now])?;
-        tx.execute("INSERT INTO events(project_id,task_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,'dependency.requested','warning',?4)",params![self.project_id,target.id,now,reason])?;
-        tx.commit()?;
-        Ok(())
-    }
 }
 
-fn preserve_provider_denial(
-    result: String,
-    observed: Option<&str>,
-    environment: Option<&str>,
-) -> String {
-    let denied_environment = observed
-        .and_then(|value| value.strip_prefix("PROVIDER_DENIED|"))
-        .and_then(|value| value.split_once('|'))
-        .map(|(fingerprint, _)| fingerprint);
-    match (denied_environment, environment) {
-        (Some(_), Some(_)) if result.starts_with("OK:") => result,
-        (Some(_), Some(current)) => format!(
-            "PROVIDER_DENIED|{current}|Worker access is still denied; repair the tool or its permitted runtime directory, then Recheck. Observed: {result}"
-        ),
-        (Some(previous), None) => format!(
-            "PROVIDER_DENIED|{previous}|Tool environment is unavailable; repair or rebind it, then Recheck"
-        ),
-        _ => result,
+fn preserve_provider_denial(result: String, observed: Option<&str>) -> String {
+    let denied = observed.is_some_and(|value| value.starts_with("PROVIDER_DENIED|"));
+    if denied && !result.starts_with("OK:") {
+        format!(
+            "PROVIDER_DENIED|Worker access is still denied; repair the tool, then Recheck. Observed: {result}"
+        )
+    } else {
+        result
     }
 }
 
@@ -875,22 +703,13 @@ pub(super) fn confirmed_dependency_reason(
     .map_err(Into::into)
 }
 
-pub(super) enum ProbePolicy<'a> {
-    Protected(&'a [PathBuf]),
-    Restricted {
-        writable_roots: &'a [PathBuf],
-        installations: &'a [PathBuf],
-        network: bool,
-    },
-}
-
-pub(super) fn probe(
+fn probe(
     req: &Requirement,
     scratch: &Path,
     project: &Path,
     supervisor: &Path,
-    env: &[(String, String)],
-    policy: Option<ProbePolicy<'_>>,
+    // Some(network): run inside the worker's own restrictions.
+    worker_network: Option<bool>,
 ) -> String {
     let mut args = vec![
         "__dependency_probe".into(),
@@ -907,39 +726,16 @@ pub(super) fn probe(
         scratch.join("guardian"),
         scratch.join("worker.lock"),
     );
-    spec.env.extend(env.iter().cloned());
     // Inside the worker's own restrictions a failing start is the denial being probed.
-    let must_run = matches!(policy, Some(ProbePolicy::Restricted { .. }));
-    let sandbox = match policy {
-        None => None,
-        Some(ProbePolicy::Protected(installations)) => Some(
-            crate::runner::sandbox::Sandbox::for_installations(installations),
-        ),
-        Some(ProbePolicy::Restricted {
-            writable_roots,
-            installations,
-            network,
-        }) => Some(
-            crate::runner::sandbox::WorkspaceWrite::new(
-                project,
-                writable_roots,
-                installations,
-                network,
-            )
-            .probe_mount(),
-        ),
-    };
-    if let Some(sandbox) = sandbox {
-        spec.sandbox = match sandbox {
+    let must_run = worker_network.is_some();
+    if let Some(network) = worker_network {
+        spec.sandbox = match crate::runner::sandbox::Sandbox::for_worker_probe(project, network) {
             Ok(sandbox) => Some(sandbox),
             Err(error) => return format!("DENIED: provider context unavailable: {error}"),
         };
     }
     // The deadline includes sandbox setup, tool execution, and guardian cleanup.
-    // Allow the same time for sandboxed probes as for a large SDK lookup.
-    let timeout = if spec.sandbox.is_some()
-        || req.kind == "sdk_component" && req.item.starts_with("system-images;")
-    {
+    let timeout = if spec.sandbox.is_some() {
         std::time::Duration::from_secs(15)
     } else {
         std::time::Duration::from_secs(3)
@@ -1068,16 +864,8 @@ fn executable_candidate(path: PathBuf) -> std::result::Result<PathBuf, String> {
 
 fn executable_on_path(name: &str, project: &Path) -> std::result::Result<PathBuf, String> {
     let path = std::env::var_os("PATH").unwrap_or_else(|| "/usr/local/bin:/usr/bin:/bin".into());
-    executable_on_path_in(name, project, &path)
-}
-
-fn executable_on_path_in(
-    name: &str,
-    project: &Path,
-    path: &std::ffi::OsStr,
-) -> std::result::Result<PathBuf, String> {
     let mut denied = false;
-    for directory in std::env::split_paths(path) {
+    for directory in std::env::split_paths(&path) {
         let directory = if directory.is_absolute() {
             directory
         } else {
@@ -1099,96 +887,11 @@ fn executable_on_path_in(
 
 /// Runs inside the managed guardian, so even a blocking device or metadata filesystem
 /// cannot hold the owner's Recheck past the guardian deadline.
-pub fn probe_local_file(kind: &str, item: &str, version: Option<&str>) -> String {
+pub fn probe_local_file(kind: &str, item: &str) -> String {
     match kind {
-        "sdk_component" => probe_sdk_component(item, version),
         "capability" => probe_capability(item),
         _ => "FAILED: unknown local probe kind".into(),
     }
-}
-
-fn probe_sdk_component(item: &str, version: Option<&str>) -> String {
-    let root = std::env::var_os("ANDROID_SDK_ROOT").or_else(|| std::env::var_os("ANDROID_HOME"));
-    let Some(root) = root else {
-        return "MISSING: set ANDROID_SDK_ROOT or ANDROID_HOME to an installed SDK".into();
-    };
-    let root = PathBuf::from(root);
-    let observed = probe_sdk_component_at(&root, item, version);
-    if !observed.starts_with("OK:") || !item.starts_with("system-images;") {
-        return observed;
-    }
-    match super::provision::admit_android_image_at(&root, item) {
-        Ok(()) => observed,
-        Err(error) => format!("MISSING: {error}"),
-    }
-}
-
-pub(super) fn probe_sdk_component_at(root: &Path, item: &str, version: Option<&str>) -> String {
-    let path = root.join(item.replace(';', "/"));
-    match fs::metadata(&path) {
-        Ok(metadata) if metadata.is_dir() => {}
-        Ok(_) => return format!("MISSING: {} is not an SDK directory", path.display()),
-        Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-            return format!("DENIED: {e}");
-        }
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            return format!(
-                "MISSING: {} is absent; install externally with sdkmanager '{}': {e}",
-                path.display(),
-                item
-            );
-        }
-        Err(e) => return format!("TRANSIENT: SDK metadata: {e}"),
-    }
-    if let Some(expected) = version {
-        let properties = path.join("source.properties");
-        let metadata = match fs::metadata(&properties) {
-            Ok(metadata) if metadata.is_file() => metadata,
-            Ok(_) => return "FAILED: SDK version metadata is not a regular file".into(),
-            Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-                return format!("DENIED: {e}");
-            }
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-                return format!("MISSING: SDK version metadata: {e}");
-            }
-            Err(e) => return format!("TRANSIENT: SDK version metadata: {e}"),
-        };
-        if metadata.len() > 4096 {
-            return "TRANSIENT: SDK version metadata exceeds 4 KiB".into();
-        }
-        let file = match fs::OpenOptions::new()
-            .read(true)
-            .custom_flags(nix::libc::O_NONBLOCK)
-            .open(&properties)
-        {
-            Ok(file) => file,
-            Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-                return format!("DENIED: {e}");
-            }
-            Err(e) => return format!("TRANSIENT: SDK version metadata: {e}"),
-        };
-        let mut bytes = Vec::new();
-        if let Err(e) = file.take(4097).read_to_end(&mut bytes) {
-            return format!("TRANSIENT: SDK version metadata: {e}");
-        }
-        if bytes.len() > 4096 {
-            return "TRANSIENT: SDK version metadata exceeds 4 KiB".into();
-        }
-        let properties = match std::str::from_utf8(&bytes) {
-            Ok(properties) => properties,
-            Err(e) => return format!("FAILED: SDK version metadata is not UTF-8: {e}"),
-        };
-        let installed = properties
-            .lines()
-            .find_map(|line| line.trim().strip_prefix("Pkg.Revision=").map(str::trim));
-        if installed != Some(expected) {
-            return format!(
-                "WRONG_VERSION: expected {expected}; observed {}",
-                installed.unwrap_or("unknown")
-            );
-        }
-    }
-    "OK: installed SDK component found locally".into()
 }
 
 fn probe_capability(item: &str) -> String {
@@ -1233,23 +936,18 @@ mod tests {
 
     #[test]
     fn provider_denial_requires_a_successful_restricted_recheck() {
-        let denied =
-            "PROVIDER_DENIED|old|Host tool is present and the worker reported it inaccessible";
+        let denied = "PROVIDER_DENIED|Host tool is present and the worker reported it inaccessible";
         assert_eq!(
-            preserve_provider_denial("OK: rg found".into(), Some(denied), Some("old")),
-            "OK: rg found"
-        );
-        assert_eq!(
-            preserve_provider_denial("OK: rg found".into(), Some(denied), Some("new")),
+            preserve_provider_denial("OK: rg found".into(), Some(denied)),
             "OK: rg found"
         );
         assert!(
-            preserve_provider_denial("MISSING: rg".into(), Some(denied), Some("new"))
-                .starts_with("PROVIDER_DENIED|new|")
+            preserve_provider_denial("MISSING: rg".into(), Some(denied))
+                .starts_with("PROVIDER_DENIED|Worker access is still denied")
         );
-        assert!(
-            preserve_provider_denial("MISSING: rg".into(), Some(denied), None)
-                .starts_with("PROVIDER_DENIED|old|")
+        assert_eq!(
+            preserve_provider_denial("MISSING: rg".into(), None),
+            "MISSING: rg"
         );
     }
 
@@ -1260,7 +958,7 @@ mod tests {
             kind: "capability".into(),
             item: root
                 .path()
-                .join("licenses/android-sdk-license")
+                .join("licenses/vendor-license")
                 .to_string_lossy()
                 .into_owned(),
             version: None,
@@ -1268,9 +966,9 @@ mod tests {
             stage: "execution".into(),
             reproduction: "license absent".into(),
         };
-        assert!(probe_local_file("capability", &req.item, None).starts_with("MISSING_LICENSE:"));
+        assert!(probe_local_file("capability", &req.item).starts_with("MISSING_LICENSE:"));
         req.item = format!("/dev/ktask-test-absent-{}", std::process::id());
-        assert!(probe_local_file("capability", &req.item, None).starts_with("ABSENT_HARDWARE:"));
+        assert!(probe_local_file("capability", &req.item).starts_with("ABSENT_HARDWARE:"));
         let tool = root.path().join("tool");
         fs::write(
             &tool,

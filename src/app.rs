@@ -114,7 +114,6 @@ pub enum Action {
     Delivery,
     Storage,
     BuildCache,
-    Tools,
     /// Start an agent report on this project, or read past ones.
     Investigate,
     /// Stop the running report on screen.
@@ -671,7 +670,6 @@ impl App {
                 KeyCode::Char('o') => Some(Action::Output),
                 KeyCode::Char('e') => Some(Action::Edit),
                 KeyCode::Char('b') => Some(Action::Breakdown),
-                KeyCode::Char('t') => self.enabled(Action::Tools).then_some(Action::Tools),
                 KeyCode::Char('i') => Some(Action::Investigate),
                 KeyCode::Char('f') => Some(Action::Fix),
                 KeyCode::Enter => Some(Action::Inspect),
@@ -720,7 +718,6 @@ impl App {
                     KeyCode::Char('k') => Action::Storage,
                     KeyCode::Char('R') => Action::ResourceLimits,
                     KeyCode::Char('b') => Action::BuildCache,
-                    KeyCode::Char('t') => Action::Tools,
                     KeyCode::Char('g') => Action::Delivery,
                     KeyCode::Char('i') => Action::ReportLimits,
                     KeyCode::Char('E') => Action::ExportSettings,

@@ -4,7 +4,7 @@
 use super::{collect, file::*};
 use crate::{
     application::{
-        Actor, ActorKind, ModelConfig, categories,
+        ModelConfig, categories,
         configuration::{self, MODEL_ROLES, ProjectCheck},
         fix::{read_fix_limits, validate_fix_limits},
         investigation::{
@@ -24,7 +24,6 @@ use std::path::Path;
 pub(super) struct Project<'a> {
     pub id: i64,
     pub root: &'a Path,
-    pub actor: &'a Actor,
 }
 
 /// Shared settings come first: the project's selections name them.
@@ -228,21 +227,6 @@ fn switches(
         "UPDATE projects SET agent_network=coalesce(?2,agent_network),check_before_task=coalesce(?3,check_before_task) WHERE id=?1",
         params![project.id, values.agent_network, values.check_before_task],
     )?;
-    let Some(enabled) = values.automatic_provisioning else {
-        return Ok(());
-    };
-    let current: bool = tx.query_row(
-        "SELECT EXISTS(SELECT 1 FROM provision_policy WHERE project_id=?1 AND enabled=1)",
-        [project.id],
-        |r| r.get(0),
-    )?;
-    if current != enabled {
-        require(
-            matches!(project.actor.kind, ActorKind::Human),
-            "Only a human actor may enable provisioning",
-        )?;
-        tx.execute("INSERT INTO provision_policy(project_id,enabled) VALUES (?1,?2) ON CONFLICT(project_id) DO UPDATE SET enabled=excluded.enabled,row_version=row_version+1", params![project.id,enabled])?;
-    }
     Ok(())
 }
 

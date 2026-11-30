@@ -31,7 +31,6 @@ pub(crate) struct StoredWorkspace {
     /// The stored tasks the screen's projection came from, by id.
     pub(crate) stored: BTreeMap<usize, domain::Task>,
     proposal_job: Option<ProposalJob>,
-    pub(crate) provision_job: Option<ProvisionJob>,
     pending_control: Option<PendingControl>,
     pending_queue_launch: Option<ExecutionSession>,
     /// Shown instead of "Saved to SQLite" once the saved form's change is committed.
@@ -47,22 +46,6 @@ struct ProposalJob {
     cancelled: std::sync::Arc<std::sync::atomic::AtomicBool>,
     handle:
         Option<std::thread::JoinHandle<Result<crate::runner::agent::BreakdownProposal, String>>>,
-}
-
-pub(crate) struct ProvisionJob {
-    pub(crate) cancelled: std::sync::Arc<std::sync::atomic::AtomicBool>,
-    pub(crate) handle: Option<std::thread::JoinHandle<Result<i64, String>>>,
-    pub(crate) waiting_task: Option<crate::application::provision::ProvisionTarget>,
-}
-
-impl Drop for ProvisionJob {
-    fn drop(&mut self) {
-        self.cancelled
-            .store(true, std::sync::atomic::Ordering::Relaxed);
-        if let Some(handle) = self.handle.take() {
-            let _ = handle.join();
-        }
-    }
 }
 
 /// Stop or Mark done on a running task: the worker was asked to pause, and the control
@@ -87,7 +70,6 @@ impl StoredWorkspace {
             service,
             stored: BTreeMap::new(),
             proposal_job: None,
-            provision_job: None,
             pending_control: None,
             pending_queue_launch: None,
             saved_notice: None,
@@ -294,53 +276,6 @@ impl StoredWorkspace {
         true
     }
 
-    fn poll_provision(&mut self, screen: &mut Screen) -> bool {
-        if !self
-            .provision_job
-            .as_ref()
-            .and_then(|job| job.handle.as_ref())
-            .is_some_and(std::thread::JoinHandle::is_finished)
-        {
-            return false;
-        }
-        let mut job = self
-            .provision_job
-            .take()
-            .expect("finished provisioning job");
-        let result = job.handle.take().expect("provisioning handle").join();
-        let message = match result {
-            Ok(Ok(id)) => {
-                match screen
-                    .instance
-                    .paths()
-                    .map_err(|e| e.to_string())
-                    .and_then(|paths| {
-                        crate::runner::continue_after_provision(
-                            &mut self.service,
-                            &paths,
-                            job.waiting_task.clone(),
-                        )
-                        .map_err(|e| e.to_string())
-                    }) {
-                    Ok((rechecked, resumed)) => format!(
-                        "Android SDK generation #{id} published; dependency rechecked: {rechecked}; resumed: {resumed}"
-                    ),
-                    Err(error) => format!(
-                        "Android SDK generation #{id} published; dependency recheck needs attention: {error}"
-                    ),
-                }
-            }
-            Ok(Err(error)) => format!("Android provisioning stopped: {error}"),
-            Err(_) => "Android provisioning panicked; inspect progress and retry explicitly".into(),
-        };
-        if let Err(error) = self.reload(screen) {
-            screen.message(error);
-        } else {
-            screen.message(message);
-        }
-        true
-    }
-
     /// Reload when another process changed the store; redraw while the current task lives.
     fn refresh(&mut self, screen: &mut Screen) -> bool {
         match self.service.externally_changed() {
@@ -407,7 +342,6 @@ impl StoredWorkspace {
                             target,
                             &paths.cache.join("workers"),
                             &paths.executable,
-                            &paths,
                         )
                         .map_err(|e| e.to_string())
                 });
@@ -972,8 +906,6 @@ impl StoredWorkspace {
             | DialogKind::StorageConfirm(_)
             | DialogKind::BuildCache(_)
             | DialogKind::BuildCacheConfirm(_)
-            | DialogKind::Tools
-            | DialogKind::ToolPreview
             | DialogKind::SettingsExport
             | DialogKind::SettingsOverwrite { .. }
             | DialogKind::SettingsImport
@@ -1086,8 +1018,7 @@ impl Backend for StoredWorkspace {
             | Action::ProjectChecks
             | Action::Delivery
             | Action::Storage
-            | Action::BuildCache
-            | Action::Tools => Some(self.open_project_config(screen, action)?),
+            | Action::BuildCache => Some(self.open_project_config(screen, action)?),
             Action::ResourceLimits => Some(self.limits_dialog()?),
             Action::RaiseResume => target
                 .map(|task| {
@@ -1175,8 +1106,6 @@ impl Backend for StoredWorkspace {
                 | DialogKind::StorageConfirm(_)
                 | DialogKind::BuildCache(_)
                 | DialogKind::BuildCacheConfirm(_)
-                | DialogKind::Tools
-                | DialogKind::ToolPreview
         ) {
             return self.save_project_config(screen, dialog);
         }
@@ -1257,7 +1186,7 @@ impl Backend for StoredWorkspace {
     }
 
     fn tick(&mut self, screen: &mut Screen) -> bool {
-        if self.poll_provision(screen) || self.poll_proposal(screen) || self.poll_control(screen) {
+        if self.poll_proposal(screen) || self.poll_control(screen) {
             return true;
         }
         if screen.dialog.is_some() || screen.last_tick.elapsed() < REFRESH_INTERVAL {
@@ -1271,7 +1200,7 @@ impl Backend for StoredWorkspace {
     }
 
     fn busy(&self) -> bool {
-        self.provision_job.is_some() || self.pending_control.is_some()
+        self.pending_control.is_some()
     }
 
     fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> String {
@@ -1435,7 +1364,6 @@ impl Backend for StoredWorkspace {
             ("k Storage", Action::Storage),
             ("R Limits", Action::ResourceLimits),
             ("b Build cache", Action::BuildCache),
-            ("t Tools", Action::Tools),
             ("i Report limits", Action::ReportLimits),
             ("E Export settings", Action::ExportSettings),
             ("o Import settings", Action::ImportSettings),

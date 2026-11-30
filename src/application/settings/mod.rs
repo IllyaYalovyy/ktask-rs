@@ -4,8 +4,8 @@
 //! the project written relative to its root. Import applies a file to a folder in one
 //! transaction, registering the folder when it is not a project; a preview is that same
 //! import rolled back. History, attempts, evidence, usage, cost and what belongs to a
-//! computer (installed tools, tool registrations, credentials) are not part of the file.
-use super::{Actor, Service, configuration, preferences, register, require, retention};
+//! computer (installed prerequisites, credentials) are not part of the file.
+use super::{Service, configuration, preferences, register, require, retention};
 use crate::{
     build_cache,
     instance::Paths,
@@ -172,7 +172,6 @@ impl Service {
             paths,
             folder: &root,
             name: None,
-            actor: &self.actor,
             data,
         };
         request.run(self.db.connection_mut(), mode)
@@ -185,7 +184,6 @@ pub struct Request<'a> {
     pub folder: &'a Path,
     /// The name for a folder that is not a project yet.
     pub name: Option<&'a str>,
-    pub actor: &'a Actor,
     pub data: &'a [u8],
 }
 
@@ -235,7 +233,6 @@ impl Request<'_> {
         let project = apply::Project {
             id: target.id,
             root: &root,
-            actor: self.actor,
         };
         apply::apply(&tx, &project, &settings)?;
         let needed_models = apply::needed_models(&tx, target.id, &settings)?;
@@ -268,7 +265,6 @@ impl Request<'_> {
         }
         // Probing the host can take a while, so it runs after the database is released.
         report.missing = setup::missing_on_host(&root, &needed_models, &needed_checks);
-        report.missing.extend(unbound_tools(&settings, &current));
         Ok(report)
     }
 }
@@ -378,20 +374,6 @@ fn idle(
         configuration::require_delivery_idle(db, target.id)?;
     }
     Ok(claim)
-}
-
-fn unbound_tools(settings: &SettingsFile, current: &SettingsFile) -> Vec<String> {
-    settings
-        .tools
-        .iter()
-        .filter(|needed| !current.tools.contains(needed))
-        .map(|needed| {
-            format!(
-                "tool {} {} is not bound to this project; register and bind it (ktask tool)",
-                needed.name, needed.version
-            )
-        })
-        .collect()
 }
 
 /// The settings kept in files beside the database.

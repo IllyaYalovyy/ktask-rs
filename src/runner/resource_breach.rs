@@ -111,12 +111,12 @@ fn judge(
             Diagnosed::Stop(outcome) => return Ok(Some(outcome)),
         };
         if let Judgment::Repair { plan, .. } = &judgment
-            && service.tried_breach_plan(run, breach, plan.trim(), &tree, &ctx.tools.fingerprint)?
+            && service.tried_breach_plan(run, breach, plan.trim(), &tree)?
         {
             if reconsidering {
                 break Judgment::Escalate { reason: "Diagnosis repeated the same unsuccessful repair on unchanged inputs after reconsideration.".into() };
             }
-            context.push_str("\nThe proposed repair was already tried with the same tree, tools, and limit. Select a different concrete intervention or an available bounded extension. If none exists, identify the specific external action required.");
+            context.push_str("\nThe proposed repair was already tried with the same tree and limit. Select a different concrete intervention or an available bounded extension. If none exists, identify the specific external action required.");
             reconsidering = true;
             continue;
         }
@@ -135,7 +135,7 @@ fn judge(
             extension.expect("extension availability checked"),
         ),
         Judgment::Repair { reason, plan } => {
-            Decision::Repair { reason: reason.trim().to_owned(), plan: plan.trim().to_owned(), tree, environment: ctx.tools.fingerprint.clone() }
+            Decision::Repair { reason: reason.trim().to_owned(), plan: plan.trim().to_owned(), tree }
         }
         Judgment::Escalate { reason } => Decision::Escalate(reason.trim().to_owned()),
     };
@@ -207,7 +207,6 @@ enum Decision {
         reason: String,
         plan: String,
         tree: String,
-        environment: String,
     },
     Extend(String, u64),
     Escalate(String),
@@ -269,12 +268,7 @@ fn decide(
             reason,
             extended_to,
             repair: match decision {
-                Decision::Repair {
-                    plan,
-                    tree,
-                    environment,
-                    ..
-                } => Some((plan.as_str(), tree.as_str(), environment.as_str())),
+                Decision::Repair { plan, tree, .. } => Some((plan.as_str(), tree.as_str())),
                 _ => None,
             },
         },

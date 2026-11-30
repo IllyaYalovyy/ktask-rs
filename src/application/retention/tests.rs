@@ -2204,7 +2204,7 @@ fn shared_payloads_keep_ids_and_judge_paths_through_interrupted_pruning() -> Res
     let tree_a = "a".repeat(40);
     let tree_b = "b".repeat(40);
     let check = &second.checks()?[0];
-    let step = second.start_check(&second_run, check, "fixture")?;
+    let step = second.start_check(&second_run, check)?;
     second.finish_check(&step, true, "screens recorded", Some(0), None)?;
     second.record_check_tree(&step, &tree_b)?;
     let transcript = format!("evidence/attempt-{}/step-1.log", first_run.attempt);

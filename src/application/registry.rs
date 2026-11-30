@@ -78,6 +78,7 @@ const BY_PROJECT: [&str; 30] = [
     "project_models",
     "execution_sessions",
     "project_delivery",
+    // Retained, unused tables: rows written by earlier versions still name the project.
     "provision_consents",
     "provision_policy",
     "project_tool_epochs",
@@ -116,12 +117,10 @@ fn named(db: &Database, id: i64) -> Result<(String, PathBuf)> {
         .ok_or_else(|| Error::Conflict(format!("Project {id} is not registered")))
 }
 
-/// Holds the project's runner, investigation and provisioning locks, so nothing starts
-/// meanwhile.
+/// Holds the project's runner and investigation locks, so nothing starts meanwhile.
 struct Idle {
     _runner: registration::Claim,
     _investigation: fs::File,
-    _provision: Option<fs::File>,
 }
 
 fn idle(db: &Database, paths: &Paths, id: i64, name: &str) -> Result<Idle> {
@@ -135,17 +134,6 @@ fn idle(db: &Database, paths: &Paths, id: i64, name: &str) -> Result<Idle> {
             "An agent report is being written for {name}, or an agent fix runs · stop it first (ktask agent stop ID)"
         ))
     })?;
-    let provision = match fs::File::open(provision_file(paths, id, "lock")) {
-        Ok(lock) => {
-            require(
-                lock.try_lock().is_ok(),
-                "This project is provisioning tools · wait until it finishes",
-            )?;
-            Some(lock)
-        }
-        Err(error) if error.kind() == io::ErrorKind::NotFound => None,
-        Err(error) => return Err(error.into()),
-    };
     let pinned: bool = db.connection().query_row(
         "SELECT EXISTS(SELECT 1 FROM evidence_pins WHERE project_id = ?1)",
         [id],
@@ -158,15 +146,7 @@ fn idle(db: &Database, paths: &Paths, id: i64, name: &str) -> Result<Idle> {
     Ok(Idle {
         _runner: runner,
         _investigation: investigation,
-        _provision: provision,
     })
-}
-
-fn provision_file(paths: &Paths, id: i64, extension: &str) -> PathBuf {
-    paths
-        .state
-        .join("provision")
-        .join(format!("{id}.{extension}"))
 }
 
 /// Point a project at another existing folder. ktask moves nothing: the owner moves or
@@ -355,10 +335,7 @@ fn remove_files(paths: &Paths, id: i64, attempts: &[i64]) -> Vec<String> {
         Err(error) => leftovers.push(format!("{}: {error}", paths.state.display())),
     }
     for path in [
-        provision_file(paths, id, "json"),
-        provision_file(paths, id, "lock"),
         paths.config.join(format!("project-{id}.json")),
-        paths.cache.join("project-runtime").join(id.to_string()),
         crate::runner::evidence::deferred_root(&paths.cache.join("workers"), id),
     ]
     .into_iter()
@@ -466,10 +443,7 @@ mod tests {
             f.paths.state.join(format!("runner-{id}.log")),
             f.paths.state.join(format!("runner-{id}.log.1")),
             f.paths.state.join(format!("runners/{id}.lock")),
-            f.paths.state.join(format!("provision/{id}.json")),
-            f.paths.state.join(format!("provision/{id}.lock")),
             f.paths.config.join(format!("project-{id}.json")),
-            f.paths.cache.join(format!("project-runtime/{id}/bin/tool")),
             crate::runner::evidence::deferred_root(&f.paths.cache.join("workers"), id)
                 .join("collection-example/files/proof.txt"),
         ] {
@@ -557,8 +531,6 @@ mod tests {
             format!("runner-{doomed}.log"),
             format!("runner-{doomed}.log.1"),
             format!("runners/{doomed}.lock"),
-            format!("provision/{doomed}.json"),
-            format!("provision/{doomed}.lock"),
         ] {
             assert!(!state.join(&gone).exists(), "{gone} was kept");
         }
@@ -567,7 +539,6 @@ mod tests {
             format!("runner-{kept}.log"),
             format!("runner-{kept}.log.1"),
             format!("runners/{kept}.lock"),
-            format!("provision/{kept}.json"),
         ] {
             assert!(state.join(&stays).exists(), "{stays} was removed");
         }

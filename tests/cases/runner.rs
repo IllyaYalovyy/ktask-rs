@@ -21,414 +21,71 @@ const BIN: &str = env!("CARGO_BIN_EXE_ktask-dev");
 mod limits;
 
 #[test]
-fn bound_tool_probes_protect_installations_on_admission_and_recheck() -> Result {
-    use ktask_rs_mk3::application::{dependency::Requirement, tools::Registration};
-    for managed in [false, true] {
-        for mouse in [false, true] {
-            let f = Fixture::new()?;
-            f.add("Probe bound rg safely")?;
-            let root = f.scratch.path();
-            let paths = Paths {
-                config: root.join("config/ktask-dev"),
-                state: root.join("state/ktask-dev"),
-                cache: root.join("cache/ktask-dev"),
-                data: root.join(".local/share/ktask-dev"),
-                runtime: root.join("runtime/ktask-dev"),
-                executable: BIN.into(),
-            };
-            let install = if managed {
-                paths.data.join("tools/rg-managed")
-            } else {
-                root.join("rg-external")
-            };
-            fs::create_dir_all(install.join("bin"))?;
-            support::write_executable(&install.join("bin/rg"), format!(
-                "#!/bin/sh\nset -e\nprintf x >> \"$ANDROID_USER_HOME/probe-starts\"\nmkdir -p \"$PIP_CACHE_DIR\"\nprintf c >> \"$PIP_CACHE_DIR/probe-cache\"\nif (printf changed > '{}/unwanted') 2>/dev/null; then\n  printf allowed >> \"$ANDROID_USER_HOME/probe-results\"\nelse\n  printf denied >> \"$ANDROID_USER_HOME/probe-results\"\n  exit 1\nfi\necho 'rg 14.1'\n",
-                install.display(),
-            ).as_bytes())?;
-            let mut service = Service::find(f.db()?, &f.root)?.ok_or("project")?;
-            let id = service.register_tool(
-                &paths,
-                &Registration {
-                    name: "rg",
-                    version: "14.1",
-                    platform: std::env::consts::OS,
-                    architecture: std::env::consts::ARCH,
-                    components: &[],
-                    path: &install,
-                    managed,
-                },
-            )?;
-            service.bind_tool("rg", id, Some(0))?;
-            let other = root.join("other-project");
-            fs::create_dir(&other)?;
-            let mut second = Service::open(f.db()?, &other, None)?;
-            second.bind_tool("rg", id, Some(0))?;
-            let other_lease = second.resolve_tools(&paths)?;
-            let current = service.current_task()?.ok_or("current task")?;
-            service.declare_requirement(
-                VersionedTask {
-                    id: current.id,
-                    version: current.version,
-                },
-                &Requirement {
-                    kind: "executable".into(),
-                    item: "rg".into(),
-                    version: Some("14.1".into()),
-                    scope: "project".into(),
-                    stage: "baseline".into(),
-                    reproduction: "registered rg must not write its installation".into(),
-                },
-            )?;
-            let current = service.current_task()?.ok_or("current task")?;
-            assert!(!service.admit_dependencies_for_run(
-                VersionedTask {
-                    id: current.id,
-                    version: current.version
-                },
-                &paths.cache.join("workers"),
-                Path::new(BIN),
-                &paths,
-            )?);
-            let runtime = paths.cache.join("project-runtime/1/android");
-            assert_eq!(fs::read_to_string(runtime.join("probe-starts"))?, "x");
-            assert_eq!(fs::read_to_string(runtime.join("probe-results"))?, "denied");
-            let cache_probe = paths.cache.join("package-downloads/pip/probe-cache");
-            assert_eq!(fs::read_to_string(&cache_probe)?, "c");
-            assert!(!install.join("unwanted").exists());
-
-            let mut terminal = Terminal::open_project(BIN, root, &f.root, 110, 32)?;
-            terminal.screen("bound tool dependency wait", |screen| {
-                screen.contains("Current #1 · Needs dependency")
-            })?;
-            if mouse {
-                terminal.click("r Recheck")?;
-            } else {
-                terminal.send("r")?;
-            }
-            let screen = terminal.screen("bound tool recheck denied", |screen| {
-                screen.contains("Dependency not verified")
-                    && screen.contains("Current #1 · Needs dependency")
-                    && screen.matches("executable rg: FAILED:").count() == 2
-            })?;
-            crate::support::record(
-                &format!("bound probe wait managed={managed}"),
-                mouse,
-                &screen,
-            );
-            terminal.send("q")?;
-            terminal.finish()?;
-            assert_eq!(fs::read_to_string(runtime.join("probe-starts"))?, "xx");
-            assert_eq!(
-                fs::read_to_string(runtime.join("probe-results"))?,
-                "denieddenied"
-            );
-            assert_eq!(fs::read_to_string(&cache_probe)?, "cc");
-            assert!(!install.join("unwanted").exists());
-            assert!(other_lease.installations.contains(&install));
-            if !managed {
-                assert!(
-                    service
-                        .refresh_external_tool(&paths, id, 1, "14.2", &[])
-                        .is_err()
-                );
-            }
-        }
-    }
-    Ok(())
-}
-
-#[test]
-fn bound_adb_provider_denial_waits_until_a_replacement_is_accessible() -> Result {
-    use ktask_rs_mk3::application::{dependency::Requirement, tools::Registration};
+fn provider_denial_waits_until_the_executable_is_accessible_to_the_worker() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
-        f.add("Use bound adb")?;
-        let root = f.scratch.path();
-        let paths = Paths {
-            config: root.join("config/ktask-dev"),
-            state: root.join("state/ktask-dev"),
-            cache: root.join("cache/ktask-dev"),
-            data: root.join(".local/share/ktask-dev"),
-            runtime: root.join("runtime/ktask-dev"),
-            executable: BIN.into(),
-        };
-        let mut service = Service::find(f.db()?, &f.root)?.ok_or("fixture project")?;
-        let forbidden = root.join("outside-worker-roots");
+        f.provider("dependency-request")?;
+        f.add("Use a worker-denied tool")?;
+        let forbidden = f.scratch.path().join("outside-worker-roots");
         fs::create_dir_all(&forbidden)?;
-        let mut ids = Vec::new();
-        for version in ["1.0", "2.0"] {
-            let sdk = root.join(format!("sdk-{version}"));
-            fs::create_dir_all(sdk.join("platform-tools"))?;
-            let startup = if version == "1.0" {
-                format!("printf used > '{}/used'\n", forbidden.display())
-            } else {
-                "printf used > \"$ANDROID_USER_HOME/adb-probe\"\n".into()
-            };
-            support::write_executable(
-                &sdk.join("platform-tools/adb"),
-                format!("#!/bin/sh\nset -e\n{startup}echo 'adb {version}'\n").as_bytes(),
-            )?;
-            ids.push(service.register_tool(
-                &paths,
-                &Registration {
-                    name: "android-sdk",
-                    version,
-                    platform: std::env::consts::OS,
-                    architecture: std::env::consts::ARCH,
-                    components: &["platform-tools".into()],
-                    path: &sdk,
-                    managed: false,
-                },
-            )?);
-        }
-        service.bind_tool("android-sdk", ids[0], Some(0))?;
-        let current = service.current_task()?.ok_or("current task")?;
-        let run = service.begin_run(
-            VersionedTask {
-                id: current.id,
-                version: current.version,
-            },
-            "adb-fixture",
-            &f.git(&["rev-parse", "HEAD"])?,
-            false,
+        // Present on the supervisor's PATH, yet unusable under the worker's restrictions.
+        let tool = f.scratch.path().join("bin/missing-runtime-tool");
+        support::write_executable(
+            &tool,
+            format!(
+                "#!/bin/sh\nset -e\nprintf used > '{}/used'\necho 'runtime-tool 1.2.3'\n",
+                forbidden.display()
+            ),
         )?;
-        let tools = service.resolve_tools(&paths)?;
-        let effective_path = tools
-            .env
-            .iter()
-            .find(|(key, _)| key == "PATH")
-            .ok_or("bound PATH")?
-            .1
-            .clone();
-        let req = Requirement {
-            kind: "executable".into(),
-            item: "adb".into(),
-            version: None,
-            scope: "project".into(),
-            stage: "execution".into(),
-            reproduction: "adb: command not found inside provider context".into(),
-        };
-        service.request_live_requirement(
-            run.task,
-            run.attempt,
-            &run.token,
-            &req,
-            &tools.fingerprint,
-            &effective_path,
-        )?;
+        let run = f.process().args(["run", "--one"]).output()?;
         assert!(
-            service.dependencies(run.task)?[0]
-                .observed
-                .as_deref()
-                .unwrap()
-                .starts_with("PROVIDER_DENIED|")
+            run.status.success(),
+            "{}",
+            String::from_utf8_lossy(&run.stderr)
         );
-        service.wait_for_dependency(run.attempt, &run.token, "provider denied adb")?;
-        drop(tools);
-        let target = VersionedTask {
-            id: run.task,
-            version: service.current_task()?.unwrap().version,
+        let waiting = f.ok(&["current"])?;
+        assert_eq!(waiting["state"], "needs_dependency", "{waiting}");
+        let attempt = waiting["attempts"][0]["id"].clone();
+        let observed = |f: &Fixture| -> Result<(String, String)> {
+            Ok(f.db()?.connection().query_row(
+                "SELECT state,observed FROM task_requirements WHERE task_id=1",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )?)
         };
-        assert!(!service.recheck_dependencies(
-            target,
-            &paths.cache.join("workers"),
-            &paths.executable,
-            &paths
-        )?);
-        let rg = root.join("unrelated-rg");
-        fs::create_dir_all(rg.join("bin"))?;
-        support::write_executable(&rg.join("bin/rg"), b"#!/bin/sh\necho 'rg 14.1'\n")?;
-        let rg_id = service.register_tool(
-            &paths,
-            &Registration {
-                name: "rg",
-                version: "14.1",
-                platform: std::env::consts::OS,
-                architecture: std::env::consts::ARCH,
-                components: &[],
-                path: &rg,
-                managed: false,
-            },
-        )?;
-        service.bind_tool("rg", rg_id, Some(0))?;
-        let target = VersionedTask {
-            id: run.task,
-            version: service.current_task()?.unwrap().version,
-        };
-        assert!(
-            !service.recheck_dependencies(
-                target,
-                &paths.cache.join("workers"),
-                &paths.executable,
-                &paths
-            )?,
-            "unrelated binding cannot repair a worker-denied tool"
-        );
-        assert_eq!(service.dependencies(run.task)?[0].state, "waiting");
+        assert!(observed(&f)?.1.starts_with("PROVIDER_DENIED|"));
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
         terminal.screen("provider denial wait", |s| {
             s.contains("Current #1 · Needs dependency")
         })?;
-        if mouse {
-            terminal.click("r Recheck")?;
-        } else {
-            terminal.send("r")?;
-        }
+        press(&mut terminal, mouse, "r Recheck", "r")?;
         let waiting = terminal.screen("provider denial retained after recheck", |s| {
             s.contains("Dependency not verified")
                 && s.contains("Current #1 · Needs dependency")
                 && s.contains("Observed: FAILED: --version exited 1:")
-                && s.contains("Read-only file system")
         })?;
         crate::support::record("provider denial wait", mouse, &waiting);
-        service.bind_tool("android-sdk", ids[1], Some(1))?;
-        if mouse {
-            terminal.click("r Recheck")?;
-        } else {
-            terminal.send("r")?;
-        }
+        let (state, denial) = observed(&f)?;
+        assert_eq!(state, "waiting");
+        assert!(denial.starts_with("PROVIDER_DENIED|Worker access is still denied"));
+        assert!(denial.contains("Read-only file system"), "{denial}");
+        support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
+        press(&mut terminal, mouse, "r Recheck", "r")?;
         let paused = terminal.screen("provider access repaired", |s| {
             s.contains("Current #1 · Paused") && s.contains("Dependencies verified")
         })?;
         crate::support::record("provider denial repaired", mouse, &paused);
         terminal.send("q")?;
         terminal.finish()?;
-        assert_eq!(service.dependencies(run.task)?[0].state, "satisfied");
-        let resolved = service.resolve_tools(&paths)?;
-        let runtime = resolved
-            .env
-            .iter()
-            .find(|(key, _)| key == "ANDROID_USER_HOME")
-            .ok_or("Android runtime")?
-            .1
-            .clone();
-        assert!(Path::new(&runtime).join("adb-probe").exists());
-        let attempt: i64 = f.db()?.connection().query_row(
-            "SELECT id FROM attempts WHERE task_id=?1",
-            [run.task],
-            |r| r.get(0),
-        )?;
-        assert_eq!(attempt, run.attempt);
+        assert_eq!(observed(&f)?.0, "satisfied");
+        assert!(!forbidden.join("used").exists());
+        assert_eq!(f.ok(&["current"])?["attempts"][0]["id"], attempt);
     }
     Ok(())
 }
 
 #[test]
-fn provider_denial_recheck_accepts_runtime_repair_without_binding_change() -> Result {
-    use ktask_rs_mk3::application::{dependency::Requirement, tools::Registration};
-    for mouse in [false, true] {
-        let f = Fixture::new()?;
-        f.add("Repair bound adb runtime")?;
-        let root = f.scratch.path();
-        let paths = Paths {
-            config: root.join("config/ktask-dev"),
-            state: root.join("state/ktask-dev"),
-            cache: root.join("cache/ktask-dev"),
-            data: root.join(".local/share/ktask-dev"),
-            runtime: root.join("runtime/ktask-dev"),
-            executable: BIN.into(),
-        };
-        let sdk = root.join("sdk");
-        fs::create_dir_all(sdk.join("platform-tools"))?;
-        support::write_executable(&sdk.join("platform-tools/adb"),
-            b"#!/bin/sh\nset -e\ntest -d \"$ANDROID_USER_HOME/startup\"\nprintf used > \"$ANDROID_USER_HOME/startup/probe\"\necho 'adb 1.0'\n")?;
-        let mut service = Service::find(f.db()?, &f.root)?.ok_or("fixture project")?;
-        let id = service.register_tool(
-            &paths,
-            &Registration {
-                name: "android-sdk",
-                version: "1.0",
-                platform: std::env::consts::OS,
-                architecture: std::env::consts::ARCH,
-                components: &["platform-tools".into()],
-                path: &sdk,
-                managed: false,
-            },
-        )?;
-        service.bind_tool("android-sdk", id, Some(0))?;
-        let current = service.current_task()?.ok_or("current task")?;
-        let run = service.begin_run(
-            VersionedTask {
-                id: current.id,
-                version: current.version,
-            },
-            "runtime-fixture",
-            &f.git(&["rev-parse", "HEAD"])?,
-            false,
-        )?;
-        let resolved = service.resolve_tools(&paths)?;
-        let fingerprint = resolved.fingerprint.clone();
-        let effective_path = resolved
-            .env
-            .iter()
-            .find(|(key, _)| key == "PATH")
-            .ok_or("bound PATH")?
-            .1
-            .clone();
-        let runtime = resolved
-            .env
-            .iter()
-            .find(|(key, _)| key == "ANDROID_USER_HOME")
-            .ok_or("Android runtime")?
-            .1
-            .clone();
-        service.request_live_requirement(
-            run.task,
-            run.attempt,
-            &run.token,
-            &Requirement {
-                kind: "executable".into(),
-                item: "adb".into(),
-                version: Some("1.0".into()),
-                scope: "project".into(),
-                stage: "execution".into(),
-                reproduction: "adb needs runtime setup".into(),
-            },
-            &fingerprint,
-            &effective_path,
-        )?;
-        service.wait_for_dependency(run.attempt, &run.token, "provider denied adb runtime")?;
-        drop(resolved);
-        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
-        terminal.screen("runtime wait", |s| {
-            s.contains("Current #1 · Needs dependency")
-        })?;
-        if mouse {
-            terminal.click("r Recheck")?;
-        } else {
-            terminal.send("r")?;
-        }
-        let waiting = terminal.screen("runtime still missing", |s| {
-            s.contains("Dependency not verified") && s.contains("Current #1 · Needs dependency")
-        })?;
-        crate::support::record("provider runtime wait", mouse, &waiting);
-        fs::create_dir_all(Path::new(&runtime).join("startup"))?;
-        assert_eq!(service.resolve_tools(&paths)?.fingerprint, fingerprint);
-        if mouse {
-            terminal.click("r Recheck")?;
-        } else {
-            terminal.send("r")?;
-        }
-        let paused = terminal.screen("runtime repaired", |s| {
-            s.contains("Current #1 · Paused") && s.contains("Dependencies verified")
-        })?;
-        crate::support::record("provider runtime repaired", mouse, &paused);
-        terminal.send("q")?;
-        terminal.finish()?;
-        assert!(Path::new(&runtime).join("startup/probe").exists());
-        let db = f.db()?;
-        let (attempt, round): (i64, i64) = db.connection().query_row(
-            "SELECT a.id,coalesce(p.repair_round,0) FROM attempts a LEFT JOIN attempt_progress p ON p.attempt_id=a.id WHERE a.task_id=?1",
-            [run.task], |r| Ok((r.get(0)?,r.get(1)?))
-        )?;
-        assert_eq!((attempt, round), (run.attempt, 0));
-    }
-    Ok(())
-}
-
-#[test]
-fn unrelated_android_dependency_is_dismissed_and_the_same_attempt_finishes() -> Result {
+fn unrelated_dependency_is_dismissed_and_the_same_attempt_finishes() -> Result {
     let f = Fixture::new()?;
     f.provider("irrelevant-dependency")?;
     f.add("Verify a local text file without Android")?;
@@ -485,15 +142,15 @@ fn unrelated_android_dependency_is_dismissed_and_the_same_attempt_finishes() -> 
     );
     drop(db);
     fs::remove_file(f.scratch.path().join("dependency-requested"))?;
-    f.provider("android-dependency-request")?;
+    f.provider("required-dependency")?;
     f.ok(&[
         "add",
         "--title",
-        "Verify the Android emulator",
+        "Verify the plugin",
         "--goal",
-        "Verify startup on the Android 36 Google APIs x86_64 emulator",
+        "Verify startup with the fixture plugin",
         "--criterion",
-        "The Android 36 Google APIs x86_64 system image version 7 boots",
+        "The fixture plugin version 7 starts",
     ])?;
     f.ok(&["run", "--one"])?;
     let waiting = f.ok(&["show", "2"])?;
@@ -547,7 +204,7 @@ fn an_unchecked_legacy_worker_dependency_is_verified_on_resume() -> Result {
             let db = f.db()?;
             db.connection().execute(
         "INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,required_version,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,checked_at_ms,created_at_ms)
-         SELECT project_id,task_id,id,'sdk_component','system-images;android-36;google_apis;x86_64','7','task','execution','Android not found','ai','legacy worker','waiting','MISSING: Android SDK is absent',started_at_ms,started_at_ms
+         SELECT project_id,task_id,id,'executable','fixture-plugin','7','task','execution','fixture-plugin: not found','ai','legacy worker','waiting','MISSING: fixture-plugin is absent',started_at_ms,started_at_ms
          FROM attempts WHERE id=?1",
         [run.attempt],
     )?;
@@ -585,7 +242,7 @@ fn an_unchecked_legacy_worker_dependency_is_verified_on_resume() -> Result {
                 |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?, row.get::<_, i64>(2)?)),
             )?;
             assert_eq!(necessity, "dismissed");
-            assert_eq!(observation, "MISSING: Android SDK is absent");
+            assert_eq!(observation, "MISSING: fixture-plugin is absent");
             assert!(checked_at > 0);
             assert_eq!(
                 db.connection().query_row(
@@ -671,7 +328,7 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
     };
     assert!(
         stale
-            .request_live_requirement(1, attempt, "wrong", &replay, "unbound", "")
+            .request_live_requirement(1, attempt, "wrong", &replay)
             .is_err()
     );
     drop(stale);
@@ -708,431 +365,6 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
     assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
     assert_eq!(done["attempts"][0]["id"], attempt);
     Ok(())
-}
-
-#[test]
-fn android_installer_continues_original_attempt_by_mouse_and_keyboard() -> Result {
-    use ktask_rs_mk3::application::{provision::ANDROID_SDK_LICENSE_SHA1, tools::Registration};
-    for queue in [false, true] {
-        for mouse in [false, true] {
-            let f = Fixture::new()?;
-            f.provider("android-dependency-request")?;
-            f.add("Android work")?;
-            f.add("Later work")?;
-            let root = f.scratch.path();
-            let paths = Paths {
-                config: root.join("config/ktask-dev"),
-                state: root.join("state/ktask-dev"),
-                cache: root.join("cache/ktask-dev"),
-                data: root.join("data/ktask-dev"),
-                runtime: root.join("runtime/ktask-dev"),
-                executable: BIN.into(),
-            };
-            let first = f
-                .process()
-                .env("XDG_DATA_HOME", root.join("data"))
-                .args(if queue {
-                    ["run", "--queue"]
-                } else {
-                    ["run", "--one"]
-                })
-                .output()?;
-            assert!(
-                first.status.success(),
-                "{}",
-                String::from_utf8_lossy(&first.stderr)
-            );
-            let waiting = f.ok(&["show", "1"])?;
-            assert_eq!(waiting["state"], "needs_dependency");
-            let attempt = waiting["attempts"][0]["id"].clone();
-            let source = root.join("fixture-sdk-source");
-            fs::create_dir_all(source.join("cmdline-tools/latest/bin"))?;
-            fs::create_dir_all(source.join("licenses"))?;
-            fs::write(
-                source.join("licenses/android-sdk-license"),
-                ANDROID_SDK_LICENSE_SHA1,
-            )?;
-            support::write_executable(&source.join("cmdline-tools/latest/bin/sdkmanager"), br#"#!/bin/sh
-set -eu
-if [ "$1" = --version ]; then echo 16.0; exit 0; fi
-case "$1" in --sdk_root=*) ;; *) exit 23 ;; esac
-sleep 2
-mkdir -p "$ANDROID_HOME/platform-tools" "$ANDROID_HOME/emulator" "$ANDROID_HOME/platforms/android-36" "$ANDROID_HOME/system-images/android-36/google_apis/x86_64"
-printf 'Pkg.Revision=37.0.1\n' > "$ANDROID_HOME/platform-tools/source.properties"
-printf 'Pkg.Revision=37.2.13\n' > "$ANDROID_HOME/emulator/source.properties"
-printf 'Pkg.Revision=2\nAndroidVersion.ApiLevel=36\n' > "$ANDROID_HOME/platforms/android-36/source.properties"
-printf 'Pkg.Revision=7\nAndroidVersion.ApiLevel=36\nSystemImage.TagId=google_apis\nSystemImage.Abi=x86_64\n' > "$ANDROID_HOME/system-images/android-36/google_apis/x86_64/source.properties"
-printf '#!/bin/sh\nexit 0\n' > "$ANDROID_HOME/platform-tools/adb"
-printf '#!/bin/sh\nexit 0\n' > "$ANDROID_HOME/emulator/emulator"
-chmod +x "$ANDROID_HOME/platform-tools/adb" "$ANDROID_HOME/emulator/emulator"
-printf image > "$ANDROID_HOME/system-images/android-36/google_apis/x86_64/system.img"
-"#)?;
-            let mut service = Service::find(f.db()?, &f.root)?.ok_or("fixture project")?;
-            let source_id = service.register_tool(
-                &paths,
-                &Registration {
-                    name: "android-sdk",
-                    version: "cmdline-tools-16",
-                    platform: std::env::consts::OS,
-                    architecture: std::env::consts::ARCH,
-                    components: &[],
-                    path: &source,
-                    managed: false,
-                },
-            )?;
-            service.set_provision_enabled(true)?;
-            service.consent_to_provision("android-36-google-apis-x86_64", source_id)?;
-            drop(service);
-            let fake_kvm = root.join("fake-kvm");
-            fs::write(&fake_kvm, [])?;
-            let wrapper = root.join("ktask-with-kvm");
-            support::write_executable(&wrapper, format!(
-                "#!/bin/sh\nexec /usr/bin/bwrap --dev-bind / / --bind '{}' /dev/kvm -- '{}' \"$@\"\n",
-                fake_kvm.display(), BIN).as_bytes())?;
-            let mut terminal =
-                Terminal::open_project(wrapper.to_str().ok_or("wrapper")?, root, &f.root, 140, 45)?;
-            terminal.screen("original Android attempt waiting", |s| {
-                s.contains("Current #1 · Needs dependency")
-            })?;
-            if mouse {
-                terminal.click("4 Config")?;
-                terminal.screen("configuration opened for Android install", |s| {
-                    s.contains("[t Tools]")
-                })?;
-                terminal.click("t Tools")?;
-            } else {
-                terminal.send("4t")?;
-            }
-            terminal.screen("installer action", |s| s.contains("Project tools"))?;
-            if mouse {
-                let actions = [
-                    "Register",
-                    "Bind",
-                    "Unbind",
-                    "Refresh external",
-                    "Plan",
-                    "Enable automatic",
-                    "Use manual",
-                    "Consent",
-                    "Install",
-                ];
-                for pair in actions.windows(2) {
-                    terminal.click(&format!("< {} >", pair[0]))?;
-                    terminal.screen("next Android tool action", |s| {
-                        s.contains(&format!("< {} >", pair[1]))
-                    })?;
-                }
-                terminal.screen("install selected by mouse", |s| s.contains("< Install >"))?;
-                terminal.click("Apply")?;
-            } else {
-                terminal.send("        ")?;
-                terminal.screen("install selected by keyboard", |s| {
-                    s.contains("< Install >")
-                })?;
-                terminal.send("\x13")?;
-            }
-            terminal.screen("installer started", |s| {
-                s.contains("Android installer started")
-            })?;
-            if mouse {
-                terminal.click("t Tools")?;
-            } else {
-                terminal.send("t")?;
-            }
-            terminal.screen("installer tools during work", |s| {
-                s.contains("Project tools")
-            })?;
-            if mouse {
-                let actions = [
-                    "Register",
-                    "Bind",
-                    "Unbind",
-                    "Refresh external",
-                    "Plan",
-                    "Enable automatic",
-                    "Use manual",
-                    "Consent",
-                    "Install",
-                    "Progress",
-                ];
-                for pair in actions.windows(2) {
-                    terminal.click(&format!("< {} >", pair[0]))?;
-                    terminal.screen("next progress action", |s| {
-                        s.contains(&format!("< {} >", pair[1]))
-                    })?;
-                }
-                terminal.click("Apply")?;
-            } else {
-                terminal.send("         ")?;
-                terminal.screen("progress action", |s| s.contains("< Progress >"))?;
-                terminal.send("\x13")?;
-            }
-            let progress = terminal.screen("installer progress from active operation", |s| {
-                s.contains("Android install progress")
-            })?;
-            assert!(
-                f.ok(&["show", "2"])?["attempts"]
-                    .as_array()
-                    .ok_or("later attempts")?
-                    .is_empty()
-            );
-            crate::support::record(&format!("android progress queue={queue}"), mouse, &progress);
-            if mouse {
-                terminal.click("Close")?;
-            } else {
-                terminal.send("\x1b")?;
-            }
-            let resumed = terminal.screen("installer continued saved session", |s| {
-                s.contains("resumed: true")
-                    && s.contains("Workflow · Implement · repair round 0/10")
-                    && !s.contains("Android install progress")
-            })?;
-            crate::support::record(&format!("android resumed queue={queue}"), mouse, &resumed);
-            // The resumed turn holds until its screen is kept.
-            fs::write(root.join("release-resumed"), "")?;
-            let first_done = support::eventually("original attempt complete", || {
-                let shown = f.ok(&["show", "1"])?;
-                Ok((shown["status"] == "succeeded").then_some(shown))
-            })?;
-            assert_eq!(
-                first_done["attempts"].as_array().ok_or("attempts")?.len(),
-                1
-            );
-            assert_eq!(first_done["attempts"][0]["id"], attempt);
-            if queue {
-                support::eventually("later task runs after first", || {
-                    Ok((f.ok(&["show", "2"])?["status"] == "succeeded").then_some(()))
-                })?;
-            } else {
-                let later = f.ok(&["show", "2"])?;
-                assert_eq!(later["status"], "ready");
-                assert!(later["attempts"].as_array().ok_or("attempts")?.is_empty());
-            }
-            let finished = terminal.screen("saved run mode final state", |s| {
-                if queue {
-                    s.contains("History 2") && s.contains("Queue · complete")
-                } else {
-                    s.contains("History 1")
-                        && s.contains("Queue 1")
-                        && s.contains("Session: Run one · stopped")
-                }
-            })?;
-            crate::support::record(&format!("android finished queue={queue}"), mouse, &finished);
-            terminal.send("q")?;
-            terminal.finish()?;
-        }
-    }
-    Ok(())
-}
-
-#[test]
-fn installed_codex_command_sandbox_uses_owned_android_transport_only() -> Result {
-    use ktask_rs_mk3::application::tools::Registration;
-    for cancel in [false, true] {
-        let f = Fixture::new()?;
-        f.provider(if cancel {
-            "android-transport-cancel"
-        } else {
-            "android-transport"
-        })?;
-        f.add("Owned Android transport")?;
-        let root = f.scratch.path();
-        let codex = Command::new("which").arg("codex").output()?;
-        assert!(
-            codex.status.success(),
-            "installed Codex is required for the command-boundary test"
-        );
-        let codex = String::from_utf8(codex.stdout)?.trim().to_owned();
-        std::os::unix::fs::symlink(codex, root.join("bin/codex-linux-sandbox"))?;
-        let sdk = root.join("owned-sdk");
-        fs::create_dir_all(sdk.join("platform-tools"))?;
-        fs::create_dir_all(sdk.join("emulator"))?;
-        support::write_executable(&sdk.join("platform-tools/adb"), br#"#!/bin/sh
-if [ "$1" = get-state ]; then
-  python3 -c 'import os,socket; s=socket.socket(); s.connect(("127.0.0.1",int(os.environ["KTASK_EMULATOR_PORT"]))); print(s.recv(100).decode().strip())'
-elif [ "$1" = shell ]; then
-  case "$2" in
-    binary) python3 -c 'import sys; sys.stdout.buffer.write(bytes([0,255,65])); sys.stderr.buffer.write(bytes([0,254,66]))' ;;
-    exact) python3 -c 'import sys; sys.stdout.buffer.write(bytes([255])*65536); sys.stderr.buffer.write(bytes([0])*65536)' ;;
-    oversized) python3 -c 'import sys; sys.stdout.buffer.write(bytes([88])*65537)' ;;
-  esac
-elif [ "$1" = install ] || [ "$1" = push ]; then
-  cat "$2"
-elif [ "$1" = pull ]; then
-  printf 'owned-pull' > "$3"
-else echo 'adb fixture'; fi
-"#)?;
-        support::write_executable(
-            &sdk.join("emulator/emulator"),
-            br#"#!/bin/sh
-python3 -u - <<'PY'
-import os, socket
-root=os.environ['KTASK_ANDROID_RUNTIME_ROOT']
-port=int(os.environ['KTASK_EMULATOR_PORT'])
-s=socket.socket()
-s.bind(('127.0.0.1',port))
-s.listen()
-open(root+'/emulator.pid','w').write(str(os.getpid()))
-open(root+'/listening','w').write('ready')
-while True:
-    c,_=s.accept()
-    c.sendall(b'owned\n')
-    c.close()
-PY
-"#,
-        )?;
-        let paths = Paths {
-            config: root.join("config/ktask-dev"),
-            state: root.join("state/ktask-dev"),
-            cache: root.join("cache/ktask-dev"),
-            data: root.join(".local/share/ktask-dev"),
-            runtime: root.join("runtime/ktask-dev"),
-            executable: BIN.into(),
-        };
-        let mut service = Service::find(f.db()?, &f.root)?.ok_or("project")?;
-        let id = service.register_tool(
-            &paths,
-            &Registration {
-                name: "android-sdk",
-                version: "fixture-36",
-                platform: std::env::consts::OS,
-                architecture: std::env::consts::ARCH,
-                components: &[],
-                path: &sdk,
-                managed: false,
-            },
-        )?;
-        service.bind_tool("android-sdk", id, Some(0))?;
-        drop(service);
-        let sentinel = std::net::TcpListener::bind("127.0.0.1:0")?;
-        sentinel.set_nonblocking(true)?;
-        fs::write(root.join("host.apk"), b"outside-project")?;
-        let running = f
-            .process()
-            .env("KTASK_TEST_HOST_APK", root.join("host.apk"))
-            .env(
-                "KTASK_TEST_SENTINEL_PORT",
-                sentinel.local_addr()?.port().to_string(),
-            )
-            .args(["run", "--one"])
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()?;
-        support::eventually("Android emulator runtime exposed", || {
-            Ok(root.join("android-runtime-path").exists().then_some(()))
-        })?;
-        let runtime = PathBuf::from(fs::read_to_string(root.join("android-runtime-path"))?);
-        let inner_pid: u32 = fs::read_to_string(root.join("android-emulator-pid"))?.parse()?;
-        let host_pid =
-            support::eventually("owned emulator visible in outer PID namespace", || {
-                host_android_emulator_pid(&runtime, inner_pid)
-            })?;
-        assert_ne!(
-            host_pid, inner_pid,
-            "emulator must run in a private PID namespace"
-        );
-        let started = support::start_time(host_pid)?.ok_or("owned emulator exited early")?;
-        fs::write(root.join("android-emulator-pid-captured"), b"ready")?;
-        if cancel {
-            support::eventually("Android transport ready for cancellation", || {
-                Ok(root.join("android-transport-ready").exists().then_some(()))
-            })?;
-            f.ok(&["stop", "1"])?;
-        }
-        let output = running.wait_with_output()?;
-        assert!(
-            cancel || output.status.success(),
-            "{}\n{}",
-            String::from_utf8_lossy(&output.stdout),
-            String::from_utf8_lossy(&output.stderr)
-        );
-        assert_eq!(
-            f.ok(&["show", "1"])?["status"],
-            if cancel { "ready" } else { "succeeded" }
-        );
-        assert_eq!(
-            fs::read_to_string(root.join("android-owned-state"))?,
-            "owned\n"
-        );
-        assert_android_broker_files(root)?;
-        assert!(root.join("android-provider-api-connected").exists());
-        assert!(root.join("android-host-denied").exists());
-        assert!(
-            sentinel.accept().is_ok(),
-            "provider could not reach its API sentinel"
-        );
-        assert!(
-            sentinel.accept().is_err(),
-            "an Android command reached the host sentinel"
-        );
-        assert!(!runtime.exists(), "owned Android runtime was not reset");
-        assert_ne!(
-            support::start_time(host_pid)?,
-            Some(started),
-            "owned emulator survived guardian teardown"
-        );
-        f.no_scratch()?;
-    }
-    Ok(())
-}
-
-fn assert_android_broker_files(root: &Path) -> Result {
-    assert_eq!(fs::read(root.join("android-binary-out"))?, [0, 255, 65]);
-    assert_eq!(fs::read(root.join("android-binary-err"))?, [0, 254, 66]);
-    assert_eq!(fs::read(root.join("android-exact-out"))?, vec![255; 65_536]);
-    assert_eq!(fs::read(root.join("android-exact-err"))?, vec![0; 65_536]);
-    assert!(fs::read(root.join("android-oversized-out"))?.is_empty());
-    assert!(fs::read_to_string(root.join("android-oversized-err"))?.contains("capacity"));
-    assert_eq!(fs::read(root.join("android-install-state"))?, b"sub-apk");
-    assert_eq!(fs::read(root.join("android-push-state"))?, b"sub-apk");
-    assert!(
-        fs::read_to_string(root.join("android-forbidden-symlink"))?.contains("Android local files")
-    );
-    assert!(
-        fs::read_to_string(root.join("android-forbidden-cwd"))?
-            .contains("Android caller directory")
-    );
-    assert_eq!(fs::read(root.join("android-root-apk"))?, b"root-apk");
-    assert_eq!(fs::read(root.join("android-root-result"))?, b"root-result");
-    assert_eq!(fs::read(root.join("android-pull-result"))?, b"owned-pull");
-    Ok(())
-}
-
-fn host_android_emulator_pid(runtime: &Path, inner_pid: u32) -> Result<Option<u32>> {
-    let owned_env = format!("KTASK_ANDROID_RUNTIME_ROOT={}", runtime.display());
-    for entry in fs::read_dir("/proc")?.flatten() {
-        let Some(host_pid) = entry
-            .file_name()
-            .to_str()
-            .and_then(|name| name.parse().ok())
-        else {
-            continue;
-        };
-        let Ok(status) = fs::read_to_string(entry.path().join("status")) else {
-            continue;
-        };
-        let nested = status
-            .lines()
-            .find_map(|line| line.strip_prefix("NSpid:"))
-            .map(|line| {
-                line.split_whitespace()
-                    .filter_map(|part| part.parse::<u32>().ok())
-                    .collect::<Vec<_>>()
-            });
-        if !nested.is_some_and(|pids| pids.len() >= 2 && pids.last() == Some(&inner_pid)) {
-            continue;
-        }
-        let Ok(environment) = fs::read(entry.path().join("environ")) else {
-            continue;
-        };
-        if environment
-            .split(|byte| *byte == 0)
-            .any(|variable| variable == owned_env.as_bytes())
-        {
-            return Ok(Some(host_pid));
-        }
-    }
-    Ok(None)
 }
 
 #[test]
@@ -1351,91 +583,6 @@ fn launch_rechecks_a_previously_satisfied_path_before_the_first_attempt() -> Res
 }
 
 #[test]
-fn launch_rechecks_the_sdk_root_used_by_the_new_process() -> Result {
-    let f = Fixture::new()?;
-    f.add("Use installed emulator")?;
-    f.ok(&[
-        "require",
-        "1",
-        "--kind",
-        "sdk_component",
-        "--item",
-        "emulator",
-        "--version",
-        "1.0",
-        "--scope",
-        "host",
-        "--stage",
-        "baseline",
-        "--reproduction",
-        "emulator absent",
-    ])?;
-    let good = f.scratch.path().join("sdk-good");
-    let empty = f.scratch.path().join("sdk-empty");
-    fs::create_dir_all(good.join("emulator"))?;
-    fs::create_dir_all(&empty)?;
-    fs::write(
-        good.join("emulator/source.properties"),
-        "Pkg.Revision=1.0\n",
-    )?;
-    let recheck = f
-        .process()
-        .env("ANDROID_SDK_ROOT", &good)
-        .args(["--json", "dependency-recheck", "1"])
-        .output()?;
-    assert!(
-        recheck.status.success(),
-        "{}",
-        String::from_utf8_lossy(&recheck.stderr)
-    );
-    assert_eq!(
-        serde_json::from_slice::<Value>(&recheck.stdout)?["data"]["passed"],
-        true
-    );
-
-    let changed = f
-        .process()
-        .env("ANDROID_SDK_ROOT", &empty)
-        .args(["run", "--one"])
-        .output()?;
-    assert!(
-        changed.status.success(),
-        "{}",
-        String::from_utf8_lossy(&changed.stderr)
-    );
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
-    assert!(waiting["attempts"].as_array().unwrap().is_empty());
-    assert!(!f.scratch.path().join("provider-invocations").exists());
-    let recheck = f
-        .process()
-        .env("ANDROID_SDK_ROOT", &good)
-        .args(["--json", "dependency-recheck", "1"])
-        .output()?;
-    assert!(
-        recheck.status.success(),
-        "{}",
-        String::from_utf8_lossy(&recheck.stderr)
-    );
-    assert_eq!(
-        serde_json::from_slice::<Value>(&recheck.stdout)?["data"]["passed"],
-        true
-    );
-    let run = f
-        .process()
-        .env("ANDROID_SDK_ROOT", &good)
-        .args(["run", "--one"])
-        .output()?;
-    assert!(
-        run.status.success(),
-        "{}",
-        String::from_utf8_lossy(&run.stderr)
-    );
-    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
-    Ok(())
-}
-
-#[test]
 fn launch_rechecks_a_replaced_version_before_resuming_the_same_attempt() -> Result {
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
@@ -1539,12 +686,12 @@ fn failed_retry_waits_for_a_changed_tool_without_rewriting_the_failed_attempt() 
 fn compound_check_does_not_confirm_its_optional_first_executable() -> Result {
     let f = Fixture::new()?;
     f.provider("optional-baseline-dependency")?;
-    f.add("Verify the required check without optional Android tooling")?;
+    f.add("Verify the required check without optional tooling")?;
     f.ok(&[
         "check-set",
         "build",
         "--command",
-        "fixture-adb --version || true; fixture-required --check",
+        "fixture-optional --version || true; fixture-required --check",
     ])?;
     f.ok(&["init", "--check-before-task", "on"])?;
 
@@ -1554,7 +701,7 @@ fn compound_check_does_not_confirm_its_optional_first_executable() -> Result {
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
     let db = f.db()?;
     let necessity: String = db.connection().query_row(
-        "SELECT necessity FROM task_requirements WHERE item='fixture-adb'",
+        "SELECT necessity FROM task_requirements WHERE item='fixture-optional'",
         [],
         |row| row.get(0),
     )?;
@@ -1565,7 +712,7 @@ fn compound_check_does_not_confirm_its_optional_first_executable() -> Result {
         |row| row.get(0),
     )?;
     assert!(
-        report.contains("fixture-adb") && report.contains("fixture-required"),
+        report.contains("fixture-optional") && report.contains("fixture-required"),
         "{report}"
     );
     assert!(
@@ -1961,90 +1108,6 @@ fn declared_rg_waits_before_any_attempt_and_blocks_queue() -> Result {
             .unwrap()
             .is_empty()
     );
-    Ok(())
-}
-
-#[test]
-fn sdk_component_probe_waits_without_download_or_attempt() -> Result {
-    let f = Fixture::new()?;
-    f.add("Needs Android emulator")?;
-    f.ok(&[
-        "require",
-        "1",
-        "--kind",
-        "sdk_component",
-        "--item",
-        "system-images;android-36;google_apis;x86_64",
-        "--version",
-        "1.0",
-        "--scope",
-        "host",
-        "--stage",
-        "baseline",
-        "--reproduction",
-        "emulator system image android-36 is absent",
-    ])?;
-    let sdk = f.scratch.path().join("android-sdk");
-    fs::create_dir(&sdk)?;
-    let run = f
-        .process()
-        .env("ANDROID_SDK_ROOT", &sdk)
-        .args(["run", "--one"])
-        .output()?;
-    assert!(
-        run.status.success(),
-        "{}",
-        String::from_utf8_lossy(&run.stderr)
-    );
-    assert!(String::from_utf8_lossy(&run.stdout).contains("Waiting for dependency"));
-    assert!(
-        f.ok(&["current"])?["attempts"]
-            .as_array()
-            .unwrap()
-            .is_empty()
-    );
-    let component = sdk.join("system-images/android-36/google_apis/x86_64");
-    fs::create_dir_all(&component)?;
-    fs::write(component.join("source.properties"), "Pkg.Revision=2.0\n")?;
-    let wrong = f
-        .process()
-        .env("ANDROID_SDK_ROOT", &sdk)
-        .args(["--json", "dependency-recheck", "1"])
-        .output()?;
-    assert!(wrong.status.success());
-    let wrong: Value = serde_json::from_slice(&wrong.stdout)?;
-    assert_eq!(wrong["data"]["passed"], false);
-    assert!(
-        wrong["data"]["dependencies"][0]["observed"]
-            .as_str()
-            .unwrap()
-            .starts_with("WRONG_VERSION:")
-    );
-    fs::write(
-        component.join("source.properties"),
-        "Pkg.Revision=1.0\nAndroidVersion.ApiLevel=36\nSystemImage.TagId=google_apis\nSystemImage.Abi=x86_64\n",
-    )?;
-    fs::write(component.join("system.img"), b"fixture image")?;
-    fs::create_dir_all(sdk.join("licenses"))?;
-    fs::write(
-        sdk.join("licenses/android-sdk-license"),
-        ktask_rs_mk3::application::provision::ANDROID_SDK_LICENSE_SHA1,
-    )?;
-    fs::create_dir_all(sdk.join("platform-tools"))?;
-    fs::create_dir_all(sdk.join("emulator"))?;
-    support::write_executable(&sdk.join("platform-tools/adb"), b"#!/bin/sh\necho adb\n")?;
-    support::write_executable(
-        &sdk.join("emulator/emulator"),
-        b"#!/bin/sh\necho emulator\n",
-    )?;
-    let ready = f
-        .process()
-        .env("ANDROID_SDK_ROOT", &sdk)
-        .args(["--json", "dependency-recheck", "1"])
-        .output()?;
-    assert!(ready.status.success());
-    let ready: Value = serde_json::from_slice(&ready.stdout)?;
-    assert_eq!(ready["data"]["passed"], true);
     Ok(())
 }
 
@@ -5371,7 +4434,7 @@ fn historical_transcript_recovery_runs_after_launch_and_resumes_past_an_oversize
             false,
         )?;
         let check = history.checks()?.remove(0);
-        let step = history.start_check(&run, &check, "unbound")?;
+        let step = history.start_check(&run, &check)?;
         history.output(&run, "stdout", output)?;
         history.finish_check(&step, true, "Recorded", Some(0), None)?;
         let relative = format!("evidence/attempt-{}/step-{}.log", run.attempt, step.id);
@@ -9236,9 +8299,9 @@ case "$prompt" in *"Independently verify a worker dependency request"*)
  if [ -f "$HOME/delivery-dependency-mode" ] && [ "$(cat "$HOME/delivery-dependency-mode")" = dismissed ]; then
   reply='{{\"required\":false,\"reason\":\"The release hook only requires its manifest. Continue with the authorized repair.\"}}'
  elif [ '{mode}' = optional-baseline-dependency ]; then
-  reply='{{\"required\":false,\"reason\":\"The supervisor check explicitly tolerates the optional Android tool failing. Restore fixture-required and rerun the check.\"}}'
+  reply='{{\"required\":false,\"reason\":\"The supervisor check explicitly tolerates the optional tool failing. Restore fixture-required and rerun the check.\"}}'
  elif [ '{mode}' = irrelevant-dependency ]; then
-  reply='{{\"required\":false,\"reason\":\"The text-file criterion and its enabled build check require no Android runtime. Continue with the existing text check.\"}}'
+  reply='{{\"required\":false,\"reason\":\"The text-file criterion and its enabled build check require no plugin. Continue with the existing text check.\"}}'
  else
   reply='{{\"required\":true,\"reason\":\"The fixture acceptance procedure requires the named runtime and version.\"}}'
  fi
@@ -9301,46 +8364,6 @@ if [ '{mode}' = check-timeout ] && [ "$model" = remediation ]; then
  cat "$HOME/timeout-judge-reply"
  if grep -q '"type":"turn.failed"' "$HOME/timeout-judge-reply"; then exit 2; fi
  exit 0
-fi
-if [ '{mode}' = android-transport ] || [ '{mode}' = android-transport-cancel ]; then
- if [ "$model" = execution ]; then
-  bash -c 'echo api >/dev/tcp/127.0.0.1/'"$KTASK_TEST_SENTINEL_PORT" || exit 51
-  touch "$HOME/android-provider-api-connected"
-  profile='{{"type":"external","network":"restricted"}}'
-  codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- sh -c 'mkdir -p "$ANDROID_AVD_HOME/fixture.avd"' || exit 52
-  codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- emulator -avd fixture -port "$KTASK_EMULATOR_PORT" || exit 53
-  # Like support::PATIENCE, these waits only end a hang: giving up on a slow start fails
-  # the turn, and its retry reaches the API sentinel a second time.
-  i=0; while [ ! -f "$KTASK_ANDROID_RUNTIME_ROOT/listening" ] && [ "$i" -lt 3000 ]; do i=$((i+1)); sleep .02; done
-  [ -f "$KTASK_ANDROID_RUNTIME_ROOT/listening" ] || exit 54
-  cat "$KTASK_ANDROID_RUNTIME_ROOT/emulator.pid" > "$HOME/android-emulator-pid"
-  printf '%s' "$KTASK_ANDROID_RUNTIME_ROOT" > "$HOME/android-runtime-path"
-  i=0; while [ ! -f "$HOME/android-emulator-pid-captured" ] && [ "$i" -lt 3000 ]; do i=$((i+1)); sleep .02; done
-  [ -f "$HOME/android-emulator-pid-captured" ] || exit 61
-  codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- adb get-state > "$HOME/android-owned-state" || exit 55
-  mkdir -p app
-  printf root-apk > fixture.apk
-  printf sub-apk > app/fixture.apk
-  printf root-result > result.bin
-  codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- adb shell binary > "$HOME/android-binary-out" 2> "$HOME/android-binary-err" || exit 62
-  codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- adb shell exact > "$HOME/android-exact-out" 2> "$HOME/android-exact-err" || exit 63
-  if codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- adb shell oversized > "$HOME/android-oversized-out" 2> "$HOME/android-oversized-err"; then exit 64; fi
-  codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- sh -c 'cd app && adb install fixture.apk' > "$HOME/android-install-state" || exit 58
-  codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- sh -c 'cd app && adb push fixture.apk /remote' > "$HOME/android-push-state" || exit 65
-  codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- sh -c 'cd app && adb pull /remote result.bin' || exit 66
-  ln -s "$KTASK_TEST_HOST_APK" app/escape.apk
-  if codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- sh -c 'cd app && adb install escape.apk' > "$HOME/android-forbidden-symlink" 2>&1; then exit 67; fi
-  if codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- sh -c 'cd .. && adb install host.apk' > "$HOME/android-forbidden-cwd" 2>&1; then exit 68; fi
-  cp fixture.apk "$HOME/android-root-apk"
-  cp result.bin "$HOME/android-root-result"
-  cp app/result.bin "$HOME/android-pull-result"
-  if codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- adb install "$KTASK_TEST_HOST_APK" > "$HOME/android-forbidden-file" 2>&1; then exit 59; fi
-  if codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- adb -H 127.0.0.1 -P "$KTASK_TEST_SENTINEL_PORT" get-state > "$HOME/android-forbidden-out" 2>&1; then exit 56; fi
-  if codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- adb -s personal-device get-state > "$HOME/android-forbidden-serial" 2>&1; then exit 60; fi
-  if codex-linux-sandbox --sandbox-policy-cwd "$PWD" --permission-profile "$profile" -- python3 -c 'import socket;socket.socket().connect(("127.0.0.1", 9))' > "$HOME/android-direct-out" 2>&1; then exit 57; fi
-  touch "$HOME/android-host-denied"
-  if [ '{mode}' = android-transport-cancel ]; then touch "$HOME/android-transport-ready"; sleep 30; fi
- fi
 fi
 if [ "$model" = execution ] && [ -f "$HOME/change-source-each-turn" ]; then
  printf 'repair\n' >> repair-progress.txt
@@ -9496,17 +8519,14 @@ case '{mode}' in
    cat "$artifact" > "$HOME/repair-capture-read" || exit 23
    if (printf tamper >> "$artifact") 2>/dev/null; then exit 24; fi
   fi;;
- dependency-request|dependency-baseline|dependency-crash|android-dependency-request|irrelevant-dependency|optional-baseline-dependency)
+ dependency-request|dependency-baseline|dependency-crash|required-dependency|irrelevant-dependency|optional-baseline-dependency)
   if [ '{mode}' = optional-baseline-dependency ] && [ "$model" = execution ] && [ -f "$HOME/dependency-requested" ]; then
    printf '#!/bin/sh\nexit 0\n' > "$HOME/bin/fixture-required"
    chmod +x "$HOME/bin/fixture-required"
   fi
   if [ '{mode}' = irrelevant-dependency ] && [ "$model" = execution ] && [ -f "$HOME/dependency-requested" ]; then
    callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
-   eval "$callback --kind sdk_component --item 'system-images;android-36;google_apis;x86_64' --version 7 --scope task --stage execution --reproduction 'unchanged unsupported request'" > "$HOME/dependency-duplicate-receipt" || exit 33
-  fi
-  if [ '{mode}' = android-dependency-request ] && [ "$model" = execution ] && [ -f "$HOME/dependency-requested" ]; then
-   until [ -f "$HOME/release-resumed" ]; do sleep 0.05; done
+   eval "$callback --kind executable --item fixture-plugin --version 7 --scope task --stage execution --reproduction 'unchanged unsupported request'" > "$HOME/dependency-duplicate-receipt" || exit 33
   fi
   if [ "$model" = execution ] && [ ! -f "$HOME/dependency-requested" ]; then
    if [ '{mode}' = dependency-crash ]; then
@@ -9521,11 +8541,10 @@ case '{mode}' in
    version=1.2.3
    stage=execution
    if [ '{mode}' = dependency-baseline ] || [ '{mode}' = dependency-crash ]; then item=fixture-rg; version=; stage=baseline; fi
-   if [ '{mode}' = optional-baseline-dependency ]; then item=fixture-adb; version=; stage=baseline; fi
-   kind=executable
-   if [ '{mode}' = android-dependency-request ] || [ '{mode}' = irrelevant-dependency ]; then kind=sdk_component; item='system-images;android-36;google_apis;x86_64'; version=7; fi
+   if [ '{mode}' = optional-baseline-dependency ]; then item=fixture-optional; version=; stage=baseline; fi
+   if [ '{mode}' = required-dependency ] || [ '{mode}' = irrelevant-dependency ]; then item=fixture-plugin; version=7; fi
    option=; if [ -n "$version" ]; then option="--version $version"; fi
-   eval "$callback --kind $kind --item '$item' $option --scope task --stage $stage --reproduction 'fixture tool: command not found'" > "$HOME/dependency-receipt" || exit 32
+   eval "$callback --kind executable --item '$item' $option --scope task --stage $stage --reproduction 'fixture tool: command not found'" > "$HOME/dependency-receipt" || exit 32
    if [ '{mode}' = dependency-crash ]; then
     eval "$callback --kind executable --item $item $option --scope task --stage $stage --reproduction 'fixture tool: command not found'" > "$HOME/dependency-duplicate-receipt" || exit 33
     touch "$HOME/dependency-committed"
@@ -10809,164 +9828,6 @@ fn changing_source_while_review_is_paused_invalidates_saved_proof() -> Result {
     t.send("q")?;
     t.finish()?;
     f.no_scratch()?;
-    Ok(())
-}
-
-#[test]
-fn tool_drift_during_check_waits_without_spending_a_repair_round() -> Result {
-    let f = Fixture::new()?;
-    f.provider("normal")?;
-    f.add("Check while a registered tool changes")?;
-    let install = f.scratch.path().join("rg-during-check");
-    fs::create_dir_all(install.join("bin"))?;
-    let binary = install.join("bin/rg");
-    support::write_executable(&binary, b"#!/bin/sh\necho 'rg 14.1'\n")?;
-    let id = f.ok(&[
-        "tool",
-        "register",
-        "rg",
-        "14.1",
-        std::env::consts::OS,
-        std::env::consts::ARCH,
-        install.to_str().ok_or("tool path")?,
-    ])?["id"]
-        .as_i64()
-        .ok_or("generation id")?;
-    f.ok(&["tool", "bind", "rg", &id.to_string(), "--if-version", "0"])?;
-    let marker = f.scratch.path().join("check-started");
-    f.ok(&[
-        "check-set",
-        "build",
-        "--command",
-        &format!(
-            "test ! -f result.txt || (touch '{}'; sleep 2; test -f result.txt)",
-            marker.display()
-        ),
-    ])?;
-    let mut run = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
-    support::eventually("check started", || Ok(marker.exists().then_some(())))?;
-    support::write_executable(&binary, b"#!/bin/sh\necho 'rg 14.2'\n")?;
-    assert!(run.0.wait()?.success());
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
-    assert_eq!(waiting["attempts"][0]["wait_reason"], "dependency");
-    let db = f.db()?;
-    let round: i64 =
-        db.connection()
-            .query_row("SELECT repair_round FROM attempt_progress", [], |r| {
-                r.get(0)
-            })?;
-    assert_eq!(round, 0);
-    let remediation: i64 = db.connection().query_row(
-        "SELECT count(*) FROM attempt_steps WHERE role='remediation'",
-        [],
-        |r| r.get(0),
-    )?;
-    assert_eq!(remediation, 0);
-    Ok(())
-}
-
-#[test]
-fn resumed_review_rechecks_after_binding_or_generation_change() -> Result {
-    for refresh in [false, true] {
-        let f = Fixture::new()?;
-        f.provider("slow-review")?;
-        f.add("Recheck after tool environment changes")?;
-        let install = f.scratch.path().join("rg-14");
-        fs::create_dir_all(install.join("bin"))?;
-        support::write_executable(&install.join("bin/rg"), b"#!/bin/sh\necho 'rg 14.1'\n")?;
-        let register = |path: &Path, version: &str| -> Result<i64> {
-            let value = f.ok(&[
-                "tool",
-                "register",
-                "rg",
-                version,
-                std::env::consts::OS,
-                std::env::consts::ARCH,
-                path.to_str().ok_or("tool path")?,
-            ])?;
-            Ok(value["id"].as_i64().ok_or("generation id")?)
-        };
-        let first = register(&install, "14.1")?;
-        f.ok(&[
-            "tool",
-            "bind",
-            "rg",
-            &first.to_string(),
-            "--if-version",
-            "0",
-        ])?;
-        let run = Running(
-            f.process()
-                .args(["run", "--one"])
-                .stdout(Stdio::null())
-                .spawn()?,
-        );
-        support::eventually("review started", || {
-            Ok(f.scratch
-                .path()
-                .join("review-started")
-                .exists()
-                .then_some(()))
-        })?;
-        f.pause_runner(run)?;
-        let db = f.db()?;
-        let before: i64 = db.connection().query_row(
-            "SELECT count(*) FROM attempt_steps WHERE role='check' AND state='succeeded'",
-            [],
-            |r| r.get(0),
-        )?;
-        assert_eq!(before, 1);
-        if refresh {
-            support::write_executable(&install.join("bin/rg"), b"#!/bin/sh\necho 'rg 14.2'\n")?;
-            f.ok(&[
-                "tool",
-                "refresh",
-                &first.to_string(),
-                "14.2",
-                "--if-version",
-                "1",
-            ])?;
-        } else {
-            let second = f.scratch.path().join("rg-15");
-            fs::create_dir_all(second.join("bin"))?;
-            support::write_executable(&second.join("bin/rg"), b"#!/bin/sh\necho 'rg 15.0'\n")?;
-            let id = register(&second, "15.0")?;
-            f.ok(&["tool", "bind", "rg", &id.to_string(), "--if-version", "1"])?;
-        }
-        f.provider("normal")?;
-        let result = f.process().args(["run", "--one"]).output()?;
-        assert!(
-            result.status.success(),
-            "{}",
-            String::from_utf8_lossy(&result.stderr)
-        );
-        let after: i64 = db.connection().query_row("SELECT count(*) FROM attempt_steps WHERE role='check' AND state='succeeded' AND reused_from_step_id IS NULL",[],|r|r.get(0))?;
-        assert_eq!(
-            after, 2,
-            "new environment must run a new check before review"
-        );
-        let explained: i64 = db.connection().query_row(
-            "SELECT count(*) FROM attempt_output WHERE content LIKE '%Tool environment changed since verification%'",
-            [], |r| r.get(0)
-        )?;
-        assert!(
-            explained > 0,
-            "environment-only invalidation must name its cause"
-        );
-        let round: i64 =
-            db.connection()
-                .query_row("SELECT repair_round FROM attempt_progress", [], |r| {
-                    r.get(0)
-                })?;
-        assert_eq!(round, 0);
-        assert_eq!(f.ok(&["show", "1"])?["state"], "done");
-    }
     Ok(())
 }
 

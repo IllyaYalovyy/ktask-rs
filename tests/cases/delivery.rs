@@ -1719,7 +1719,6 @@ fn changed_delivery_policy_never_publishes_a_failed_local_tasks_unreviewed_basel
                 context: "Retained local task".into(),
                 evidence: String::new(),
                 verified_tree: String::new(),
-                verified_environment: String::new(),
                 why: String::new(),
             },
         )?;

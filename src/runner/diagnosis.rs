@@ -80,10 +80,8 @@ pub(super) fn diagnose(
         false,
     )?;
     let evidence = format!(
-        "{}\n{evidence}\nResolved project tools: {}. Environment fingerprint: {}.\nRead/search with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]; follow next_offset.",
+        "{}\n{evidence}\nRead/search with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]; follow next_offset.",
         inquiry.context,
-        ctx.tools.description,
-        ctx.tools.fingerprint,
         ctx.paths.executable.display()
     );
     let prompt = prompt::compose(

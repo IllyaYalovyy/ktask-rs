@@ -4,7 +4,6 @@
 //! bounds automatic retries and waits; `session` continues a detached supervisor; `log`
 //! keeps its runner log.
 pub(crate) mod agent;
-pub(crate) mod android_transport;
 mod attempt;
 mod backoff;
 pub(crate) mod callback;
@@ -47,10 +46,7 @@ pub use backoff::wait_for_limit_reset;
 pub(crate) use log::rotate_log;
 pub use queue::{holds_own_work, run};
 pub(crate) use session::{TerminalLaunch, background_from_terminal, terminal_queue_start};
-pub use session::{
-    background, background_run, continue_after_intervention, continue_after_provision,
-    supervisor_alive,
-};
+pub use session::{background, background_run, continue_after_intervention, supervisor_alive};
 pub(crate) use turn::provider_invocation;
 
 use crate::{

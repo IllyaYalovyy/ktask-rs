@@ -1,0 +1,66 @@
+@@ provider denial wait · 110x32 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs dependency   |   Queue 1 · History 0
+ Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: co…
+ #1 Use a worker-denied tool
+ Dependency setup needed · r Recheck after setup · u Readiness · s Stop
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+│Needs dependency · AI                       ││Goal: Create result.txt containing verified                   │
+│Attempt 1                                   ││Proof: result.txt contains verified                           │
+│Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────╯
+│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
+│Tokens none reported yet                    ││Outcome: Waiting                                              │
+│? new tokens                                ││                                                              │
+│Budget 0 of 3 used                          ││Execution · interrupted · codex/execution verdict: executable │
+│Run blocked (1) · u Readiness               ││missing-runtime-tool 1.2.3: fixture tool: command not found   │
+│Execution   ! interrupted                   ││                                                              │
+│Remediation ! waiting                       ││Remediation · waiting · codex/remediation verdict: The        │
+╰────────────────────────────────────────────╯│fixture acceptance procedure requires the named runtime and   │
+╭ Activity · #1 · l: all ────────────────────╮│version.                                                      │
+│• Prerequisite probe did not pass:          ││                                                              │
+│  executable missing-runtime-tool:…         ││Supervisor outcome: Prerequisite probe did not pass:          │
+│• Supervisor yielded this attempt for resume││executable missing-runtime-tool: PROVIDER_DENIED|Worker       │
+│• executable missing-runtime-tool 1.2.3:    ││access is still denied; repair the tool, then Recheck.        │
+│  fixture tool: command not found           ││Observed: FAILED: --version exited 1:                         │
+│• executable missing-runtime-tool:          ││/tmp/ktask-screens-----------------------/ktask-test-scratch/r│
+│  Requested version 1.2.3. The fixture…     ││un-000000/bin/missing-runtime-tool: line 3:                   │
+╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+[Copy] [r Recheck] [s Stop] [D Mark done] [u Readiness] [m Run mode] [Enter Details] [o Log] [a Add]
+[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+Dependency not verified · u Readiness shows the observed result
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ provider denial repaired · 110x32 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: co…
+ #1 Use a worker-denied tool
+ Paused · r Resume continues this attempt · s Stop returns it to Pending
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+│Paused · AI                                 ││Goal: Create result.txt containing verified                   │
+│Attempt 1                                   ││Proof: result.txt contains verified                           │
+│Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────╯
+│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ─────────────────────╮
+│Tokens none reported yet                    ││Execution started; results require checks, review and         │
+│? new tokens                                ││validation                                                    │
+│Budget 0 of 3 used                          ││execution: codex/execution · new session                      │
+│Can run · u Readiness                       ││Verifying worker dependency: codex/remediation · read-only    │
+│Execution   ! interrupted                   ││Remediation decision: {"required":true,"reason":"The fixture  │
+│Remediation ✓ succeeded                     ││acceptance procedure requires the named runtime and version."}│
+╰────────────────────────────────────────────╯│Dependency confirmed: executable missing-runtime-tool:        │
+╭ Activity · #1 · l: all ────────────────────╮│Requested version 1.2.3. The fixture acceptance procedure     │
+│• All prerequisites verified; Run resumes   ││requires the named runtime and version.                       │
+│  the task                                  ││                                                              │
+│• Prerequisite probe did not pass:          ││                                                              │
+│  executable missing-runtime-tool:…         ││                                                              │
+│• Supervisor yielded this attempt for resume││                                                              │
+│• executable missing-runtime-tool 1.2.3:    ││                                                              │
+│  fixture tool: command not found           ││                                                              │
+╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+[Copy] [r Resume] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [m Run mode]
+[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+
+Dependencies verified · r Resume continues the task
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

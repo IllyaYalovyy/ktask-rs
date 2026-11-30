@@ -53,8 +53,8 @@ pub(super) fn guard(paths: &Paths) -> Result<Scratch> {
 }
 
 /// What the agent may not write: ktask's own records, caches and program, in both
-/// instances, every other registered project and the bound tool installations. Its own
-/// scratch directory stays writable inside the protected cache.
+/// instances, and every other registered project. Its own scratch directory stays
+/// writable inside the protected cache.
 pub(super) fn sandbox(fixing: &Fixing, shim: &Path) -> Result<Sandbox> {
     let paths = &fixing.paths;
     for directory in [&paths.state, &paths.config] {
@@ -84,14 +84,6 @@ pub(super) fn sandbox(fixing: &Fixing, shim: &Path) -> Result<Sandbox> {
         }
         protected.push(root);
     }
-    protected.extend(
-        fixing
-            .service
-            .tools()?
-            .into_iter()
-            .filter(|tool| tool.bound)
-            .map(|tool| tool.path),
-    );
     Sandbox::for_repair(&fixing.root, &protected)
 }
 
@@ -218,8 +210,8 @@ Besides ktask commands:
   {run} step '<what you did>' '<result>'   record each change you make outside ktask commands, right after you make it
   {run} left '<what and why>'   something you will not or may not do
 
-You may: use those ktask commands for this project (configuration, checks, models, limits, delivery, task edits, adding and moving tasks, stop, restart, retry, and answering a question only when the instruction gives the answer); repair the project folder and its Git state; change this account's setup when the fix needs it, for example install a missing tool into your home directory.
-You may not: delete or move projects, touch other projects, shut ktask down, mark tasks done or cancel them, approve drafts unless the instruction says so, or use sudo or any elevated privilege. A refused step is recorded as left for the owner; do not work around it.
+You may: use those ktask commands for this project (configuration, checks, models, limits, delivery, task edits, adding and moving tasks, stop, restart, retry, and answering a question only when the instruction gives the answer); repair the project folder and its Git state; change this account's setup when the fix needs it.
+You may not: delete or move projects, touch other projects, shut ktask down, mark tasks done or cancel them, approve drafts unless the instruction says so, install, provision or change the project's dependencies or toolchains (the owner does), or use sudo or any elevated privilege. A refused step is recorded as left for the owner; do not work around it.
 Git: never discard work. Commit or stash with a message containing 'agent fix #{id}'. Never reset, clean, restore, rebase, amend, force-push, or delete branches, tags or stashes.
 Code: do not write or edit the project's code, tests or documents. Add a task for such a change, with what is wrong and how to verify it.
 {network}
@@ -261,7 +253,6 @@ fn invocation(
             ),
         ]);
     }
-    let tools = fixing.service.resolve_tools(&fixing.paths).ok();
     let mut invocation = runner::provider_invocation(
         provider,
         launch,
@@ -273,16 +264,7 @@ fn invocation(
     )?;
     invocation.sandbox = Some(sandbox.clone());
     invocation.scratch_limits = Some(fixing.service.project_scratch_limits()?);
-    let mut path = std::env::var("PATH").unwrap_or_else(|_| "/usr/local/bin:/usr/bin:/bin".into());
-    if let Some(tools) = tools {
-        for (key, value) in tools.env {
-            if key == "PATH" {
-                path = value;
-            } else {
-                invocation.env.push((key, value));
-            }
-        }
-    }
+    let path = std::env::var("PATH").unwrap_or_else(|_| "/usr/local/bin:/usr/bin:/bin".into());
     invocation.env.extend([
         ("PATH".into(), format!("{}:{path}", shim.display())),
         ("KTASK_FIX_ID".into(), fixing.id.to_string()),
@@ -295,8 +277,6 @@ fn invocation(
         task: 0,
         attempt: 0,
         token: fixing.token.clone(),
-        environment_fingerprint: String::new(),
-        environment_path: String::new(),
         fix: Some(Box::new(FixScope {
             id: fixing.id,
             project_id: fixing.service.project_id,

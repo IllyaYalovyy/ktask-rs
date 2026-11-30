@@ -75,7 +75,7 @@ pub(super) fn resolve(
         progress.context,
         report,
         if unchanged {
-            "The previous timeout repair left the check's source tree, command, tool environment and effective timeout unchanged. A worker cannot retry this repair."
+            "The previous timeout repair left the check's source tree, command and effective timeout unchanged. A worker cannot retry this repair."
         } else if !repair_available {
             "All ten repair rounds have been used."
         } else {

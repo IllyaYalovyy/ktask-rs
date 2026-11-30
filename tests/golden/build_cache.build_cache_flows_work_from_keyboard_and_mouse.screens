@@ -60,8 +60,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's default selection.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Not managed (opt in to clean) · 100x32 · keyboard+mouse
@@ -93,8 +93,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's │< Save limits >   click / Space to change                                   │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Adopt project target · 100x32 · keyboard+mouse
@@ -126,8 +126,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's │< Adopt project target >   click / Space to change                          │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Adopt build cache? · 100x32 · keyboard+mouse
@@ -159,8 +159,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's default selection.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Build cache owned · 100x32 · keyboard+mouse
@@ -192,8 +192,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's default selection.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Build cache owned: /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/target
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Owned: · 100x32 · keyboard
@@ -225,8 +225,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's │< Save limits >   click / Space to change                                   │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Build cache╰────────────────────────────────────────────────────────────────────────────╯5/target
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Build cache limits saved · 100x32 · keyboard+mouse
@@ -258,8 +258,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's default selection.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Build cache limits saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Clean obsolete · 100x32 · keyboard
@@ -291,8 +291,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's │< Clean obsolete >   click / Space to change                                │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Build cache╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Clean build caches? · 100x32 · keyboard+mouse
@@ -324,8 +324,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's default selection.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Build cache limits saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Build cache cleaned · 100x32 · keyboard+mouse
@@ -357,8 +357,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's default selection.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Build cache cleaned: 640.0 KiB freed, 0 abandoned scratch run(s) reclaimed
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Clean obsolete · 100x32 · mouse
@@ -390,8 +390,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's │< Clean obsolete >   click / Space to change                                │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Owned: · 100x32 · mouse
@@ -423,8 +423,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's │< Save limits >   click / Space to change                                   │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Build cache╰────────────────────────────────────────────────────────────────────────────╯2/target
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Clean obsolete #2 · 100x32 · mouse
@@ -456,7 +456,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's │< Clean obsolete >   click / Space to change                                │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Build cache╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

@@ -3,7 +3,6 @@
 //! the commands of an agent fix.
 use crate::{
     application::{Actor, ActorKind, Definition, Kind, Service, dependency::Requirement},
-    runner::android_transport::{Endpoint, MAX_RESPONSE, Output},
     storage::{Database, Error, Result},
 };
 use serde::{Deserialize, Serialize};
@@ -22,6 +21,10 @@ use std::{
 };
 
 const MAX_REQUEST: u64 = 65_536;
+const MAX_OUTPUT: u64 = 64 * 1024;
+// JSON encodes each byte as at most three digits and a separator. Both streams
+// retain their 64 KiB payload limits; this only bounds the response envelope.
+const MAX_RESPONSE: u64 = 8 * MAX_OUTPUT + 4096;
 static REQUEST_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -31,8 +34,6 @@ pub struct Capability {
     pub task: i64,
     pub attempt: i64,
     pub token: String,
-    pub environment_fingerprint: String,
-    pub environment_path: String,
     /// Set for an agent fix turn, which has no task or attempt of its own.
     #[serde(default)]
     pub fix: Option<Box<FixScope>>,
@@ -66,16 +67,18 @@ enum Request {
         token: String,
         requirement: Requirement,
     },
-    Android {
-        token: String,
-        operation: String,
-        args: Vec<String>,
-        cwd: PathBuf,
-    },
     Fix {
         token: String,
         args: Vec<String>,
     },
+}
+
+/// What a fix command printed and how it ended.
+#[derive(Clone, Serialize, Deserialize)]
+pub struct Output {
+    pub code: i32,
+    pub stdout: Vec<u8>,
+    pub stderr: Vec<u8>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -100,26 +103,6 @@ pub fn dependency(token: &str, requirement: &Requirement) -> Result<i64> {
     send(Request::Dependency {
         token: token.into(),
         requirement: requirement.clone(),
-    })
-}
-
-pub fn android(token: &str, operation: &str, args: &[String]) -> Result<Output> {
-    let cwd = std::env::current_dir()?;
-    let reply = exchange(
-        Request::Android {
-            token: token.into(),
-            operation: operation.into(),
-            args: args.to_vec(),
-            cwd,
-        },
-        Duration::from_secs(120),
-    )?;
-    reply.output.ok_or_else(|| {
-        Error::Conflict(
-            reply
-                .error
-                .unwrap_or_else(|| "Android command returned no result".into()),
-        )
     })
 }
 
@@ -215,11 +198,7 @@ pub struct Server {
 }
 
 impl Server {
-    pub fn start(
-        scratch: &Path,
-        capability: Capability,
-        android: Option<Endpoint>,
-    ) -> Result<Self> {
+    pub fn start(scratch: &Path, capability: Capability) -> Result<Self> {
         let path = scratch.join("callback");
         fs::create_dir(&path)?;
         let directory_fd = File::open(&path)?;
@@ -234,7 +213,7 @@ impl Server {
                 if let Ok(entries) = fs::read_dir(&directory) {
                     for entry in entries.flatten() {
                         if entry.path().extension().is_some_and(|ext| ext == "ready") {
-                            serve(&entry.path(), &capability, android.as_ref(), &stopping);
+                            serve(&entry.path(), &capability, &stopping);
                         }
                     }
                 }
@@ -262,7 +241,7 @@ impl Drop for Server {
     }
 }
 
-fn serve(ready: &Path, capability: &Capability, android: Option<&Endpoint>, stop: &AtomicBool) {
+fn serve(ready: &Path, capability: &Capability, stop: &AtomicBool) {
     let processing = ready.with_extension("processing");
     if fs::rename(ready, &processing).is_err() {
         return;
@@ -272,7 +251,7 @@ fn serve(ready: &Path, capability: &Capability, android: Option<&Endpoint>, stop
     // Reserve the response inode before changing state; a worker cannot replace
     // the file with a symlink and make the guardian write outside scratch.
     if let Ok(mut output) = new_file(&writing) {
-        let result = apply(&processing, capability, android, stop);
+        let result = apply(&processing, capability, stop);
         let reply = match result {
             Ok(reply) => reply,
             Err(error) => Response {
@@ -288,12 +267,7 @@ fn serve(ready: &Path, capability: &Capability, android: Option<&Endpoint>, stop
     let _ = fs::remove_file(processing);
 }
 
-fn apply(
-    path: &Path,
-    capability: &Capability,
-    android: Option<&Endpoint>,
-    stop: &AtomicBool,
-) -> Result<Response> {
+fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Response> {
     let mut input = OpenOptions::new()
         .read(true)
         .custom_flags(nix::libc::O_NOFOLLOW | nix::libc::O_NONBLOCK)
@@ -313,7 +287,6 @@ fn apply(
     let token = match &request {
         Request::FollowUp { token, .. }
         | Request::Dependency { token, .. }
-        | Request::Android { token, .. }
         | Request::Fix { token, .. } => token,
     };
     if *token != capability.token {
@@ -378,33 +351,10 @@ fn apply(
                 capability.attempt,
                 &token,
                 &requirement,
-                &capability.environment_fingerprint,
-                &capability.environment_path,
             )?),
             error: None,
             output: None,
         }),
-        Request::Android {
-            token,
-            operation,
-            args,
-            cwd,
-        } => {
-            let endpoint = android.ok_or_else(|| {
-                Error::Conflict("No owned Android transport for this attempt".into())
-            })?;
-            service.authorize_android_transport(
-                capability.task,
-                capability.attempt,
-                &token,
-                endpoint.sdk(),
-            )?;
-            Ok(Response {
-                id: None,
-                error: None,
-                output: Some(endpoint.exchange(&operation, &args, &cwd, stop)?),
-            })
-        }
         Request::Fix { .. } => Err(Error::Conflict("No agent fix owns this callback".into())),
     }
 }
@@ -427,11 +377,8 @@ mod tests {
                 task: 1,
                 attempt: 1,
                 token: "unused".into(),
-                environment_fingerprint: "unbound".into(),
-                environment_path: std::env::var("PATH").unwrap_or_default(),
                 fix: None,
             },
-            None,
         )?;
         let replacement = root.path().join("outside");
         fs::create_dir(&replacement)?;

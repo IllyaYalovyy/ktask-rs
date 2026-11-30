@@ -105,12 +105,6 @@ impl Service {
                     "timeout_ms":check.timeout_ms,"enabled":check.enabled})
             })
             .collect();
-        let tools: Vec<Value> = self
-            .tools()?
-            .into_iter()
-            .filter(|tool| tool.bound)
-            .map(|tool| json!(tool))
-            .collect();
         Ok(json!({
             "checks": checks,
             "delivery": self.delivery_config()?,
@@ -120,7 +114,6 @@ impl Service {
             "check_before_task": self.check_before_task()?,
             "retention": self.retention_policy()?,
             "investigation_limits": self.investigation_limits()?,
-            "bound_tools": tools,
         }))
     }
 
@@ -222,8 +215,7 @@ impl Service {
             &folder.join("configuration.json"),
             &self.configuration_value(config)?,
         )?;
-        index
-            .push_str("configuration.json: checks, delivery, models, preferences, limits, tools\n");
+        index.push_str("configuration.json: checks, delivery, models, preferences, limits\n");
         let db = self.db.connection();
         let listed = rows(
             db,

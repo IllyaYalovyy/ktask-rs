@@ -152,11 +152,7 @@ impl Service {
 
     /// Learn only from a completed, verified attempt where the same check actually passed
     /// at the judged extension. The configured value remains the owner's starting policy.
-    pub(crate) fn verified_check_extension(
-        &self,
-        check: &Check,
-        environment: &str,
-    ) -> Result<Option<(i64, i64)>> {
+    pub(crate) fn verified_check_extension(&self, check: &Check) -> Result<Option<(i64, i64)>> {
         self.db
             .connection()
             .query_row(
@@ -165,12 +161,11 @@ impl Service {
              JOIN attempts a ON a.id=s.attempt_id
              WHERE a.project_id=?1 AND a.state='succeeded' AND s.project_check_id=?2
                AND s.command=?3 AND s.working_directory=?4 AND s.timeout_ms=?5
-               AND s.environment_fingerprint=?6 AND t.decision='extend'
+               AND t.decision='extend'
                AND EXISTS (SELECT 1 FROM attempt_steps verified
                  WHERE verified.attempt_id=a.id AND verified.project_check_id=s.project_check_id
                    AND verified.id>s.id AND verified.state='succeeded' AND verified.exit_code=0
                    AND verified.command=s.command AND verified.working_directory=s.working_directory
-                   AND verified.environment_fingerprint=s.environment_fingerprint
                    AND verified.timeout_ms=t.extension_ms AND verified.reused_from_step_id IS NULL)
              ORDER BY s.id DESC LIMIT 1",
                 params![
@@ -178,8 +173,7 @@ impl Service {
                     check.id,
                     check.command,
                     check.directory,
-                    check.timeout_ms,
-                    environment
+                    check.timeout_ms
                 ],
                 |r| Ok((r.get(0)?, r.get(1)?)),
             )
@@ -193,16 +187,15 @@ impl Service {
         run: &Run,
         check: &Check,
         tree: &str,
-        environment: &str,
     ) -> Result<bool> {
         Ok(self.db.connection().execute(
             "UPDATE check_timeouts SET decision='reconsider'
              WHERE step_id=(SELECT s.id FROM attempt_steps s JOIN check_timeouts t ON t.step_id=s.id
                  WHERE s.attempt_id=?1 AND s.project_check_id=?2 AND s.check_name=?3
                    AND s.command=?4 AND s.working_directory=?5 AND s.timeout_ms=?6 AND s.source_tree=?7
-                   AND s.environment_fingerprint=?8 AND t.decision='repair' ORDER BY s.id DESC LIMIT 1)
-               AND EXISTS (SELECT 1 FROM attempts WHERE id=?1 AND execution_token=?9 AND state='running')",
-            params![run.attempt,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,environment,run.token],
+                   AND t.decision='repair' ORDER BY s.id DESC LIMIT 1)
+               AND EXISTS (SELECT 1 FROM attempts WHERE id=?1 AND execution_token=?8 AND state='running')",
+            params![run.attempt,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,run.token],
         )? == 1)
     }
 }

@@ -31,8 +31,8 @@
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-form · 120x36 · keyboard
@@ -68,8 +68,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-saved · 120x36 · keyboard
@@ -105,8 +105,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Saved artifact_attempt_files: 6 in force (project)
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-overview · 120x36 · mouse
@@ -142,8 +142,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-form · 120x36 · mouse
@@ -179,8 +179,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-saved · 120x36 · mouse
@@ -216,8 +216,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Saved artifact_attempt_files: 7 in force (project)
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-overview · 80x24 · keyboard
@@ -266,8 +266,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╰│[Copy] [Apply] [Cancel] [Up] [Down]                                         │╯
 [│                                                                            │
 [╰────────────────────────────────────────────────────────────────────────────╯
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[b Build cache] [i Report limits] [E Export settings] [o Import settings]
+[e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-saved · 80x24 · keyboard
@@ -291,8 +291,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[b Build cache] [i Report limits] [E Export settings] [o Import settings]
+[e Preferences] [Esc Back] [? Help] [q Quit]
 Saved artifact_attempt_files: 4 in force (project)
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-overview · 80x24 · mouse
@@ -341,8 +341,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╰│[Copy] [Apply] [Cancel] [Up] [Down]                                         │╯
 [│                                                                            │
 [╰────────────────────────────────────────────────────────────────────────────╯
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[b Build cache] [i Report limits] [E Export settings] [o Import settings]
+[e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ limits-saved · 80x24 · mouse
@@ -366,7 +366,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[b Build cache] [i Report limits] [E Export settings] [o Import settings]
+[e Preferences] [Esc Back] [? Help] [q Quit]
 Saved artifact_attempt_files: 5 in force (project)
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

@@ -440,13 +440,11 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
     // nothing, so neither opens the project first.
     if let Command::SettingsImport { file, preview } = command {
         let data = application::transfer::read(file)?;
-        let actor = actor(cli);
         let paths = instance.paths()?;
         let request = application::settings::Request {
             paths: &paths,
             folder: &root,
             name: cli.project_name.as_deref(),
-            actor: &actor,
             data: &data,
         };
         let report = if *preview {
@@ -491,9 +489,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             | Command::Category { .. }
             | Command::Lens { .. }
             | Command::Init { .. }
-            | Command::Tool {
-                action: args::ToolAction::Register { .. }
-            }
     );
     let mut service = if creates_project {
         // Validate the source before registering a project for an import that cannot succeed.
@@ -528,9 +523,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
     service.set_actor(actor.clone())?;
     if let Command::Agent { action } = command {
         return emit(agent::run(&mut service, &paths, actor, action)?, cli.json);
-    }
-    if let Command::Tool { action } = command {
-        return emit(execute::tool(&mut service, &paths, action)?, cli.json);
     }
     if service
         .pending_control()?

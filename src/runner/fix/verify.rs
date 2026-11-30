@@ -89,8 +89,7 @@ pub(super) fn command(
     }
 }
 
-/// Runs one project check as the supervisor does: its command, directory, time limit and
-/// bound tools.
+/// Runs one project check as the supervisor does: its command, directory and time limit.
 fn check(
     fixing: &mut Fixing,
     check: &Check,
@@ -101,10 +100,6 @@ fn check(
         ProgressKind::Status,
         &format!("Running check {}: {}", check.name, check.command),
     )?;
-    let tools = match fixing.service.resolve_tools(&fixing.paths) {
-        Ok(tools) => tools,
-        Err(error) => return Ok(Ok((false, error.to_string()))),
-    };
     let cwd = match fixing.root.join(&check.directory).canonicalize() {
         Ok(cwd) if cwd.starts_with(&fixing.root) => cwd,
         _ => {
@@ -122,11 +117,7 @@ fn check(
         fixing.worker_lock(),
     );
     invocation.scratch_limits = Some(fixing.service.project_scratch_limits()?);
-    invocation.env.clone_from(&tools.env);
     invocation.time_limit_ms = Some(check.timeout_ms.unsigned_abs());
-    if !tools.installations.is_empty() {
-        invocation.sandbox = Some(Sandbox::for_installations(&tools.installations)?);
-    }
     Ok(clock
         .supervise(fixing, &invocation)?
         .map(|(code, timed_out, output)| {
@@ -215,7 +206,6 @@ fn dependency(fixing: &mut Fixing, target: &str) -> Result<(bool, String)> {
         },
         &scratch,
         &supervisor,
-        &fixing.paths,
     ) {
         Ok(true) => Ok((true, "the requirements are met".into())),
         Ok(false) => Ok((false, "a requirement is still unmet".into())),

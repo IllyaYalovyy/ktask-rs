@@ -35,20 +35,16 @@ pub(crate) struct BreachDecision<'a> {
     pub action: &'static str,
     pub reason: &'a str,
     pub extended_to: Option<u64>,
-    pub repair: Option<(&'a str, &'a str, &'a str)>,
+    pub repair: Option<(&'a str, &'a str)>,
 }
 
 impl Decision for BreachDecision<'_> {
     fn record(&self, tx: &Transaction<'_>, run: &Run) -> Result<()> {
         let now = now_ms();
-        let (plan, tree, environment) = self
-            .repair
-            .map_or((None, None, None), |(plan, tree, environment)| {
-                (Some(plan), Some(tree), Some(environment))
-            });
+        let (plan, tree) = self.repair.unzip();
         require(
             tx.execute(
-                "UPDATE resource_breaches SET decision=?3,reason=?4,extended_to=?5,decided_at_ms=?6,repair_plan=?7,repair_tree=?8,repair_environment=?9
+                "UPDATE resource_breaches SET decision=?3,reason=?4,extended_to=?5,decided_at_ms=?6,repair_plan=?7,repair_tree=?8
                  WHERE id=?1 AND attempt_id=?2 AND decision IS NULL",
                 params![
                     self.id,
@@ -57,7 +53,8 @@ impl Decision for BreachDecision<'_> {
                     self.reason,
                     self.extended_to.map(|limit| limit as i64),
                     now,
-                    plan, tree, environment
+                    plan,
+                    tree
                 ],
             )? == 1,
             "Resource breach changed before its decision was recorded",
@@ -272,12 +269,19 @@ impl Service {
         breach: &Breached,
         plan: &str,
         tree: &str,
-        environment: &str,
     ) -> Result<bool> {
         Ok(self.db.connection().query_row(
             "SELECT EXISTS(SELECT 1 FROM resource_breaches WHERE attempt_id=?1 AND limit_name=?2
-             AND cause=?3 AND configured=?4 AND repair_plan=?5 AND repair_tree=?6 AND repair_environment=?7)",
-            params![run.attempt,breach.limit.name(),breach.cause,breach.configured as i64,plan,tree,environment], |r| r.get(0)
+             AND cause=?3 AND configured=?4 AND repair_plan=?5 AND repair_tree=?6)",
+            params![
+                run.attempt,
+                breach.limit.name(),
+                breach.cause,
+                breach.configured as i64,
+                plan,
+                tree
+            ],
+            |r| r.get(0),
         )?)
     }
 

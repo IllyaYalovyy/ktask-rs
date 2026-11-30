@@ -1503,7 +1503,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Agent fix #3: stop requested
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

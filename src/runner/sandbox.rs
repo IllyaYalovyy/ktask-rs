@@ -7,58 +7,12 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use std::{
-    io::Read,
     path::{Path, PathBuf},
-    process::{Command, Stdio},
-    thread,
-    time::{Duration, Instant},
+    process::Command,
 };
 
 const UNAVAILABLE: &str =
     "Read-only review needs bubblewrap (bwrap) with unprivileged user namespaces";
-
-/// One execution policy supplies Codex's writable-root setting and the matching
-/// deterministic probe mounts. The outer provider mount only protects tools;
-/// Codex itself enforces workspace-write for its child commands.
-pub struct WorkspaceWrite<'a> {
-    project: &'a Path,
-    extra_roots: &'a [PathBuf],
-    installations: &'a [PathBuf],
-    network: bool,
-}
-
-impl<'a> WorkspaceWrite<'a> {
-    pub fn new(
-        project: &'a Path,
-        extra_roots: &'a [PathBuf],
-        installations: &'a [PathBuf],
-        network: bool,
-    ) -> Self {
-        Self {
-            project,
-            extra_roots,
-            installations,
-            network,
-        }
-    }
-
-    pub fn codex_roots(&self) -> &[PathBuf] {
-        self.extra_roots
-    }
-
-    pub fn provider_mount(&self) -> Result<Sandbox> {
-        Sandbox::for_provider_installations(self.installations)
-    }
-
-    pub fn probe_mount(&self) -> Result<Sandbox> {
-        Sandbox::for_worker_probe(
-            self.project,
-            self.extra_roots,
-            self.installations,
-            self.network,
-        )
-    }
-}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Sandbox {
@@ -67,10 +21,6 @@ pub struct Sandbox {
     writable: Vec<PathBuf>,
     read_only_root: bool,
     network: bool,
-    private_android_devices: bool,
-    personal_android: Option<PathBuf>,
-    #[serde(default)]
-    hidden: Vec<PathBuf>,
     /// Kept writable although a protected folder contains them.
     #[serde(default)]
     rebound: Vec<PathBuf>,
@@ -79,88 +29,18 @@ pub struct Sandbox {
     private_processes: bool,
 }
 
-fn android_installation(installations: &[PathBuf]) -> bool {
-    installations.iter().any(|root| {
-        root.join("platform-tools/adb").exists()
-            || root.join("emulator/emulator").exists()
-            || root.join("bin/android").exists()
-    })
-}
-
-fn personal_android(installations: &[PathBuf]) -> Option<PathBuf> {
-    android_installation(installations)
-        .then(|| std::env::var_os("HOME").map(PathBuf::from))
-        .flatten()
-        .map(|home| home.join(".android"))
-        .filter(|path| path.is_dir())
-}
-
 impl Sandbox {
-    /// Writable turns keep their project and caches writable while registered
-    /// installations are mounted read-only, even when they are inside the checkout.
-    pub fn for_installations(installations: &[PathBuf]) -> Result<Self> {
-        Self::protected_installations(installations, false)
-    }
-
-    /// The model provider needs API connectivity even when its own project
-    /// commands have network Off. Codex enforces that command policy; this outer
-    /// mount protects SDK files and devices without disconnecting the provider.
-    pub fn for_provider_installations(installations: &[PathBuf]) -> Result<Self> {
-        Self::protected_installations(installations, true)
-    }
-
-    fn protected_installations(installations: &[PathBuf], provider: bool) -> Result<Self> {
-        let mut sandbox = Self {
-            bwrap: bwrap()?,
-            read_only: Vec::new(),
-            writable: Vec::new(),
-            read_only_root: false,
-            // adb scans host emulator ports and accepts explicit serial overrides.
-            // Android workers therefore share only their own network namespace.
-            network: provider || !android_installation(installations),
-            private_android_devices: android_installation(installations),
-            personal_android: personal_android(installations),
-            hidden: Vec::new(),
-            rebound: Vec::new(),
-            private_processes: false,
-        };
-        for installation in installations {
-            sandbox.protect(installation)?;
-        }
-        Ok(sandbox)
-    }
-
-    /// Probe with the writable roots granted to an execution worker: its project,
-    /// explicit package/runtime caches and owned scratch. The installation mounts
-    /// are applied last, so a registered tree inside the project stays immutable.
-    pub fn for_worker_probe(
-        project: &Path,
-        writable_roots: &[PathBuf],
-        installations: &[PathBuf],
-        network: bool,
-    ) -> Result<Self> {
-        if network && android_installation(installations) {
-            return Err(Error::Conflict("Android transport isolation requires project agent network Off; change the policy and Recheck".into()));
-        }
-        let mut sandbox = Self {
+    /// Probe with the writes granted to an execution worker: its project and owned scratch.
+    pub fn for_worker_probe(project: &Path, network: bool) -> Result<Self> {
+        Ok(Self {
             bwrap: bwrap()?,
             read_only: Vec::new(),
             writable: vec![project.canonicalize()?],
             read_only_root: true,
             network,
-            private_android_devices: android_installation(installations),
-            personal_android: personal_android(installations),
-            hidden: Vec::new(),
             rebound: Vec::new(),
             private_processes: false,
-        };
-        for root in writable_roots {
-            sandbox.writable.push(root.canonicalize()?);
-        }
-        for installation in installations {
-            sandbox.protect(installation)?;
-        }
-        Ok(sandbox)
+        })
     }
 
     /// An agent fix works as the account: the host stays writable for it, but `protected`
@@ -178,9 +58,6 @@ impl Sandbox {
             writable: Vec::new(),
             read_only_root: false,
             network: true,
-            private_android_devices: false,
-            personal_android: None,
-            hidden: Vec::new(),
             rebound: vec![project],
             private_processes: true,
         })
@@ -188,10 +65,6 @@ impl Sandbox {
 
     pub fn protect(&mut self, path: &Path) -> Result<()> {
         self.read_only.push(path.canonicalize()?);
-        Ok(())
-    }
-    pub fn hide(&mut self, path: &Path) -> Result<()> {
-        self.hidden.push(path.canonicalize()?);
         Ok(())
     }
     pub fn for_project(project: &Path, paths: &Paths) -> Result<Self> {
@@ -226,9 +99,6 @@ impl Sandbox {
             writable: Vec::new(),
             read_only_root: false,
             network: true,
-            private_android_devices: false,
-            personal_android: None,
-            hidden: Vec::new(),
             rebound: Vec::new(),
             private_processes: false,
         })
@@ -245,15 +115,6 @@ impl Sandbox {
             }
         } else {
             command.args(["--dev-bind", "/", "/"]);
-        }
-        if self.private_android_devices {
-            command.args(["--dev", "/dev"]);
-            if Path::new("/dev/kvm").exists() {
-                command.args(["--dev-bind", "/dev/kvm", "/dev/kvm"]);
-            }
-            if let Some(personal_android) = &self.personal_android {
-                command.arg("--tmpfs").arg(personal_android);
-            }
         }
         // A protected folder that contains a rebound one is mounted before it, any other
         // (including one inside it) after it.
@@ -275,9 +136,6 @@ impl Sandbox {
             command.args(["--unshare-pid", "--proc", "/proc"]);
         }
         command.arg("--bind").arg(scratch).arg(scratch);
-        for path in &self.hidden {
-            command.arg("--tmpfs").arg(path);
-        }
         if !self.network {
             command.arg("--unshare-net");
         }
@@ -300,55 +158,6 @@ pub fn available() -> Result<()> {
     )))
 }
 
-/// Android's owned adb server and emulator require a private TCP loopback even
-/// when the provider's project commands have network access disabled.
-pub(crate) fn available_android_transport() -> Result<()> {
-    let mut child = Command::new(bwrap()?)
-        .args([
-            "--ro-bind",
-            "/",
-            "/",
-            "--dev",
-            "/dev",
-            "--unshare-net",
-            "--unshare-pid",
-            "--proc",
-            "/proc",
-            "--die-with-parent",
-            "--",
-            "true",
-        ])
-        .stdout(Stdio::null())
-        .stderr(Stdio::piped())
-        .spawn()?;
-    let deadline = Instant::now() + Duration::from_secs(3);
-    let status = loop {
-        if let Some(status) = child.try_wait()? {
-            break status;
-        }
-        if Instant::now() >= deadline {
-            let _ = child.kill();
-            let _ = child.wait();
-            return Err(Error::Conflict(
-                "Private Android transport probe timed out; repair host namespaces, then Recheck"
-                    .into(),
-            ));
-        }
-        thread::sleep(Duration::from_millis(20));
-    };
-    if status.success() {
-        return Ok(());
-    }
-    let mut detail = Vec::new();
-    if let Some(stderr) = child.stderr.as_mut() {
-        stderr.take(4096).read_to_end(&mut detail)?;
-    }
-    Err(Error::Conflict(format!(
-        "Private Android transport needs bubblewrap network and PID namespaces: {}; repair host configuration, then Recheck",
-        String::from_utf8_lossy(&detail).trim()
-    )))
-}
-
 fn bwrap() -> Result<PathBuf> {
     super::executable("bwrap")
         .map_err(|_| Error::Conflict(format!("{UNAVAILABLE}; install bubblewrap")))
@@ -357,153 +166,30 @@ fn bwrap() -> Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::{fs, net::TcpListener, os::unix::fs::PermissionsExt, process::Output};
+    use std::{fs, os::unix::fs::PermissionsExt, process::Output};
 
     type TestResult = std::result::Result<(), Box<dyn std::error::Error>>;
 
     #[test]
-    fn android_transport_namespace_cannot_reach_unrelated_local_endpoint() -> TestResult {
+    fn worker_probe_restricts_writes_to_project_and_scratch() -> TestResult {
         let root = tempfile::tempdir_in(std::env::temp_dir())?;
-        let sdk = root.path().join("sdk");
+        let project = root.path().join("project");
+        let outside = root.path().join("outside");
         let scratch = root.path().join("scratch");
-        fs::create_dir_all(sdk.join("platform-tools"))?;
-        fs::create_dir_all(&scratch)?;
-        fs::write(sdk.join("platform-tools/adb"), b"fixture")?;
-        let sentinel = TcpListener::bind("127.0.0.1:0")?;
-        sentinel.set_nonblocking(true)?;
-        let port = sentinel.local_addr()?.port();
-        let sandbox = Sandbox::for_installations(std::slice::from_ref(&sdk))?;
-        let result = sandbox
-            .command(Path::new("/bin/bash"), &scratch)
-            .arg("-c")
-            .arg(format!("echo unrelated >/dev/tcp/127.0.0.1/{port}"))
-            .output()?;
-        assert!(
-            !result.status.success(),
-            "unrelated host transport was reachable"
-        );
-        assert!(sentinel.accept().is_err(), "sentinel received a connection");
-        let provider = WorkspaceWrite::new(root.path(), &[], std::slice::from_ref(&sdk), false)
-            .provider_mount()?;
-        let provider_result = provider
-            .command(Path::new("/bin/bash"), &scratch)
-            .arg("-c")
-            .arg(format!("echo api >/dev/tcp/127.0.0.1/{port}"))
-            .output()?;
-        assert!(
-            provider_result.status.success(),
-            "provider API transport was disconnected"
-        );
-        assert!(
-            sentinel.accept().is_ok(),
-            "provider transport did not reach its endpoint"
-        );
-        assert!(Sandbox::for_worker_probe(root.path(), &[], &[sdk], true).is_err());
-        Ok(())
-    }
-
-    #[test]
-    fn android_sandbox_hides_personal_avds_while_retaining_private_sdk() -> TestResult {
-        let root = tempfile::tempdir_in(std::env::temp_dir())?;
-        let sdk = root.path().join("sdk");
-        let personal = root.path().join("home/.android");
-        let scratch = root.path().join("scratch");
-        fs::create_dir_all(sdk.join("platform-tools"))?;
-        fs::create_dir_all(&personal)?;
-        fs::create_dir_all(&scratch)?;
-        fs::write(sdk.join("platform-tools/adb"), b"fixture")?;
-        let marker = personal.join("personal-avd-marker");
-        fs::write(&marker, b"private")?;
-        let mut sandbox = Sandbox::for_installations(std::slice::from_ref(&sdk))?;
-        sandbox.personal_android = Some(personal);
+        for path in [&project, &outside, &scratch] {
+            fs::create_dir_all(path)?;
+        }
+        let sandbox = Sandbox::for_worker_probe(&project, false)?;
         let output = sandbox
             .command(Path::new("/bin/sh"), &scratch)
             .arg("-c")
             .arg(format!(
-                "test ! -e '{}' && test -e '{}' && test -e /dev/null",
-                marker.display(),
-                sdk.join("platform-tools/adb").display()
+                "printf changed > '{}'",
+                outside.join("write").display()
             ))
             .output()?;
-        assert!(
-            output.status.success(),
-            "{}",
-            String::from_utf8_lossy(&output.stderr)
-        );
-        assert_eq!(fs::read(marker)?, b"private");
-        Ok(())
-    }
-
-    #[test]
-    fn writable_turn_sandbox_protects_installs_inside_project_but_allows_cache() -> TestResult {
-        let root = tempfile::tempdir_in(std::env::temp_dir())?;
-        let install = root.path().join("project/tools/rg");
-        let cache = root.path().join("cache");
-        let scratch = root.path().join("scratch");
-        fs::create_dir_all(&install)?;
-        fs::create_dir_all(&cache)?;
-        fs::create_dir_all(&scratch)?;
-        let payload = install.join("payload");
-        fs::write(&payload, b"original")?;
-        let sandbox = Sandbox::for_installations(&[install])?;
-        let denied = sandbox
-            .command(Path::new("/bin/sh"), &scratch)
-            .arg("-c")
-            .arg(format!("printf changed > '{}'", payload.display()))
-            .output()?;
-        assert!(
-            !denied.status.success(),
-            "installation write unexpectedly succeeded"
-        );
-        assert_eq!(fs::read(&payload)?, b"original");
-        let output = cache.join("download");
-        let allowed = sandbox
-            .command(Path::new("/bin/sh"), &scratch)
-            .arg("-c")
-            .arg(format!("printf cached > '{}'", output.display()))
-            .output()?;
-        assert!(
-            allowed.status.success(),
-            "{}",
-            String::from_utf8_lossy(&allowed.stderr)
-        );
-        assert_eq!(fs::read(&output)?, b"cached");
-        Ok(())
-    }
-
-    #[test]
-    fn worker_probe_restricts_writes_to_project_cache_and_scratch() -> TestResult {
-        let root = tempfile::tempdir_in(std::env::temp_dir())?;
-        let project = root.path().join("project");
-        let install = project.join("tools/rg");
-        let cache = root.path().join("cache");
-        let outside = root.path().join("outside");
-        let scratch = root.path().join("scratch");
-        for path in [&install, &cache, &outside, &scratch] {
-            fs::create_dir_all(path)?;
-        }
-        let sandbox = Sandbox::for_worker_probe(
-            &project,
-            std::slice::from_ref(&cache),
-            std::slice::from_ref(&install),
-            false,
-        )?;
-        for path in [&outside, &install] {
-            let output = sandbox
-                .command(Path::new("/bin/sh"), &scratch)
-                .arg("-c")
-                .arg(format!(
-                    "printf changed > '{}'",
-                    path.join("write").display()
-                ))
-                .output()?;
-            assert!(
-                !output.status.success(),
-                "unexpected write in {}",
-                path.display()
-            );
-        }
-        for path in [&project, &cache, &scratch] {
+        assert!(!output.status.success(), "unexpected write outside");
+        for path in [&project, &scratch] {
             let output = sandbox
                 .command(Path::new("/bin/sh"), &scratch)
                 .arg("-c")

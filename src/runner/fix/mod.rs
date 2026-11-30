@@ -679,10 +679,10 @@ fn quoted(args: &[String]) -> String {
         .join(" ")
 }
 
-fn reply(code: i32, text: &str) -> super::android_transport::Output {
+fn reply(code: i32, text: &str) -> super::callback::Output {
     let mut bytes = text.trim_end().as_bytes().to_vec();
     bytes.push(b'\n');
-    super::android_transport::Output {
+    super::callback::Output {
         code,
         stdout: if code == 0 { bytes.clone() } else { Vec::new() },
         stderr: if code == 0 { Vec::new() } else { bytes },
@@ -696,7 +696,7 @@ pub(super) fn command(
     token: &str,
     args: &[String],
     cancelled: &AtomicBool,
-) -> Result<super::android_transport::Output> {
+) -> Result<super::callback::Output> {
     let db = Database::open_in(&capability.state)?;
     let mut service = Service::select(db, Selector::Id(scope.project_id))?
         .ok_or_else(|| Error::Conflict("The fixed project is not registered".into()))?;
@@ -779,7 +779,7 @@ fn ktask(
     root: &std::path::Path,
     id: i64,
     args: &[String],
-) -> Result<super::android_transport::Output> {
+) -> Result<super::callback::Output> {
     let gone = || Error::Conflict("The fix record disappeared".into());
     let found = service.investigation(id)?.ok_or_else(gone)?;
     let record = service.fix(id)?.ok_or_else(gone)?;

@@ -40,11 +40,7 @@ pub(super) fn reconsider(
         return Ok(());
     };
     let workspace = Workspace::acquire(&service.project_root()?)?;
-    let tools = service.resolve_tools(paths);
     let tree = workspace.fingerprint(&paths.cache.join("workers"))?;
-    let environment = tools
-        .as_ref()
-        .map_or("unavailable", |tools| tools.fingerprint.as_str());
     let prior_cause = legacy_blocker(evidence);
     let Some(attempt) = task.attempts.last() else {
         return Ok(());
@@ -63,14 +59,8 @@ pub(super) fn reconsider(
     let key = format!(
         "{:x}",
         Sha256::digest(
-            serde_json::json!([
-                task.id,
-                task.definition().number,
-                &tree,
-                environment,
-                assessment_cause
-            ])
-            .to_string()
+            serde_json::json!([task.id, task.definition().number, &tree, assessment_cause])
+                .to_string()
         )
     );
     let target = VersionedTask {
@@ -101,7 +91,6 @@ pub(super) fn reconsider(
             result,
             RepairEvidence {
                 tree: &tree,
-                environment,
                 blocker: &blocker,
                 prior_cause,
             },
@@ -120,7 +109,6 @@ enum ResultOfTurn {
 
 struct RepairEvidence<'a> {
     tree: &'a str,
-    environment: &'a str,
     blocker: &'a str,
     prior_cause: &'a str,
 }
@@ -153,14 +141,8 @@ fn record(
     };
     let (report, plan, key, retry_at_ms) = match result {
         Ok(ResultOfTurn::Decision(diagnosis::Judgment::Repair { reason, plan })) => {
-            let repair_key =
-                recovery_repair_key(evidence.tree, evidence.environment, evidence.blocker, &plan);
-            let prior_key = recovery::recovery_key(
-                evidence.tree,
-                evidence.environment,
-                evidence.prior_cause,
-                &plan,
-            );
+            let repair_key = recovery_repair_key(evidence.tree, evidence.blocker, &plan);
+            let prior_key = recovery::recovery_key(evidence.tree, evidence.prior_cause, &plan);
             if service.recovery_repair_was_authorized(task.id, revision, &repair_key)?
                 || service.tried_recovery(task.id, revision, &prior_key)?
                 || service.recorded_repair_plan(task.id, revision, &plan, true)?
@@ -291,13 +273,6 @@ fn diagnose(
         workspace.worker_lock.clone(),
     )?;
     invocation.scratch_limits = Some(service.project_scratch_limits()?);
-    if let Ok(tools) = service.resolve_tools(paths)
-        && let Some(sandbox) = invocation.sandbox.as_mut()
-    {
-        for path in tools.installations {
-            sandbox.protect(&path)?;
-        }
-    }
     let bounded = definition
         .stage_timeout_ms
         .and_then(|ms| u64::try_from(ms).ok())

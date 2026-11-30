@@ -509,7 +509,6 @@ fn ktask_files(root: &Path, id: i64) -> Result<Vec<PathBuf>> {
     let files = vec![
         state(root).join(format!("runner-{id}.log")),
         root.join(format!("config/ktask-dev/project-{id}.json")),
-        root.join(format!("cache/ktask-dev/project-runtime/{id}/tool")),
     ];
     for file in &files {
         fs::create_dir_all(file.parent().unwrap())?;

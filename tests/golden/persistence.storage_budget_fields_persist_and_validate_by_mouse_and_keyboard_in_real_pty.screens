@@ -37,8 +37,8 @@
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MOUSE INVALID BYTE BUDGET · 120x42 · mouse
@@ -80,8 +80,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ MOUSE SAVED BUDGETS · 120x42 · mouse
@@ -123,8 +123,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ KEYBOARD SAVED BUDGETS · 105x32 · keyboard
@@ -156,7 +156,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's default selection.                                                                           │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -189,7 +189,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's de│                                                                            │             │
 ╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -222,7 +222,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's de│                                                                            │             │
 ╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -255,7 +255,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │project's de│[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
 ╰────────────│                                                                            │─────────────╯
 [Copy] [m Def╰────────────────────────────────────────────────────────────────────────────╯ Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

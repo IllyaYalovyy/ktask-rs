@@ -108,12 +108,6 @@ impl Scratch {
         self.cleanup()
     }
 
-    /// Keep an owned directory when an external writer could still be alive.
-    /// The next owner must recover that writer before sweeping abandoned files.
-    pub(crate) fn preserve(mut self) -> PathBuf {
-        self.dir.take().expect("open scratch directory").keep()
-    }
-
     fn cleanup(&mut self) -> io::Result<()> {
         if self.dir.is_none() {
             return Ok(());
@@ -302,7 +296,9 @@ mod tests {
     #[test]
     fn reclaim_removes_abandoned_runs_with_locked_directories() -> io::Result<()> {
         let root = tempfile::tempdir()?;
-        let run = Scratch::new(root.path())?.preserve();
+        let mut abandoned = Scratch::new(root.path())?;
+        let run = abandoned.dir.take().expect("open scratch directory").keep();
+        drop(abandoned);
         locked_tree(&run)?;
         // A link to a locked directory outside the run must leave it untouched.
         let outside = tempfile::tempdir()?;

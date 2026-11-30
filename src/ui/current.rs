@@ -53,12 +53,6 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     }
     // Only a pause on a resource limit offers it; `enabled` drops it otherwise.
     controls.insert(1, ("+ Raise and resume", Action::RaiseResume));
-    if app
-        .current()
-        .is_some_and(|task| task.status() == Status::NeedsDependency)
-    {
-        controls.insert(1, ("t Tools and install plan", Action::Tools));
-    }
     controls
 }
 

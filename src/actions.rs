@@ -366,7 +366,6 @@ impl App {
             | Action::ResourceLimits
             | Action::RaiseResume
             | Action::BuildCache
-            | Action::Tools
             | Action::Import
             | Action::Export
             | Action::ExportSettings

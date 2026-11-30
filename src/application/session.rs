@@ -114,17 +114,12 @@ pub(crate) fn recovery_blocker(report: &str) -> String {
     format!("{:x}", Sha256::digest(diagnostic))
 }
 
-pub(crate) fn recovery_repair_key(
-    tree: &str,
-    environment: &str,
-    blocker: &str,
-    plan: &str,
-) -> String {
+pub(crate) fn recovery_repair_key(tree: &str, blocker: &str, plan: &str) -> String {
     let words: Vec<_> = plan
         .split_whitespace()
         .map(str::to_ascii_lowercase)
         .collect();
-    let identity = serde_json::json!([tree, environment, blocker, words]);
+    let identity = serde_json::json!([tree, blocker, words]);
     format!("{:x}", Sha256::digest(identity.to_string()))
 }
 

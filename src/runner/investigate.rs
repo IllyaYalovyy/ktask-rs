@@ -512,15 +512,8 @@ fn invocation(
         file(paths, prepared.service.project_id, "worker"),
     )?;
     invocation.scratch_limits = Some(prepared.service.project_scratch_limits()?);
-    let mut protected: Vec<PathBuf> = prepared
-        .service
-        .tools()?
-        .into_iter()
-        .filter(|tool| tool.bound)
-        .map(|tool| tool.path)
-        .collect();
     // Other registered projects are read-only too.
-    protected.extend(Service::project_roots(&Database::open(paths)?)?);
+    let protected = Service::project_roots(&Database::open(paths)?)?;
     if let Some(sandbox) = invocation.sandbox.as_mut() {
         for path in protected.iter().filter(|path| path.exists()) {
             sandbox.protect(path)?;

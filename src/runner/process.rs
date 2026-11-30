@@ -333,19 +333,6 @@ pub fn lock(path: &std::path::Path) -> Result<Lease> {
     }
 }
 
-/// Before reclaiming provisioning staging, stop a previous guardian's orphaned
-/// descendants using the same worker marker used for ordinary task recovery.
-pub(crate) fn recover_orphaned(path: &std::path::Path) -> Result<()> {
-    let mut lease = lock(path)?;
-    let mut marker = Vec::new();
-    lease.read_to_end(&mut marker)?;
-    if !marker.is_empty() {
-        stop_orphaned_workers(&marker)?;
-        lease.set_len(0)?;
-        lease.sync_all()?;
-    }
-    Ok(())
-}
 /// Read-only ownership check: None while an owner holds the lock, else `read`'s result.
 /// The shared lock never blocks another check, and keeps owners out while `read` runs.
 pub fn inspect<T>(file: &File, read: impl FnOnce(&File) -> io::Result<T>) -> io::Result<Option<T>> {
@@ -467,15 +454,6 @@ fn scratch_breach(path: &std::path::Path, passed: Option<(u64, u64)>) -> Breach 
     }
 }
 
-fn android_runtime_error(root: Option<&std::path::Path>) -> io::Result<Option<String>> {
-    let Some(root) = root else {
-        return Ok(None);
-    };
-    let bytes = crate::resource::limit("KTASK_ANDROID_RUNTIME_BYTES", 8 * 1024 * 1024 * 1024);
-    let entries = crate::resource::limit("KTASK_ANDROID_RUNTIME_ENTRIES", 200_000);
-    Ok(crate::resource::scratch_exceeded(root, bytes, entries)?
-        .then(|| format!("Resource limit: isolated Android runtime exceeded {bytes} bytes or {entries} entries; emulator and adb descendants stopped")))
-}
 enum CheckClock {
     Monotonic(Instant),
     /// Integration fixtures advance time only after the check has written its output.
@@ -549,38 +527,12 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
     if spec.artifact_target.is_some() {
         std::fs::create_dir(&artifact_dir)?;
     }
-    let android = if spec.callback.is_some() {
-        super::android_transport::Transport::start(
-            &std::env::current_exe()?,
-            &spec.cwd,
-            scratch.path(),
-            &spec.env,
-        )?
-    } else {
-        None
-    };
-    let callback_token = spec
-        .callback
-        .as_ref()
-        .map(|capability| capability.token.clone());
     let callback = spec
         .callback
-        .map(|capability| {
-            Server::start(
-                scratch.path(),
-                capability,
-                android.as_ref().map(|transport| transport.endpoint()),
-            )
-        })
+        .map(|capability| Server::start(scratch.path(), capability))
         .transpose()?;
     let mut command = match &spec.sandbox {
-        Some(sandbox) => {
-            let mut sandbox = sandbox.clone();
-            if let Some(android) = &android {
-                sandbox.hide(android.hidden_path())?;
-            }
-            sandbox.command(&spec.executable, scratch.path())
-        }
+        Some(sandbox) => sandbox.command(&spec.executable, scratch.path()),
         None => Command::new(&spec.executable),
     };
     command
@@ -603,12 +555,8 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
     }
     if let Some(callback) = &callback {
         command.env("KTASK_CALLBACK_DIR", callback.path());
-        if let Some(token) = &callback_token {
-            command.env("KTASK_ANDROID_TOKEN", token);
-        }
     } else {
         command.env_remove("KTASK_CALLBACK_DIR");
-        command.env_remove("KTASK_ANDROID_TOKEN");
     }
     if let Some(schema) = &spec.schema {
         let path = scratch.path().join("response-schema.json");
@@ -624,11 +572,6 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
     });
     let mut timed_out = false;
     let mut child_input = child.0.stdin.take().expect("piped stdin");
-    let android_runtime_root = spec
-        .env
-        .iter()
-        .find(|(key, _)| key == "KTASK_ANDROID_RUNTIME_ROOT")
-        .map(|(_, path)| std::path::PathBuf::from(path));
     let writer = thread::spawn(move || {
         let _ = child_input.write_all(spec.prompt.as_bytes());
     });
@@ -664,12 +607,7 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
     while !disconnected || code.is_none() || pending_message.is_some() {
         if quota.is_none() && last_scan.elapsed() >= Duration::from_millis(250) {
             last_scan = Instant::now();
-            quota = capacity(
-                scratch.path(),
-                spec.scratch_limits,
-                android_runtime_root.as_deref(),
-                &mut peak,
-            )?;
+            quota = capacity(scratch.path(), spec.scratch_limits, &mut peak)?;
             if quota.is_some() {
                 child.stop()?;
                 code.get_or_insert(130);
@@ -743,12 +681,7 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
         .join()
         .map_err(|_| io::Error::other("stderr reader panicked"))?;
     if quota.is_none() {
-        quota = capacity(
-            scratch.path(),
-            spec.scratch_limits,
-            android_runtime_root.as_deref(),
-            &mut peak,
-        )?;
+        quota = capacity(scratch.path(), spec.scratch_limits, &mut peak)?;
     }
     // The scratch is summarized while it is whole: a breach is diagnosed from this.
     let final_error = quota.map(|quota| match quota {
@@ -764,7 +697,6 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
         let _ = enqueue_final(&outbound, Message::Note(note));
     }
     drop(callback);
-    drop(android);
     scratch.close()?;
     lease.set_len(0)?;
     lease.sync_all()?;
@@ -793,16 +725,12 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
 fn capacity(
     scratch: &std::path::Path,
     limits: Option<(u64, u64)>,
-    android_runtime: Option<&std::path::Path>,
     peak: &mut (u64, u64),
 ) -> io::Result<Option<Quota>> {
     let (byte_limit, entry_limit) = scratch_limits(limits);
     let (bytes, entries) = crate::resource::scratch_usage(scratch, byte_limit, entry_limit)?;
     *peak = (peak.0.max(bytes), peak.1.max(entries));
-    if bytes > byte_limit || entries > entry_limit {
-        return Ok(Some(Quota::Scratch));
-    }
-    Ok(android_runtime_error(android_runtime)?.map(Quota::Reason))
+    Ok((bytes > byte_limit || entries > entry_limit).then_some(Quota::Scratch))
 }
 
 /// Why the guardian stopped a worker for capacity.

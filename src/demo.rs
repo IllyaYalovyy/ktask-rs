@@ -962,8 +962,6 @@ impl Backend for DemoWorkspace {
             | DialogKind::StorageConfirm(_)
             | DialogKind::BuildCache(_)
             | DialogKind::BuildCacheConfirm(_)
-            | DialogKind::Tools
-            | DialogKind::ToolPreview
             | DialogKind::StoredImport(_)
             | DialogKind::FileOverwrite { .. }
             | DialogKind::SettingsOverwrite { .. }

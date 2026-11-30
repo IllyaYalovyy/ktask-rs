@@ -246,7 +246,6 @@ fn run_inner(
         id: claim.task,
         version: claim.version,
     });
-    let mut auto_provision_attempted = std::collections::BTreeSet::new();
     loop {
         if let Some(halt) = halted(service, stop)? {
             return Ok(halt);
@@ -269,13 +268,6 @@ fn run_inner(
                 "Current task changed after the observer reserved its launch",
             )?;
         }
-        if task.state() == State::NeedsDependency
-            && auto_provision_attempted.insert(task.id)
-            && let Some(provisioned) = service.try_auto_provision_wait(paths, task.id)?
-        {
-            observed_target = observed_target.map(|_| provisioned);
-            continue;
-        }
         if let Some(stopped) = admit(service, &task, notified)? {
             return Ok(stopped);
         }
@@ -292,15 +284,8 @@ fn run_inner(
             },
             &paths.cache.join("workers"),
             &paths.executable,
-            paths,
         )?
         else {
-            if auto_provision_attempted.insert(task.id)
-                && let Some(provisioned) = service.try_auto_provision_wait(paths, task.id)?
-            {
-                observed_target = observed_target.map(|_| provisioned);
-                continue;
-            }
             return Ok(format!(
                 "Waiting for dependency on task #{}; use dependency recheck after setup",
                 task.id
@@ -357,14 +342,7 @@ fn run_inner(
         match attempt::run(service, launch, begun)? {
             Then::Continue => {}
             Then::Repair => repairing = true,
-            Then::Return(message) => {
-                if auto_provision_attempted.insert(task.id)
-                    && service.try_auto_provision_wait(paths, task.id)?.is_some()
-                {
-                    continue;
-                }
-                return Ok(message);
-            }
+            Then::Return(message) => return Ok(message),
         }
     }
 }

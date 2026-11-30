@@ -346,11 +346,7 @@ pub fn normalized(name: &str) -> String {
 /// Entries that vanish or cannot be inspected are skipped: a supervised process may create,
 /// delete or lock its own files (a test fixture with mode 000, for example) during the scan,
 /// and that is no storage failure. A locked directory still counts as one entry.
-pub fn scratch_exceeded(root: &Path, byte_limit: u64, entry_limit: u64) -> io::Result<bool> {
-    let (bytes, entries) = scratch_usage(root, byte_limit, entry_limit)?;
-    Ok(bytes > byte_limit || entries > entry_limit)
-}
-
+///
 /// `(bytes, entries)` under `root`. The scan stops once either limit is exceeded.
 pub fn scratch_usage(root: &Path, byte_limit: u64, entry_limit: u64) -> io::Result<(u64, u64)> {
     let mut bytes = 0_u64;
@@ -413,10 +409,14 @@ mod tests {
         // Listable, but its children cannot be inspected.
         fs::set_permissions(&unsearchable, fs::Permissions::from_mode(0o400))?;
 
-        let within = scratch_exceeded(root.path(), 1024 * 1024, 100);
+        let exceeded = |entry_limit| {
+            scratch_usage(root.path(), 1024 * 1024, entry_limit)
+                .map(|(_, entries)| entries > entry_limit)
+        };
+        let within = exceeded(100);
         // a, a/locked, unsearchable and seen: the fifth entry is out of reach.
-        let over_entries = scratch_exceeded(root.path(), 1024 * 1024, 3);
-        let at_entries = scratch_exceeded(root.path(), 1024 * 1024, 4);
+        let over_entries = exceeded(3);
+        let at_entries = exceeded(4);
 
         fs::set_permissions(&locked, fs::Permissions::from_mode(0o700))?;
         fs::set_permissions(&unsearchable, fs::Permissions::from_mode(0o700))?;

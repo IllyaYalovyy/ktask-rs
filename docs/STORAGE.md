@@ -13,34 +13,16 @@ previous binary or a backup. No conversion migrations are maintained.
 
 ## Lifecycle and current task
 
-`tool_generations` records a canonical installation path, normalized name, concrete version,
-platform, architecture, component set, ownership and targeted metadata/payload signature. `project_tools`
-binds one generation per tool name with a monotonic row version that survives unbind/rebind.
-`project_tool_epochs` advances on every bind or unbind, including a return to the unbound
-environment, so older successful checks cannot be reused after a binding change. The
-explicit instance's XDG data `tools/` directory holds managed generations and lease locks.
-`provision_policy` opts a project into reviewed automatic installation; absent rows mean
-manual setup. `provision_consents` records a human's acceptance of the exact source SDK
-license files and bootstrap executable for a recipe. A different source or digest needs new
-consent.
-External registrations refer to user owned
-trees without adopting them. A changed external signature makes a generation unready until an
-explicit version guarded refresh. Live attempts hold shared leases; refresh needs an exclusive
-lease. The check step's `environment_fingerprint` includes generation, binding and signature,
-and is part of check reuse. No full installation scan is performed for a task.
-An unready bound generation creates a system prerequisite wait. Recheck verifies the
-registered generation before releasing that wait; active attempts keep their phase and work.
-Admission and Recheck mount every bound installation read-only while probing executable
-requirements; a failed mount blocks the probe rather than running it without protection.
-If a worker reports that a host-present executable or SDK component is inaccessible in its
-provider context, a local recheck repeats a bounded probe under the worker's project, cache,
-runtime, scratch and installation mount restrictions. Repairing an authorized runtime directory
-can therefore clear the wait without changing a tool binding. A failed probe retains the
-provider-denial marker across later rechecks.
+ktask manages no dependency or toolchain. `tool_generations`, `project_tools`,
+`project_tool_epochs`, `provision_policy` and `provision_consents`, and the columns
+`attempt_progress.verified_environment`, `attempt_steps.environment_fingerprint` and
+`resource_breaches.repair_environment`, are retained from the time it did and are no longer
+used: nothing reads them, new rows leave the columns empty or NULL, and deleting a project
+still deletes its rows.
 
-Task scratch and build caches are independent of tool generations. Shared package downloads
-live in the instance cache; project runtime data and lockfile dependent build outputs remain
-project scoped. Cleanup of one does not claim ownership of the others.
+If a worker reports that a host-present executable is inaccessible in its provider context, a
+local recheck repeats a bounded probe under the worker's project and scratch restrictions. A
+failed probe retains the provider-denial marker across later rechecks.
 
 | Record | States | Meaning |
 | --- | --- | --- |
@@ -158,7 +140,7 @@ records waiting_since_ms and optional resume_at_ms (earliest UTC resume time). A
 normally suspends the same attempt; it is not a failed coding attempt. Question waits require
 answers before resumption. Wait events retain the history after the current wait fields clear.
 The `task_requirements` table stores bounded local prerequisites independently of attempts.
-An owner declaration or a system tool binding establishes a prerequisite before the first
+An owner declaration establishes a prerequisite before the first
 baseline, without opening an attempt. A live worker request carries its attempt and authenticated
 guardian token. The supervisor records an independent necessity decision from check evidence
 or read-only diagnosis before it honors a worker's request. A previous failed probe only
@@ -166,7 +148,7 @@ records availability. Legacy waits based solely on a worker claim reopen for dia
 
 Probes run from the project root under the managed worker guardian. An explicit successful
 local recheck clears a confirmed dependency wait. Every Run or Resume probes applicable
-prerequisites in its launching environment. A changed path, SDK or version returns to the wait
+prerequisites in its launching environment. A changed path or version returns to the wait
 before baseline checks or AI. After a supervisor crash, a confirmed request restores the wait
 without another AI turn or a provisional baseline repair charge. Stop leaves the prerequisite
 unverified for the next Run and retains its necessity decision.
@@ -539,7 +521,7 @@ including retention cleanup and empty output rows.
 
 ### attempt_progress
 
-Durable phase within one attempt. Initial implementation is round zero; at most ten repair rounds follow. Pause, rate waits and resume retain this row and the current evidence. Automatic revision/prerequisite handoffs carry the original task’s round count; only a successfully applied replan authorizes the successor worker. Source and tool environment fingerprints invalidate stale proof before review/validation or checkpointing. Findings do not close the attempt or consume another coding attempt. After every fix, current check/review/validation evidence is regenerated. Minor findings may be accepted only with all required criteria and checks satisfied; unresolved critical findings wait for a decision after round ten.
+Durable phase within one attempt. Initial implementation is round zero; at most ten repair rounds follow. Pause, rate waits and resume retain this row and the current evidence. Automatic revision/prerequisite handoffs carry the original task’s round count; only a successfully applied replan authorizes the successor worker. A changed source tree invalidates stale proof before review/validation or checkpointing. Findings do not close the attempt or consume another coding attempt. After every fix, current check/review/validation evidence is regenerated. Minor findings may be accepted only with all required criteria and checks satisfied; unresolved critical findings wait for a decision after round ten.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -549,7 +531,7 @@ Durable phase within one attempt. Initial implementation is round zero; at most 
 | `context` | TEXT | no | Current findings and authorized repair plan. |
 | `evidence` | TEXT | no | Current round's assessments and durable transcript references. |
 | `verified_tree` | TEXT | no | Git tree fingerprint binding the retained proof to source content. |
-| `verified_environment` | TEXT | no | Tool environment fingerprint binding retained proof to the verified generation set. |
+| `verified_environment` | TEXT | no | Retained, no longer used: always empty on new rows. |
 | `reset_fresh` | INTEGER | no | Unused; always 0. Kept because V1 reconciliation cannot drop columns. |
 | `why` | TEXT | no | A short explanation for the current repair round or a temporary check timeout extension. |
 
@@ -573,7 +555,7 @@ The most managed scratch any one worker of an attempt used, as its guardian meas
 
 Ordered phases inside an attempt. A completed assessment requesting fixes has state changes_requested; its provider call succeeded. Unmet criterion evidence uses needs_work, not a failed task. AI phases record session/provider/model and optional effort; tool checks record command context. Terminal steps require finish time. The two composite parent keys enforce exact revision/project references in criterion_results and model_calls; attempt_id/ordinal enforces phase order.
 
-Check counts sum completed Rust test-harness summaries in an actual check's retained transcript. All three counts are NULL when no supported summary was reported. A reused check step copies the passing source step's counts and exit code, records its source step in `reused_from_step_id`, and names the source attempt, step and retained transcript in its report. Reuse requires the same `source_tree`, `environment_fingerprint`, `check_name`, command, working directory and timeout; a changed tree, tool environment or check reruns, and a failed result never supplies a passing reuse. Review and validation see the current step's counts and the latest successful check from the checkpoint matching the attempt's base commit. Validation requests a repair when passed tests drop, ignored tests rise, or a previously counted check stops reporting counts.
+Check counts sum completed Rust test-harness summaries in an actual check's retained transcript. All three counts are NULL when no supported summary was reported. A reused check step copies the passing source step's counts and exit code, records its source step in `reused_from_step_id`, and names the source attempt, step and retained transcript in its report. Reuse requires the same `source_tree`, `check_name`, command, working directory and timeout; a changed tree or check reruns, and a failed result never supplies a passing reuse. Review and validation see the current step's counts and the latest successful check from the checkpoint matching the attempt's base commit. Validation requests a repair when passed tests drop, ignored tests rise, or a previously counted check stops reporting counts.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -596,7 +578,7 @@ Check counts sum completed Rust test-harness summaries in an actual check's reta
 | `working_directory` | TEXT | yes | Working directory relative to the project root; validated by runner. |
 | `timeout_ms` | INTEGER | yes | Effective execution timeout, including an attempt-specific grant. |
 | `source_tree` | TEXT | yes | Git tree fingerprint used to match a check result or identify the inputs of a timed-out check. |
-| `environment_fingerprint` | TEXT | yes | Bound tool and project environment identity recorded for check reuse; NULL on older or non-check steps. |
+| `environment_fingerprint` | TEXT | yes | Retained, no longer used: NULL on new steps. |
 | `reused_from_step_id` | INTEGER | yes | Source check step whose passing result was reused; NULL for actual runs and AI phases. |
 | `exit_code` | INTEGER | yes | Tool exit status; NULL if no exit was observed. |
 | `passed_count` | INTEGER | yes | Nonnegative passed test count parsed from the check transcript; NULL when no supported summary was found. |
@@ -881,7 +863,7 @@ workspace lease and explicit worker recovery still govern execution.
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
 | `project_id` | INTEGER | no | Owning project. |
-| `generation` | INTEGER | no | Increments on each explicit Run; guards continuation after a long install. |
+| `generation` | INTEGER | no | Increments on each explicit Run. |
 | `mode` | TEXT | no | queue or one. |
 | `state` | TEXT | no | running, waiting, resume_requested, paused, stopped, completed. |
 | `reason` | TEXT | no | Durable reason for the current scheduler state. |
@@ -1371,8 +1353,7 @@ Why a paused attempt waits on a limit or the storage budget; resuming the attemp
 
 ### tool_generations
 
-Instance-scoped installation records. Managed paths are under this instance's XDG data
-`tools/` root; external paths remain user owned. A targeted signature detects drift.
+Retained, no longer used. It held instance-scoped records of tool installations.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -1393,8 +1374,7 @@ Instance-scoped installation records. Managed paths are under this instance's XD
 
 ### project_tools
 
-One selected generation per tool name and project. Binding changes advance both its row
-version and the project's tool epoch.
+Retained, no longer used. It held one selected generation per tool name and project.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -1409,7 +1389,7 @@ version and the project's tool epoch.
 
 ### project_tool_epochs
 
-Monotonic project environment revision, including transitions back to no bindings.
+Retained, no longer used. It held a monotonic revision of the project's tool bindings.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -1421,8 +1401,7 @@ Monotonic project environment revision, including transitions back to no binding
 
 ### provision_policy
 
-Automatic provisioning is explicitly enabled per project. Without a row the project uses
-manual setup; a row version guards concurrent changes.
+Retained, no longer used. It held a per-project switch for automatic provisioning.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -1435,8 +1414,7 @@ manual setup; a row version guards concurrent changes.
 
 ### provision_consents
 
-Human license consent is scoped to a project, reviewed recipe and registered source.
-License and bootstrap digests prevent changed source files from inheriting consent.
+Retained, no longer used. It held license consents for provisioning recipes.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -1600,7 +1578,7 @@ Human intervention requested during an attempt. Open has no answer/resolution; a
 ### recovery_repairs
 
 The supervisor and observer share this history of authorized repairs. The key binds the
-proposed plan to the original diagnostic, workspace tree and resolved tool environment.
+proposed plan to the original diagnostic and workspace tree.
 An attempt records authorization and its repair round in the same transaction that
 installs the plan. New observer approvals use `observer.repair_approved` in the event log.
 When a worker repairs Git preparation, `recovery.preparation_tree` records a digest of its
@@ -1639,7 +1617,7 @@ A storage limit that stopped its producer in an attempt, and the remediation mod
 | `extended_to` | INTEGER | yes | New effective limit of an extend decision. |
 | `repair_plan` | TEXT | yes | Concrete plan selected by the remediation model. |
 | `repair_tree` | TEXT | yes | Source tree on which this plan was selected. |
-| `repair_environment` | TEXT | yes | Tool environment used to distinguish a repeated repair from a new intervention. |
+| `repair_environment` | TEXT | yes | Retained, no longer used: NULL on new rows. |
 | `decided_at_ms` | INTEGER | yes | Time of the decision. |
 
 - PK `(id)`.
@@ -1774,9 +1752,9 @@ Bounded local prerequisites and their latest deterministic probe result. A task 
 | `project_id` | INTEGER | no | Owning project. |
 | `task_id` | INTEGER | no | Current task needing this prerequisite. |
 | `attempt_id` | INTEGER | yes | Discovering live attempt, if any. |
-| `kind` | TEXT | no | executable, sdk_component, or capability. |
-| `item` | TEXT | no | Executable name or path, SDK component, or local capability path. |
-| `required_version` | TEXT | yes | Exact version token or SDK Pkg.Revision. |
+| `kind` | TEXT | no | executable or capability; sdk_component and registered_tool remain only on older rows. |
+| `item` | TEXT | no | Executable name or path, or local capability path. |
+| `required_version` | TEXT | yes | Exact version token. |
 | `scope` | TEXT | no | task, project, or host. |
 | `stage` | TEXT | no | baseline, execution, check, review, or validation. |
 | `reproduction` | TEXT | no | Bounded observed failure and reproduction. |

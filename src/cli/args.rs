@@ -189,99 +189,6 @@ fn usd(text: &str) -> Result<Usd, String> {
 }
 
 #[derive(Subcommand)]
-pub enum ToolAction {
-    /// Show this instance's registered generations and this project's bindings.
-    List,
-    /// Show the fixed Android package, source, consent, capacity and destination plan.
-    ProvisionPlan {
-        /// Reviewed provisioning recipe name.
-        recipe: String,
-        /// Registered external Android SDK generation ID.
-        source: i64,
-    },
-    /// Enable or disable managed provisioning for this project (human actor only).
-    ProvisionMode {
-        /// Manual or automatic provisioning policy for this project.
-        #[arg(value_enum)]
-        mode: ProvisionMode,
-    },
-    /// Record human consent for the exact license files of a registered SDK.
-    ProvisionConsent {
-        /// Reviewed provisioning recipe name.
-        recipe: String,
-        /// Registered external Android SDK generation ID.
-        source: i64,
-    },
-    /// Run the fixed recipe in owned staging and bind the published generation.
-    ProvisionInstall {
-        /// Reviewed provisioning recipe name.
-        recipe: String,
-        /// Registered external Android SDK generation ID.
-        source: i64,
-    },
-    /// Show the last provisioning progress or outcome for this project.
-    ProvisionStatus,
-    /// Cancel this project's active installer; its staging is reclaimed after reaping.
-    ProvisionCancel,
-    /// Register an existing installation. External trees stay user owned and read only.
-    Register {
-        /// Normalized tool name, such as rg or android-sdk.
-        name: String,
-        /// Concrete installed version.
-        version: String,
-        /// Target platform, such as linux.
-        platform: String,
-        /// Target architecture, such as x86_64.
-        architecture: String,
-        /// Existing installation directory.
-        path: PathBuf,
-        /// Installed component identifier; repeat for each component.
-        #[arg(long = "component")]
-        components: Vec<String>,
-        /// The existing directory is below this instance's XDG data/tools root.
-        #[arg(long)]
-        managed: bool,
-    },
-    /// Explicitly accept a changed external installation after checking its version.
-    Refresh {
-        /// Registered generation ID from tool list.
-        generation: i64,
-        /// Concrete version now installed at the registered path.
-        version: String,
-        /// Installed component identifier; repeat for each component.
-        #[arg(long = "component")]
-        components: Vec<String>,
-        /// Current generation version from tool list.
-        #[arg(long)]
-        if_version: i64,
-    },
-    /// Select one registered generation for this project.
-    Bind {
-        /// Tool name recorded on the generation.
-        name: String,
-        /// Registered generation ID from tool list.
-        generation: i64,
-        /// Binding version, or 0 if it has no binding yet.
-        #[arg(long)]
-        if_version: Option<i64>,
-    },
-    /// Remove this project's binding, guarded by its current version.
-    Unbind {
-        /// Bound tool name from tool list.
-        name: String,
-        /// Current binding version from tool list.
-        #[arg(long)]
-        if_version: i64,
-    },
-}
-
-#[derive(Clone, Copy, ValueEnum)]
-pub enum ProvisionMode {
-    Manual,
-    Automatic,
-}
-
-#[derive(Subcommand)]
 pub enum ProfileAction {
     /// List profiles with what selects them.
     List,
@@ -433,11 +340,6 @@ pub enum Switch {
 
 #[derive(Subcommand)]
 pub enum Command {
-    /// Inspect, register and bind reusable tools in this explicit instance.
-    Tool {
-        #[command(subcommand)]
-        action: ToolAction,
-    },
     /// Page or search an evidence file or a read-only check output reference.
     Evidence {
         /// Regular evidence file to inspect.
@@ -980,12 +882,12 @@ pub enum Command {
     ///
     /// Settings are everything configured that is not a task: checks, role models, profiles,
     /// custom categories and lenses with the default lenses, delivery, retention, project
-    /// resource limits and ceilings, agent report and fix limits, network, baseline checks,
-    /// provisioning mode and preferences, plus what the project shares with the instance:
+    /// resource limits and ceilings, agent report and fix limits, network, baseline checks
+    /// and preferences, plus what the project shares with the instance:
     /// user defaults, user categories and lenses, and build cache limits. Paths inside the
     /// project are written relative to its root. History, attempts, evidence, usage and cost
-    /// are not part of the file, nor are installed tools, tool registrations and credentials; export tasks
-    /// with `export`. Only reads, so it works while the runner is running.
+    /// are not part of the file, nor are installed prerequisites and credentials; export
+    /// tasks with `export`. Only reads, so it works while the runner is running.
     SettingsExport {
         /// Destination file, a readable, versioned JSON document. Keep it outside the
         /// project: an untracked file stops the next run.
@@ -1002,14 +904,13 @@ pub enum Command {
     /// revisions. Paths are resolved against this folder; absolute paths outside the project
     /// are kept and listed for you to confirm. Settings marked "shared" apply to every
     /// project of the instance. Changing what a running attempt uses (checks, delivery,
-    /// agent network, baseline checks, run mode, planner approval, retention,
-    /// provisioning, resource limits)
-    /// requires the runner to be paused.
+    /// agent network, baseline checks, run mode, planner approval, retention, resource
+    /// limits) requires the runner to be paused.
     SettingsImport {
         /// File written by settings-export.
         file: PathBuf,
         /// Print what would be added, changed or left, the folder, the rewritten paths and
-        /// the missing tools and models, without changing anything.
+        /// the missing programs and models, without changing anything.
         #[arg(long)]
         preview: bool,
     },
@@ -1040,10 +941,10 @@ pub struct Target {
 
 #[derive(Args)]
 pub struct RequirementArgs {
-    /// executable, sdk_component or capability.
-    #[arg(long, value_parser = ["executable", "sdk_component", "capability"])]
+    /// executable or capability.
+    #[arg(long, value_parser = ["executable", "capability"])]
     pub kind: String,
-    /// Executable name/path, SDK semicolon component, or absolute capability path.
+    /// Executable name/path, or absolute capability path.
     #[arg(long, value_parser = nonempty)]
     pub item: String,
     /// Exact version token required from an executable's --version output.

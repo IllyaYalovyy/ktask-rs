@@ -31,10 +31,6 @@ pub struct SettingsFile {
     pub project: Project,
     #[serde(default)]
     pub shared: Shared,
-    /// Tool bindings the source project used. Registrations belong to a computer and are
-    /// never copied; import only reports which of these are not bound.
-    #[serde(default)]
-    pub tools: Vec<ToolNeed>,
 }
 
 /// Settings of the one project.
@@ -51,8 +47,6 @@ pub struct Project {
     pub agent_network: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub check_before_task: Option<bool>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub automatic_provisioning: Option<bool>,
     pub preferences: PreferenceValues,
     pub categories: Vec<Category>,
     pub lenses: Vec<Lens>,
@@ -237,13 +231,6 @@ pub struct BuildCache {
     pub min_free_bytes: Option<u64>,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ToolNeed {
-    pub name: String,
-    pub version: String,
-}
-
 /// A field that is present, even as null, differs from one the file does not name.
 fn present<'de, D: Deserializer<'de>>(
     value: D,
@@ -347,8 +334,6 @@ impl Project {
         all.optional("selected profile", &self.profile, Later);
         all.optional("agent network", &self.agent_network, Runner);
         all.optional("check before task", &self.check_before_task, Runner);
-        let provisioning = &self.automatic_provisioning;
-        all.optional("automatic provisioning", provisioning, Runner);
         let preferences = &self.preferences;
         all.optional("preferences mouse", &preferences.mouse, Later);
         all.optional("preferences run_mode", &preferences.run_mode, Runner);
@@ -399,7 +384,8 @@ impl SettingsFile {
     /// validated where they are applied.
     pub fn decode(data: &[u8]) -> Result<Self> {
         let malformed = |why: String| Error::Conflict(format!("Malformed settings file: {why}"));
-        let value: Value = serde_json::from_slice(data).map_err(|e| malformed(e.to_string()))?;
+        let mut value: Value =
+            serde_json::from_slice(data).map_err(|e| malformed(e.to_string()))?;
         require(
             value["format"] == FORMAT,
             "Malformed settings file: not a ktask-settings file",
@@ -414,6 +400,11 @@ impl SettingsFile {
                 "Settings file format {version} is newer than this ktask reads ({VERSION}); upgrade ktask to import it"
             ),
         )?;
+        // Files written while ktask managed tools still name them; they import without them.
+        value.as_object_mut().map(|file| file.remove("tools"));
+        if let Some(project) = value.get_mut("project").and_then(Value::as_object_mut) {
+            project.remove("automatic_provisioning");
+        }
         let mut file: Self = serde_json::from_value(value).map_err(|e| malformed(e.to_string()))?;
         file.normalize()?;
         Ok(file)

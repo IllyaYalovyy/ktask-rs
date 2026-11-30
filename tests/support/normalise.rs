@@ -24,7 +24,7 @@
 //!   count of free bytes as `<size>`.
 //! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length.
 //!   Git's rebase error identifies the commit even when its abbreviation has only digits
-//!   or only letters. Installer operation IDs, which hold a process number, read as `<id>`.
+//!   or only letters.
 use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
@@ -291,8 +291,6 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         rule(r"(?P<v>(?:\b[0-3]\d )?\b[0-2]\d:[0-5]\d\b)", "<date>"),
         rule(&format!(r"(?P<v>\b{MONTH}) *(?:│|$)"), "<mon>"),
         rule(r"(?P<v>\b1[6-9]\d{11}\b)", "<epoch>"),
-        // generated IDs that hold a process number
-        rule(r"(?P<v>\b\d+-\d+-<epoch>-\d+)", "<id>"),
         // durations, named by what comes before them
         rule(&format!(r"{RUNTIME} +(?P<v>{DURATION})\b"), "<t>"),
         // the header's time on the current task

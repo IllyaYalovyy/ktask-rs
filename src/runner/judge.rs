@@ -78,9 +78,7 @@ fn judge_once(
         false,
     )?;
     let evidence = format!(
-        "{evidence}\nResolved project tools: {}. Environment fingerprint: {}.\nRead/search with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]; follow next_offset.\n",
-        ctx.tools.description,
-        ctx.tools.fingerprint,
+        "{evidence}\nRead/search with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]; follow next_offset.\n",
         ctx.paths.executable.display()
     );
     let (prompt, schema) = request(run, &evidence, judging)?;
@@ -192,7 +190,7 @@ pub(super) fn final_validation_once(
     Ok(Outcome::Failed("protocol", message.into()))
 }
 
-/// Run a read-only remediation turn using the configured provider and protected tools.
+/// Run a read-only remediation turn using the configured provider.
 pub(super) fn read_only_turn(
     service: &mut Service,
     run: &Run,
@@ -226,7 +224,7 @@ pub(super) fn read_only_turn(
         &schema,
         prompt,
     );
-    let mut invocation = provider_invocation(
+    let invocation = provider_invocation(
         provider,
         launch,
         Access::ReadOnly,
@@ -235,11 +233,6 @@ pub(super) fn read_only_turn(
         ctx.scratch_root(),
         ctx.workspace.worker_lock.clone(),
     )?;
-    if let Some(sandbox) = invocation.sandbox.as_mut() {
-        for path in &ctx.tools.installations {
-            sandbox.protect(path)?;
-        }
-    }
     let outcome = provider_turn(
         service,
         run,

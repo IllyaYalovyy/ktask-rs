@@ -136,8 +136,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ User defaults for new projects · 100x70 · keyboard+mouse
@@ -207,8 +207,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ User defaults changed elsewhere · 100x70 · keyboard+mouse
@@ -278,8 +278,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ STALE USER DEFAULTS · 100x70 · keyboard+mouse
@@ -349,8 +349,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
@@ -420,8 +420,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ REOPENED USER DEFAULTS · 100x70 · keyboard+mouse
@@ -491,8 +491,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Project configuration saved · 100x70 · keyboard+mouse
@@ -562,7 +562,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

@@ -70,9 +70,6 @@ fn phases(
         if ctx.interrupted(service, run)? {
             return Ok(Outcome::Paused);
         }
-        if let Some(wait) = ctx.environment_wait(service, run, "during the attempt")? {
-            return Ok(wait);
-        }
         // Reviewers are given complete evidence, or the fact that it is truncated.
         evidence::finish(service, ctx.workspace, &ctx.scratch_root())?;
         refresh_verified_proof(service, run, ctx, progress)?;
@@ -167,7 +164,6 @@ fn phases(
                 let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
                 let scope = review_scope(service, run, ctx, &tree)?;
                 progress.verified_tree = tree;
-                progress.verified_environment = ctx.tools.fingerprint.clone();
                 Outcome::Passed(scope)
             }
             Phase::Check => {
@@ -183,7 +179,6 @@ fn phases(
                         } else {
                             let scope = review_scope(service, run, ctx, &after)?;
                             progress.verified_tree = after;
-                            progress.verified_environment = ctx.tools.fingerprint.clone();
                             Outcome::Passed(format!("{evidence}{scope}"))
                         }
                     }
@@ -272,7 +267,6 @@ fn phases(
                         progress.context
                     );
                     progress.verified_tree.clear();
-                    progress.verified_environment.clear();
                     progress.phase = if service
                         .attempt_delivery(run)
                         .is_ok_and(|d| d.stage == Stage::Integrating)
@@ -285,7 +279,6 @@ fn phases(
                 Phase::Integrate => {
                     progress.phase = Phase::Check;
                     progress.verified_tree.clear();
-                    progress.verified_environment.clear();
                 }
                 Phase::Judge => {
                     let (reason, plan) = report.split_once('\n').unwrap_or((&report, ""));
@@ -383,7 +376,7 @@ fn phases(
     }
 }
 
-/// Before using verified evidence, send changed work or tools through verification again.
+/// Before using verified evidence, send changed work through verification again.
 fn refresh_verified_proof(
     service: &mut Service,
     run: &Run,
@@ -397,8 +390,7 @@ fn refresh_verified_proof(
         return Ok(());
     }
     let observed = ctx.workspace.fingerprint(&ctx.scratch_root())?;
-    let worktree_changed = observed != progress.verified_tree;
-    if !worktree_changed && ctx.tools.fingerprint == progress.verified_environment {
+    if observed == progress.verified_tree {
         return Ok(());
     }
 
@@ -408,19 +400,13 @@ fn refresh_verified_proof(
         ctx.workspace
             .tree_difference(&progress.verified_tree, &observed)?
     };
-    let cause = if worktree_changed {
-        "Worktree changed since verification"
-    } else {
-        "Tool environment changed since verification"
-    };
     let change = format!(
-        "{cause} · expected tree {}; observed tree {observed}; differing paths: {paths}; expected environment {}; observed environment {} · rerunning checks, review and validation; repair count retained",
-        progress.verified_tree, progress.verified_environment, ctx.tools.fingerprint
+        "Worktree changed since verification · expected tree {}; observed tree {observed}; differing paths: {paths} · rerunning checks, review and validation; repair count retained",
+        progress.verified_tree
     );
     progress.phase = Phase::Check;
     progress.evidence = format!("{}\n{change}", progress.context);
     progress.verified_tree.clear();
-    progress.verified_environment.clear();
     service.note(run, &change)?;
     service.save_progress(run, progress)
 }
@@ -556,7 +542,6 @@ fn opening_progress(
         context: String::new(),
         evidence: String::new(),
         verified_tree: String::new(),
-        verified_environment: String::new(),
         why: String::new(),
     };
     let task = service

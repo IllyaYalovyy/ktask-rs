@@ -136,8 +136,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Model profiles · 100x70 · keyboard+mouse
@@ -207,8 +207,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Profile name · 100x70 · keyboard+mouse
@@ -278,8 +278,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Saved profile Anthropic; this project uses it · 100x70 · keyboard+mouse
@@ -349,8 +349,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved profile Anthropic; this project uses it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Project model defaults · 100x70 · keyboard+mouse
@@ -420,8 +420,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved profile Anthropic; this project uses it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Anthropic v1 · 100x70 · keyboard+mouse
@@ -491,8 +491,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Profile name #2 · 100x70 · keyboard+mouse
@@ -562,8 +562,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project configuration saved
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Saved profile Qwen · 100x70 · keyboard+mouse
@@ -633,8 +633,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved profile Qwen
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Qwen v1 · 100x70 · keyboard+mouse
@@ -704,8 +704,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved profile Qwen
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Profile Anthropic · 100x70 · keyboard+mouse
@@ -775,8 +775,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved profile Qwen
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ DELETE REFUSED · 100x70 · keyboard+mouse
@@ -846,8 +846,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved profile Qwen
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Qwen v1 #2 · 100x70 · keyboard+mouse
@@ -917,8 +917,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved profile Qwen
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Project uses the user defaults without a profile · 100x70 · keyboard+mouse
@@ -988,8 +988,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project uses the user defaults without a profile
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Anthropic v1 #2 · 100x70 · keyboard+mouse
@@ -1059,8 +1059,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project uses the user defaults without a profile
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Profile Anthropic #2 · 100x70 · keyboard+mouse
@@ -1130,8 +1130,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Project uses the user defaults without a profile
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Deleted profile Anthropic · 100x70 · keyboard+mouse
@@ -1201,8 +1201,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Deleted profile Anthropic
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Qwen v1 #3 · 100x70 · keyboard+mouse
@@ -1272,8 +1272,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Deleted profile Anthropic
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Profile Qwen · 100x70 · keyboard+mouse
@@ -1343,8 +1343,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Deleted profile Anthropic
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ new projects start with it · 100x70 · keyboard+mouse
@@ -1414,7 +1414,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved profile Qwen; new projects start with it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

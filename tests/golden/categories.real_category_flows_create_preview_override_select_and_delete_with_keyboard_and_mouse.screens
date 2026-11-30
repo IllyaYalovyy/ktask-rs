@@ -136,8 +136,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ A work category tells AI turns · 100x70 · keyboard+mouse
@@ -207,8 +207,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ A new category starts as a copy · 100x70 · keyboard+mouse
@@ -278,8 +278,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ INVALID PLACEHOLDER · 100x70 · keyboard+mouse
@@ -349,8 +349,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Preview of the review prompt for task #1. Nothing is saved. · 100x70 · keyboard+mouse
@@ -420,8 +420,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW Goal: Goal with {{context}} kept literally · 100x70 · keyboard+mouse
@@ -491,8 +491,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW [runtime-only context: · 100x70 · keyboard+mouse
@@ -562,8 +562,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW RULES · 100x70 · keyboard+mouse
@@ -633,8 +633,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
 ╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
 [Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[E Export s│                                                                            │
+[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
+[o Import s│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Saved user category Poster art · 100x70 · keyboard+mouse
@@ -704,8 +704,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved user category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ A work category tells AI turns #2 · 100x70 · keyboard+mouse
@@ -775,8 +775,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved user category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Category Poster art (user) · 100x70 · keyboard+mouse
@@ -846,8 +846,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved user category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ RENAME REFUSED · 100x70 · keyboard+mouse
@@ -917,8 +917,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved user category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ A work category tells AI turns #3 · 100x70 · keyboard+mouse
@@ -988,8 +988,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved user category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Category Poster art (user) #2 · 100x70 · keyboard+mouse
@@ -1059,8 +1059,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved user category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Saved project category Poster art · 100x70 · keyboard+mouse
@@ -1130,8 +1130,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved project category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ A work category tells AI turns #4 · 100x70 · keyboard+mouse
@@ -1201,8 +1201,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved project category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Category Poster art (project) · 100x70 · keyboard+mouse
@@ -1272,8 +1272,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved project category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ SCOPE SWITCH REFUSED · 100x70 · keyboard+mouse
@@ -1343,8 +1343,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved project category Poster art; only tasks defined afterwards use it
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Work category · 100x70 · keyboard+mouse
@@ -1485,8 +1485,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved to SQLite
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ A work category tells AI turns #5 · 100x70 · keyboard+mouse
@@ -1556,8 +1556,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved to SQLite
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Category Poster art (project) #2 · 100x70 · keyboard+mouse
@@ -1627,8 +1627,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Saved to SQLite
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ Deleted project category Poster art · 100x70 · keyboard+mouse
@@ -1698,7 +1698,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits]
-[E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
+[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Deleted project category Poster art; it inherits again
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

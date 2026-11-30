@@ -198,7 +198,6 @@ fn configured_source() -> Result<Computer> {
     source.ok(&["init", "--agent-network", "on", "--check-before-task", "on"])?;
     source.ok(&["cache", "limits", "--keep-generations", "5"])?;
     source.ok(&["agent", "limits", "--time-limit-ms", "60000"])?;
-    source.ok(&["tool", "provision-mode", "automatic"])?;
     let service = source.service()?;
     let config = source.paths().config;
     service.save_preferences(
@@ -231,7 +230,6 @@ fn observed(computer: &Computer) -> Result<Vec<(String, Value)>> {
         vec!["lens", "defaults"],
         vec!["agent", "limits"],
         vec!["cache", "limits"],
-        vec!["tool", "provision-status"],
         vec!["storage"],
     ];
     commands
@@ -266,7 +264,6 @@ fn export_settings(source: &Computer, exported: &str) -> Result<Value> {
         "delivery remote",
         "retention days",
         "report limits time_limit_ms",
-        "automatic provisioning",
         "preferences mouse",
         "shared build cache keep_generations",
         "shared user default check_timeout_ms",
@@ -773,22 +770,6 @@ fn unreadable_files_and_folders_are_refused_and_nothing_is_applied_in_part() -> 
     assert_eq!(code, 1, "{error}");
     assert!(!preferences.exists());
     assert!(!computer.service()?.agent_network()?);
-
-    // Only the owner enables provisioning.
-    let provisioning = partial(
-        &computer,
-        "provisioning.json",
-        r#""project":{"automatic_provisioning":true}"#,
-    )?;
-    let (_, error) = computer.refused(&[
-        "--actor-kind",
-        "ai",
-        "--actor",
-        "bot",
-        "settings-import",
-        &provisioning,
-    ])?;
-    assert!(error.contains("Only a human actor"), "{error}");
     Ok(())
 }
 
@@ -819,7 +800,6 @@ fn a_preview_names_what_is_missing_here_and_changes_nothing() -> Result {
         format!("Folder: {}", computer.folder()),
         format!("- check build: {}/x", computer.folder()),
         "program no-such-program of check build was not found".to_owned(),
-        "tool android-sdk 36 is not bound to this project".to_owned(),
         "- add model review".to_owned(),
         "- change check build".to_owned(),
         "- change preferences mouse: true -> false".to_owned(),

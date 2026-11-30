@@ -9,12 +9,6 @@ CONCEPTS
              has its own queue and supervisor; several projects run at the same time.
   Instance   ktask and ktask-dev keep separate databases; --paths prints them. The working
              directory never selects the instance.
-  Tools      tool register records an existing external or instance-owned installation;
-             tool bind NAME ID --if-version 0 selects it for this project. tool list shows
-             generations and readiness. tool refresh ID VERSION --if-version N acknowledges
-             a changed external installation. Managed generations live under XDG data/tools;
-             tool unbind NAME --if-version N removes a project binding.
-             task scratch and package caches live under XDG cache.
   Task       A title, a Goal and acceptance criteria (one --criterion each). State only the
              outcome and how to verify it; the agent owns design and implementation.
              Kind ai is run by agents. Kind human is owner work, confirmed with done.
@@ -61,9 +55,10 @@ BEFORE THE FIRST RUN
         ktask init       registers it with the user defaults, detects a check, lists the
                          project-specific setup left, exits 4 listing anything missing
     --check-command CMD sets the check; --agent-network on lets agents that change the
-    project use the network for its work. Missing local tools and SDK components are
-    requested through the live worker callback. A missing tool puts the task into an
-    external setup wait only when its necessity for this work has been verified.
+    project use the network for its work. The project and its owner own every dependency
+    and toolchain: ktask installs nothing. A worker reports a missing local prerequisite
+    once through its callback, and the task waits for the owner's setup only when its
+    necessity for this work has been verified.
     Declare known prerequisites with require; after setup, dependency-recheck probes
     them locally. Run probes again in its own environment before resuming the same attempt.
     Recheck exits 0 when the probe completed; JSON passed=false means setup remains missing.
@@ -111,10 +106,10 @@ MOVING A PROJECT TO ANOTHER COMPUTER
     3. ktask import ../app-tasks.tsv               then ktask run
   Settings: checks, role models, profiles, custom categories and lenses, default lenses,
   delivery, retention, project resource limits and ceilings, report and fix limits,
-  network, baseline checks, provisioning mode and preferences,
+  network, baseline checks and preferences,
   plus the instance's shared user defaults, user categories and lenses, profiles and build
   cache limits (marked "shared": they reach every project of the instance). Never copied:
-  installed tools, tool registrations, credentials. Paths inside the project are stored
+  installed prerequisites, credentials. Paths inside the project are stored
   relative to its root; absolute paths outside it are kept and listed to confirm. Import is
   all or nothing, keeps settings the file does not name, never touches tasks or history, and
   repeating it changes nothing. Exit 4: malformed or newer file, not a Git repository root,

@@ -29,10 +29,9 @@ pub(super) fn resolve(
         let request = &dependency.requirement;
         let history = service.worker_dependency_history(run, request)?;
         let context = format!(
-            "Worker request (a claim to verify): {}\nSupervisor environment observation: {}\nResolved project tools: {}\nConfigured checks: {}\nEarlier independent decisions for this exact tool in the project (historical evidence only; assess this task separately): {}\nWorkflow phase: {}\n{}\nRecorded owner answers:\n{}",
+            "Worker request (a claim to verify): {}\nSupervisor environment observation: {}\nConfigured checks: {}\nEarlier independent decisions for this exact tool in the project (historical evidence only; assess this task separately): {}\nWorkflow phase: {}\n{}\nRecorded owner answers:\n{}",
             serde_json::to_string(request).expect("requirement serialization"),
             dependency.observed.as_deref().unwrap_or("none"),
-            ctx.tools.description,
             serde_json::to_string(if run.runs_checks() { checks } else { &[] })
                 .expect("check serialization"),
             serde_json::to_string(&history).expect("dependency history serialization"),
@@ -73,8 +72,7 @@ pub(super) fn resolve(
         )?;
         let (required, reason, observation) = match outcome {
             Outcome::Passed(reason) => {
-                let observation =
-                    service.probe_worker_dependency(&dependency, ctx.paths, &ctx.tools)?;
+                let observation = service.probe_worker_dependency(&dependency, ctx.paths)?;
                 if ctx.interrupted(service, run)? {
                     return Ok(Some(Outcome::Paused));
                 }

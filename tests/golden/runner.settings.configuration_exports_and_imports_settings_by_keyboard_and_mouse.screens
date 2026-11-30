@@ -17,7 +17,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -29,8 +29,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Export settings · disk ────────────────────────────────────────────╮
 │Writes every setting of this project, and the shared settings it    │
 │uses, to one file. Tasks have their own Export in Queue. Paths      │
-│inside the project are written relative to it; tools, registrations │
-│and credentials stay here.                                          │
+│inside the project are written relative to it; credentials stay     │
+│here.                                                               │
 │Keep the file outside the project: an untracked file stops the next │
 │run.                                                                │
 │Destination                                                         │
@@ -40,7 +40,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -63,9 +63,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 37 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 36 settings to /tmp/ktask-screens-----------------------/kta…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ EXPORT AGAIN · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
@@ -75,8 +75,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Export settings · disk ────────────────────────────────────────────╮
 │Writes every setting of this project, and the shared settings it    │
 │uses, to one file. Tasks have their own Export in Queue. Paths      │
-│inside the project are written relative to it; tools, registrations │
-│and credentials stay here.                                          │
+│inside the project are written relative to it; credentials stay     │
+│here.                                                               │
 │Keep the file outside the project: an untracked file stops the next │
 │run.                                                                │
 │Destination                                                         │
@@ -86,9 +86,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 37 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 36 settings to /tmp/ktask-screens-----------------------/kta…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ CONFIRM OVERWRITE · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
@@ -109,9 +109,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 37 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 36 settings to /tmp/ktask-screens-----------------------/kta…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ IMPORT FORM · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
@@ -132,14 +132,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 37 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 36 settings to /tmp/ktask-screens-----------------------/kta…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW · 70x22 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
 ╭ Import settings preview ───────────────────────────────────────────╮
-│Preview, nothing applied yet: 0 to add, 2 to change, 35 left as     │
+│Preview, nothing applied yet: 0 to add, 2 to change, 34 left as     │
 │they are                                                            │
 │Folder:                                                             │
 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000│
@@ -201,7 +201,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╰────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Settings imported
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -224,7 +224,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Settings imported
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -247,7 +247,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [t Tools] [i Report limits] [E Export settings]
+[b Build cache] [i Report limits] [E Export settings]
 [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
 Settings imported
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
@@ -284,8 +284,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ EXPORT FORM · 120x36 · keyboard+mouse
@@ -304,7 +304,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Run mode: Continue q╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
 │Planner approval: Au│Writes every setting of this project, and the shared settings it uses, to   │                    │
 │Delivery: direct via│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
-│Dependencies: manual│are written relative to it; tools, registrations and credentials stay here. │isite is missing.   │
+│Dependencies: manual│are written relative to it; credentials stay here.                          │isite is missing.   │
 │CLI require declares│Keep the file outside the project: an untracked file stops the next run.    │                    │
 │                    │Destination                                                                 │                    │
 │Defaults apply to ne│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
@@ -321,8 +321,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ EXPORTED · 120x36 · keyboard+mouse
@@ -358,9 +358,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 37 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
+Exported 36 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ EXPORT AGAIN · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
@@ -378,7 +378,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Run mode: Continue q╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
 │Planner approval: Au│Writes every setting of this project, and the shared settings it uses, to   │                    │
 │Delivery: direct via│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
-│Dependencies: manual│are written relative to it; tools, registrations and credentials stay here. │isite is missing.   │
+│Dependencies: manual│are written relative to it; credentials stay here.                          │isite is missing.   │
 │CLI require declares│Keep the file outside the project: an untracked file stops the next run.    │                    │
 │                    │Destination                                                                 │                    │
 │Defaults apply to ne│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
@@ -395,9 +395,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 37 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
+Exported 36 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ CONFIRM OVERWRITE · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
@@ -432,9 +432,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 37 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
+Exported 36 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ IMPORT FORM · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
@@ -469,14 +469,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
-Exported 37 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
+Exported 36 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Curre╭ Import settings preview ───────────────────────────────────────────────────╮
- No current task   | │Preview, nothing applied yet: 0 to add, 2 to change, 35 left as they are    │
+ No current task   | │Preview, nothing applied yet: 0 to add, 2 to change, 34 left as they are    │
  Queue preference · n│Folder:                                                                     │
  Config              │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│
                      │/gina/app                                                                   │
@@ -506,27 +506,27 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │- unchanged shared user default default_profile: none                       │                    │
 ╰────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │────────────────────╯
 [Copy] [m Defaults] [│                                                                            │ [g Git delivery]
-[k Storage] [R Limits│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ttings]
-[e Preferences] [Esc │                                                                            │
-Exported 37 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
+[k Storage] [R Limits│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ Preferences]
+[Esc Back] [? Help] [│                                                                            │
+Exported 36 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PREVIEW END · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
  0 Projects   1 Curre╭ Import settings preview ───────────────────────────────────────────────────╮
- No current task   | │- unchanged shared user default check_timeout_ms: 3600000                   │
- Queue preference · n│- unchanged shared user default default_profile: none                       │
- Config              │- unchanged shared user default delivery_mode: direct                       │
-                     │- unchanged shared user default planner_approval: automatic                 │
-╭ Config ────────────│- unchanged shared user default run_mode: queue                             │────────────────────╮
-│Project: app        │- unchanged shared build cache grace_secs: 600                              │                    │
-│Storage: SQLite outp│- unchanged shared build cache keep_generations: 3                          │esource limits.     │
-│Preferences: saved p│- unchanged shared build cache max_bytes: 17179869184                       │                    │
-│                    │- unchanged shared build cache max_files: 400000                            │                    │
-│Mouse: Enabled      │- unchanged shared build cache min_free_bytes: 8589934592                   │                    │
-│Run mode: Continue q│- unchanged selected profile: none                                          │                    │
-│Planner approval: Au│- unchanged agent network: true                                             │                    │
-│Delivery: direct via│- unchanged check before task: true                                         │                    │
-│Dependencies: manual│- unchanged automatic provisioning: false                                   │isite is missing.   │
+ No current task   | │- unchanged shared user default check_before_task: true                     │
+ Queue preference · n│- unchanged shared user default check_timeout_ms: 3600000                   │
+ Config              │- unchanged shared user default default_profile: none                       │
+                     │- unchanged shared user default delivery_mode: direct                       │
+╭ Config ────────────│- unchanged shared user default planner_approval: automatic                 │────────────────────╮
+│Project: app        │- unchanged shared user default run_mode: queue                             │                    │
+│Storage: SQLite outp│- unchanged shared build cache grace_secs: 600                              │esource limits.     │
+│Preferences: saved p│- unchanged shared build cache keep_generations: 3                          │                    │
+│                    │- unchanged shared build cache max_bytes: 17179869184                       │                    │
+│Mouse: Enabled      │- unchanged shared build cache max_files: 400000                            │                    │
+│Run mode: Continue q│- unchanged shared build cache min_free_bytes: 8589934592                   │                    │
+│Planner approval: Au│- unchanged selected profile: none                                          │                    │
+│Delivery: direct via│- unchanged agent network: true                                             │                    │
+│Dependencies: manual│- unchanged check before task: true                                         │isite is missing.   │
 │CLI require declares│- unchanged preferences mouse: true                                         │                    │
 │                    │- unchanged preferences run_mode: queue                                     │                    │
 │Defaults apply to ne│- unchanged preferences planner_approval: automatic                         │                    │
@@ -543,9 +543,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │- unchanged fix limits time_limit_ms: 1800000                               │                    │
 ╰────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │────────────────────╯
 [Copy] [m Defaults] [│                                                                            │ [g Git delivery]
-[k Storage] [R Limits│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ttings]
-[e Preferences] [Esc │                                                                            │
-Exported 37 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
+[k Storage] [R Limits│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ Preferences]
+[Esc Back] [? Help] [│                                                                            │
+Exported 36 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ IMPORTED · 120x36 · keyboard+mouse
  ktask-dev  / app   SQLite · real tasks
@@ -580,8 +580,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Settings imported
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ PATH newer.json · 120x36 · keyboard+mouse
@@ -617,8 +617,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Settings imported
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 @@ NEWER FILE · 120x36 · keyboard+mouse
@@ -654,7 +654,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [t Tools] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
+[Esc Back] [? Help] [q Quit]
 Settings imported
 Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

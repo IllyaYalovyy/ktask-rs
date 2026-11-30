@@ -223,7 +223,7 @@ impl Service {
                 format!("{} The list is manifest.jsonl.\n", evidence.fact())
             });
         let mut steps = BufWriter::new(File::create(folder.join("steps.jsonl"))?);
-        let mut statement = db.prepare("SELECT s.id,s.attempt_id,s.role,s.state,s.check_name,s.command,s.exit_code,s.source_tree,s.reused_from_step_id,s.report,s.passed_count,s.failed_count,s.ignored_count,s.environment_fingerprint,p.output_start,p.output_end,p.reason
+        let mut statement = db.prepare("SELECT s.id,s.attempt_id,s.role,s.state,s.check_name,s.command,s.exit_code,s.source_tree,s.reused_from_step_id,s.report,s.passed_count,s.failed_count,s.ignored_count,p.output_start,p.output_end,p.reason
              FROM attempt_steps s JOIN attempts a ON a.id=s.attempt_id LEFT JOIN pending_transcripts p ON p.step_id=s.id AND s.state IN ('succeeded','failed')
              WHERE a.project_id=?1 AND a.task_id=?2 ORDER BY s.id")?;
         let mut latest = BTreeMap::new();
@@ -243,10 +243,9 @@ impl Service {
                 r.get::<_, Option<i64>>(10)?,
                 r.get::<_, Option<i64>>(11)?,
                 r.get::<_, Option<i64>>(12)?,
-                r.get::<_, Option<String>>(13)?,
-                r.get::<_, Option<i64>>(14)?
-                    .zip(r.get::<_, Option<i64>>(15)?),
-                r.get::<_, Option<String>>(16)?,
+                r.get::<_, Option<i64>>(13)?
+                    .zip(r.get::<_, Option<i64>>(14)?),
+                r.get::<_, Option<String>>(15)?,
             ))
         })? {
             let (
@@ -263,7 +262,6 @@ impl Service {
                 passed,
                 failed,
                 ignored,
-                environment,
                 pending,
                 reason,
             ) = row?;
@@ -272,7 +270,7 @@ impl Service {
                 std::fs::write(&path, report)?;
             }
             let mut item = json!({"step":id,"attempt":origin,"role":role,"state":state,"check":name,
-                "command":command,"exit_code":exit,"source_tree":source,"matches_current_tree":source.as_deref()==Some(tree),"environment_fingerprint":environment,
+                "command":command,"exit_code":exit,"source_tree":source,"matches_current_tree":source.as_deref()==Some(tree),
                 "reused_from_step":reused,"counts":{"passed":passed,"failed":failed,"ignored":ignored},
                 "report":report.as_ref().map(|_|&path),
                 "authority":if role=="execution"{"executor claim, not independent proof"}else if role=="check"{"supervisor result; counts may cover only recognized suites"}else{"independent assessment of its recorded scope; recheck after changes"}});

@@ -81,7 +81,6 @@ pub mod preferences;
 pub mod profiles;
 pub mod progress;
 pub mod prompt;
-pub mod provision;
 mod queries;
 pub mod registry;
 pub mod retention;
@@ -94,7 +93,6 @@ pub(crate) mod task_query;
 pub mod usage_report;
 pub mod user_defaults;
 pub use queries::{Event, WaitingResume};
-pub mod tools;
 pub mod transfer;
 
 use crate::storage::{Database, Error, Result};

@@ -33,11 +33,6 @@ pub(super) fn run(
 ) -> Result<Outcome> {
     let mut evidence = String::new();
     for (index, check) in checks.iter().enumerate() {
-        if let Some(wait) =
-            ctx.environment_wait(service, run, &format!("before check {}", check.name))?
-        {
-            return Ok(wait);
-        }
         let observed = ctx.workspace.fingerprint(&ctx.scratch_root())?;
         if observed != tree {
             let paths = ctx.workspace.tree_difference(tree, &observed)?;
@@ -57,9 +52,7 @@ pub(super) fn run(
         let mut check = check.clone();
         if let Some(extended) = service.check_extension_for(run, check.id)? {
             check.timeout_ms = extended;
-        } else if let Some((extended, source)) =
-            service.verified_check_extension(&check, &ctx.tools.fingerprint)?
-        {
+        } else if let Some((extended, source)) = service.verified_check_extension(&check)? {
             service.note(run, &format!("Check {} uses the {extended} ms timeout verified by project attempt #{source} (configured {} ms)", check.name, check.timeout_ms))?;
             check.timeout_ms = extended;
         }
@@ -71,17 +64,10 @@ pub(super) fn run(
             Some(failed) => return Ok(failed),
             None => {}
         }
-        if let Some(source) = service.reusable_check(&check, tree, &ctx.tools.fingerprint)? {
+        if let Some(source) = service.reusable_check(&check, tree)? {
             let transcript = ctx.paths.state.join(&source.transcript);
             if !source.transcript.is_empty() && transcript.is_file() {
-                service.reuse_check(
-                    run,
-                    &check,
-                    tree,
-                    &ctx.tools.fingerprint,
-                    &source,
-                    &transcript,
-                )?;
+                service.reuse_check(run, &check, tree, &source, &transcript)?;
                 service.note(
                 run,
                 &format!(
@@ -93,7 +79,6 @@ pub(super) fn run(
                     "\nSupervisor check evidence: {}",
                     serde_json::json!({
                         "name": check.name, "command": check.command, "exit_code": 0, "timeout_ms": check.timeout_ms,
-                        "environment_fingerprint": ctx.tools.fingerprint,
                         "transcript": transcript, "reused_from_attempt": source.attempt,
                         "reused_from_step": source.step, "current_counts": source.counts,
                         "previous_checkpoint_counts": service.previous_check_counts(run, check.id)?,
@@ -102,7 +87,7 @@ pub(super) fn run(
                 continue;
             }
         }
-        if service.reconsider_check_timeout(run, &check, tree, &ctx.tools.fingerprint)? {
+        if service.reconsider_check_timeout(run, &check, tree)? {
             return Ok(Outcome::CheckTimedOut);
         }
         match backoff::bounded(
@@ -134,8 +119,7 @@ fn recorded_result(
     check: &Check,
     tree: &str,
 ) -> Result<Option<Outcome>> {
-    let Some(pending) = service.pending_transcript(run, check, tree, &ctx.tools.fingerprint)?
-    else {
+    let Some(pending) = service.pending_transcript(run, check, tree)? else {
         return Ok(None);
     };
     let transcript = Transcript {
@@ -213,7 +197,6 @@ fn report_with_log(
             };
             let mut evidence = serde_json::json!({
                 "name": check.name, "command": check.command, "exit_code": 0, "timeout_ms": check.timeout_ms,
-                "environment_fingerprint": ctx.tools.fingerprint,
                 "transcript": path, "current_counts": counts,
                 "previous_checkpoint_counts": service.previous_check_counts(run, check.id)?,
             });
@@ -285,7 +268,7 @@ fn run_one(
     check: &Check,
     (tree, base): (&str, &str),
 ) -> Result<(Outcome, CheckLog, Option<CheckCounts>)> {
-    let step = service.start_check(run, check, &ctx.tools.fingerprint)?;
+    let step = service.start_check(run, check)?;
     let cwd = ctx.workspace.root.join(&check.directory).canonicalize()?;
     require(
         cwd.starts_with(&ctx.workspace.root),
@@ -310,11 +293,6 @@ fn run_one(
     // A check that compares against what the change started from, such as approved screens,
     // needs it also once the work is committed.
     invocation.env.push((BASE_COMMIT.into(), base.to_owned()));
-    if !ctx.tools.installations.is_empty() {
-        invocation.sandbox = Some(super::sandbox::Sandbox::for_installations(
-            &ctx.tools.installations,
-        )?);
-    }
     let cursor = service.output_cursor(run)?;
     let finish = execute(
         service,
@@ -378,23 +356,10 @@ fn run_one(
             };
         }
     };
-    let environment_changed = service
-        .resolve_tools(ctx.paths)
-        .map_or(true, |current| current.fingerprint != ctx.tools.fingerprint);
-    let environment_report = environment_changed.then(|| {
-        format!(
-            "Tool environment changed during check {}; its result cannot be reused",
-            check.name
-        )
-    });
-    let (passed, report) = if let Some(report) = &environment_report {
-        (false, report)
-    } else {
-        match &outcome {
-            Outcome::Passed(report) => (true, report),
-            Outcome::Failed(_, report) => (false, report),
-            _ => unreachable!("a finished check passes or fails"),
-        }
+    let (passed, report) = match &outcome {
+        Outcome::Passed(report) => (true, report),
+        Outcome::Failed(_, report) => (false, report),
+        _ => unreachable!("a finished check passes or fails"),
     };
     service.finish_check_with_output(
         &step,
@@ -406,7 +371,7 @@ fn run_one(
         },
         (&relative, &transcript_tree),
         (output, bytes),
-        !environment_changed && transcript_tree == tree,
+        transcript_tree == tree,
     )?;
     let log = if exit.is_some() {
         archive_recorded(service, run, ctx, step.id, transcript_of(bytes))?
@@ -417,10 +382,6 @@ fn run_one(
             Err(error) => return Err(error),
         }
     };
-    if let Some(report) = environment_report {
-        service.request_tool_environment_wait(run, &report)?;
-        return Ok((Outcome::Dependency(report), log, counts));
-    }
     if let Some(counts) = counts {
         service.note(
             run,
@@ -852,7 +813,7 @@ mod tests {
                 false,
             )?;
             let check = service.checks()?.remove(0);
-            let step = service.start_check(&run, &check, "unbound")?;
+            let step = service.start_check(&run, &check)?;
             for chunk in chunks {
                 service.output(&run, "stdout", chunk)?;
             }
@@ -1047,10 +1008,7 @@ mod tests {
         assert_no_transcript_scratch(&f.paths.cache)?;
 
         let check = f.service.checks()?.remove(0);
-        let result = f
-            .service
-            .pending_transcript(&run, &check, TREE, "unbound")?
-            .unwrap();
+        let result = f.service.pending_transcript(&run, &check, TREE)?.unwrap();
         assert_eq!(result.bytes, Some(text.len() as i64));
         assert_eq!(result.passed, code == 0);
         assert_eq!(

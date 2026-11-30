@@ -24,75 +24,10 @@ Build profile, working directory, renaming the binary, and inherited environment
 Ordinary builds never update the installed executable. `--paths` shows the executable and
 config, state, data, cache, and runtime locations; the header identifies the instance.
 
-Reusable tool generations live below the explicit instance's XDG data root (`data/tools`);
-task scratch and build caches live under XDG cache and are disposable. `tool register`
-records an existing installation and its concrete version, host platform, architecture and
-components. External paths remain user owned and are never updated or deleted by ktask.
-For an existing Android SDK, register `~/Android/Sdk` as `android-sdk` with each required
-semicolon separated component (for example `system-images;android-36;google_apis;x86_64`),
-then `tool bind android-sdk ID --if-version 0` in the project. The same registered ID can be
-bound by another project in this instance. `tool list` shows readiness and binding versions;
-`tool refresh` explicitly acknowledges a changed external tree; `tool unbind` returns a
-project to its normal environment. The Configuration screen's
-`t Tools` dialog offers the same registration and binding commands by keyboard or mouse.
-Projects without bindings retain their existing environment. Bound tools supply PATH and
-Android SDK variables to probes, checks and workers. Package download caches are under
-`cache/package-downloads`, project runtime data under `cache/project-runtime/ID`, and
-lockfile dependent build trees stay in their project. No task installs SDKs in its TMPDIR.
-If a bound generation disappears or changes, Current Task enters Needs dependency; refresh
-or rebind the generation and use Recheck before resuming.
-
-Managed Android provisioning is optional and **manual mode is the default**. A reviewed
-`android-36-google-apis-x86_64` recipe installs pinned `platform-tools` 37.0.1, `emulator`
-37.2.13, API 36 revision 2 and the Google APIs x86_64 image revision 7 from the Google stable
-SDK repository. Register a compatible existing
-SDK containing Android CLI or `sdkmanager` as the external bootstrap. Accept its SDK licenses
-interactively outside ktask first, inspect `tool provision-plan android-36-google-apis-x86_64 ID`,
-then record consent for that exact source and license set with
-`tool provision-consent android-36-google-apis-x86_64 ID`. Consent records the source licenses
-and bootstrap executable digest. Set
-`tool provision-mode automatic` to permit the fixed recipe; `tool provision-mode manual` disables
-it. `tool provision-install android-36-google-apis-x86_64 ID` runs it explicitly, while a matching
-SDK dependency wait can invoke it once without another AI turn. `tool provision-status` and
-`tool provision-cancel` report progress and request cancellation. The Tools dialog on Current Task
-and Configuration exposes the same plan and controls. A successful install binds a managed SDK;
-the waiting task is rechecked before its original run session continues. Missing consent,
-Java, usable KVM or a compatible bootstrap leaves manual setup and Recheck available.
-The reviewed packages require `licenses/android-sdk-license` to contain their accepted license
-hash; unrelated or empty license files leave the dependency waiting.
-Unbind an explicitly selected SDK before choosing a managed generation; provisioning does not
-replace that binding silently.
-
-The installer uses its own bounded staging and `TMPDIR` under XDG data, a separate reusable
-`data/provision-download-cache`, then publishes a generation atomically under `data/tools`;
-task scratch is never used for an SDK download. The plan shows its separate 12 GiB download
-cache, 12 GiB staging, 32 GiB retained and 2 GiB free-space budgets and 30-minute
-limit. The package manager uses explicit SDK roots: current Android CLI receives `--sdk=PATH sdk
-install`, and installed `sdkmanager` receives `--sdk_root=PATH --install`. Android's
-Google repository manager handles archive checksums; the recipe isolates its configuration,
-retains its cache for supported resumes, and rejects a manager failure or mismatched package
-revision before publication. The source bootstrap executable and license files are hashed at
-human consent. Android's
-[environment variables](https://developer.android.com/tools/variables) distinguish the shared
-SDK from isolated AVD and user state; [sdkmanager](https://developer.android.com/tools/sdkmanager)
-is deprecated in favor of [Android CLI](https://developer.android.com/tools/agents/android-cli/commands/sdk).
-Installing an emulator does not grant [KVM access](https://developer.android.com/studio/run/emulator-acceleration)
-or authorize a personal device.
-Android-bound runs get a fresh owned `ANDROID_AVD_HOME`, a private adb server port, a leased
-emulator console/adb port pair (`KTASK_EMULATOR_PORT`), and `ANDROID_SERIAL` for that emulator.
-For the reviewed image, `KTASK_ANDROID_AVD_TEMPLATE` points to a small reusable configuration
-template; it never contains a mutable disk. Create the AVD inside the owned directory with the
-exact installed image before starting it, and
-pass `-port "$KTASK_EMULATOR_PORT"` to the emulator. The runtime and its mutable disk are reset
-when the run ends; the SDK and system image stay shared. Android sandboxes hide attached device
-nodes and the personal `~/.android` directory. They also use a private network namespace so
-adb cannot discover or explicitly select another project's host emulator. Set project agent
-network to Off before an Android-bound run; an incompatible On policy leaves an actionable
-dependency wait. The Codex provider retains API connectivity. Its network-restricted project
-commands use the `adb` and `emulator` wrappers on PATH; a scoped guardian callback runs those
-commands against the bound SDK and owned AVD inside one private Android network namespace.
-Direct socket access and overrides targeting another server or device remain denied. This does
-not change the network policy of non-Android tasks.
+ktask orchestrates tasks. The project and its owner own every dependency and toolchain:
+ktask installs, provisions and manages none of them, and neither does a worker on a task's
+behalf. When a build or test lacks a local prerequisite, the task waits in Needs dependency
+with what is missing and why; after setting it up, use Recheck and resume the same attempt.
 
 Scratch files belong to one run and are removed on exit. After a crash or forced kill,
 the next launch reclaims abandoned scratch directories; ownership locks protect live runs.
@@ -459,9 +394,8 @@ On the new computer:
 
    Import registers the folder as a project when it is not one yet. The preview shows every
    setting that would be added, changed or left as it is, the folder, the paths rewritten to
-   it, absolute paths outside the project for you to confirm, and the programs, provider CLIs
-   and tool bindings that are missing here. Install and sign in to those, and register tools
-   again with `ktask tool register` / `bind`.
+   it, absolute paths outside the project for you to confirm, and the programs and provider
+   CLIs that are missing here. Install and sign in to those.
 3. **Import tasks**, then run: `ktask import ../app-tasks.tsv && ktask run`. Import settings
    first: tasks name the custom categories and lenses the settings bring.
 
@@ -469,14 +403,13 @@ What the settings file carries:
 
 - **The project:** checks (in order, including disabled ones), role models, the selected
   profile, project categories and lenses, default lenses, delivery, retention and storage
-  limits, agent report and fix limits, agent network, baseline checks, provisioning mode and
+  limits, agent report and fix limits, agent network, baseline checks and
   preferences (mouse, run mode, planner approval).
 - **Shared by every project of the instance** (import marks these `shared`): user defaults and
   user models, all profiles, user categories and lenses, and build cache limits. Importing
   them on a computer with other projects changes what those inherit; check the preview.
 - **Not carried:** tasks and their history, the project name (the new folder's name, or
-  `--project-name`), installed tools, tool registrations and bindings (only their names and
-  versions, to report what is missing), license consents, credentials and Git remotes.
+  `--project-name`), installed prerequisites, credentials and Git remotes.
 
 It is one readable, versioned JSON file. Paths inside the project are written as
 `${KTASK_PROJECT_ROOT}` and resolved against the importing folder; the recorded source folder
@@ -487,7 +420,7 @@ folder that is not the root of a Git repository. It replaces the settings the fi
 keeps all others: it never deletes tasks, history or settings absent from the file, existing
 tasks keep their revisions, and importing the same file twice changes nothing. When it would
 change what a running attempt uses (checks, delivery, agent network, baseline checks, run
-mode, planner approval, retention or provisioning), pause the runner first (`ktask pause`);
+mode, planner approval or retention), pause the runner first (`ktask pause`);
 changed checks or delivery also need the attempt to be over, as with `check-set` and `delivery`.
 
 In the TUI, Configuration → **E Export settings** and **o Import settings** (keyboard or mouse)
@@ -854,7 +787,7 @@ limits**. `--demo` shows simulated reports and starts no agent.
   events, evidence, runner log, configuration, checks, delivery, dependency waits), the project
   folder and its Git state, and read-only host probes (tool versions, disk space, processes).
 - **Sandbox.** It runs on the project's host in bubblewrap with its own scratch `TMPDIR`; the
-  project, its Git metadata, ktask's state and configuration, bound tools and other registered
+  project, its Git metadata, ktask's state and configuration and other registered
   projects are mounted read-only, and the provider's read-only tool policy applies. The rest of
   the host is guarded by that policy, as for review and validation.
 - **Limits.** One investigation per project; a second is refused naming the running one. Default
@@ -912,16 +845,17 @@ past fixes. `--demo` shows a simulated fix and starts no agent.
    queue; otherwise the runner stays paused.
 
 **Allowed.** ktask commands for this project (checks, models, delivery, setup, project-scope
-categories and lenses, tool bindings, task edits, adding and moving tasks, stop, restart, retry,
+categories and lenses, task edits, adding and moving tasks, stop, restart, retry,
 and answering a question when the instruction gives the answer); repairing the project folder
-and Git state without discarding work (commit or stash); changing the host inside your account,
-for example installing a missing tool. Restart and retry never start a worker during the fix:
+and Git state without discarding work (commit or stash); changing the host inside your account.
+Restart and retry never start a worker during the fix:
 the task runs when the queue continues. Changes are made by the same application commands, with
 the same validation and version guards, and recorded as `agent fix #N`, an AI, never as you.
 
 **Not allowed.** Deleting or moving projects, touching other projects, shutting ktask down,
 changing limits of agent runs, settings shared across projects, marking tasks done, cancelling or
-superseding them, approving drafts unless the instruction says `approve #ID` (or `approve all
+superseding them, installing, provisioning or changing the project's dependencies and
+toolchains, approving drafts unless the instruction says `approve #ID` (or `approve all
 drafts`), elevated privileges, and `reset`, `clean`, `restore`, `rebase`, amend, force-push or
 deleting branches or stashes. Code changes to the product are added to the queue as tasks;
 project files the agent writes itself are named and keep the fix from Done. Refused steps are
@@ -929,7 +863,7 @@ listed in the record as left for the owner. Under planner approval `review-requi
 revisions the fix creates are drafts.
 
 **How it is bounded, and where it is not.** The agent runs in bubblewrap: ktask's records, caches
-and program (both instances), other registered projects and bound tools are read-only, it cannot
+and program (both instances) and other registered projects are read-only, it cannot
 see or signal other processes, and it cannot gain privileges. ktask commands reach ktask only
 through the fix's own callback, which applies the scope above. A guarding `git` refuses
 destructive commands, and refs and stashes are checked afterwards: anything lost is kept under

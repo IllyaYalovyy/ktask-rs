@@ -94,7 +94,7 @@ pub(super) fn run(
         if matches!(outcome, Outcome::NeedsFinalJudgment(_)) {
             let scope = format!(
                 "supervisor-final-judgment/{}",
-                recovery_key(&tree, &ctx.tools.fingerprint, &reason, &answers)
+                recovery_key(&tree, &reason, &answers)
             );
             let prompt = format!(
                 "Task: {}. Goal: {}. Owner answers: {answers}\n{evidence}\nExecution would stop: {reason}\nCan the supervisor reasonably resolve this issue and resume? The ten repair rounds are exhausted. Review the remaining critical findings and identify the concrete reason the task must stop. Choose ask only for a specific product decision the owner alone can make and has not already answered. Otherwise choose escalate with the evidence and state what action is required to proceed.",
@@ -124,14 +124,8 @@ pub(super) fn run(
         ) && super::observer::recovery_network_error(&reason);
         let before_workflow = matches!(outcome, Outcome::DeliveryPreparationFailure(_));
         let blocker = recovery_blocker(&reason);
-        let retry_key = (!network_can_recover).then(|| {
-            recovery_key(
-                &tree,
-                &ctx.tools.fingerprint,
-                &reason,
-                "retry without changing evidence",
-            )
-        });
+        let retry_key = (!network_can_recover)
+            .then(|| recovery_key(&tree, &reason, "retry without changing evidence"));
         let result = backoff::bounded(
             service,
             run,
@@ -161,13 +155,12 @@ pub(super) fn run(
                             "Repair exceeds the configured attempt budget or remaining repair rounds".into(),
                         ));
                     }
-                    let environment = &ctx.tools.fingerprint;
-                    let key = recovery_repair_key(&tree, environment, &blocker, plan);
+                    let key = recovery_repair_key(&tree, &blocker, plan);
                     if service.recovery_repair_was_authorized(run.task, run.revision, &key)?
                         || service.tried_recovery(
                             run.task,
                             run.revision,
-                            &recovery_key(&tree, environment, &reason, plan),
+                            &recovery_key(&tree, &reason, plan),
                         )?
                         || service.recorded_repair_plan(run.task, run.revision, plan, false)?
                     {
@@ -221,7 +214,7 @@ pub(super) fn run(
                     run,
                     progress,
                     &why,
-                    &recovery_repair_key(&tree, &ctx.tools.fingerprint, &blocker, &plan),
+                    &recovery_repair_key(&tree, &blocker, &plan),
                     &prompt,
                 )?;
                 continue;
@@ -352,9 +345,6 @@ fn repair(
         if let Some(limit) = ctx.deadline_outcome(run) {
             return Ok(limit);
         }
-        if let Some(wait) = ctx.environment_wait(service, run, "during supervisor repair")? {
-            return Ok(wait);
-        }
         if let Some(outcome) =
             dependency::resolve(service, run, ctx, ("Supervisor repair", prompt), &checks)?
         {
@@ -390,8 +380,8 @@ fn would_stop(service: &mut Service, run: &Run, category: &str, message: &str) -
     Ok(unresolvable(&task).is_some())
 }
 
-pub(super) fn recovery_key(tree: &str, environment: &str, reason: &str, plan: &str) -> String {
+pub(super) fn recovery_key(tree: &str, reason: &str, plan: &str) -> String {
     use sha2::{Digest, Sha256};
-    let evidence = serde_json::json!([tree, environment, reason.trim(), plan.trim()]);
+    let evidence = serde_json::json!([tree, reason.trim(), plan.trim()]);
     format!("{:x}", Sha256::digest(evidence.to_string()))
 }

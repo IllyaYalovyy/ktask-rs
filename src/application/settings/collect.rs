@@ -9,7 +9,7 @@ use crate::{
     build_cache,
     storage::Result,
 };
-use rusqlite::{Connection, OptionalExtension};
+use rusqlite::Connection;
 
 pub(super) fn models(values: configuration::Defaults) -> Models {
     configuration::MODEL_ROLES
@@ -48,14 +48,6 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
         [id],
         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
     )?;
-    let provisioning: bool = db
-        .query_row(
-            "SELECT enabled FROM provision_policy WHERE project_id=?1",
-            [id],
-            |r| r.get(0),
-        )
-        .optional()?
-        .unwrap_or(false);
     let delivery = configuration::delivery(db, id)?;
     let retention = retention::policy(db, id)?;
     let report = read_investigation_limits(db, id)?;
@@ -76,7 +68,6 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
         profile: Some(profile),
         agent_network: Some(agent_network),
         check_before_task: Some(check_before_task),
-        automatic_provisioning: Some(provisioning),
         preferences: PreferenceValues {
             mouse: Some(preferences.mouse),
             run_mode: Some(preferences.continuation),
@@ -139,19 +130,6 @@ fn shared_settings(db: &Connection, cache: build_cache::Policy) -> Result<Shared
     })
 }
 
-/// The tool versions bound to `project`.
-pub(super) fn bound_tools(db: &Connection, project: i64) -> Result<Vec<ToolNeed>> {
-    Ok(db
-        .prepare("SELECT p.name,g.version FROM project_tools p JOIN tool_generations g ON g.id=p.generation_id WHERE p.project_id=?1 ORDER BY p.name")?
-        .query_map([project], |r| {
-            Ok(ToolNeed {
-                name: r.get(0)?,
-                version: r.get(1)?,
-            })
-        })?
-        .collect::<rusqlite::Result<_>>()?)
-}
-
 pub(super) fn collect(
     db: &Connection,
     project: i64,
@@ -161,7 +139,6 @@ pub(super) fn collect(
     Ok(SettingsFile {
         project: project_settings(db, project, preferences)?,
         shared: shared_settings(db, cache)?,
-        tools: bound_tools(db, project)?,
         ..SettingsFile::new()
     })
 }

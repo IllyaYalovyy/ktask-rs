@@ -39,9 +39,10 @@ CREATE TABLE projects (
     transcript_recovery_cursor INTEGER NOT NULL DEFAULT 0 CHECK (transcript_recovery_cursor >= 0)
 ) STRICT;
 
--- Tools are shared within one explicit application instance. External paths remain
--- user owned; managed paths live under the instance data root and are never pruned
--- with task scratch or build caches.
+-- Retained, no longer used: ktask manages no tools or provisioning. These five tables and
+-- the columns attempt_progress.verified_environment, attempt_steps.environment_fingerprint
+-- and resource_breaches.repair_environment stay only because V1 reconciliation refuses a
+-- removed table or column.
 CREATE TABLE tool_generations (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL CHECK (length(trim(name)) > 0),
@@ -69,8 +70,6 @@ CREATE TABLE project_tool_epochs (
     epoch INTEGER NOT NULL CHECK (epoch > 0)
 ) STRICT;
 
--- Provisioning is opt in per project. Consent is bound to the exact license files
--- from a registered SDK, and only a human actor can record it.
 CREATE TABLE provision_policy (
     project_id INTEGER PRIMARY KEY REFERENCES projects(id),
     enabled INTEGER NOT NULL DEFAULT 0 CHECK (enabled IN (0,1)),
