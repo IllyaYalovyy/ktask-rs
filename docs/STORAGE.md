@@ -557,7 +557,7 @@ The most managed scratch any one worker of an attempt used, as its guardian meas
 
 Ordered phases inside an attempt. A completed assessment requesting fixes has state changes_requested; its provider call succeeded. Unmet criterion evidence uses needs_work, not a failed task. AI phases record session/provider/model and optional effort; tool checks record command context. Terminal steps require finish time. The two composite parent keys enforce exact revision/project references in criterion_results and model_calls; attempt_id/ordinal enforces phase order.
 
-Check counts sum completed Rust test-harness summaries in an actual check's retained transcript. All three counts are NULL when no supported summary was reported. A reused check step copies the passing source step's counts and exit code, records its source step in `reused_from_step_id`, and names the source attempt, step and retained transcript in its report. Reuse requires the same `source_tree`, `check_name`, command, working directory and timeout; a changed tree or check reruns, and a failed result never supplies a passing reuse. Review and validation see the current step's counts and the latest successful check from the checkpoint matching the attempt's base commit. When passed tests drop, ignored tests rise, or a previously counted check stops reporting counts, the supervisor tells the final judge as an advisory; it forces no finding.
+Check counts sum completed Rust test-harness summaries in an actual check's retained transcript. All three counts are NULL when no supported summary was reported. Within a project, the reuse key is the verified Git tree, command, and working directory. The latest completed run for that key must have passed, exited zero, and have its transcript retained. A reused check step copies the counts and exit code and records the original run in `reused_from_step_id`. The History step summary shows the source step and attempt, and the full report also gives the transcript path. Review and validation see the current step's counts and the latest successful check from the checkpoint matching the attempt's base commit. When passed tests drop, ignored tests rise, or a previously counted check stops reporting counts, the supervisor tells the final judge as an advisory; it forces no finding.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -597,6 +597,7 @@ Check counts sum completed Rust test-harness summaries in an actual check's reta
 - FK `(session_id, project_id, task_id, role, provider)` → `ai_sessions(id, project_id, task_id, role, provider)`.
 - FK `(attempt_id, project_id, task_id, revision)` → `attempts(id, project_id, task_id, revision)`.
 - Index `ix_steps_check`: `INDEX ix_steps_check ON attempt_steps(project_check_id)`.
+- Index `ix_steps_check_source`: `INDEX ix_steps_check_source ON attempt_steps(project_id, source_tree, command, working_directory, id DESC) WHERE role='check' AND reused_from_step_id IS NULL AND state IN ('succeeded','failed')`.
 - Index `ix_steps_session`: `INDEX ix_steps_session ON attempt_steps(session_id)`.
 - UQ `(id, task_id, revision)`.
 - UQ `(id, project_id, task_id, revision)`.

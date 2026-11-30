@@ -5,7 +5,11 @@ use super::progress::{Decision, Progress};
 use super::{delivery::Stage, *};
 use crate::resource::{Breach, Limit};
 use crate::storage::{execution::StartAttempt, usage::TokenUsage};
-use std::{ffi::OsString, os::unix::ffi::OsStringExt, path::PathBuf};
+use std::{
+    ffi::OsString,
+    os::unix::ffi::OsStringExt,
+    path::{Path, PathBuf},
+};
 
 pub(super) const SUPERVISOR_CUSTODY_EVENTS: &str = "('attempt.started','attempt.resumed','attempt.paused','attempt.waiting','supervisor.released')";
 
@@ -228,10 +232,10 @@ fn save_check_result(
     )
 }
 
-pub struct ReusableCheck {
+pub(crate) struct ReusedCheck {
     pub step: i64,
     pub attempt: i64,
-    pub transcript: String,
+    pub transcript: PathBuf,
     pub counts: Option<CheckCounts>,
 }
 #[derive(Clone)]
@@ -1396,25 +1400,35 @@ impl Service {
             provider_session: None,
         })
     }
-    pub fn reusable_check(&self, check: &Check, tree: &str) -> Result<Option<ReusableCheck>> {
-        self.db.connection().query_row(
-            "SELECT s.id,s.attempt_id,a.relative_path,s.passed_count,s.failed_count,s.ignored_count,s.state,s.exit_code
-             FROM attempt_steps s LEFT JOIN artifacts a ON a.attempt_id=s.attempt_id
+    pub(crate) fn reuse_check(
+        &self,
+        run: &Run,
+        check: &Check,
+        tree: &str,
+        state_dir: &Path,
+    ) -> Result<Option<ReusedCheck>> {
+        // Retention cannot mark the transcript for deletion between finding it and
+        // recording the reference that protects it.
+        let tx = Transaction::new_unchecked(self.db.connection(), TransactionBehavior::Immediate)?;
+        let source = tx.query_row(
+            "SELECT s.id,s.attempt_id,a.relative_path,s.passed_count,s.failed_count,s.ignored_count
+             FROM attempt_steps s JOIN artifacts a ON a.attempt_id=s.attempt_id
                AND a.relative_path='evidence/attempt-'||s.attempt_id||'/step-'||s.id||'.log'
+               AND a.source_tree=s.source_tree
                AND a.pruned_at_ms IS NULL AND a.pruning_requested_at_ms IS NULL
-             WHERE s.project_id=?1 AND s.role='check' AND s.reused_from_step_id IS NULL
-               AND s.project_check_id=?2 AND s.check_name=?3 AND s.command=?4
-               AND s.working_directory=?5 AND s.timeout_ms=?6 AND s.source_tree=?7
-               AND s.state IN ('succeeded','failed') ORDER BY s.id DESC LIMIT 1",
-            params![self.project_id,check.id,check.name,check.command,check.directory,check.timeout_ms,tree],
+             WHERE s.id=(SELECT id FROM attempt_steps
+                 WHERE project_id=?1 AND source_tree=?2 AND command=?3 AND working_directory=?4
+                   AND role='check' AND reused_from_step_id IS NULL AND state IN ('succeeded','failed')
+                 ORDER BY id DESC LIMIT 1)
+               AND s.state='succeeded' AND s.exit_code=0 AND coalesce(s.failed_count,0)=0",
+            params![self.project_id, tree, check.command, check.directory],
             |r| {
-                let state: String = r.get(6)?;
-                let exit: Option<i32> = r.get(7)?;
-                let failed: Option<i64> = r.get(4)?;
-                let reusable = state == "succeeded" && exit == Some(0) && failed.unwrap_or(0) == 0;
-                if !reusable {
+                let relative: String = r.get(2)?;
+                let Some(transcript) = super::queries::retained_artifact_path(state_dir, &relative)
+                    .filter(|path| path.is_file())
+                else {
                     return Ok(None);
-                }
+                };
                 let counts = match r.get::<_, Option<i64>>(3)? {
                     Some(passed) => Some(CheckCounts {
                         passed,
@@ -1423,34 +1437,32 @@ impl Service {
                     }),
                     None => None,
                 };
-                Ok(Some(ReusableCheck {
+                Ok(Some(ReusedCheck {
                     step: r.get(0)?,
                     attempt: r.get(1)?,
-                    transcript: r.get::<_,Option<String>>(2)?.unwrap_or_default(),
+                    transcript,
                     counts,
                 }))
             },
-        ).optional().map(Option::flatten).map_err(Into::into)
-    }
-    pub fn reuse_check(
-        &self,
-        run: &Run,
-        check: &Check,
-        tree: &str,
-        source: &ReusableCheck,
-        transcript: &std::path::Path,
-    ) -> Result<()> {
+        ).optional()?.flatten();
+        let Some(source) = source else {
+            return Ok(None);
+        };
         let report = format!(
             "Reused passing check from attempt #{} step #{} · transcript: {}",
             source.attempt,
             source.step,
-            transcript.display()
+            source.transcript.display()
         );
-        require(self.db.connection().execute(
+        require(tx.execute(
             "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,project_check_id,check_name,command,working_directory,timeout_ms,source_tree,reused_from_step_id,exit_code,passed_count,failed_count,ignored_count,started_at_ms,finished_at_ms,report)
-             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,'check','succeeded',?5,?6,?7,?8,?9,?10,?11,0,?12,?13,?14,?15,?15,?16 FROM attempt_steps WHERE attempt_id=?1",
-            params![run.attempt,self.project_id,run.task,run.revision,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,source.step,source.counts.map(|c|c.passed),source.counts.map(|c|c.failed),source.counts.map(|c|c.ignored),now_ms(),report],
-        )? == 1, "Could not record reused check")
+             SELECT id,project_id,task_id,revision,(SELECT coalesce(max(ordinal),0)+1 FROM attempt_steps WHERE attempt_id=?1),
+                    'check','succeeded',?2,?3,?4,?5,?6,?7,?8,0,?9,?10,?11,?12,?12,?13
+             FROM attempts WHERE id=?1 AND execution_token=?14 AND state='running'",
+            params![run.attempt,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,source.step,source.counts.map(|c|c.passed),source.counts.map(|c|c.failed),source.counts.map(|c|c.ignored),now_ms(),report,run.token],
+        )? == 1, "Runner lost ownership before recording the reused check")?;
+        tx.commit()?;
+        Ok(Some(source))
     }
     pub fn record_check_tree(&self, step: &Step, tree: &str) -> Result<()> {
         require(self.db.connection().execute("UPDATE attempt_steps SET source_tree=?2 WHERE id=?1 AND role='check' AND state IN ('succeeded','failed')", params![step.id,tree])? == 1, "Check result changed before recording its source tree")

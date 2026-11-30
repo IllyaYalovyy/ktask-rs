@@ -1174,6 +1174,8 @@ CREATE INDEX ix_attempts_revision ON attempts(task_id, revision);
 CREATE INDEX ix_sessions_task ON ai_sessions(task_id, project_id);
 CREATE INDEX ix_steps_session ON attempt_steps(session_id);
 CREATE INDEX ix_steps_check ON attempt_steps(project_check_id);
+CREATE INDEX ix_steps_check_source ON attempt_steps(project_id, source_tree, command, working_directory, id DESC)
+    WHERE role='check' AND reused_from_step_id IS NULL AND state IN ('succeeded','failed');
 CREATE INDEX ix_criteria_results_definition ON criterion_results(task_id, revision, criterion_ordinal);
 CREATE INDEX ix_calls_project ON model_calls(project_id, id);
 CREATE INDEX ix_calls_task ON model_calls(task_id, revision, id);

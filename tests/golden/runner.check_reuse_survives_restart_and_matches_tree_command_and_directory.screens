@@ -1,0 +1,59 @@
+@@ REUSED BASELINE STEP · 120x35 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Reuse check                                                              │
+ Session: Run one · c│Attempt 1 / 1 · #2 · revision 1 · succeeded                                 │ter 0 repair rounds
+ History · 2 shown / │Outcome: Checks, independent review and validation passed after 0 repair    │
+ Filter: All  |  Sear│rounds                                                                      │
+╭ History · 1 / 2 · F│                                                                            │ full ──────────────╮
+│› #2   Done     Reus│Recorded steps (select Reviews or Failures for findings)                    │                    │
+│  #1   Done     Firs│Step 1 · check · succeeded                                                  │ished <date>        │
+│                    │Supervisor check verify · reused step #3 (attempt #1)                       │                    │
+│                    │Step 2 · execution · succeeded · codex/execution                            │txt containing      │
+│                    │Worker claim (unverified): Verified result                                  │                    │
+│                    │Step 3 · check · succeeded                                                  │                    │
+│                    │Supervisor check verify · succeeded: Check exited 0                         │ntains verified     │
+│                    │Suite results: {"suites":[{"name":"framework summary at line                │                    │
+│                    │1","status":"passed","passed":3,"failed":0,"skipped":0,"evidence":"transcrip│w tokens            │
+│                    │t line 1"}],"errors":[]}                                                    │                    │
+│                    │Step 4 · review · succeeded · codex/review                                  │                    │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │cution / none       │
+│                    │Step 5 · validation · succeeded · codex/validation                          │ / none             │
+│                    │validation verdict · succeeded (open Reviews or Results for findings)       │lidation / none     │
+│                    │Accepted: validation passed                                                 │emediation / none   │
+│                    │                                                                            │ctive <t>           │
+│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │80 · cache read 120 │
+│                    │#3 verify · text/plain · 75 bytes                                           │tput 30 · 210 new   │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
+│                    │                                                                            │                    │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+╰────────────────────│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │────────────────────╯
+[Copy] [C Copy to que│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │ [E Export] [S Stats]
+[? Help] [q Quit]    │                                                                            │
+                     ╰────────────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not stop them
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+@@ REUSED BASELINE STEP · 70x22 · keyboard+mouse
+ ktask-dev  / project   SQLite · real tasks
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Reuse check                                                      │
+│Attempt 1 / 1 · #2 · revision 1 · succeeded                         │
+│Outcome: Checks, independent review and validation passed after 0   │
+│repair rounds                                                       │
+│                                                                    │
+│Recorded steps (select Reviews or Failures for findings)            │
+│Step 1 · check · succeeded                                          │
+│Supervisor check verify · reused step #3 (attempt #1)               │
+│Step 2 · execution · succeeded · codex/execution                    │
+│Worker claim (unverified): Verified result                          │
+│Step 3 · check · succeeded                                          │
+│Supervisor check verify · succeeded: Check exited 0                 │
+│Suite results: {"suites":[{"name":"framework summary at line        │
+│1","status":"passed","passed":3,"failed":0,"skipped":0,"evidence":"t│
+│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
+│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]            │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native

@@ -12543,6 +12543,198 @@ fn check_runs_once_for_unchanged_repair_and_again_for_changed_repair() -> Result
 }
 
 #[test]
+fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Result {
+    let f = Fixture::new()?;
+    f.provider("sequential-pr")?;
+    fs::create_dir(f.root.join("checks"))?;
+    fs::write(f.root.join("checks/reference"), "tracked directory\n")?;
+    f.git(&["add", "checks"])?;
+    f.git(&["commit", "-qm", "Add a check directory"])?;
+
+    let command = r#"printf 'original %s\n' "$(basename "$PWD")" >> "$HOME/check-runs"; printf 'test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n'"#;
+    f.ok(&["check-set", "build", "--command", command])?;
+    f.ok(&["init", "--check-before-task", "on"])?;
+    f.add("First verified tree")?;
+    f.add("Reuse check")?;
+    f.ok(&["run", "--one"])?;
+    f.ok(&["shutdown"])?;
+
+    // A different ID, name and timeout leave the verification inputs identical.
+    let mut service = Service::open(f.db()?, &f.root, None)?;
+    let configured = service.project_checks()?;
+    let mut check = configured[0].clone();
+    check.enabled = false;
+    service.save_check(&configured, &check)?;
+    drop(service);
+    f.ok(&[
+        "check-set",
+        "verify",
+        "--command",
+        command,
+        "--timeout-ms",
+        "123000",
+    ])?;
+    f.ok(&["run", "--one"])?;
+
+    let db = f.db()?;
+    let steps = |task: i64| -> Result<Vec<_>> {
+        Ok(db
+            .connection()
+            .prepare("SELECT id,source_tree,reused_from_step_id,passed_count FROM attempt_steps WHERE task_id=?1 AND role='check' ORDER BY ordinal")?
+            .query_map([task], |row| {
+                Ok((
+                    row.get::<_, i64>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, Option<i64>>(2)?,
+                    row.get::<_, Option<i64>>(3)?,
+                ))
+            })?
+            .collect::<rusqlite::Result<_>>()?)
+    };
+    let first = steps(1)?;
+    let second = steps(2)?;
+    assert_eq!(first.len(), 2);
+    assert_eq!(second.len(), 2);
+    assert_eq!(second[0].1, first[1].1, "baseline matches the checkpoint");
+    assert_eq!(
+        second[0].2,
+        Some(first[1].0),
+        "baseline cites task 1's post-change step"
+    );
+    assert_eq!(
+        second[0].3,
+        Some(3),
+        "baseline retains the source test count"
+    );
+    assert_ne!(second[1].1, second[0].1);
+    assert_eq!(second[1].2, None, "new post-change tree runs the command");
+
+    let origin = format!("reused step #{} (attempt #1)", first[1].0);
+    for (cols, rows) in [(120, 35), (70, 22)] {
+        for mouse in [false, true] {
+            let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            terminal.screen("terminal ready", |screen| screen.contains("3 History"))?;
+            press(&mut terminal, mouse, "3 History", "3")?;
+            terminal.screen("history shows the second task", |screen| {
+                shows_view(screen, "History") && screen.contains("Reuse check")
+            })?;
+            press(&mut terminal, mouse, "Enter Details", "\r")?;
+            terminal.screen("task workflow is open", |screen| {
+                screen.contains("Task details / attempts") && screen.contains("Attempt 1 / 1 · #2")
+            })?;
+            press(&mut terminal, mouse, "Summary", "s")?;
+            let screen = terminal.screen("workflow identifies the original check", |screen| {
+                screen.contains("Recorded steps")
+                    && screen.contains(&format!("Supervisor check verify · {origin}"))
+            })?;
+            crate::support::record("REUSED BASELINE STEP", mouse, &screen);
+            press(&mut terminal, mouse, "Close", "\x1b")?;
+            terminal.screen("back in History", |screen| {
+                shows_view(screen, "History") && !screen.contains("Task details / attempts")
+            })?;
+            terminal.send("q")?;
+            terminal.finish()?;
+        }
+    }
+
+    let edited = command.replacen("original", "edited", 1);
+    f.ok(&["check-set", "verify", "--command", &edited])?;
+    f.add("Run edited command")?;
+    f.ok(&["run", "--one"])?;
+    let third = steps(3)?;
+    assert_eq!(third.len(), 2);
+    assert_eq!(third[0].1, second[1].1);
+    assert_eq!(third[0].2, None, "different command runs on the same tree");
+
+    let mut service = Service::open(f.db()?, &f.root, None)?;
+    let configured = service.project_checks()?;
+    let mut check = configured
+        .iter()
+        .find(|check| check.enabled)
+        .unwrap()
+        .clone();
+    check.directory = "checks".into();
+    service.save_check(&configured, &check)?;
+    drop(service);
+    f.add("Run in edited directory")?;
+    f.ok(&["run", "--one"])?;
+    let fourth = steps(4)?;
+    assert_eq!(fourth.len(), 2);
+    assert_eq!(fourth[0].1, third[1].1);
+    assert_eq!(
+        fourth[0].2, None,
+        "different directory runs on the same tree"
+    );
+
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("check-runs"))?,
+        "original project\noriginal project\noriginal project\nedited project\nedited project\nedited checks\nedited checks\n"
+    );
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn check_reuse_ignores_interrupted_runs_and_missing_transcripts() -> Result {
+    let f = Fixture::new()?;
+    let command = r#"
+printf 'test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n'
+printf 'run\n' >> "$HOME/check-runs"
+until test -f "$HOME/release-check"; do sleep 0.05; done
+"#;
+    f.ok(&["check-set", "build", "--command", command])?;
+    f.add("Interrupt a check before exit")?;
+    let runs = f.scratch.path().join("check-runs");
+    let mut runner = Running(
+        f.process()
+            .args(["run", "--one"])
+            .stdout(Stdio::null())
+            .spawn()?,
+    );
+    support::eventually("check produced a summary before exit", || {
+        Ok(runs.is_file().then_some(()))
+    })?;
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    f.state("paused")?;
+    fs::write(f.scratch.path().join("release-check"), "")?;
+    f.ok(&["resume"])?;
+    f.state("succeeded")?;
+    assert_eq!(fs::read_to_string(&runs)?, "run\nrun\n");
+    let db = f.db()?;
+    let states: Vec<String> = db
+        .connection()
+        .prepare("SELECT state FROM attempt_steps WHERE task_id=1 AND role='check' ORDER BY id")?
+        .query_map([], |row| row.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    assert_eq!(states, ["interrupted", "succeeded"]);
+
+    let transcript: String = db.connection().query_row(
+        "SELECT f.relative_path FROM attempt_steps s JOIN artifacts f
+           ON f.relative_path='evidence/attempt-'||s.attempt_id||'/step-'||s.id||'.log'
+         WHERE s.task_id=1 AND s.role='check' AND s.state='succeeded'",
+        [],
+        |row| row.get(0),
+    )?;
+    fs::remove_file(f.scratch.path().join("state/ktask-dev").join(transcript))?;
+    f.ok(&["init", "--check-before-task", "on"])?;
+    f.add("Recheck after losing the transcript")?;
+    f.ok(&["run", "--one"])?;
+    assert_eq!(fs::read_to_string(&runs)?, "run\nrun\nrun\n");
+    let (old_tree, next_tree, reused): (String, String, Option<i64>) = db.connection().query_row(
+        "SELECT previous.source_tree,baseline.source_tree,baseline.reused_from_step_id
+         FROM attempt_steps previous JOIN attempt_steps baseline ON baseline.task_id=2 AND baseline.ordinal=1
+         WHERE previous.task_id=1 AND previous.role='check' AND previous.state='succeeded'",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+    )?;
+    assert_eq!(next_tree, old_tree);
+    assert_eq!(reused, None, "a result with a missing transcript must run");
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn changed_check_definition_reruns_on_the_same_tree() -> Result {
     let f = Fixture::new()?;
     let first = "printf 'first\\n' >> \"$HOME/check-runs\"; test -f result.txt";

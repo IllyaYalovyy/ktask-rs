@@ -399,7 +399,13 @@ impl Service {
             format!("Changed-screens report: artifact #{id} (its text is in Transcripts)\n")
         });
         text.push_str("Recorded steps (select Reviews or Failures for findings)\n");
-        let mut stmt = db.prepare("SELECT ordinal,role,state,coalesce(failed_count,0),report,provider,model,check_name,(SELECT lens FROM lens_reviews WHERE step_id=attempt_steps.id) FROM attempt_steps WHERE attempt_id=?1 ORDER BY ordinal")?;
+        let mut stmt = db.prepare(
+            "SELECT s.ordinal,s.role,s.state,coalesce(s.failed_count,0),s.report,s.provider,s.model,
+                    s.check_name,l.lens,s.reused_from_step_id,source.attempt_id
+             FROM attempt_steps s LEFT JOIN lens_reviews l ON l.step_id=s.id
+             LEFT JOIN attempt_steps source ON source.id=s.reused_from_step_id
+             WHERE s.attempt_id=?1 ORDER BY s.ordinal",
+        )?;
         let mut count = 0;
         for row in stmt.query_map([attempt], |r| {
             Ok((
@@ -412,9 +418,12 @@ impl Service {
                 r.get::<_, Option<String>>(6)?,
                 r.get::<_, Option<String>>(7)?,
                 r.get::<_, Option<String>>(8)?,
+                r.get::<_, Option<i64>>(9)?
+                    .zip(r.get::<_, Option<i64>>(10)?),
             ))
         })? {
-            let (ordinal, role, state, failed, report, provider, model, check_name, lens) = row?;
+            let (ordinal, role, state, failed, report, provider, model, check_name, lens, reused) =
+                row?;
             text.push_str(&format!(
                 "Step {ordinal} · {role}{} · {state}{}{}\n",
                 lens.as_deref()
@@ -438,11 +447,19 @@ impl Service {
                     "Worker claim (unverified): {}\n",
                     report.as_deref().unwrap_or("No claim recorded")
                 )),
-                "check" => text.push_str(&format!(
-                    "Supervisor check {} · {state}: {}\n",
-                    check_name.as_deref().unwrap_or("unknown"),
-                    report.as_deref().unwrap_or("No result recorded")
-                )),
+                "check" => {
+                    let name = check_name.as_deref().unwrap_or("unknown");
+                    if let Some((step, attempt)) = reused {
+                        text.push_str(&format!(
+                            "Supervisor check {name} · reused step #{step} (attempt #{attempt})\n"
+                        ));
+                    } else {
+                        text.push_str(&format!(
+                            "Supervisor check {name} · {state}: {}\n",
+                            report.as_deref().unwrap_or("No result recorded")
+                        ));
+                    }
+                }
                 "review" | "validation" => {
                     text.push_str(&format!(
                         "{role} verdict · {state} (open Reviews or Results for findings)\n"

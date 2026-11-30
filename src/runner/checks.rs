@@ -63,28 +63,27 @@ pub(super) fn run(
             Some(failed) => return Ok(failed),
             None => {}
         }
-        if let Some(source) = service.reusable_check(&check, tree)? {
-            let transcript = ctx.paths.state.join(&source.transcript);
-            if !source.transcript.is_empty() && transcript.is_file() {
-                service.reuse_check(run, &check, tree, &source, &transcript)?;
-                service.note(
+        if let Some(source) = service.reuse_check(run, &check, tree, &ctx.paths.state)? {
+            service.note(
                 run,
                 &format!(
                     "Check {}: reused passing result from attempt #{} step #{} · transcript: {}",
-                    check.name, source.attempt, source.step, transcript.display()
+                    check.name,
+                    source.attempt,
+                    source.step,
+                    source.transcript.display()
                 ),
             )?;
-                evidence.push_str(&format!(
-                    "\nSupervisor check evidence: {}",
-                    serde_json::json!({
-                        "name": check.name, "command": check.command, "exit_code": 0, "timeout_ms": check.timeout_ms,
-                        "transcript": transcript, "reused_from_attempt": source.attempt,
-                        "reused_from_step": source.step, "current_counts": source.counts,
-                        "previous_checkpoint_counts": service.previous_check_counts(run, check.id)?,
-                    })
-                ));
-                continue;
-            }
+            evidence.push_str(&format!(
+                "\nSupervisor check evidence: {}",
+                serde_json::json!({
+                    "name": check.name, "command": check.command, "exit_code": 0, "timeout_ms": check.timeout_ms,
+                    "transcript": source.transcript, "reused_from_attempt": source.attempt,
+                    "reused_from_step": source.step, "current_counts": source.counts,
+                    "previous_checkpoint_counts": service.previous_check_counts(run, check.id)?,
+                })
+            ));
+            continue;
         }
         if service.reconsider_check_timeout(run, &check, tree)? {
             return Ok(Outcome::CheckTimedOut);
