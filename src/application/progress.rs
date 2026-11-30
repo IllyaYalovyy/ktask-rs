@@ -115,6 +115,17 @@ impl Service {
         )?)
     }
 
+    /// Whether the final judge has ruled on this attempt's work at least once. Work the
+    /// remediator settles before that has had no independent review yet.
+    pub fn attempt_was_judged(&self, run: &Run) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM attempt_steps WHERE attempt_id=?1 AND role='validation'
+             AND state IN ('succeeded','changes_requested'))",
+            [run.attempt],
+            |r| r.get(0),
+        )?)
+    }
+
     /// Supervisor check rounds that failed in a row since the work was last reviewed or the
     /// remediator last decided: the largest count of failures of one check.
     pub fn consecutive_check_failures(&self, run: &Run) -> Result<i64> {

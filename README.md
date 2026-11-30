@@ -134,11 +134,14 @@ The **remediator** takes over when the normal loop does not finish: blockers rem
 repair rounds, checks keep failing, or an attempt failed. It is a turn of the remediation model
 with write access (it can read, build, run tests and edit) and returns one judgment: **accept**
 (the goal is met; the task completes with the current worktree), **fixed** (it repaired the
-work itself; the supervisor reruns the checks and a pass completes the task without another
-review), **repair** (back to the worker with a concrete plan and at least three more rounds), a
+work itself; the supervisor reruns the checks and a pass completes the task), **repair** (back to the worker with a concrete plan and at least three more rounds), a
 rewritten task when the definition itself is wrong, prerequisite tasks inserted before it, or
 one clear question or action for the owner. A rewrite or insertion ends that attempt as
-interrupted, spending no budget, and the queue continues on the new plan. The remediator gets
+interrupted, spending no budget, and the queue continues on the new plan. Work the remediator
+accepts or fixes before the final judge has ruled on it, because the checks kept failing, is
+reviewed and judged before it completes. With any judgment the remediator may list out-of-scope
+problems it verified, such as a flaky test; each is filed once as a draft at the end of the
+queue. The remediator gets
 three decided turns per task since the last Run or Retry (a question does not count); then the
 task stops with "Remediation did not finish the task" and you decide.
 Forms support paste, cursor editing, `Ctrl-A` to clear, `Ctrl-S` to apply, and `Esc` to cancel.

@@ -185,10 +185,15 @@ impl Service {
         })
     }
 
-    /// Files a finding the final judge deferred as a draft at the end of the queue, for the
-    /// owner to approve. An open task with the same title is the same finding: it is named
-    /// instead, so a finding raised in every round is filed once.
-    pub fn file_deferred(&mut self, run: &execution::Run, description: &str) -> Result<Deferred> {
+    /// Files a finding that `by` (the final judge or the remediator) deferred as a draft at
+    /// the end of the queue, for the owner to approve. An open task with the same title is
+    /// the same finding: it is named instead, so a finding raised in every round is filed once.
+    pub fn file_deferred(
+        &mut self,
+        run: &execution::Run,
+        by: &str,
+        description: &str,
+    ) -> Result<Deferred> {
         let title = deferred_title(description);
         let existing: Option<i64> = self
             .db
@@ -206,7 +211,7 @@ impl Service {
         let definition = Definition {
             title,
             goal: format!(
-                "{}\n\nDeferred by the final judge while validating task #{} ({}): out of scope there.",
+                "{}\n\nDeferred by the {by} while working on task #{} ({}): out of scope there.",
                 description.trim(),
                 run.task,
                 run.definition.title
@@ -230,7 +235,7 @@ impl Service {
             self.project_id,
             (run.task, run.attempt),
             &definition,
-            &format!("final judge, attempt #{}", run.attempt),
+            &format!("{by}, attempt #{}", run.attempt),
         )?;
         tx.commit()?;
         Ok(Deferred::Filed(id))

@@ -423,6 +423,21 @@ impl Turn<'_> {
     }
 }
 
+/// Files an out-of-scope finding as a draft for the owner and says where it went.
+pub(super) fn defer(
+    service: &mut Service,
+    run: &Run,
+    by: &str,
+    description: &str,
+) -> Result<String> {
+    let filed = match service.file_deferred(run, by, description)? {
+        Deferred::Filed(id) => format!("filed as draft #{id} at the end of the queue"),
+        Deferred::Queued(id) => format!("already queued as #{id}"),
+    };
+    service.note(run, &format!("Out-of-scope finding deferred: {filed}"))?;
+    Ok(filed)
+}
+
 /// Records a decided assessment: criteria, findings and whether the work needs another round.
 fn record_assessment(
     service: &mut Service,
@@ -466,11 +481,7 @@ fn record_assessment(
         summary.push_str(&format!("\n{severity}: {}", finding.description));
         // Only the final judge defers: its out-of-scope finding becomes a draft for the owner.
         if role == "validation" && finding.severity == agent::Severity::Deferred {
-            let filed = match service.file_deferred(run, &finding.description)? {
-                Deferred::Filed(id) => format!("filed as draft #{id} at the end of the queue"),
-                Deferred::Queued(id) => format!("already queued as #{id}"),
-            };
-            service.note(run, &format!("Out-of-scope finding deferred: {filed}"))?;
+            let filed = defer(service, run, "final judge", &finding.description)?;
             summary.push_str(&format!(" ({filed})"));
         }
     }

@@ -283,12 +283,19 @@ fn phases(
                 }
                 Phase::VerifyFix => {
                     progress.evidence.push_str(&report);
-                    progress.phase = Phase::Complete;
+                    settle_by_remediator(service, run, progress)?;
                 }
                 Phase::Validate | Phase::Decide => {
                     progress
                         .evidence
                         .push_str(&format!("\nvalidation: {report}"));
+                    // Only a remediator's verdict on never-reviewed work is still standing
+                    // here; the review it then received belongs in the result.
+                    if !progress.why.is_empty() {
+                        progress
+                            .why
+                            .push_str(" · independent review and validation then passed");
+                    }
                     progress.phase = Phase::Complete;
                 }
                 Phase::Baseline
@@ -462,8 +469,8 @@ fn remediated(
                 .evidence
                 .push_str(&format!("\nremediator: accepted the work: {reason}"));
             progress.why = format!("Accepted by the remediator: {}", headline(&reason));
-            progress.phase = Phase::Complete;
-            service.note(run, &progress.why)
+            service.note(run, &progress.why)?;
+            settle_by_remediator(service, run, progress)
         }
         agent::Judgment::Fixed { summary, reason } => {
             progress.context = format!("Remediator fix: {summary}\n{reason}");
@@ -500,6 +507,21 @@ fn remediated(
             "A replan or an owner question ends the remediator's turn".into(),
         )),
     }
+}
+
+/// The remediator accepted the work or its fix passed the checks. That completes work the
+/// final judge has already ruled on. Work it settled before any review, because the checks
+/// kept failing, has had no independent review yet and gets one now.
+fn settle_by_remediator(service: &Service, run: &Run, progress: &mut Progress) -> Result<()> {
+    if service.attempt_was_judged(run)? {
+        progress.phase = Phase::Complete;
+        return Ok(());
+    }
+    progress.phase = Phase::Review;
+    service.note(
+        run,
+        "The remediator settled work that was never reviewed · independent review follows",
+    )
 }
 
 /// The normal loop did not finish the task: the remediator takes over in this attempt.

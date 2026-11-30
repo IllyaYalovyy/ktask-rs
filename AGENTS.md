@@ -27,8 +27,10 @@
   rounds, checks that keep failing, or a failed attempt. It has write access and settles the
   task: accept the work when the goal is met, fix it itself (the supervisor reruns the checks),
   send it back to the worker with a plan, revise the task, insert prerequisites, or give the
-  owner one clear question or action. It gets three decided turns per task; then the task stops
-  for the owner. Most tasks must finish without it. Persist phase, round and turn counts across
+  owner one clear question or action. Work it accepts or fixes before the final judge ever
+  ruled on it is then reviewed and judged; nothing completes unreviewed. It files out-of-scope
+  problems as drafts like the final judge. It gets three decided turns per task; then the task
+  stops for the owner. Most tasks must finish without it. Persist phase, round and turn counts across
   pause/resume. Preserve historical failed records.
 - A test count is a signal, never a verdict: the supervisor reports a drop to the final judge as
   an advisory and forces nothing. Measure quality with standard tools and report formats, not

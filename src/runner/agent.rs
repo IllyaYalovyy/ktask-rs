@@ -126,6 +126,14 @@ pub enum Judgment {
     Ask { question: String, reason: String },
 }
 
+/// What a remediator turn returned: its decision, and the out-of-scope problems it met on
+/// the way, each to be filed once as a draft for the owner.
+#[derive(Clone, Debug)]
+pub struct Remediation {
+    pub judgment: Judgment,
+    pub deferred: Vec<String>,
+}
+
 pub(super) fn owner_question_schema() -> Value {
     json!({"type":"object","additionalProperties":false,"required":["action","question","reason"],"properties":{"action":{"type":"string","enum":["ask"]},"question":{"type":"string"},"reason":{"type":"string"}}})
 }
@@ -134,7 +142,7 @@ pub fn judge_schema() -> Value {
     let task = json!({"type":"object","additionalProperties":false,"required":["title","goal","criteria"],"properties":{"title":{"type":"string"},"goal":{"type":"string"},"criteria":{"type":"array","minItems":1,"items":{"type":"string"}}}});
     let model = json!({"type":"object","additionalProperties":false,"required":["provider","model","effort"],"properties":{"provider":{"type":"string"},"model":{"type":"string"},"effort":{"type":["string","null"]}}});
     let models = json!({"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"required":["execution","review","validation","remediation"],"properties":{"execution":{"anyOf":[model,{"type":"null"}]},"review":{"anyOf":[model,{"type":"null"}]},"validation":{"anyOf":[model,{"type":"null"}]},"remediation":{"anyOf":[model,{"type":"null"}]}}}]});
-    json!({"type":"object","additionalProperties":false,"required":["judgment"],"properties":{"judgment":{"anyOf":[
+    json!({"type":"object","additionalProperties":false,"required":["judgment","deferred"],"properties":{"deferred":{"type":"array","items":{"type":"string"}},"judgment":{"anyOf":[
         {"type":"object","additionalProperties":false,"required":["action","reason"],"properties":{"action":{"type":"string","enum":["accept"]},"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","summary","reason"],"properties":{"action":{"type":"string","enum":["fixed"]},"summary":{"type":"string"},"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","plan","reason"],"properties":{"action":{"type":"string","enum":["repair"]},"plan":{"type":"string"},"reason":{"type":"string"}}},
@@ -167,11 +175,13 @@ pub fn judge_prompt_for(
     .map(|prompt| prompt.text())
 }
 
-pub fn parse_judgment(text: &str) -> Result<Judgment> {
+pub fn parse_remediation(text: &str) -> Result<Remediation> {
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Response {
         judgment: Judgment,
+        #[serde(default)]
+        deferred: Vec<String>,
     }
     let response: Response = serde_json::from_str(text)
         .map_err(|e| Error::Conflict(format!("Invalid remediator judgment: {e}")))?;
@@ -210,7 +220,12 @@ pub fn parse_judgment(text: &str) -> Result<Judgment> {
     if !valid {
         return Err(Error::Conflict("Incomplete failure judgment".into()));
     }
-    Ok(judgment)
+    let deferred = response
+        .deferred
+        .into_iter()
+        .filter(|finding| !blank(finding))
+        .collect();
+    Ok(Remediation { judgment, deferred })
 }
 
 #[derive(Clone, Debug, Deserialize, serde::Serialize)]
@@ -524,6 +539,10 @@ pub fn display(reply: &str, role: &str) -> String {
 mod tests {
     use super::*;
 
+    fn parse_judgment(text: &str) -> Result<Judgment> {
+        parse_remediation(text).map(|reply| reply.judgment)
+    }
+
     /// OpenAI strict structured output rejects a schema unless every object
     /// lists all its properties as required and forbids extra ones.
     fn assert_strict(path: &str, schema: &Value) {
@@ -577,6 +596,11 @@ mod tests {
         );
         let escalate = json!({"judgment":{"action":"escalate","model":{"provider":"codex","model":"any","effort":null},"reason":"Model"}});
         assert!(parse_judgment(&escalate.to_string()).is_err());
+        // Out-of-scope problems ride along with any decision; blank ones are dropped.
+        let accepted = json!({"judgment":{"action":"accept","reason":"Goal met"},"deferred":["A flaky test", "  "]});
+        let reply = parse_remediation(&accepted.to_string()).unwrap();
+        assert!(matches!(reply.judgment, Judgment::Accept { .. }));
+        assert_eq!(reply.deferred, ["A flaky test"]);
         let prompt = judge_prompt_for(
             &crate::application::categories::builtin::named("code").unwrap(),
             &crate::application::Definition {

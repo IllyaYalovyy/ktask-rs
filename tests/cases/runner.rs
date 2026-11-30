@@ -8392,6 +8392,9 @@ case "$prompt" in *"You are the remediator"*)
  fi
  if [ -f "$HOME/remediator-fixes" ]; then
   cat "$HOME/remediator-fixes" > result.txt
+  if [ -f "$HOME/remediator-defers" ]; then
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"fixed\",\"summary\":\"Wrote the verified result\",\"reason\":\"The worker never wrote result.txt\"}},\"deferred\":[\"The export timing test is flaky. It fails under load in tests/export.rs.\"]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+  fi
   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"fixed\",\"summary\":\"Wrote the verified result\",\"reason\":\"The worker never wrote result.txt\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
  fi
  if [ '{mode}' = judge-error-once ] && [ ! -f "$HOME/judge-error" ]; then
@@ -16876,6 +16879,7 @@ fn remediator_fixes_the_work_itself_after_three_failed_checks() -> Result {
     let f = Fixture::new()?;
     // Only the remediator's own content passes the check.
     fs::write(f.scratch.path().join("remediator-fixes"), "remediated\n")?;
+    fs::write(f.scratch.path().join("remediator-defers"), "")?;
     f.ok(&[
         "check-set",
         "build",
@@ -16894,10 +16898,18 @@ fn remediator_fixes_the_work_itself_after_three_failed_checks() -> Result {
             .contains("Fixed by the remediator: Wrote the verified result"),
         "{task}"
     );
-    // The supervisor checked the fix and nobody reviewed it again.
+    assert!(
+        task["attempts"][0]["outcome"]
+            .as_str()
+            .unwrap()
+            .contains("independent review and validation then passed"),
+        "{task}"
+    );
+    // The supervisor checked the fix. The checks had never passed, so nobody had reviewed
+    // the work yet: it is reviewed and judged before it completes.
     assert_eq!(
         invocations(&f)?,
-        "execution\nexecution\nexecution\nremediation\n"
+        "execution\nexecution\nexecution\nremediation\nreview\nvalidation\n"
     );
     let db = f.db()?;
     let phases: Vec<String> = db
@@ -16917,13 +16929,30 @@ fn remediator_fixes_the_work_itself_after_three_failed_checks() -> Result {
     );
     assert_eq!(
         db.connection().query_row(
-            "SELECT group_concat(role || ':' || state) FROM (SELECT role,state FROM attempt_steps ORDER BY id DESC LIMIT 2)",
+            "SELECT group_concat(role || ':' || state) FROM (SELECT role,state FROM attempt_steps ORDER BY id DESC LIMIT 4)",
             [],
             |r| r.get::<_, String>(0)
         )?,
-        "check:succeeded,remediation:succeeded"
+        "validation:succeeded,review:succeeded,check:succeeded,remediation:succeeded"
     );
     assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "remediated\n");
+    // The out-of-scope problem the remediator met became one draft for the owner, and the
+    // remediator was told what is already queued.
+    let draft = f.ok(&["show", "2"])?;
+    assert_eq!(draft["lifecycle"], "new", "{draft}");
+    assert_eq!(
+        draft["definition"]["title"],
+        "The export timing test is flaky"
+    );
+    assert!(
+        draft["definition"]["goal"]
+            .as_str()
+            .unwrap()
+            .contains("Deferred by the remediator while working on task #1"),
+        "{draft}"
+    );
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
+    assert!(prompt.contains("Queued tasks: none."), "{prompt}");
     f.no_scratch()?;
     Ok(())
 }
@@ -17012,7 +17041,7 @@ fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_que
     assert_eq!(draft["definition"]["title"], TITLE);
     assert!(
         draft["definition"]["goal"].as_str().unwrap().contains(
-            "Deferred by the final judge while validating task #1 (First task): out of scope there."
+            "Deferred by the final judge while working on task #1 (First task): out of scope there."
         ),
         "{draft}"
     );
@@ -17106,9 +17135,11 @@ fn remediator_acceptance_while_a_check_fails_still_commits_the_work() -> Result 
     f.ok(&["run", "--one"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
+    // Nobody had reviewed the work while its check kept failing, so the acceptance is
+    // followed by the review and the final judge.
     assert_eq!(
         invocations(&f)?,
-        "execution\nexecution\nexecution\nremediation\n"
+        "execution\nexecution\nexecution\nremediation\nreview\nvalidation\n"
     );
     assert!(
         task["attempts"][0]["outcome"]

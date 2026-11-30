@@ -115,13 +115,14 @@ fn remediate_once(
         service.finish_step(&step, false, &message)?;
         return Ok(Outcome::Failed("protocol", message));
     }
-    let judgment = match agent::parse_judgment(stream.last_message.as_deref().unwrap_or("")) {
-        Ok(j) => j,
+    let reply = match agent::parse_remediation(stream.last_message.as_deref().unwrap_or("")) {
+        Ok(reply) => reply,
         Err(e) => {
             service.finish_step(&step, false, &e.to_string())?;
             return Ok(Outcome::Failed("protocol", e.to_string()));
         }
     };
+    let judgment = reply.judgment;
     // An acceptance covers the tree the remediator read. If its turn changed the tree, the
     // change is a fix and the supervisor checks it like one.
     let judgment = match judgment {
@@ -135,7 +136,11 @@ fn remediate_once(
         }
         other => other,
     };
-    let summary = describe(&judgment);
+    let mut summary = describe(&judgment);
+    for finding in &reply.deferred {
+        let filed = super::turn::defer(service, run, "remediator", finding)?;
+        summary.push_str(&format!("\nDeferred: {finding} ({filed})"));
+    }
     Ok(match judgment {
         agent::Judgment::Ask { question, .. } => {
             service.finish_step(&step, false, &summary)?;
@@ -267,6 +272,8 @@ fn evidence(
             ""
         }
     ));
+    // What is already queued, so a deferred problem is never filed twice.
+    notes.push_str(&service.queue_digest(run.task)?);
     Ok((evidence, notes))
 }
 
