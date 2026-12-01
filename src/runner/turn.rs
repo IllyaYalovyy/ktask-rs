@@ -472,7 +472,12 @@ fn record_assessment(
         Some(lens) => format!("{} lens: {}", lens.name, assessment.summary),
         None => assessment.summary.clone(),
     };
+    let accepted = role == "validation" && !needs_work;
+    let mut minors = Vec::new();
     for finding in &assessment.findings {
+        if accepted && finding.severity == agent::Severity::Minor {
+            minors.push(finding.description.as_str());
+        }
         let severity = match finding.severity {
             agent::Severity::Critical => "Critical",
             agent::Severity::Minor => "Minor",
@@ -485,6 +490,20 @@ fn record_assessment(
             summary.push_str(&format!(" ({filed})"));
         }
     }
+    // The minor findings of the accepting verdict go to the owner together, as one draft.
+    if !minors.is_empty() {
+        let filed = match service.file_minors(run, &minors)? {
+            Deferred::Filed(id) => format!("filed together as draft #{id} at the end of the queue"),
+            Deferred::Queued(id) => format!("already queued as #{id}"),
+        };
+        service.note(run, &format!("Minor findings {filed}"))?;
+        summary.push_str(&format!("\nMinor findings {filed}."));
+    }
+    // Only a worker fixing what the loop reported may say that it is not its task's.
+    let not_caused = role == "repair"
+        && ask.supervisor_repair.is_none()
+        && assessment.outcome == agent::NOT_CAUSED;
+    let claim = assessment.summary.clone();
     if let Some(prompt) = ask.supervisor_repair {
         service.finish_supervisor_repair_assessment(step, prompt, &summary, preparation_tree)?;
     } else {
@@ -495,7 +514,9 @@ fn record_assessment(
         "step_id": step.id, "role": role, "assessment": assessment,
     })
     .to_string();
-    Ok(if needs_work {
+    Ok(if not_caused {
+        Outcome::NotCaused(claim)
+    } else if needs_work {
         Outcome::Changes { report }
     } else {
         Outcome::Passed(report)

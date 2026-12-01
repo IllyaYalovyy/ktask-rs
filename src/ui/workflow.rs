@@ -282,8 +282,14 @@ pub(super) fn lines(app: &App, task: &Task, columns: usize, situation: &str) -> 
     }
     let repair = path.and_then(|p| p.loops.last());
     if current == Stage::Repair || visits.iter().any(|v| v.stage == Stage::Repair) {
+        // A hand-over inside the repair (remediator to worker) keeps Repair where it entered.
         let from = path
-            .and_then(|p| p.loops.iter().rev().find(|turn| turn.to == Stage::Repair))
+            .and_then(|p| {
+                p.loops
+                    .iter()
+                    .rev()
+                    .find(|turn| turn.to == Stage::Repair && turn.from != Some(Stage::Repair))
+            })
             .and_then(|turn| turn.from)
             .unwrap_or(Stage::Build);
         let position = stages

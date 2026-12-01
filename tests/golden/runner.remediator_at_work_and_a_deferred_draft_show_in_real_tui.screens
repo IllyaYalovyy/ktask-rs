@@ -2,29 +2,29 @@
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Remediate · repair round 2/10 · Run requested
+ Session: Queue · running · Workflow · Remediate · repair round 10/10 · Run requested
  #1 Remediated task
- Round 2/10 · ktask is remediating · Check build failed (exit 7) · Checks still fail aft… · l Events
+ Round 10/10 · ktask is remediating · Check build failed (exit 7) · Checks still fail af… · l Events
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Remediator · Attempt 1                                                             │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×3 <t> → ▶ Repair×3 <t> → ○ Review           │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ▶ Repair×11 <t> → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
-│↶ Verify → Repair · Check build failed (exit 7) · Checks still fail after 3 attempts in a row     │
+│↶ Verify → Repair · Check build failed (exit 7) · Checks still fail after 10 repair rounds        │
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Workflow · Remediate · repair round 2/10      ││Goal: Create result.txt containing verified     │
+│• Workflow · Remediate · repair round 10/10     ││Goal: Create result.txt containing verified     │
 │  Why: Check build failed (exit 7) · Checks…    ││Proof: result.txt contains verified             │
-│• Workflow · Check · repair round 2/10          ││                                                │
+│• Workflow · Check · repair round 10/10         ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
-│• Workflow · Fix · repair round 2/10            ││                                                │
+│• Workflow · Fix · repair round 10/10           ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
-│• Workflow · Check · repair round 1/10          ││                                                │
+│• Workflow · Check · repair round 9/10          ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
-│• Workflow · Fix · repair round 1/10            ││                                                │
+│• Workflow · Fix · repair round 9/10            ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
-│• Workflow · Check · repair round 0/10          ││                                                │
-│• Workflow · Implement · repair round 0/10      ││                                                │
+│• Workflow · Check · repair round 8/10          ││                                                │
+│  Why: Check build failed (exit 7) · check…     ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
@@ -33,28 +33,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Fix · repair round 2/10 · Run requested
+ Session: Queue · running · Workflow · Fix · repair round 7/10 · Run requested
  #1 Remediated task
- Round 2/10 · ktask is fixing · Check build failed (exit 7) · Checks still fail after 3 … · l Events
+ Round 7/10 · ktask is fixing · Check build failed (exit 7) · Checks still fail after 10… · l Events
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worker · Attempt 1                                                                 │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Repair×4 <t> → ✗ Verify×3 <t> → ○ Review           │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ▶ Repair×12 <t> → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
-│↶ Repair → Repair · Check build failed (exit 7) · Checks still fail after 3 attempts in a row     │
+│↶ Repair → Repair · Check build failed (exit 7) · Checks still fail after 10 repair rounds        │
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Workflow · Fix · repair round 2/10            ││Goal: Create result.txt containing verified     │
+│• Workflow · Fix · repair round 7/10            ││Goal: Create result.txt containing verified     │
 │  Why: Check build failed (exit 7) · Checks…    ││Proof: result.txt contains verified             │
-│• Workflow · Remediate · repair round 2/10      ││                                                │
+│• Workflow · Remediate · repair round 10/10     ││                                                │
 │  Why: Check build failed (exit 7) · Checks…    ││                                                │
-│• Workflow · Check · repair round 2/10          ││                                                │
+│• Workflow · Check · repair round 10/10         ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
-│• Workflow · Fix · repair round 2/10            ││                                                │
+│• Workflow · Fix · repair round 10/10           ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
-│• Workflow · Check · repair round 1/10          ││                                                │
+│• Workflow · Check · repair round 9/10          ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
-│• Workflow · Fix · repair round 1/10            ││                                                │
+│• Workflow · Fix · repair round 9/10            ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]

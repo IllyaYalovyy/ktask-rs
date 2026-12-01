@@ -11,7 +11,7 @@ use crate::{
         Service,
         delivery::Stage,
         execution::{Check, Run},
-        progress::{CHECK_FAILURES, Phase, Progress, REPAIR_ROUNDS},
+        progress::{PLAN_ROUNDS, Phase, Progress, REPAIR_ROUNDS},
         stop::CHECKS_STILL_FAIL,
     },
     storage::{Error, Result},
@@ -236,15 +236,9 @@ fn phases(
                     continue;
                 }
                 Outcome::Failed("check", report) | Outcome::Changes { report, .. } => {
-                    // A failing baseline is repairable project work, not evidence that
-                    // the provider or environment is unavailable. The worker receives
-                    // both the failure and the original goal; acceptance still requires
-                    // checks, review and validation of the combined change.
-                    fix_checks(service, run, progress, &report)?;
-                    progress.context.push('\n');
-                    progress
-                        .context
-                        .push_str(crate::application::progress::BASELINE_FAILURE_NOTE);
+                    // A failing starting state is the project's problem, not this task's:
+                    // the remediator settles it and no repair round of the task is spent.
+                    escalate(service, run, progress, STARTING_CHECKS_FAIL, &report)?;
                     service.save_progress(run, progress)?;
                     continue;
                 }
@@ -322,8 +316,17 @@ fn phases(
                 ));
                 progress.phase = Phase::Validate;
             }
-            // A failing check needs no judgment: its summary goes straight to the worker,
-            // until the worker stops making it pass and the remediator takes over.
+            // The worker says the failure it was given is not this task's: the remediator
+            // decides at once, before the worker edits code the task has no business in.
+            Outcome::NotCaused(claim) => {
+                let report = format!(
+                    "Worker's claim (verify it): {claim}\nWhat the worker was asked to fix:\n{}",
+                    progress.context
+                );
+                escalate(service, run, progress, NOT_CAUSED, &report)?;
+            }
+            // A failing check needs no judgment: its summary goes straight to the worker for
+            // as long as the task has repair rounds; then the remediator takes over.
             Outcome::Failed("check", report) | Outcome::Changes { report, .. }
                 if matches!(progress.phase, Phase::Check | Phase::VerifyFix) =>
             {
@@ -341,14 +344,6 @@ fn phases(
                         run,
                         progress,
                         &format!("{CHECKS_STILL_FAIL} after {REPAIR_ROUNDS} repair rounds"),
-                        &report,
-                    )?;
-                } else if service.consecutive_check_failures(run)? >= CHECK_FAILURES {
-                    escalate(
-                        service,
-                        run,
-                        progress,
-                        &format!("{CHECKS_STILL_FAIL} after {CHECK_FAILURES} attempts in a row"),
                         &report,
                     )?;
                 } else {
@@ -503,10 +498,18 @@ fn remediated(
         }
         agent::Judgment::Repair { plan, reason } => {
             // The plan gets a few rounds, never a whole new budget.
-            progress.round = progress.round.min(REPAIR_ROUNDS - CHECK_FAILURES);
+            progress.round = progress.round.min(REPAIR_ROUNDS - PLAN_ROUNDS);
+            let called_with = std::mem::take(&mut progress.context);
             progress.context = format!(
                 "The remediator sent the task back to the worker. Preserve useful work and the full goal.\nRepair plan from the remediator:\n{plan}"
             );
+            // The worker has seen nothing of a failing start yet: it gets the evidence too.
+            if service.at_starting_state(run)? {
+                progress.context.push_str(&format!(
+                    "\n{}\n{called_with}",
+                    crate::application::progress::BASELINE_FAILURE_NOTE
+                ));
+            }
             progress.phase = Phase::Fix;
             service.note(
                 run,
@@ -523,8 +526,22 @@ fn remediated(
 
 /// The remediator accepted the work or its fix passed the checks. That completes work the
 /// final judge has already ruled on. Work it settled before any review, because the checks
-/// kept failing, has had no independent review yet and gets one now.
+/// kept failing, has had no independent review yet and gets one now. A failing starting
+/// state it settled lets the task's own work begin.
 fn settle_by_remediator(service: &Service, run: &Run, progress: &mut Progress) -> Result<()> {
+    // Nothing of the task exists yet: the remediator settled the starting state only.
+    if service.at_starting_state(run)? {
+        progress.context = format!(
+            "The starting checks failed before any work, and the remediator settled that. {}",
+            progress.why
+        );
+        progress.why.clear();
+        progress.phase = Phase::Implement;
+        return service.note(
+            run,
+            "Starting state settled by the remediator · work begins",
+        );
+    }
     if service.attempt_was_judged(run)? {
         progress.phase = Phase::Complete;
         return Ok(());
@@ -535,6 +552,9 @@ fn settle_by_remediator(service: &Service, run: &Run, progress: &mut Progress) -
         "The remediator settled work that was never reviewed · independent review follows",
     )
 }
+
+const STARTING_CHECKS_FAIL: &str = "The starting checks fail before any work began";
+const NOT_CAUSED: &str = "The worker reports that the failure is not caused by this task";
 
 /// The normal loop did not finish the task: the remediator takes over in this attempt.
 fn escalate(

@@ -7,24 +7,24 @@
  The worker needs your answer · r Answer · s Stop returns it to Pending
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Repair · Next: Owner · Attempt 1                                                                  │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×3 <t> → ‖ Repair!×3 <t> → ○ Review          │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ‖ Repair!×11 <t> → ○ Review        │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
 │The worker needs your answer · r Answer · s Stop returns it to Pending                            │
-│↶ Verify → Repair · Check build failed (exit 1) · Checks still fail after 3 attempts in a row     │
+│↶ Verify → Repair · Check build failed (exit 1) · Checks still fail after 10 repair rounds        │
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Question from the worker ────────────[w Answer]╮
 │• Supervisor yielded this attempt for resume    ││Keep or drop the legacy export?                 │
 │• Keep or drop the legacy export?               ││                                                │
-│• Workflow · Remediate · repair round 2/10      ││                                                │
+│• Workflow · Remediate · repair round 10/10     ││                                                │
 │  Why: Check build failed (exit 1) · Checks…    ││                                                │
-│• Workflow · Check · repair round 2/10          ││                                                │
+│• Workflow · Check · repair round 10/10         ││                                                │
 │  Why: Check build failed (exit 1) ·            ││                                                │
-│• Workflow · Fix · repair round 2/10            ││                                                │
+│• Workflow · Fix · repair round 10/10           ││                                                │
 │  Why: Check build failed (exit 1) ·            ││                                                │
-│• Workflow · Check · repair round 1/10          ││                                                │
+│• Workflow · Check · repair round 9/10          ││                                                │
 │  Why: Check build failed (exit 1) ·            ││                                                │
-│• Workflow · Fix · repair round 1/10            ││                                                │
+│• Workflow · Fix · repair round 9/10            ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
@@ -38,10 +38,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  The worker needs your answer · r Answer · s Stop returns it to Pending
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Repair · Next: Owner · Attempt 1                                                                  │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×3 <t> → ‖ Repair!×3 <t> → ○ Review          │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ‖ Repair!×11 <t> → ○ Review        │
 │→ ○ Valida╭ Answer AI question ────────────────────────────────────────────────────────╮          │
 │The worker│Keep or drop the legacy export?                                             │          │
-│↶ Verify →│                                                                            │a row     │
+│↶ Verify →│                                                                            │ds        │
 │Budget 0 o│                                                                            │          │
 ╰──────────│                                                                            │──────────╯
 ╭ Activity │Answer                                                                      │[w Answer]╮
@@ -51,11 +51,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Why: Che│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │• Workflow│                                                                            │          │
 │  Why: Che╰────────────────────────────────────────────────────────────────────────────╯          │
-│• Workflow · Fix · repair round 2/10            ││                                                │
+│• Workflow · Fix · repair round 10/10           ││                                                │
 │  Why: Check build failed (exit 1) ·            ││                                                │
-│• Workflow · Check · repair round 1/10          ││                                                │
+│• Workflow · Check · repair round 9/10          ││                                                │
 │  Why: Check build failed (exit 1) ·            ││                                                │
-│• Workflow · Fix · repair round 1/10            ││                                                │
+│• Workflow · Fix · repair round 9/10            ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution

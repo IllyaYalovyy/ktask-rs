@@ -590,6 +590,7 @@ fn settle(
         | Outcome::DeliveryPreparationFailure(_)
         | Outcome::DeliveryFailure(_)
         | Outcome::Changes { .. }
+        | Outcome::NotCaused(_)
         | Outcome::CheckTimedOut
         | Outcome::Diagnosis(_) => unreachable!(),
     }

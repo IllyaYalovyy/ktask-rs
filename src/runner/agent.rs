@@ -368,9 +368,12 @@ fn readonly_proposal(
     Ok(response)
 }
 
+/// A worker's outcome when the failure it was asked to fix is not caused by its task.
+pub const NOT_CAUSED: &str = "not_caused";
+
 pub fn schema() -> Value {
     json!({"type":"object","additionalProperties":false,"required":["outcome","summary","question","criteria","findings"],"properties":{
-        "outcome":{"type":"string","enum":["complete","changes_requested","blocked"]},
+        "outcome":{"type":"string","enum":["complete","changes_requested","blocked","not_caused"]},
         "summary":{"type":"string"},"question":{"type":["string","null"]},
         "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description"],"properties":{"severity":{"type":"string","enum":["critical","minor","deferred"]},"description":{"type":"string"}}}},
         "criteria":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["ordinal","passed","evidence"],"properties":{"ordinal":{"type":"integer"},"passed":{"type":"boolean"},"evidence":{"type":"string"}}}}
@@ -451,7 +454,7 @@ pub fn assessment(stream: &Stream, count: usize) -> Result<Assessment> {
     if result.summary.trim().is_empty()
         || !matches!(
             result.outcome.as_str(),
-            "complete" | "changes_requested" | "failed" | "blocked"
+            "complete" | "changes_requested" | "failed" | "blocked" | NOT_CAUSED
         )
         || result
             .findings

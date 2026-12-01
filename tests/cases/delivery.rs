@@ -385,7 +385,7 @@ fn direct_delivery_reviews_and_publishes_owned_prerequisite_work() -> Result {
     let f = Fixture::new()?;
     let bare = remote(&f)?;
     f.ok(&["delivery", "--mode", "direct"])?;
-    f.fail_checks(3)?;
+    f.fail_checks(11)?;
     f.provider("judge-insert")?;
     f.add("Retain unfinished work for the prerequisite")?;
     f.ok(&["run", "--queue"])?;
@@ -1681,12 +1681,12 @@ fn remediator_revise_and_insert_transfer_integration_ownership() -> Result {
     for mode in ["judge-revise", "judge-insert"] {
         let f = Fixture::new()?;
         remote(&f)?;
-        // The worker resolves the conflict, but the merged work fails its checks three
-        // times in a row, so the remediator replans while the integration is still open.
+        // The worker resolves the conflict, but the merged work fails its checks until the
+        // rounds are spent, so the remediator replans while the integration is still open.
         advance_then(
             &f,
             true,
-            r#"n=$(cat "$HOME/merged-checks" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$HOME/merged-checks"; [ "$n" -gt 3 ]"#,
+            r#"n=$(cat "$HOME/merged-checks" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$HOME/merged-checks"; [ "$n" -gt 11 ]"#,
         )?;
         f.provider(mode)?;
         let path = f.scratch.path().join("bin/codex");

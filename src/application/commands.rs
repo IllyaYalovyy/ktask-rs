@@ -74,7 +74,11 @@ fn deferred_title(description: &str) -> String {
         return sentence.to_owned();
     }
     let cut: String = sentence.chars().take(LIMIT).collect();
-    let cut = cut.rsplit_once(' ').map_or(cut.as_str(), |(head, _)| head);
+    // Break at a word, unless one long word (a test path, say) would leave almost nothing.
+    let cut = match cut.rsplit_once(' ') {
+        Some((head, _)) if head.chars().count() >= LIMIT / 2 => head,
+        _ => cut.as_str(),
+    };
     format!("{cut}…")
 }
 
@@ -185,6 +189,31 @@ impl Service {
         })
     }
 
+    /// Files the minor findings of the verdict that accepted `run`'s task as one draft at the
+    /// end of the queue, for the owner to approve. A task is accepted once, so its draft is
+    /// filed once.
+    pub fn file_minors(&mut self, run: &execution::Run, findings: &[&str]) -> Result<Deferred> {
+        let list = findings
+            .iter()
+            .enumerate()
+            .map(|(index, finding)| format!("{}. {}", index + 1, finding.trim()))
+            .collect::<Vec<_>>()
+            .join("\n");
+        self.file_draft(
+            run,
+            deferred_title(&format!(
+                "Minor findings from task #{}: {}",
+                run.task, run.definition.title
+            )),
+            format!(
+                "The final judge accepted task #{} ({}) and recorded these minor findings. Each is real but too small to block that task.\n\n{list}",
+                run.task, run.definition.title
+            ),
+            "Each listed finding is fixed, or shown with evidence not to apply.",
+            "final judge",
+        )
+    }
+
     /// Files a finding that `by` (the final judge or the remediator) deferred as a draft at
     /// the end of the queue, for the owner to approve. An open task with the same title is
     /// the same finding: it is named instead, so a finding raised in every round is filed once.
@@ -194,7 +223,30 @@ impl Service {
         by: &str,
         description: &str,
     ) -> Result<Deferred> {
-        let title = deferred_title(description);
+        self.file_draft(
+            run,
+            deferred_title(description),
+            format!(
+                "{}\n\nDeferred by the {by} while working on task #{} ({}): out of scope there.",
+                description.trim(),
+                run.task,
+                run.definition.title
+            ),
+            "The finding is resolved, or shown with evidence not to apply.",
+            by,
+        )
+    }
+
+    /// Appends a draft that follows from `run` to the end of the queue, unless an open task
+    /// already has its title.
+    fn file_draft(
+        &mut self,
+        run: &execution::Run,
+        title: String,
+        goal: String,
+        criterion: &str,
+        by: &str,
+    ) -> Result<Deferred> {
         let existing: Option<i64> = self
             .db
             .connection()
@@ -210,16 +262,11 @@ impl Service {
         }
         let definition = Definition {
             title,
-            goal: format!(
-                "{}\n\nDeferred by the {by} while working on task #{} ({}): out of scope there.",
-                description.trim(),
-                run.task,
-                run.definition.title
-            ),
+            goal,
             kind: run.definition.kind,
             category: run.definition.category.clone(),
             lenses: run.definition.lenses.clone(),
-            criteria: vec!["The finding is resolved, or shown with evidence not to apply.".into()],
+            criteria: vec![criterion.into()],
             models: self.defaults()?,
             attempt_limit: Some(3),
             timeout_ms: run.definition.timeout_ms,
@@ -894,4 +941,27 @@ pub(super) fn lifecycle_event(
 ) -> Result<()> {
     tx.execute("INSERT INTO task_lifecycle_events(task_id,action,outcome,actor_kind,actor,reason,occurred_at_ms) VALUES (?1,?2,?3,?4,?5,?6,?7)", params![task,action,outcome,actor.0,actor.1,reason,now])?;
     Ok(())
+}
+
+#[cfg(test)]
+mod title_tests {
+    use super::deferred_title;
+
+    #[test]
+    fn a_title_is_the_first_sentence_cut_at_a_word_but_never_down_to_one_word() {
+        assert_eq!(
+            deferred_title("Legacy export ignores the boundary. It predates this task."),
+            "Legacy export ignores the boundary"
+        );
+        let wordy = format!("Handle {} in the export", "every boundary case ".repeat(8));
+        let title = deferred_title(&wordy);
+        assert!(title.ends_with('…') && !title.ends_with(" …"), "{title}");
+        assert!(title.chars().count() <= 101, "{title}");
+        let path = "Re-enable `runner::protocol_errors_timeouts_and_transport_never_fake_success_or_spend_coding_budget_in_any_provider` now";
+        let title = deferred_title(path);
+        assert!(
+            title.starts_with("Re-enable `runner::protocol_errors"),
+            "{title}"
+        );
+    }
 }

@@ -93,6 +93,8 @@ enum Outcome {
     Changes {
         report: String,
     },
+    /// The worker reports that what it was asked to fix is not caused by this task.
+    NotCaused(String),
     CheckTimedOut,
     /// A read-only judgment on a check timeout or a storage-limit breach.
     Diagnosis(diagnosis::Judgment),

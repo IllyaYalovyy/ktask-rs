@@ -7,11 +7,11 @@ pub(crate) trait Decision {
 }
 
 pub const REPAIR_ROUNDS: i64 = 10;
-/// Failed supervisor checks in a row before the remediator takes over from the worker.
-pub const CHECK_FAILURES: i64 = 3;
+/// Rounds the worker gets for a repair plan from the remediator, when fewer are left.
+pub const PLAN_ROUNDS: i64 = 3;
 /// Decided remediator turns for one task before it stops for the owner.
 pub const REMEDIATOR_TURNS: i64 = 3;
-pub(crate) const BASELINE_FAILURE_NOTE: &str = "The starting checks failed before implementation. Repair their cause and complete the original task; baseline repair alone does not satisfy the goal.";
+pub(crate) const BASELINE_FAILURE_NOTE: &str = "The starting checks failed before implementation. Repair their cause as the plan says and complete the original task; baseline repair alone does not satisfy the goal.";
 
 stored_names! {
     /// Where an attempt stands in its workflow (`attempt_progress.phase`).
@@ -146,6 +146,19 @@ impl Service {
         )?)
     }
 
+    /// Whether this attempt has only checked its starting state so far: it opened with the
+    /// starting checks and no worker has run in it. A remediator called then is settling a
+    /// failing start, not the task's work. (An attempt that opens with the remediator
+    /// carries the work of the attempt before it.)
+    pub fn at_starting_state(&self, run: &Run) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT NOT EXISTS(SELECT 1 FROM attempt_steps WHERE attempt_id=?1 AND role='execution')
+               AND coalesce((SELECT role FROM attempt_steps WHERE attempt_id=?1 ORDER BY id LIMIT 1),'')='check'",
+            [run.attempt],
+            |r| r.get(0),
+        )?)
+    }
+
     /// Whether the final judge has ruled on this attempt's work at least once. Work the
     /// remediator settles before that has had no independent review yet.
     pub fn attempt_was_judged(&self, run: &Run) -> Result<bool> {
@@ -158,7 +171,8 @@ impl Service {
     }
 
     /// Supervisor check rounds that failed in a row since the work was last reviewed or the
-    /// remediator last decided: the largest count of failures of one check.
+    /// remediator last decided: the largest count of failures of one check. It says whether
+    /// a task that stopped did so on its checks or on its review.
     pub fn consecutive_check_failures(&self, run: &Run) -> Result<i64> {
         Ok(self.db.connection().query_row(
             "SELECT coalesce(max(failures),0) FROM (SELECT count(*) AS failures FROM attempt_steps

@@ -7,22 +7,22 @@
  Make fixture-rg executable on PATH · r Recheck · u Readiness
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Repair · Next: Owner · Attempt 1                                                                  │
-│✓ Setup <t> → ✗ Baseline <t> → ‖ Repair <t> → ○ Implement → ○ Verify → ○ Review → ○ Validate      │
+│✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2 <t> → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
 │→ ○ Commit → – Push                                                                               │
 │Make fixture-rg executable on PATH · r Recheck · u Readiness                                      │
-│↶ Baseline → Repair · Check build failed (exit 127) · /bin/sh: line 1: fixture-rg: command not fo…│
+│↶ Repair → Repair · Check build failed (exit 127) · The starting checks fail before any work began│
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• executable fixture-rg: fixture tool: command  ││Goal: Create result.txt containing verified     │
 │  not found                                     ││Proof: result.txt contains verified             │
-│• Dependency discovery returned the provisional ││                                                │
-│  baseline repair round; repair round 0/10      ││                                                │
 │• executable fixture-rg required for baseline:  ││                                                │
 │  fixture tool: command not found               ││                                                │
 │• executable fixture-rg: The supervisor's       ││                                                │
 │  direct check reported the executable missing  ││                                                │
-│• Workflow · Fix · repair round 1/10            ││                                                │
+│• Workflow · Fix · repair round 0/10            ││                                                │
+│  Why: Check build failed (exit 127) · The…     ││                                                │
+│• Workflow · Remediate · repair round 0/10      ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Recheck] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them

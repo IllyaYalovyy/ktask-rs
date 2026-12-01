@@ -114,20 +114,27 @@ ignored, removed or weakened, and each criterion has proof. Both read; neither r
 
 Reviewers only advise. Their findings go to the **final judge**, the validation turn, which
 validates every criterion and gives each finding one severity. **Critical** is an in-scope
-blocker (a defect in code the task changed, a regression it caused, or an unmet mandatory
-criterion) and goes back to the worker as a fix round. **Deferred** is real but out of scope
-(pre-existing, untouched code, hardening beyond the criteria, a wider refactor): it is filed
+blocker (a reachable defect in code the task added or changed, whether or not a criterion names
+the case, a regression it caused, or an unmet mandatory criterion) and goes back to the worker
+as a fix round. **Deferred** is real but out of scope (pre-existing, untouched code, protection
+against a case nothing can reach today, a wider refactor): it is filed
 once as a draft at the end of the queue for you to approve, or names the open task that already
-covers it, and never blocks the task. **Minor** is recorded only. From round 3 on, a new problem
-in behaviour already examined is deferred unless a check fails or a mandatory criterion is
-concretely unmet.
+covers it, and never blocks the task. **Minor** is real but too small to block: the minor findings of the verdict that accepts a task
+are filed together as one draft. From round 3 on, a new problem in behaviour already examined
+blocks only when a check fails, a mandatory criterion is concretely unmet, or the defect is
+reachable and does real harm. When a blocker repeats the kind of the previous round's, the
+final judge lists every case that violates the criterion, so one round fixes them all.
 
 Checks are mechanical and cost no tokens. Before a task's first agent turn the supervisor runs
-the project checks on its clean starting commit. A red start goes to the worker to repair the
-cause and complete the original goal. A check that fails after work also goes to the worker with its
+the project checks on its clean starting commit. A red start is the project's problem, not the
+task's: the remediator settles it, no repair round is spent, and the worker then implements the
+task. A check that fails after work goes to the worker with its
 failing test names, panic or assertion messages and compiler errors, read from the transcript
-without a model; the same summary is the failure's recorded reason. After three failed checks
-in a row, or a failing check at round ten, the remediator takes over. Fewer passed or more
+without a model; the same summary is the failure's recorded reason. The worker keeps fixing for
+as long as the task has repair rounds; at round ten the remediator takes over. A worker that
+finds the failure is not caused by its task says so instead of editing unrelated code, and the
+remediator takes over at once. The remediator disables a test it has shown to be flaky and files
+a draft to fix, replace or remove it. Fewer passed or more
 ignored tests reach the final judge as a supervisor advisory: a signal to investigate, never an
 automatic finding.
 Provider and process-launch failures retain bounded retries and the infrastructure failure limit.

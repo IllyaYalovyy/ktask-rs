@@ -6,19 +6,24 @@
   merely because implementation details are unspecified. Preserve the full goal and acceptance bar.
 
 - ktask is measured by delivered results: cost to result first, then time to result.
-  Run project checks on the clean starting commit first. A red start enters bounded
-  automatic repair with the failing evidence and original task goal; it is not a hard stop.
+  Run project checks on the clean starting commit first. A red start goes to the
+  remediator with the failing evidence; it is not a hard stop and not the task's fault.
 - The normal lifecycle is implement → check → review → final judge → fix within one attempt.
   In this project Sol (Codex) implements, Claude Opus reviews, and Claude Fable is the final
   judge (validation) and the remediator: the models that judge the work come from a different
   provider than the one that wrote it. Sol applies each fix in its resumed implementation session.
-  A failing check goes straight back to the worker with its failing tests and errors. After
-  three failed checks in a row the remediator takes over.
+  A failing check goes straight back to the worker with its failing tests and errors, for as
+  long as the task has rounds. A worker reports a failure its task did not cause instead of
+  editing unrelated code; the remediator then takes over at once. A red start also goes to the
+  remediator and spends no round.
 - Reviewers advise; the final judge (the validation turn) decides. It validates the criteria and
-  gives every finding one verdict: a blocker goes back to the worker; a real finding outside the
-  task's scope (pre-existing, untouched code, hardening beyond the criteria) is deferred; a
-  nitpick is recorded. Only an in-scope blocker costs a round. Never let a review pull a task
-  beyond its goal. Every fix round shows a one-line why.
+  gives every finding one verdict: a blocker goes back to the worker, and a reachable defect in
+  code the task added or changed is one whether or not a criterion names it; a real finding
+  outside the task's scope (pre-existing, untouched code, a case nothing can reach) is
+  deferred; the minor findings of the accepting verdict are filed together as one draft. A
+  blocker of the same kind as the previous round's makes the judge list every violating case
+  at once. Only an in-scope blocker costs a round. Never let a review pull a task beyond its
+  goal. Every fix round shows a one-line why.
 - A deferred finding becomes a draft at the end of the queue, always a draft for the owner to
   approve. The final judge sees the queue and never files what an open task already covers;
   the same finding is filed once. Keep the queue free of duplicate, overlapping or conflicting
@@ -29,7 +34,8 @@
   send it back to the worker with a plan, revise the task, insert prerequisites, or give the
   owner one clear question or action. Work it accepts or fixes before the final judge ever
   ruled on it is then reviewed and judged; nothing completes unreviewed. It files out-of-scope
-  problems as drafts like the final judge. It gets three decided turns per task; then the task
+  problems as drafts like the final judge, and it disables a test it has shown to be flaky,
+  filing a draft to fix, replace or remove it. It gets three decided turns per task; then the task
   stops for the owner. Most tasks must finish without it. Persist phase, round and turn counts across
   pause/resume. Preserve historical failed records.
 - A test count is a signal, never a verdict: the supervisor reports a drop to the final judge as

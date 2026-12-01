@@ -286,7 +286,7 @@ fn claude_runs_every_role_with_read_only_judges_session_reuse_and_uncached_usage
     // The remediator is the one role besides the worker that may change the worktree.
     let f = Fixture::new()?;
     f.agent("claude", CLAUDE, "normal")?;
-    f.fail_checks(3)?;
+    f.fail_checks(11)?;
     f.add("Claude remediator")?;
     f.ok(&["run", "--one"])?;
     assert_eq!(f.ok(&["show", "1"])?["lifecycle"], "succeeded");
@@ -295,16 +295,12 @@ fn claude_runs_every_role_with_read_only_judges_session_reuse_and_uncached_usage
     assert_eq!(
         roles,
         [
-            "execution",
-            "execution",
-            "execution",
-            "remediation",
-            "execution",
-            "review",
-            "validation"
+            vec!["execution"; 11],
+            vec!["remediation", "execution", "review", "validation"]
         ]
+        .concat()
     );
-    let remediator = &calls[3].2;
+    let remediator = &calls[11].2;
     assert!(
         remediator.contains("--permission-mode bypassPermissions") && !read_only(remediator),
         "{remediator}"
