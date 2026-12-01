@@ -1,5 +1,5 @@
 @@ MANDATORY DECISION minor-required · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Session: Run one · stopped · Task #1 stopped (review): Remediation d…
@@ -13,16 +13,16 @@
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Failed · AI                 ││Goal: Create result.txt containing ve…│
+│Attempt 1                   ││Proof: result.txt contains verified   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 ╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
 │• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MANDATORY DECISION DETAILS minor-required · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Remediation did not finish the task after 3 remediator     │
@@ -43,9 +43,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MANDATORY DECISION validation-critical · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Session: Run one · stopped · Task #1 stopped (review): Remediation d…
@@ -59,16 +59,16 @@ Runs happen in a background supervisor; quitting this screen does not…
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Failed · AI                 ││Goal: Create result.txt containing ve…│
+│Attempt 1                   ││Proof: result.txt contains verified   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 ╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
 │• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MANDATORY DECISION DETAILS validation-critical · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Remediation did not finish the task after 3 remediator     │
@@ -89,4 +89,4 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

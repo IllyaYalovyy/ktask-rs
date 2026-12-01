@@ -1,5 +1,5 @@
 @@ QUEUE WHILE RUNNING · 110x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
@@ -25,14 +25,14 @@
 │                                                                ││1 calls · uncached unknown · cache read   │
 │                                                                ││unknown · cache write unknown · output    │
 │                                                                ││unknown · ? new tokens                    │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED FROM QUEUE · 110x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -58,9 +58,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││1 calls · uncached unknown · cache read   │
 │                                                                ││unknown · cache write unknown · output    │
 │                                                                ││unknown · ? new tokens                    │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

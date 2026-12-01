@@ -1,5 +1,5 @@
 @@ CURRENT BEFORE RUN marked=false · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
@@ -16,13 +16,13 @@
 │• #1 created: First         ││Defaults and checks live in Config; c │
 │  configured task           ││pins models for this task.            │
 │                            ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE BEFORE RUN marked=false · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
@@ -37,15 +37,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││                          │
 │                                        ││Check: result.txt contains│
 │                                        ││verified                  │
+│                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
+│                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN RESULT marked=false · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
  Session: Queue · complete · no queued work
@@ -61,14 +61,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││                          │
 │                                        ││                          │
 │                                        ││                          │
+│                                        ││                          │
+│                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [a Add] [i Insert] [o Import] [E Export] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BEFORE RUN marked=true · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
@@ -85,13 +85,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #1 created: First         ││Defaults and checks live in Config; c │
 │  configured task           ││pins models for this task.            │
 │                            ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE BEFORE RUN marked=true · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
@@ -106,15 +106,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││containing verified       │
 │                                        ││                          │
 │                                        ││Check: result.txt contains│
+│                                        ││verified                  │
+│                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run] [B Clear stop after] [a Add] [i Insert] [e Edit]
-[m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter]
-[/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Stop after completion set
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN RESULT marked=true · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Stopped after task #2 completed
@@ -129,15 +129,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││                          │
 │                                        ││Check: result.txt contains│
 │                                        ││verified                  │
+│                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
+│                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#3 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BEFORE RUN marked=false · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
@@ -161,14 +161,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE BEFORE RUN marked=false · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
@@ -192,14 +192,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN RESULT marked=false · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
  Session: Queue · complete · no queued work
@@ -223,14 +223,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [a Add] [i Insert] [o Import] [E Export] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BEFORE RUN marked=true · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
@@ -254,14 +254,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE BEFORE RUN marked=true · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
@@ -285,14 +285,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││Remediation: codex/remediation / none         │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run] [B Clear stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done]
-[x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
-[q Quit]
+#1 [r Run] [F8 More actions]
 Stop after completion set
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN RESULT marked=true · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Stopped after task #2 completed
@@ -316,9 +316,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#3 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,5 +1,5 @@
 @@ STARTUP RESOURCE PTY first · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
@@ -16,6 +16,9 @@
 │Tokens none reported yet                    ││                                                                        │
 │none yet                                    ││                                                                        │
 │Budget 0 of 3 used                          ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
@@ -26,15 +29,12 @@
 │• #1 created: Inspect startup output        ││                                                                        │
 │  pressure                                  ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP RESOURCE PTY refused · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
@@ -51,25 +51,25 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Tokens none reported│variable                                                                    │                    │
 │none yet            │KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │                    │
 │Budget 0 of 3 used  │variable                                                                    │                    │
-╰────────────────────│New value                                                                   │                    │
-╭ Activity · #1 · l: │▏                                                                           │                    │
-│• command conflict: │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
-│  output_bytes is 1 │                                                                            │                    │
-│• Supervisor yielded│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
-│• Resource limit: at│                                                                            │                    │
-│  bytes or 100000 ro╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                    │New value                                                                   │                    │
+│                    │▏                                                                           │                    │
+│                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+╰────────────────────│                                                                            │                    │
+╭ Activity · #1 · l: │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
+│• command conflict: │                                                                            │                    │
+│  output_bytes is 1 ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│• Supervisor yielded this attempt for resume││                                                                        │
+│• Resource limit: attempt output exceeds 1  ││                                                                        │
+│  bytes or 100000 rows; captured output…    ││                                                                        │
 │• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Inspect startup output        ││                                                                        │
-│  pressure                                  ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 command conflict: Resume refused: output_bytes is 1 bytes, needed 64 bytes and nothing that caused the pause has change…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP RESOURCE PTY recovered · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -97,9 +97,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                            ││tokens                                  │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export] [S Stats]
-[? Help] [q Quit]
-
+#1 [C Copy to queue] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,5 +1,5 @@
 @@ No current task · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -63,22 +63,21 @@
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output · 100x70 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -134,43 +133,44 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│Preference│Saved once for this user and instance. A project registered later starts    │          │
-│          │with them and selects the default profile; existing projects, tasks and     │          │
-│Mouse: Ena│attempts keep their own settings.                                           │          │
-│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
-│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
-│Dependenci│and base branch.                                                            │ a        │
-│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
-│          │beside these before anything changes.                                       │          │
-│Defaults a│planning provider/model                                                     │          │
-│u User def│claude/opus▏                                                                │          │
-│f Profiles│planning effort (optional)                                                  │          │
-│w Work cat│high                                                                        │ediate    │
-│code, docu│execution provider/model                                                    │          │
-│L Review l│claude/opus                                                                 │n) and the│
-│project's │execution effort (optional)                                                 │          │
-│Checks: li│high                                                                        │          │
-│Keyboard r│review provider/model                                                       │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │review effort (optional)                                                    │          │
-│E Export s│high                                                                        │.         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│          │Saved once for this user and instance. A project registered later starts    │          │
+│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
+│Planner ap│attempts keep their own settings.                                           │          │
+│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
+│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
+│prerequisi│and base branch.                                                            │          │
+│          │Choose "Preview applying to this project" to see this project's values      │          │
+│Defaults a│beside these before anything changes.                                       │          │
+│u User def│planning provider/model                                                     │          │
+│f Profiles│claude/opus▏                                                                │          │
+│w Work cat│planning effort (optional)                                                  │ediate    │
+│code, docu│high                                                                        │          │
+│L Review l│execution provider/model                                                    │n) and the│
+│project's │claude/opus                                                                 │          │
+│Checks: li│execution effort (optional)                                                 │          │
+│Keyboard r│high                                                                        │          │
+│i Report l│review provider/model                                                       │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│review effort (optional)                                                    │.         │
+│          │high                                                                        │          │
 │          │validation provider/model                                                   │          │
 │          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
@@ -205,43 +205,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults changed elsewhere · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│Preference│Saved once for this user and instance. A project registered later starts    │          │
-│          │with them and selects the default profile; existing projects, tasks and     │          │
-│Mouse: Ena│attempts keep their own settings.                                           │          │
-│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
-│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
-│Dependenci│and base branch.                                                            │ a        │
-│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
-│          │beside these before anything changes.                                       │          │
-│Defaults a│planning provider/model                                                     │          │
-│u User def│claude/opus                                                                 │          │
-│f Profiles│planning effort (optional)                                                  │          │
-│w Work cat│high                                                                        │ediate    │
-│code, docu│execution provider/model                                                    │          │
-│L Review l│claude/opus                                                                 │n) and the│
-│project's │execution effort (optional)                                                 │          │
-│Checks: li│high                                                                        │          │
-│Keyboard r│review provider/model                                                       │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │review effort (optional)                                                    │          │
-│E Export s│high                                                                        │.         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│          │Saved once for this user and instance. A project registered later starts    │          │
+│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
+│Planner ap│attempts keep their own settings.                                           │          │
+│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
+│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
+│prerequisi│and base branch.                                                            │          │
+│          │Choose "Preview applying to this project" to see this project's values      │          │
+│Defaults a│beside these before anything changes.                                       │          │
+│u User def│planning provider/model                                                     │          │
+│f Profiles│claude/opus                                                                 │          │
+│w Work cat│planning effort (optional)                                                  │ediate    │
+│code, docu│high                                                                        │          │
+│L Review l│execution provider/model                                                    │n) and the│
+│project's │claude/opus                                                                 │          │
+│Checks: li│execution effort (optional)                                                 │          │
+│Keyboard r│high                                                                        │          │
+│i Report l│review provider/model                                                       │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│review effort (optional)                                                    │.         │
+│          │high                                                                        │          │
 │          │validation provider/model                                                   │          │
 │          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
@@ -276,43 +276,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE USER DEFAULTS · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│Preference│Saved once for this user and instance. A project registered later starts    │          │
-│          │with them and selects the default profile; existing projects, tasks and     │          │
-│Mouse: Ena│attempts keep their own settings.                                           │          │
-│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
-│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
-│Dependenci│and base branch.                                                            │ a        │
-│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
-│          │beside these before anything changes.                                       │          │
-│Defaults a│planning provider/model                                                     │          │
-│u User def│claude/opus                                                                 │          │
-│f Profiles│planning effort (optional)                                                  │          │
-│w Work cat│high                                                                        │ediate    │
-│code, docu│execution provider/model                                                    │          │
-│L Review l│claude/opus                                                                 │n) and the│
-│project's │execution effort (optional)                                                 │          │
-│Checks: li│high                                                                        │          │
-│Keyboard r│review provider/model                                                       │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │review effort (optional)                                                    │          │
-│E Export s│high                                                                        │.         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│          │Saved once for this user and instance. A project registered later starts    │          │
+│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
+│Planner ap│attempts keep their own settings.                                           │          │
+│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
+│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
+│prerequisi│and base branch.                                                            │          │
+│          │Choose "Preview applying to this project" to see this project's values      │          │
+│Defaults a│beside these before anything changes.                                       │          │
+│u User def│planning provider/model                                                     │          │
+│f Profiles│claude/opus                                                                 │          │
+│w Work cat│planning effort (optional)                                                  │ediate    │
+│code, docu│high                                                                        │          │
+│L Review l│execution provider/model                                                    │n) and the│
+│project's │claude/opus                                                                 │          │
+│Checks: li│execution effort (optional)                                                 │          │
+│Keyboard r│high                                                                        │          │
+│i Report l│review provider/model                                                       │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│review effort (optional)                                                    │.         │
+│          │high                                                                        │          │
 │          │validation provider/model                                                   │          │
 │          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
@@ -347,43 +347,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│Preference│Saved once for this user and instance. A project registered later starts    │          │
-│          │with them and selects the default profile; existing projects, tasks and     │          │
-│Mouse: Ena│attempts keep their own settings.                                           │          │
-│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
-│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
-│Dependenci│and base branch.                                                            │ a        │
-│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
-│          │beside these before anything changes.                                       │          │
-│Defaults a│planning provider/model                                                     │          │
-│u User def│claude/opus▏                                                                │          │
-│f Profiles│planning effort (optional)                                                  │          │
-│w Work cat│high                                                                        │ediate    │
-│code, docu│execution provider/model                                                    │          │
-│L Review l│claude/opus                                                                 │n) and the│
-│project's │execution effort (optional)                                                 │          │
-│Checks: li│high                                                                        │          │
-│Keyboard r│review provider/model                                                       │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │review effort (optional)                                                    │          │
-│E Export s│low                                                                         │.         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│          │Saved once for this user and instance. A project registered later starts    │          │
+│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
+│Planner ap│attempts keep their own settings.                                           │          │
+│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
+│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
+│prerequisi│and base branch.                                                            │          │
+│          │Choose "Preview applying to this project" to see this project's values      │          │
+│Defaults a│beside these before anything changes.                                       │          │
+│u User def│planning provider/model                                                     │          │
+│f Profiles│claude/opus▏                                                                │          │
+│w Work cat│planning effort (optional)                                                  │ediate    │
+│code, docu│high                                                                        │          │
+│L Review l│execution provider/model                                                    │n) and the│
+│project's │claude/opus                                                                 │          │
+│Checks: li│execution effort (optional)                                                 │          │
+│Keyboard r│high                                                                        │          │
+│i Report l│review provider/model                                                       │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│review effort (optional)                                                    │.         │
+│          │low                                                                         │          │
 │          │validation provider/model                                                   │          │
 │          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
@@ -418,43 +418,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED USER DEFAULTS · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│Preference│Saved once for this user and instance. A project registered later starts    │          │
-│          │with them and selects the default profile; existing projects, tasks and     │          │
-│Mouse: Ena│attempts keep their own settings.                                           │          │
-│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
-│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
-│Dependenci│and base branch.                                                            │ a        │
-│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
-│          │beside these before anything changes.                                       │          │
-│Defaults a│planning provider/model                                                     │          │
-│u User def│claude/opus▏                                                                │          │
-│f Profiles│planning effort (optional)                                                  │          │
-│w Work cat│high                                                                        │ediate    │
-│code, docu│execution provider/model                                                    │          │
-│L Review l│claude/opus                                                                 │n) and the│
-│project's │execution effort (optional)                                                 │          │
-│Checks: li│high                                                                        │          │
-│Keyboard r│review provider/model                                                       │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │review effort (optional)                                                    │          │
-│E Export s│low                                                                         │.         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│          │Saved once for this user and instance. A project registered later starts    │          │
+│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
+│Planner ap│attempts keep their own settings.                                           │          │
+│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
+│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
+│prerequisi│and base branch.                                                            │          │
+│          │Choose "Preview applying to this project" to see this project's values      │          │
+│Defaults a│beside these before anything changes.                                       │          │
+│u User def│planning provider/model                                                     │          │
+│f Profiles│claude/opus▏                                                                │          │
+│w Work cat│planning effort (optional)                                                  │ediate    │
+│code, docu│high                                                                        │          │
+│L Review l│execution provider/model                                                    │n) and the│
+│project's │claude/opus                                                                 │          │
+│Checks: li│execution effort (optional)                                                 │          │
+│Keyboard r│high                                                                        │          │
+│i Report l│review provider/model                                                       │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│review effort (optional)                                                    │.         │
+│          │low                                                                         │          │
 │          │validation provider/model                                                   │          │
 │          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
@@ -489,22 +489,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -560,9 +559,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

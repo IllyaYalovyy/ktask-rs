@@ -1,5 +1,5 @@
 @@ CAPACITY WAIT · 120x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
@@ -35,14 +35,14 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [+ Raise and resume] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY RAISE PROPOSAL · 120x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
@@ -78,14 +78,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [+ Raise and resume] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY RESUMED · 120x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -121,14 +121,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY WAIT · 105x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
@@ -154,14 +154,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run] [+ Raise and resume] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY RAISE PROPOSAL · 105x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
@@ -187,14 +187,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run] [+ Raise and resume] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY RESUMED · 105x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -220,9 +220,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                       │
 │                                                                                                       │
 │                                                                                                       │
+│                                                                                                       │
+│                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

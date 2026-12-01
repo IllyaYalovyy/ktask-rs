@@ -1,5 +1,5 @@
 @@ CURRENT SETUP BLOCKER · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later task readiness is unknown
@@ -16,13 +16,13 @@
 │• #1 revision 2 saved       ││Current.                              │
 │• #1 created: Task missing  ││                                      │
 │  launch setup              ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE SETUP BLOCKER · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later task readiness is unknown
@@ -37,15 +37,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││containing verified       │
 │                                        ││                          │
 │                                        ││Check: result.txt contains│
+│                                        ││verified                  │
+│                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE UNKNOWN READINESS · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later task readiness is unknown
@@ -60,15 +60,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││containing verified       │
 │                                        ││                          │
 │                                        ││Check: result.txt contains│
+│                                        ││verified                  │
+│                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS SETUP BLOCKER · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later task readiness is unknown
@@ -84,14 +84,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││State: Missing check and  │
 │                                        ││role models               │
 │                                        ││Runner: not running       │
+│                                        ││Current: #1 Task missing  │
+│                                        ││launch setup · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix]
-[? Help] [q Quit]
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT SETUP BLOCKER · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later task readiness is unknown
@@ -121,14 +121,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE SETUP BLOCKER · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later task readiness is unknown
@@ -158,14 +158,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE UNKNOWN READINESS · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later task readiness is unknown
@@ -195,14 +195,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS SETUP BLOCKER · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later task readiness is unknown
@@ -232,9 +232,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

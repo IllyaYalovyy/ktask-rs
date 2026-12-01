@@ -1,5 +1,5 @@
 @@ DEPENDENCY CURRENT · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
  Queue · Next #112: Dependency fixture 112
@@ -12,23 +12,23 @@
 │Model unconfigured / none                   │╭ Log · following ───────────────────────────────────╮
 │Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause    │
 │                                            ││and a direct action. Refresh after setup; Run       │
-╰────────────────────────────────────────────╯│retries from Current.                               │
+│                                            ││retries from Current.                               │
+│                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
+╰────────────────────────────────────────────╯│                                                    │
 ╭ Activity · #111 · l: all ──────────────────╮│                                                    │
 │• Prerequisite probe did not pass:          ││                                                    │
 │  executable…                               ││                                                    │
 │• executable                                ││                                                    │
 │  /tmp/ktask-screens-----------------------…││                                                    │
 │• #111 created: Dependency fixture 111      ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#111 [r Recheck] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency readiness · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Execution readiness ───────────────────────────────────────────────────────╮
  Current #1│Run blocked · 10 blocker(s)                                                 │
  Queue · Ne│                                                                            │
@@ -41,31 +41,30 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Model unco│OK · Approval                                                               │──────────╮
 │Budget 0 o│OK · Task                                                                   │ cause    │
 │          │BLOCK · execution model: No model selected → m Models                       │Run       │
-╰──────────│BLOCK · review model: No model selected → m Models                          │          │
-╭ Activity │BLOCK · validation model: No model selected → m Models                      │          │
-│• Prerequi│BLOCK · remediation model: No model selected → m Models                     │          │
-│  executab│OK · Writable workers (execution and repair) · Agent network On · provider  │          │
-│• executab│unset                                                                       │          │
-│  /tmp/kta│OK · Read-only sandbox                                                      │          │
-│• #111 cre│BLOCK · Git commit identity: Git user.name and user.email must be           │          │
-│          │configured for this project → git config user.name 'Your Name' && git       │          │
-│          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
+│          │BLOCK · review model: No model selected → m Models                          │          │
+│          │BLOCK · validation model: No model selected → m Models                      │          │
+│          │BLOCK · remediation model: No model selected → m Models                     │          │
+│          │OK · Writable workers (execution and repair) · Agent network On · provider  │          │
+╰──────────│unset                                                                       │          │
+╭ Activity │OK · Read-only sandbox                                                      │          │
+│• Prerequi│BLOCK · Git commit identity: Git user.name and user.email must be           │          │
+│  executab│configured for this project → git config user.name 'Your Name' && git       │          │
+│• executab│Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
+│  /tmp/kta│                                                                            │          │
+│• #111 cre│[c Checks] [r Recheck] [u Refresh] [Close]                                  │          │
 ╰──────────│                                                                            │──────────╯
-[Copy] [r R│[c Checks] [r Recheck] [u Refresh] [Close]                                  │ Add]
-[i Investig│                                                                            │
-           │                                                                            │
+#111 [r Rec│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency config · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
  Queue · Next #112: Dependency fixture 112
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -78,15 +77,16 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
 │f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
+│code, documents or art; override per project.                                                     │
+│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│project's default selection.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Recheck current] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits] [b Build cache]
-[i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help]
-[q Quit]
+#111 [r Recheck] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEPENDENCY QUEUE · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
  Queue · Next #112: Dependency fixture 112
@@ -108,14 +108,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #123 Pending          Dependency fixture 1… unconfigured││Validation: unconfigured / none       │
 │  #124 Pending          Dependency fixture 1… unconfigured││Remediation: unconfigured / none      │
 │  #125 Pending          Dependency fixture 1… unconfigured││                                      │
+│  #126 Pending          Dependency fixture 1… unconfigured││                                      │
+│  #127 Pending          Dependency fixture 1… unconfigured││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Recheck] [B Stop after] [a Add] [i Insert] [s Stop] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#111 [r Recheck] [F8 More actions]
 Dependency not verified · u Readiness shows the observed result
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEPENDENCY HISTORY · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
  Queue · Next #112: Dependency fixture 112
@@ -137,9 +137,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #98  Done     Dependency fixture 98 <date> 0 <t> -           ││Review: unconfigured / none      │
 │  #97  Done     Dependency fixture 97 <date> 0 <t> -           ││Validation: unconfigured / none  │
 │  #96  Done     Dependency fixture 96 <date> 0 <t> -           ││Remediation: unconfigured / none │
+│  #95  Done     Dependency fixture 95 <date> 0 <t> -           ││                                 │
+│  #94  Done     Dependency fixture 94 <date> 0 <t> -           ││                                 │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear]
-[E Export] [S Stats] [? Help] [q Quit]
-
+#110 [C Copy to queue] [F8 More actions]
 Dependency not verified · u Readiness shows the observed result
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

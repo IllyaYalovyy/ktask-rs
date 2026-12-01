@@ -16,25 +16,28 @@ use ratatui::{
     widgets::{Block, BorderType, Paragraph, Wrap},
 };
 
-/// What the current task's state offers comes first, its forward move leading; browsing
-/// follows. Every button is a state-machine action, so none is offered and then refused.
+/// Current Task commands in their default order. The bar can promote an intervention.
 pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
+    let [first, second] = super::actions::task_completion_controls(app);
     let mut controls = vec![
         (run_label(app), Action::Run),
+        ("+ Raise and resume", Action::RaiseResume),
+        ("w Answer", Action::Answer),
         ("p Pause", Action::Pause),
-        (super::stop_after_label(app), Action::SetStopAfter),
         ("v Approve", Action::Approve),
+        first,
+        second,
+        ("a Add", Action::Add),
+        (super::stop_after_label(app), Action::SetStopAfter),
         ("n Reject", Action::Reject),
         ("s Stop", Action::Stop),
         ("T Restart", Action::Restart),
-        ("D Mark done", Action::MarkDone),
         ("x Cancel", Action::CancelTask),
         ("R Supersede", Action::Supersede),
         ("c Models", Action::Models),
         ("e Edit", Action::Edit),
         ("b Break down", Action::Breakdown),
         ("u Readiness", Action::Readiness),
-        ("Enter Details", Action::Inspect),
         (
             if showing_report(app) {
                 "o Log"
@@ -44,16 +47,13 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
             Action::Output,
         ),
         ("End Follow", Action::Follow),
-        ("a Add", Action::Add),
         ("i Investigate", Action::Investigate),
         ("f Fix", Action::Fix),
         ("S Stats", Action::Stats),
     ];
     if app.follow {
-        controls.retain(|(label, _)| *label != "End Follow");
+        controls.retain(|(_, action)| *action != Action::Follow);
     }
-    // Only a pause on a resource limit offers it; `enabled` drops it otherwise.
-    controls.insert(1, ("+ Raise and resume", Action::RaiseResume));
     controls
 }
 
@@ -291,7 +291,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         frame.render_widget(
             Paragraph::new(if !app.history.is_empty() {
                 "Queue complete.\nInspect results in History, or add more work."
-            } else if app.readiness.as_ref().is_some_and(|r| r.blockers > 0) {
+            } else if app.needs_initial_setup() {
                 "No current task.\nSet up this project first: u Readiness lists what is missing."
             } else {
                 "No current task.\nAdd or import work to begin."

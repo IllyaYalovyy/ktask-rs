@@ -1,5 +1,5 @@
 @@ STOP WAITING · 140x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · waiting · Awaiting answer to current task
@@ -33,14 +33,14 @@
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Log]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DIALOG · 140x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · waiting · Awaiting answer to current task
@@ -74,14 +74,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Log]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP WAITING NOW PENDING · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · stopped · Stopped: Asked the wrong thing
@@ -115,14 +115,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK CANCELLED · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · stopped · no queued work · Stopped: Asked the wrong thing
@@ -156,14 +156,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK COPIED · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Session: Queue · stopped · Stopped: Asked the wrong thing
@@ -197,14 +197,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#2 [r Run] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED COPY SUPERSEDED HISTORY · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Session: Queue · stopped · Stopped: Asked the wrong thing
@@ -238,14 +238,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                         ││                                               │
 │                                                                                         ││                                               │
 │                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
 ╰─────────────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help] [q Quit]
-
-
+#2 [C Copy to queue] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP WAITING NOW PENDING · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · stopped · Stopped by owner
@@ -279,14 +279,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK CANCELLED · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · stopped · no queued work · Stopped by owner
@@ -320,14 +320,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK COPIED · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Session: Queue · stopped · Stopped by owner
@@ -361,14 +361,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#2 [r Run] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED COPY SUPERSEDED HISTORY · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Session: Queue · stopped · Stopped by owner
@@ -402,9 +402,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                         ││                                               │
 │                                                                                         ││                                               │
 │                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
 ╰─────────────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help] [q Quit]
-
-
+#2 [C Copy to queue] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

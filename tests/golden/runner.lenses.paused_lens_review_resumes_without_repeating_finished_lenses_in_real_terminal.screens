@@ -1,5 +1,5 @@
 @@ LENS REVIEW ACTIVE · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
  Session: Queue · running · Workflow · Review · repair round 0/10 · Run requested
@@ -16,25 +16,25 @@
 │Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
 │Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-╰────────────────────────────────────────────╯│review (concurrency lens): codex/review · new session                   │
-╭ Activity · #1 · l: all ────────────────────╮│Review verdict · complete: concurrency has only a polish note           │
-│• Workflow · Review · repair round 0/10     ││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
-│• Workflow · Check · repair round 0/10      ││review (security lens): codex/review · new session                      │
+│Review (concurrency lens)✓ succeeded        ││review (concurrency lens): codex/review · new session                   │
+│Review      … running                       ││Review verdict · complete: concurrency has only a polish note           │
+│                                            ││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
+╰────────────────────────────────────────────╯│review (security lens): codex/review · new session                      │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• Workflow · Review · repair round 0/10     ││                                                                        │
+│• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Pause between lenses          ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS REVIEW PAUSED · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -51,25 +51,25 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
 │Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-╰────────────────────────────────────────────╯│review (concurrency lens): codex/review · new session                   │
-╭ Activity · #1 · l: all ────────────────────╮│Review verdict · complete: concurrency has only a polish note           │
-│• Supervisor yielded this attempt for resume││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
-│• Paused; useful work and session retained  ││review (security lens): codex/review · new session                      │
+│Review (concurrency lens)✓ succeeded        ││review (concurrency lens): codex/review · new session                   │
+│Review      ! interrupted                   ││Review verdict · complete: concurrency has only a polish note           │
+│                                            ││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
+╰────────────────────────────────────────────╯│review (security lens): codex/review · new session                      │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• Supervisor yielded this attempt for resume││                                                                        │
+│• Paused; useful work and session retained  ││                                                                        │
 │• Pause requested; stopping worker          ││                                                                        │
 │• Workflow · Review · repair round 0/10     ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
-│• #1 created: Pause between lenses          ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS RESULTS · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Queue · com│Outcome: Checks, independent review and validation passed after 0 repair    │
@@ -97,14 +97,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Step 5 · review (security lens) · codex/review · succeeded                  │tput 40 (+1 call(s) │
 │                    │Find results                                                                │w tokens + 1 call(s)│
 │                    │▏                                                                           │                    │
-╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
-[Copy] [C Copy to que│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ [E Export] [S Stats]
-[? Help] [q Quit]    │[Prev attempt] [Next attempt] [Find] [Up] [Down] [Close] [Copy]             │
-                     │                                                                            │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+╰────────────────────│[Prev attempt] [Next attempt] [Find] [Up] [Down] [Close] [Copy]             │────────────────────╯
+#1 [C Copy to queue] │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS SUMMARY · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   | │#1 Pause between lenses                                                     │
  Session: Queue · com│Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
@@ -132,9 +132,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │tput 40 (+1 call(s) │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │w tokens + 1 call(s)│
 │                    │                                                                            │                    │
-╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
-[Copy] [C Copy to que│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ [E Export] [S Stats]
-[? Help] [q Quit]    │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │
-                     │                                                                            │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+╰────────────────────│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │────────────────────╯
+#1 [C Copy to queue] │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

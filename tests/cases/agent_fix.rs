@@ -858,7 +858,11 @@ const SIZES: [(u16, u16); 2] = [(70, 22), (120, 36)];
 
 /// Clicks a button or presses its key.
 fn press(t: &mut Terminal, mouse: bool, label: &str, key: &str) -> Result {
-    if mouse { t.click(label) } else { t.send(key) }
+    if mouse {
+        t.click_action(label)
+    } else {
+        t.send(key)
+    }
 }
 
 fn shows(t: &mut Terminal, mouse: bool, what: &str, parts: &[&str]) -> Result<String> {
@@ -1049,9 +1053,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
 
     // Read a past fix from Projects.
     press(&mut t, mouse, "0 Projects", "0")?;
-    t.screen("projects", |s| {
-        s.contains("Projects · 1 registered") && s.contains("[f Fix]")
-    })?;
+    t.screen("projects", |s| s.contains("Projects · 1 registered"))?;
     press(&mut t, mouse, "f Fix", "f")?;
     shows(
         &mut t,
@@ -1075,7 +1077,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
 
     // The fix limits are configuration of the open project.
     press(&mut t, mouse, "4 Config", "4")?;
-    t.screen("config", |s| s.contains("[i Report limits]"))?;
+    t.screen("config", |s| s.contains("╭ Config "))?;
     press(&mut t, mouse, "i Report limits", "i")?;
     shows(
         &mut t,
@@ -1170,7 +1172,7 @@ fn demo_fixes_are_a_fixture_that_never_opens_storage_or_an_agent() -> Result {
             close(&mut t, mouse, "Current #1")?;
             press(&mut t, mouse, "0 Projects", "0")?;
             t.screen("demo projects", |s| {
-                s.contains("The simulator has one mock workspace") && s.contains("[f Fix]")
+                s.contains("The simulator has one mock workspace")
             })?;
             press(&mut t, mouse, "f Fix", "f")?;
             shows(&mut t, mouse, "demo projects form", &["2 fix(es):"])?;

@@ -480,7 +480,7 @@ fn real_tui_runs_a_claude_task_by_keyboard_and_mouse() -> Result {
             s.contains("Claude in the TUI") && s.contains("claude/execution")
         })?;
         if mouse {
-            t.click("u Readiness")?;
+            t.click_action("u Readiness")?;
         } else {
             t.send("u")?;
         }
@@ -522,11 +522,9 @@ fn offline_claude_is_blocked_and_explained_in_readiness_and_configuration() -> R
         f.ok(&["init", "--agent-network", "off"])?;
         f.add("Offline Claude")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
-        t.screen("offline current", |s| {
-            s.contains("Offline Claude") && s.contains("u Readiness")
-        })?;
+        t.screen("offline current", |s| s.contains("Offline Claude"))?;
         if mouse {
-            t.click("u Readiness")?;
+            t.click_action("u Readiness")?;
         } else {
             t.send("u")?;
         }
@@ -540,8 +538,8 @@ fn offline_claude_is_blocked_and_explained_in_readiness_and_configuration() -> R
         t.screen("readiness closed", |s| !s.contains("Execution readiness"))?;
         if mouse {
             t.click("4 Config")?;
-            t.screen("configuration view", |s| s.contains("Storage: SQLite"))?;
-            t.click("e Preferences")?;
+            t.screen("configuration view", |s| s.contains("Storage: task output"))?;
+            t.click_action("e Preferences")?;
         } else {
             t.send("4")?;
             t.send("e")?;

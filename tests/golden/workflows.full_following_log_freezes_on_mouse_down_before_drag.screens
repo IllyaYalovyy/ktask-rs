@@ -1,5 +1,5 @@
 @@ FULL LOG BEFORE MOUSE DOWN · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -16,13 +16,13 @@
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││Review: checking the result           │
+│  for same-task…            ││Validation: checking the goal         │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG FROZEN ON MOUSE DOWN · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -39,54 +39,54 @@ Current running · simulation only
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││Review: checking the result           │
+│  for same-task…            ││Validation: checking the goal         │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [End Follow] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG UPDATED BEFORE DRAG · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · <t> |   Queue 120 · History 120
+ Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
- Running (simulated) · p Pause · s Stop
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
-│Running · AI                ││Goal: Include every task on the final…│
+│Failed · AI                 ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
+│Budget 2 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · scrolled · attempt 2 ──────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
 ╭ Activity · l: all ─────────╮│Executor: inspected the task          │
-│• Current running ·         ││Executor: implementing                │
-│  simulation only           ││Checks: running                       │
-│• Workspace #1: retained    ││Review: checking the result           │
+│• Check failed · later      ││Executor: implementing                │
+│  tasks remain pending      ││Checks: running                       │
+│• Current running ·         ││Review: checking the result           │
+│  simulation only           ││Validation: checking the goal         │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [End Follow] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
-Current running · simulation only
+#1 [r Retry] [F8 More actions]
+Check failed · later tasks remain pending
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG SELECTED AFTER UPDATE · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · <t> |   Queue 120 · History 120
+ Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
- Running (simulated) · p Pause · s Stop
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
-│Running · AI                ││Goal: Include every task on the final…│
+│Failed · AI                 ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
+│Budget 2 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · scrolled · attempt 2 ──────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
 ╭ Activity · l: all ─────────╮│Executor: inspected the task          │
-│• Current running ·         ││Executor: implementing                │
-│  simulation only           ││Checks: running                       │
-│• Workspace #1: retained    ││Review: checking the result           │
+│• Check failed · later      ││Executor: implementing                │
+│  tasks remain pending      ││Checks: running                       │
+│• Current running ·         ││Review: checking the result           │
+│  simulation only           ││Validation: checking the goal         │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [End Follow] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
-Current running · simulation only
+#1 [r Retry] [F8 More actions] [Copy]
+Check failed · later tasks remain pending
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,13 +1,12 @@
 @@ LENS CONFIG · 120x44 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                      │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.     │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
@@ -37,41 +36,42 @@
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
-[Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS LIST · 120x44 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────╭ Review lenses ─────────────────────────────────────────────────────────────╮────────────────────╮
-│Project: project    │A review lens is a specialist review, such as concurrency, security or      │                    │
-│Storage: SQLite outp│simplicity. A task that selects lenses is reviewed once per lens, each in   │esource limits.     │
-│Preferences: saved p│its own read-only session, instead of by the single ordinary review; one    │                    │
-│                    │repair is requested only after every lens has finished. Specialist reviews  │                    │
-│Mouse: Enabled      │are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
-│Planner approval: Au│                                                                            │                    │
-│Delivery: local via │Default lenses of this project: none (ordinary single review)               │                    │
-│Dependencies: manual│                                                                            │isite is missing.   │
-│CLI require declares│Lenses:                                                                     │                    │
-│                    │concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
-│Defaults apply to ne│cleanup, each with a concrete interleaving.                                 │                    │
-│u User defaults: wha│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
-│f Profiles: named ro│secrets, each with a reachable abuse.                                       │                    │
-│w Work categories: t│simplicity · built-in scope · Duplication, speculative generality and       │e, documents or art;│
-│override per project│needless complexity, each with its maintenance cost.                        │                    │
-│L Review lenses: opt│Changes reach only tasks defined afterwards; a task revision keeps the      │ project's default  │
-│selection.          │instructions it was defined with.                                           │                    │
-│Checks: list, add, e│Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
-│Keyboard remains ava│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│i Report limits: tim│Task fields and context are always delivered; a placeholder only chooses    │efaults.            │
-│E Export settings an│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│Storage: task output│A review lens is a specialist review, such as concurrency, security or      │ource limits.       │
+│Preferences: saved p│simplicity. A task that selects lenses is reviewed once per lens, each in   │                    │
+│                    │its own read-only session, instead of by the single ordinary review; one    │                    │
+│Mouse: Enabled      │repair is requested only after every lens has finished. Specialist reviews  │                    │
+│Planner approval: Au│are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
+│Delivery: local via │                                                                            │                    │
+│Dependencies: manual│Default lenses of this project: none (ordinary single review)               │isite is missing.   │
+│CLI require declares│                                                                            │                    │
+│                    │Lenses:                                                                     │                    │
+│Defaults apply to ne│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
+│u User defaults: wha│cleanup, each with a concrete interleaving.                                 │                    │
+│f Profiles: named ro│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
+│w Work categories: t│secrets, each with a reachable abuse.                                       │e, documents or art;│
+│override per project│simplicity · built-in scope · Duplication, speculative generality and       │                    │
+│L Review lenses: opt│needless complexity, each with its maintenance cost.                        │ project's default  │
+│selection.          │Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
+│Checks: list, add, e│instructions it was defined with.                                           │                    │
+│Keyboard remains ava│Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
+│i Report limits: tim│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │efaults.            │
+│E Export settings an│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│                    │where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
 │                    │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
 │                    │The supervisor's rules, evidence handling and response schema are added     │                    │
 │                    │around every lens and cannot be edited here.                                │                    │
@@ -82,41 +82,41 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
-[Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DEFAULTS FORM · 120x44 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                      │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.     │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
-│Planner approval: Au╭ Project default lenses ────────────────────────────────────────────────────╮                    │
-│Delivery: local via │The lenses new tasks of this project select, in review order. Choose None   │                    │
-│Dependencies: manual│to keep the ordinary single review for new tasks. A task can always choose  │isite is missing.   │
-│CLI require declares│its own; existing tasks keep the lenses their revisions pinned.             │                    │
-│                    │Review lens 1                                                               │                    │
-│Defaults apply to ne│< None (ordinary review) >   click / Space to change                        │                    │
-│u User defaults: wha│Review lens 2                                                               │                    │
-│f Profiles: named ro│< - >   click / Space to change                                             │                    │
-│w Work categories: t│Review lens 3                                                               │e, documents or art;│
-│override per project│< - >   click / Space to change                                             │                    │
-│L Review lenses: opt│Review lens 4                                                               │ project's default  │
-│selection.          │< - >   click / Space to change                                             │                    │
-│Checks: list, add, e│Review lens 5                                                               │                    │
-│Keyboard remains ava│< - >   click / Space to change                                             │                    │
-│i Report limits: tim│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │efaults.            │
-│E Export settings an│                                                                            │                    │
+│Planner approval: Automatic                                                                                           │
+│Delivery: local via ╭ Project default lenses ────────────────────────────────────────────────────╮                    │
+│Dependencies: manual│The lenses new tasks of this project select, in review order. Choose None   │isite is missing.   │
+│CLI require declares│to keep the ordinary single review for new tasks. A task can always choose  │                    │
+│                    │its own; existing tasks keep the lenses their revisions pinned.             │                    │
+│Defaults apply to ne│Review lens 1                                                               │                    │
+│u User defaults: wha│< None (ordinary review) >   click / Space to change                        │                    │
+│f Profiles: named ro│Review lens 2                                                               │                    │
+│w Work categories: t│< - >   click / Space to change                                             │e, documents or art;│
+│override per project│Review lens 3                                                               │                    │
+│L Review lenses: opt│< - >   click / Space to change                                             │ project's default  │
+│selection.          │Review lens 4                                                               │                    │
+│Checks: list, add, e│< - >   click / Space to change                                             │                    │
+│Keyboard remains ava│Review lens 5                                                               │                    │
+│i Report limits: tim│< - >   click / Space to change                                             │efaults.            │
+│E Export settings an│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -127,22 +127,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
-[Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DEFAULTS SAVED · 120x44 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                      │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.     │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
@@ -172,20 +171,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
-[Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Default review lenses: security, simplicity; only tasks defined afterwards use them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK FORM · 120x44 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Queue · 0 shown / 0 ╭ Add task ──────────────────────────────────────────────────────────────────╮
- Filter: All  |  Sear│Save creates a task in SQLite. Blank execution fields use project defaults; │
-╭ Queue · 0 / 0 · Mod│with a new model, blank effort means none.                                  │────────────────────╮
+ Filter: All  |  Sear│Save creates a task in this project. Blank execution fields use project     │
+╭ Queue · 0 / 0 · Mod│defaults; with a new model, blank effort means none.                        │────────────────────╮
 │No tasks here.      │Needs review creates a draft.                                               │                    │
 │                    │Title                                                                       │                    │
 │                    │▏                                                                           │                    │
@@ -217,20 +217,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
-╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[Copy] [a Add] [i Insert] [o Import] [E Export] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
-
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[u Readiness] [F8 More actions]
 Default review lenses: security, simplicity; only tasks defined afterwards use them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK FORM FILLED · 120x44 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Queue · 0 shown / 0 ╭ Add task ──────────────────────────────────────────────────────────────────╮
- Filter: All  |  Sear│Save creates a task in SQLite. Blank execution fields use project defaults; │
-╭ Queue · 0 / 0 · Mod│with a new model, blank effort means none.                                  │────────────────────╮
+ Filter: All  |  Sear│Save creates a task in this project. Blank execution fields use project     │
+╭ Queue · 0 / 0 · Mod│defaults; with a new model, blank effort means none.                        │────────────────────╮
 │No tasks here.      │Needs review creates a draft.                                               │                    │
 │                    │Title                                                                       │                    │
 │                    │Chosen lenses                                                               │                    │
@@ -262,14 +262,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
-╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[Copy] [a Add] [i Insert] [o Import] [E Export] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
-
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[u Readiness] [F8 More actions]
 Default review lenses: security, simplicity; only tasks defined afterwards use them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK DETAILS · 120x44 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -307,9 +307,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#1 [r Run] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

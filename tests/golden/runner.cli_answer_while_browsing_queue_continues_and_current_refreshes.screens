@@ -1,5 +1,5 @@
 @@ READINESS QUEUE BEFORE ANSWER · 100x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · waiting · Awaiting answer to current task
@@ -23,14 +23,14 @@
 │                                                          ││Validation: codex/validation / none   │
 │                                                          ││Remediation: codex/remediation / none │
 │                                                          ││Attempt 1 · Needs input · Active <t> ·│
+│                                                          ││waited <t>                            │
+│                                                          ││3 calls · uncached 60 · cache read 40 │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Answer] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart]
-[D Mark done] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+#1 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT AFTER QUEUE ANSWER · 100x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Run one · complete · no queued work · Checks, independent review and validation passed af…
@@ -54,9 +54,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

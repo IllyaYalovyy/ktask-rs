@@ -1,5 +1,5 @@
 @@ PULL REQUEST HISTORY · 140x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   |   Queue 0 │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Run one · complete · │Outcome: Checks, independent review and validation passed after 0 repair    │ir rounds; pull request https:…
@@ -29,9 +29,9 @@
 │                              │validation: codex/validation / none                                         │                              │
 │                              │Find output                                                                 │                              │
 │                              │▏                                                                           │                              │
-╰──────────────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────────────────────────╯
-[Copy] [C Copy to queue] [Enter│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │] [S Stats] [? Help] [q Quit]
-                               │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                               │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
+│                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
+╰──────────────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────────────────────────╯
+#1 [C Copy to queue] [F8 More a│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen in a background sup╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

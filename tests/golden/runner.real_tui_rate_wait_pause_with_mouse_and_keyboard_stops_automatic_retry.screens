@@ -1,5 +1,5 @@
 @@ RATE WAIT · 100x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
  Until <date> · continues automatically
@@ -23,14 +23,14 @@
 │• Workflow · Implement · repair round 0/10  ││                                                    │
 │• Supervisor started                        ││                                                    │
 │• Current task attempt recorded             ││                                                    │
+│• #1 created: Rate limited                  ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RATE WAIT PAUSED · 100x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -54,9 +54,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  Resume tries again now                    ││                                                    │
 │• Pause requested; stopping worker          ││                                                    │
 │• Provider rate limited; retrying <date>    ││                                                    │
+│ <date> with the same attempt and session   ││                                                    │
+│• Workflow · Implement · repair round 0/10  ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

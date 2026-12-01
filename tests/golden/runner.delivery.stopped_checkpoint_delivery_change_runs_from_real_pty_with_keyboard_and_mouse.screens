@@ -1,5 +1,5 @@
 @@ RECONFIGURED DELIVERY · 120x35 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -28,22 +28,21 @@
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ stopped delivery configuration after save · 120x35 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · Stopped: Change delivery settings
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                      │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.     │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
 │Preferences: saved per project and instance.                                                                          │
 │                                                                                                                      │
 │Mouse: Enabled                                                                                                        │
@@ -64,9 +63,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
-[Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

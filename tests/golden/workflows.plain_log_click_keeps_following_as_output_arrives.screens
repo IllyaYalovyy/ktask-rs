@@ -1,5 +1,5 @@
 @@ LOG BEFORE PLAIN CLICK · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -16,13 +16,13 @@
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││                                      │
+│  for same-task…            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG AFTER PLAIN CLICK · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -39,13 +39,13 @@ Current running · simulation only
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││                                      │
+│  for same-task…            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG FOLLOWING AFTER OUTPUT · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -62,13 +62,13 @@ Current running · simulation only
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││Review: checking the result           │
+│  for same-task…            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG BEFORE PLAIN CLICK · 120x30 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -92,14 +92,14 @@ Current running · simulation only
 │  retry/resume (mock)                       ││                                                                        │
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
+│• Execution stopped                         ││                                                                        │
+│• Stopped for a decision                    ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG AFTER PLAIN CLICK · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -123,14 +123,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  retry/resume (mock)                       ││                                                                        │
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
+│• Execution stopped                         ││                                                                        │
+│• Stopped for a decision                    ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG FOLLOWING AFTER OUTPUT · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -154,9 +154,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  retry/resume (mock)                       ││                                                                        │
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
+│• Execution stopped                         ││                                                                        │
+│• Stopped for a decision                    ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

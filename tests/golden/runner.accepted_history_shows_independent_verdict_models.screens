@@ -1,5 +1,5 @@
 @@ ACCEPTED HISTORY · 120x50 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
@@ -43,9 +43,9 @@
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export] [S Stats]
-[? Help] [q Quit]
-
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,5 +1,5 @@
 @@ legacy dependency paused · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Queue · last task
@@ -12,6 +12,10 @@
 │Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────╮
 │Tokens none reported yet                    ││                                                    │
 │none yet                                    ││                                                    │
+│Budget 0 of 3 used                          ││                                                    │
+│Can run · u Readiness                       ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                    │
 │• Unverified worker dependency request.     ││                                                    │
@@ -19,16 +23,12 @@
 │• Unverified worker dependency request.     ││                                                    │
 │  Resume to verify it against the task      ││                                                    │
 │• Current task attempt recorded             ││                                                    │
-│• All prerequisites verified; Run resumes   ││                                                    │
-│  the task                                  ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ legacy dependency completed · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -50,14 +50,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ legacy dependency paused · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Queue · last task
@@ -96,14 +96,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ legacy dependency completed · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -142,9 +142,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

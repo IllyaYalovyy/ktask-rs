@@ -1,5 +1,5 @@
 @@ READINESS FAILED WORKER · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed ╭ Execution readiness ───────────────────────────────────────────────────────╮
  Session: Run one · s│Can run · 0 blocker(s)                                                      │t: EOF while parsing…
@@ -29,14 +29,14 @@
 │• Workflow · Fix · r│no attempt.                                                                 │                    │
 │  Why: The check fai│Wheel / PgUp / PgDn: scroll · Esc: close                                    │onflict: Invalid    │
 │• Workflow · Remedia│                                                                            │1 column 0          │
-╰────────────────────│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │────────────────────╯
-[Copy] [r Retry] [B S│                                                                            │] [Enter Details]
-[o Log] [a Add] [i In│                                                                            │
-                     ╰────────────────────────────────────────────────────────────────────────────╯
+│• Current task attem│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │                    │
+│• command conflict: │                                                                            │onflict: Invalid    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [r Retry] [F8 More╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED WORKER RETRIED · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -66,9 +66,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

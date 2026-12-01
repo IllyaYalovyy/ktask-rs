@@ -1,5 +1,5 @@
 @@ CLAIM CURRENT · 120x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Session: Run one · stopped · Task #1 stopped (check): Remediation did not finish the task after 3 remediator turns. Wo…
@@ -22,25 +22,25 @@
 │Can run · u Readiness                       ││Worker claim (unverified):                                              │
 │Checks      ✗ failed                        ││all checks pass                                                         │
 │Repair      ✓ succeeded                     ││                                                                        │
-╰────────────────────────────────────────────╯│Remediation · succeeded · codex/remediation verdict: Repair: The check  │
-╭ Activity · #1 · l: all ────────────────────╮│failed on a missing file                                                │
-│• Remediation did not finish the task after ││Repair plan:                                                            │
-│  3 remediator turns. Work and evidence are…││Rerun the check after writing result.txt                                │
-│• Workflow · Remediate · repair round 8/10  ││                                                                        │
-│  Why: Checks still fail after 3 attempts…  ││Remediation · succeeded · codex/remediation verdict: Repair: The check  │
-│• Workflow · Check · repair round 8/10      ││failed on a missing file                                                │
+│Checks      ✗ failed                        ││Remediation · succeeded · codex/remediation verdict: Repair: The check  │
+│Repair      ✓ succeeded                     ││failed on a missing file                                                │
+│Checks      ✗ failed                        ││Repair plan:                                                            │
+╰────────────────────────────────────────────╯│Rerun the check after writing result.txt                                │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• Remediation did not finish the task after ││Remediation · succeeded · codex/remediation verdict: Repair: The check  │
+│  3 remediator turns. Work and evidence are…││failed on a missing file                                                │
+│• Workflow · Remediate · repair round 8/10  ││Repair plan:                                                            │
+│  Why: Checks still fail after 3 attempts…  ││Rerun the check after writing result.txt                                │
+│• Workflow · Check · repair round 8/10      ││                                                                        │
+│  Why: Check build failed (exit 1) ·        ││Remediation · succeeded · codex/remediation verdict: Repair: The check  │
+│• Workflow · Fix · repair round 8/10        ││failed on a missing file                                                │
 │  Why: Check build failed (exit 1) ·        ││Repair plan:                                                            │
-│• Workflow · Fix · repair round 8/10        ││Rerun the check after writing result.txt                                │
-│  Why: Check build failed (exit 1) ·        ││                                                                        │
-│• Workflow · Check · repair round 7/10      ││Remediation · succeeded · codex/remediation verdict: Repair: The check  │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM RAW LOG · 120x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Session: Run one · stopped · Task #1 stopped (check): Remediation did not finish the task after 3 remediator turns. Wo…
@@ -57,31 +57,31 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
 │Active <t>                                  │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Tokens 120 new · 80 cached · 20 out         ││Remediator: back to the worker · The check failed on a missing file     │
-│140 new tokens                              ││repair: codex/execution · resume session                                │
-│Budget 1 of 1 used                          ││Worker claim (unverified) · complete: all checks pass                   │
-│Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
+│Tokens 120 new · 80 cached · 20 out         ││{"judgment":{"action":"repair","plan":"Rerun the check after writing    │
+│140 new tokens                              ││result.txt","reason":"The check failed on a missing file"}}             │
+│Budget 1 of 1 used                          ││Remediator: back to the worker · The check failed on a missing file     │
+│Can run · u Readiness                       ││repair: codex/execution · resume session                                │
+│Checks      ✗ failed                        ││Worker claim (unverified) · complete: all checks pass                   │
+│Repair      ✓ succeeded                     ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
 │Checks      ✗ failed                        ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
 │Repair      ✓ succeeded                     ││Check build failed (exit 1) · worker fixing, round 7/10                 │
-╰────────────────────────────────────────────╯│repair: codex/execution · resume session                                │
-╭ Activity · #1 · l: all ────────────────────╮│Worker claim (unverified) · complete: all checks pass                   │
-│• Remediation did not finish the task after ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
-│  3 remediator turns. Work and evidence are…││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
-│• Workflow · Remediate · repair round 8/10  ││Check build failed (exit 1) · worker fixing, round 8/10                 │
-│  Why: Checks still fail after 3 attempts…  ││repair: codex/execution · resume session                                │
-│• Workflow · Check · repair round 8/10      ││Worker claim (unverified) · complete: all checks pass                   │
-│  Why: Check build failed (exit 1) ·        ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
-│• Workflow · Fix · repair round 8/10        ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
-│  Why: Check build failed (exit 1) ·        ││Checks still fail after 3 attempts in a row · the remediator takes over │
-│• Workflow · Check · repair round 7/10      ││Attempt failed (check); evaluating automatic recovery                   │
+│Checks      ✗ failed                        ││repair: codex/execution · resume session                                │
+╰────────────────────────────────────────────╯│Worker claim (unverified) · complete: all checks pass                   │
+╭ Activity · #1 · l: all ────────────────────╮│Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
+│• Remediation did not finish the task after ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
+│  3 remediator turns. Work and evidence are…││Check build failed (exit 1) · worker fixing, round 8/10                 │
+│• Workflow · Remediate · repair round 8/10  ││repair: codex/execution · resume session                                │
+│  Why: Checks still fail after 3 attempts…  ││Worker claim (unverified) · complete: all checks pass                   │
+│• Workflow · Check · repair round 8/10      ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
+│  Why: Check build failed (exit 1) ·        ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
+│• Workflow · Fix · repair round 8/10        ││Checks still fail after 3 attempts in a row · the remediator takes over │
+│  Why: Check build failed (exit 1) ·        ││Attempt failed (check); evaluating automatic recovery                   │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM ATTEMPT OUTPUT · 120x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 · Failed │Attempt 1 / 1 · #1 · revision 2 · failed                                    │
  Session: Run one · s│Outcome: Remediation did not finish the task after 3 remediator turns. Work │remediator turns. Wo…
@@ -98,31 +98,31 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1           │#54 [system] Check build failed (exit 1) · worker fixing, round 8/10        │                    │
 │Model codex/executio│#53 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │────────────────────╯
 │Active <t>          │#52 [stdout] Worker claim (unverified) · complete: all checks pass          │────────────────────╮
-│Tokens 120 new · 80 │Worker criterion claim (unverified) #1 · claimed pass: worker says so       │ a missing file     │
-│140 new tokens      │#51 [system] repair: codex/execution · resume session                       │                    │
-│Budget 1 of 1 used  │#50 [system] Check build failed (exit 1) · worker fixing, round 7/10        │s                   │
-│Can run · u Readines│#49 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │s: worker says so   │
-│Checks      ✗ failed│#48 [stdout] Worker claim (unverified) · complete: all checks pass          │)                   │
-│Repair      ✓ succee│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │/10                 │
-╰────────────────────│#47 [system] repair: codex/execution · resume session                       │                    │
-╭ Activity · #1 · l: │#46 [system] Remediator: back to the worker · The check failed on a missing │s                   │
-│• Remediation did no│file                                                                        │s: worker says so   │
-│  3 remediator turns│#45 [stdout] {"judgment":{"action":"repair","plan":"Rerun the check after   │)                   │
-│• Workflow · Remedia│writing result.txt","reason":"The check failed on a missing file"}}         │/10                 │
-│  Why: Checks still │#44 [system] Remediation: codex/remediation                                 │                    │
-│• Workflow · Check ·│#43 [system] Checks still fail after 3 attempts in a row · the remediator   │s                   │
-│  Why: Check build f│takes over                                                                  │s: worker says so   │
-│• Workflow · Fix · r│#42 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │)                   │
-│  Why: Check build f│Find output                                                                 │mediator takes over │
-│• Workflow · Check ·│▏                                                                           │y                   │
-╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
-[Copy] [r Retry] [B S│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │] [Enter Details]
-[o Report] [a Add] [i│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                     │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│Tokens 120 new · 80 │Worker criterion claim (unverified) #1 · claimed pass: worker says so       │ck after writing    │
+│140 new tokens      │#51 [system] repair: codex/execution · resume session                       │file"}}             │
+│Budget 1 of 1 used  │#50 [system] Check build failed (exit 1) · worker fixing, round 7/10        │ a missing file     │
+│Can run · u Readines│#49 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
+│Checks      ✗ failed│#48 [stdout] Worker claim (unverified) · complete: all checks pass          │s                   │
+│Repair      ✓ succee│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │s: worker says so   │
+│Checks      ✗ failed│#47 [system] repair: codex/execution · resume session                       │)                   │
+│Repair      ✓ succee│#46 [system] Remediator: back to the worker · The check failed on a missing │/10                 │
+│Checks      ✗ failed│file                                                                        │                    │
+╰────────────────────│#45 [stdout] {"judgment":{"action":"repair","plan":"Rerun the check after   │s                   │
+╭ Activity · #1 · l: │writing result.txt","reason":"The check failed on a missing file"}}         │s: worker says so   │
+│• Remediation did no│#44 [system] Remediation: codex/remediation                                 │)                   │
+│  3 remediator turns│#43 [system] Checks still fail after 3 attempts in a row · the remediator   │/10                 │
+│• Workflow · Remedia│takes over                                                                  │                    │
+│  Why: Checks still │#42 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │s                   │
+│• Workflow · Check ·│Find output                                                                 │s: worker says so   │
+│  Why: Check build f│▏                                                                           │)                   │
+│• Workflow · Fix · r│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │mediator takes over │
+│  Why: Check build f│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │y                   │
+╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
+#1 [r Retry] [F8 More│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM RESULTS · 120x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 · Failed │Attempt 1 / 1 · #1 · revision 2 · failed                                    │
  Session: Run one · s│Outcome: Remediation did not finish the task after 3 remediator turns. Work │remediator turns. Wo…
@@ -139,31 +139,31 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1           │Suite results: {"suites":[],"errors":[]}                                    │                    │
 │Model codex/executio│Command: test ! -f wrong.txt                                                │────────────────────╯
 │Active <t>          │Exit code: 1                                                                │────────────────────╮
-│Tokens 120 new · 80 │                                                                            │ a missing file     │
-│140 new tokens      │Step 3 · execution · codex/execution · succeeded                            │                    │
-│Budget 1 of 1 used  │Worker claim (unverified): all checks pass                                  │s                   │
-│Can run · u Readines│Criterion 1 · passed: worker says so                                        │s: worker says so   │
-│Checks      ✗ failed│                                                                            │)                   │
-│Repair      ✓ succee│Step 4 · check · build · failed                                             │/10                 │
-╰────────────────────│Supervisor check result: Check build failed (exit 1)                        │                    │
-╭ Activity · #1 · l: │                                                                            │s                   │
-│• Remediation did no│Suite results: {"suites":[],"errors":[]}                                    │s: worker says so   │
-│  3 remediator turns│Command: test ! -f wrong.txt                                                │)                   │
-│• Workflow · Remedia│Exit code: 1                                                                │/10                 │
-│  Why: Checks still │                                                                            │                    │
-│• Workflow · Check ·│Step 5 · execution · codex/execution · succeeded                            │s                   │
-│  Why: Check build f│Worker claim (unverified): all checks pass                                  │s: worker says so   │
-│• Workflow · Fix · r│Criterion 1 · passed: worker says so                                        │)                   │
-│  Why: Check build f│Find results                                                                │mediator takes over │
-│• Workflow · Check ·│▏                                                                           │y                   │
-╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
-[Copy] [r Retry] [B S│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │] [Enter Details]
-[o Report] [a Add] [i│[Prev attempt] [Next attempt] [Find] [Up] [Down] [Close] [Copy]             │
-                     │                                                                            │
+│Tokens 120 new · 80 │                                                                            │ck after writing    │
+│140 new tokens      │Step 3 · execution · codex/execution · succeeded                            │file"}}             │
+│Budget 1 of 1 used  │Worker claim (unverified): all checks pass                                  │ a missing file     │
+│Can run · u Readines│Criterion 1 · passed: worker says so                                        │                    │
+│Checks      ✗ failed│                                                                            │s                   │
+│Repair      ✓ succee│Step 4 · check · build · failed                                             │s: worker says so   │
+│Checks      ✗ failed│Supervisor check result: Check build failed (exit 1)                        │)                   │
+│Repair      ✓ succee│                                                                            │/10                 │
+│Checks      ✗ failed│Suite results: {"suites":[],"errors":[]}                                    │                    │
+╰────────────────────│Command: test ! -f wrong.txt                                                │s                   │
+╭ Activity · #1 · l: │Exit code: 1                                                                │s: worker says so   │
+│• Remediation did no│                                                                            │)                   │
+│  3 remediator turns│Step 5 · execution · codex/execution · succeeded                            │/10                 │
+│• Workflow · Remedia│Worker claim (unverified): all checks pass                                  │                    │
+│  Why: Checks still │Criterion 1 · passed: worker says so                                        │s                   │
+│• Workflow · Check ·│Find results                                                                │s: worker says so   │
+│  Why: Check build f│▏                                                                           │)                   │
+│• Workflow · Fix · r│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │mediator takes over │
+│  Why: Check build f│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │y                   │
+╰────────────────────│[Prev attempt] [Next attempt] [Find] [Up] [Down] [Close] [Copy]             │────────────────────╯
+#1 [r Retry] [F8 More│                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM HISTORY · 120x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   | │#1 Show claim separately                                                    │
  Session: Run one · c│Attempt 1 / 1 · #1 · revision 2 · failed                                    │
@@ -197,9 +197,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
 │                    │Step 10 · execution · succeeded · codex/execution                           │                    │
-╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
-[Copy] [C Copy to que│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ [E Export] [S Stats]
-[? Help] [q Quit]    │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │
-                     │                                                                            │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+╰────────────────────│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │────────────────────╯
+#1 [C Copy to queue] │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

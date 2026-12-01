@@ -1,5 +1,5 @@
 @@ DEMO FORM · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Agent fixes · demo workspace ──────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -19,10 +19,10 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO REFUSAL · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Agent fixes · demo workspace ──────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -42,10 +42,10 @@ Mock workspace · changes last only for this session
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO CONFIRMATION · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Start agent fix · demo workspace? ─────────────────────────────────╮
 │Project: demo workspace                                             │
@@ -64,11 +64,11 @@ Mock workspace · changes last only for this session
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Agent fix #4 · Running · demo workspace ───────────────────────────╮
 │VERIFICATION                                                        │
 │Not verified yet.                                                   │
@@ -89,9 +89,9 @@ Mock workspace · changes last only for this session
 │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]       │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #4 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Agent fix #4 · Running · demo workspace ───────────────────────────╮
 │                                                                    │
 │STEPS                                                               │
@@ -112,9 +112,9 @@ Agent fix #4 started · closing keeps it running
 │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]       │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #4 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FINISHED · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Agent fix #4 · Done · demo workspace ──────────────────────────────╮
 │Agent fix #4 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -135,9 +135,9 @@ Agent fix #4 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #4 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO OLDER · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Agent fix #3 · Done · demo workspace ──────────────────────────────╮
 │Agent fix #3 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -158,9 +158,9 @@ Agent fix #4 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #4 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROJECTS FORM · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Agent fixes · demo workspace ──────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -181,9 +181,9 @@ Agent fix #4 started · closing keeps it running
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FORM · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -210,17 +210,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Stopped for a deci│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                            ││PASS  queue fixture 63                                                  │
+│                                            ││PASS  queue fixture 64                                                  │
 │                                            ││FAIL  final_page_includes_last_row                                      │
 │                                            ││Expected 240 tasks; received 239.                                       │
 │                                            ││Execution stopped after a failing check.                                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO REFUSAL · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -247,17 +247,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Stopped for a deci│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                            ││PASS  queue fixture 63                                                  │
+│                                            ││PASS  queue fixture 64                                                  │
 │                                            ││FAIL  final_page_includes_last_row                                      │
 │                                            ││Expected 240 tasks; received 239.                                       │
 │                                            ││Execution stopped after a failing check.                                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO CONFIRMATION · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -283,18 +283,18 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Execution stopped │[Copy] [Start fix] [Cancel] [Up] [Down]                                     │                    │
 │• Stopped for a deci│                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                            ││PASS  queue fixture 62                                                  │
+│                                            ││PASS  queue fixture 63                                                  │
 │                                            ││PASS  queue fixture 64                                                  │
 │                                            ││FAIL  final_page_includes_last_row                                      │
 │                                            ││Expected 240 tasks; received 239.                                       │
 │                                            ││Execution stopped after a failing check.                                │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: App╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮
@@ -324,14 +324,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
 │                    │                                                                            │                    │
-╰────────────────────│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │────────────────────╯
-[Copy] [r Retry] [B S│                                                                            │] [Enter Details]
-[a Add] [i Investigat╰────────────────────────────────────────────────────────────────────────────╯
-
+│                    │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │                    │
+│                    │                                                                            │                    │
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+#1 [r Retry] [F8 More actions]
 Agent fix #4 started · closing keeps it running
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Curre╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮
  Current #1 · Failed │Agent fix #4 · Running                                                      │
  Queue · Next #2: App│                                                                            │
@@ -361,14 +361,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │» The demo check command names a missing file                               │                    │
 │                    │                                                                            │                    │
 │                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Retry] [B S│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │] [Enter Details]
-[a Add] [i Investigat│                                                                            │
-                     ╰────────────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More╰────────────────────────────────────────────────────────────────────────────╯
 Agent fix #4 started · closing keeps it running
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FINISHED · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Curre╭ Agent fix #4 · Done · demo workspace ──────────────────────────────────────╮
  Current #1 · Failed │Agent fix #4 · Done                                                         │
  Queue · Next #2: App│The runner stays paused (ktask run continues).                              │
@@ -398,14 +398,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Started <date> · took <t>                                                   │                    │
 │                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $5.00) · time limit 30m 00s                       │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Retry] [B S│                                                                            │] [Enter Details]
-[a Add] [i Investigat│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Retry] [F8 More│                                                                            │
 Agent fix #4 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO OLDER · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Curre╭ Agent fix #3 · Done · demo workspace ──────────────────────────────────────╮
  Current #1 · Failed │Agent fix #3 · Done                                                         │
  Queue · Next #2: App│The runner stays paused (ktask run continues).                              │
@@ -435,14 +435,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │Started <date> · took <t>                                                   │                    │
 │                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $5.00) · time limit 30m 00s                       │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Retry] [B S│                                                                            │] [Enter Details]
-[a Add] [i Investigat│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Retry] [F8 More│                                                                            │
 Agent fix #4 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROJECTS FORM · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -472,9 +472,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[i Investigate] [F8 More actions]
 Agent fix #4 started · closing keeps it running
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

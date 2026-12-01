@@ -1,5 +1,5 @@
 @@ SELECTED QUEUE · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -14,15 +14,15 @@
 │  #6   Pending  Instance isolation · ca…││                          │
 │  #7   Pending  Queue pagination · case…││Check: All 240 tasks are  │
 │  #8   Pending  Keyboard navigation · c…││reachable.                │
+│  #9   Pending  Search matching · case 9││                          │
+│  #10  Pending  Failure recovery · case…││Attempts: 1 · $0.08       │
+│  #11  Pending  Workspace cleanup · cas…││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [c Models]
-[s Stop] [T Restart] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
-[q Quit]
+#1 [r Retry] [F8 More actions] [Copy]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD AFTER MOUSE · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -37,15 +37,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #6   Pending  Instance isolation · ca…││                          │
 │  #7   Pending  Queue pagination · case…││Check: All 240 tasks are  │
 │  #8   Pending  Keyboard navigation · c…││reachable.                │
+│  #9   Pending  Search matching · case 9││                          │
+│  #10  Pending  Failure recovery · case…││Attempts: 1 · $0.08       │
+│  #11  Pending  Workspace cleanup · cas…││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [c Models]
-[s Stop] [T Restart] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
-[q Quit]
+#1 [r Retry] [F8 More actions] [Copy]
 Sent 34 characters via OSC 52 · F7: native selection fallback
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD SELECTION · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -60,15 +60,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #6   Pending  Instance isolation · ca…││and mark the result done. │
 │  #7   Pending  Queue pagination · case…││                          │
 │  #8   Pending  Keyboard navigation · c…││Check: A person confirms  │
+│  #9   Pending  Search matching · case 9││the interaction works.    │
+│  #10  Pending  Failure recovery · case…││                          │
+│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions] [Copy]
 Sent 34 characters via OSC 52 · F7: native selection fallback
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ F2 NORMAL KEY REACHES HISTORY · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -84,14 +84,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #127 Done     Queue pagination · case 127               1 <t> $0.03│
 │  #128 Done     Keyboard navigation · case 128            1 <t> $0.03│
 │  #129 Done     Search matching · case 129                1 <t> $0.03│
+│  #130 Done     Failure recovery · case 130               1 <t> $0.03│
+│  #131 Done     Workspace cleanup · case 131              1 <t> $0.03│
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures]
-[f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help]
-[q Quit]
+#121 [C Copy to queue] [F8 More actions]
 Sent 36 characters via OSC 52 · F7: native selection fallback
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NATIVE FALLBACK · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -106,15 +106,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #6   Pending  Instance isolation · ca…││and mark the result done. │
 │  #7   Pending  Queue pagination · case…││                          │
 │  #8   Pending  Keyboard navigation · c…││Check: A person confirms  │
+│  #9   Pending  Search matching · case 9││the interaction works.    │
+│  #10  Pending  Failure recovery · case…││                          │
+│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Mouse capture off · use the terminal's native text selection
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SELECTED QUEUE · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -138,14 +138,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #15  Pending  Search matching · case 15               economy medium││Remediation: capable / high                   │
 │  #16  Pending  Failure recovery · case 16              economy medium││                                              │
 │  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
+│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
+│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions] [Copy]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD AFTER MOUSE · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -169,14 +169,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #15  Pending  Search matching · case 15               economy medium││Remediation: capable / high                   │
 │  #16  Pending  Failure recovery · case 16              economy medium││                                              │
 │  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
+│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
+│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions] [Copy]
 Sent 49 characters via OSC 52 · F7: native selection fallback
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD SELECTION · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -200,14 +200,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #15  Pending  Search matching · case 15               economy medium││Validation: capable / high                    │
 │  #16  Pending  Failure recovery · case 16              economy medium││Remediation: capable / high                   │
 │  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
+│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
+│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions] [Copy]
 Sent 49 characters via OSC 52 · F7: native selection fallback
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ F2 NORMAL KEY REACHES HISTORY · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -231,14 +231,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #135 Done     Search matching · case 135                        1 <t> $0.03││                                        │
 │  #136 Done     Failure recovery · case 136                       1 <t> $0.03││                                        │
 │  #137 Done     Workspace cleanup · case 137                      1 <t> $0.03││                                        │
+│  #138 Done     Instance isolation · case 138                     1 <t> $0.03││                                        │
+│  #139 Done     Queue pagination · case 139                       1 <t> $0.03││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export] [S Stats]
-[? Help] [q Quit]
-
+#121 [C Copy to queue] [F8 More actions]
 Sent 68 characters via OSC 52 · F7: native selection fallback
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NATIVE FALLBACK · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -262,9 +262,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #15  Pending  Search matching · case 15               economy medium││Validation: capable / high                    │
 │  #16  Pending  Failure recovery · case 16              economy medium││Remediation: capable / high                   │
 │  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
+│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
+│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Mouse capture off · use the terminal's native text selection
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

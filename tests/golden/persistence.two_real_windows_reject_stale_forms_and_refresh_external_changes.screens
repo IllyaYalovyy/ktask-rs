@@ -1,8 +1,8 @@
 @@ CONFLICT · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Edit task ─────────────────────────────────────────────────────────╮
-│Save commits a new revision in SQLite. Earlier attempts remain      │
-│unchanged.                                                          │
+│Save commits a new revision in this project. Earlier attempts       │
+│remain unchanged.                                                   │
 │Title                                                               │
 │Stale writer▏                                                       │
 │Goal                                                                │
@@ -20,4 +20,4 @@
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

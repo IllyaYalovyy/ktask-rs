@@ -1,5 +1,5 @@
 @@ REJECTED DRAFT · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -27,9 +27,9 @@
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export] [S Stats]
-[? Help] [q Quit]
-
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#1 [C Copy to queue] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

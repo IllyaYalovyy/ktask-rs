@@ -83,7 +83,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         let mut gamma = four_projects(root)?;
         let mut t = Terminal::open_project(DEV, root, &root.join("alpha-app"), 110, 30)?;
         let current = t.screen("the folder's own project opens on Current", |s| {
-            s.contains("/ alpha-app")
+            s.starts_with(" alpha-app")
                 && s.contains("Current #111 · Pending")
                 && s.contains("Projects: 2 need you · 0 running")
         })?;
@@ -147,7 +147,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
             t.send("\r")?;
         }
         let beta = t.screen("beta opened", |s| {
-            s.contains("/ beta-lib")
+            s.starts_with(" beta-lib")
                 && s.contains("Current #221 · Needs approval")
                 && s.contains("Opened beta-lib")
         })?;
@@ -166,19 +166,18 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         } else {
             t.send("j")?;
         }
-        t.screen("missing selected", |s| {
+        let mut missing = t.screen("missing selected", |s| {
             s.contains("Restore the folder to open this project")
         })?;
-        if mouse {
-            t.click("Enter Open")?;
-        } else {
+        assert!(!missing.contains("[Enter Open]"), "{missing}");
+        if !mouse {
             t.send("\r")?;
+            missing = t.screen("the direct shortcut explains the missing folder", |s| {
+                s.contains("delta-gone: folder") && s.contains("is missing")
+            })?;
         }
-        let missing = t.screen("a missing folder does not open", |s| {
-            s.contains("delta-gone: folder") && s.contains("is missing")
-        })?;
         crate::support::record("MISSING FOLDER", mouse, &missing);
-        assert!(missing.contains("/ beta-lib"));
+        assert!(missing.starts_with(" beta-lib"));
 
         if mouse {
             t.click("alpha-app")?;
@@ -193,7 +192,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
             t.send("\r")?;
         }
         let returned = t.screen("alpha reopens where it was left", |s| {
-            s.contains("/ alpha-app") && s.contains("Queue · 4 / 110")
+            s.starts_with(" alpha-app") && s.contains("Queue · 4 / 110")
         })?;
         crate::support::record("RETURNED TO THE FIRST PROJECT", mouse, &returned);
 
@@ -215,10 +214,10 @@ fn starting_outside_a_project_opens_projects_and_adds_the_folder_only_on_request
         let started = t.screen("projects at startup", |s| {
             s.contains("Projects · 1 registered")
                 && s.contains("is not a project · n adds it")
-                && s.contains("n Add this folder")
+                && s.contains("[F8 More actions]")
         })?;
         crate::support::record("STARTUP OUTSIDE A PROJECT", mouse, &started);
-        assert!(started.contains("/ alpha-app"));
+        assert!(started.starts_with(" alpha-app"));
         assert_eq!(
             overview::projects(&Database::open_in(&state(root))?)?.len(),
             1,
@@ -226,7 +225,7 @@ fn starting_outside_a_project_opens_projects_and_adds_the_folder_only_on_request
         );
 
         if mouse {
-            t.click("n Add this folder")?;
+            t.click_action("n Add this folder")?;
         } else {
             t.send("n")?;
         }
@@ -241,7 +240,7 @@ fn starting_outside_a_project_opens_projects_and_adds_the_folder_only_on_request
             t.send("\r")?;
         }
         let opened = t.screen("the new project opens", |s| {
-            s.contains("/ fresh-folder")
+            s.starts_with(" fresh-folder")
                 && s.contains("No current task")
                 && s.contains("Opened fresh-folder")
         })?;
@@ -428,6 +427,24 @@ fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
                 let shown = t.screen(label, |s| s.contains(marker))?;
                 crate::support::record(label, mouse, &shown);
                 assert_tab_bar(&t, &shown, n);
+                assert!(
+                    shown.starts_with(" alpha-app") && t.bold_at(1, 0),
+                    "{shown}"
+                );
+                assert!(shown.contains("Current #2 · Pending"), "{shown}");
+                assert!(
+                    !shown.contains("SQLite") && !shown.contains("real tasks"),
+                    "{shown}"
+                );
+                assert!(
+                    shown
+                        .lines()
+                        .last()
+                        .unwrap()
+                        .contains(env!("CARGO_PKG_VERSION"))
+                );
+                let more = support::location(&shown, "[F8 More actions]")?;
+                assert_eq!(more.1, usize::from(rows - 3), "{shown}");
             }
 
             if !mouse {
@@ -471,7 +488,7 @@ fn projects_fit_the_smallest_terminal_and_the_simulator_lists_no_real_project() 
     drop(four_projects(root)?);
     project(root, "a-project-with-a-name-longer-than-its-column")?;
     let mut t = Terminal::open_project(DEV, root, &root.join("beta-lib"), 70, 22)?;
-    t.screen("beta current", |s| s.contains("/ beta-lib"))?;
+    t.screen("beta current", |s| s.starts_with(" beta-lib"))?;
     // Shift-Tab from Current reaches Projects, the first tab.
     t.send("\x1b[Z")?;
     let narrow = t.screen("projects at 70 x 22", |s| {
@@ -479,7 +496,7 @@ fn projects_fit_the_smallest_terminal_and_the_simulator_lists_no_real_project() 
     })?;
     crate::support::record("PROJECTS AT 70 x 22", false, &narrow);
     assert!(row(&narrow, "beta-lib").contains("* beta-lib"));
-    assert!(narrow.contains("[Enter Open]") && narrow.contains("[q Quit]"));
+    assert!(narrow.contains("[Enter Open]") && narrow.contains("[F8 More actions]"));
     let (column, line) = support::location(&narrow, "gamma-docs")?;
     // One notch moves three rows: from the third project to the last.
     t.wheel(true, column as u16, line as u16)?;
@@ -549,7 +566,7 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
         fs::create_dir(&restored)?;
         let mut t = Terminal::open_project(DEV, root, &restored, 110, 30)?;
         t.screen("projects at startup", |s| {
-            s.contains("Projects · 4 registered") && s.contains("m Move") && s.contains("D Delete")
+            s.contains("Projects · 4 registered") && s.contains("[F8 More actions]")
         })?;
 
         t.send("jj")?;
@@ -557,7 +574,7 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
             s.contains("Projects · 3 / 4") && s.contains("Restore the folder")
         })?;
         if mouse {
-            t.click("m Move")?;
+            t.click_action("m Move")?;
         } else {
             t.send("m")?;
         }
@@ -594,7 +611,7 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
         t.send("j")?;
         t.screen("beta selected", |s| s.contains("Projects · 2 / 4"))?;
         if mouse {
-            t.click("D Delete")?;
+            t.click_action("D Delete")?;
         } else {
             t.send("D")?;
         }

@@ -482,6 +482,11 @@ fn a_duration_wrapped_by_its_width_reads_like_a_short_one() {
         normalise::normalise(long, &none),
         normalise::normalise(short, &none)
     );
+    let clipped = "│dialog │e 1s · waited 2s│\n";
+    assert_eq!(
+        normalise::normalise(clipped, &none),
+        "│dialog │e <t> · waited <t>│\n"
+    );
 }
 
 #[test]

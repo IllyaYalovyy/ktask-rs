@@ -1,5 +1,5 @@
 @@ storage-pause · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
@@ -29,14 +29,14 @@
 │• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Raise the storage budget      ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-refused · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
@@ -66,14 +66,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
+│• Current task attempt recorded             ││                                                                        │
+│• #1 created: Raise the storage budget      ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [+ Raise and resume] [F8 More actions]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes and nothing that caused the …
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-raise · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
@@ -103,14 +103,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
+│• Current task attempt recorded             ││                                                                        │
+│• #1 created: Raise the storage budget      ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [+ Raise and resume] [F8 More actions]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes and nothing that caused the …
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-resumed · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -140,14 +140,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-pause · 80x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: shared storage capacity rese…
@@ -158,21 +158,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Limit storage_max_bytes     ││Proof: result.txt contains verified             │
 │Now 1048576 · needed 0000000│╰────────────────────────────────────────────────╯
 │+ Raise to 0000000 and      │╭ Log · following · attempt 1 · o: report ───────╮
-│resume                      ││Check build: printf x >> "$HOME/check-runs"; if │
-│Attempt 1                   ││[ ! -f "$HOME/storage-flooded" ]; then touch    │
-╰────────────────────────────╯│"$HOME/storage-flooded"; env -u                 │
-╭ Activity · #1 · l: all ────╮│KTASK_WORKER_CALLBACK                           │
-│• Supervisor yielded this   ││'<checkout>                                     │
-│  attempt for resume        ││dev' retention 30 --max-bytes 1048576           │
-│• Resource limit: shared    ││>/dev/null 2>&1; printf 'live output'; fi; test │
-│  storage capacity reserve… ││-f result.txt (timeout 3600000 ms)              │
+│resume                      ││claimed pass: Inspected result.txt              │
+│Attempt 1                   ││Check build: printf x >> "$HOME/check-runs"; if │
+╰────────────────────────────╯│[ ! -f "$HOME/storage-flooded" ]; then touch    │
+╭ Activity · #1 · l: all ────╮│"$HOME/storage-flooded"; env -u                 │
+│• Supervisor yielded this   ││KTASK_WORKER_CALLBACK                           │
+│  attempt for resume        ││'<checkout>                                     │
+│• Resource limit: shared    ││dev' retention 30 --max-bytes 1048576           │
+│  storage capacity reserve… ││>/dev/null 2>&1; printf 'live output'; fi; test │
+│• Workflow · Check · repair ││-f result.txt (timeout 3600000 ms)              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [p Pause] [B Stop after] [s Stop]
-[T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-refused · 80x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: shared storage capacity rese…
@@ -191,13 +191,13 @@ Supervisor started · close TUI safely · Pause stops execution
 ││[Copy] [Raise and resume] [Cancel] [Up] [Down]                              ││
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
+│• Resource limit: shared    ││-f result.txt (timeout 3600000 ms)              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [p Pause] [B Stop after] [s Stop]
-[T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [+ Raise and resume] [F8 More actions]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-raise · 80x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused: Resource limit: shared storage capacity rese…
@@ -215,14 +215,14 @@ command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00�
 ││[Copy] [Raise and resume] [Cancel] [Up] [Down]                              ││
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
-│  attempt for resume        ││-f result.txt (timeout 3600000 ms)              │
+│  attempt for resume        ││>/dev/null 2>&1; printf 'live output'; fi; test │
+│• Resource limit: shared    ││-f result.txt (timeout 3600000 ms)              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [p Pause] [B Stop after] [s Stop]
-[T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [+ Raise and resume] [F8 More actions]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-resumed · 80x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -241,8 +241,8 @@ command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00�
 │                                                                              │
 │                                                                              │
 │                                                                              │
+│                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

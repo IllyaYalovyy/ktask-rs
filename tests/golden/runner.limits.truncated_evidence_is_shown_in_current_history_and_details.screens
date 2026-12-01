@@ -1,5 +1,5 @@
 @@ evidence-current · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guar…
@@ -29,14 +29,14 @@
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Evidence truncated: 2 of 5 files          ││                                                                        │
 │  archived, 3 not archived. Not archived…   ││                                                                        │
+│• Workflow · Check · repair round 0/10      ││                                                                        │
+│• Workflow · Implement · repair round 0/10  ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [+ Raise and resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Run one · c│Outcome: Checks, independent review and validation passed after 0 repair    │ter 0 repair rounds
@@ -66,14 +66,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000 ms)   │tput 30 (+1 call(s) │
 │                    │Find output                                                                 │w tokens + 1 call(s)│
 │                    │▏                                                                           │                    │
-╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
-[Copy] [C Copy to que│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ [E Export] [S Stats]
-[? Help] [q Quit]    │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                     │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
+#1 [C Copy to queue] │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-current · 80x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1…
@@ -84,21 +84,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Limit scratch_bytes         ││Proof: result.txt contains verified             │
 │Now 1048576 · needed 3022848│╰────────────────────────────────────────────────╯
 │+ Raise to 4194304 and      │╭ Log · following · attempt 1 · o: report ───────╮
-│resume                      ││Evidence truncated: 2 of 5 files archived, 3    │
-│Truncated evidence 2/5      ││not archived. Not archived from proof-3.txt:    │
-╰────────────────────────────╯│over artifact_attempt_files (2).                │
-╭ Activity · #1 · l: all ────╮│Diagnosing resource limit breach:               │
-│• Supervisor yielded this   ││codex/remediation · read-only                   │
-│  attempt for resume        ││{"judgment":{"action":"escalate","reason":"The  │
-│• Resource limit: managed   ││use is not something a worker repair would      │
-│  scratch exceeded 1048576… ││change"}}                                       │
+│resume                      ││3600000 ms)                                     │
+│Truncated evidence 2/5      ││Evidence truncated: 2 of 5 files archived, 3    │
+╰────────────────────────────╯│not archived. Not archived from proof-3.txt:    │
+╭ Activity · #1 · l: all ────╮│over artifact_attempt_files (2).                │
+│• Supervisor yielded this   ││Diagnosing resource limit breach:               │
+│  attempt for resume        ││codex/remediation · read-only                   │
+│• Resource limit: managed   ││{"judgment":{"action":"escalate","reason":"The  │
+│  scratch exceeded 1048576… ││use is not something a worker repair would      │
+│• Resource limit            ││change"}}                                       │
 ╰────────────────────────────╯╰────────────────────────────────────────────────╯
-[Copy] [r Resume] [+ Raise and resume] [B Stop after] [s Stop] [T Restart]
-[D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [+ Raise and resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 80x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  │Outcome: Checks, independent review and validation passed after 0 repair    │…
@@ -116,9 +116,9 @@ Runs happen in a background supervisor; quitting this screen does not stop them
 ││"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                    ││
 ││Find output                                                                 ││
 ││▏                                                                           ││
-╰│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │╯
-[│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │
-[│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
- │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+││[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  ││
+││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             ││
+╰│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │╯
+#│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 R╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

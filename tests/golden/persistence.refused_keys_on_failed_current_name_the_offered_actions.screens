@@ -1,5 +1,5 @@
 @@ REFUSED Cancel · 120x34 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -16,8 +16,11 @@
 │Run blocked (6) · u Readiness               ││                                                                        │
 │Review      ✗ failed                        ││Validation · failed · codex/fixture-model verdict: validation           │
 │Validation  ✗ failed                        ││structured finding                                                      │
+│                                            ││                                                                        │
+│                                            ││Supervisor outcome: Failed check with review finding                    │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│Supervisor outcome: Failed check with review finding                    │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• Failed check with review finding          ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Failed current                ││                                                                        │
@@ -26,15 +29,12 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 #1: Cancel is not available for a failed task; it offers Retry, Edit, Stop, Restart, Mark done, Set or clear stop after…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REFUSED Supersede · 120x34 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -51,8 +51,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Run blocked (6) · u Readiness               ││                                                                        │
 │Review      ✗ failed                        ││Validation · failed · codex/fixture-model verdict: validation           │
 │Validation  ✗ failed                        ││structured finding                                                      │
+│                                            ││                                                                        │
+│                                            ││Supervisor outcome: Failed check with review finding                    │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│Supervisor outcome: Failed check with review finding                    │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• Failed check with review finding          ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Failed current                ││                                                                        │
@@ -61,10 +64,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 #1: Supersede is not available for a failed task; it offers Retry, Edit, Stop, Restart, Mark done, Set or clear stop af…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

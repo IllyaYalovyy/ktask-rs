@@ -1,5 +1,5 @@
 @@ MODELS · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Save creates a Human-approved revision. Earlier attempts keep their │
 │inputs.                                                             │
@@ -20,9 +20,9 @@
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODEL LIMITS · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Save creates a Human-approved revision. Earlier attempts keep their │
 │inputs.                                                             │
@@ -43,4 +43,4 @@ Mock workspace · changes last only for this session
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

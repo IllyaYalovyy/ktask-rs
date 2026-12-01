@@ -1,5 +1,5 @@
 @@ No current task · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -25,22 +25,21 @@
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output · 100x32 · keyboard+mouse
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -58,88 +57,88 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│Preference│Project project                                                             │          │
-│          │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Mouse: Ena│ect                                                                         │          │
-│Planner ap│Maintenance: Off                                                            │          │
-│Delivery: │The command runs from this folder before fresh tasks. The project owns its  │          │
-│Dependenci│cache and coordinates with other builds.                                    │ a        │
-│prerequisi│Project command (blank turns it off)                                        │          │
-│          │▏                                                                           │          │
-│Defaults a│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│u User def│                                                                            │          │
-│f Profiles│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│w Work cat│                                                                            │ediate    │
-│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│          │Project project                                                             │          │
+│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│Planner ap│ect                                                                         │          │
+│Delivery: │Maintenance: Off                                                            │          │
+│Dependenci│The command runs from this folder before fresh tasks. The project owns its  │ a        │
+│prerequisi│cache and coordinates with other builds.                                    │          │
+│          │Project command (blank turns it off)                                        │          │
+│Defaults a│▏                                                                           │          │
+│u User def│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│f Profiles│                                                                            │          │
+│w Work cat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ediate    │
+│code, docu│                                                                            │          │
+│L Review l╰────────────────────────────────────────────────────────────────────────────╯n) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enable build cache maintenance? · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
-│Preference╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
-│          │Project project                                                             │          │
-│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Planner ap│ect                                                                         │          │
-│Delivery: │Run before fresh tasks from this folder                                     │          │
-│Dependenci│                                                                            │ a        │
-│prerequisi│make cache-maintenance                                                      │          │
-│          │Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│Defaults a│                                                                            │          │
-│u User def│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│f Profiles│                                                                            │          │
-│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
-│code, documents or art; override per project.                                                     │
+│Preferences: saved per project and instance.                                                      │
+│          ╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
+│Mouse: Ena│Project project                                                             │          │
+│Planner ap│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│Delivery: │ect                                                                         │          │
+│Dependenci│Run before fresh tasks from this folder                                     │ a        │
+│prerequisi│                                                                            │          │
+│          │make cache-maintenance                                                      │          │
+│Defaults a│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│u User def│                                                                            │          │
+│f Profiles│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│w Work cat│                                                                            │ediate    │
+│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance enabled · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -157,88 +156,88 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│Preference│Project project                                                             │          │
-│          │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Mouse: Ena│ect                                                                         │          │
-│Planner ap│Maintenance: On                                                             │          │
-│Delivery: │The command runs from this folder before fresh tasks. The project owns its  │          │
-│Dependenci│cache and coordinates with other builds.                                    │ a        │
-│prerequisi│Project command (blank turns it off)                                        │          │
-│          │make cache-maintenance▏                                                     │          │
-│Defaults a│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│u User def│                                                                            │          │
-│f Profiles│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│w Work cat│                                                                            │ediate    │
-│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│          │Project project                                                             │          │
+│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│Planner ap│ect                                                                         │          │
+│Delivery: │Maintenance: On                                                             │          │
+│Dependenci│The command runs from this folder before fresh tasks. The project owns its  │ a        │
+│prerequisi│cache and coordinates with other builds.                                    │          │
+│          │Project command (blank turns it off)                                        │          │
+│Defaults a│make cache-maintenance▏                                                     │          │
+│u User def│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│f Profiles│                                                                            │          │
+│w Work cat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ediate    │
+│code, docu│                                                                            │          │
+│L Review l╰────────────────────────────────────────────────────────────────────────────╯n) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
-│Preference╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
-│          │Project project                                                             │          │
-│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Planner ap│ect                                                                         │          │
-│Delivery: │Stop running this command                                                   │          │
-│Dependenci│                                                                            │ a        │
-│prerequisi│make cache-maintenance                                                      │          │
-│          │Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│Defaults a│                                                                            │          │
-│u User def│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│f Profiles│                                                                            │          │
-│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
-│code, documents or art; override per project.                                                     │
+│Preferences: saved per project and instance.                                                      │
+│          ╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│Mouse: Ena│Project project                                                             │          │
+│Planner ap│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│Delivery: │ect                                                                         │          │
+│Dependenci│Stop running this command                                                   │ a        │
+│prerequisi│                                                                            │          │
+│          │make cache-maintenance                                                      │          │
+│Defaults a│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│u User def│                                                                            │          │
+│f Profiles│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│w Work cat│                                                                            │ediate    │
+│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable cancelled · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -256,88 +255,88 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On #2 · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│Preference│Project project                                                             │          │
-│          │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Mouse: Ena│ect                                                                         │          │
-│Planner ap│Maintenance: On                                                             │          │
-│Delivery: │The command runs from this folder before fresh tasks. The project owns its  │          │
-│Dependenci│cache and coordinates with other builds.                                    │ a        │
-│prerequisi│Project command (blank turns it off)                                        │          │
-│          │make cache-maintenance▏                                                     │          │
-│Defaults a│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│u User def│                                                                            │          │
-│f Profiles│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│w Work cat│                                                                            │ediate    │
-│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Disable build cache maintenance? #2 · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
-│Preference╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│Preference╭ Build cache ───────────────────────────────────────────────────────────────╮          │
 │          │Project project                                                             │          │
 │Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │Planner ap│ect                                                                         │          │
-│Delivery: │Stop running this command                                                   │          │
-│Dependenci│                                                                            │ a        │
-│prerequisi│make cache-maintenance                                                      │          │
-│          │Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│Defaults a│                                                                            │          │
-│u User def│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│Delivery: │Maintenance: On                                                             │          │
+│Dependenci│The command runs from this folder before fresh tasks. The project owns its  │ a        │
+│prerequisi│cache and coordinates with other builds.                                    │          │
+│          │Project command (blank turns it off)                                        │          │
+│Defaults a│make cache-maintenance▏                                                     │          │
+│u User def│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │f Profiles│                                                                            │          │
-│w Work cat╰────────────────────────────────────────────────────────────────────────────╯ediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│w Work cat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ediate    │
+│code, docu│                                                                            │          │
+│L Review l╰────────────────────────────────────────────────────────────────────────────╯n) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Build cache maintenance disabled · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Disable build cache maintenance? #2 · 100x32 · keyboard+mouse
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preferences: saved per project and instance.                                                      │
+│          ╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│Mouse: Ena│Project project                                                             │          │
+│Planner ap│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│Delivery: │ect                                                                         │          │
+│Dependenci│Stop running this command                                                   │ a        │
+│prerequisi│                                                                            │          │
+│          │make cache-maintenance                                                      │          │
+│Defaults a│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│u User def│                                                                            │          │
+│f Profiles│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│w Work cat│                                                                            │ediate    │
+│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
+│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│project's default selection.                                                                      │
+│Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
+Build cache maintenance enabled
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Build cache maintenance disabled · 100x32 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Config
+
+╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -355,47 +354,48 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Build cache maintenance disabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off #2 · 100x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│Preference│Project project                                                             │          │
-│          │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Mouse: Ena│ect                                                                         │          │
-│Planner ap│Maintenance: Off                                                            │          │
-│Delivery: │The command runs from this folder before fresh tasks. The project owns its  │          │
-│Dependenci│cache and coordinates with other builds.                                    │ a        │
-│prerequisi│Project command (blank turns it off)                                        │          │
-│          │▏                                                                           │          │
-│Defaults a│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│u User def│                                                                            │          │
-│f Profiles│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│w Work cat│                                                                            │ediate    │
-│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│          │Project project                                                             │          │
+│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│Planner ap│ect                                                                         │          │
+│Delivery: │Maintenance: Off                                                            │          │
+│Dependenci│The command runs from this folder before fresh tasks. The project owns its  │ a        │
+│prerequisi│cache and coordinates with other builds.                                    │          │
+│          │Project command (blank turns it off)                                        │          │
+│Defaults a│▏                                                                           │          │
+│u User def│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│f Profiles│                                                                            │          │
+│w Work cat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ediate    │
+│code, docu│                                                                            │          │
+│L Review l╰────────────────────────────────────────────────────────────────────────────╯n) and the│
 │project's default selection.                                                                      │
 │Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard remains available with mouse disabled.                                                   │
+│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
+│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Build cache maintenance disabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No current task · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -434,22 +434,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output · 140x45 · keyboard+mouse
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
@@ -480,40 +479,41 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task st╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│                              │Project project                                                             │                              │
-│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│u User defaults: what new proj│ect                                                                         │                              │
-│f Profiles: named role models │Maintenance: Off                                                            │                              │
-│w Work categories: templates t│The command runs from this folder before fresh tasks. The project owns its  │ts or art; override per       │
-│project.                      │cache and coordinates with other builds.                                    │                              │
-│L Review lenses: opt-in specia│Project command (blank turns it off)                                        │ default selection.           │
-│Checks: list, add, edit, enabl│▏                                                                           │                              │
-│Keyboard remains available wit│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│prerequisites before a task starts.                                                                                                       │
+│                              ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│Defaults apply to new tasks; e│Project project                                                             │                              │
+│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│f Profiles: named role models │ect                                                                         │                              │
+│w Work categories: templates t│Maintenance: Off                                                            │ts or art; override per       │
+│project.                      │The command runs from this folder before fresh tasks. The project owns its  │                              │
+│L Review lenses: opt-in specia│cache and coordinates with other builds.                                    │ default selection.           │
+│Checks: list, add, edit, enabl│Project command (blank turns it off)                                        │                              │
+│Keyboard remains available wit│▏                                                                           │                              │
+│i Report limits: time and cost│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│E Export settings and o Import│                                                                            │                              │
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
@@ -526,22 +526,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enable build cache maintenance? · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
@@ -549,17 +548,18 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
 │prerequisites before a task starts.                                                                                                       │
-│                              ╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
-│Defaults apply to new tasks; e│Project project                                                             │                              │
-│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│f Profiles: named role models │ect                                                                         │                              │
-│w Work categories: templates t│Run before fresh tasks from this folder                                     │ts or art; override per       │
-│project.                      │                                                                            │                              │
-│L Review lenses: opt-in specia│make cache-maintenance                                                      │ default selection.           │
-│Checks: list, add, edit, enabl│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│Keyboard remains available wit│                                                                            │                              │
-│i Report limits: time and cost│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│E Export settings and o Import│                                                                            │                              │
+│                                                                                                                                          │
+│Defaults apply to new tasks; e╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
+│u User defaults: what new proj│Project project                                                             │                              │
+│f Profiles: named role models │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│w Work categories: templates t│ect                                                                         │ts or art; override per       │
+│project.                      │Run before fresh tasks from this folder                                     │                              │
+│L Review lenses: opt-in specia│                                                                            │ default selection.           │
+│Checks: list, add, edit, enabl│make cache-maintenance                                                      │                              │
+│Keyboard remains available wit│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│i Report limits: time and cost│                                                                            │                              │
+│E Export settings and o Import│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -572,22 +572,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance enabled · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
@@ -618,40 +617,41 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task st╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│                              │Project project                                                             │                              │
-│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│u User defaults: what new proj│ect                                                                         │                              │
-│f Profiles: named role models │Maintenance: On                                                             │                              │
-│w Work categories: templates t│The command runs from this folder before fresh tasks. The project owns its  │ts or art; override per       │
-│project.                      │cache and coordinates with other builds.                                    │                              │
-│L Review lenses: opt-in specia│Project command (blank turns it off)                                        │ default selection.           │
-│Checks: list, add, edit, enabl│make cache-maintenance▏                                                     │                              │
-│Keyboard remains available wit│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│prerequisites before a task starts.                                                                                                       │
+│                              ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│Defaults apply to new tasks; e│Project project                                                             │                              │
+│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│f Profiles: named role models │ect                                                                         │                              │
+│w Work categories: templates t│Maintenance: On                                                             │ts or art; override per       │
+│project.                      │The command runs from this folder before fresh tasks. The project owns its  │                              │
+│L Review lenses: opt-in specia│cache and coordinates with other builds.                                    │ default selection.           │
+│Checks: list, add, edit, enabl│Project command (blank turns it off)                                        │                              │
+│Keyboard remains available wit│make cache-maintenance▏                                                     │                              │
+│i Report limits: time and cost│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│E Export settings and o Import│                                                                            │                              │
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
@@ -664,22 +664,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
@@ -687,17 +686,18 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
 │prerequisites before a task starts.                                                                                                       │
-│                              ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
-│Defaults apply to new tasks; e│Project project                                                             │                              │
-│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│f Profiles: named role models │ect                                                                         │                              │
-│w Work categories: templates t│Stop running this command                                                   │ts or art; override per       │
-│project.                      │                                                                            │                              │
-│L Review lenses: opt-in specia│make cache-maintenance                                                      │ default selection.           │
-│Checks: list, add, edit, enabl│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│Keyboard remains available wit│                                                                            │                              │
-│i Report limits: time and cost│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│E Export settings and o Import│                                                                            │                              │
+│                                                                                                                                          │
+│Defaults apply to new tasks; e╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│u User defaults: what new proj│Project project                                                             │                              │
+│f Profiles: named role models │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│w Work categories: templates t│ect                                                                         │ts or art; override per       │
+│project.                      │Stop running this command                                                   │                              │
+│L Review lenses: opt-in specia│                                                                            │ default selection.           │
+│Checks: list, add, edit, enabl│make cache-maintenance                                                      │                              │
+│Keyboard remains available wit│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│i Report limits: time and cost│                                                                            │                              │
+│E Export settings and o Import│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -710,22 +710,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable cancelled · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
@@ -756,68 +755,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On #2 · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task st╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│                              │Project project                                                             │                              │
-│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│u User defaults: what new proj│ect                                                                         │                              │
-│f Profiles: named role models │Maintenance: On                                                             │                              │
-│w Work categories: templates t│The command runs from this folder before fresh tasks. The project owns its  │ts or art; override per       │
-│project.                      │cache and coordinates with other builds.                                    │                              │
-│L Review lenses: opt-in specia│Project command (blank turns it off)                                        │ default selection.           │
-│Checks: list, add, edit, enabl│make cache-maintenance▏                                                     │                              │
-│Keyboard remains available wit│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
-Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Disable build cache maintenance? #2 · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
@@ -825,17 +778,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
 │prerequisites before a task starts.                                                                                                       │
-│                              ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│                              ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
 │Defaults apply to new tasks; e│Project project                                                             │                              │
 │u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
 │f Profiles: named role models │ect                                                                         │                              │
-│w Work categories: templates t│Stop running this command                                                   │ts or art; override per       │
-│project.                      │                                                                            │                              │
-│L Review lenses: opt-in specia│make cache-maintenance                                                      │ default selection.           │
-│Checks: list, add, edit, enabl│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│Keyboard remains available wit│                                                                            │                              │
-│i Report limits: time and cost│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│w Work categories: templates t│Maintenance: On                                                             │ts or art; override per       │
+│project.                      │The command runs from this folder before fresh tasks. The project owns its  │                              │
+│L Review lenses: opt-in specia│cache and coordinates with other builds.                                    │ default selection.           │
+│Checks: list, add, edit, enabl│Project command (blank turns it off)                                        │                              │
+│Keyboard remains available wit│make cache-maintenance▏                                                     │                              │
+│i Report limits: time and cost│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │E Export settings and o Import│                                                                            │                              │
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -848,22 +803,66 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Build cache maintenance enabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Build cache maintenance disabled · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Disable build cache maintenance? #2 · 140x45 · keyboard+mouse
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
+│Preferences: saved per project and instance.                                                                                              │
+│                                                                                                                                          │
+│Mouse: Enabled                                                                                                                            │
+│Planner approval: Automatic                                                                                                               │
+│Delivery: direct via origin/master                                                                                                        │
+│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
+│prerequisites before a task starts.                                                                                                       │
+│                                                                                                                                          │
+│Defaults apply to new tasks; e╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│u User defaults: what new proj│Project project                                                             │                              │
+│f Profiles: named role models │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│w Work categories: templates t│ect                                                                         │ts or art; override per       │
+│project.                      │Stop running this command                                                   │                              │
+│L Review lenses: opt-in specia│                                                                            │ default selection.           │
+│Checks: list, add, edit, enabl│make cache-maintenance                                                      │                              │
+│Keyboard remains available wit│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│i Report limits: time and cost│                                                                            │                              │
+│E Export settings and o Import│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
+Build cache maintenance enabled
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Build cache maintenance disabled · 140x45 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Config
+
+╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
@@ -894,40 +893,41 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Build cache maintenance disabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off #2 · 140x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
 │Preferences: saved per project and instance.                                                                                              │
 │                                                                                                                                          │
 │Mouse: Enabled                                                                                                                            │
 │Planner approval: Automatic                                                                                                               │
 │Delivery: direct via origin/master                                                                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task st╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│                              │Project project                                                             │                              │
-│Defaults apply to new tasks; e│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│u User defaults: what new proj│ect                                                                         │                              │
-│f Profiles: named role models │Maintenance: Off                                                            │                              │
-│w Work categories: templates t│The command runs from this folder before fresh tasks. The project owns its  │ts or art; override per       │
-│project.                      │cache and coordinates with other builds.                                    │                              │
-│L Review lenses: opt-in specia│Project command (blank turns it off)                                        │ default selection.           │
-│Checks: list, add, edit, enabl│▏                                                                           │                              │
-│Keyboard remains available wit│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│prerequisites before a task starts.                                                                                                       │
+│                              ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│Defaults apply to new tasks; e│Project project                                                             │                              │
+│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│f Profiles: named role models │ect                                                                         │                              │
+│w Work categories: templates t│Maintenance: Off                                                            │ts or art; override per       │
+│project.                      │The command runs from this folder before fresh tasks. The project owns its  │                              │
+│L Review lenses: opt-in specia│cache and coordinates with other builds.                                    │ default selection.           │
+│Checks: list, add, edit, enabl│Project command (blank turns it off)                                        │                              │
+│Keyboard remains available wit│▏                                                                           │                              │
+│i Report limits: time and cost│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│E Export settings and o Import│                                                                            │                              │
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                                                                                          │
@@ -940,9 +940,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Build cache maintenance disabled
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

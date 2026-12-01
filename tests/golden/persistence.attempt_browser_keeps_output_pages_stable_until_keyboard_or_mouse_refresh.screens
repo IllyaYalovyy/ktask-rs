@@ -1,5 +1,5 @@
 @@ BROWSER PAGE BEFORE 80 APPENDS · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · running                           │
 │Outcome: No outcome recorded                                        │
@@ -20,9 +20,9 @@
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BROWSER PAGE AFTER 80 APPENDS · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · running                           │
 │Outcome: No outcome recorded                                        │
@@ -43,9 +43,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD REFRESH ADOPTS NEW OUTPUT · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · running                           │
 │Outcome: No outcome recorded                                        │
@@ -66,9 +66,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE REFRESH ADOPTS NEW OUTPUT · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · running                           │
 │Outcome: No outcome recorded                                        │
@@ -89,4 +89,4 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

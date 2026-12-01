@@ -1,5 +1,5 @@
 @@ PROVIDER REJECTION CURRENT setting=request settings · 120x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Session: Run one · stopped · Task #1 stopped (configuration): execution request settings rejected by Codex for codex/e…
@@ -29,9 +29,9 @@
 │  Codex for codex/execution (exit 1):…      ││integer","status":400,"type":"invalid_request_error"},"type":"turn.faile│
 │• Workflow · Implement · repair round 0/10  ││d"}. Fix the request settings setting before retrying                   │
 │• Current task attempt recorded             ││                                                                        │
+│• #1 created: Rejected provider model       ││Remediation · failed · codex/remediation verdict: remediation request   │
+│                                            ││settings rejected by Codex for codex/remediation (exit 1):              │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

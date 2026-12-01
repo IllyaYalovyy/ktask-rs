@@ -568,7 +568,11 @@ fn screen(t: &Terminal, mouse: bool, label: &str) -> Result<String> {
 }
 
 fn press(t: &mut Terminal, mouse: bool, key: &str, label: &str) -> Result {
-    if mouse { t.click(label) } else { t.send(key) }
+    if mouse {
+        t.click_action(label)
+    } else {
+        t.send(key)
+    }
 }
 
 /// Advances the choice under `anchor` through `labels` (starting at `from`) `times` steps.
@@ -849,8 +853,7 @@ fn real_profile_flows_create_select_clear_override_protect_and_delete_with_keybo
         let mut t = Terminal::open_real(BIN, root, 100, 70)?;
         screen(&t, mouse, "No current task")?;
         press(&mut t, mouse, "4", "4 Config")?;
-        let config = screen(&t, mouse, "Storage: SQLite")?;
-        assert!(config.contains("f Profiles"), "{config}");
+        screen(&t, mouse, "Storage: task output")?;
         let mut flow = Flow { t, mouse, service };
         flow.create_anthropic_from_project()?;
         flow.clear_project_overrides()?;

@@ -1,5 +1,5 @@
 @@ RETAINED ARTIFACT OPEN · 105x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 ·│Attempt 3 / 3 · #3 · revision 2 · failed                                    │
  Session: Run│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │ssessment: EO…
@@ -14,23 +14,23 @@
 ╭ Status · En│Revision 2 · Archive worker evidence                                        │─────────────╮
 │Failed · AI │Approval: ready · human: owner · Category: code (built-in, checks apply)    │             │
 │Attempt 3   │Goal: Create result.txt containing verified                                 │             │
-│Tokens 0 new│Acceptance: 1: result.txt contains verified                                 │─────────────╯
-│Model codex/│execution: codex/execution / none                                           │─────────────╮
-│Active <t>  │review: codex/review / none                                                 │essment: EOF │
-╰────────────│validation: codex/validation / none                                         │             │
-╭ Activity · │remediation: codex/remediation / none                                       │             │
-│• command co│Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │verdict:     │
-│  assessment│Active <t> · waiting <t>                                                    │             │
-│• Workflow ·│Find transcript                                                             │             │
-│  Why: The c│▏                                                                           │             │
-╰────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │─────────────╯
-[Copy] [r Ret│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │eadiness]
-[Enter Detail│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │
-             │[Up] [Down] [Close] [Copy]                                                  │
+│Model codex/│Acceptance: 1: result.txt contains verified                                 │─────────────╯
+│Active <t>  │execution: codex/execution / none                                           │─────────────╮
+│Tokens 0 new│review: codex/review / none                                                 │essment: EOF │
+│0 new tokens│validation: codex/validation / none                                         │             │
+╰────────────│remediation: codex/remediation / none                                       │             │
+╭ Activity · │Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │verdict:     │
+│• command co│Active <t> · waiting <t>                                                    │             │
+│  assessment│Find transcript                                                             │             │
+│• Workflow ·│▏                                                                           │             │
+│  Why: The c│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
+│• Workflow ·│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ommand       │
+╰────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │─────────────╯
+#1 [r Retry] │[Up] [Down] [Close] [Copy]                                                  │
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 105x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Session: Run╭ Task details / attempts ───────────────────────────────────────────────────╮ssessment: EO…
@@ -45,23 +45,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Status · En│Step 3 · execution · failed · codex/execution                               │─────────────╮
 │Failed · AI │Step 4 · execution · failed · codex/execution                               │             │
 │Attempt 3   │Step 5 · remediation · succeeded · codex/remediation                        │             │
-│Tokens 0 new│                                                                            │─────────────╯
-│Model codex/│Artifacts (open text in Transcripts; ,/. selects file)                      │─────────────╮
-│Active <t>  │#3 capture.txt · text/plain · 24 bytes                                      │essment: EOF │
-╰────────────│  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │             │
-╭ Activity · │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │             │
-│• command co│                                                                            │verdict:     │
-│  assessment│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
-│• Workflow ·│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
-│  Why: The c│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │             │
-╰────────────│                                                                            │─────────────╯
-[Copy] [r Ret╰────────────────────────────────────────────────────────────────────────────╯eadiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+│Model codex/│                                                                            │─────────────╯
+│Active <t>  │Artifacts (open text in Transcripts; ,/. selects file)                      │─────────────╮
+│Tokens 0 new│#3 capture.txt · text/plain · 24 bytes                                      │essment: EOF │
+│0 new tokens│  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │             │
+╰────────────│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │             │
+╭ Activity · │                                                                            │verdict:     │
+│• command co│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
+│  assessment│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
+│• Workflow ·│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │             │
+│  Why: The c│                                                                            │             │
+│• Workflow ·╰────────────────────────────────────────────────────────────────────────────╯ommand       │
+╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT OPEN · 125x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 · Failed   │Attempt 3 / 3 · #3 · revision 2 · failed                                    │
  Session: Run one · sto│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │ EOF while parsing a va…
@@ -97,14 +97,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• command conflict: In│completion                                                                  │wner action is         │
 │  assessment: EOF whil│Find transcript                                                             │                       │
 │• Workflow · Fix · rep│▏                                                                           │                       │
-╰──────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │───────────────────────╯
-[Copy] [r Retry] [B Sto│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │[Enter Details] [o Log]
-[a Add] [i Investigate]│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │
-                       │[Up] [Down] [Close] [Copy]                                                  │
+│  Why: The check faile│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │sessment: EOF while    │
+│• Workflow · Remediate│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
+╰──────────────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │───────────────────────╯
+#1 [r Retry] [F8 More a│[Up] [Down] [Close] [Copy]                                                  │
 Runs happen in a backgr╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 125x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Session: Run one · stopped · Task #1 stopped (protocol): command conflict: Invalid agent assessment: EOF while parsing a va…
@@ -140,9 +140,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• command conflict: Invalid agent           ││Remediation · succeeded · codex/remediation verdict: Owner action is         │
 │  assessment: EOF while parsing a value at… ││required before delivery can continue                                        │
 │• Workflow · Fix · repair round 0/10        ││                                                                             │
+│  Why: The check failed on a missing file   ││Supervisor outcome: command conflict: Invalid agent assessment: EOF while    │
+│• Workflow · Remediate · repair round 0/10  ││parsing a value at line 1 column 0                                           │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Log]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

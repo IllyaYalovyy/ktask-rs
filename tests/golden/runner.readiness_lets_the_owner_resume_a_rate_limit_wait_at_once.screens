@@ -1,5 +1,5 @@
 @@ READINESS LIVE RATE WAIT · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
  Until <date> · continues automatically
@@ -29,14 +29,14 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RATE WAIT · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · p╭ Execution readiness ───────────────────────────────────────────────────────╮
@@ -66,14 +66,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │ <date> with the sam│                                                                            │                    │
 │• Workflow · Impleme│[c Checks] [m Models] [r Resume] [u Refresh] [Close]                        │                    │
 │• Current task attem│                                                                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Resume] [B ╰────────────────────────────────────────────────────────────────────────────╯s] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+│• #1 created: Readin│                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RATE RESUMED · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -103,9 +103,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

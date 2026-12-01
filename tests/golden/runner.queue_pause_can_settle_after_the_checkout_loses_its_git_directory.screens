@@ -1,5 +1,5 @@
 @@ MISSING GIT DIRECTORY PAUSED · 105x32 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · paused · Paused; no later task started
@@ -25,14 +25,14 @@
 │                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run] [+ Raise and resume] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models]
-[e Edit] [b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
-[q Quit]
+#1 [+ Raise and resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY READINESS · 105x32 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects  ╭ Execution readiness ───────────────────────────────────────────────────────╮
  Current #1 ·│Capacity limit                                                              │
  Session: Que│                                                                            │
@@ -58,14 +58,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │            │repository (or any of the parent directories): .git → inspect Git worktree  │             │
 │            │                                                                            │             │
 │            │Wheel / PgUp / PgDn: scroll · Esc: close                                    │             │
+│            │                                                                            │             │
+│            │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │             │
 ╰────────────│                                                                            │─────────────╯
-[Copy] [r Run│[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │c Models]
-[e Edit] [b B│                                                                            │ats] [? Help]
-[q Quit]     │                                                                            │
+#1 [+ Raise a│                                                                            │
 Pause request╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY PAUSED · 120x42 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · paused · Paused; no later task started
@@ -101,14 +101,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [+ Raise and resume] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [+ Raise and resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY READINESS · 120x42 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · paused · Paused; no later task started
@@ -144,9 +144,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
-╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[Copy] [r Run] [+ Raise and resume] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [+ Raise and resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

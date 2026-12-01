@@ -1,5 +1,5 @@
 @@ STOP REAL WORK BEFORE PAUSE · 140x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
  Session: Queue · running · Workflow · Review · repair round 0/10 · Next #2 · Run requested
@@ -33,14 +33,14 @@
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PAUSED · 140x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
@@ -74,14 +74,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DIALOG · 140x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
@@ -115,14 +115,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Queue · stopped · Next #2 · Stopped: Correct the effort
@@ -156,14 +156,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repair round 0/10  ││                                                                                            │
 │• Supervisor started                        ││                                                                                            │
 │• Current task attempt recorded             ││                                                                                            │
+│• #1 created: Stop invalid effort           ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Que╭ Task models and limits ────────────────────────────────────────────────────╮
  Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
@@ -197,14 +197,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repai│                                                                            │                              │
 │• Supervisor started          │Remediation provider/model                                                  │                              │
 │• Current task attempt recorde│codex/remediation                                                           │                              │
-╰──────────────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────────────────────────╯
-[Copy] [r Run] [B Stop after] [│                                                                            │adiness] [Enter Details]
-[o Log] [a Add] [i Investigate]│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
-                               │                                                                            │
+│• #1 created: Stop invalid eff│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
+#1 [u Readiness] [F8 More actio│                                                                            │
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Que╭ Task models and limits ────────────────────────────────────────────────────╮
  Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
@@ -238,14 +238,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repai│< Off >   click / Space to change                                           │                              │
 │• Supervisor started          │Project defaults                                                            │                              │
 │• Current task attempt recorde│< Apply current project defaults >   click / Space to change                │                              │
-╰──────────────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────────────────────────╯
-[Copy] [r Run] [B Stop after] [│                                                                            │adiness] [Enter Details]
-[o Log] [a Add] [i Investigate]│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
-                               │                                                                            │
+│• #1 created: Stop invalid eff│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
+#1 [u Readiness] [F8 More actio│                                                                            │
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP EXPLICIT RUN COMPLETE · 140x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Session: Queue · complete · no queued work
@@ -279,14 +279,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   |   Queue 0 │Attempt 1 / 2 · #1 · revision 1 · interrupted                               │
  Session: Queue · complete · no│Outcome: Stopped: Correct the effort                                        │
@@ -320,14 +320,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                              │                                                                            │                              │
 │                              │Find output                                                                 │                              │
 │                              │▏                                                                           │                              │
-╰──────────────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────────────────────────╯
-[Copy] [C Copy to queue] [Enter│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │] [S Stats] [? Help] [q Quit]
-                               │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                               │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
+│                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
+╰──────────────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────────────────────────╯
+#1 [C Copy to queue] [F8 More a│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Supervisor started · close TUI ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Queue · stopped · Next #2 · Stopped by owner
@@ -361,14 +361,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repair round 0/10  ││                                                                                            │
 │• Supervisor started                        ││                                                                                            │
 │• Current task attempt recorded             ││                                                                                            │
+│• #1 created: Stop invalid effort           ││                                                                                            │
+│                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Que╭ Task models and limits ────────────────────────────────────────────────────╮
  Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
@@ -402,14 +402,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repai│                                                                            │                              │
 │• Supervisor started          │Remediation provider/model                                                  │                              │
 │• Current task attempt recorde│codex/remediation                                                           │                              │
-╰──────────────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────────────────────────╯
-[Copy] [r Run] [B Stop after] [│                                                                            │adiness] [Enter Details]
-[o Log] [a Add] [i Investigate]│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
-                               │                                                                            │
+│• #1 created: Stop invalid eff│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
+#1 [u Readiness] [F8 More actio│                                                                            │
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Que╭ Task models and limits ────────────────────────────────────────────────────╮
  Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
@@ -443,14 +443,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repai│< Off >   click / Space to change                                           │                              │
 │• Supervisor started          │Project defaults                                                            │                              │
 │• Current task attempt recorde│< Apply current project defaults >   click / Space to change                │                              │
-╰──────────────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────────────────────────╯
-[Copy] [r Run] [B Stop after] [│                                                                            │adiness] [Enter Details]
-[o Log] [a Add] [i Investigate]│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
-                               │                                                                            │
+│• #1 created: Stop invalid eff│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
+#1 [u Readiness] [F8 More actio│                                                                            │
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   |   Queue 0 │Attempt 1 / 2 · #1 · revision 1 · interrupted                               │
  Session: Queue · complete · no│Outcome: Stopped by owner                                                   │
@@ -484,9 +484,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                              │                                                                            │                              │
 │                              │Find output                                                                 │                              │
 │                              │▏                                                                           │                              │
-╰──────────────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────────────────────────╯
-[Copy] [C Copy to queue] [Enter│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │] [S Stats] [? Help] [q Quit]
-                               │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                               │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
+│                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
+╰──────────────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────────────────────────╯
+#1 [C Copy to queue] [F8 More a│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Supervisor started · close TUI ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

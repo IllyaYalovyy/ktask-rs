@@ -1,5 +1,5 @@
 @@ RUNNING · 110x32 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
@@ -25,14 +25,14 @@
 │                                            ││                                                              │
 │                                            ││                                                              │
 │                                            ││                                                              │
+│                                            ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED · 110x32 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -58,14 +58,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started                        ││                                                              │
 │• Current task attempt recorded             ││                                                              │
 │• #1 created: Observed execution            ││                                                              │
+│                                            ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COMPLETE · 110x32 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -91,14 +91,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY · 110x32 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -124,9 +124,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││Remediation: codex/remediation /    │
 │                                                                      ││none                                │
 │                                                                      ││Attempt 1 · Done · Active <t> ·     │
+│                                                                      ││waited <t>                          │
+│                                                                      ││4 calls · uncached 180 · cache read │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export]
-[S Stats] [? Help] [q Quit]
-
+#1 [C Copy to queue] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

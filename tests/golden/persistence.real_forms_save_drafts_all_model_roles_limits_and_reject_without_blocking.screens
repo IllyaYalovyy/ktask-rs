@@ -1,5 +1,5 @@
 @@ STORED MODEL FORM · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model;  │
 │blank means unconfigured.                                           │
@@ -20,9 +20,9 @@
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Saved to SQLite
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STORED MODEL LIMITS · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model;  │
 │blank means unconfigured.                                           │
@@ -43,4 +43,4 @@ Saved to SQLite
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Saved to SQLite
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

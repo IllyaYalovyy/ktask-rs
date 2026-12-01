@@ -1,5 +1,5 @@
 @@ CONFIG BEFORE CHOICE · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Configuration ─────────────────────────────────────────────────────╮
 │Mouse and keyboard are supported equally.                           │
 │Changing Demo dataset resets this mock workspace only.              │
@@ -20,9 +20,9 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG AFTER CHOICE · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Configuration ─────────────────────────────────────────────────────╮
 │Mouse and keyboard are supported equally.                           │
 │Changing Demo dataset resets this mock workspace only.              │
@@ -43,4 +43,4 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,5 +1,5 @@
 @@ demo CONFIG · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -15,14 +15,14 @@
 │Demo datasets: Large, Guided, Empty, Waits, Approvals.              │
 │Configure edits these session-only settings.                        │
 │Keyboard remains available with mouse disabled.                     │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+[e Configure] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo EXPORT · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -39,13 +39,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Configure] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORT · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -62,13 +62,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Configure] [F8 More actions]
 Exported to /demo/my-settings.json · in memory, NOT disk
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -85,13 +85,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Configure] [F8 More actions]
 Exported to /demo/my-settings.json · in memory, NOT disk
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORTED · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -107,14 +107,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Demo datasets: Large, Guided, Empty, Waits, Approvals.              │
 │Configure edits these session-only settings.                        │
 │Keyboard remains available with mouse disabled.                     │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH my-settings.json · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -131,13 +131,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW BACK · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -154,13 +154,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo RESTORED · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -176,14 +176,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Demo datasets: Large, Guided, Empty, Waits, Approvals.              │
 │Configure edits these session-only settings.                        │
 │Keyboard remains available with mouse disabled.                     │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH settings-newer.json · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -200,13 +200,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo NEWER · 70x22 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -223,13 +223,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings]
-[o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo CONFIG · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -259,14 +259,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo EXPORT · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -296,14 +296,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORT · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -333,14 +333,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Exported to /demo/my-settings.json · in memory, NOT disk
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -370,14 +370,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Exported to /demo/my-settings.json · in memory, NOT disk
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORTED · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -407,14 +407,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH my-settings.json · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -444,14 +444,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW BACK · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -481,14 +481,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo RESTORED · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -518,14 +518,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH settings-newer.json · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -555,14 +555,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo NEWER · 120x36 · keyboard+mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -592,9 +592,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [? Help] [q Quit]
-
-
+[e Configure] [F8 More actions]
 Settings imported · simulated session only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

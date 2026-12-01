@@ -1,5 +1,5 @@
 @@ BREAKDOWN PREFERENCE initial=ReviewRequired PROPOSAL · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Breakdown proposal · replace task ─────────────────────────────────╮
 │2 subtask(s) before original:                                       │
@@ -18,11 +18,11 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE updated=Automatic APPLIED · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 2 · History 1
  Queue · Next #3: Verify the result
@@ -37,15 +37,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││part                      │
 │                                        ││                          │
 │                                        ││Check: First part works   │
+│                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
+│                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#2 [u Readiness] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE initial=Automatic PROPOSAL · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Breakdown proposal · replace task ─────────────────────────────────╮
 │2 subtask(s) before original:                                       │
@@ -64,11 +64,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE updated=ReviewRequired APPLIED · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Needs approval   |   Queue 2 · History 1
  Queue · Next #3: Verify the result
@@ -83,10 +83,10 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││                          │
 │                                        ││Check: First part works   │
 │                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
+│                                        ││                          │
+│                                        ││Models:                   │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [v Approve]
-[n Reject] [c Models] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
-[q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#2 [v Approve] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -12,7 +12,7 @@ fn key(t: &mut Terminal, keys: &str, text: &str) -> Result<String> {
     t.screen(text, |s| s.contains(text))
 }
 fn click(t: &mut Terminal, label: &str, text: &str) -> Result<String> {
-    t.click(label)?;
+    t.click_action(label)?;
     t.screen(text, |s| s.contains(text))
 }
 /// Waits for `dialog` to close onto `text`, which the screen behind it may already show.
@@ -361,19 +361,19 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     key(&mut t, "1r", "Current #1 · Running")?;
     t.screen("log approaches capacity", |s| s.contains("step 2/6"))?;
     let full = t.screen("full following log", |s| {
-        s.contains("step 4/6")
-            && s.contains("Review: checking the result")
+        s.contains("step 5/6")
+            && s.contains("Validation: checking the goal")
             && s.contains("Log · following")
     })?;
     let start = location(&full, "Executor:")?;
-    let review = location(&full, "Review: checking the result")?;
+    let last = location(&full, "Validation: checking the goal")?;
     let log_title = location(&full, "Log · following")?;
     assert_eq!(
         full.lines()
-            .nth(review.1 + 1)
+            .nth(last.1 + 1)
             .and_then(|line| line.chars().nth(log_title.0 - 2)),
         Some('╰'),
-        "log has an empty row below review output:\n{full}"
+        "log has an empty row below validation output:\n{full}"
     );
     crate::support::record("FULL LOG BEFORE MOUSE DOWN", true, &full);
     t.send(&format!("\x1b[<0;{};{}M", start.0 + 1, start.1 + 1))?;
@@ -385,11 +385,8 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
         step(s).is_some_and(|n| n > frozen_step) && s.contains("Log · scrolled")
     })?;
     assert_eq!(location(&updated, "Executor:")?, start);
-    assert_eq!(location(&updated, "Review: checking the result")?, review);
-    assert!(
-        !updated.contains("Validation: checking the goal"),
-        "{updated}"
-    );
+    assert_eq!(location(&updated, "Validation: checking the goal")?, last);
+    assert!(!updated.contains("Checks: finishing"), "{updated}");
     crate::support::record("FULL LOG UPDATED BEFORE DRAG", true, &updated);
     let release = format!(
         "\x1b[<32;{};{}M\x1b[<0;{};{}m",
@@ -434,22 +431,27 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
         true,
         &click(&mut t, "4 Config", "Mouse: Enabled")?,
     );
-    crate::support::record("ABOUT", true, &click(&mut t, "5 About", "ktask RS ·")?);
+    crate::support::record(
+        "ABOUT",
+        true,
+        &click(&mut t, "5 About", "A visual workspace")?,
+    );
     click(&mut t, "Esc Back", "Mouse: Enabled")?;
-    key(&mut t, "\t", "ktask RS ·")?;
+    key(&mut t, "\t", "A visual workspace")?;
     key(&mut t, "\x1b[Z", "Mouse: Enabled")?;
     for (tab, marker) in [
+        ("0 Projects", "Projects · 0 registered"),
         ("1 Current", "Log · following"),
         ("2 Queue", "Queue · 120 shown"),
         ("3 History", "History · 120 shown"),
         ("4 Config", "Mouse: Enabled"),
-        ("5 About", "ktask RS ·"),
+        ("5 About", "A visual workspace"),
     ] {
         click(&mut t, tab, marker)?;
         t.resize(70, 22)?;
         let screen = t.screen("minimum view with controls", |s| {
             // Wait for the application redraw, not the parser's cropped old frame.
-            s.contains(marker) && s.lines().count() <= 22 && s.contains("q Quit")
+            s.contains(marker) && s.lines().count() <= 22 && s.contains("[F8 More actions]")
         })?;
         crate::support::record(&format!("MINIMUM {tab}"), true, &screen);
         t.resize(120, 30)?;
@@ -457,13 +459,16 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
     }
     let help = click(&mut t, "? Help", "Keyboard help")?;
     crate::support::record("HELP", true, &help);
-    click(&mut t, "Down", "All tasks, models")?;
+    t.click("Down")?;
+    t.screen("Help scrolls down", |s| {
+        s.contains("Keyboard help") && !s.contains("1 Current  2 Queue")
+    })?;
     click(&mut t, "Up", "1 Current  2 Queue")?;
     t.click("Close")?;
     t.screen("help closed", |s| {
-        s.contains("ktask RS ·") && !s.contains("Keyboard help")
+        s.contains("A visual workspace") && !s.contains("Keyboard help")
     })?;
-    t.click("q Quit")?;
+    t.click_action("q Quit")?;
     t.finish()
 }
 
@@ -476,7 +481,7 @@ fn queue_search_filter_navigation_history_and_selection_are_independent() -> Res
     key(&mut t, "\x1b[B", "› #3 ")?;
     key(&mut t, "\x1b[A", "› #2 ")?;
     key(&mut t, "k", "› #1 ")?;
-    key(&mut t, "\x1b[6~", "› #18 ")?;
+    key(&mut t, "\x1b[6~", "› #20 ")?;
     key(&mut t, "\x1b[5~", "› #1 ")?;
     let queue = key(&mut t, "G", "› #120 ")?;
     current(&mut t, "1", "Current #1 · Failed")?;
@@ -1126,32 +1131,97 @@ fn all_dialog_types_fit_at_minimum_and_mouse_search_cancel() -> Result {
     quit(&mut t)
 }
 
-/// Every enabled control must be on screen, so a mouse user can reach it at any size.
-const PENDING_QUEUE_CONTROLS: [&str; 7] = [
-    "Copy",
-    "B Stop after",
-    "S Stats",
-    "Esc Clear",
-    "/ Search",
-    "? Help",
-    "q Quit",
-];
-
 #[test]
 fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_clicks() -> Result {
-    for (cols, rows) in [(100, 30), (70, 22)] {
-        let mut t = Terminal::open(cols, rows)?;
-        ready(&t)?;
-        key(&mut t, "2", "Queue · 120 shown")?;
-        let screen = key(&mut t, "j", "› #2 ")?;
-        crate::support::record("PENDING QUEUE", false, &screen);
-        assert!(screen.contains("Pending"), "{screen}");
-        assert!(screen.lines().count() <= usize::from(rows), "{screen}");
-        for label in PENDING_QUEUE_CONTROLS {
-            assert!(screen.contains(&format!("[{label}]")), "{label}\n{screen}");
+    for (cols, rows) in [(70, 22), (100, 30), (120, 30)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open(cols, rows)?;
+            ready(&t)?;
+            key(&mut t, "4e", "Step delay (ms)")?;
+            key(&mut t, "\t\x015000\x13", "Configuration applied")?;
+            if mouse {
+                click(&mut t, "2 Queue", "Queue · 120 shown")?;
+                t.click("#2   Pending")?;
+            } else {
+                key(&mut t, "2", "Queue · 120 shown")?;
+                t.send("j")?;
+            }
+            let queue = t.screen("second task selected", |s| s.contains("› #2 "))?;
+            crate::support::record("PENDING QUEUE", mouse, &queue);
+            let bar = queue.lines().nth(usize::from(rows - 3)).unwrap();
+            assert_eq!(bar.trim(), "#1 [r Retry] [F8 More actions]");
+            assert!(!queue.contains("[e Edit]"));
+            assert!(queue.lines().next().unwrap().starts_with(" demo workspace"));
+            assert!(
+                queue
+                    .lines()
+                    .last()
+                    .unwrap()
+                    .contains(env!("CARGO_PKG_VERSION"))
+            );
+            assert!(t.bold_at(1, 0));
+
+            if mouse {
+                t.click("F8 More actions")?;
+            } else {
+                t.send("\x1b[19~")?;
+            }
+            let menu = t.screen("More actions scopes the selected task", |s| {
+                s.contains("╭ More actions ") && s.contains("#2 [e Edit]")
+            })?;
+            crate::support::record("QUEUE MORE ACTIONS", mouse, &menu);
+            assert!(!menu.contains("#1 [e Edit]"));
+            if mouse {
+                t.click("e Edit")?;
+            } else {
+                let (start, _) = menu
+                    .lines()
+                    .enumerate()
+                    .find(|(_, line)| line.contains("› #"))
+                    .unwrap();
+                let (_, edit) = location(&menu, "#2 [e Edit]")?;
+                t.send(&format!("{}\r", "\x1b[B".repeat(edit - start)))?;
+            }
+            let editing = t.screen("editing the selected task", |s| {
+                s.contains("Edit task") && s.contains("Approve the queue interaction")
+            })?;
+            crate::support::record("EDITING SELECTED TASK", mouse, &editing);
+            t.send("\x1b")?;
+            closed(&t, "Edit task", "› #2 ")?;
+
+            if mouse {
+                t.click("r Retry")?;
+            } else {
+                t.send("r")?;
+            }
+            let running = t.screen("retry starts current task", |s| {
+                s.contains("Current #1 · Running") && s.contains("#1 [p Pause]")
+            })?;
+            crate::support::record("RETRY RUNS CURRENT TASK", mouse, &running);
+            assert!(!running.contains("[r Run]") && !running.contains("[r Retry]"));
+            if mouse {
+                t.click("F8 More actions")?;
+            } else {
+                t.send("\x1b[19~")?;
+            }
+            let running_menu = t.screen("running queue menu", |s| s.contains("╭ More actions "))?;
+            crate::support::record("RUNNING QUEUE MENU", mouse, &running_menu);
+            assert!(!running_menu.contains("[r Run]") && !running_menu.contains("[r Retry]"));
+            t.send("\x1b")?;
+            closed(&t, "╭ More actions ", "#1 [p Pause]")?;
+            if mouse {
+                t.click("p Pause")?;
+            } else {
+                t.send("p")?;
+            }
+            t.screen("retry paused", |s| s.contains("Current #1 · Paused"))?;
+            if mouse {
+                t.click_action("q Quit")?;
+                t.finish()?;
+            } else {
+                quit(&mut t)?;
+            }
         }
-        t.click("q Quit")?;
-        t.finish()?;
     }
     Ok(())
 }

@@ -1,5 +1,5 @@
 @@ dependency live wait · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs dependency   |   Queue 1 · History 0
  Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixtur…
@@ -12,23 +12,23 @@
 │Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────╮
 │Tokens none reported yet                    ││Outcome: Waiting                                    │
 │? new tokens                                ││                                                    │
-╰────────────────────────────────────────────╯│Execution · interrupted · codex/execution verdict:  │
-╭ Activity · #1 · l: all ────────────────────╮│executable missing-runtime-tool 1.2.3: fixture      │
-│• Supervisor yielded this attempt for resume││tool: command not found                             │
+│Budget 0 of 3 used                          ││Execution · interrupted · codex/execution verdict:  │
+│Run blocked (1) · u Readiness               ││executable missing-runtime-tool 1.2.3: fixture      │
+│Execution   ! interrupted                   ││tool: command not found                             │
+│Remediation ! waiting                       ││                                                    │
+╰────────────────────────────────────────────╯│Remediation · waiting · codex/remediation verdict:  │
+╭ Activity · #1 · l: all ────────────────────╮│The fixture acceptance procedure requires the named │
+│• Supervisor yielded this attempt for resume││runtime and version.                                │
 │• executable missing-runtime-tool 1.2.3:    ││                                                    │
-│  fixture tool: command not found           ││Remediation · waiting · codex/remediation verdict:  │
-│• executable missing-runtime-tool:          ││The fixture acceptance procedure requires the named │
-│  Requested version 1.2.3. The fixture…     ││runtime and version.                                │
-│• executable missing-runtime-tool required  ││                                                    │
-│  for execution: fixture tool: command not… ││Supervisor outcome: executable missing-runtime-tool │
+│  fixture tool: command not found           ││Supervisor outcome: executable missing-runtime-tool │
+│• executable missing-runtime-tool:          ││1.2.3: fixture tool: command not found              │
+│  Requested version 1.2.3. The fixture…     ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details] [o Log]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Recheck] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency live paused · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixtur…
@@ -39,25 +39,25 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────╯
 │Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────╮
-│Tokens none reported yet                    ││and validation                                      │
-│? new tokens                                ││execution: codex/execution · new session            │
-╰────────────────────────────────────────────╯│Verifying worker dependency: codex/remediation ·    │
-╭ Activity · #1 · l: all ────────────────────╮│read-only                                           │
-│• All prerequisites verified; Run resumes   ││Remediation decision:                               │
-│  the task                                  ││{"required":true,"reason":"The fixture acceptance   │
-│• Supervisor yielded this attempt for resume││procedure requires the named runtime and version."} │
-│• executable missing-runtime-tool 1.2.3:    ││Dependency confirmed: executable                    │
-│  fixture tool: command not found           ││missing-runtime-tool: Requested version 1.2.3. The  │
-│• executable missing-runtime-tool:          ││fixture acceptance procedure requires the named     │
-│  Requested version 1.2.3. The fixture…     ││runtime and version.                                │
+│Tokens none reported yet                    ││Execution started; results require checks, review   │
+│? new tokens                                ││and validation                                      │
+│Budget 0 of 3 used                          ││execution: codex/execution · new session            │
+│Can run · u Readiness                       ││Verifying worker dependency: codex/remediation ·    │
+│Execution   ! interrupted                   ││read-only                                           │
+│Remediation ✓ succeeded                     ││Remediation decision:                               │
+╰────────────────────────────────────────────╯│{"required":true,"reason":"The fixture acceptance   │
+╭ Activity · #1 · l: all ────────────────────╮│procedure requires the named runtime and version."} │
+│• All prerequisites verified; Run resumes   ││Dependency confirmed: executable                    │
+│  the task                                  ││missing-runtime-tool: Requested version 1.2.3. The  │
+│• Supervisor yielded this attempt for resume││fixture acceptance procedure requires the named     │
+│• executable missing-runtime-tool 1.2.3:    ││runtime and version.                                │
+│  fixture tool: command not found           ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Dependencies verified · r Resume continues the task
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency admission wait · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs dependency   |   Queue 1 · History 0
  Session: Queue · waiting · Waiting for dependency on task #1; use dependency recheck after setup
@@ -70,23 +70,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────╮
 │Tokens none reported yet                    ││Outcome: Waiting                                    │
 │? new tokens                                ││                                                    │
-╰────────────────────────────────────────────╯│Execution · interrupted · codex/execution verdict:  │
-╭ Activity · #1 · l: all ────────────────────╮│executable missing-runtime-tool 1.2.3: fixture      │
-│• Prerequisite probe did not pass:          ││tool: command not found                             │
+│Budget 0 of 3 used                          ││Execution · interrupted · codex/execution verdict:  │
+│Run blocked (1) · u Readiness               ││executable missing-runtime-tool 1.2.3: fixture      │
+│Execution   ! interrupted                   ││tool: command not found                             │
+│Remediation ! waiting                       ││                                                    │
+╰────────────────────────────────────────────╯│Remediation · waiting · codex/remediation verdict:  │
+╭ Activity · #1 · l: all ────────────────────╮│The fixture acceptance procedure requires the named │
+│• Prerequisite probe did not pass:          ││runtime and version.                                │
 │  executable missing-runtime-tool: MISSING:…││                                                    │
-│• All prerequisites verified; Run resumes   ││Remediation · waiting · codex/remediation verdict:  │
-│  the task                                  ││The fixture acceptance procedure requires the named │
-│• Supervisor yielded this attempt for resume││runtime and version.                                │
-│• executable missing-runtime-tool 1.2.3:    ││                                                    │
-│  fixture tool: command not found           ││Supervisor outcome: Prerequisite probe did not      │
+│• All prerequisites verified; Run resumes   ││Supervisor outcome: Prerequisite probe did not      │
+│  the task                                  ││pass: executable missing-runtime-tool: MISSING:     │
+│• Supervisor yielded this attempt for resume││missing-runtime-tool is not executable on PATH. Fix │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [p Pause] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Recheck] [F8 More actions]
 Dependency not verified · u Readiness shows the observed result
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency live complete · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -108,9 +108,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

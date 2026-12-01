@@ -1,5 +1,5 @@
 @@ OWNER GATE human=false · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Needs approval   |   Queue 2 · History 1
  Session: Queue · waiting · Next #3 · Stopped: task #2 needs approval
@@ -16,13 +16,13 @@
 │• #2 created: Owner gate    ││                                      │
 │                            ││                                      │
 │                            ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [v Approve] [n Reject] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GATE CLEARED human=false · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
  Session: Queue · complete · no queued work
@@ -39,13 +39,13 @@ Supervisor started · close TUI safely · Pause stops execution
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
-
+[a Add] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER GATE human=true · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 2 · History 1
  Session: Queue · waiting · Next #3 · Human task #2 needs Mark done
@@ -62,13 +62,13 @@ Runs happen in a background supervisor; quitting this screen does not…
 │• #2 created: Owner gate    ││                                      │
 │                            ││                                      │
 │                            ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARK DONE DIALOG · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 2 · History 1
  Session: Queue · waiting · Next #3 · Human task #2 needs Mark done
@@ -85,13 +85,13 @@ Supervisor started · close TUI safely · Pause stops execution
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GATE CLEARED human=true · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
  Session: Queue · complete · no queued work
@@ -108,8 +108,8 @@ Supervisor started · close TUI safely · Pause stops execution
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
-
+[a Add] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

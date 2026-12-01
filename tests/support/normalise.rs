@@ -293,6 +293,8 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         rule(r"(?P<v>\b1[6-9]\d{11}\b)", "<epoch>"),
         // durations, named by what comes before them
         rule(&format!(r"{RUNTIME} +(?P<v>{DURATION})\b"), "<t>"),
+        // A dialog border can leave only the end of "Active" before the duration.
+        rule(&format!(r"│(?:ve|e) (?P<v>{DURATION}) · waited\b"), "<t>"),
         // the header's time on the current task
         rule(&format!(r"· (?P<v>{DURATION}) +\|"), "<t>"),
         // a duration that wrapped onto its own pane line

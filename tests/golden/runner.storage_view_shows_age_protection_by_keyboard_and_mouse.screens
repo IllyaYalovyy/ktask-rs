@@ -1,31 +1,31 @@
 @@ STORAGE AGE PROTECTION · 130x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Session: Run one · complete · Checks, independent review and validation passed after 0 repair rounds
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                │
-│Storage: SQLite output an╭ Storage retention ─────────────────────────────────────────────────────────╮ce limits.               │
-│Preferences: saved per pr│Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
-│                         │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
-│Mouse: Enabled           │Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │                         │
-│Planner approval: Automat│reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │                         │
-│Delivery: local via origi│RESERVE                                                                     │                         │
-│Dependencies: manual exte│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │ is missing. CLI require │
-│declares prerequisites be│8                                                                           │                         │
-│                         │Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │                         │
-│Defaults apply to new tas│bytes referenced by reused checks · 0 bytes of open work                    │                         │
-│u User defaults: what new│Other links retain 0 allocated bytes after eligible paths are removed.      │                         │
-│f Profiles: named role mo│                                                                            │                         │
-│w Work categories: templa│Retain completed attempts (days)                                            │cuments or art; override │
-│per project.             │30▏                                                                         │                         │
-│L Review lenses: opt-in s│Action                                                                      │ect's default selection. │
-│Checks: list, add, edit, │< Save policy >   click / Space to change                                   │                         │
-│Keyboard remains availabl│Maximum allocated bytes                                                     │                         │
-│i Report limits: time and│1961984                                                                     │ts.                      │
-│E Export settings and o I│Maximum files and directories                                               │                         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                 │
+│Preferences: saved per pr╭ Storage retention ─────────────────────────────────────────────────────────╮                         │
+│                         │Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
+│Mouse: Enabled           │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
+│Planner approval: Automat│Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │                         │
+│Delivery: local via origi│reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │                         │
+│Dependencies: manual exte│RESERVE                                                                     │ is missing. CLI require │
+│declares prerequisites be│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
+│                         │8                                                                           │                         │
+│Defaults apply to new tas│Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │                         │
+│u User defaults: what new│bytes referenced by reused checks · 0 bytes of open work                    │                         │
+│f Profiles: named role mo│Other links retain 0 allocated bytes after eligible paths are removed.      │                         │
+│w Work categories: templa│                                                                            │cuments or art; override │
+│per project.             │Retain completed attempts (days)                                            │                         │
+│L Review lenses: opt-in s│30▏                                                                         │ect's default selection. │
+│Checks: list, add, edit, │Action                                                                      │                         │
+│Keyboard remains availabl│< Save policy >   click / Space to change                                   │                         │
+│i Report limits: time and│Maximum allocated bytes                                                     │ts.                      │
+│E Export settings and o I│1961984                                                                     │                         │
+│                         │Maximum files and directories                                               │                         │
 │                         │100000                                                                      │                         │
 │                         │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                         │
 │                         │                                                                            │                         │
@@ -35,45 +35,45 @@
 │                                                                                                                                │
 │                                                                                                                                │
 │                                                                                                                                │
+│                                                                                                                                │
+│                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage]
-[R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STORAGE AGE PROTECTION · 100x35 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Session: Run one · complete · Checks, independent review and validation passed after 0 repair roun…
  Config
            ╭ Storage retention ─────────────────────────────────────────────────────────╮
 ╭ Config ──│Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │──────────╮
-│Project: p│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │          │
-│Storage: S│Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │hes · R:  │
-│resource l│reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │          │
-│Preference│RESERVE                                                                     │          │
-│          │SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
-│Mouse: Ena│8                                                                           │          │
-│Planner ap│Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │          │
-│Delivery: │bytes referenced by reused checks · 0 bytes of open work                    │          │
-│Dependenci│Other links retain 0 allocated bytes after eligible paths are removed.      │ a        │
-│prerequisi│                                                                            │          │
-│          │Retain completed attempts (days)                                            │          │
-│Defaults a│30▏                                                                         │          │
-│u User def│Action                                                                      │          │
-│f Profiles│< Save policy >   click / Space to change                                   │          │
-│w Work cat│Maximum allocated bytes                                                     │ediate    │
-│code, docu│1961984                                                                     │          │
-│L Review l│Maximum files and directories                                               │n) and the│
-│project's │100000                                                                      │          │
-│Checks: li│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│Keyboard r│                                                                            │          │
-│i Report l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ole in m  │
-│Defaults. │                                                                            │          │
-╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+│Storage: t│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │s · R:    │
+│resource l│Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │          │
+│Preference│reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │          │
+│          │RESERVE                                                                     │          │
+│Mouse: Ena│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
+│Planner ap│8                                                                           │          │
+│Delivery: │Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │          │
+│Dependenci│bytes referenced by reused checks · 0 bytes of open work                    │ a        │
+│prerequisi│Other links retain 0 allocated bytes after eligible paths are removed.      │          │
+│          │                                                                            │          │
+│Defaults a│Retain completed attempts (days)                                            │          │
+│u User def│30▏                                                                         │          │
+│f Profiles│Action                                                                      │          │
+│w Work cat│< Save policy >   click / Space to change                                   │ediate    │
+│code, docu│Maximum allocated bytes                                                     │          │
+│L Review l│1961984                                                                     │n) and the│
+│project's │Maximum files and directories                                               │          │
+│Checks: li│100000                                                                      │          │
+│Keyboard r│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│i Report l│                                                                            │ole in m  │
+│Defaults. │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│E Export s│                                                                            │.         │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

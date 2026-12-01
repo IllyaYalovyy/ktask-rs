@@ -1,5 +1,5 @@
 @@ retargeted repair running · 130x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
  Session: Queue · running · Workflow · Fix · repair round 1/10 · Run requested
@@ -29,14 +29,14 @@
 │• Workflow · Validate · repair round 0/10   ││                                                                                  │
 │• Workflow · Review · repair round 0/10     ││                                                                                  │
 │• Workflow · Check · repair round 0/10      ││                                                                                  │
+│• Supervisor started                        ││                                                                                  │
+│• Current task attempt recorded             ││                                                                                  │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted repair paused · 130x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -66,14 +66,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Fix · repair round 1/10        ││                                                                                  │
 │  Why: Remote rebase conflict. Preserve…    ││                                                                                  │
 │• Workflow · Complete · repair round 0/10   ││                                                                                  │
+│• Workflow · Validate · repair round 0/10   ││                                                                                  │
+│• Workflow · Review · repair round 0/10     ││                                                                                  │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted repair resumed · 130x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -103,9 +103,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                │
 │                                                                                                                                │
 │                                                                                                                                │
+│                                                                                                                                │
+│                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

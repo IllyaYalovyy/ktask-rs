@@ -142,7 +142,7 @@ fn real_git_delivery_form_supports_keyboard_and_mouse() -> Result {
         offline_setup(root)?;
         let mut t = Terminal::open_real(BIN, root, 80, 24)?;
         screen(&t, mouse, "No current task")?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: SQLite")?;
+        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
         activate(&mut t, mouse, "g", "g Git delivery")?;
         let opened = t.screen("Git delivery form", |s| s.contains("╭ Git delivery"))?;
         crate::support::record("GIT DELIVERY FORM", mouse, &opened);
@@ -199,7 +199,7 @@ fn field<'a>(s: &'a str, label: &str) -> &'a str {
 }
 fn activate(t: &mut Terminal, mouse: bool, key: &str, label: &str) -> Result {
     if mouse {
-        t.click(label)?;
+        t.click_action(label)?;
     } else {
         t.send(key)?;
     }
@@ -219,7 +219,7 @@ fn apply(t: &mut Terminal, mouse: bool) -> Result {
     Ok(())
 }
 fn cancel(t: &mut Terminal, mouse: bool) -> Result {
-    open(t, mouse, "\x1b", "Cancel", "Storage: SQLite")
+    open(t, mouse, "\x1b", "Cancel", "Storage: task output")
 }
 fn quit(t: &mut Terminal) -> Result {
     t.send("\x03")?;
@@ -290,7 +290,7 @@ fn real_configuration_forms_mouse_keyboard_restart_and_validation() -> Result {
         offline_setup(root)?;
         let mut t = Terminal::open_real(BIN, root, 70, 22)?;
         screen(&t, mouse, "No current task")?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: SQLite")?;
+        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
         model_defaults_accept_any_name_and_reject_bad_structure(&mut t, root, mouse)?;
         open(&mut t, mouse, "m", "m Defaults", "Project model defaults")?;
         for (i, role) in MODEL_ROLES.iter().enumerate() {
@@ -591,7 +591,20 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
             "build:\n\tcc x.c\ncheck:\n\t./t\n",
         )?;
         let mut t = Terminal::open_project(BIN, root, &project, 110, 44)?;
-        screen(&t, mouse, "Set up this project first")?;
+        let startup = screen(&t, mouse, "Set up this project first")?;
+        assert_eq!(
+            startup.lines().nth(41).map(str::trim_end),
+            Some("[u Readiness] [F8 More actions]"),
+            "{startup}"
+        );
+        activate(&mut t, mouse, "2", "2 Queue")?;
+        let setup_queue = screen(&t, mouse, "Queue · 0 shown")?;
+        assert_eq!(
+            setup_queue.lines().nth(41).map(str::trim_end),
+            Some("[u Readiness] [F8 More actions]"),
+            "{setup_queue}"
+        );
+        open(&mut t, mouse, "1", "1 Current", "Set up this project first")?;
         open(&mut t, mouse, "u", "u Readiness", "BLOCK · Project check")?;
         // The first check starts from the command the project's Makefile defines.
         open(&mut t, mouse, "c", "c Checks", "No checks configured")?;
@@ -629,7 +642,7 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
         // Agent network and the check before each task are project preferences.
         t.send("\x1b")?;
         t.screen("readiness closed", |s| !s.contains("Execution readiness"))?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: SQLite")?;
+        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
         open(&mut t, mouse, "e", "e Preferences", "Project preferences")?;
         assert!(at(&project)?.check_before_task()?, "on by default");
         if mouse {
@@ -859,7 +872,7 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
         let config = root.join("config/ktask-dev");
         let mut t = Terminal::open_real(BIN, root, 100, 70)?;
         screen(&t, mouse, "No current task")?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: SQLite")?;
+        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
         activate(&mut t, mouse, "u", "u User defaults")?;
         let opened = screen(&t, mouse, "User defaults for new projects")?;
         assert!(opened.contains("Never inherited: the check command"));
@@ -1271,7 +1284,7 @@ fn real_stale_user_defaults_form_keeps_a_newer_model_with_keyboard_and_mouse() -
         other.save_new_project_setup(&start, &start, &models)?;
         let mut t = Terminal::open_real(BIN, root, 100, 70)?;
         screen(&t, mouse, "No current task")?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: SQLite")?;
+        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
         open(
             &mut t,
             mouse,

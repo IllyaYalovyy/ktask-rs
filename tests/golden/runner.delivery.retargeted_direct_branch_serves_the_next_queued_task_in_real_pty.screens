@@ -1,5 +1,5 @@
 @@ retargeted queue before run · 130x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Run one · stopped · Next #2 · Stopped: Change delivery settings
@@ -29,14 +29,14 @@
 │• Workflow · Complete · repair round 0/10   ││                                                                                  │
 │• Workflow · Validate · repair round 0/10   ││                                                                                  │
 │• Workflow · Review · repair round 0/10     ││                                                                                  │
+│• Workflow · Check · repair round 0/10      ││                                                                                  │
+│• Workflow · Implement · repair round 0/10  ││                                                                                  │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted queue after run · 130x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Session: Queue · complete · no queued work
@@ -66,14 +66,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                │
 │                                                                                                                                │
 │                                                                                                                                │
+│                                                                                                                                │
+│                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted queue history · 130x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Session: Queue · complete · no queued work
@@ -103,9 +103,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                   ││                                           │
 │                                                                                   ││                                           │
 │                                                                                   ││                                           │
+│                                                                                   ││                                           │
+│                                                                                   ││                                           │
 ╰───────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help]
-[q Quit]
-
+#2 [C Copy to queue] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

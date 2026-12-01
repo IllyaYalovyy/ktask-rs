@@ -958,7 +958,11 @@ fn an_import_applies_only_what_its_preview_showed() -> Result {
 const SIZES: [(u16, u16); 2] = [(70, 22), (120, 36)];
 
 fn press(t: &mut Terminal, mouse: bool, key: &str, button: &str) -> Result {
-    if mouse { t.click(button) } else { t.send(key) }
+    if mouse {
+        t.click_action(button)
+    } else {
+        t.send(key)
+    }
 }
 
 fn shown(t: &Terminal, (case, mouse): (&str, bool), label: &str, text: &str) -> Result<String> {
@@ -996,8 +1000,7 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
             let mut t = Terminal::open_project(BIN, scratch, &computer.clone, columns, rows)?;
             t.screen("startup", |s| s.contains("No current task"))?;
             press(&mut t, mouse, "4", "4 Config")?;
-            let config = shown(&t, case, "CONFIG", "[E Export settings]")?;
-            assert!(config.contains("[o Import settings]"), "{config}");
+            shown(&t, case, "CONFIG", "╭ Config ")?;
 
             // The default destination is beside the project folder, not inside it.
             let file = computer.clone.with_file_name("app-ktask-settings.json");
@@ -1104,7 +1107,7 @@ fn demo_settings_move_through_memory_files_without_a_database() -> Result {
             let mut t = Terminal::open_at(BIN, sandbox.path(), columns, rows)?;
             t.screen("demo", |s| s.contains("MOCK DATA"))?;
             press(&mut t, mouse, "4", "4 Config")?;
-            shown(&t, case, "CONFIG", "[E Export settings]")?;
+            shown(&t, case, "CONFIG", "╭ Config ")?;
 
             press(&mut t, mouse, "E", "E Export settings")?;
             shown(&t, case, "EXPORT", "in-memory demo files")?;

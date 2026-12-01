@@ -48,7 +48,7 @@ fn key(t: &mut Terminal, keys: &str, text: &str) -> Result<String> {
     t.screen(text, |s| s.contains(text))
 }
 fn click(t: &mut Terminal, label: &str, text: &str) -> Result<String> {
-    t.click(label)?;
+    t.click_action(label)?;
     t.screen(text, |s| s.contains(text))
 }
 /// Waits for the Current view itself: the status header shows on every view.
@@ -335,7 +335,7 @@ fn timed_wait_keeps_attempt_session_and_active_time() -> Result {
     );
     t.send("\x1b")?;
     t.screen("statistics closed", |s| !s.contains("Project statistics"))?;
-    t.click("Enter Details")?;
+    t.click_action("Enter Details")?;
     t.screen("same session retained", |s| {
         s.contains("Attempt 1 / 1") && s.contains("session 1")
     })?;
@@ -375,11 +375,11 @@ fn review_all_views_at_minimum_size() -> Result {
         ("2 Queue", "Queue · 120 shown"),
         ("3 History", "History · 120 shown"),
         ("4 Config", "Planner approval:"),
-        ("5 About", "ktask RS ·"),
+        ("5 About", "A visual workspace"),
         ("1 Current", "Log · following"),
     ] {
         let screen = click(&mut t, tab, marker)?;
-        assert!(screen.contains("q Quit"), "{screen}");
+        assert!(screen.contains("[F8 More actions]"), "{screen}");
         crate::support::record(&format!("VIEW {tab}"), true, &screen);
     }
     quit(&mut t)

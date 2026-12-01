@@ -1,5 +1,5 @@
 @@ REPAIR RUNNING · 100x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
  Session: Queue · running · Workflow · Fix · repair round 1/10 · Run requested
@@ -10,27 +10,27 @@
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Step: Repair                                │╰────────────────────────────────────────────────────╯
 │Why: Confirmed the reviewers blocker        │╭ Log · following · attempt 1 · o: report ───────────╮
-│Model codex/execution / none                ││review: codex/review · new session                  │
-│Active <t>                                  ││Review verdict · changes requested: result.txt:1:   │
-│Tokens 180 new · 120 cached · 30 out        ││boundary case is wrong                              │
-│210 new tokens + 1 call(s) unreported       ││Review criterion verdict #1 · needs work: Boundary  │
-│Budget 0 of 3 used                          ││case fails                                          │
-│Execution   ✓ succeeded                     ││validation: codex/validation · new session          │
-╰────────────────────────────────────────────╯│Validation verdict · changes requested: Confirmed   │
-╭ Activity · #1 · l: all ────────────────────╮│the reviewers blocker                               │
-│• Workflow · Fix · repair round 1/10        ││Validation criterion verdict #1 · needs work: The   │
-│  Why: Confirmed the reviewers blocker      ││reviewers finding is real and in scope              │
-│• Workflow · Validate · repair round 0/10   ││Changes requested · worker fixing, round 1/10 ·     │
-│• Workflow · Review · repair round 0/10     ││Confirmed the reviewers blocker                     │
-│• Workflow · Check · repair round 0/10      ││repair: codex/execution · resume session            │
+│Model codex/execution / none                ││pass: Inspected result.txt                          │
+│Active <t>                                  ││Check build: test -f result.txt (timeout 3600000 ms)│
+│Tokens 180 new · 120 cached · 30 out        ││review: codex/review · new session                  │
+│210 new tokens + 1 call(s) unreported       ││Review verdict · changes requested: result.txt:1:   │
+│Budget 0 of 3 used                          ││boundary case is wrong                              │
+│Execution   ✓ succeeded                     ││Review criterion verdict #1 · needs work: Boundary  │
+╰────────────────────────────────────────────╯│case fails                                          │
+╭ Activity · #1 · l: all ────────────────────╮│validation: codex/validation · new session          │
+│• Workflow · Fix · repair round 1/10        ││Validation verdict · changes requested: Confirmed   │
+│  Why: Confirmed the reviewers blocker      ││the reviewers blocker                               │
+│• Workflow · Validate · repair round 0/10   ││Validation criterion verdict #1 · needs work: The   │
+│• Workflow · Review · repair round 0/10     ││reviewers finding is real and in scope              │
+│• Workflow · Check · repair round 0/10      ││Changes requested · worker fixing, round 1/10 ·     │
+│• Workflow · Implement · repair round 0/10  ││Confirmed the reviewers blocker                     │
+│• Supervisor started                        ││repair: codex/execution · resume session            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR PAUSED · 100x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -41,27 +41,27 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────╯
 │Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────╮
-│Tokens 180 new · 120 cached · 30 out        ││review: codex/review · new session                  │
-│210 new tokens + 1 call(s) unreported       ││Review verdict · changes requested: result.txt:1:   │
-│Budget 0 of 3 used                          ││boundary case is wrong                              │
-│Can run · u Readiness                       ││Review criterion verdict #1 · needs work: Boundary  │
-│Execution   ✓ succeeded                     ││case fails                                          │
-│Checks      ✓ succeeded                     ││validation: codex/validation · new session          │
-╰────────────────────────────────────────────╯│Validation verdict · changes requested: Confirmed   │
-╭ Activity · #1 · l: all ────────────────────╮│the reviewers blocker                               │
-│• Supervisor yielded this attempt for resume││Validation criterion verdict #1 · needs work: The   │
-│• Paused; useful work and session retained  ││reviewers finding is real and in scope              │
-│• Pause requested; stopping worker          ││Changes requested · worker fixing, round 1/10 ·     │
-│• Workflow · Fix · repair round 1/10        ││Confirmed the reviewers blocker                     │
-│  Why: Confirmed the reviewers blocker      ││repair: codex/execution · resume session            │
+│Tokens 180 new · 120 cached · 30 out        ││pass: Inspected result.txt                          │
+│210 new tokens + 1 call(s) unreported       ││Check build: test -f result.txt (timeout 3600000 ms)│
+│Budget 0 of 3 used                          ││review: codex/review · new session                  │
+│Can run · u Readiness                       ││Review verdict · changes requested: result.txt:1:   │
+│Execution   ✓ succeeded                     ││boundary case is wrong                              │
+│Checks      ✓ succeeded                     ││Review criterion verdict #1 · needs work: Boundary  │
+╰────────────────────────────────────────────╯│case fails                                          │
+╭ Activity · #1 · l: all ────────────────────╮│validation: codex/validation · new session          │
+│• Supervisor yielded this attempt for resume││Validation verdict · changes requested: Confirmed   │
+│• Paused; useful work and session retained  ││the reviewers blocker                               │
+│• Pause requested; stopping worker          ││Validation criterion verdict #1 · needs work: The   │
+│• Workflow · Fix · repair round 1/10        ││reviewers finding is real and in scope              │
+│  Why: Confirmed the reviewers blocker      ││Changes requested · worker fixing, round 1/10 ·     │
+│• Workflow · Validate · repair round 0/10   ││Confirmed the reviewers blocker                     │
+│• Workflow · Review · repair round 0/10     ││repair: codex/execution · resume session            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR RESUMED · 100x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -85,9 +85,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

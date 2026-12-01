@@ -1,5 +1,5 @@
 @@ STOP · 120x30 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · <t> |   Queue 3 · History 0
  Queue · Next #2: Approve the queue interaction
@@ -23,14 +23,14 @@
 │• Current running · simulation only         ││                                                                        │
 │• Workspace #1: retained for same-task      ││                                                                        │
 │  retry/resume (mock)                       ││                                                                        │
+│• Check failed · later tasks remain pending ││                                                                        │
+│• Current running · simulation only         ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Current paused · later tasks will not start
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUESTION · 120x30 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs input · <t> |   Queue 1 · History 2
  Queue · last task
@@ -54,14 +54,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workspace #3: owned scratch cleaned (mock)││                                                                        │
 │• Workspace #3: useful work checkpointed    ││                                                                        │
 │  (mock); existing attempts retained        ││                                                                        │
+│• #2 done · Marked done by owner            ││                                                                        │
+│• #1 done · Marked done by owner            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#3 [r Answer] [F8 More actions]
 Current task needs your answer
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE COMPLETE · 120x30 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
  Queue · no queued work
@@ -85,9 +85,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 #3 completed · queue complete
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

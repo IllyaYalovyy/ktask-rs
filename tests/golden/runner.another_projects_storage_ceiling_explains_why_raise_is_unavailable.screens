@@ -1,5 +1,5 @@
 @@ SHARED STORAGE CEILING · 120x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks   Projects: 1 need you · 0 running
+ project   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
@@ -35,14 +35,14 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SHARED STORAGE CEILING · 105x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks   Projects: 1 need you · 0 running
+ project   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
@@ -68,9 +68,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run] [p Pause] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

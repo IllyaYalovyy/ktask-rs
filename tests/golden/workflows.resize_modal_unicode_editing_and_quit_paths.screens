@@ -1,5 +1,5 @@
 @@ MINIMUM INSERT FORM · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
 │Title, goal, and acceptance check are required.                     │
@@ -20,12 +20,12 @@
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] │
 │[Later]                                                             │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TINY RESIZE · 40x10 · keyboard
 Please resize to at least 70 x 22.
 q or Ctrl-C: quit
 @@ RESTORED FORM · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
 │Title, goal, and acceptance check are required.                     │
@@ -46,4 +46,4 @@ q or Ctrl-C: quit
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] │
 │[Later]                                                             │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

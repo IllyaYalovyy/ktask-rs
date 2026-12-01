@@ -1,5 +1,5 @@
 @@ form · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Agent fixes · project ─────────────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
@@ -19,10 +19,10 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIX FORM · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Agent fixes · project ─────────────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
@@ -42,10 +42,10 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRMATION · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Start agent fix · project? ────────────────────────────────────────╮
 │Project: project                                                    │
@@ -64,11 +64,11 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO write product code · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Start agent fix · project? ────────────────────────────────────────╮
 │Project: project                                                    │
@@ -87,11 +87,11 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ confirm · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Start agent fix · project? ────────────────────────────────────────╮
 │Project: project                                                    │
@@ -110,11 +110,11 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE FIX · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Running · project ──────────────────────────────────╮
 │Not known yet.                                                      │
 │                                                                    │
@@ -135,9 +135,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]       │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ live · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Running · project ──────────────────────────────────╮
 │Not known yet.                                                      │
 │                                                                    │
@@ -158,9 +158,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]       │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED FIX · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │Agent fix #2 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -181,9 +181,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ done · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │Agent fix #2 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -204,9 +204,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO STEPS · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │Agent fix #2 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -227,9 +227,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CHANGED · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │- check build: before failed · after passed (after: exit 0)         │
 │                                                                    │
@@ -250,9 +250,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO WHAT REMAINS · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
@@ -273,9 +273,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remains · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
@@ -296,9 +296,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT FORM · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Agent reports · project ───────────────────────────────────────────╮
 │A read-only agent investigates this project on this host and        │
@@ -317,11 +317,11 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT WITH FIX BUTTON · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent report #1 · Finished · project ──────────────────────────────╮
 │Agent report #1 · Finished                                          │
 │                                                                    │
@@ -342,9 +342,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]      │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT PRESELECTED · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fixes · project ─────────────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -364,10 +364,10 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
 Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT CONFIRMATION · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Start agent fix · project? ────────────────────────────────────────╮
 │Project: project                                                    │
@@ -386,11 +386,11 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Run] [F8 More actions]
 Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND FIX · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #3 · Running · project ──────────────────────────────────╮
 │marks this step as the owner's                                      │
 │                                                                    │
@@ -411,9 +411,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]       │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #3 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED FIX · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #3 · Stopped · project ──────────────────────────────────╮
 │Agent fix #3 · Stopped                                              │
 │NOT DONE: Stopped by owner                                          │
@@ -434,9 +434,9 @@ Agent fix #3 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #3: stop requested
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER FIX · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │Agent fix #2 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -457,9 +457,9 @@ Agent fix #3: stop requested
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #3: stop requested
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FIX · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #3 · Stopped · project ──────────────────────────────────╮
 │Agent fix #3 · Stopped                                              │
 │NOT DONE: Stopped by owner                                          │
@@ -480,9 +480,9 @@ Agent fix #3: stop requested
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #3: stop requested
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fixes · project ─────────────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -503,9 +503,9 @@ Agent fix #3: stop requested
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST FIX · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #3 · Stopped · project ──────────────────────────────────╮
 │Agent fix #3 · Stopped                                              │
 │NOT DONE: Stopped by owner                                          │
@@ -526,9 +526,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIMITS FORM · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent report limits ───────────────────────────────────────────────╮
 │What one report or fix of this project may use; running ones keep   │
 │theirs.                                                             │
@@ -549,9 +549,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Agent fix #3: stop requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CHANGED · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │VERIFICATION                                                        │
 │Verified: check build failed before and passes now                  │
@@ -572,9 +572,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO WHAT REMAINS · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │                                                                    │
 │STEPS                                                               │
@@ -595,9 +595,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remains · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │                                                                    │
 │STEPS                                                               │
@@ -618,9 +618,9 @@ Agent fix #2 started · closing keeps it running
 │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Agent fix #2 started · closing keeps it running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ form · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -650,14 +650,14 @@ Agent fix #2 started · closing keeps it running
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIX FORM · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -687,14 +687,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRMATION · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -724,14 +724,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO write product code · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -761,14 +761,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ confirm · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -798,14 +798,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE FIX · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Running · project ──────────────────────────────────────────╮
  Current #1 · Pending│Cost: not reported (limit $5.00) · time limit 30m 00s                       │
  Queue · last task   │                                                                            │
@@ -835,14 +835,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │README.md                                                                   │                    │
 │                    │exit 0                                                                      │                    │
 │                    │                                                                            │                    │
-╰────────────────────│s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
-                     │                                                                            │
+│                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ live · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Running · project ──────────────────────────────────────────╮
  Current #1 · Pending│Cost: not reported (limit $5.00) · time limit 30m 00s                       │
  Queue · last task   │                                                                            │
@@ -872,14 +872,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │README.md                                                                   │                    │
 │                    │exit 0                                                                      │                    │
 │                    │                                                                            │                    │
-╰────────────────────│s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
-                     │                                                                            │
+│                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED FIX · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
  Queue · last task   │The runner stays paused (ktask run continues).                              │
@@ -909,14 +909,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ done · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
  Queue · last task   │The runner stays paused (ktask run continues).                              │
@@ -946,14 +946,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO STEPS · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
  Queue · last task   │The runner stays paused (ktask run continues).                              │
@@ -983,14 +983,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CHANGED · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
  Queue · last task   │The runner stays paused (ktask run continues).                              │
@@ -1020,14 +1020,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO WHAT REMAINS · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
  Queue · last task   │The runner stays paused (ktask run continues).                              │
@@ -1057,14 +1057,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remains · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
  Queue · last task   │The runner stays paused (ktask run continues).                              │
@@ -1094,14 +1094,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT FORM · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -1131,14 +1131,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Agent fix #2 started · closing keeps it running
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT WITH FIX BUTTON · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
  Current #1 · Pending│Agent report #1 · Finished                                                  │
  Queue · last task   │                                                                            │
@@ -1168,14 +1168,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │limit $2.00                                                                 │                    │
 │                    │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │                    │limit bounds it                                                             │                    │
-╰────────────────────│f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │
-                     │                                                                            │
+│                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT PRESELECTED · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -1205,14 +1205,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Agent fix #2 started · closing keeps it running
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT CONFIRMATION · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -1242,14 +1242,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Agent fix #2 started · closing keeps it running
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND FIX · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #3 · Running · project ──────────────────────────────────────────╮
  Current #1 · Pending│Not verified yet.                                                           │
  Queue · last task   │- check build: before passed · after not run (before: exit 0)               │
@@ -1279,14 +1279,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │README.md                                                                   │                    │
 │                    │exit 0                                                                      │                    │
 │                    │                                                                            │                    │
-╰────────────────────│s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │
-                     │                                                                            │
+│                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #3 started ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED FIX · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #3 · Stopped                                                      │
  Queue · last task   │NOT DONE: Stopped by owner                                                  │
@@ -1316,14 +1316,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │From: Carry out report #1                                                   │                    │
 │                    │When verified: continue the queue                                           │                    │
 │                    │Requested by human: owner                                                   │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER FIX · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #2 · Done                                                         │
  Queue · last task   │The runner stays paused (ktask run continues).                              │
@@ -1353,14 +1353,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │                                                                            │                    │
 │                    │Instruction: Correct the build check                                        │                    │
 │                    │When verified: leave the runner paused                                      │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FIX · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #3 · Stopped                                                      │
  Queue · last task   │NOT DONE: Stopped by owner                                                  │
@@ -1390,14 +1390,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │From: Carry out report #1                                                   │                    │
 │                    │When verified: continue the queue                                           │                    │
 │                    │Requested by human: owner                                                   │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -1427,14 +1427,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Agent fix #3: stop requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST FIX · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
  Current #1 · Pending│Agent fix #3 · Stopped                                                      │
  Queue · last task   │NOT DONE: Stopped by owner                                                  │
@@ -1464,46 +1464,46 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │From: Carry out report #1                                                   │                    │
 │                    │When verified: continue the queue                                           │                    │
 │                    │Requested by human: owner                                                   │                    │
-╰────────────────────│[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │────────────────────╯
-[Copy] [Enter Open] [│                                                                            │
-                     │[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │
-                     │                                                                            │
+│                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
+[Enter Open] [F8 More│                                                                            │
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIMITS FORM · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                      │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.     │
-│Preferences: saved p╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
-│                    │What one report or fix of this project may use; running ones keep theirs.   │                    │
-│Mouse: Enabled      │Codex reports no cost, so only the time limit bounds it.                    │                    │
-│Planner approval: Au│The model is the operator role in m Defaults; unset, the remediation model. │                    │
-│Delivery: local via │Time limit per report (minutes)                                             │                    │
-│Dependencies: manual│15▏                                                                         │isite is missing.   │
-│CLI require declares│Cost limit per report (USD)                                                 │                    │
-│                    │2.00                                                                        │                    │
-│Defaults apply to ne│Time limit per fix (minutes)                                                │                    │
-│u User defaults: wha│30                                                                          │                    │
-│f Profiles: named ro│Cost limit per fix (USD)                                                    │                    │
-│w Work categories: t│5.00                                                                        │e, documents or art;│
-│override per project│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│L Review lenses: opt│                                                                            │ project's default  │
-│selection.          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│Checks: list, add, e│                                                                            │                    │
-│Keyboard remains ava╰────────────────────────────────────────────────────────────────────────────╯                    │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
+│Preferences: saved per project and instance.                                                                          │
+│                    ╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
+│Mouse: Enabled      │What one report or fix of this project may use; running ones keep theirs.   │                    │
+│Planner approval: Au│Codex reports no cost, so only the time limit bounds it.                    │                    │
+│Delivery: local via │The model is the operator role in m Defaults; unset, the remediation model. │                    │
+│Dependencies: manual│Time limit per report (minutes)                                             │isite is missing.   │
+│CLI require declares│15▏                                                                         │                    │
+│                    │Cost limit per report (USD)                                                 │                    │
+│Defaults apply to ne│2.00                                                                        │                    │
+│u User defaults: wha│Time limit per fix (minutes)                                                │                    │
+│f Profiles: named ro│30                                                                          │                    │
+│w Work categories: t│Cost limit per fix (USD)                                                    │e, documents or art;│
+│override per project│5.00                                                                        │                    │
+│L Review lenses: opt│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ project's default  │
+│selection.          │                                                                            │                    │
+│Checks: list, add, e│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│Keyboard remains ava│                                                                            │                    │
+│i Report limits: tim╰────────────────────────────────────────────────────────────────────────────╯efaults.            │
 │E Export settings and o Import settings move this project's settings to another computer.                             │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery]
-[k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences]
-[Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Agent fix #3: stop requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

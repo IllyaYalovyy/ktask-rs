@@ -1,5 +1,5 @@
 @@ STAGE LIMIT OFF · 120x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task models and limits ────────────────────────────────────────────────────╮
  Current #1 · Pending│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Queue · last task   │means unconfigured.                                                         │
@@ -33,9 +33,9 @@
 │                    │< Off >   click / Space to change                                           │                    │
 │                    │Stage time limit (one agent turn)                                           │                    │
 │                    │< Off >   click / Space to change                                           │                    │
-╰────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │────────────────────╯
-[Copy] [r Run] [B Sto│                                                                            │own] [u Readiness]
-[Enter Details] [a Ad│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
-                     │                                                                            │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
+#1 [r Run] [F8 More a│                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

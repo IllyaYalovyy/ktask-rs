@@ -28,7 +28,7 @@ impl App {
         let queue_or_current = self.view != View::History;
         match action {
             Action::RaiseResume => {
-                self.view == View::Current
+                matches!(self.view, View::Current | View::Queue)
                     && self.supervisor_alive != Some(true)
                     && current.is_some_and(|t| {
                         match self
@@ -175,6 +175,14 @@ impl App {
     }
 
     pub fn act(&mut self, action: Action) {
+        let menu_was_open = self.action_menu.take().is_some();
+        if action == Action::MoreActions {
+            if !menu_was_open {
+                self.selection.clear();
+                self.action_menu = Some(crate::ui::actions::ActionMenu::open(self));
+            }
+            return;
+        }
         if matches!(action, Action::Copy) {
             self.copy_selection();
             return;
@@ -332,12 +340,17 @@ impl App {
                     }
                 }
             }
-            Action::Copy => unreachable!("handled before selection is cleared"),
-            Action::Run
-            | Action::Pause
-            | Action::Approve
-            | Action::Readiness
-            | Action::SetStopAfter => self.backend.act(&mut self.screen, action),
+            Action::Copy | Action::MoreActions => unreachable!("handled before dispatch"),
+            Action::Readiness => {
+                // Readiness describes current, so its task actions use Current's targeting.
+                if self.view == View::Queue {
+                    self.switch(View::Current);
+                }
+                self.backend.act(&mut self.screen, action);
+            }
+            Action::Run | Action::Pause | Action::Approve | Action::SetStopAfter => {
+                self.backend.act(&mut self.screen, action);
+            }
             Action::Stats => match self.backend.stats(&self.screen) {
                 Ok(dialog) => self.dialog = Some(dialog),
                 Err(error) => self.message(error),

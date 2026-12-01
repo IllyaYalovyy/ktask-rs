@@ -1,5 +1,5 @@
 @@ STORED FAILURE · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Recorded fixture failure                                   │
@@ -20,9 +20,9 @@
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STORED RESOLUTION · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │review: codex/worker / medium                                       │
 │validation: codex/worker / medium                                   │
@@ -43,4 +43,4 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

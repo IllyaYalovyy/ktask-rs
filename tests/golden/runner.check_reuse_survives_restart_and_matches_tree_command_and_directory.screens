@@ -1,5 +1,5 @@
 @@ REUSED BASELINE STEP · 120x35 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   | │#2 Reuse check                                                              │
  Session: Run one · c│Attempt 1 / 1 · #2 · revision 1 · succeeded                                 │ter 0 repair rounds
@@ -28,14 +28,14 @@
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
 │                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-╰────────────────────│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │────────────────────╯
-[Copy] [C Copy to que│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │ [E Export] [S Stats]
-[? Help] [q Quit]    │                                                                            │
-                     ╰────────────────────────────────────────────────────────────────────────────╯
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+│                    │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#2 [C Copy to queue] ╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REUSED BASELINE STEP · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#2 Reuse check                                                      │
 │Attempt 1 / 1 · #2 · revision 1 · succeeded                         │
@@ -56,4 +56,4 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

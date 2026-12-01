@@ -55,7 +55,8 @@ use, launch with `--project-name UNIQUE_NAME`. Each instance retains its own dat
 
 Click tabs, rows, buttons, and form fields; use the wheel to scroll. `0`–`5` or `Tab`
 switches screens (`0` is **Projects**); `j/k`, arrows, `PgUp/PgDn`, and `Home/End`
-navigate. `?` shows shortcuts.
+navigate. Click **More actions** or press `F8` for secondary commands. Use the arrows and
+Enter to choose, or use a command’s shortcut from the screen. `?` shows shortcuts.
 
 **Current Task** leads with the situation: one line says what is happening and which action it
 calls for, and the action bar lists that action first. An open question from the worker gets its
@@ -63,7 +64,8 @@ own panel. The output pane shows the attempt report once work settles and the ra
 runs; `o` switches between them. The status panel lists budget, model, and each supervisor step
 with its result. Activity shows events for the current task; `l` opens all events.
 
-Every task is in one state, and the action bar shows exactly what that state offers:
+The task state determines which commands appear. Each task command shows the ID of the
+task it acts on.
 
 | State | Actions |
 | --- | --- |

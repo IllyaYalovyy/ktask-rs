@@ -1,8 +1,8 @@
 @@ KEYBOARD NEW TASK FORM · 100x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Add task ──────────────────────────────────────────────────────────────────╮
- No current│Save creates a task in SQLite. Blank execution fields use project defaults; │
- Queue · no│with a new model, blank effort means none.                                  │
+ No current│Save creates a task in this project. Blank execution fields use project     │
+ Queue · no│defaults; with a new model, blank effort means none.                        │
  Current Ta│Title                                                                       │
            │▏                                                                           │
 ╭ Ready ───│Goal                                                                        │──────────╮
@@ -23,14 +23,14 @@
 │          │< Project default >   click / Space to change                               │          │
 │          │Review lens 2                                                               │          │
 │          │< - >   click / Space to change                                             │          │
-╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
-[Copy] [u R│                                                                            │
-           │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │
-           │                                                                            │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
+[u Readines│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD MODEL SAVED · 100x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -54,17 +54,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models]
-[D Mark done] [x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#1 [u Readiness] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE NEW TASK FORM · 100x30 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Add task ──────────────────────────────────────────────────────────────────╮
- Current #1│Save creates a task in SQLite. Blank execution fields use project defaults; │
- Queue · la│with a new model, blank effort means none.                                  │
+ Current #1│Save creates a task in this project. Blank execution fields use project     │
+ Queue · la│defaults; with a new model, blank effort means none.                        │
  Queue · 1 │Title                                                                       │
  Filter: Al│▏                                                                           │
 ╭ Queue · 1│Goal                                                                        │──────────╮
@@ -85,14 +85,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │< Project default >   click / Space to change                               │          │
 │          │Review lens 2                                                               │          │
 │          │< - >   click / Space to change                                             │          │
-╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
-[Copy] [r R│                                                                            │ls]
-[D Mark don│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │/ Search]
-[Esc Clear]│                                                                            │
-Saved to SQ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
+#1 [u Readi│                                                                            │
+Saved      ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE MODEL SAVED · 100x30 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Mouse model task
@@ -116,14 +116,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models]
-[D Mark done] [x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#1 [u Readiness] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERTED MODEL SAVED · 100x30 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 3 · History 0
  Queue · Next #1: Keyboard model task
@@ -147,17 +147,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models]
-[D Mark done] [x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#3 [u Readiness] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERT TASK FORM · 100x30 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Insert task ───────────────────────────────────────────────────────────────╮
  Current #3│Position: after #2 / before end                                             │
- Queue · Ne│Save creates a task in SQLite. Blank execution fields use project defaults; │
+ Queue · Ne│Save creates a task in this project. Blank execution fields use project     │
  Queue · 3 │Title                                                                       │
  Filter: Al│▏                                                                           │
 ╭ Queue · 1│Goal                                                                        │──────────╮
@@ -178,14 +178,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │< Default >   click / Space to change                                       │          │
 │          │Review lens 1                                                               │          │
 │          │< Project default >   click / Space to change                               │          │
-╰──────────│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │──────────╯
-[Copy] [r R│                                                                            │ls]
-[D Mark don│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] [Later] │/ Search]
-[Esc Clear]│                                                                            │
-Saved to SQ╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+│          │Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] [Later] │──────────╯
+#3 [u Readi│                                                                            │
+Saved      ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERTED MODEL SAVED · 100x30 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 4 · History 0
  Queue · Next #1: Keyboard model task
@@ -209,9 +209,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models]
-[D Mark done] [x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#3 [u Readiness] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

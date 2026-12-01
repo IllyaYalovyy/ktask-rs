@@ -1343,7 +1343,7 @@ fn cli_and_tui_share_commands_refresh_and_conflict_guards() -> Result {
         false,
         &tui.screen("external addition", |s| s.contains("Added through CLI"))?,
     );
-    tui.click("e Edit")?;
+    tui.click_action("e Edit")?;
     tui.screen("edit", |s| s.contains("Edit task"))?;
     json(
         root,
@@ -1359,9 +1359,7 @@ fn cli_and_tui_share_commands_refresh_and_conflict_guards() -> Result {
     tui.send("\x1b")?;
     tui.screen("fresh", |s| s.contains("CLI wins"))?;
     tui.send("e\x01TUI wins\r")?;
-    tui.screen("saved", |s| {
-        s.contains("TUI wins") && s.contains("Saved to SQLite")
-    })?;
+    tui.screen("saved", |s| s.contains("TUI wins") && s.contains("Saved"))?;
     let task = json(root, &["show", "1"], 0)?;
     assert_eq!(task["data"]["title"], "TUI wins");
     assert_eq!(task["data"]["version"], 3);

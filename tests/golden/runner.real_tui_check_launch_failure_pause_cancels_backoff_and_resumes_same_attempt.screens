@@ -1,5 +1,5 @@
 @@ CHECK LAUNCH BEFORE PAUSE · 120x34 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
@@ -16,8 +16,11 @@
 │Budget 0 of 1 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
 │Checks      ✗ failed                        ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
-╭ Activity · #1 · l: all ────────────────────╮│retained; Pause cancels                                                 │
+│                                            ││Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
+│                                            ││retained; Pause cancels                                                 │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│                                                                        │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
@@ -26,15 +29,12 @@
 │• #1 created: Recover check guardian launch ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH PAUSED · 120x34 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
@@ -51,8 +51,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
 │Checks      ✗ failed                        ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
-╭ Activity · #1 · l: all ────────────────────╮│retained; Pause cancels                                                 │
+│                                            ││Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
+│                                            ││retained; Pause cancels                                                 │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│                                                                        │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Paused; useful work and session retained  ││                                                                        │
 │• Pause requested; stopping worker          ││                                                                        │
@@ -61,15 +64,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 revision 2 saved                       ││                                                                        │
-│• #1 created: Recover check guardian launch ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH RESUMED · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Session: Queue · complete · no queued work
@@ -97,14 +97,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH BEFORE PAUSE · 120x34 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
@@ -121,25 +121,25 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Budget 0 of 1 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
 │Checks      ✗ failed                        ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
+│Checks      ✗ failed                        ││Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
+│                                            ││retained; Pause cancels                                                 │
+│                                            ││Check build: test -f result.txt (timeout 3600000 ms)                    │
+╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 2/2 after 2s · transcript │
 ╭ Activity · #1 · l: all ────────────────────╮│retained; Pause cancels                                                 │
-│• Workflow · Check · repair round 0/10      ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-│• Workflow · Implement · repair round 0/10  ││Check infrastructure failed · automatic retry 2/2 after 2s · transcript │
-│• Supervisor started                        ││retained; Pause cancels                                                 │
+│• Workflow · Check · repair round 0/10      ││                                                                        │
+│• Workflow · Implement · repair round 0/10  ││                                                                        │
+│• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 revision 2 saved                       ││                                                                        │
 │• #1 created: Recover check guardian launch ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH PAUSED · 120x34 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
@@ -156,20 +156,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
 │Checks      ✗ failed                        ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
+│Checks      ✗ failed                        ││Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
+│                                            ││retained; Pause cancels                                                 │
+│                                            ││Check build: test -f result.txt (timeout 3600000 ms)                    │
+╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 2/2 after 2s · transcript │
 ╭ Activity · #1 · l: all ────────────────────╮│retained; Pause cancels                                                 │
-│• Supervisor yielded this attempt for resume││Check build: test -f result.txt (timeout 3600000 ms)                    │
-│• Paused; useful work and session retained  ││Check infrastructure failed · automatic retry 2/2 after 2s · transcript │
-│• Pause requested; stopping worker          ││retained; Pause cancels                                                 │
+│• Supervisor yielded this attempt for resume││                                                                        │
+│• Paused; useful work and session retained  ││                                                                        │
+│• Pause requested; stopping worker          ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 revision 2 saved                       ││                                                                        │
-│• #1 created: Recover check guardian launch ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

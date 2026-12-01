@@ -1,5 +1,5 @@
 @@ MARK DONE FAILED FORM · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 2 · History 0
  Queue · Next #2: Pending done
@@ -16,25 +16,25 @@
 │Run blocked (2) · u │them first to keep them in the tree.                                        │                    │
 │Review      ✗ failed│                                                                            │alidation           │
 │Validation  ✗ failed│Reason (optional)                                                           │                    │
-╰────────────────────│▏                                                                           │                    │
-╭ Activity · #1 · l: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│• Failed check with │                                                                            │                    │
-│• Current task attem│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│• #1 created: Failed│                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                    │▏                                                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+╭ Activity · #1 · l: │                                                                            │                    │
+│• Failed check with ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│• Current task attempt recorded             ││                                                                        │
+│• #1 created: Failed current                ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKED FAILED DONE · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -51,6 +51,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
 │• #2 created: Pending done                  ││                                                                        │
@@ -61,15 +64,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#2 [u Readiness] [F8 More actions]
 #1 marked done
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKED DONE HISTORY · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
@@ -97,9 +97,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export] [S Stats]
-[? Help] [q Quit]
-
+#2 [C Copy to queue] [F8 More actions]
 #2 marked done
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

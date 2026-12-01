@@ -1,5 +1,5 @@
 @@ CURRENT MARKED · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Starts on the next Run
@@ -11,18 +11,18 @@
 │Can run · u Readiness       ││Proof: result.txt contains verified   │
 │Model codex/execution / none│╰──────────────────────────────────────╯
 │Budget 0 of 3 used          │╭ Log · following ─────────────────────╮
-╰────────────────────────────╯│background supervisor; this pane      │
-╭ Activity · #1 · l: all ────╮│follows its log.                      │
-│• Stop after completion set ││Defaults and checks live in Config; c │
-│• #1 created: Task with a   ││pins models for this task.            │
+╰────────────────────────────╯│Ready. r starts an attempt in the     │
+╭ Activity · #1 · l: all ────╮│background supervisor; this pane      │
+│• Stop after completion set ││follows its log.                      │
+│• #1 created: Task with a   ││Defaults and checks live in Config; c │
+│  mutable completion stop   ││pins models for this task.            │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Clear stop after] [D Mark done] [x Cancel]
-[R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
-[q Quit]
+#1 [r Run] [F8 More actions]
 Stop after completion set
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING CLEARED · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 2 · History
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
@@ -39,13 +39,13 @@ Stop after completion set
 │• Stop after completion     ││session                               │
 │  cleared                   ││                                      │
 │• Workflow · Implement ·    ││                                      │
+│  repair round 0/10         ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Stop after completion cleared
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING MARKED · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 2 · History
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
@@ -62,13 +62,13 @@ Stop after completion cleared
 │• Stop after completion set ││execution: codex/execution · new      │
 │• Stop after completion     ││session                               │
 │  cleared                   ││                                      │
+│• Workflow · Implement ·    ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Clear stop after] [s Stop] [T Restart]
-[D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Stop after completion set
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED MARKED · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume c…
@@ -85,13 +85,13 @@ Stop after completion set
 │• Supervisor yielded this   ││execution: codex/execution · new      │
 │  attempt for resume        ││session                               │
 │• Paused; useful work and   ││                                      │
+│  session retained          ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Resume] [B Clear stop after] [s Stop] [T Restart]
-[D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Resume] [F8 More actions]
 Pause requested
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MARKED · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Starts on the next Run
@@ -115,14 +115,14 @@ Pause requested
 │  completion stop                           ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Clear stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Stop after completion set
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING CLEARED · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
@@ -146,14 +146,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• Stop after completion set                 ││                                                                        │
+│• #1 created: Task with a mutable           ││                                                                        │
+│  completion stop                           ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Stop after completion cleared
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING MARKED · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
@@ -177,14 +177,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
+│• Stop after completion set                 ││                                                                        │
+│• #1 created: Task with a mutable           ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Clear stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Stop after completion set
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED MARKED · 120x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
@@ -208,9 +208,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Pause requested; stopping worker          ││                                                                        │
 │• Stop after completion set                 ││                                                                        │
 │• Stop after completion cleared             ││                                                                        │
+│• Workflow · Implement · repair round 0/10  ││                                                                        │
+│• Supervisor started                        ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Clear stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

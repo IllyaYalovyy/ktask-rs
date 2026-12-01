@@ -1,5 +1,5 @@
 @@ MARKER AFTER QUEUE STORAGE WAIT · 120x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Queue · waiting · Next #2 · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files…
@@ -35,14 +35,14 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [p Pause] [B Clear stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Stop after completion set
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKER STOPPED BEFORE SUCCESSOR · 120x42 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Stopped after task #1 completed
@@ -78,14 +78,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#2 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKER AFTER QUEUE STORAGE WAIT · 105x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Session: Queue · waiting · Next #2 · Storage capacity reserve reached: <used> of 1048576 bytes and 10 …
@@ -103,22 +103,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Budget 0 of 3 used                          │╰─────────────────────────────────────────────────────────╯
 │                                            │╭ Log · following ────────────────────────────────────────╮
 │                                            ││Waiting for storage capacity.                            │
+│                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                         │
 │• Stop after completion set                 ││                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run] [p Pause] [B Clear stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 Stop after completion set
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKER STOPPED BEFORE SUCCESSOR · 105x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Stopped after task #1 completed
@@ -144,9 +144,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#2 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

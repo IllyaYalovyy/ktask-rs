@@ -49,6 +49,7 @@ pub enum Action {
     Back,
     Quit,
     Help,
+    MoreActions,
     Copy,
     /// The current task's forward move: Run, Resume, Retry, or Answer when it needs input.
     Run,
@@ -249,6 +250,8 @@ pub struct Screen {
     pub history_catalog: Catalog,
     pub dialog: Option<Dialog>,
     pub search_before: Option<Catalog>,
+    pub(crate) action_menu: Option<crate::ui::actions::ActionMenu>,
+    menu_press: bool,
     pub notice: String,
     pub events: Vec<String>,
     /// Events the Activity panel shows for the current task.
@@ -366,6 +369,8 @@ impl Screen {
             history_catalog: Catalog::default(),
             dialog: None,
             search_before: None,
+            action_menu: None,
+            menu_press: false,
             notice: String::new(),
             events: Vec::new(),
             task_events: Vec::new(),
@@ -398,6 +403,15 @@ impl Screen {
     pub fn current(&self) -> Option<&Task> {
         self.queue.first()
     }
+    pub(crate) fn needs_initial_setup(&self) -> bool {
+        self.current().is_none()
+            && self.history.is_empty()
+            && self
+                .readiness
+                .as_ref()
+                .is_some_and(|report| report.blockers > 0)
+    }
+
     pub(crate) fn forward_action(&self) -> Option<crate::presentation::TaskAction> {
         let task = self.current()?;
         (self.supervisor_alive != Some(true) && task.definition().kind.runs_ai())
@@ -546,7 +560,7 @@ impl Screen {
             Err(error) => error,
         }
     }
-    /// Stop applies to the current task from every screen, as Pause does.
+    /// Stop acts on the current task in Current, and on the selected task in Queue.
     pub(crate) fn stop_target(&self) -> Option<&Task> {
         if self.view == View::Current {
             self.current()
@@ -557,10 +571,10 @@ impl Screen {
     }
     /// The task an Edit, Models or control form opens on, as `action` selects it.
     pub(crate) fn target(&self, action: Action) -> Option<&Task> {
-        if matches!(action, Action::Stop | Action::Restart) {
-            self.stop_target()
-        } else {
-            self.selected_task()
+        match action {
+            Action::Stop | Action::Restart => self.stop_target(),
+            Action::RaiseResume => self.current(),
+            _ => self.selected_task(),
         }
     }
 }
@@ -600,6 +614,12 @@ impl App {
             self.copy_selection();
             return;
         }
+        if let Some(menu) = &mut self.action_menu {
+            if let Some(action) = menu.key(key.code) {
+                self.act(action);
+            }
+            return;
+        }
         if key.code == KeyCode::Esc && self.selection.active() {
             self.selection.clear();
             return;
@@ -626,6 +646,7 @@ impl App {
         }
         let action = match key.code {
             KeyCode::Char('q') => Some(Action::Quit),
+            KeyCode::F(8) => Some(Action::MoreActions),
             KeyCode::Char('?') => Some(Action::Help),
             KeyCode::Char(ch @ '0'..='5') => {
                 Some(Action::View(View::ALL[(ch as u8 - b'0') as usize]))
@@ -656,13 +677,15 @@ impl App {
         if code == KeyCode::Char('p') && !matches!(self.view, View::Current | View::Projects) {
             return self.enabled(Action::Pause).then_some(Action::Pause);
         }
+        if code == KeyCode::Char('+') {
+            return self
+                .enabled(Action::RaiseResume)
+                .then_some(Action::RaiseResume);
+        }
         match self.view {
             View::Current => match code {
                 KeyCode::Char('u') => Some(Action::Readiness),
                 KeyCode::Char('r') => Some(Action::Run),
-                KeyCode::Char('+') => self
-                    .enabled(Action::RaiseResume)
-                    .then_some(Action::RaiseResume),
                 KeyCode::Char('B') => Some(Action::SetStopAfter),
                 KeyCode::Char('p') => Some(Action::Pause),
                 KeyCode::Char('s') => Some(Action::Stop),
@@ -691,6 +714,7 @@ impl App {
             View::History if code == KeyCode::Char('F') => Some(Action::InspectSection(5)),
             View::Queue | View::History => match code {
                 KeyCode::Char('r') if self.view == View::Queue => Some(Action::Run),
+                KeyCode::Char('u') if self.view == View::Queue => Some(Action::Readiness),
                 KeyCode::Char('B') if self.view == View::Queue => Some(Action::SetStopAfter),
                 KeyCode::Char('/') => Some(Action::Search),
                 KeyCode::Char('f') => Some(Action::Filter),
@@ -980,6 +1004,45 @@ impl App {
             return;
         }
         let point = (event.column, event.row).into();
+        if self.action_menu.is_some() || self.menu_press {
+            let hit = self
+                .hits
+                .iter()
+                .rev()
+                .find_map(|(rect, action)| rect.contains(point).then_some(*action));
+            match event.kind {
+                MouseEventKind::Down(MouseButton::Left) => {
+                    if let Some(menu) = &mut self.action_menu {
+                        menu.pressed = hit;
+                        self.menu_press = true;
+                    }
+                }
+                MouseEventKind::Up(MouseButton::Left) => {
+                    let pressed = std::mem::take(&mut self.menu_press);
+                    if let Some(menu) = &mut self.action_menu {
+                        let previous = menu.pressed.take();
+                        if pressed
+                            && hit == previous
+                            && let Some(action) = hit
+                        {
+                            self.act(action);
+                        }
+                    }
+                }
+                MouseEventKind::ScrollUp | MouseEventKind::ScrollDown => {
+                    if let Some(menu) = &mut self.action_menu {
+                        let delta = if event.kind == MouseEventKind::ScrollUp {
+                            -3
+                        } else {
+                            3
+                        };
+                        menu.scroll(delta);
+                    }
+                }
+                _ => {}
+            }
+            return;
+        }
         match event.kind {
             MouseEventKind::Down(MouseButton::Left) => {
                 self.copy_pressed = self
@@ -1057,6 +1120,16 @@ impl App {
         let changed = self.backend.tick(&mut self.screen);
         let reports = self.tick_reports();
         let fixes = self.tick_fixes();
-        self.tick_projects() || changed || reports || fixes
+        let projects = self.tick_projects();
+        // A background refresh can replace the target of an open menu item.
+        if self
+            .action_menu
+            .as_ref()
+            .is_some_and(|menu| self.dialog.is_some() || !menu.is_current(self))
+        {
+            self.action_menu = None;
+            return true;
+        }
+        projects || changed || reports || fixes
     }
 }

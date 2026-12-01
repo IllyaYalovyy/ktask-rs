@@ -1,5 +1,5 @@
 @@ STARTUP · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -23,14 +23,14 @@
 │                                            ││                                                              │
 │                                            ││                                                              │
 │                                            ││                                                              │
+│                                            ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -54,14 +54,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -85,14 +85,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                              │
 │                                            ││                                                              │
 │                                            ││                                                              │
+│                                            ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 2 Queue · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -116,14 +116,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done]
-[x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+#2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 3 History · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -147,22 +147,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││Validation: unconfigured / none     │
 │                                                                      ││Remediation: unconfigured / none    │
 │                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear] [E Export]
-[S Stats] [? Help] [q Quit]
-
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 4 Config · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: alpha-app                                                                                          │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource   │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
 │limits.                                                                                                     │
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
@@ -178,30 +177,33 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
 │documents or art; override per project.                                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
+│default selection.                                                                                          │
+│Checks: list, add, edit, enable or disable.                                                                 │
+│Keyboard remains available with mouse disabled.                                                             │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 5 About · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
  About
 
 ╭ About ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ktask RS · <ver> · ktask-dev                                                                                │
+│ktask RS                                                                                                    │
 │A visual workspace for supervising AI coding tasks.                                                         │
 │                                                                                                            │
-│Tasks, revisions, approvals, history and events:                                                            │
-│relational SQLite. Import/export uses real files.                                                           │
-│Execution, checks, review, validation, remediation and task breakdown are real,                             │
-│run by Codex, Claude Code or OpenCode per role.                                                             │
+│Codex, Claude Code or OpenCode can execute, review and validate tasks.                                      │
 │                                                                                                            │
 │Production and development use separate data roots.                                                         │
-│--demo never opens SQLite. --paths shows data locations.                                                    │
+│--demo uses simulated tasks. --paths shows data locations.                                                  │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -210,13 +212,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [Esc Back] [? Help] [q Quit]
-
-
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects #2 · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -240,14 +240,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER KEY 6 · 110x30 · keyboard
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -271,45 +271,45 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 110x30 · keyboard
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
  Current #2 · Pe│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
  Queue · last ta│Tab / Shift-Tab: next / previous screen                                     │
  Projects · 2 re│Click tabs, rows, buttons, and fields; wheel scrolls.                       │
- Each project ke│Drag body text to select; click Copy or press F6 for OSC 52.                │
-╭ Projects · 1 /│Ctrl-Shift-C copies selection when terminal reports modifiers.              │───────────────╮
-│› * alpha-app M│F2 selects a text pane; F2 again moves to the next pane.                    │               │
-│    beta-lib  I│Shift-arrows extend selection; Enter copies; Esc clears.                    │--------------/│
-│               │F7 releases mouse capture for native terminal selection.                    │f4/alpha-app   │
-│               │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │               │
-│               │Current: D mark done, x cancel pending, R supersede pending                 │le models      │
-│               │Current: c models/limits, e edit, b break down; v approve, n reject         │               │
-│               │Current: w answer, o report / raw log, u readiness, B stop after completion │Pending        │
-│               │Queue: a add, i insert, e edit, m move, b break down, r run current         │ry: 1 finished │
-│               │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │               │
-│               │Queue: c models/limits, B stop after completion, v approve, n reject        │r returns to   │
+ Each project ke│F8 opens More actions; arrows choose, Enter applies, Esc closes.            │
+╭ Projects · 1 /│Drag body text to select; click Copy or press F6 for OSC 52.                │───────────────╮
+│› * alpha-app M│Ctrl-Shift-C copies selection when terminal reports modifiers.              │               │
+│    beta-lib  I│F2 selects a text pane; F2 again moves to the next pane.                    │--------------/│
+│               │Shift-arrows extend selection; Enter copies; Esc clears.                    │f4/alpha-app   │
+│               │F7 releases mouse capture for native terminal selection.                    │               │
+│               │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │le models      │
+│               │Current: D mark done, x cancel pending, R supersede pending                 │               │
+│               │Current: c models/limits, e edit, b break down; v approve, n reject         │Pending        │
+│               │Current: w answer, o report / raw log, u readiness, B stop after completion │ry: 1 finished │
+│               │Queue: a add, i insert, e edit, m move, b break down, r run current         │               │
+│               │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │r returns to   │
+│               │Queue: c models/limits, B stop after completion, v approve, n reject        │               │
 │               │Queue/History: / search, f filter, Esc clear                                │               │
 │               │History: C copy to queue, V reviews, F failures                             │               │
 │               │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │               │
 │               │Home/End: first/last; End follows current output                            │               │
 │               │Enter: inspect selected task; [ / ]: inspect attempts                       │               │
 │               │Details: s summary, v reviews, f failures, g results, o output, t           │               │
-│               │transcripts                                                                 │               │
-╰───────────────│Wheel / PgUp / PgDn: scroll · Esc: close                                    │───────────────╯
-[Copy] [Enter Op│                                                                            │
-                │[Copy] [Close] [Up] [Down]                                                  │
-                │                                                                            │
+│               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
+│               │                                                                            │               │
+╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
+[Enter Open] [F8│                                                                            │
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP · 70x22 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -326,13 +326,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #2 created: Waiting task  ││Current.                              │
 │                            ││                                      │
 │                            ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 70x22 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -348,14 +348,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││State: Missing check and  │
 │                                        ││role models               │
 │                                        ││Runner: not running       │
+│                                        ││Current: #2 Waiting task ·│
+│                                        ││Pending                   │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix]
-[? Help] [q Quit]
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 70x22 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -372,13 +372,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #2 created: Waiting task  ││Current.                              │
 │                            ││                                      │
 │                            ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 2 Queue · 70x22 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -393,15 +393,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││among the others          │
 │                                        ││                          │
 │                                        ││Check: Listed on Projects │
+│                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
+│                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 3 History · 70x22 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -417,60 +417,60 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures]
-[f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help]
-[q Quit]
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 4 Config · 70x22 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: alpha-app                                                  │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: direct via /                                              │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 5 About · 70x22 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
  About
 
 ╭ About ─────────────────────────────────────────────────────────────╮
-│ktask RS · <ver> · ktask-dev                                        │
+│ktask RS                                                            │
 │A visual workspace for supervising AI coding tasks.                 │
 │                                                                    │
-│Tasks, revisions, approvals, history and events:                    │
-│relational SQLite. Import/export uses real files.                   │
-│Execution, checks, review, validation, remediation and task         │
-│breakdown are real,                                                 │
-│run by Codex, Claude Code or OpenCode per role.                     │
+│Codex, Claude Code or OpenCode can execute, review and validate     │
+│tasks.                                                              │
+│                                                                    │
+│Production and development use separate data roots.                 │
+│--demo uses simulated tasks. --paths shows data locations.          │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [Esc Back] [? Help] [q Quit]
-
-
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects #2 · 70x22 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -486,14 +486,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││State: Missing check and  │
 │                                        ││role models               │
 │                                        ││Runner: not running       │
+│                                        ││Current: #2 Waiting task ·│
+│                                        ││Pending                   │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix]
-[? Help] [q Quit]
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER KEY 6 · 70x22 · keyboard
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
@@ -509,18 +509,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││State: Missing check and  │
 │                                        ││role models               │
 │                                        ││Runner: not running       │
+│                                        ││Current: #2 Waiting task ·│
+│                                        ││Pending                   │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix]
-[? Help] [q Quit]
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 70x22 · keyboard
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you ·
+ alpha-app   Projects: 1 need you · 0 running
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │0 Projects  1 Current  2 Queue  3 History  4 Config  5 About        │
 │Tab / Shift-Tab: next / previous screen                             │
 │Click tabs, rows, buttons, and fields; wheel scrolls.               │
+│F8 opens More actions; arrows choose, Enter applies, Esc closes.    │
 │Drag body text to select; click Copy or press F6 for OSC 52.        │
 │Ctrl-Shift-C copies selection when terminal reports modifiers.      │
 │F2 selects a text pane; F2 again moves to the next pane.            │
@@ -531,10 +532,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Current: D mark done, x cancel pending, R supersede pending         │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
 │Current: w answer, o report / raw log, u readiness, B stop after    │
-│completion                                                          │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,5 +1,5 @@
 @@ PRODUCTION · 100x26 · keyboard
- ktask  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -10,23 +10,23 @@
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                 │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────╯
 │Model economy / medium                      │╭ Log · following · attempt 1 ───────────────────────╮
-│Cost <cost> (mock)                          ││PASS  queue fixture 59                              │
-│                                            ││PASS  queue fixture 60                              │
-╰────────────────────────────────────────────╯│PASS  queue fixture 61                              │
-╭ Activity · l: all ─────────────────────────╮│PASS  queue fixture 62                              │
-│• Check failed · #1                         ││PASS  queue fixture 63                              │
-│• Execution stopped                         ││PASS  queue fixture 64                              │
-│• Stopped for a decision                    ││FAIL  final_page_includes_last_row                  │
+│Cost <cost> (mock)                          ││PASS  queue fixture 57                              │
+│                                            ││PASS  queue fixture 58                              │
+╰────────────────────────────────────────────╯│PASS  queue fixture 59                              │
+╭ Activity · l: all ─────────────────────────╮│PASS  queue fixture 60                              │
+│• Check failed · #1                         ││PASS  queue fixture 61                              │
+│• Execution stopped                         ││PASS  queue fixture 62                              │
+│• Stopped for a decision                    ││PASS  queue fixture 63                              │
+│                                            ││PASS  queue fixture 64                              │
+│                                            ││FAIL  final_page_includes_last_row                  │
 │                                            ││Expected 240 tasks; received 239.                   │
 │                                            ││Execution stopped after a failing check.            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask)
 @@ DEVELOPMENT · 100x26 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -37,18 +37,18 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                 │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────╯
 │Model economy / medium                      │╭ Log · following · attempt 1 ───────────────────────╮
-│Cost <cost> (mock)                          ││PASS  queue fixture 59                              │
-│                                            ││PASS  queue fixture 60                              │
-╰────────────────────────────────────────────╯│PASS  queue fixture 61                              │
-╭ Activity · l: all ─────────────────────────╮│PASS  queue fixture 62                              │
-│• Check failed · #1                         ││PASS  queue fixture 63                              │
-│• Execution stopped                         ││PASS  queue fixture 64                              │
-│• Stopped for a decision                    ││FAIL  final_page_includes_last_row                  │
+│Cost <cost> (mock)                          ││PASS  queue fixture 57                              │
+│                                            ││PASS  queue fixture 58                              │
+╰────────────────────────────────────────────╯│PASS  queue fixture 59                              │
+╭ Activity · l: all ─────────────────────────╮│PASS  queue fixture 60                              │
+│• Check failed · #1                         ││PASS  queue fixture 61                              │
+│• Execution stopped                         ││PASS  queue fixture 62                              │
+│• Stopped for a decision                    ││PASS  queue fixture 63                              │
+│                                            ││PASS  queue fixture 64                              │
+│                                            ││FAIL  final_page_includes_last_row                  │
 │                                            ││Expected 240 tasks; received 239.                   │
 │                                            ││Execution stopped after a failing check.            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

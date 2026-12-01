@@ -1,5 +1,5 @@
 @@ No current task · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -16,36 +16,36 @@
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
-
+[u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-@@ Storage: SQLite · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output · 70x22 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -66,9 +66,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Use provider/model · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -89,32 +89,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite #2 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output #2 · 70x22 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #2 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -135,32 +135,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #3 · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -181,9 +181,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID EFFORT FORM · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │planning provider/model                                             │
@@ -204,32 +204,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite #3 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output #3 · 70x22 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #4 · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -250,9 +250,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planning effort · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -273,9 +273,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ execution effort · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -296,9 +296,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review effort · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -319,9 +319,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validation effort · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -342,9 +342,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remediation effort · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -365,9 +365,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ operator effort · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -388,32 +388,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #2 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #5 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -434,32 +434,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite #4 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output #4 · 70x22 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -476,13 +476,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -503,9 +503,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Check needs a name · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -526,32 +526,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite #5 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output #5 · 70x22 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project checks · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -568,13 +568,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #2 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -595,9 +595,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Timeout must be a positive integer · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -618,32 +618,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #3 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ build [ · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -660,13 +660,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #3 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -687,32 +687,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #4 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ build [ #2 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -729,13 +729,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #4 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -756,32 +756,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #5 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ build [enabled] · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -798,13 +798,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #5 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -825,32 +825,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite #6 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output #6 · 70x22 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
@@ -871,32 +871,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite #7 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output #7 · 70x22 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences #2 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
@@ -917,32 +917,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #6 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Review required                                   │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences #3 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
@@ -963,32 +963,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Mouse: Disabled · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Disabled                                                     │
 │Planner approval: Review required                                   │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No current task #2 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -1005,36 +1005,36 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
-
+[u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Mouse: Disabled #2 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Disabled                                                     │
 │Planner approval: Review required                                   │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences #4 · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
@@ -1055,32 +1055,32 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Mouse: Enabled · 70x22 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                 │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Review required                                   │
 │Delivery: local via /                                               │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #3 · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1101,9 +1101,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID EFFORT FORM · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │planning provider/model                                             │
@@ -1124,9 +1124,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #4 · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1147,9 +1147,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planning effort · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1170,9 +1170,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ execution effort · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1193,9 +1193,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review effort · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1216,9 +1216,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validation provider/model · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1239,9 +1239,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validation effort · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1262,9 +1262,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remediation effort · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1285,4 +1285,4 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -20,11 +20,15 @@ fn build_cache_flows_work_from_keyboard_and_mouse() -> Result {
             support::empty_repository(&root)?;
             let mut t = Terminal::open_project(DEV, sandbox.path(), &root, width, height)?;
             let go = |t: &mut Terminal, key: &str, label: &str| -> Result {
-                if mouse { t.click(label) } else { t.send(key) }
+                if mouse {
+                    t.click_action(label)
+                } else {
+                    t.send(key)
+                }
             };
             screen(&t, mouse, "No current task")?;
             go(&mut t, "4", "4 Config")?;
-            screen(&t, mouse, "Storage: SQLite")?;
+            screen(&t, mouse, "Storage: task output")?;
             go(&mut t, "b", "b Build cache")?;
             let off = screen(&t, mouse, "Maintenance: Off")?;
             assert!(

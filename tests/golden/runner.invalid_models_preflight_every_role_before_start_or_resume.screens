@@ -1,5 +1,5 @@
 @@ INVALID MODEL CURRENT role=execution resume=false · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, m…
@@ -29,14 +29,14 @@
 │• #1 created: Invalid stored model          ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraMo…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=review resume=false · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,…
@@ -66,14 +66,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #1 created: Invalid stored model          ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=validation resume=false · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, …
@@ -103,14 +103,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #1 created: Invalid stored model          ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 command conflict: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraM…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=remediation resume=false · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh,…
@@ -140,14 +140,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #1 created: Invalid stored model          ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [u Readiness] [F8 More actions]
 command conflict: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultra…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=execution resume=true · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, m…
@@ -177,14 +177,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Fixture handoff                           ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Invalid stored model          ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraMo…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=review resume=true · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,…
@@ -214,14 +214,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Fixture handoff                           ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Invalid stored model          ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=validation resume=true · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, …
@@ -251,14 +251,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Fixture handoff                           ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Invalid stored model          ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 command conflict: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraM…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=remediation resume=true · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh,…
@@ -288,9 +288,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Fixture handoff                           ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Invalid stored model          ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 command conflict: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultra…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

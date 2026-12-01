@@ -1,5 +1,5 @@
 @@ STARTUP IN A PROJECT · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -23,14 +23,14 @@
 │                                            ││                                                              │
 │                                            ││                                                              │
 │                                            ││                                                              │
+│                                            ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#111 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -54,14 +54,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHANGE · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 3 need you · 0 running
+ alpha-app   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -85,14 +85,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE RUNNER · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 1 running
+ alpha-app   Projects: 2 need you · 1 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -116,14 +116,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPENED ANOTHER PROJECT · 110x30 · keyboard+mouse
- ktask-dev  / beta-lib   SQLite · real tasks   Projects: 3 need you · 0 running
+ beta-lib   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #221 · Needs approval   |   Queue 1 · History 0
  Queue · last task
@@ -147,20 +147,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                              │
 │                                            ││                                                              │
 │                                            ││                                                              │
+│                                            ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [B Stop after] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#221 [v Approve] [F8 More actions]
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ MISSING FOLDER · 110x30 · keyboard+mouse
- ktask-dev  / beta-lib   SQLite · real tasks   Projects: 3 need you · 0 running
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MISSING FOLDER · 110x30 · keyboard
+ beta-lib   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #221 · Needs approval   |   Queue 1 · History 0
  Queue · last task
  Projects · 4 registered · 0 running · 3 need you
  Each project keeps its own queue and background runner
-╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
+╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │    alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
 │  * beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │›   delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/delta-gone  │
@@ -178,14 +178,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[m Move] [F8 More actions]
 delta-gone: folder is missing · restore /tmp/ktask-screens-----------------------/ktask-test-scratch/run-0000…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETURNED TO THE FIRST PROJECT · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 3 need you · 0 running
+ alpha-app   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -209,9 +209,40 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #125 Pending  Projects fixture 125                unconfigured││                                          │
 │  #126 Pending  Projects fixture 126                unconfigured││                                          │
 │  #127 Pending  Projects fixture 127                unconfigured││                                          │
+│  #128 Pending  Projects fixture 128                unconfigured││                                          │
+│  #129 Pending  Projects fixture 129                unconfigured││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done]
-[x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats]
-[? Help] [q Quit]
+#111 [u Readiness] [F8 More actions]
 Opened alpha-app · 0 Projects lists every project; runs continue in the background
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MISSING FOLDER · 110x30 · mouse
+ beta-lib   Projects: 3 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #221 · Needs approval   |   Queue 1 · History 0
+ Queue · last task
+ Projects · 4 registered · 0 running · 3 need you
+ Each project keeps its own queue and background runner
+╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
+│    alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
+│  * beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│›   delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/delta-gone  │
+│    gamma-docs Missing check and role models   1 queued · #222 …││                                          │
+│                                                                ││State: Missing folder                     │
+│                                                                ││Runner: not running                       │
+│                                                                ││Current: No unfinished task               │
+│                                                                ││Queue: 0 unfinished · History: 0 finished │
+│                                                                ││                                          │
+│                                                                ││Restore the folder to open this project;  │
+│                                                                ││its tasks and history are kept.           │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[m Move] [F8 More actions]
+Opened beta-lib · 0 Projects lists every project; runs continue in the background
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

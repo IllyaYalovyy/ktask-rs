@@ -1,5 +1,120 @@
-@@ PENDING QUEUE · 100x30 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+@@ PENDING QUEUE · 70x22 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 120 ───────────────────────╮╭ Details · click for full ╮
+│  #1   Failed   Recover a failed check  ││Approve the queue         │
+│› #2   Pending  [Human] Approve the que…││interaction               │
+│  #3   Pending  Choose the export format││#2 · Pending · Human      │
+│  #4   Pending  Failure recovery · case…││                          │
+│  #5   Pending  Workspace cleanup · cas…││Goal: Inspect the queue   │
+│  #6   Pending  Instance isolation · ca…││and mark the result done. │
+│  #7   Pending  Queue pagination · case…││                          │
+│  #8   Pending  Keyboard navigation · c…││Check: A person confirms  │
+│  #9   Pending  Search matching · case 9││the interaction works.    │
+│  #10  Pending  Failure recovery · case…││                          │
+│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE MORE ACTIONS · 70x22 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ──────────────────────────────────────────────────────╮
+│› #2 [D Mark done]                                                  │
+│  #2 [Enter Details]                                                │
+│  [a Add]                                                           │
+│  #2 [B Stop after]                                                 │
+│  [i Insert]                                                        │
+│  #2 [e Edit]                                                       │
+│  #2 [m Move]                                                       │
+│  #2 [b Break down]                                                 │
+│  #2 [c Models]                                                     │
+│  #2 [x Cancel]                                                     │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 19               │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ EDITING SELECTED TASK · 70x22 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+╭ Edit task ─────────────────────────────────────────────────────────╮
+│Title, goal, and acceptance check are required.                     │
+│Blank execution fields use defaults; with a new model, blank effort │
+│means none.                                                         │
+│Title                                                               │
+│Approve the queue interaction▏                                      │
+│Goal                                                                │
+│Inspect the queue and mark the result done.                         │
+│Acceptance check                                                    │
+│A person confirms the interaction works.                            │
+│Kind                                                                │
+│< Human >   click / Space to change                                 │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RETRY RUNS CURRENT TASK · 70x22 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · <t> |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 120 ───────────────────────╮╭ Details · click for full ╮
+│  #1   Running  Recover a failed check  ││Approve the queue         │
+│› #2   Pending  [Human] Approve the que…││interaction               │
+│  #3   Pending  Choose the export format││#2 · Pending · Human      │
+│  #4   Pending  Failure recovery · case…││                          │
+│  #5   Pending  Workspace cleanup · cas…││Goal: Inspect the queue   │
+│  #6   Pending  Instance isolation · ca…││and mark the result done. │
+│  #7   Pending  Queue pagination · case…││                          │
+│  #8   Pending  Keyboard navigation · c…││Check: A person confirms  │
+│  #9   Pending  Search matching · case 9││the interaction works.    │
+│  #10  Pending  Failure recovery · case…││                          │
+│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING QUEUE MENU · 70x22 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · <t> |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ──────────────────────────────────────────────────────╮
+│› #2 [D Mark done]                                                  │
+│  #2 [Enter Details]                                                │
+│  [a Add]                                                           │
+│  #2 [B Stop after]                                                 │
+│  [i Insert]                                                        │
+│  #2 [e Edit]                                                       │
+│  #2 [m Move]                                                       │
+│  #2 [b Break down]                                                 │
+│  #2 [c Models]                                                     │
+│  #2 [x Cancel]                                                     │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 19               │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PENDING QUEUE · 100x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -23,32 +138,288 @@
 │  #15  Pending  Search matching · case 15   economy medium││Validation: capable / high            │
 │  #16  Pending  Failure recovery · case 16  economy medium││Remediation: capable / high           │
 │  #17  Pending  Workspace cleanup · case 17 economy medium││                                      │
+│  #18  Pending  Instance isolation · case … economy medium││                                      │
+│  #19  Pending  Queue pagination · case 19  economy medium││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models]
-[D Mark done] [x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
-Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ PENDING QUEUE · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE MORE ACTIONS · 100x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
  Filter: All  |  Search: / to search
-╭ Queue · 2 / 120 ───────────────────────╮╭ Details · click for full ╮
-│  #1   Failed   Recover a failed check  ││Approve the queue         │
-│› #2   Pending  [Human] Approve the que…││interaction               │
-│  #3   Pending  Choose the export format││#2 · Pending · Human      │
-│  #4   Pending  Failure recovery · case…││                          │
-│  #5   Pending  Workspace cleanup · cas…││Goal: Inspect the queue   │
-│  #6   Pending  Instance isolation · ca…││and mark the result done. │
-│  #7   Pending  Queue pagination · case…││                          │
-│  #8   Pending  Keyboard navigation · c…││Check: A person confirms  │
-╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
-Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+╭ More actions ────────────────────────────────────────────────────────────────────────────────────╮
+│› #2 [D Mark done]                                                                                │
+│  #2 [Enter Details]                                                                              │
+│  [a Add]                                                                                         │
+│  #2 [B Stop after]                                                                               │
+│  [i Insert]                                                                                      │
+│  #2 [e Edit]                                                                                     │
+│  #2 [m Move]                                                                                     │
+│  #2 [b Break down]                                                                               │
+│  #2 [c Models]                                                                                   │
+│  #2 [x Cancel]                                                                                   │
+│  #2 [R Supersede]                                                                                │
+│  [o Import]                                                                                      │
+│  [E Export]                                                                                      │
+│  [f Filter]                                                                                      │
+│  [/ Search]                                                                                      │
+│  [S Stats]                                                                                       │
+│  [l Events]                                                                                      │
+│  [? Help]                                                                                        │
+│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ EDITING SELECTED TASK · 100x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2╭ Edit task ─────────────────────────────────────────────────────────────────╮──────────╮
+│  #1   Fai│Title, goal, and acceptance check are required.                             │n         │
+│› #2   Pen│Blank execution fields use defaults; with a new model, blank effort means   │          │
+│  #3   Pen│none.                                                                       │          │
+│  #4   Pen│Title                                                                       │mark the  │
+│  #5   Pen│Approve the queue interaction▏                                              │          │
+│  #6   Pen│Goal                                                                        │          │
+│  #7   Pen│Inspect the queue and mark the result done.                                 │          │
+│  #8   Pen│Acceptance check                                                            │          │
+│  #9   Pen│A person confirms the interaction works.                                    │          │
+│  #10  Pen│Kind                                                                        │          │
+│  #11  Pen│< Human >   click / Space to change                                         │          │
+│  #12  Pen│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  #13  Pen│                                                                            │          │
+│  #14  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  #15  Pen│                                                                            │          │
+│  #16  Pen╰────────────────────────────────────────────────────────────────────────────╯          │
+│  #17  Pending  Workspace cleanup · case 17 economy medium││                                      │
+│  #18  Pending  Instance isolation · case … economy medium││                                      │
+│  #19  Pending  Queue pagination · case 19  economy medium││                                      │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RETRY RUNS CURRENT TASK · 100x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · <t> |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 120 · Model ─────────────────────────────────╮╭ Details · click for full ────────────╮
+│  #1   Running  Recover a failed check      economy medium││Approve the queue interaction         │
+│› #2   Pending  [Human] Approve the queue … economy medium││#2 · Pending · Human                  │
+│  #3   Pending  Choose the export format    economy medium││                                      │
+│  #4   Pending  Failure recovery · case 4   economy medium││Goal: Inspect the queue and mark the  │
+│  #5   Pending  Workspace cleanup · case 5  economy medium││result done.                          │
+│  #6   Pending  Instance isolation · case 6 economy medium││                                      │
+│  #7   Pending  Queue pagination · case 7   economy medium││Check: A person confirms the          │
+│  #8   Pending  Keyboard navigation · case… economy medium││interaction works.                    │
+│  #9   Pending  Search matching · case 9    economy medium││                                      │
+│  #10  Pending  Failure recovery · case 10  economy medium││Attempts: 0 · $0.00                   │
+│  #11  Pending  Workspace cleanup · case 11 economy medium││                                      │
+│  #12  Pending  Instance isolation · case … economy medium││Models:                               │
+│  #13  Pending  Queue pagination · case 13  economy medium││Execution: economy / medium           │
+│  #14  Pending  Keyboard navigation · case… economy medium││Review: capable / high                │
+│  #15  Pending  Search matching · case 15   economy medium││Validation: capable / high            │
+│  #16  Pending  Failure recovery · case 16  economy medium││Remediation: capable / high           │
+│  #17  Pending  Workspace cleanup · case 17 economy medium││                                      │
+│  #18  Pending  Instance isolation · case … economy medium││                                      │
+│  #19  Pending  Queue pagination · case 19  economy medium││                                      │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING QUEUE MENU · 100x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · <t> |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ────────────────────────────────────────────────────────────────────────────────────╮
+│› #2 [D Mark done]                                                                                │
+│  #2 [Enter Details]                                                                              │
+│  [a Add]                                                                                         │
+│  #2 [B Stop after]                                                                               │
+│  [i Insert]                                                                                      │
+│  #2 [e Edit]                                                                                     │
+│  #2 [m Move]                                                                                     │
+│  #2 [b Break down]                                                                               │
+│  #2 [c Models]                                                                                   │
+│  #2 [x Cancel]                                                                                   │
+│  #2 [R Supersede]                                                                                │
+│  [o Import]                                                                                      │
+│  [E Export]                                                                                      │
+│  [f Filter]                                                                                      │
+│  [/ Search]                                                                                      │
+│  [S Stats]                                                                                       │
+│  [l Events]                                                                                      │
+│  [? Help]                                                                                        │
+│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PENDING QUEUE · 120x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 120 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│  #1   Failed   Recover a failed check                  economy medium││Approve the queue interaction                 │
+│› #2   Pending  [Human] Approve the queue interaction   economy medium││#2 · Pending · Human                          │
+│  #3   Pending  Choose the export format                economy medium││                                              │
+│  #4   Pending  Failure recovery · case 4               economy medium││Goal: Inspect the queue and mark the result   │
+│  #5   Pending  Workspace cleanup · case 5              economy medium││done.                                         │
+│  #6   Pending  Instance isolation · case 6             economy medium││                                              │
+│  #7   Pending  Queue pagination · case 7               economy medium││Check: A person confirms the interaction      │
+│  #8   Pending  Keyboard navigation · case 8            economy medium││works.                                        │
+│  #9   Pending  Search matching · case 9                economy medium││                                              │
+│  #10  Pending  Failure recovery · case 10              economy medium││Attempts: 0 · $0.00                           │
+│  #11  Pending  Workspace cleanup · case 11             economy medium││                                              │
+│  #12  Pending  Instance isolation · case 12            economy medium││Models:                                       │
+│  #13  Pending  Queue pagination · case 13              economy medium││Execution: economy / medium                   │
+│  #14  Pending  Keyboard navigation · case 14           economy medium││Review: capable / high                        │
+│  #15  Pending  Search matching · case 15               economy medium││Validation: capable / high                    │
+│  #16  Pending  Failure recovery · case 16              economy medium││Remediation: capable / high                   │
+│  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
+│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
+│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE MORE ACTIONS · 120x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› #2 [D Mark done]                                                                                                    │
+│  #2 [Enter Details]                                                                                                  │
+│  [a Add]                                                                                                             │
+│  #2 [B Stop after]                                                                                                   │
+│  [i Insert]                                                                                                          │
+│  #2 [e Edit]                                                                                                         │
+│  #2 [m Move]                                                                                                         │
+│  #2 [b Break down]                                                                                                   │
+│  #2 [c Models]                                                                                                       │
+│  #2 [x Cancel]                                                                                                       │
+│  #2 [R Supersede]                                                                                                    │
+│  [o Import]                                                                                                          │
+│  [E Export]                                                                                                          │
+│  [f Filter]                                                                                                          │
+│  [/ Search]                                                                                                          │
+│  [S Stats]                                                                                                           │
+│  [l Events]                                                                                                          │
+│  [? Help]                                                                                                            │
+│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ EDITING SELECTED TASK · 120x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 120 · M╭ Edit task ─────────────────────────────────────────────────────────────────╮────────────────────╮
+│  #1   Failed   Reco│Title, goal, and acceptance check are required.                             │ion                 │
+│› #2   Pending  [Hum│Blank execution fields use defaults; with a new model, blank effort means   │                    │
+│  #3   Pending  Choo│none.                                                                       │                    │
+│  #4   Pending  Fail│Title                                                                       │d mark the result   │
+│  #5   Pending  Work│Approve the queue interaction▏                                              │                    │
+│  #6   Pending  Inst│Goal                                                                        │                    │
+│  #7   Pending  Queu│Inspect the queue and mark the result done.                                 │he interaction      │
+│  #8   Pending  Keyb│Acceptance check                                                            │                    │
+│  #9   Pending  Sear│A person confirms the interaction works.                                    │                    │
+│  #10  Pending  Fail│Kind                                                                        │                    │
+│  #11  Pending  Work│< Human >   click / Space to change                                         │                    │
+│  #12  Pending  Inst│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  #13  Pending  Queu│                                                                            │m                   │
+│  #14  Pending  Keyb│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  #15  Pending  Sear│                                                                            │                    │
+│  #16  Pending  Fail╰────────────────────────────────────────────────────────────────────────────╯h                   │
+│  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
+│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
+│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RETRY RUNS CURRENT TASK · 120x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · <t> |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 120 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│  #1   Running  Recover a failed check                  economy medium││Approve the queue interaction                 │
+│› #2   Pending  [Human] Approve the queue interaction   economy medium││#2 · Pending · Human                          │
+│  #3   Pending  Choose the export format                economy medium││                                              │
+│  #4   Pending  Failure recovery · case 4               economy medium││Goal: Inspect the queue and mark the result   │
+│  #5   Pending  Workspace cleanup · case 5              economy medium││done.                                         │
+│  #6   Pending  Instance isolation · case 6             economy medium││                                              │
+│  #7   Pending  Queue pagination · case 7               economy medium││Check: A person confirms the interaction      │
+│  #8   Pending  Keyboard navigation · case 8            economy medium││works.                                        │
+│  #9   Pending  Search matching · case 9                economy medium││                                              │
+│  #10  Pending  Failure recovery · case 10              economy medium││Attempts: 0 · $0.00                           │
+│  #11  Pending  Workspace cleanup · case 11             economy medium││                                              │
+│  #12  Pending  Instance isolation · case 12            economy medium││Models:                                       │
+│  #13  Pending  Queue pagination · case 13              economy medium││Execution: economy / medium                   │
+│  #14  Pending  Keyboard navigation · case 14           economy medium││Review: capable / high                        │
+│  #15  Pending  Search matching · case 15               economy medium││Validation: capable / high                    │
+│  #16  Pending  Failure recovery · case 16              economy medium││Remediation: capable / high                   │
+│  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
+│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
+│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING QUEUE MENU · 120x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · <t> |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› #2 [D Mark done]                                                                                                    │
+│  #2 [Enter Details]                                                                                                  │
+│  [a Add]                                                                                                             │
+│  #2 [B Stop after]                                                                                                   │
+│  [i Insert]                                                                                                          │
+│  #2 [e Edit]                                                                                                         │
+│  #2 [m Move]                                                                                                         │
+│  #2 [b Break down]                                                                                                   │
+│  #2 [c Models]                                                                                                       │
+│  #2 [x Cancel]                                                                                                       │
+│  #2 [R Supersede]                                                                                                    │
+│  [o Import]                                                                                                          │
+│  [E Export]                                                                                                          │
+│  [f Filter]                                                                                                          │
+│  [/ Search]                                                                                                          │
+│  [S Stats]                                                                                                           │
+│  [l Events]                                                                                                          │
+│  [? Help]                                                                                                            │
+│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -756,11 +756,11 @@ fn real_tui_restart_recovers_stale_checkpoint_by_keyboard_and_mouse() -> Result 
         checkpoint_intent(&f, true)?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 130, 36)?;
         let before = t.screen("paused checkpoint and restart control", |s| {
-            s.contains("Current #1 · Paused") && s.contains("[T Restart]")
+            s.contains("Current #1 · Paused")
         })?;
         assert!(t.mouse_capture());
         if mouse {
-            t.click("T Restart")?;
+            t.click_action("T Restart")?;
         } else {
             t.send("T")?;
         }
@@ -1259,8 +1259,8 @@ fn stopped_checkpoint_delivery_change_runs_from_real_pty_with_keyboard_and_mouse
         })?;
         if mouse {
             t.click("4 Config")?;
-            t.screen("configuration navigation", |s| s.contains("g Git delivery"))?;
-            t.click("g Git delivery")?;
+            t.screen("configuration navigation", |s| s.contains("╭ Config "))?;
+            t.click_action("g Git delivery")?;
         } else {
             t.send("4g")?;
         }
@@ -1282,7 +1282,7 @@ fn stopped_checkpoint_delivery_change_runs_from_real_pty_with_keyboard_and_mouse
         if mouse {
             t.click("1 Current")?;
             t.screen("current navigation", |s| s.contains("r Run"))?;
-            t.click("r Run")?;
+            t.click_action("r Run")?;
         } else {
             t.send("1r")?;
         }
@@ -1335,7 +1335,7 @@ exec /usr/bin/git "$@"
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 35)?;
         t.screen("run available", |s| s.contains("r Run"))?;
         if mouse {
-            t.click("r Run")?;
+            t.click_action("r Run")?;
         } else {
             t.send("r")?;
         }
@@ -1343,7 +1343,7 @@ exec /usr/bin/git "$@"
         assert!(!preparing.contains("Run blocked"), "{preparing}");
         crate::support::record("DELIVERY PREPARING", mouse, &preparing);
         if mouse {
-            t.click("p Pause")?;
+            t.click_action("p Pause")?;
         } else {
             t.send("p")?;
         }
@@ -1356,7 +1356,7 @@ exec /usr/bin/git "$@"
         );
         fs::write(f.scratch.path().join("release-fetch"), "")?;
         if mouse {
-            t.click("r Resume")?;
+            t.click_action("r Resume")?;
         } else {
             t.send("r")?;
         }
@@ -2009,7 +2009,7 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
             s.contains("Recover a hook-changed checkpoint")
         })?;
         if mouse {
-            t.click("Enter Details")?;
+            t.click_action("Enter Details")?;
         } else {
             t.send("\r")?;
         }

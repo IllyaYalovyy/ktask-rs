@@ -1,5 +1,5 @@
 @@ REAL 1 Current · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
@@ -16,13 +16,13 @@
 │• #3 created: Cancel and    ││Current.                              │
 │  copy                      ││                                      │
 │                            ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#3 [u Readiness] [F8 More actions]
 Copied to the queue as #3
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 2 Queue · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
@@ -37,15 +37,15 @@ Copied to the queue as #3
 │                                        ││                          │
 │                                        ││Check: Survives restart   │
 │                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
+│                                        ││                          │
+│                                        ││Models:                   │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#3 [u Readiness] [F8 More actions]
 Copied to the queue as #3
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 3 History · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
@@ -61,64 +61,64 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures]
-[f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help]
-[q Quit]
+#2 [C Copy to queue] [F8 More actions]
 Copied to the queue as #3
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 4 Config · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────╮
-│Project: project                                                    │
-│Storage: SQLite output and instance check artifacts. k: usage and   │
+│Storage: task output and instance check artifacts. k: usage and     │
 │cleanup · b: build caches · R: resource limits.                     │
 │Preferences: saved per project and instance.                        │
 │                                                                    │
 │Mouse: Enabled                                                      │
 │Planner approval: Automatic                                         │
 │Delivery: direct via /                                              │
+│Dependencies: manual external setup; Current Task and Configuration │
+│offer r Recheck when a prerequisite is missing. CLI require declares│
+│prerequisites before a task starts.                                 │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Copied to the queue as #3
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 5 About · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
  About
 
 ╭ About ─────────────────────────────────────────────────────────────╮
-│ktask RS · <ver> · ktask-dev                                        │
+│ktask RS                                                            │
 │A visual workspace for supervising AI coding tasks.                 │
 │                                                                    │
-│Tasks, revisions, approvals, history and events:                    │
-│relational SQLite. Import/export uses real files.                   │
-│Execution, checks, review, validation, remediation and task         │
-│breakdown are real,                                                 │
-│run by Codex, Claude Code or OpenCode per role.                     │
+│Codex, Claude Code or OpenCode can execute, review and validate     │
+│tasks.                                                              │
+│                                                                    │
+│Production and development use separate data roots.                 │
+│--demo uses simulated tasks. --paths shows data locations.          │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [Esc Back] [? Help] [q Quit]
-
-
+[Esc Back] [F8 More actions]
 Copied to the queue as #3
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE STATS · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
-╭ Project statistics · SQLite ───────────────────────────────────────╮
+╭ Project statistics ────────────────────────────────────────────────╮
 │Queue: 1                                                            │
 │History: 2                                                          │
 │Attempts: 0 (0 failed/interrupted)                                  │
@@ -132,12 +132,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+╰────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE EVENTS · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
@@ -154,13 +154,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE HELP · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │Changes save immediately. r runs the current task in a background   │
 │supervisor; p pauses it.                                            │
@@ -181,4 +181,4 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

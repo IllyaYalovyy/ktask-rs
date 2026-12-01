@@ -1,5 +1,5 @@
 @@ RUNNING USAGE MINIMUM · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
  Queue · last task
@@ -16,13 +16,13 @@
 │• Current task attempt      ││                                      │
 │  recorded                  ││                                      │
 │• #1 created: Running usage ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING USAGE DETAILS MINIMUM · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · running                           │
 │Outcome: No outcome recorded                                        │
@@ -43,9 +43,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING USAGE EXACT MINIMUM · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Revision 1 · Running usage                                          │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
@@ -66,9 +66,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING USAGE EXACT MINIMUM · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
@@ -89,4 +89,4 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

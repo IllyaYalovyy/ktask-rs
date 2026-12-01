@@ -1,5 +1,5 @@
 @@ CURRENT ACTIVITY · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -16,13 +16,13 @@
 │• Latest event detailed     ││Current.                              │
 │  context continues here    ││                                      │
 │• Event 8                   ││                                      │
+│• Event 7                   ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT ACTIVITY · 100x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -46,14 +46,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │• Event 8                                   ││                                                    │
 │• Event 7                                   ││                                                    │
 │• Event 6                                   ││                                                    │
+│• Event 5                                   ││                                                    │
+│• Event 4                                   ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
-[q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED CURRENT ACTIVITY · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -67,11 +67,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
 │Failed · AI                 ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
+│Tokens none reported yet    │╰──────────────────────────────────────╯
+╰────────────────────────────╯╭ Report · attempt 1 · o: raw log ─────╮
+╭ Activity · #1 · l: all ────╮│Outcome: Recorded failure             │
+│• Stop event visible        ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
-│• Stop event visible        ││Outcome: Recorded failure             │
-╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

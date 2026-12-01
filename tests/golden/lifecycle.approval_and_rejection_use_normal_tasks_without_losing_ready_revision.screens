@@ -1,5 +1,5 @@
 @@ NEEDS APPROVAL · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs approval   |   Queue 3 · History 0
  Queue · Next #2: Approve the queue interaction
@@ -16,13 +16,13 @@
 │• Configuration applied ·   ││                                      │
 │  session only              ││                                      │
 │• Mock workspace reset      ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [B Stop after] [v Approve] [n Reject] [D Mark done] [c Models]
-[e Edit] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [v Approve] [F8 More actions]
 Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REJECT REVISION · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs approval   |   Queue 1 · History 0
  Queue · last task
@@ -39,8 +39,8 @@ Configuration applied · session only
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [B Stop after] [v Approve] [n Reject] [D Mark done] [c Models]
-[e Edit] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [v Approve] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

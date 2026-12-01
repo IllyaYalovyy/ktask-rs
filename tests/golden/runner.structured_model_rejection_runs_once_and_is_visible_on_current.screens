@@ -1,5 +1,5 @@
 @@ PROVIDER REJECTION CURRENT setting=model · 120x36 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Session: Run one · stopped · Task #1 stopped (configuration): execution model rejected by Codex for codex/execution (e…
@@ -29,9 +29,9 @@
 │  codex/execution (exit 1):…                ││does not exist or you do not have access to                             │
 │• Workflow · Implement · repair round 0/10  ││it","param":"model","status":404},"type":"turn.failed"}. Fix the model  │
 │• Current task attempt recorded             ││setting before retrying                                                 │
+│• #1 created: Rejected provider model       ││                                                                        │
+│                                            ││Remediation · failed · codex/remediation verdict: remediation model     │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

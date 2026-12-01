@@ -1,5 +1,5 @@
 @@ MARK DONE FORM · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -16,13 +16,13 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
+│                            ││check.                                │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Recover a failed check                                           │
 │Done · AI                                                           │
@@ -43,9 +43,9 @@ Mock workspace · changes last only for this session
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY RESOLUTION · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Execution: economy / medium                                         │
 │Review: capable / high                                              │
@@ -66,4 +66,4 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

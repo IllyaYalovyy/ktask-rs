@@ -1,5 +1,5 @@
 @@ PROJECTS AT 70 x 22 · 70x22 · keyboard
- ktask-dev  / beta-lib   SQLite · real tasks   Projects: 2 need you ·
+ beta-lib   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #221 · Needs approval   |   Queue 1 · History 0
  Queue · last task
@@ -15,14 +15,14 @@
 │                                        ││State: Needs approval     │
 │                                        ││Runner: not running       │
 │                                        ││Current: #221 Approve the │
+│                                        ││beta plan · Needs approval│
+│                                        ││Queue: 1 unfinished ·     │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix]
-[? Help] [q Quit]
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS IN THE SIMULATOR · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -38,9 +38,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[i Investigate] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

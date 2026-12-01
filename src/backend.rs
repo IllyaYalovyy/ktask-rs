@@ -94,8 +94,6 @@ pub(crate) trait Backend {
     fn stored_task(&self, _id: usize) -> Option<&crate::application::Task> {
         None
     }
-    /// The header's description of the data on screen.
-    fn label(&self) -> &'static str;
     /// The Config or About screen's text.
     fn information(&self, screen: &Screen) -> String;
     /// Buttons on the Config screen; their keys work only when listed.

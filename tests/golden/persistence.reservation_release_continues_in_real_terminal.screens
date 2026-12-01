@@ -1,13 +1,12 @@
 @@ RESERVATION RELEASE MOUSE CONTINUATION · 110x42 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                            │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource   │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
 │limits.                                                                                                     │
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
@@ -35,22 +34,22 @@
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Cleaned 1 attempt(s), 33 bytes · batch limit reached; reopen Storage for more
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESERVATION RELEASE KEYBOARD CONTINUATION · 110x42 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                            │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource   │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
 │limits.                                                                                                     │
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
@@ -78,22 +77,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Cleaned 0 attempt(s), 0 bytes · batch limit reached; reopen Storage for more
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESERVATION RELEASE KEYBOARD COMPLETION · 110x42 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
  Config
 
 ╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                            │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource   │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
 │limits.                                                                                                     │
 │Preferences: saved per project and instance.                                                                │
 │                                                                                                            │
@@ -121,9 +120,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Cleaned 1 attempt(s), 0 bytes
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

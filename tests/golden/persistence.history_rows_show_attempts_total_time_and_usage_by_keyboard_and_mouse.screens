@@ -1,5 +1,5 @@
 @@ HISTORY STATISTICS · 70x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
  Queue · no queued work
@@ -17,14 +17,14 @@
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures]
-[f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help]
-[q Quit]
+#3 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY STATISTICS · 100x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
  Queue · no queued work
@@ -42,9 +42,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                               ││Attempts: 0 · none yet           │
 │                                                               ││                                 │
 │                                                               ││Models:                          │
+│                                                               ││Execution: unconfigured / none   │
+│                                                               ││Review: unconfigured / none      │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear]
-[E Export] [S Stats] [? Help] [q Quit]
-
+#3 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

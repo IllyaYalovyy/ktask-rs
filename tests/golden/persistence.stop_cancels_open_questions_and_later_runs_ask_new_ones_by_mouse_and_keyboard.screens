@@ -1,5 +1,5 @@
 @@ OTHER QUESTION STILL OPEN · 120x34 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Needs input · runner stopped · <t> |   Queue 2 · History 0
  Queue · Next #1: Asks the owner
@@ -16,6 +16,9 @@
 │Budget 0 of 3 used                          ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
 │• Keep the other task question open?        ││                                                                        │
@@ -26,15 +29,12 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#2 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OTHER QUESTION ANSWERED · 120x34 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Needs input · runner stopped · <t> |   Queue 2 · History 0
  Queue · Next #1: Asks the owner
@@ -51,6 +51,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Budget 0 of 3 used                          ││                                                                        │
 │Run blocked (6) · u Readiness               ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
 │• Answer saved; the task continues          ││                                                                        │
@@ -61,15 +64,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#2 [r Resume] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK PENDING · 120x34 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Needs input · runner stopped · <t> |   Queue 2 · History 0
  Queue · Next #1: Asks the owner
@@ -97,14 +97,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#2 [r Resume] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEW QUESTION · 120x34 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 1
  Queue · last task
@@ -121,6 +121,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Budget 0 of 3 used                          ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• Which behavior should the new attempt use?││                                                                        │
@@ -131,15 +134,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  use?                                      ││                                                                        │
 │• Existing attempt resumed                  ││                                                                        │
 │• Answer saved; the task continues          ││                                                                        │
-│• What was the earlier owner decision?      ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEW QUESTION ANSWERED · 120x34 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 1
  Queue · last task
@@ -156,6 +156,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Budget 0 of 3 used                          ││                                                                        │
 │Run blocked (6) · u Readiness               ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
 │• Answer saved; the task continues          ││                                                                        │
@@ -166,10 +169,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Which behavior should the first attempt   ││                                                                        │
 │  use?                                      ││                                                                        │
 │• Existing attempt resumed                  ││                                                                        │
-│• Answer saved; the task continues          ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+#1 [r Resume] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

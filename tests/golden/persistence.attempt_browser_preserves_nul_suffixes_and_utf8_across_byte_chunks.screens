@@ -1,5 +1,5 @@
 @@ CURRENT NUL OUTPUT FIRST BYTE CHUNK · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -20,9 +20,9 @@
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT KEYBOARD BROWSE AFTER NUL · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -43,9 +43,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT KEYBOARD SELECT AFTER NUL · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -66,9 +66,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MOUSE BROWSE AFTER NUL · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -89,9 +89,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MOUSE BROWSE SELECTION · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -112,9 +112,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT KEYBOARD SEARCH AFTER NUL · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqq                                                          │
@@ -135,9 +135,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT KEYBOARD SEARCH SELECTION · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqq                                                          │
@@ -158,9 +158,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MOUSE SEARCH AFTER NUL · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqq                                                          │
@@ -181,9 +181,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MOUSE SEARCH SELECTION · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqq                                                          │
@@ -204,9 +204,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT UTF8 MATCH LANDS IN CHUNK OWNING FIRST BYTE · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqqqq                                                        │
@@ -227,9 +227,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT UTF8 SEARCH ACROSS BYTE READ BOUNDARY · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: qqqqqqqq界éSCAN_END␀␀TAIL_AFTER_NUL                          │
 │Output page 1 / 1 · chunk 16 / 17 · 8 records · newest first ·      │
@@ -250,9 +250,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT NUL AND UTF8 SEARCH ACROSS INTERLEAVED RECORDS · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: dddd🦀LEFT␀␀é界CROSS_RECORD_AFTER                            │
 │Output page 1 / 1 · chunk 1 / 17 · 8 records · newest first ·       │
@@ -273,9 +273,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 14 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY NUL OUTPUT FIRST BYTE CHUNK · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -296,9 +296,9 @@ Sent 14 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY KEYBOARD BROWSE AFTER NUL · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -319,9 +319,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY KEYBOARD SELECT AFTER NUL · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -342,9 +342,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MOUSE BROWSE AFTER NUL · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -365,9 +365,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MOUSE BROWSE SELECTION · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -388,9 +388,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY KEYBOARD SEARCH AFTER NUL · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqq                                                          │
@@ -411,9 +411,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY KEYBOARD SEARCH SELECTION · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqq                                                          │
@@ -434,9 +434,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MOUSE SEARCH AFTER NUL · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqq                                                          │
@@ -457,9 +457,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MOUSE SEARCH SELECTION · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqq                                                          │
@@ -480,9 +480,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY UTF8 MATCH LANDS IN CHUNK OWNING FIRST BYTE · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │ppppppppppppppppppppppppppppppppéàAFTER_NUL_COPY␀␀qqqqqqqqqqqqqqqqqq│
 │qqqqqqqqqqqq                                                        │
@@ -503,9 +503,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY UTF8 SEARCH ACROSS BYTE READ BOUNDARY · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: qqqqqqqq界éSCAN_END␀␀TAIL_AFTER_NUL                          │
 │Output page 1 / 1 · chunk 16 / 17 · 8 records · newest first ·      │
@@ -526,9 +526,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY NUL AND UTF8 SEARCH ACROSS INTERLEAVED RECORDS · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: dddd🦀LEFT␀␀é界CROSS_RECORD_AFTER                            │
 │Output page 1 / 1 · chunk 1 / 17 · 8 records · newest first ·       │
@@ -549,4 +549,4 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

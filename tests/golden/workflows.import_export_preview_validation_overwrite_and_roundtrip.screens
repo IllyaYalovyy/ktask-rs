@@ -1,5 +1,5 @@
 @@ IMPORT PREVIEW · 120x30 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -23,14 +23,14 @@
 │  #15  Pending  Search matching · case 15               economy medium││Remediation: capable / high                   │
 │  #16  Pending  Failure recovery · case 16              economy medium││                                              │
 │  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
+│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
+│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [c Models] [s Stop] [T Restart] [D Mark done] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OVERWRITE CONFIRMATION · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 122 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -54,9 +54,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  #13  Pending  Queue pagination · case 13              economy medium││                                              │
 │  #14  Pending  Keyboard navigation · case 14           economy medium││                                              │
 │  #15  Pending  Search matching · case 15               economy medium││                                              │
+│  #16  Pending  Failure recovery · case 16              economy medium││                                              │
+│  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models] [D Mark done] [x Cancel]
-[R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Imported 2 tasks · simulated files only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

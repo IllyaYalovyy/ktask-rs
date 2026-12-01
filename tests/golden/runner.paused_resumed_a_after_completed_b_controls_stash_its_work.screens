@@ -1,5 +1,5 @@
 @@ PAUSED RESUMED A CONTROL action=stop issuer=keyboard · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 1
  Session: Queue · stopped · Stopped: Paused resumed A verdict
@@ -33,14 +33,14 @@
 │• Existing attempt resumed                  ││                                                                                            │
 │• Supervisor yielded this attempt for resume││                                                                                            │
 │• Paused; useful work and session retained  ││                                                                                            │
+│• Pause requested; stopping worker          ││                                                                                            │
+│• Workflow · Implement · repair round 0/10  ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED RESUMED A CONTROL action=stop issuer=mouse · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 1
  Session: Queue · stopped · Stopped: Paused resumed A verdict
@@ -74,14 +74,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Existing attempt resumed                  ││                                                                                            │
 │• Supervisor yielded this attempt for resume││                                                                                            │
 │• Paused; useful work and session retained  ││                                                                                            │
+│• Pause requested; stopping worker          ││                                                                                            │
+│• Workflow · Implement · repair round 0/10  ││                                                                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Run] [F8 More actions]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED RESUMED A CONTROL action=done issuer=keyboard · 140x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Session: Queue · complete · no queued work · Paused resumed A verdict
@@ -115,14 +115,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 #1 marked done · changes stashed as "ktask: task #1 attempt #1" (git stash list)
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED RESUMED A CONTROL action=done issuer=mouse · 140x40 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Session: Queue · complete · no queued work · Paused resumed A verdict
@@ -156,9 +156,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 #1 marked done · changes stashed as "ktask: task #1 attempt #1" (git stash list)
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

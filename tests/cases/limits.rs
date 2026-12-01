@@ -288,6 +288,18 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
     Ok(())
 }
 
+fn assert_raise_leads(screen: &str, rows: u16) {
+    let bar = screen
+        .lines()
+        .nth(usize::from(rows - 3))
+        .unwrap_or_default();
+    assert_eq!(
+        bar.trim_end(),
+        "#1 [+ Raise and resume] [F8 More actions]",
+        "{screen}"
+    );
+}
+
 #[test]
 fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> Result {
     for (cols, rows) in SIZES {
@@ -296,21 +308,22 @@ fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> 
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             t.screen("task ready", |s| s.contains("[r Run]"))?;
             if mouse {
-                t.click("r Run")?;
+                t.click_action("r Run")?;
             } else {
                 t.send("r")?;
             }
             let paused = t.screen("pause with its limit", |s| {
                 s.contains("Limit scratch_bytes")
                     && s.contains("Now 1048576 · needed")
+                    && s.contains("#1 [+ Raise and resume]")
                     && s.contains("+ Raise to 4194304")
-                    && s.contains("[+ Raise and resume]")
             })?;
+            assert_raise_leads(&paused, rows);
             crate::support::record("resource-pause", mouse, &paused);
             f.supervisor_stopped()?;
-            t.still("paused", |s| s.contains("[r Resume]"))?;
+
             if mouse {
-                t.click("r Resume")?;
+                t.click_action("r Resume")?;
             } else {
                 t.send("r")?;
             }
@@ -324,11 +337,11 @@ fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> 
                 t.send("\x1b")?;
             }
             t.screen("refusal closed", |s| !s.contains("New value"))?;
-            if mouse {
-                t.click("+ Raise and resume")?;
-            } else {
-                t.send("+")?;
-            }
+            press(&mut t, mouse, "2 Queue", "2")?;
+            let queued = t.screen("queued resource pause", |s| s.contains("Queue · 1 shown"))?;
+            assert_raise_leads(&queued, rows);
+            crate::support::record("resource-pause-queue", mouse, &queued);
+            press(&mut t, mouse, "+ Raise and resume", "+")?;
             let dialog = t.screen("raise dialog", |s| {
                 s.contains("New value") && s.contains("4194304") && s.contains("[Raise and resume]")
             })?;
@@ -343,6 +356,7 @@ fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> 
             assert_eq!(check_runs(&f), "xx", "the interrupted check is rerun once");
             assert_eq!(setting(&f, "scratch_bytes")?["value"], 4194304);
             f.supervisor_stopped()?;
+            press(&mut t, mouse, "1 Current", "1")?;
             let done = t.screen("queue complete", |s| {
                 s.contains("Queue complete") && s.contains("Session: Queue · complete")
             })?;
@@ -374,9 +388,9 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
             } else {
                 t.send("4")?;
             }
-            t.screen("configuration", |s| s.contains("[R Limits]"))?;
+            t.screen("configuration", |s| s.contains("╭ Config "))?;
             if mouse {
-                t.click("R Limits")?;
+                t.click_action("R Limits")?;
             } else {
                 t.send("R")?;
             }
@@ -645,7 +659,7 @@ fn truncated_evidence_in_terminal(cols: u16, rows: u16, mouse: bool) -> Result {
     }
     t.screen("history", |s| s.contains("History · 1 shown"))?;
     if mouse {
-        t.click("Enter Details")?;
+        t.click_action("Enter Details")?;
     } else {
         t.send("\r")?;
     }
@@ -1061,7 +1075,7 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             t.screen("task ready", |s| s.contains("[r Run]"))?;
             if mouse {
-                t.click("r Run")?;
+                t.click_action("r Run")?;
             } else {
                 t.send("r")?;
             }
@@ -1070,8 +1084,8 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
                     && s.contains("Limit storage_max_bytes")
                     && s.contains("Now 1048576")
                     && s.contains("needed ")
+                    && s.contains("#1 [+ Raise and resume]")
                     && s.contains("+ Raise to ")
-                    && s.contains("[+ Raise and resume]")
             })?;
             f.supervisor_stopped()?;
             let pause = storage_pause(&f)?;
@@ -1104,10 +1118,11 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
                     "{paused}"
                 );
             }
+            assert_raise_leads(&paused, rows);
             crate::support::record("storage-pause", mouse, &paused);
-            t.still("paused", |s| s.contains("[r Resume]"))?;
+
             if mouse {
-                t.click("r Resume")?;
+                t.click_action("r Resume")?;
             } else {
                 t.send("r")?;
             }

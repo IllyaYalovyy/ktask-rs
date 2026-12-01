@@ -1,5 +1,5 @@
 @@ BREAKDOWN · 100x28 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -12,18 +12,18 @@
 │Model econ│Original and attempts move to History. Cancel changes nothing.              │──────────╮
 │Cost $0.08│Step 1 title                                                                │          │
 │          │Implement the focused change▏                                               │          │
-╰──────────│Step 2 title                                                                │          │
-╭ Activity │Verify the acceptance checks                                                │          │
-│• #1 stopp│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  starts i│                                                                            │          │
-│• Check fa│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• Executio│                                                                            │          │
-│• Stopped ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                            ││Expected 240 tasks; received 239.                   │
-│                                            ││Execution stopped after a failing check.            │
+│          │Step 2 title                                                                │          │
+│          │Verify the acceptance checks                                                │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+╭ Activity │                                                                            │          │
+│• #1 stopp╰────────────────────────────────────────────────────────────────────────────╯          │
+│  starts it fresh                           ││PASS  queue fixture 64                              │
+│• Check failed · #1                         ││FAIL  final_page_includes_last_row                  │
+│• Execution stopped                         ││Expected 240 tasks; received 239.                   │
+│• Stopped for a decision                    ││Execution stopped after a failing check.            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
-[q Quit]
+#1 [r Run] [F8 More actions]
 #1 stopped · changes stashed (mock) · Run starts it fresh
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

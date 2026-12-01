@@ -1,5 +1,5 @@
 @@ CHECK TIMEOUT REMEDIATION PAUSED · 120x34 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -16,25 +16,25 @@
 │Can run · u Readiness                       ││completed\n' (timeout 1000 ms)                                          │
 │Starting checks✗ failed                     ││suite started                                                           │
 │Remediation ! interrupted                   ││stage 1 complete                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│Check build timed out after 1000 ms.                                    │
-│• Supervisor yielded this attempt for resume││Command: if test -f result.txt; then exit 0; fi; /usr/bin/printf 'suite │
-│• Paused; useful work and session retained  ││started\nstage 1 complete\n'; sleep 1.3; printf 'suite completed\n'     │
-│• Pause requested; stopping worker          ││Partial output:                                                         │
-│• Workflow · Starting checks · repair round ││suite started                                                           │
-│  0/10                                      ││stage 1 complete                                                        │
-│• Supervisor started                        ││Full log:                                                               │
-│• Current task attempt recorded             ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
-│• #1 created: Finish a progressing          ││state/ktask-dev/evidence/attempt-1/step-1.log                           │
-│  verification                              ││Diagnosing check timeout: codex/remediation · read-only                 │
+│                                            ││                                                                        │
+│                                            ││Check build timed out after 1000 ms.                                    │
+│                                            ││Command: if test -f result.txt; then exit 0; fi; /usr/bin/printf 'suite │
+╰────────────────────────────────────────────╯│started\nstage 1 complete\n'; sleep 1.3; printf 'suite completed\n'     │
+╭ Activity · #1 · l: all ────────────────────╮│Partial output:                                                         │
+│• Supervisor yielded this attempt for resume││suite started                                                           │
+│• Paused; useful work and session retained  ││stage 1 complete                                                        │
+│• Pause requested; stopping worker          ││Full log:                                                               │
+│• Workflow · Starting checks · repair round ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
+│  0/10                                      ││state/ktask-dev/evidence/attempt-1/step-1.log                           │
+│• Supervisor started                        ││Diagnosing check timeout: codex/remediation · read-only                 │
+│• Current task attempt recorded             ││                                                                        │
+│• #1 created: Finish a progressing          ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK TIMEOUT EXTENSION PASSED · 120x34 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -62,14 +62,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK TIMEOUT REMEDIATION PAUSED · 120x34 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -80,26 +80,26 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
 │Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Tokens 60 new · 40 cached · 10 out          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│70 new tokens + 1 call(s) unreported        ││result.txt                                                              │
-│Budget 0 of 3 used                          ││Check build: /usr/bin/printf 'suite started\nstage 1 complete\n'; sleep │
-│Can run · u Readiness                       ││1.3; printf 'suite completed\n' (timeout 1000 ms)                       │
-│Execution   ✓ succeeded                     ││suite started                                                           │
-│Checks      ✗ failed                        ││stage 1 complete                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│Check build timed out after 1000 ms.                                    │
-│• Supervisor yielded this attempt for resume││Command: /usr/bin/printf 'suite started\nstage 1 complete\n'; sleep     │
-│• Paused; useful work and session retained  ││1.3; printf 'suite completed\n'                                         │
-│• Pause requested; stopping worker          ││Partial output:                                                         │
-│• Workflow · Check · repair round 0/10      ││suite started                                                           │
-│• Workflow · Implement · repair round 0/10  ││stage 1 complete                                                        │
-│• Supervisor started                        ││Full log:                                                               │
-│• Current task attempt recorded             ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
-│• #1 created: Finish a progressing          ││state/ktask-dev/evidence/attempt-1/step-2.log                           │
-│  verification                              ││Diagnosing check timeout: codex/remediation · read-only                 │
+│Tokens 60 new · 40 cached · 10 out          ││execution: codex/execution · new session                                │
+│70 new tokens + 1 call(s) unreported        ││Worker claim (unverified) · complete: Verified result                   │
+│Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
+│Can run · u Readiness                       ││result.txt                                                              │
+│Execution   ✓ succeeded                     ││Check build: /usr/bin/printf 'suite started\nstage 1 complete\n'; sleep │
+│Checks      ✗ failed                        ││1.3; printf 'suite completed\n' (timeout 1000 ms)                       │
+│Remediation ! interrupted                   ││suite started                                                           │
+│                                            ││stage 1 complete                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│Check build timed out after 1000 ms.                                    │
+╭ Activity · #1 · l: all ────────────────────╮│Command: /usr/bin/printf 'suite started\nstage 1 complete\n'; sleep     │
+│• Supervisor yielded this attempt for resume││1.3; printf 'suite completed\n'                                         │
+│• Paused; useful work and session retained  ││Partial output:                                                         │
+│• Pause requested; stopping worker          ││suite started                                                           │
+│• Workflow · Check · repair round 0/10      ││stage 1 complete                                                        │
+│• Workflow · Implement · repair round 0/10  ││Full log:                                                               │
+│• Supervisor started                        ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
+│• Current task attempt recorded             ││state/ktask-dev/evidence/attempt-1/step-2.log                           │
+│• #1 created: Finish a progressing          ││Diagnosing check timeout: codex/remediation · read-only                 │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

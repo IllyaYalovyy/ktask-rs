@@ -1120,10 +1120,6 @@ impl Backend for DemoWorkspace {
             }))
     }
 
-    fn label(&self) -> &'static str {
-        "MOCK DATA · session only"
-    }
-
     fn information(&self, screen: &Screen) -> String {
         let on = |on: bool, yes: &'static str, no: &'static str| if on { yes } else { no };
         if screen.view == View::Config {
@@ -1145,10 +1141,8 @@ impl Backend for DemoWorkspace {
             )
         } else {
             format!(
-                "{} · {}\nInstance: {}\n\nA visual workspace for supervising AI coding tasks.\n\nMOCK DATA: tasks, models, execution, and file operations\nare simulated; no backend, AI calls, or task CLI yet.\n\nDevelopment and production have separate app roots.\nUse --paths to inspect this instance's paths.",
-                crate::PRODUCT,
-                env!("CARGO_PKG_VERSION"),
-                screen.instance.name()
+                "{}\n\nA visual workspace for supervising AI coding tasks.\n\nMOCK DATA: tasks, models, execution, and file operations\nare simulated; no backend, AI calls, or task CLI yet.\n\nDevelopment and production have separate app roots.\nUse --paths to inspect this instance's paths.",
+                crate::PRODUCT
             )
         }
     }

@@ -1,5 +1,5 @@
 @@ changed screens report in attempt summary · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   | ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Session: Run one · c│#1 Change a screen                                                          │ter 0 repair rounds
@@ -29,14 +29,14 @@
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
 │                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-╰────────────────────│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │────────────────────╯
-[Copy] [C Copy to que│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │ [E Export] [S Stats]
-[? Help] [q Quit]    │                                                                            │
-                     ╰────────────────────────────────────────────────────────────────────────────╯
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+│                    │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [C Copy to queue] ╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Run one · c│Outcome: Checks, independent review and validation passed after 0 repair    │ter 0 repair rounds
@@ -66,14 +66,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                    │execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 · │                    │
 │                    │Find transcript                                                             │                    │
 │                    │▏                                                                           │                    │
-╰────────────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │────────────────────╯
-[Copy] [C Copy to que│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ [E Export] [S Stats]
-[? Help] [q Quit]    │[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │
-                     │[Up] [Down] [Close] [Copy]                                                  │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+╰────────────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │────────────────────╯
+#1 [C Copy to queue] │[Up] [Down] [Close] [Copy]                                                  │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report in attempt summary · 80x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  │#1 Change a screen                                                          │
  │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │…
@@ -91,14 +91,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ││review verdict · succeeded (open Reviews or Results for findings)           ││
 ││Step 4 · validation · succeeded · codex/validation                          ││
 ││validation verdict · succeeded (open Reviews or Results for findings)       ││
-╰│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │╯
-[│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │
-[│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │
- │                                                                            │
+││[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  ││
+││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             ││
+╰│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │╯
+#│                                                                            │
 R╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 80x24 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  │Outcome: Checks, independent review and validation passed after 0 repair    │…
@@ -116,9 +116,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ││Revision 1 · Change a screen                                                ││
 ││Find transcript                                                             ││
 ││▏                                                                           ││
-╰│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │╯
-[│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │
-[│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │
- │[Up] [Down] [Close] [Copy]                                                  │
+││[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  ││
+││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             ││
+╰│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │╯
+#│[Up] [Down] [Close] [Copy]                                                  │
 R╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

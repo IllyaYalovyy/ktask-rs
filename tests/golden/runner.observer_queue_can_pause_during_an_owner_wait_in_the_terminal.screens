@@ -1,5 +1,5 @@
 @@ WAITING QUEUE CAN PAUSE · 90x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · waiting · Awaiting answer to current task
@@ -12,23 +12,23 @@
 │Model codex/remediation / none              │╭ Question from the worker · r: answer ────╮
 │Active <t> · waited <t>                     ││Which content?                            │
 │Tokens 60 new · 40 cached · 10 out          │╰──────────────────────────────────────────╯
-╰────────────────────────────────────────────╯╭ Report · attempt 1 · o: raw log ─────────╮
-╭ Activity · #1 · l: all ────────────────────╮│Outcome: Waiting                          │
-│• Supervisor yielded this attempt for resume││                                          │
-│• Which content?                            ││Worker claim (unverified):                │
-│• Workflow · Implement · repair round 0/10  ││Need direction                            │
+│70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ─────────╮
+│Budget 0 of 3 used                          ││Outcome: Waiting                          │
+│Execution   ✓ succeeded                     ││                                          │
+│Repair      ✓ succeeded                     ││Worker claim (unverified):                │
+╰────────────────────────────────────────────╯│Need direction                            │
+╭ Activity · #1 · l: all ────────────────────╮│                                          │
+│• Supervisor yielded this attempt for resume││Remediation · waiting · codex/remediation │
+│• Which content?                            ││verdict: Owner action is required before  │
+│• Workflow · Implement · repair round 0/10  ││delivery can continue                     │
 │• Supervisor started                        ││                                          │
-│• Current task attempt recorded             ││Remediation · waiting · codex/remediation │
-│• #1 created: Pause before an owner answer  ││verdict: Owner action is required before  │
-│                                            ││delivery can continue                     │
+│• Current task attempt recorded             ││                                          │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Answer] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models]
-[e Edit] [u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
+#1 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE PAUSED WHILE WAITING · 90x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -41,23 +41,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Model codex/remediation / none              │╭ Question from the worker · r: answer ────╮
 │Active <t> · waited <t>                     ││Which content?                            │
 │Tokens 60 new · 40 cached · 10 out          │╰──────────────────────────────────────────╯
-╰────────────────────────────────────────────╯╭ Report · attempt 1 · o: raw log ─────────╮
-╭ Activity · #1 · l: all ────────────────────╮│Outcome: Waiting                          │
-│• Pause requested; stopping worker          ││                                          │
-│• Supervisor yielded this attempt for resume││Worker claim (unverified):                │
-│• Which content?                            ││Need direction                            │
+│70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ─────────╮
+│Budget 0 of 3 used                          ││Outcome: Waiting                          │
+│Execution   ✓ succeeded                     ││                                          │
+│Repair      ✓ succeeded                     ││Worker claim (unverified):                │
+╰────────────────────────────────────────────╯│Need direction                            │
+╭ Activity · #1 · l: all ────────────────────╮│                                          │
+│• Pause requested; stopping worker          ││Remediation · waiting · codex/remediation │
+│• Supervisor yielded this attempt for resume││verdict: Owner action is required before  │
+│• Which content?                            ││delivery can continue                     │
 │• Workflow · Implement · repair round 0/10  ││                                          │
-│• Supervisor started                        ││Remediation · waiting · codex/remediation │
-│• Current task attempt recorded             ││verdict: Owner action is required before  │
-│• #1 created: Pause before an owner answer  ││delivery can continue                     │
+│• Supervisor started                        ││                                          │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
-[q Quit]
+#1 [r Answer] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER DOES NOT RESTART PAUSED QUEUE · 90x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -70,23 +70,23 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Model codex/remediation / none              │╭ Report · attempt 1 · o: raw log ─────────╮
 │Active <t> · waited <t>                     ││Outcome: Waiting                          │
 │Tokens 60 new · 40 cached · 10 out          ││                                          │
-╰────────────────────────────────────────────╯│Worker claim (unverified):                │
-╭ Activity · #1 · l: all ────────────────────╮│Need direction                            │
+│70 new tokens + 1 call(s) unreported        ││Worker claim (unverified):                │
+│Budget 0 of 3 used                          ││Need direction                            │
+│Can run · u Readiness                       ││                                          │
+│Execution   ✓ succeeded                     ││Remediation · waiting · codex/remediation │
+╰────────────────────────────────────────────╯│verdict: Owner action is required before  │
+╭ Activity · #1 · l: all ────────────────────╮│delivery can continue                     │
 │• Answer saved; the task continues          ││                                          │
-│• Pause requested; stopping worker          ││Remediation · waiting · codex/remediation │
-│• Supervisor yielded this attempt for resume││verdict: Owner action is required before  │
-│• Which content?                            ││delivery can continue                     │
+│• Pause requested; stopping worker          ││Supervisor outcome: Which content?        │
+│• Supervisor yielded this attempt for resume││                                          │
+│• Which content?                            ││                                          │
 │• Workflow · Implement · repair round 0/10  ││                                          │
-│• Supervisor started                        ││Supervisor outcome: Which content?        │
-│• Current task attempt recorded             ││                                          │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
-[q Quit]
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAITING QUEUE CAN PAUSE · 110x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · waiting · Awaiting answer to current task
@@ -112,14 +112,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Current task attempt recorded             ││                                                              │
 │• #1 created: Pause before an owner answer  ││                                                              │
 │                                            ││                                                              │
+│                                            ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE PAUSED WHILE WAITING · 110x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -145,14 +145,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor started                        ││                                                              │
 │• Current task attempt recorded             ││                                                              │
 │• #1 created: Pause before an owner answer  ││                                                              │
+│                                            ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Answer] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER DOES NOT RESTART PAUSED QUEUE · 110x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
@@ -178,9 +178,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement · repair round 0/10  ││                                                              │
 │• Supervisor started                        ││                                                              │
 │• Current task attempt recorded             ││                                                              │
+│• #1 created: Pause before an owner answer  ││                                                              │
+│                                            ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

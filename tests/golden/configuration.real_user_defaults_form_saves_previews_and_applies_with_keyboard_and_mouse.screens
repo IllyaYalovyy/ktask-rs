@@ -1,5 +1,5 @@
 @@ No current task · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
@@ -63,22 +63,21 @@
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output · 100x70 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -134,43 +133,44 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│Preference│Saved once for this user and instance. A project registered later starts    │          │
-│          │with them and selects the default profile; existing projects, tasks and     │          │
-│Mouse: Ena│attempts keep their own settings.                                           │          │
-│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
-│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
-│Dependenci│and base branch.                                                            │ a        │
-│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
-│          │beside these before anything changes.                                       │          │
-│Defaults a│planning provider/model                                                     │          │
-│u User def│▏                                                                           │          │
-│f Profiles│planning effort (optional)                                                  │          │
-│w Work cat│                                                                            │ediate    │
-│code, docu│execution provider/model                                                    │          │
-│L Review l│                                                                            │n) and the│
-│project's │execution effort (optional)                                                 │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│review provider/model                                                       │          │
-│i Report l│                                                                            │ole in m  │
-│Defaults. │review effort (optional)                                                    │          │
-│E Export s│                                                                            │.         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│          │Saved once for this user and instance. A project registered later starts    │          │
+│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
+│Planner ap│attempts keep their own settings.                                           │          │
+│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
+│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
+│prerequisi│and base branch.                                                            │          │
+│          │Choose "Preview applying to this project" to see this project's values      │          │
+│Defaults a│beside these before anything changes.                                       │          │
+│u User def│planning provider/model                                                     │          │
+│f Profiles│▏                                                                           │          │
+│w Work cat│planning effort (optional)                                                  │ediate    │
+│code, docu│                                                                            │          │
+│L Review l│execution provider/model                                                    │n) and the│
+│project's │                                                                            │          │
+│Checks: li│execution effort (optional)                                                 │          │
+│Keyboard r│                                                                            │          │
+│i Report l│review provider/model                                                       │ole in m  │
+│Defaults. │                                                                            │          │
+│E Export s│review effort (optional)                                                    │.         │
+│          │                                                                            │          │
 │          │validation provider/model                                                   │          │
 │          │                                                                            │          │
 │          │validation effort (optional)                                                │          │
@@ -205,43 +205,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS FORM · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│Preference│Saved once for this user and instance. A project registered later starts    │          │
-│          │with them and selects the default profile; existing projects, tasks and     │          │
-│Mouse: Ena│attempts keep their own settings.                                           │          │
-│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
-│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
-│Dependenci│and base branch.                                                            │ a        │
-│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
-│          │beside these before anything changes.                                       │          │
-│Defaults a│planning provider/model                                                     │          │
-│u User def│claude/opus                                                                 │          │
-│f Profiles│planning effort (optional)                                                  │          │
-│w Work cat│high                                                                        │ediate    │
-│code, docu│execution provider/model                                                    │          │
-│L Review l│claude/opus                                                                 │n) and the│
-│project's │execution effort (optional)                                                 │          │
-│Checks: li│high                                                                        │          │
-│Keyboard r│review provider/model                                                       │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │review effort (optional)                                                    │          │
-│E Export s│high                                                                        │.         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│          │Saved once for this user and instance. A project registered later starts    │          │
+│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
+│Planner ap│attempts keep their own settings.                                           │          │
+│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
+│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
+│prerequisi│and base branch.                                                            │          │
+│          │Choose "Preview applying to this project" to see this project's values      │          │
+│Defaults a│beside these before anything changes.                                       │          │
+│u User def│planning provider/model                                                     │          │
+│f Profiles│claude/opus                                                                 │          │
+│w Work cat│planning effort (optional)                                                  │ediate    │
+│code, docu│high                                                                        │          │
+│L Review l│execution provider/model                                                    │n) and the│
+│project's │claude/opus                                                                 │          │
+│Checks: li│execution effort (optional)                                                 │          │
+│Keyboard r│high                                                                        │          │
+│i Report l│review provider/model                                                       │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│review effort (optional)                                                    │.         │
+│          │high                                                                        │          │
 │          │validation provider/model                                                   │          │
 │          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
@@ -276,22 +276,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Apply user defaults to this project? · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -305,14 +304,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │u User defaults: what new projects start with; preview and apply them here.                       │
 │f Profiles: named role models to reuse; select one here or as the new-project default.            │
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, docu╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
-│L Review l│Defaults saved for new projects. This project keeps its settings unless you │n) and the│
-│project's │apply them.                                                                 │          │
-│Checks: li│Applying keeps check commands, remote and base branch, and changes no       │          │
-│Keyboard r│existing task or attempt.                                                   │          │
-│i Report l│                                                                            │ole in m  │
-│Defaults. │profile: none (unchanged)                                                   │          │
-│E Export s│planning model: claude/opus / high (unchanged)                              │.         │
+│code, documents or art; override per project.                                                     │
+│L Review l╭ Apply user defaults to this project? ──────────────────────────────────────╮n) and the│
+│project's │Defaults saved for new projects. This project keeps its settings unless you │          │
+│Checks: li│apply them.                                                                 │          │
+│Keyboard r│Applying keeps check commands, remote and base branch, and changes no       │          │
+│i Report l│existing task or attempt.                                                   │ole in m  │
+│Defaults. │                                                                            │          │
+│E Export s│profile: none (unchanged)                                                   │.         │
+│          │planning model: claude/opus / high (unchanged)                              │          │
 │          │execution model: claude/opus / high (unchanged)                             │          │
 │          │review model: claude/opus / high (unchanged)                                │          │
 │          │validation model: claude/opus / high (unchanged)                            │          │
@@ -347,22 +347,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 User defaults saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS PREVIEW · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -376,14 +375,15 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │u User defaults: what new projects start with; preview and apply them here.                       │
 │f Profiles: named role models to reuse; select one here or as the new-project default.            │
 │w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, docu╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
-│L Review l│Defaults saved for new projects. This project keeps its settings unless you │n) and the│
-│project's │apply them.                                                                 │          │
-│Checks: li│Applying keeps check commands, remote and base branch, and changes no       │          │
-│Keyboard r│existing task or attempt.                                                   │          │
-│i Report l│                                                                            │ole in m  │
-│Defaults. │profile: none (unchanged)                                                   │          │
-│E Export s│planning model: claude/opus / high (unchanged)                              │.         │
+│code, documents or art; override per project.                                                     │
+│L Review l╭ Apply user defaults to this project? ──────────────────────────────────────╮n) and the│
+│project's │Defaults saved for new projects. This project keeps its settings unless you │          │
+│Checks: li│apply them.                                                                 │          │
+│Keyboard r│Applying keeps check commands, remote and base branch, and changes no       │          │
+│i Report l│existing task or attempt.                                                   │ole in m  │
+│Defaults. │                                                                            │          │
+│E Export s│profile: none (unchanged)                                                   │.         │
+│          │planning model: claude/opus / high (unchanged)                              │          │
 │          │execution model: claude/opus / high (unchanged)                             │          │
 │          │review model: claude/opus / high (unchanged)                                │          │
 │          │validation model: claude/opus / high (unchanged)                            │          │
@@ -418,22 +418,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 User defaults saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults applied to this project · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -489,22 +488,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 User defaults applied to this project
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Planner approval: Review required · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -560,43 +559,44 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 User defaults applied to this project
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
-│resource l╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│Preference│Saved once for this user and instance. A project registered later starts    │          │
-│          │with them and selects the default profile; existing projects, tasks and     │          │
-│Mouse: Ena│attempts keep their own settings.                                           │          │
-│Planner ap│Blank model clears a role. A profile or project override takes precedence   │          │
-│Delivery: │over these models. Never inherited: the check command, directories, remote  │          │
-│Dependenci│and base branch.                                                            │ a        │
-│prerequisi│Choose "Preview applying to this project" to see this project's values      │          │
-│          │beside these before anything changes.                                       │          │
-│Defaults a│planning provider/model                                                     │          │
-│u User def│claude/opus▏                                                                │          │
-│f Profiles│planning effort (optional)                                                  │          │
-│w Work cat│high                                                                        │ediate    │
-│code, docu│execution provider/model                                                    │          │
-│L Review l│claude/opus                                                                 │n) and the│
-│project's │execution effort (optional)                                                 │          │
-│Checks: li│high                                                                        │          │
-│Keyboard r│review provider/model                                                       │          │
-│i Report l│claude/opus                                                                 │ole in m  │
-│Defaults. │review effort (optional)                                                    │          │
-│E Export s│high                                                                        │.         │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
+│resource limits.                                                                                  │
+│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│          │Saved once for this user and instance. A project registered later starts    │          │
+│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
+│Planner ap│attempts keep their own settings.                                           │          │
+│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
+│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
+│prerequisi│and base branch.                                                            │          │
+│          │Choose "Preview applying to this project" to see this project's values      │          │
+│Defaults a│beside these before anything changes.                                       │          │
+│u User def│planning provider/model                                                     │          │
+│f Profiles│claude/opus▏                                                                │          │
+│w Work cat│planning effort (optional)                                                  │ediate    │
+│code, docu│high                                                                        │          │
+│L Review l│execution provider/model                                                    │n) and the│
+│project's │claude/opus                                                                 │          │
+│Checks: li│execution effort (optional)                                                 │          │
+│Keyboard r│high                                                                        │          │
+│i Report l│review provider/model                                                       │ole in m  │
+│Defaults. │claude/opus                                                                 │          │
+│E Export s│review effort (optional)                                                    │.         │
+│          │high                                                                        │          │
 │          │validation provider/model                                                   │          │
 │          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
@@ -631,22 +631,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 User defaults applied to this project
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -667,7 +666,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                   │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
-│E Export s╭ Project checks ────────────────────────────────────────────────────────────╮.         │
+│E Export settings and o Import settings move this project's settings to another computer.         │
+│          ╭ Project checks ────────────────────────────────────────────────────────────╮          │
 │          │Select a check, then Apply to edit or enable/disable.                       │          │
 │          │No checks configured.                                                       │          │
 │          │                                                                            │          │
@@ -702,22 +702,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 User defaults applied to this project
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -734,11 +733,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
-│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Keyboard r│Leave the timeout blank to use the selected class default.                  │          │
-│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
-│Defaults. │Name                                                                        │          │
-│E Export s│▏                                                                           │.         │
+│Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard r╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│i Report l│Leave the timeout blank to use the selected class default.                  │ole in m  │
+│Defaults. │Checks cannot change during running, paused or waiting attempts.            │          │
+│E Export s│Name                                                                        │.         │
+│          │▏                                                                           │          │
 │          │Command                                                                     │          │
 │          │                                                                            │          │
 │          │Working directory (relative)                                                │          │
@@ -773,22 +773,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 User defaults applied to this project
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST CHECK FORM · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -805,11 +804,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
-│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Keyboard r│Leave the timeout blank to use the selected class default.                  │          │
-│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
-│Defaults. │Name                                                                        │          │
-│E Export s│▏                                                                           │.         │
+│Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard r╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│i Report l│Leave the timeout blank to use the selected class default.                  │ole in m  │
+│Defaults. │Checks cannot change during running, paused or waiting attempts.            │          │
+│E Export s│Name                                                                        │.         │
+│          │▏                                                                           │          │
 │          │Command                                                                     │          │
 │          │                                                                            │          │
 │          │Working directory (relative)                                                │          │
@@ -844,22 +844,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 User defaults applied to this project
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -915,22 +914,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project checks · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -951,7 +950,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Keyboard remains available with mouse disabled.                                                   │
 │i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
 │Defaults.                                                                                         │
-│E Export s╭ Project checks ────────────────────────────────────────────────────────────╮.         │
+│E Export settings and o Import settings move this project's settings to another computer.         │
+│          ╭ Project checks ────────────────────────────────────────────────────────────╮          │
 │          │Select a check, then Apply to edit or enable/disable.                       │          │
 │          │check [enabled]: true                                                       │          │
 │          │                                                                            │          │
@@ -986,22 +986,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #2 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1018,11 +1017,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
-│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Keyboard r│Leave the timeout blank to use the selected class default.                  │          │
-│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
-│Defaults. │Name                                                                        │          │
-│E Export s│▏                                                                           │.         │
+│Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard r╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│i Report l│Leave the timeout blank to use the selected class default.                  │ole in m  │
+│Defaults. │Checks cannot change during running, paused or waiting attempts.            │          │
+│E Export s│Name                                                                        │.         │
+│          │▏                                                                           │          │
 │          │Command                                                                     │          │
 │          │                                                                            │          │
 │          │Working directory (relative)                                                │          │
@@ -1057,22 +1057,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1089,11 +1088,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │code, documents or art; override per project.                                                     │
 │L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
 │project's default selection.                                                                      │
-│Checks: li╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│Keyboard r│Leave the timeout blank to use the selected class default.                  │          │
-│i Report l│Checks cannot change during running, paused or waiting attempts.            │ole in m  │
-│Defaults. │Name                                                                        │          │
-│E Export s│version-bump                                                                │.         │
+│Checks: list, add, edit, enable or disable.                                                       │
+│Keyboard r╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│i Report l│Leave the timeout blank to use the selected class default.                  │ole in m  │
+│Defaults. │Checks cannot change during running, paused or waiting attempts.            │          │
+│E Export s│Name                                                                        │.         │
+│          │version-bump                                                                │          │
 │          │Command                                                                     │          │
 │          │true                                                                        │          │
 │          │Working directory (relative)                                                │          │
@@ -1128,14 +1128,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 80x24 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  ╭ Edit project check ────────────────────────────────────────────────────────╮
  │Leave the timeout blank to use the selected class default.                  │
@@ -1152,23 +1152,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 ││< Enabled >   click / Space to change                                       ││
 ││Check class                                                                 ││
 ││< Quick >   click / Space to change                                         ││
-╰│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │╯
-[│                                                                            │
-[│[Copy] [Apply] [Cancel] [Up] [Down]                                         │
-[│                                                                            │
+││Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  ││
+││                                                                            ││
+││[Copy] [Apply] [Cancel] [Up] [Down]                                         ││
+╰│                                                                            │╯
 [╰────────────────────────────────────────────────────────────────────────────╯
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 80x24 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                           │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b:│
+│Storage: task output and instance check artifacts. k: usage and cleanup · b:  │
 │build caches · R: resource limits.                                            │
 │Preferences: saved per project and instance.                                  │
 │                                                                              │
@@ -1177,10 +1176,11 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via /                                                        │
 │Dependencies: manual external setup; Current Task and Configuration offer r   │
 │Recheck when a prerequisite is missing. CLI require declares prerequisites    │
+│before a task starts.                                                         │
+│                                                                              │
+│Defaults apply to new tasks; existing revisions stay pinned.                  │
+│u User defaults: what new projects start with; preview and apply them here.   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories]
-[L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings]
-[e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Project configuration saved
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

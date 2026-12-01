@@ -1,5 +1,5 @@
 @@ LARGE USAGE CURRENT · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -16,13 +16,13 @@
 │• Failed check with review  ││Review · failed · codex/fixture-model │
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
+│  recorded                  ││Validation · failed ·                 │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS FIRST · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -43,9 +43,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 246,913,578,024 · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
@@ -66,9 +66,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 197,530,864,218 · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
@@ -89,9 +89,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 175,308,642,196 · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
@@ -112,9 +112,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 153,086,421,974 · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
@@ -135,12 +135,12 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 246,913,578,024 · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
-╭ Project statistics · SQLite ───────────────────────────────────────╮
+╭ Project statistics ────────────────────────────────────────────────╮
 │Queue: 1                                                            │
 │History: 0                                                          │
 │Attempts: 1 (1 failed/interrupted)                                  │
@@ -155,15 +155,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 197,530,864,218 · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
-╭ Project statistics · SQLite ───────────────────────────────────────╮
+╭ Project statistics ────────────────────────────────────────────────╮
 │Queue: 1                                                            │
 │History: 0                                                          │
 │Attempts: 1 (1 failed/interrupted)                                  │
@@ -178,15 +178,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 175,308,642,196 · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
-╭ Project statistics · SQLite ───────────────────────────────────────╮
+╭ Project statistics ────────────────────────────────────────────────╮
 │Queue: 1                                                            │
 │History: 0                                                          │
 │Attempts: 1 (1 failed/interrupted)                                  │
@@ -201,15 +201,15 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 153,086,421,974 · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
-╭ Project statistics · SQLite ───────────────────────────────────────╮
+╭ Project statistics ────────────────────────────────────────────────╮
 │Queue: 1                                                            │
 │History: 0                                                          │
 │Attempts: 1 (1 failed/interrupted)                                  │
@@ -224,12 +224,12 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 246,913,578,024 · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
@@ -250,9 +250,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 197,530,864,218 · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
@@ -273,9 +273,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 175,308,642,196 · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
@@ -296,9 +296,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 153,086,421,974 · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -319,9 +319,9 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE CURRENT · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -360,14 +360,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS FIRST · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · la│Outcome: Failed check with review finding                                   │
@@ -406,14 +406,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
-[Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 246,913,578,024 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · la│Outcome: Failed check with review finding                                   │
@@ -452,14 +452,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
-[Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 197,530,864,218 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · la│Outcome: Failed check with review finding                                   │
@@ -498,14 +498,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
-[Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 175,308,642,196 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · la│Outcome: Failed check with review finding                                   │
@@ -544,14 +544,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
-[Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 153,086,421,974 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · la│Outcome: Failed check with review finding                                   │
@@ -590,14 +590,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
-[Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 246,913,578,024 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -612,7 +612,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Cost $0.000200                              ││                                                    │
 │Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
 │Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics · SQLite ───────────────────────────────────────────────╮          │
+│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
 │Validation│Queue: 1                                                                    │verdict:  │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
@@ -636,14 +636,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 197,530,864,218 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -658,7 +658,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Cost $0.000200                              ││                                                    │
 │Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
 │Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics · SQLite ───────────────────────────────────────────────╮          │
+│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
 │Validation│Queue: 1                                                                    │verdict:  │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
@@ -682,14 +682,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 175,308,642,196 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -704,7 +704,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Cost $0.000200                              ││                                                    │
 │Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
 │Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics · SQLite ───────────────────────────────────────────────╮          │
+│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
 │Validation│Queue: 1                                                                    │verdict:  │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
@@ -728,14 +728,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 153,086,421,974 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -750,7 +750,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Cost $0.000200                              ││                                                    │
 │Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
 │Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics · SQLite ───────────────────────────────────────────────╮          │
+│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
 │Validation│Queue: 1                                                                    │verdict:  │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
@@ -774,14 +774,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Queue · no queued work
@@ -797,14 +797,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures]
-[f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help]
-[q Quit]
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS FIRST · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -825,9 +825,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 246,913,578,024 · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
@@ -848,9 +848,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 197,530,864,218 · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
@@ -871,9 +871,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 175,308,642,196 · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
@@ -894,9 +894,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 153,086,421,974 · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
@@ -917,9 +917,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 246,913,578,024 · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
@@ -940,9 +940,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 197,530,864,218 · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
@@ -963,9 +963,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 175,308,642,196 · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
@@ -986,9 +986,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 153,086,421,974 · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -1009,9 +1009,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Queue · no queued work
@@ -1050,14 +1050,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                               ││                                 │
 │                                                               ││                                 │
 │                                                               ││                                 │
+│                                                               ││                                 │
+│                                                               ││                                 │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear]
-[E Export] [S Stats] [? Help] [q Quit]
-
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS FIRST · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
@@ -1096,14 +1096,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [C C│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Esc Clear]
-[E Export] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 246,913,578,024 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
@@ -1142,14 +1142,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [C C│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Esc Clear]
-[E Export] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 197,530,864,218 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
@@ -1188,14 +1188,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [C C│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Esc Clear]
-[E Export] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 175,308,642,196 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
@@ -1234,14 +1234,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [C C│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Esc Clear]
-[E Export] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 153,086,421,974 · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
@@ -1280,9 +1280,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │review: codex/fixture-judge-1 / high                                        │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [C C│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Esc Clear]
-[E Export] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

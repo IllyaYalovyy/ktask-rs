@@ -1,5 +1,5 @@
 @@ RATE WAIT · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 3 · History 0
  Queue · Next #2: Approve the queue interaction
@@ -16,13 +16,13 @@
 │• Provider rate limit ·     ││RATE LIMIT: wait 3 seconds; retain    │
 │  scheduled resume in 3…    ││attempt/session and active-time budget│
 │• Current running ·         ││                                      │
+│  simulation only           ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Provider rate limit · scheduled resume in 3 seconds (mock)
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAIT NOT CHARGED · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · <t> |   Queue 3 · History 0
 ╭ Project statistics · simulated ────────────────────────────────────╮
@@ -40,7 +40,7 @@ Provider rate limit · scheduled resume in 3 seconds (mock)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Resume] [F8 More actions]
 Current paused · later tasks will not start
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,5 +1,5 @@
 @@ OFFLINE READINESS · 140x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -33,40 +33,40 @@
 │                              │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                              │
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
-╰──────────────────────────────╰────────────────────────────────────────────────────────────────────────────╯──────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OFFLINE CONFIGURATION · 140x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: project                                                                                                                          │
-│Storage: SQLite output and ins╭ Project preferences ───────────────────────────────────────────────────────╮mits.                         │
-│Preferences: saved per project│Saved per project in this instance. Keyboard stays available.               │                              │
-│                              │This policy controls new breakdown and repair tasks.                        │                              │
-│Mouse: Enabled                │Agent network applies to execution and repair workers. On permits network   │                              │
-│Planner approval: Automatic   │access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │                              │
-│Delivery: local via origin/mai│Claude Code and OpenCode cannot enforce Off, so their writable turns are    │                              │
-│Dependencies: manual external │blocked.                                                                    │issing. CLI require declares  │
-│prerequisites before a task st│Check before task runs the project checks on a task's clean starting        │                              │
-│                              │commit; a red start enters bounded automatic repair with the original task  │                              │
-│Defaults apply to new tasks; e│goal.                                                                       │                              │
-│u User defaults: what new proj│Mouse                                                                       │                              │
-│f Profiles: named role models │< Enabled >   click / Space to change                                       │                              │
-│w Work categories: templates t│Planner approval                                                            │ts or art; override per       │
-│project.                      │< Automatic >   click / Space to change                                     │                              │
-│L Review lenses: opt-in specia│Agent network                                                               │ default selection.           │
-│Checks: list, add, edit, enabl│< Off >   click / Space to change                                           │                              │
-│Keyboard remains available wit│Check before task                                                           │                              │
-│i Report limits: time and cost│< Off >   click / Space to change                                           │                              │
-│E Export settings and o Import│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
+│Preferences: saved per project╭ Project preferences ───────────────────────────────────────────────────────╮                              │
+│                              │Saved per project in this instance. Keyboard stays available.               │                              │
+│Mouse: Enabled                │This policy controls new breakdown and repair tasks.                        │                              │
+│Planner approval: Automatic   │Agent network applies to execution and repair workers. On permits network   │                              │
+│Delivery: local via origin/mai│access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │                              │
+│Dependencies: manual external │Claude Code and OpenCode cannot enforce Off, so their writable turns are    │issing. CLI require declares  │
+│prerequisites before a task st│blocked.                                                                    │                              │
+│                              │Check before task runs the project checks on a task's clean starting        │                              │
+│Defaults apply to new tasks; e│commit; a red start enters bounded automatic repair with the original task  │                              │
+│u User defaults: what new proj│goal.                                                                       │                              │
+│f Profiles: named role models │Mouse                                                                       │                              │
+│w Work categories: templates t│< Enabled >   click / Space to change                                       │ts or art; override per       │
+│project.                      │Planner approval                                                            │                              │
+│L Review lenses: opt-in specia│< Automatic >   click / Space to change                                     │ default selection.           │
+│Checks: list, add, edit, enabl│Agent network                                                               │                              │
+│Keyboard remains available wit│< Off >   click / Space to change                                           │                              │
+│i Report limits: time and cost│Check before task                                                           │                              │
+│E Export settings and o Import│< Off >   click / Space to change                                           │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │                              │                                                                            │                              │
@@ -74,9 +74,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [g Git delivery] [k Storage] [R Limits]
-[b Build cache] [i Report limits] [E Export settings] [o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

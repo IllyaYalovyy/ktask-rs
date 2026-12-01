@@ -1,11 +1,11 @@
 @@ MOVE FORM · 110x30 · keyboard
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
  Projects · 4 registered · 0 running · 2 need you
  /tmp/ktask-screens---------------------… is not a project · n adds it
-╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
+╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
 │    beta-lib   ╭ Move project delta-gone ───────────────────────────────────────────────────╮--------------/│
 │›   delta-gone │Now:                                                                        │ec/delta-gone  │
@@ -23,14 +23,14 @@
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [n Add this folder] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[n Add this folder] [F8 More actions]
 This folder is not a project · Enter opens one, n adds this folder
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVED · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -54,14 +54,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Project moved to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/delta-restored
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETE FORM · 110x30 · keyboard
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -85,14 +85,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 The open project cannot be deleted · open another one first, or use ktask project-delete
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WRONG NAME · 110x30 · keyboard
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -116,14 +116,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 The open project cannot be deleted · open another one first, or use ktask project-delete
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETED · 110x30 · keyboard+mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 1 need you · 0 running
+ alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -147,20 +147,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Deleted project beta-lib: 1 tasks, 0 attempts · its folder was not touched
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVE FORM · 110x30 · mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
  Projects · 4 registered · 0 running · 2 need you
  /tmp/ktask-screens---------------------… is not a project · n adds it
-╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
+╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
 │    beta-lib   ╭ Move project delta-gone ───────────────────────────────────────────────────╮--------------/│
 │›   delta-gone │Now:                                                                        │9f/delta-gone  │
@@ -178,14 +178,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [n Add this folder] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[n Add this folder] [F8 More actions]
 This folder is not a project · Enter opens one, n adds this folder
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETE FORM · 110x30 · mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -209,14 +209,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 The open project cannot be deleted · open another one first, or use ktask project-delete
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WRONG NAME · 110x30 · mouse
- ktask-dev  / alpha-app   SQLite · real tasks   Projects: 2 need you · 0 running
+ alpha-app   Projects: 2 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
@@ -240,9 +240,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 The open project cannot be deleted · open another one first, or use ktask project-delete
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

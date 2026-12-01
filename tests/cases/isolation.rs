@@ -75,7 +75,7 @@ fn both_instances_run_side_by_side_in_one_checkout() -> Result {
     fs::write(&sentinel, "production task queue")?;
     let mut prod = Terminal::open_at(PROD, root, 100, 26)?;
     let production = prod.screen("production", |s| {
-        s.contains(" ktask ") && s.contains("MOCK DATA")
+        s.contains("(ktask)") && s.contains("MOCK DATA")
     })?;
     let mut dev = Terminal::open_at(DEV, root, 100, 26)?;
     let development = dev.screen("development", |s| {

@@ -1,5 +1,5 @@
 @@ HISTORY NAVIGATION START · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Queue · no queued work
@@ -15,14 +15,14 @@
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures]
-[f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help]
-[q Quit]
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY DIRECT REVIEW · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -43,9 +43,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
 │[Close] [Copy]                                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY ATTEMPT SUMMARY · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -66,9 +66,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY FIRST REVIEW · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -89,9 +89,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
 │[Close] [Copy]                                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY SECOND REVIEW · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
 ╭ Task details / attempts ───────────────────────────────────────────╮
@@ -109,12 +109,12 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
 │[Close] [Copy]                                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-[f Filter] [/ Search] [Esc Clear] [E Export] [S Stats] [? Help]
-[q Quit]
+╰────────────────────────────────────────────────────────────────────╯
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY FAILURE REASON · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -135,9 +135,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
 │[Close] [Copy]                                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY EARLIER REVIEW · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
 ╭ Task details / attempts ───────────────────────────────────────────╮
@@ -156,6 +156,6 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
 │[Close] [Copy]                                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-[q Quit]
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

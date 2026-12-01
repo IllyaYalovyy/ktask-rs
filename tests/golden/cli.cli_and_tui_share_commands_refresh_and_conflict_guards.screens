@@ -1,5 +1,5 @@
 @@ CLI → TUI · 70x22 · keyboard
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -16,16 +16,16 @@
 │• #1 created: Added through ││Current.                              │
 │  CLI                       ││                                      │
 │                            ││                                      │
+│                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFLICT · 70x22 · mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
 ╭ Edit task ─────────────────────────────────────────────────────────╮
-│Save commits a new revision in SQLite. Earlier attempts remain      │
-│unchanged.                                                          │
+│Save commits a new revision in this project. Earlier attempts       │
+│remain unchanged.                                                   │
 │Title                                                               │
 │Stale TUI change▏                                                   │
 │Goal                                                                │
@@ -43,4 +43,4 @@ Runs happen in a background supervisor; quitting this screen does not…
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

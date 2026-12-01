@@ -1,5 +1,5 @@
 @@ LIVE LOG SELECTED · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -23,14 +23,14 @@
 │  retry/resume (mock)                       ││                                                                        │
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
+│• Execution stopped                         ││                                                                        │
+│• Stopped for a decision                    ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [End Follow] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions] [Copy]
 Current running · simulation only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE LOG UPDATED · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -54,9 +54,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  retry/resume (mock)                       ││                                                                        │
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
+│• Execution stopped                         ││                                                                        │
+│• Stopped for a decision                    ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [End Follow] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions] [Copy]
 Current running · simulation only
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

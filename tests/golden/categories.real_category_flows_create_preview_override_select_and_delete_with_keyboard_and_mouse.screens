@@ -1,5 +1,5 @@
 @@ Existing · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -63,22 +63,21 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
-[q Quit]
+#1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output · 100x70 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -134,22 +133,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -161,16 +160,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│w Work cat│A work category tells AI turns how to execute, review, validate and         │ediate    │
-│code, docu│remediate a kind of work. A project's own category overrides the user scope │          │
-│L Review l│and the built-in code, documents and art categories of the same name;       │n) and the│
-│project's │choose one on a task's form.                                                │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│Categories:                                                                 │          │
-│i Report l│code · built-in scope · project checks apply · Source code: project checks  │ole in m  │
-│Defaults. │gate it and the diff is held to the Clean Code bar.                         │          │
-│E Export s│documents · built-in scope · project checks do not apply · Documents, plans │.         │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work cat╭ Work categories ───────────────────────────────────────────────────────────╮ediate    │
+│code, docu│A work category tells AI turns how to execute, review, validate and         │          │
+│L Review l│remediate a kind of work. A project's own category overrides the user scope │n) and the│
+│project's │and the built-in code, documents and art categories of the same name;       │          │
+│Checks: li│choose one on a task's form.                                                │          │
+│Keyboard r│                                                                            │          │
+│i Report l│Categories:                                                                 │ole in m  │
+│Defaults. │code · built-in scope · project checks apply · Source code: project checks  │          │
+│E Export s│gate it and the diff is held to the Clean Code bar.                         │.         │
+│          │documents · built-in scope · project checks do not apply · Documents, plans │          │
 │          │and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
@@ -205,22 +205,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A new category starts as a copy · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -229,19 +228,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│          ╭ New category ──────────────────────────────────────────────────────────────╮          │
-│Defaults a│A new category starts as a copy of the code category; change what differs.  │          │
-│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
-│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
-│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
-│project's │around every template and cannot be edited here.                            │          │
-│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
-│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
-│i Report l│documents or art-only work.                                                 │ole in m  │
-│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│E Export s│labelled; nothing is saved until Save.                                      │.         │
+│                                                                                                  │
+│Defaults a╭ New category ──────────────────────────────────────────────────────────────╮          │
+│u User def│A new category starts as a copy of the code category; change what differs.  │          │
+│f Profiles│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│w Work cat│Task fields and context are always delivered; a placeholder only chooses    │ediate    │
+│code, docu│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│L Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │n) and the│
+│project's │The supervisor's rules, evidence handling and response schema are added     │          │
+│Checks: li│around every template and cannot be edited here.                            │          │
+│Keyboard r│Save in the project scope to override a user or built-in category of the    │          │
+│i Report l│same name for this project only. Choose Project checks Do not apply for     │ole in m  │
+│Defaults. │documents or art-only work.                                                 │          │
+│E Export s│Preview shows the effective prompt for task #1, with runtime-only parts     │.         │
+│          │labelled; nothing is saved until Save.                                      │          │
 │          │Category name                                                               │          │
 │          │▏                                                                           │          │
 │          │Action                                                                      │          │
@@ -276,22 +276,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID PLACEHOLDER · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -299,20 +298,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Planner approval: Automatic                                                                       │
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisi╭ New category ──────────────────────────────────────────────────────────────╮          │
-│          │A new category starts as a copy of the code category; change what differs.  │          │
-│Defaults a│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│u User def│Task fields and context are always delivered; a placeholder only chooses    │          │
-│f Profiles│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│w Work cat│In a template line, \n is a line break; write \{{ for a literal {{.         │ediate    │
-│code, docu│The supervisor's rules, evidence handling and response schema are added     │          │
-│L Review l│around every template and cannot be edited here.                            │n) and the│
-│project's │Save in the project scope to override a user or built-in category of the    │          │
-│Checks: li│same name for this project only. Choose Project checks Do not apply for     │          │
-│Keyboard r│documents or art-only work.                                                 │          │
-│i Report l│Preview shows the effective prompt for task #1, with runtime-only parts     │ole in m  │
-│Defaults. │labelled; nothing is saved until Save.                                      │          │
-│E Export s│Category name                                                               │.         │
+│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
+│          ╭ New category ──────────────────────────────────────────────────────────────╮          │
+│Defaults a│A new category starts as a copy of the code category; change what differs.  │          │
+│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
+│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
+│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
+│project's │around every template and cannot be edited here.                            │          │
+│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
+│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
+│i Report l│documents or art-only work.                                                 │ole in m  │
+│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│E Export s│labelled; nothing is saved until Save.                                      │.         │
+│          │Category name                                                               │          │
 │          │Poster art                                                                  │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
@@ -347,43 +347,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Preview of the review prompt for task #1. Nothing is saved. · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects╭ New category ──────────────────────────────────────────────────────────────╮
  Current #1│Preview of the review prompt for task #1. Nothing is saved.                 │
  Queue · la│                                                                            │
  Config    │== Work category Poster art (user scope), review template; task content     │
            │filled in; the model reads the supervisor rules first ==                    │
 ╭ Config ──│Independently review the change as a senior engineer holding the Clean Code │──────────╮
-│Project: r│bar: intention-revealing names; small functions that do one thing at one    │          │
-│Storage: S│level of abstraction; no duplication of logic the project already has; no   │hes · R:  │
-│resource l│dead or commented-out code; comments only where the code cannot say it,     │          │
-│Preference│never narration or noise; error handling that does not obscure the logic;   │          │
-│          │no magic values; consistency with the project's existing structure and      │          │
-│Mouse: Ena│conventions; tests that are fast, independent, repeatable and readable,     │          │
-│Planner ap│with none removed, weakened or ignored; no scope creep beyond the task. The │          │
-│Delivery: │change must leave the code at least as clean as it found it. Before         │          │
-│Dependenci│answering, review your own findings: for each one, state its concrete       │ a        │
-│prerequisi│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
-│          │safety or data, performance, or long-term maintenance, for example a test   │          │
-│Defaults a│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│u User def│instead of reused, structure that makes the next change harder, or a        │          │
-│f Profiles│criterion without proof. Each critical finding must identify file:line, a   │          │
-│w Work cat│reachable trigger or demonstrated maintenance cost, the consequence, and a  │ediate    │
-│code, docu│focused correction. Review the full diff once and report all substantiated  │          │
-│L Review l│blockers together. Diagnostic changes that a repair plan authorizes are     │n) and the│
-│project's │judged on their merits, not rejected merely for touching another file.      │          │
-│Checks: li│Task: Existing                                                              │          │
-│Keyboard r│Goal: Goal with {{context}} kept literally                                  │          │
-│i Report l│Criteria:                                                                   │ole in m  │
-│Defaults. │1. First                                                                    │          │
-│E Export s│2. Second                                                                   │.         │
+│Storage: t│bar: intention-revealing names; small functions that do one thing at one    │s · R:    │
+│resource l│level of abstraction; no duplication of logic the project already has; no   │          │
+│Preference│dead or commented-out code; comments only where the code cannot say it,     │          │
+│          │never narration or noise; error handling that does not obscure the logic;   │          │
+│Mouse: Ena│no magic values; consistency with the project's existing structure and      │          │
+│Planner ap│conventions; tests that are fast, independent, repeatable and readable,     │          │
+│Delivery: │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
+│Dependenci│change must leave the code at least as clean as it found it. Before         │ a        │
+│prerequisi│answering, review your own findings: for each one, state its concrete       │          │
+│          │impact. Mark a finding critical only when it harms correctness, behavior,   │          │
+│Defaults a│safety or data, performance, or long-term maintenance, for example a test   │          │
+│u User def│that cannot fail or does not exercise what it claims, logic duplicated      │          │
+│f Profiles│instead of reused, structure that makes the next change harder, or a        │          │
+│w Work cat│criterion without proof. Each critical finding must identify file:line, a   │ediate    │
+│code, docu│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│L Review l│focused correction. Review the full diff once and report all substantiated  │n) and the│
+│project's │blockers together. Diagnostic changes that a repair plan authorizes are     │          │
+│Checks: li│judged on their merits, not rejected merely for touching another file.      │          │
+│Keyboard r│Task: Existing                                                              │          │
+│i Report l│Goal: Goal with {{context}} kept literally                                  │ole in m  │
+│Defaults. │Criteria:                                                                   │          │
+│E Export s│1. First                                                                    │.         │
+│          │2. Second                                                                   │          │
 │          │Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
 │          │review scope, check results, evidence paths, earlier findings, the repair   │          │
@@ -418,43 +418,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Independently validate that the objective was achieved as written, not a nar│          │
 │          │Remediation template                                                        │          │
 │          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
-╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
-[Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
-[o Import s│                                                                            │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
+[e Preferen│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW Goal: Goal with {{context}} kept literally · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects╭ New category ──────────────────────────────────────────────────────────────╮
  Current #1│Preview of the review prompt for task #1. Nothing is saved.                 │
  Queue · la│                                                                            │
  Config    │== Work category Poster art (user scope), review template; task content     │
            │filled in; the model reads the supervisor rules first ==                    │
 ╭ Config ──│Independently review the change as a senior engineer holding the Clean Code │──────────╮
-│Project: r│bar: intention-revealing names; small functions that do one thing at one    │          │
-│Storage: S│level of abstraction; no duplication of logic the project already has; no   │hes · R:  │
-│resource l│dead or commented-out code; comments only where the code cannot say it,     │          │
-│Preference│never narration or noise; error handling that does not obscure the logic;   │          │
-│          │no magic values; consistency with the project's existing structure and      │          │
-│Mouse: Ena│conventions; tests that are fast, independent, repeatable and readable,     │          │
-│Planner ap│with none removed, weakened or ignored; no scope creep beyond the task. The │          │
-│Delivery: │change must leave the code at least as clean as it found it. Before         │          │
-│Dependenci│answering, review your own findings: for each one, state its concrete       │ a        │
-│prerequisi│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
-│          │safety or data, performance, or long-term maintenance, for example a test   │          │
-│Defaults a│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│u User def│instead of reused, structure that makes the next change harder, or a        │          │
-│f Profiles│criterion without proof. Each critical finding must identify file:line, a   │          │
-│w Work cat│reachable trigger or demonstrated maintenance cost, the consequence, and a  │ediate    │
-│code, docu│focused correction. Review the full diff once and report all substantiated  │          │
-│L Review l│blockers together. Diagnostic changes that a repair plan authorizes are     │n) and the│
-│project's │judged on their merits, not rejected merely for touching another file.      │          │
-│Checks: li│Task: Existing                                                              │          │
-│Keyboard r│Goal: Goal with {{context}} kept literally                                  │          │
-│i Report l│Criteria:                                                                   │ole in m  │
-│Defaults. │1. First                                                                    │          │
-│E Export s│2. Second                                                                   │.         │
+│Storage: t│bar: intention-revealing names; small functions that do one thing at one    │s · R:    │
+│resource l│level of abstraction; no duplication of logic the project already has; no   │          │
+│Preference│dead or commented-out code; comments only where the code cannot say it,     │          │
+│          │never narration or noise; error handling that does not obscure the logic;   │          │
+│Mouse: Ena│no magic values; consistency with the project's existing structure and      │          │
+│Planner ap│conventions; tests that are fast, independent, repeatable and readable,     │          │
+│Delivery: │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
+│Dependenci│change must leave the code at least as clean as it found it. Before         │ a        │
+│prerequisi│answering, review your own findings: for each one, state its concrete       │          │
+│          │impact. Mark a finding critical only when it harms correctness, behavior,   │          │
+│Defaults a│safety or data, performance, or long-term maintenance, for example a test   │          │
+│u User def│that cannot fail or does not exercise what it claims, logic duplicated      │          │
+│f Profiles│instead of reused, structure that makes the next change harder, or a        │          │
+│w Work cat│criterion without proof. Each critical finding must identify file:line, a   │ediate    │
+│code, docu│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│L Review l│focused correction. Review the full diff once and report all substantiated  │n) and the│
+│project's │blockers together. Diagnostic changes that a repair plan authorizes are     │          │
+│Checks: li│judged on their merits, not rejected merely for touching another file.      │          │
+│Keyboard r│Task: Existing                                                              │          │
+│i Report l│Goal: Goal with {{context}} kept literally                                  │ole in m  │
+│Defaults. │Criteria:                                                                   │          │
+│E Export s│1. First                                                                    │.         │
+│          │2. Second                                                                   │          │
 │          │Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
 │          │review scope, check results, evidence paths, earlier findings, the repair   │          │
@@ -489,43 +489,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Independently validate that the objective was achieved as written, not a nar│          │
 │          │Remediation template                                                        │          │
 │          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
-╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
-[Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
-[o Import s│                                                                            │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
+[e Preferen│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW [runtime-only context: · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects╭ New category ──────────────────────────────────────────────────────────────╮
  Current #1│Preview of the review prompt for task #1. Nothing is saved.                 │
  Queue · la│                                                                            │
  Config    │== Work category Poster art (user scope), review template; task content     │
            │filled in; the model reads the supervisor rules first ==                    │
 ╭ Config ──│Independently review the change as a senior engineer holding the Clean Code │──────────╮
-│Project: r│bar: intention-revealing names; small functions that do one thing at one    │          │
-│Storage: S│level of abstraction; no duplication of logic the project already has; no   │hes · R:  │
-│resource l│dead or commented-out code; comments only where the code cannot say it,     │          │
-│Preference│never narration or noise; error handling that does not obscure the logic;   │          │
-│          │no magic values; consistency with the project's existing structure and      │          │
-│Mouse: Ena│conventions; tests that are fast, independent, repeatable and readable,     │          │
-│Planner ap│with none removed, weakened or ignored; no scope creep beyond the task. The │          │
-│Delivery: │change must leave the code at least as clean as it found it. Before         │          │
-│Dependenci│answering, review your own findings: for each one, state its concrete       │ a        │
-│prerequisi│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
-│          │safety or data, performance, or long-term maintenance, for example a test   │          │
-│Defaults a│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│u User def│instead of reused, structure that makes the next change harder, or a        │          │
-│f Profiles│criterion without proof. Each critical finding must identify file:line, a   │          │
-│w Work cat│reachable trigger or demonstrated maintenance cost, the consequence, and a  │ediate    │
-│code, docu│focused correction. Review the full diff once and report all substantiated  │          │
-│L Review l│blockers together. Diagnostic changes that a repair plan authorizes are     │n) and the│
-│project's │judged on their merits, not rejected merely for touching another file.      │          │
-│Checks: li│Task: Existing                                                              │          │
-│Keyboard r│Goal: Goal with {{context}} kept literally                                  │          │
-│i Report l│Criteria:                                                                   │ole in m  │
-│Defaults. │1. First                                                                    │          │
-│E Export s│2. Second                                                                   │.         │
+│Storage: t│bar: intention-revealing names; small functions that do one thing at one    │s · R:    │
+│resource l│level of abstraction; no duplication of logic the project already has; no   │          │
+│Preference│dead or commented-out code; comments only where the code cannot say it,     │          │
+│          │never narration or noise; error handling that does not obscure the logic;   │          │
+│Mouse: Ena│no magic values; consistency with the project's existing structure and      │          │
+│Planner ap│conventions; tests that are fast, independent, repeatable and readable,     │          │
+│Delivery: │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
+│Dependenci│change must leave the code at least as clean as it found it. Before         │ a        │
+│prerequisi│answering, review your own findings: for each one, state its concrete       │          │
+│          │impact. Mark a finding critical only when it harms correctness, behavior,   │          │
+│Defaults a│safety or data, performance, or long-term maintenance, for example a test   │          │
+│u User def│that cannot fail or does not exercise what it claims, logic duplicated      │          │
+│f Profiles│instead of reused, structure that makes the next change harder, or a        │          │
+│w Work cat│criterion without proof. Each critical finding must identify file:line, a   │ediate    │
+│code, docu│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│L Review l│focused correction. Review the full diff once and report all substantiated  │n) and the│
+│project's │blockers together. Diagnostic changes that a repair plan authorizes are     │          │
+│Checks: li│judged on their merits, not rejected merely for touching another file.      │          │
+│Keyboard r│Task: Existing                                                              │          │
+│i Report l│Goal: Goal with {{context}} kept literally                                  │ole in m  │
+│Defaults. │Criteria:                                                                   │          │
+│E Export s│1. First                                                                    │.         │
+│          │2. Second                                                                   │          │
 │          │Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
 │          │review scope, check results, evidence paths, earlier findings, the repair   │          │
@@ -560,43 +560,43 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Independently validate that the objective was achieved as written, not a nar│          │
 │          │Remediation template                                                        │          │
 │          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
-╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
-[Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
-[o Import s│                                                                            │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
+[e Preferen│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW RULES · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects╭ New category ──────────────────────────────────────────────────────────────╮
  Current #1│Preview of the review prompt for task #1. Nothing is saved.                 │
  Queue · la│                                                                            │
  Config    │== Work category Poster art (user scope), review template; task content     │
            │filled in; the model reads the supervisor rules first ==                    │
 ╭ Config ──│Independently review the change as a senior engineer holding the Clean Code │──────────╮
-│Project: r│bar: intention-revealing names; small functions that do one thing at one    │          │
-│Storage: S│level of abstraction; no duplication of logic the project already has; no   │hes · R:  │
-│resource l│dead or commented-out code; comments only where the code cannot say it,     │          │
-│Preference│never narration or noise; error handling that does not obscure the logic;   │          │
-│          │no magic values; consistency with the project's existing structure and      │          │
-│Mouse: Ena│conventions; tests that are fast, independent, repeatable and readable,     │          │
-│Planner ap│with none removed, weakened or ignored; no scope creep beyond the task. The │          │
-│Delivery: │change must leave the code at least as clean as it found it. Before         │          │
-│Dependenci│answering, review your own findings: for each one, state its concrete       │ a        │
-│prerequisi│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
-│          │safety or data, performance, or long-term maintenance, for example a test   │          │
-│Defaults a│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│u User def│instead of reused, structure that makes the next change harder, or a        │          │
-│f Profiles│criterion without proof. Each critical finding must identify file:line, a   │          │
-│w Work cat│reachable trigger or demonstrated maintenance cost, the consequence, and a  │ediate    │
-│code, docu│focused correction. Review the full diff once and report all substantiated  │          │
-│L Review l│blockers together. Diagnostic changes that a repair plan authorizes are     │n) and the│
-│project's │judged on their merits, not rejected merely for touching another file.      │          │
-│Checks: li│Task: Existing                                                              │          │
-│Keyboard r│Goal: Goal with {{context}} kept literally                                  │          │
-│i Report l│Criteria:                                                                   │ole in m  │
-│Defaults. │1. First                                                                    │          │
-│E Export s│2. Second                                                                   │.         │
+│Storage: t│bar: intention-revealing names; small functions that do one thing at one    │s · R:    │
+│resource l│level of abstraction; no duplication of logic the project already has; no   │          │
+│Preference│dead or commented-out code; comments only where the code cannot say it,     │          │
+│          │never narration or noise; error handling that does not obscure the logic;   │          │
+│Mouse: Ena│no magic values; consistency with the project's existing structure and      │          │
+│Planner ap│conventions; tests that are fast, independent, repeatable and readable,     │          │
+│Delivery: │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
+│Dependenci│change must leave the code at least as clean as it found it. Before         │ a        │
+│prerequisi│answering, review your own findings: for each one, state its concrete       │          │
+│          │impact. Mark a finding critical only when it harms correctness, behavior,   │          │
+│Defaults a│safety or data, performance, or long-term maintenance, for example a test   │          │
+│u User def│that cannot fail or does not exercise what it claims, logic duplicated      │          │
+│f Profiles│instead of reused, structure that makes the next change harder, or a        │          │
+│w Work cat│criterion without proof. Each critical finding must identify file:line, a   │ediate    │
+│code, docu│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│L Review l│focused correction. Review the full diff once and report all substantiated  │n) and the│
+│project's │blockers together. Diagnostic changes that a repair plan authorizes are     │          │
+│Checks: li│judged on their merits, not rejected merely for touching another file.      │          │
+│Keyboard r│Task: Existing                                                              │          │
+│i Report l│Goal: Goal with {{context}} kept literally                                  │ole in m  │
+│Defaults. │Criteria:                                                                   │          │
+│E Export s│1. First                                                                    │.         │
+│          │2. Second                                                                   │          │
 │          │Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
 │          │review scope, check results, evidence paths, earlier findings, the repair   │          │
@@ -631,22 +631,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │Independently validate that the objective was achieved as written, not a nar│          │
 │          │Remediation template                                                        │          │
 │          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
-╰──────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │──────────╯
-[Copy] [m D│                                                                            │[c Checks]
-[g Git deli│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ngs]
-[o Import s│                                                                            │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
+[e Preferen│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved user category Poster art · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -702,22 +701,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #2 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -728,17 +727,18 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User def╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│f Profiles│A work category tells AI turns how to execute, review, validate and         │          │
-│w Work cat│remediate a kind of work. A project's own category overrides the user scope │ediate    │
-│code, docu│and the built-in code, documents and art categories of the same name;       │          │
-│L Review l│choose one on a task's form.                                                │n) and the│
-│project's │                                                                            │          │
-│Checks: li│Categories:                                                                 │          │
-│Keyboard r│code · built-in scope · project checks apply · Source code: project checks  │          │
-│i Report l│gate it and the diff is held to the Clean Code bar.                         │ole in m  │
-│Defaults. │documents · built-in scope · project checks do not apply · Documents, plans │          │
-│E Export s│and other non-code files: no project checks.                                │.         │
+│u User defaults: what new projects start with; preview and apply them here.                       │
+│f Profiles╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│w Work cat│A work category tells AI turns how to execute, review, validate and         │ediate    │
+│code, docu│remediate a kind of work. A project's own category overrides the user scope │          │
+│L Review l│and the built-in code, documents and art categories of the same name;       │n) and the│
+│project's │choose one on a task's form.                                                │          │
+│Checks: li│                                                                            │          │
+│Keyboard r│Categories:                                                                 │          │
+│i Report l│code · built-in scope · project checks apply · Source code: project checks  │ole in m  │
+│Defaults. │gate it and the diff is held to the Clean Code bar.                         │          │
+│E Export s│documents · built-in scope · project checks do not apply · Documents, plans │.         │
+│          │and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
 │          │Banner · user scope · project checks do not apply · Test category           │          │
@@ -773,22 +773,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (user) · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -797,19 +796,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│          ╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
-│Defaults a│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│u User def│Task fields and context are always delivered; a placeholder only chooses    │          │
-│f Profiles│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│w Work cat│In a template line, \n is a line break; write \{{ for a literal {{.         │ediate    │
-│code, docu│The supervisor's rules, evidence handling and response schema are added     │          │
-│L Review l│around every template and cannot be edited here.                            │n) and the│
-│project's │Save in the project scope to override a user or built-in category of the    │          │
-│Checks: li│same name for this project only. Choose Project checks Do not apply for     │          │
-│Keyboard r│documents or art-only work.                                                 │          │
-│i Report l│Preview shows the effective prompt for task #1, with runtime-only parts     │ole in m  │
-│Defaults. │labelled; nothing is saved until Save.                                      │          │
-│E Export s│Category name                                                               │.         │
+│                                                                                                  │
+│Defaults a╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
+│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
+│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
+│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
+│project's │around every template and cannot be edited here.                            │          │
+│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
+│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
+│i Report l│documents or art-only work.                                                 │ole in m  │
+│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│E Export s│labelled; nothing is saved until Save.                                      │.         │
+│          │Category name                                                               │          │
 │          │Poster art▏                                                                 │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
@@ -844,22 +844,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RENAME REFUSED · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -868,19 +867,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│          ╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
-│Defaults a│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│u User def│Task fields and context are always delivered; a placeholder only chooses    │          │
-│f Profiles│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│w Work cat│In a template line, \n is a line break; write \{{ for a literal {{.         │ediate    │
-│code, docu│The supervisor's rules, evidence handling and response schema are added     │          │
-│L Review l│around every template and cannot be edited here.                            │n) and the│
-│project's │Save in the project scope to override a user or built-in category of the    │          │
-│Checks: li│same name for this project only. Choose Project checks Do not apply for     │          │
-│Keyboard r│documents or art-only work.                                                 │          │
-│i Report l│Preview shows the effective prompt for task #1, with runtime-only parts     │ole in m  │
-│Defaults. │labelled; nothing is saved until Save.                                      │          │
-│E Export s│Category name                                                               │.         │
+│                                                                                                  │
+│Defaults a╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
+│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
+│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
+│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
+│project's │around every template and cannot be edited here.                            │          │
+│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
+│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
+│i Report l│documents or art-only work.                                                 │ole in m  │
+│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│E Export s│labelled; nothing is saved until Save.                                      │.         │
+│          │Category name                                                               │          │
 │          │Banner▏                                                                     │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
@@ -915,22 +915,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #3 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -942,16 +941,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│w Work cat│A work category tells AI turns how to execute, review, validate and         │ediate    │
-│code, docu│remediate a kind of work. A project's own category overrides the user scope │          │
-│L Review l│and the built-in code, documents and art categories of the same name;       │n) and the│
-│project's │choose one on a task's form.                                                │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│Categories:                                                                 │          │
-│i Report l│code · built-in scope · project checks apply · Source code: project checks  │ole in m  │
-│Defaults. │gate it and the diff is held to the Clean Code bar.                         │          │
-│E Export s│documents · built-in scope · project checks do not apply · Documents, plans │.         │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work cat╭ Work categories ───────────────────────────────────────────────────────────╮ediate    │
+│code, docu│A work category tells AI turns how to execute, review, validate and         │          │
+│L Review l│remediate a kind of work. A project's own category overrides the user scope │n) and the│
+│project's │and the built-in code, documents and art categories of the same name;       │          │
+│Checks: li│choose one on a task's form.                                                │          │
+│Keyboard r│                                                                            │          │
+│i Report l│Categories:                                                                 │ole in m  │
+│Defaults. │code · built-in scope · project checks apply · Source code: project checks  │          │
+│E Export s│gate it and the diff is held to the Clean Code bar.                         │.         │
+│          │documents · built-in scope · project checks do not apply · Documents, plans │          │
 │          │and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
@@ -986,22 +986,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (user) #2 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1010,19 +1009,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│          ╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
-│Defaults a│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│u User def│Task fields and context are always delivered; a placeholder only chooses    │          │
-│f Profiles│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│w Work cat│In a template line, \n is a line break; write \{{ for a literal {{.         │ediate    │
-│code, docu│The supervisor's rules, evidence handling and response schema are added     │          │
-│L Review l│around every template and cannot be edited here.                            │n) and the│
-│project's │Save in the project scope to override a user or built-in category of the    │          │
-│Checks: li│same name for this project only. Choose Project checks Do not apply for     │          │
-│Keyboard r│documents or art-only work.                                                 │          │
-│i Report l│Preview shows the effective prompt for task #1, with runtime-only parts     │ole in m  │
-│Defaults. │labelled; nothing is saved until Save.                                      │          │
-│E Export s│Category name                                                               │.         │
+│                                                                                                  │
+│Defaults a╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
+│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
+│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
+│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
+│project's │around every template and cannot be edited here.                            │          │
+│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
+│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
+│i Report l│documents or art-only work.                                                 │ole in m  │
+│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│E Export s│labelled; nothing is saved until Save.                                      │.         │
+│          │Category name                                                               │          │
 │          │Poster art▏                                                                 │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
@@ -1057,22 +1057,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved project category Poster art · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1128,22 +1127,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #4 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1155,16 +1154,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│w Work cat│A work category tells AI turns how to execute, review, validate and         │ediate    │
-│code, docu│remediate a kind of work. A project's own category overrides the user scope │          │
-│L Review l│and the built-in code, documents and art categories of the same name;       │n) and the│
-│project's │choose one on a task's form.                                                │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│Categories:                                                                 │          │
-│i Report l│code · built-in scope · project checks apply · Source code: project checks  │ole in m  │
-│Defaults. │gate it and the diff is held to the Clean Code bar.                         │          │
-│E Export s│documents · built-in scope · project checks do not apply · Documents, plans │.         │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work cat╭ Work categories ───────────────────────────────────────────────────────────╮ediate    │
+│code, docu│A work category tells AI turns how to execute, review, validate and         │          │
+│L Review l│remediate a kind of work. A project's own category overrides the user scope │n) and the│
+│project's │and the built-in code, documents and art categories of the same name;       │          │
+│Checks: li│choose one on a task's form.                                                │          │
+│Keyboard r│                                                                            │          │
+│i Report l│Categories:                                                                 │ole in m  │
+│Defaults. │code · built-in scope · project checks apply · Source code: project checks  │          │
+│E Export s│gate it and the diff is held to the Clean Code bar.                         │.         │
+│          │documents · built-in scope · project checks do not apply · Documents, plans │          │
 │          │and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
@@ -1199,22 +1199,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (project) · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1223,19 +1222,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│          ╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
-│Defaults a│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│u User def│Task fields and context are always delivered; a placeholder only chooses    │          │
-│f Profiles│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│w Work cat│In a template line, \n is a line break; write \{{ for a literal {{.         │ediate    │
-│code, docu│The supervisor's rules, evidence handling and response schema are added     │          │
-│L Review l│around every template and cannot be edited here.                            │n) and the│
-│project's │Save in the project scope to override a user or built-in category of the    │          │
-│Checks: li│same name for this project only. Choose Project checks Do not apply for     │          │
-│Keyboard r│documents or art-only work.                                                 │          │
-│i Report l│Preview shows the effective prompt for task #1, with runtime-only parts     │ole in m  │
-│Defaults. │labelled; nothing is saved until Save.                                      │          │
-│E Export s│Category name                                                               │.         │
+│                                                                                                  │
+│Defaults a╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
+│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
+│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
+│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
+│project's │around every template and cannot be edited here.                            │          │
+│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
+│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
+│i Report l│documents or art-only work.                                                 │ole in m  │
+│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│E Export s│labelled; nothing is saved until Save.                                      │.         │
+│          │Category name                                                               │          │
 │          │Poster art▏                                                                 │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
@@ -1270,22 +1270,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCOPE SWITCH REFUSED · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1294,19 +1293,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│          ╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
-│Defaults a│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│u User def│Task fields and context are always delivered; a placeholder only chooses    │          │
-│f Profiles│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│w Work cat│In a template line, \n is a line break; write \{{ for a literal {{.         │ediate    │
-│code, docu│The supervisor's rules, evidence handling and response schema are added     │          │
-│L Review l│around every template and cannot be edited here.                            │n) and the│
-│project's │Save in the project scope to override a user or built-in category of the    │          │
-│Checks: li│same name for this project only. Choose Project checks Do not apply for     │          │
-│Keyboard r│documents or art-only work.                                                 │          │
-│i Report l│Preview shows the effective prompt for task #1, with runtime-only parts     │ole in m  │
-│Defaults. │labelled; nothing is saved until Save.                                      │          │
-│E Export s│Category name                                                               │.         │
+│                                                                                                  │
+│Defaults a╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
+│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
+│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
+│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
+│project's │around every template and cannot be edited here.                            │          │
+│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
+│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
+│i Report l│documents or art-only work.                                                 │ole in m  │
+│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│E Export s│labelled; nothing is saved until Save.                                      │.         │
+│          │Category name                                                               │          │
 │          │Poster art                                                                  │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
@@ -1341,14 +1341,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work category · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -1366,8 +1366,8 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││Second                                │
 │                                                          ││                                      │
 │          ╭ Add task ──────────────────────────────────────────────────────────────────╮          │
-│          │Save creates a task in SQLite. Blank execution fields use project defaults; │          │
-│          │with a new model, blank effort means none.                                  │          │
+│          │Save creates a task in this project. Blank execution fields use project     │          │
+│          │defaults; with a new model, blank effort means none.                        │          │
 │          │Needs review creates a draft.                                               │ne        │
 │          │Title                                                                       │          │
 │          │▏                                                                           │one       │
@@ -1412,22 +1412,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                          ││                                      │
 │                                                          ││                                      │
 │                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models]
-[D Mark done] [x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ Storage: SQLite #2 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output #2 · 100x70 · keyboard+mouse
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Poster task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1483,22 +1482,22 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+[e Preferences] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #5 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Poster task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1510,16 +1509,17 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │Defaults apply to new tasks; existing revisions stay pinned.                                      │
 │u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│w Work cat│A work category tells AI turns how to execute, review, validate and         │ediate    │
-│code, docu│remediate a kind of work. A project's own category overrides the user scope │          │
-│L Review l│and the built-in code, documents and art categories of the same name;       │n) and the│
-│project's │choose one on a task's form.                                                │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│Categories:                                                                 │          │
-│i Report l│code · built-in scope · project checks apply · Source code: project checks  │ole in m  │
-│Defaults. │gate it and the diff is held to the Clean Code bar.                         │          │
-│E Export s│documents · built-in scope · project checks do not apply · Documents, plans │.         │
+│f Profiles: named role models to reuse; select one here or as the new-project default.            │
+│w Work cat╭ Work categories ───────────────────────────────────────────────────────────╮ediate    │
+│code, docu│A work category tells AI turns how to execute, review, validate and         │          │
+│L Review l│remediate a kind of work. A project's own category overrides the user scope │n) and the│
+│project's │and the built-in code, documents and art categories of the same name;       │          │
+│Checks: li│choose one on a task's form.                                                │          │
+│Keyboard r│                                                                            │          │
+│i Report l│Categories:                                                                 │ole in m  │
+│Defaults. │code · built-in scope · project checks apply · Source code: project checks  │          │
+│E Export s│gate it and the diff is held to the Clean Code bar.                         │.         │
+│          │documents · built-in scope · project checks do not apply · Documents, plans │          │
 │          │and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
@@ -1554,22 +1554,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+[e Preferences] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (project) #2 · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Poster task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1578,19 +1577,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Delivery: direct via /                                                                            │
 │Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
 │prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│          ╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
-│Defaults a│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│u User def│Task fields and context are always delivered; a placeholder only chooses    │          │
-│f Profiles│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│w Work cat│In a template line, \n is a line break; write \{{ for a literal {{.         │ediate    │
-│code, docu│The supervisor's rules, evidence handling and response schema are added     │          │
-│L Review l│around every template and cannot be edited here.                            │n) and the│
-│project's │Save in the project scope to override a user or built-in category of the    │          │
-│Checks: li│same name for this project only. Choose Project checks Do not apply for     │          │
-│Keyboard r│documents or art-only work.                                                 │          │
-│i Report l│Preview shows the effective prompt for task #2, with runtime-only parts     │ole in m  │
-│Defaults. │labelled; nothing is saved until Save.                                      │          │
-│E Export s│Category name                                                               │.         │
+│                                                                                                  │
+│Defaults a╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
+│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
+│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
+│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
+│project's │around every template and cannot be edited here.                            │          │
+│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
+│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
+│i Report l│documents or art-only work.                                                 │ole in m  │
+│Defaults. │Preview shows the effective prompt for task #2, with runtime-only parts     │          │
+│E Export s│labelled; nothing is saved until Save.                                      │.         │
+│          │Category name                                                               │          │
 │          │Poster art▏                                                                 │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
@@ -1625,22 +1625,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+[e Preferences] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Deleted project category Poster art · 100x70 · keyboard+mouse
- ktask-dev  / run-000000   SQLite · real tasks
+ run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Poster task
  Config
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Project: run-000000                                                                               │
-│Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R:  │
+│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
 │resource limits.                                                                                  │
 │Preferences: saved per project and instance.                                                      │
 │                                                                                                  │
@@ -1696,9 +1695,10 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks]
-[g Git delivery] [k Storage] [R Limits] [b Build cache] [i Report limits] [E Export settings]
-[o Import settings] [e Preferences] [Esc Back] [? Help] [q Quit]
+[e Preferences] [F8 More actions]
 Deleted project category Poster art; it inherits again
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

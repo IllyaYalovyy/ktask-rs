@@ -1,0 +1,162 @@
+@@ HUMAN COMPLETION LEADS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue · Next #2: AI work waiting behind the owner
+ #1 Owner decision
+ Human task · D Mark done when it is done
+╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+│Pending · Human             ││Goal: Decide                          │
+│No attempts yet             ││Proof: Decision recorded              │
+│Run blocked (1) · u Readines│╰──────────────────────────────────────╯
+│Model codex/execution / none│╭ Log · following ─────────────────────╮
+│Budget 0 of 3 used          ││Human task: do the work, then D Mark  │
+╰────────────────────────────╯│done.                                 │
+╭ Activity · #1 · l: all ────╮│                                      │
+│• #1 created: Owner decision││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [D Mark done] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI DETAILS LEAD · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue · Next #2: AI work waiting behind the owner
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
+│  #1   Pending  [Human] Owner decision  ││AI work waiting behind the│
+│› #2   Pending  AI work waiting behind …││owner                     │
+│                                        ││#2 · Queued · AI          │
+│                                        ││                          │
+│                                        ││Goal: Create result.txt   │
+│                                        ││containing verified       │
+│                                        ││                          │
+│                                        ││Check: result.txt contains│
+│                                        ││verified                  │
+│                                        ││                          │
+│                                        ││Attempts: 0 · none yet    │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+#2 [Enter Details] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI COMPLETION IN MENU · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue · Next #2: AI work waiting behind the owner
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ──────────────────────────────────────────────────────╮
+│› #2 [D Mark done]                                                  │
+│  [a Add]                                                           │
+│  #2 [B Stop after]                                                 │
+│  [i Insert]                                                        │
+│  #2 [e Edit]                                                       │
+│  #2 [m Move]                                                       │
+│  #2 [b Break down]                                                 │
+│  #2 [c Models]                                                     │
+│  #2 [x Cancel]                                                     │
+│  #2 [R Supersede]                                                  │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 18               │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HUMAN COMPLETION LEADS · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue · Next #2: AI work waiting behind the owner
+ #1 Owner decision
+ Human task · D Mark done when it is done
+╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+│Pending · Human                             ││Goal: Decide                                                            │
+│No attempts yet                             ││Proof: Decision recorded                                                │
+│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
+│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
+│Budget 0 of 3 used                          ││Human task: do the work, then D Mark done.                              │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│                                                                        │
+╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+│• #1 created: Owner decision                ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [D Mark done] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI DETAILS LEAD · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue · Next #2: AI work waiting behind the owner
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
+│  #1   Pending  [Human] Owner decision                 codex/execution││AI work waiting behind the owner              │
+│› #2   Pending  AI work waiting behind the owner       codex/execution││#2 · Queued · AI                              │
+│                                                                      ││                                              │
+│                                                                      ││Goal: Create result.txt containing verified   │
+│                                                                      ││                                              │
+│                                                                      ││Check: result.txt contains verified           │
+│                                                                      ││                                              │
+│                                                                      ││Attempts: 0 · none yet                        │
+│                                                                      ││                                              │
+│                                                                      ││Models:                                       │
+│                                                                      ││Execution: codex/execution / none             │
+│                                                                      ││Review: codex/review / none                   │
+│                                                                      ││Validation: codex/validation / none           │
+│                                                                      ││Remediation: codex/remediation / none         │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+#2 [Enter Details] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI COMPLETION IN MENU · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 2 · History 0
+ Queue · Next #2: AI work waiting behind the owner
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› #2 [D Mark done]                                                                                                    │
+│  [a Add]                                                                                                             │
+│  #2 [B Stop after]                                                                                                   │
+│  [i Insert]                                                                                                          │
+│  #2 [e Edit]                                                                                                         │
+│  #2 [m Move]                                                                                                         │
+│  #2 [b Break down]                                                                                                   │
+│  #2 [c Models]                                                                                                       │
+│  #2 [x Cancel]                                                                                                       │
+│  #2 [R Supersede]                                                                                                    │
+│  [o Import]                                                                                                          │
+│  [E Export]                                                                                                          │
+│  [f Filter]                                                                                                          │
+│  [/ Search]                                                                                                          │
+│  [S Stats]                                                                                                           │
+│  [l Events]                                                                                                          │
+│  [? Help]                                                                                                            │
+│  [q Quit]                                                                                                            │
+│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 18                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -221,12 +221,20 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         .hub
         .selected_row()
         .map_or("Nothing selected.".into(), |row| details(app, row));
+    let open = super::actions::offered(app, Action::OpenProject);
+    let title = if open {
+        " Project · click to open "
+    } else {
+        " Project "
+    };
     frame.render_widget(
         Paragraph::new(text)
             .wrap(Wrap { trim: false })
-            .block(panel(" Project · click to open ")),
+            .block(panel(title)),
         detail,
     );
-    app.hits.push((detail, Action::OpenProject));
+    if open {
+        app.hits.push((detail, Action::OpenProject));
+    }
     app.selection.zone(content(detail));
 }

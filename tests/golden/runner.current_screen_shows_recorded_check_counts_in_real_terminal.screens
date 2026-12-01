@@ -1,5 +1,5 @@
 @@ CURRENT COUNTS · 120x35 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
  Session: Run one · running · Workflow · Review · repair round 0/10 · Run requested
@@ -16,26 +16,26 @@
 │Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │Execution   ✓ succeeded                     ││result.txt                                                              │
 │Checks      ✓ succeeded                     ││Check build: printf 'test result: ok. 3 passed; 0 failed; 1 ignored; 0  │
-╰────────────────────────────────────────────╯│measured; 0 filtered out\n'; test -f result.txt (timeout 3600000 ms)    │
-╭ Activity · #1 · l: all ────────────────────╮│test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered  │
-│• Workflow · Review · repair round 0/10     ││out                                                                     │
+│Review      … running                       ││measured; 0 filtered out\n'; test -f result.txt (timeout 3600000 ms)    │
+│                                            ││test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered  │
+│                                            ││out                                                                     │
+╰────────────────────────────────────────────╯│                                                                        │
+╭ Activity · #1 · l: all ────────────────────╮│Check build: 3 passed, 0 failed, 1 ignored                              │
+│• Workflow · Review · repair round 0/10     ││review: codex/review · new session                                      │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││Check build: 3 passed, 0 failed, 1 ignored                              │
-│• Current task attempt recorded             ││review: codex/review · new session                                      │
+│• Workflow · Implement · repair round 0/10  ││                                                                        │
+│• Current task attempt recorded             ││                                                                        │
 │• #1 created: Visible check counts          ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED COUNT REPORT · 120x35 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · Paused; worker stopped, Resume continues the same attempt
@@ -52,26 +52,26 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Can run · u Readiness                       ││Verified result                                                         │
 │Execution   ✓ succeeded                     ││                                                                        │
 │Checks      ✓ succeeded                     ││Supervisor check build · succeeded                                      │
-╰────────────────────────────────────────────╯│Check build: 3 passed, 0 failed, 1 ignored                              │
-╭ Activity · #1 · l: all ────────────────────╮│Check exited 0                                                          │
+│Review      ! interrupted                   ││Check build: 3 passed, 0 failed, 1 ignored                              │
+│                                            ││Check exited 0                                                          │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│Review · interrupted · codex/review verdict: Paused; useful work and    │
+╭ Activity · #1 · l: all ────────────────────╮│session retained                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
-│• Paused; useful work and session retained  ││Review · interrupted · codex/review verdict: Paused; useful work and    │
-│• Pause requested; stopping worker          ││session retained                                                        │
+│• Paused; useful work and session retained  ││Supervisor outcome: Paused; useful work and session retained            │
+│• Pause requested; stopping worker          ││                                                                        │
 │• Workflow · Review · repair round 0/10     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││Supervisor outcome: Paused; useful work and session retained            │
+│• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Visible check counts          ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED COUNT REPORT MOUSE · 120x35 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · Paused; worker stopped, Resume continues the same attempt
@@ -88,21 +88,21 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Can run · u Readiness                       ││Verified result                                                         │
 │Execution   ✓ succeeded                     ││                                                                        │
 │Checks      ✓ succeeded                     ││Supervisor check build · succeeded                                      │
-╰────────────────────────────────────────────╯│Check build: 3 passed, 0 failed, 1 ignored                              │
-╭ Activity · #1 · l: all ────────────────────╮│Check exited 0                                                          │
+│Review      ! interrupted                   ││Check build: 3 passed, 0 failed, 1 ignored                              │
+│                                            ││Check exited 0                                                          │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯│Review · interrupted · codex/review verdict: Paused; useful work and    │
+╭ Activity · #1 · l: all ────────────────────╮│session retained                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
-│• Paused; useful work and session retained  ││Review · interrupted · codex/review verdict: Paused; useful work and    │
-│• Pause requested; stopping worker          ││session retained                                                        │
+│• Paused; useful work and session retained  ││Supervisor outcome: Paused; useful work and session retained            │
+│• Pause requested; stopping worker          ││                                                                        │
 │• Workflow · Review · repair round 0/10     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││Supervisor outcome: Paused; useful work and session retained            │
+│• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Visible check counts          ││                                                                        │
 │                                            ││                                                                        │
-│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

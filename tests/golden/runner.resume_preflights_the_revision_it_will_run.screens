@@ -1,5 +1,5 @@
 @@ PINNED EFFORT READINESS · 120x40 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · s╭ Execution readiness ───────────────────────────────────────────────────────╮, high, xhigh, max,…
@@ -22,25 +22,25 @@
 │Run blocked (1) · u │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │
-╰────────────────────│                                                                            │                    │
-╭ Activity · #1 · l: │Queue: stopped · command conflict: review effort "hight" is invalid         │                    │
-│• Current task attem│accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
-│• #1 created: Pinned│Model codex/review                                                          │                    │
 │                    │                                                                            │                    │
-│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│                    │no attempt.                                                                 │                    │
+│                    │Queue: stopped · command conflict: review effort "hight" is invalid         │                    │
+│                    │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
+╰────────────────────│Model codex/review                                                          │                    │
+╭ Activity · #1 · l: │                                                                            │                    │
+│• Current task attem│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│• #1 created: Pinned│no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [r Resume] [u Refresh] [Close]                        │                    │
 │                    │                                                                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Resume] [B ╰────────────────────────────────────────────────────────────────────────────╯s] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDITED REVISION READINESS · 120x40 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,…
@@ -63,20 +63,20 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Can run · u Readines│OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
-╰────────────────────│Queue: stopped · command conflict: review effort "hight" is invalid         │                    │
-╭ Activity · #1 · l: │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
-│• Current task attem│Model codex/review                                                          │                    │
-│• #1 created: Pinned│                                                                            │                    │
-│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│                    │no attempt.                                                                 │                    │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │Queue: stopped · command conflict: review effort "hight" is invalid         │                    │
+│                    │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
+│                    │Model codex/review                                                          │                    │
+╰────────────────────│                                                                            │                    │
+╭ Activity · #1 · l: │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│• Current task attem│no attempt.                                                                 │                    │
+│• #1 created: Pinned│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [r Resume] [u Refresh] [Close]                        │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
-╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                            ││                                                                        │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

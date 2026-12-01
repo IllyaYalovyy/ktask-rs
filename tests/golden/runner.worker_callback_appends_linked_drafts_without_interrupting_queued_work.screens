@@ -1,5 +1,5 @@
 @@ FOLLOW-UP RUNNING CURRENT · 105x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 4 · History 0
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
@@ -23,14 +23,14 @@
 │• #1 created: Origin task                   ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP APPENDED QUEUE · 105x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 4 · History 0
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
@@ -54,14 +54,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                             ││Review: codex/review / none             │
 │                                                             ││Validation: codex/validation / none     │
 │                                                             ││Remediation: codex/remediation / none   │
+│                                                             ││Attempt 1 · Running · Active <t>        │
+│                                                             ││1 calls · uncached unknown · cache read │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import]
-[E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING SOURCE DETAIL · 105x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 ·│Actions: Pause, Stop, Restart, Mark done, Set or clear stop after completion│
  Session: Que│Current Revision 1 · Origin task                                            │ted
@@ -85,14 +85,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• #1 created│provider time <t>                                                           │             │
 │            │Find output                                                                 │             │
 │            │▏                                                                           │             │
-╰────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │─────────────╯
-[Copy] [p Pau│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ails]
-[o Report] [a│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-             │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
+│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
+╰────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │─────────────╯
+#1 [p Pause] │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING CURRENT · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 4 · History
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
@@ -109,13 +109,13 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Implement ·    ││execution: codex/execution · new      │
 │  repair round 0/10         ││session                               │
 │• Current task attempt      ││                                      │
+│  recorded                  ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP APPENDED QUEUE · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 4 · History
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
@@ -131,14 +131,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                        ││Check: result.txt contains│
 │                                        ││verified                  │
 │                                        ││                          │
+│                                        ││Attempts: 1 · ? new tokens│
+│                                        ││Follow-up #3: Discovered  │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop]
-[T Restart] [D Mark done] [o Import] [E Export] [Enter Details]
-[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING SOURCE DETAIL · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │remediation: codex/remediation / none                               │
 │Attempt limit: 3 · Task limit: Off · Stage limit: Off               │
@@ -159,9 +159,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP CURRENT · 105x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs approval   |   Queue 2 · History 2
  Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
@@ -185,14 +185,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │                                            ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
+│                                            ││                                                         │
+│                                            ││                                                         │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [v Approve] [n Reject] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#3 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP QUEUE KEYBOARD · 105x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs approval   |   Queue 2 · History 2
  Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
@@ -216,14 +216,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                             ││Remediation: codex/remediation / none   │
 │                                                             ││                                        │
 │                                                             ││                                        │
+│                                                             ││                                        │
+│                                                             ││                                        │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [v Approve] [n Reject] [c Models]
-[D Mark done] [o Import] [E Export] [Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help]
-[q Quit]
+#3 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP DETAIL KEYBOARD · 105x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 ·╭ Task details / attempts ───────────────────────────────────────────────────╮
  Session: Que│#3 v1 · Needs approval · ai                                                 │
@@ -247,14 +247,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │            │▏                                                                           │ion / none   │
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
-╰────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │─────────────╯
-[Copy] [p Pau│[Refresh] [Up] [Down] [Close] [Copy]                                        │ [c Models]
-[D Mark done]╰────────────────────────────────────────────────────────────────────────────╯ats] [? Help]
-[q Quit]
+│            │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │             │
+│            │[Refresh] [Up] [Down] [Close] [Copy]                                        │             │
+╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
+#3 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP HISTORY MOUSE · 105x30 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs approval   |   Queue 2 · History 2
  Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
@@ -278,14 +278,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                  ││Execution: codex/execution / none  │
 │                                                                  ││Review: codex/review / none        │
 │                                                                  ││Validation: codex/validation / none│
+│                                                                  ││Remediation: codex/remediation /   │
+│                                                                  ││none                               │
 ╰──────────────────────────────────────────────────────────────────╯╰───────────────────────────────────╯
-[Copy] [p Pause] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search]
-[Esc Clear] [E Export] [S Stats] [? Help] [q Quit]
-
+#3 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP SOURCE DETAIL MOUSE · 105x30 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #3 ·│remediation: codex/remediation / none                                       │
  Session: Que│Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │
@@ -309,9 +309,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │            │validation passed after 0 repair rounds · <epoch>                           │tion / none  │
 │            │Find output                                                                 │ none        │
 │            │▏                                                                           │dation / none│
-╰────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │─────────────╯
-[Copy] [p Pau│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │earch]
-[Esc Clear] [│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-             │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │ediation /   │
+│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
+╰────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │─────────────╯
+#3 [p Pause] │[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

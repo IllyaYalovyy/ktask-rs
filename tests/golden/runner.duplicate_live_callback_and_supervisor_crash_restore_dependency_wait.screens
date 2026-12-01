@@ -1,5 +1,5 @@
 @@ dependency crash restored · 100x28 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs dependency   |   Queue 2 · History 0
  Session: Run one · waiting · Next #2 · executable fixture-rg: fixture tool: command not found
@@ -12,18 +12,18 @@
 │Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────╮
 │Tokens none reported yet                    ││Outcome: Waiting                                    │
 │? new tokens                                ││                                                    │
-╰────────────────────────────────────────────╯│Supervisor check build · failed                     │
-╭ Activity · #1 · l: all ────────────────────╮│Check build: test counts unavailable                │
-│• executable fixture-rg: fixture tool:      ││Check build failed (exit 127)                       │
+│Budget 0 of 3 used                          ││Supervisor check build · failed                     │
+│Run blocked (1) · u Readiness               ││Check build: test counts unavailable                │
+│Starting checks✗ failed                     ││Check build failed (exit 127)                       │
+│Execution   ! waiting                       ││                                                    │
+╰────────────────────────────────────────────╯│Execution · waiting · codex/execution verdict:      │
+╭ Activity · #1 · l: all ────────────────────╮│executable fixture-rg: fixture tool: command not    │
+│• executable fixture-rg: fixture tool:      ││found                                               │
 │  command not found                         ││                                                    │
-│• Dependency discovery returned the         ││Execution · waiting · codex/execution verdict:      │
-│  provisional baseline repair round; repair…││executable fixture-rg: fixture tool: command not    │
-│• executable fixture-rg required for        ││found                                               │
-│  baseline: fixture tool: command not found ││                                                    │
-│• executable fixture-rg: The supervisor's   ││Supervisor outcome: executable fixture-rg: fixture  │
+│• Dependency discovery returned the         ││Supervisor outcome: executable fixture-rg: fixture  │
+│  provisional baseline repair round; repair…││tool: command not found                             │
+│• executable fixture-rg required for        ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details] [o Log]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Recheck] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -826,7 +826,7 @@ struct Flow {
 impl Flow {
     fn press(&mut self, key: &str, label: &str) -> Result {
         if self.mouse {
-            self.t.click(label)
+            self.t.click_action(label)
         } else {
             self.t.send(key)
         }
@@ -839,7 +839,7 @@ impl Flow {
     /// Moves focus to `label` and, from the keyboard, the given number of Tab presses away.
     fn focus(&mut self, label: &str, tabs: &str) -> Result {
         if self.mouse {
-            self.t.click(label)
+            self.t.click_action(label)
         } else {
             self.t.send(tabs)
         }
@@ -1181,7 +1181,7 @@ impl Flow {
 
     fn delete_the_override(&mut self) -> Result {
         self.press("4", "4 Config")?;
-        screen(&self.t, self.mouse, "Storage: SQLite")?;
+        screen(&self.t, self.mouse, "Storage: task output")?;
         self.open_list()?;
         let entries = [
             "New category",
@@ -1235,7 +1235,7 @@ fn real_category_flows_create_preview_override_select_and_delete_with_keyboard_a
         } else {
             t.send("4")?;
         }
-        let config = screen(&t, mouse, "Storage: SQLite")?;
+        let config = screen(&t, mouse, "Storage: task output")?;
         assert!(config.contains("w Work categories"), "{config}");
         let mut flow = Flow { t, mouse, service };
         flow.create_poster_art()?;

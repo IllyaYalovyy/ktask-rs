@@ -1,5 +1,5 @@
 @@ CLEANUP BLOCKED · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #241 · Pending   |   Queue 121 · History 120
  Queue · Next #1: Recover a failed check
@@ -16,13 +16,13 @@
 │• Cleanup blocked (mock) ·  ││                                      │
 │  work preserved · retry…   ││                                      │
 │• Workspace #241: useful    ││                                      │
+│  work checkpointed (mock);…││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#241 [r Run] [F8 More actions]
 Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HANDOFF EVENTS · 70x22 · keyboard
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Project events ────────────────────────────────────────────────────╮
 │#242 saved · mock workspace                                         │
 │Current paused · later tasks will not start                         │
@@ -43,4 +43,4 @@ Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#242 saved · mock workspace
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

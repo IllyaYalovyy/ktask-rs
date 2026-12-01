@@ -1,4 +1,5 @@
 //! Frame chrome: header, tabs, run status, toolbar, buttons and footer around each screen.
+pub(crate) mod actions;
 mod catalog;
 mod current;
 mod dialog;
@@ -59,30 +60,30 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         );
         return;
     }
-    let compact_current = app.view == View::Current && area.height <= 24;
-    let mut controls = controls(app);
-    controls.insert(0, ("Copy", Action::Copy));
-    controls.extend([("? Help", Action::Help), ("q Quit", Action::Quit)]);
-    let action_rows = button_rows(&controls, area.width, 3);
     let [header, tabs, status, toolbar, body, actions, footer] = Layout::vertical([
         Constraint::Length(1),
         Constraint::Length(1),
         Constraint::Length(2),
         Constraint::Length(2),
         Constraint::Min(0),
-        Constraint::Length(action_rows),
-        Constraint::Length(if compact_current { 1 } else { 2 }),
+        Constraint::Length(1),
+        Constraint::Length(2),
     ])
     .areas(area);
+    let context = if app.hub.stored() {
+        projects::summary(app)
+    } else {
+        Span::styled("   DEMO · MOCK DATA", Style::new().fg(WARN))
+    };
+    let name_width = (header.width as usize).saturating_sub(context.width() + 1);
     frame.render_widget(
         Paragraph::new(Line::from(vec![
+            Span::raw(" "),
             Span::styled(
-                format!(" {} ", app.instance.name()),
+                shortened(&app.project_name, name_width),
                 Style::new().fg(ACCENT).bold(),
             ),
-            Span::raw(format!(" / {}   ", shortened(&app.project_name, 24))),
-            Span::styled(app.backend.label(), Style::new().fg(MUTED)),
-            projects::summary(app),
+            context,
         ])),
         header,
     );
@@ -155,21 +156,25 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         View::Config | View::About => draw_information(frame, app, toolbar, body),
         View::Projects => projects::draw(frame, app, toolbar, body),
     }
-    buttons(frame, app, actions, &controls, false);
+    actions::draw_bar(frame, app, actions);
+    let version = app.instance.version();
     frame.render_widget(
-        Paragraph::new(if compact_current {
-            vec![Line::raw(shortened(&app.notice, footer.width as usize))]
-        } else {
-            vec![
-                Line::raw(shortened(&app.notice, footer.width as usize)),
-                Line::styled(
-                    "Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native",
-                    Style::new().fg(MUTED),
+        Paragraph::new(vec![
+            Line::raw(shortened(&app.notice, footer.width as usize)),
+            Line::styled(
+                format!(
+                    "{:<width$}{version}",
+                    "F2 select · F6 copy · F7 mouse",
+                    width = (footer.width as usize).saturating_sub(version.len())
                 ),
-            ]
-        }),
+                Style::new().fg(MUTED),
+            ),
+        ]),
         footer,
     );
+    if app.action_menu.is_some() {
+        actions::draw_menu(frame, app, body);
+    }
     if app.search_before.is_some() {
         draw_search(frame, app, toolbar, actions);
     }
@@ -277,55 +282,6 @@ fn queue_progress(app: &App, width: u16) -> String {
     shortened(&format!(" Queue · {next}"), width as usize)
 }
 
-fn controls(app: &App) -> Vec<(&'static str, Action)> {
-    let mut controls = match app.view {
-        View::Current => current::controls(app),
-        View::Queue => vec![
-            (run_label(app), Action::Run),
-            (stop_after_label(app), Action::SetStopAfter),
-            ("a Add", Action::Add),
-            ("i Insert", Action::Insert),
-            ("e Edit", Action::Edit),
-            ("m Move", Action::Move),
-            ("b Break down", Action::Breakdown),
-            ("v Approve", Action::Approve),
-            ("n Reject", Action::Reject),
-            ("c Models", Action::Models),
-            ("s Stop", Action::Stop),
-            ("T Restart", Action::Restart),
-            ("D Mark done", Action::MarkDone),
-            ("x Cancel", Action::CancelTask),
-            ("R Supersede", Action::Supersede),
-            ("o Import", Action::Import),
-            ("E Export", Action::Export),
-            ("Enter Details", Action::Inspect),
-            ("f Filter", Action::Filter),
-            ("/ Search", Action::Search),
-            ("Esc Clear", Action::Clear),
-            ("S Stats", Action::Stats),
-        ],
-        View::History => vec![
-            ("C Copy to queue", Action::CopyToQueue),
-            ("Enter Details", Action::Inspect),
-            ("V Reviews", Action::InspectSection(4)),
-            ("F Failures", Action::InspectSection(5)),
-            ("f Filter", Action::Filter),
-            ("/ Search", Action::Search),
-            ("Esc Clear", Action::Clear),
-            ("E Export", Action::Export),
-            ("S Stats", Action::Stats),
-        ],
-        View::Config => app.backend.config_controls(),
-        View::About => vec![("Esc Back", Action::Back)],
-        View::Projects => app.project_controls(),
-    };
-    if !matches!(app.view, View::Current | View::Projects) {
-        controls.insert(0, ("p Pause", Action::Pause));
-    }
-    controls.retain(|(_, action)| app.enabled(*action));
-    controls
-}
-
 /// The forward move for the current task's state.
 fn run_label(app: &App) -> &'static str {
     use crate::presentation::TaskAction;
@@ -376,11 +332,6 @@ fn button_layout(controls: &[(&str, Action)], width: u16) -> (Vec<Rect>, u16) {
         x += button + 1;
     }
     (rects, y + 1)
-}
-
-/// Rows the controls need at this width, never fewer than `minimum`.
-fn button_rows(controls: &[(&str, Action)], width: u16, minimum: u16) -> u16 {
-    button_layout(controls, width).1.max(minimum)
 }
 
 fn buttons(frame: &mut Frame, app: &mut App, area: Rect, controls: &[(&str, Action)], modal: bool) {

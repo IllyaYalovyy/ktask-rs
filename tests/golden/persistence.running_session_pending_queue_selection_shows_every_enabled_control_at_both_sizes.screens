@@ -1,14 +1,14 @@
 @@ RUNNING PENDING QUEUE · 100x30 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 2 · History 0
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
  Queue · Next #2: Pending second
- Queue · 2 shown / 2 total · execution order
+ Queue · 3 shown / 3 total · execution order
  Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
+╭ Queue · 2 / 3 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
 │  #1   Running  Running first          codex/fixture-model││Pending second                        │
 │› #2   Pending  Pending second         codex/fixture-model││#2 · Queued · AI                      │
-│                                                          ││                                      │
+│  #3   Pending  Pending third          codex/fixture-model││                                      │
 │                                                          ││Goal: Persist a real task             │
 │                                                          ││                                      │
 │                                                          ││Check: Survives restart               │
@@ -23,32 +23,140 @@
 │                                                          ││Remediation: codex/fixture-judge-3 /  │
 │                                                          ││none                                  │
 │                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [e Edit] [m Move] [b Break down] [c Models]
-[D Mark done] [x Cancel] [R Supersede] [o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
-@@ RUNNING PENDING QUEUE · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING PENDING QUEUE MENU · 100x30 · mouse
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 2 · History 0
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
  Queue · Next #2: Pending second
+ Queue · 3 shown / 3 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ────────────────────────────────────────────────────────────────────────────────────╮
+│› #2 [Enter Details]                                                                              │
+│  #2 [D Mark done]                                                                                │
+│  [a Add]                                                                                         │
+│  #2 [B Stop after]                                                                               │
+│  [i Insert]                                                                                      │
+│  #2 [e Edit]                                                                                     │
+│  #2 [m Move]                                                                                     │
+│  #2 [b Break down]                                                                               │
+│  #2 [c Models]                                                                                   │
+│  #2 [x Cancel]                                                                                   │
+│  #2 [R Supersede]                                                                                │
+│  [o Import]                                                                                      │
+│  [E Export]                                                                                      │
+│  [f Filter]                                                                                      │
+│  [/ Search]                                                                                      │
+│  [S Stats]                                                                                       │
+│  [l Events]                                                                                      │
+│  [? Help]                                                                                        │
+│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING QUEUE MENU INVALIDATED · 100x30 · mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 2 · History 1
+ Queue · Next #3: Pending third
  Queue · 2 shown / 2 total · execution order
  Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
+╭ Queue · 1 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
+│› #1   Running  Running first          codex/fixture-model││Running first                         │
+│  #3   Pending  Pending third          codex/fixture-model││#1 · Supervisor missing · AI          │
+│                                                          ││                                      │
+│                                                          ││Goal: Persist a real task             │
+│                                                          ││                                      │
+│                                                          ││Check: Survives restart               │
+│                                                          ││                                      │
+│                                                          ││Attempts: 1 · none yet                │
+│                                                          ││                                      │
+│                                                          ││Models:                               │
+│                                                          ││Execution: codex/fixture-model / none │
+│                                                          ││Review: codex/fixture-judge-1 / none  │
+│                                                          ││Validation: codex/fixture-judge-2 /   │
+│                                                          ││none                                  │
+│                                                          ││Remediation: codex/fixture-judge-3 /  │
+│                                                          ││none                                  │
+│                                                          ││Attempt 1 · Running · Active <t>      │
+│                                                          ││0 calls · uncached unknown · cache    │
+│                                                          ││read unknown · cache write unknown ·  │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING PENDING QUEUE · 70x22 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
+ Queue · Next #2: Pending second
+ Queue · 3 shown / 3 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
 │  #1   Running  Running first           ││Pending second            │
 │› #2   Pending  Pending second          ││#2 · Queued · AI          │
-│                                        ││                          │
+│  #3   Pending  Pending third           ││                          │
 │                                        ││Goal: Persist a real task │
 │                                        ││                          │
 │                                        ││Check: Survives restart   │
 │                                        ││                          │
 │                                        ││Attempts: 0 · none yet    │
+│                                        ││                          │
+│                                        ││Models:                   │
+│                                        ││Execution:                │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [e Edit] [m Move]
-[b Break down] [c Models] [D Mark done] [x Cancel] [R Supersede]
-[o Import] [E Export] [Enter Details] [f Filter] [/ Search]
-[Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING PENDING QUEUE MENU · 70x22 · mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
+ Queue · Next #2: Pending second
+ Queue · 3 shown / 3 total · execution order
+ Filter: All  |  Search: / to search
+╭ More actions ──────────────────────────────────────────────────────╮
+│› #2 [Enter Details]                                                │
+│  #2 [D Mark done]                                                  │
+│  [a Add]                                                           │
+│  #2 [B Stop after]                                                 │
+│  [i Insert]                                                        │
+│  #2 [e Edit]                                                       │
+│  #2 [m Move]                                                       │
+│  #2 [b Break down]                                                 │
+│  #2 [c Models]                                                     │
+│  #2 [x Cancel]                                                     │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 19               │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING QUEUE MENU INVALIDATED · 70x22 · mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 2 · History 1
+ Queue · Next #3: Pending third
+ Queue · 2 shown / 2 total · execution order
+ Filter: All  |  Search: / to search
+╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
+│› #1   Running  Running first           ││Running first             │
+│  #3   Pending  Pending third           ││#1 · Supervisor missing · │
+│                                        ││AI                        │
+│                                        ││                          │
+│                                        ││Goal: Persist a real task │
+│                                        ││                          │
+│                                        ││Check: Survives restart   │
+│                                        ││                          │
+│                                        ││Attempts: 1 · none yet    │
+│                                        ││                          │
+│                                        ││Models:                   │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

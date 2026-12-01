@@ -475,6 +475,15 @@ impl Terminal {
             .cell(row as u16, col as u16)
             .is_some_and(|cell| cell.bgcolor() == vt100::Color::Rgb(r, g, b))
     }
+    pub fn bold_at(&self, col: usize, row: usize) -> bool {
+        self.parser
+            .lock()
+            .unwrap()
+            .screen()
+            .cell(row as u16, col as u16)
+            .is_some_and(|cell| cell.bold())
+    }
+
     pub fn mouse_capture(&self) -> bool {
         self.parser.lock().unwrap().screen().mouse_protocol_mode() != vt100::MouseProtocolMode::None
     }
@@ -502,6 +511,44 @@ impl Terminal {
             col + 1,
             row + 1
         ))
+    }
+
+    /// Click a main-screen command, opening and scrolling More actions if needed.
+    pub fn click_action(&mut self, label: &str) -> Result {
+        let button = format!("[{label}]");
+        let mut screen = self.current_screen();
+        let has_shortcut = label.split_once(' ').is_some_and(|(key, _)| {
+            (key.len() == 1
+                && (key.as_bytes()[0].is_ascii_alphabetic() || matches!(key, "/" | "?" | "+")))
+                || matches!(key, "Enter" | "Esc" | "End")
+        });
+        if has_shortcut && !screen.contains(&button) && screen.contains("[F8 More actions]") {
+            if !screen.contains("╭ More actions ") {
+                self.click("F8 More actions")?;
+                screen = self.screen("More actions opens", |s| s.contains("╭ More actions "))?;
+            }
+            while !screen.contains(&button) {
+                let hint = screen.lines().find(|line| line.contains("Enter choose"));
+                let bounds = hint
+                    .and_then(|line| line.split_once('–'))
+                    .and_then(|(_, range)| range.split_once(" of "))
+                    .and_then(|(end, total)| {
+                        Some((
+                            end.parse::<usize>().ok()?,
+                            total.split_whitespace().next()?.parse::<usize>().ok()?,
+                        ))
+                    });
+                if !bounds.is_some_and(|(end, total)| end < total) {
+                    return Err(format!("action {label:?} missing:\n{screen}").into());
+                }
+                self.wheel(true, 1, 7)?;
+                screen = self.screen("More actions scrolls", |s| {
+                    s.contains("╭ More actions ")
+                        && s.lines().find(|line| line.contains("Enter choose")) != hint
+                })?;
+            }
+        }
+        self.click(label)
     }
 
     /// Click the first `label` below the line holding `anchor`, such as one field's choice.

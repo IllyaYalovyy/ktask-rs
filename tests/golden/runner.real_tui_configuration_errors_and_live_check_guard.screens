@@ -1,5 +1,5 @@
 @@ MISSING CHECKS · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -16,13 +16,13 @@
 │• command conflict:         ││Current.                              │
 │  Configure an enabled…     ││                                      │
 │• #1 revision 2 saved       ││                                      │
+│• #1 created: Configuration ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 command conflict: Configure an enabled check in Configuration > Check…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING MODELS · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -39,13 +39,13 @@ command conflict: Configure an enabled check in Configuration > Check…
 │• command conflict:         ││Current.                              │
 │  Configure all four task…  ││                                      │
 │• command conflict:         ││                                      │
+│  Configure an enabled…     ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [u Readiness] [F8 More actions]
 command conflict: Configure all four task roles in Models (codex, cla…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHECK GUARD · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -66,4 +66,4 @@ command conflict: Configure all four task roles in Models (codex, cla…
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

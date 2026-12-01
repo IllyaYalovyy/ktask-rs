@@ -36,7 +36,7 @@ pub(crate) struct StoredWorkspace {
     proposal_job: Option<ProposalJob>,
     pending_control: Option<PendingControl>,
     pending_queue_launch: Option<ExecutionSession>,
-    /// Shown instead of "Saved to SQLite" once the saved form's change is committed.
+    /// Shown instead of "Saved" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
     pub(crate) review_required: bool,
@@ -138,7 +138,7 @@ impl StoredWorkspace {
     pub(crate) fn committed(&mut self, screen: &mut Screen, message: &str) {
         match self.reload(screen) {
             Ok(()) => screen.message(message),
-            Err(error) => screen.message(format!("Saved to SQLite, but refresh failed: {error}")),
+            Err(error) => screen.message(format!("Saved, but refresh failed: {error}")),
         }
     }
 
@@ -200,12 +200,10 @@ impl StoredWorkspace {
             // its progress whichever supervisor claimed the continuation.
             Ok(_) => {
                 if let Err(error) = self.reload(screen) {
-                    screen.message(format!("Saved to SQLite, but refresh failed: {error}"));
+                    screen.message(format!("Saved, but refresh failed: {error}"));
                 }
             }
-            Err(error) => {
-                self.committed(screen, &format!("Saved to SQLite · queue waiting: {error}"))
-            }
+            Err(error) => self.committed(screen, &format!("Saved · queue waiting: {error}")),
         }
     }
 
@@ -565,7 +563,7 @@ impl StoredWorkspace {
             .service
             .apply_breakdown(target, &definitions, &proposal.reason, ready)
             .map_err(|e| e.to_string())?;
-        self.committed(screen, "Saved to SQLite");
+        self.committed(screen, "Saved");
         screen.reveal(ids[0] as usize);
         Ok(true)
     }
@@ -765,7 +763,7 @@ impl StoredWorkspace {
             DialogKind::Import => {
                 let definitions = transfer::import(Path::new(dialog.get(forms::SOURCE)))
                     .map_err(|e| e.to_string())?;
-                dialog.title = "Import preview · SQLite".into();
+                dialog.title = "Import preview".into();
                 dialog.body = definitions
                     .iter()
                     .map(|d| format!("{} · {}", d.kind.as_str(), d.title))
@@ -1011,7 +1009,7 @@ impl Backend for StoredWorkspace {
                             .current()
                             .is_some_and(|current| current.id == selected.id)
                     });
-                self.committed(screen, "Saved to SQLite");
+                self.committed(screen, "Saved");
                 if continue_queue {
                     self.continue_queue(screen);
                 }
@@ -1053,7 +1051,7 @@ impl Backend for StoredWorkspace {
                 action,
                 &self.stored,
                 &FormChoices::read(&self.service),
-                "in SQLite",
+                "in this project",
             )),
             Action::Move => target.map(|task| {
                 project_view::with_version(forms::move_task(task.id), &self.stored, task.id)
@@ -1174,7 +1172,7 @@ impl Backend for StoredWorkspace {
                 if exporting {
                     "Exported to disk"
                 } else {
-                    "Saved to SQLite"
+                    "Saved"
                 },
             );
             if let Some(notice) = self.saved_notice.take() {
@@ -1193,7 +1191,7 @@ impl Backend for StoredWorkspace {
     fn stats(&self, screen: &Screen) -> Result<Dialog, String> {
         Ok(Dialog::new(
             DialogKind::Stats,
-            "Project statistics · SQLite",
+            "Project statistics",
             &project_view::stats(&self.service, screen.queue.len(), screen.history.len())?,
             vec![],
         ))
@@ -1320,17 +1318,11 @@ impl Backend for StoredWorkspace {
         self.stored.get(&id)
     }
 
-    fn label(&self) -> &'static str {
-        "SQLite · real tasks"
-    }
-
     fn information(&self, screen: &Screen) -> String {
         if screen.view != View::Config {
             return format!(
-                "{} · {} · {}\nA visual workspace for supervising AI coding tasks.\n\nTasks, revisions, approvals, history and events:\nrelational SQLite. Import/export uses real files.\nExecution, checks, review, validation, remediation and task breakdown are real,\nrun by Codex, Claude Code or OpenCode per role.\n\nProduction and development use separate data roots.\n--demo never opens SQLite. --paths shows data locations.",
-                crate::PRODUCT,
-                env!("CARGO_PKG_VERSION"),
-                screen.instance.name()
+                "{}\nA visual workspace for supervising AI coding tasks.\n\nCodex, Claude Code or OpenCode can execute, review and validate tasks.\n\nProduction and development use separate data roots.\n--demo uses simulated tasks. --paths shows data locations.",
+                crate::PRODUCT
             );
         }
         let delivery = self.service.delivery_config().unwrap_or_default();
@@ -1342,8 +1334,7 @@ impl Backend for StoredWorkspace {
             .map(|warning| format!("Limit warning: {warning}.\n"))
             .collect();
         format!(
-            "Project: {}\n{warnings}Storage: SQLite output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.\nPreferences: saved per project and instance.\n\nMouse: {}\nPlanner approval: {}\nDelivery: {} via {}/{}\nDependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares prerequisites before a task starts.\n\nDefaults apply to new tasks; existing revisions stay pinned.\nu User defaults: what new projects start with; preview and apply them here.\nf Profiles: named role models to reuse; select one here or as the new-project default.\nw Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per project.\nL Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.\nChecks: list, add, edit, enable or disable.\nKeyboard remains available with mouse disabled.\ni Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.\nE Export settings and o Import settings move this project's settings to another computer.",
-            screen.project_name,
+            "{warnings}Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.\nPreferences: saved per project and instance.\n\nMouse: {}\nPlanner approval: {}\nDelivery: {} via {}/{}\nDependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares prerequisites before a task starts.\n\nDefaults apply to new tasks; existing revisions stay pinned.\nu User defaults: what new projects start with; preview and apply them here.\nf Profiles: named role models to reuse; select one here or as the new-project default.\nw Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per project.\nL Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.\nChecks: list, add, edit, enable or disable.\nKeyboard remains available with mouse disabled.\ni Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.\nE Export settings and o Import settings move this project's settings to another computer.",
             if screen.mouse_enabled {
                 "Enabled"
             } else {
@@ -1362,7 +1353,8 @@ impl Backend for StoredWorkspace {
 
     fn config_controls(&self) -> Vec<(&'static str, Action)> {
         vec![
-            ("r Recheck current", Action::Run),
+            ("r Recheck", Action::Run),
+            ("e Preferences", Action::Configure),
             ("m Defaults", Action::ProjectModels),
             ("u User defaults", Action::UserDefaults),
             ("f Profiles", Action::Profiles),
@@ -1376,7 +1368,6 @@ impl Backend for StoredWorkspace {
             ("i Report limits", Action::ReportLimits),
             ("E Export settings", Action::ExportSettings),
             ("o Import settings", Action::ImportSettings),
-            ("e Preferences", Action::Configure),
             ("Esc Back", Action::Back),
         ]
     }

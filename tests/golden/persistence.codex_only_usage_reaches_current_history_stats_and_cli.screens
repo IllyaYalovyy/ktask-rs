@@ -1,5 +1,5 @@
 @@ CODEX CURRENT · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -38,14 +38,14 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CODEX DETAILS · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · la│Outcome: Failed check with review finding                                   │
@@ -84,14 +84,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │          │validation: codex/fixture-judge-2 / high                                    │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
-╰──────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │──────────╯
-[Copy] [r R│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ Readiness]
-[Enter Deta│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-           │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
+╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CODEX STATS · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -106,7 +106,7 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │2k new tokens                               ││                                                    │
 │Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
 │Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics · SQLite ───────────────────────────────────────────────╮          │
+│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
 │Validation│Queue: 1                                                                    │verdict:  │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
@@ -130,14 +130,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                            ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CODEX HISTORY · 100x45 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Queue · no queued work
@@ -176,9 +176,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                               ││                                 │
 │                                                               ││                                 │
 │                                                               ││                                 │
+│                                                               ││                                 │
+│                                                               ││                                 │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-[Copy] [C Copy to queue] [Enter Details] [V Reviews] [F Failures] [f Filter] [/ Search] [Esc Clear]
-[E Export] [S Stats] [? Help] [q Quit]
-
+#1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,5 +1,5 @@
 @@ HISTORICAL INPUTS PAGE 0 · 110x38 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 · Ne│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · last ta│Outcome: Historical failed outcome                                          │
@@ -31,14 +31,14 @@
 │               │Current Revision 2 · New ready intent                                       │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
-╰───────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │───────────────╯
-[Copy] [B Stop a│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Enter Details]
-[o Log] [a Add] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
+│               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
+╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
+#1 [v Approve] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 1 · 110x38 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 · Ne│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │
  Queue · last ta│Goal: Original pinned goal                                                  │
@@ -70,14 +70,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               │Attempt limit: 9 · Task limit: 16 min 39 s · Stage limit: Off               │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
-╰───────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │───────────────╯
-[Copy] [B Stop a│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Enter Details]
-[o Log] [a Add] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
+│               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
+╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
+#1 [v Approve] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 2 · 110x38 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 · Ne│Active <t> · waiting <t>                                                    │
  Queue · last ta│Usage: 1 calls · uncached unknown · cache read unknown · cache write        │
@@ -109,14 +109,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               │validation: codex/old-role-2 / none                                         │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
-╰───────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │───────────────╯
-[Copy] [B Stop a│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Enter Details]
-[o Log] [a Add] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
+│               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
+╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
+#1 [v Approve] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 3 · 110x38 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Current #1 · Ne│New ready intent                                                            │
  Queue · last ta│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │
@@ -148,9 +148,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │               │execution: codex/new-default-1 / xhigh                                      │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
-╰───────────────│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │───────────────╯
-[Copy] [B Stop a│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │Enter Details]
-[o Log] [a Add] │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │
-                │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
+│               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
+╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
+#1 [v Approve] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

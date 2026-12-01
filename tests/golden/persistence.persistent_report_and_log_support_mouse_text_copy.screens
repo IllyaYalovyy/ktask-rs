@@ -1,5 +1,5 @@
 @@ PERSISTENT REPORT BEFORE SELECTION · 70x22 · keyboard
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -16,13 +16,13 @@
 │• Failed check with review  ││Review · failed · codex/fixture-model │
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
+│  recorded                  ││Validation · failed ·                 │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT GOAL SELECTED · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -39,13 +39,13 @@ Runs happen in a background supervisor; quitting this screen does not…
 │• Failed check with review  ││Review · failed · codex/fixture-model │
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
+│  recorded                  ││Validation · failed ·                 │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions] [Copy]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT RAW LOG · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 1 · History 0
  Queue · last task
@@ -62,13 +62,13 @@ Runs happen in a background supervisor; quitting this screen does not…
 │• Failed check with review  ││                                      │
 │  finding                   ││                                      │
 │• Current task attempt      ││                                      │
+│  recorded                  ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Retry] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Retry] [F8 More actions]
 Sent 15 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT EVIDENCE DIALOG · 70x22 · mouse
- ktask-dev  / project   SQLite · real tasks
+ project
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -89,4 +89,4 @@ Sent 15 characters via OSC 52 · F7: native selection fallback
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
 │[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
-Sent 20 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

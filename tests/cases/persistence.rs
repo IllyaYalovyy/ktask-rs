@@ -58,7 +58,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
         })?;
         crate::support::record("DEPENDENCY CURRENT", mouse, &current);
         if mouse {
-            t.click("u Readiness")?;
+            t.click_action("u Readiness")?;
         } else {
             t.send("u")?;
         }
@@ -77,11 +77,11 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             t.send("4")?;
         }
         let configuration = t.screen("dependency configuration", |s| {
-            s.contains("r Recheck current") && s.contains("Dependencies: manual external setup")
+            s.contains("r Recheck") && s.contains("Dependencies: manual external setup")
         })?;
         crate::support::record("dependency config", mouse, &configuration);
         if mouse {
-            t.click("r Recheck current")?;
+            t.click_action("r Recheck")?;
         } else {
             t.send("r")?;
         }
@@ -120,7 +120,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
         })?;
         support::write_executable(&executable, b"#!/bin/sh\necho 'ripgrep 14.1.1'\n")?;
         if mouse {
-            t.click("r Recheck")?;
+            t.click_action("r Recheck")?;
         } else {
             t.send("r")?;
         }
@@ -163,10 +163,10 @@ fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
         drop(service);
         let mut t = terminal_at(root, 100, 28)?;
         t.screen("dependency before Stop", |s| {
-            s.contains("Needs dependency") && s.contains("s Stop")
+            s.contains("Current #1 · Needs dependency")
         })?;
         if mouse {
-            t.click("s Stop")?;
+            t.click_action("s Stop")?;
         } else {
             t.send("s")?;
         }
@@ -179,7 +179,7 @@ fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
             t.send("\x13")?;
         }
         let stopped = t.screen("dependency after Stop", |s| {
-            s.contains("Current #1 · Pending") && s.contains("r Run")
+            s.contains("Current #1 · Pending") && !s.contains("Stop #1")
         })?;
         crate::support::record("dependency stop", mouse, &stopped);
         t.send("q")?;
@@ -316,7 +316,7 @@ fn real_pty_copies_succeeded_with_mouse_and_cancelled_with_keyboard_to_queue() -
             t.screen("succeeded in history", |s| {
                 on_history(s) && row_shows(s, "Succeeded before copy", "Done")
             })?;
-            t.click("C Copy to queue")?;
+            t.click_action("C Copy to queue")?;
             t.screen("mouse copy dialog", |s| {
                 s.contains("Copy to queue #1 Succeeded before copy")
                     && s.contains("Before task ID (blank = end of Queue)")
@@ -559,14 +559,14 @@ fn stop_cancels_open_questions_and_later_runs_ask_new_ones_by_mouse_and_keyboard
             && !screen.contains("Which behavior should the first attempt use?")
     })?;
     crate::support::record("OTHER QUESTION STILL OPEN", false, &other_screen);
-    terminal.click("r Answer")?;
+    terminal.click_action("r Answer")?;
     terminal.screen("mouse answer form", |screen| {
         screen.contains("Answer AI question")
     })?;
     terminal.send("Keep it open no longer")?;
     terminal.click("Apply")?;
     let answered = terminal.screen("other question answered by mouse", |screen| {
-        !screen.contains("Answer AI question") && screen.contains("Saved to SQLite")
+        !screen.contains("Answer AI question") && screen.contains("Saved")
     })?;
     crate::support::record("OTHER QUESTION ANSWERED", true, &answered);
     terminal.send("2")?;
@@ -608,7 +608,7 @@ fn stop_cancels_open_questions_and_later_runs_ask_new_ones_by_mouse_and_keyboard
     })?;
     terminal.send("Use the updated behavior\x13")?;
     let answered = terminal.screen("new question answered by keyboard", |screen| {
-        !screen.contains("Answer AI question") && screen.contains("Saved to SQLite")
+        !screen.contains("Answer AI question") && screen.contains("Saved")
     })?;
     crate::support::record("NEW QUESTION ANSWERED", false, &answered);
     quit(&mut terminal)?;
@@ -970,7 +970,7 @@ fn codex_only_usage_reaches_current_history_stats_and_cli() -> Result {
             !s.contains("Task details / attempts")
         })?;
         if mouse {
-            t.click("S Stats")?;
+            t.click_action("S Stats")?;
         } else {
             t.send("S")?;
         }
@@ -1078,7 +1078,7 @@ fn recorded_usage_is_visible_in_current_details_history_and_statistics() -> Resu
     assert!(details.contains("new-review-model"));
     t.click("Close")?;
     t.screen("details closed", |s| !s.contains("Task details / attempts"))?;
-    t.click("S Stats")?;
+    t.click_action("S Stats")?;
     let stats = t.screen("project usage", |s| {
         s.contains("Project usage: 2 calls")
             && s.contains("(+1 call(s) unreported)")
@@ -1210,10 +1210,10 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
                 t.send("\x1b")?;
             }
             t.screen("usage details closed", |s| {
-                !s.contains("Task details / attempts") && s.contains("S Stats")
+                !s.contains("Task details / attempts") && s.contains("[F8 More actions]")
             })?;
             if mouse {
-                t.click("S Stats")?;
+                t.click_action("S Stats")?;
             } else {
                 t.send("S")?;
             }
@@ -1235,7 +1235,7 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
                 t.send("\x1b")?;
             }
             t.screen("usage statistics closed", |s| {
-                !s.contains("Project statistics") && s.contains("S Stats")
+                !s.contains("Project statistics") && s.contains("[F8 More actions]")
             })?;
             quit(&mut t)?;
         }
@@ -1266,7 +1266,7 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
             })?;
             crate::support::record("LARGE USAGE HISTORY", mouse, &history);
             if mouse {
-                t.click("Enter Details")?;
+                t.click_action("Enter Details")?;
             } else {
                 t.send("\r")?;
             }
@@ -1866,13 +1866,13 @@ fn history_opens_each_attempt_review_and_failure_without_log_scrolling() -> Resu
     let mut t = terminal(root)?;
     let history = open_history(&mut t, "3")?;
     crate::support::record("HISTORY NAVIGATION START", false, &history);
-    t.click("V Reviews")?;
+    t.click_action("V Reviews")?;
     let direct = t.screen("review from History toolbar", |s| {
         s.contains("First review finding")
     })?;
     crate::support::record("HISTORY DIRECT REVIEW", true, &direct);
     close_details(&mut t, on_history)?;
-    t.click("F Failures")?;
+    t.click_action("F Failures")?;
     t.screen("failure from History toolbar", |s| {
         s.contains("Failure category: review")
     })?;
@@ -2473,29 +2473,30 @@ fn live_sqlite_log_selection_survives_new_output_and_mouse_copy() -> Result {
             cols,
             rows,
         )?;
-        let before = t.screen("SQLite log ready", |s| {
-            s.contains("SQLite · real tasks")
-                && s.contains("ANCHOR fixed text")
-                && s.contains("[Copy]")
-        })?;
+        let before = t.screen("SQLite log ready", |s| s.contains("ANCHOR fixed text"))?;
+        assert!(!before.contains("[Copy]"));
         crate::support::record(
             &format!("LIVE SQLITE BEFORE release_over_copy={release_over_copy}"),
             false,
             &before,
         );
         let anchor = location(&before, "ANCHOR fixed text")?;
-        let endpoint = if release_over_copy {
-            location(&before, "Copy]")?
-        } else {
-            (anchor.0 + 11, anchor.1)
-        };
-        let start = if release_over_copy {
-            (anchor.0 + 11, anchor.1)
-        } else {
-            anchor
-        };
+        let end = (anchor.0 + 11, anchor.1);
         assert!(!highlighted(&t), "selected before the drag");
-        drag(&mut t, start, endpoint)?;
+        if release_over_copy {
+            t.send(&format!(
+                "\x1b[<0;{};{}M\x1b[<32;{};{}M",
+                end.0 + 1,
+                end.1 + 1,
+                anchor.0 + 1,
+                anchor.1 + 1,
+            ))?;
+            let dragging = t.screen("Copy appears during drag", |s| s.contains("[Copy]"))?;
+            let (col, row) = location(&dragging, "[Copy]")?;
+            t.send(&format!("\x1b[<0;{};{}m", col + 1, row + 1))?;
+        } else {
+            drag(&mut t, anchor, end)?;
+        }
         // See `highlighted`: the highlight is not screen text.
         let selected = t.still("SQLite log selected", |_| t.selected_at(anchor.0, anchor.1))?;
         crate::support::record(
@@ -2539,7 +2540,7 @@ fn live_sqlite_log_selection_survives_new_output_and_mouse_copy() -> Result {
             expected,
             "copy changed after log update"
         );
-        t.click("End Follow")?;
+        t.click_action("End Follow")?;
         let latest = t.screen("new SQLite output shown in terminal", |s| {
             s.contains("NEW SQLITE OUTPUT 07") && s.contains("Log · following")
         })?;
@@ -2936,11 +2937,11 @@ fn confirm_storage_cleanup_mouse(
     assert!(artifact.exists());
     terminal.click("Cancel")?;
     terminal.screen("mouse cleanup cancelled", |s| {
-        !s.contains("Delete stored evidence?") && s.contains("k Storage")
+        !s.contains("Delete stored evidence?") && s.contains("Storage: task output")
     })?;
     assert!(artifact.exists());
     assert!(!service(root)?.task(task_id)?.unwrap().attempts[0].output_pruned);
-    terminal.click("k Storage")?;
+    terminal.click_action("k Storage")?;
     terminal.screen("mouse cleanup preview reopened", |s| {
         s.contains(&format!("Task #{task_id} attempt #{attempt_id}"))
     })?;
@@ -2974,7 +2975,7 @@ fn confirm_storage_cleanup_keyboard(
     assert!(!service(root)?.task(task_id)?.unwrap().attempts[0].output_pruned);
     terminal.send("\x1b")?;
     terminal.screen("keyboard cleanup cancelled", |s| {
-        !s.contains("Delete stored evidence?") && s.contains("k Storage")
+        !s.contains("Delete stored evidence?") && s.contains("Storage: task output")
     })?;
     assert!(!service(root)?.task(task_id)?.unwrap().attempts[0].output_pruned);
     terminal.send("k")?;
@@ -3100,9 +3101,11 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     )?;
     t.screen("mouse Config navigation", |s| s.contains("4 Config"))?;
     t.click("4 Config")?;
-    let config = t.screen("Config storage button", |s| s.contains("k Storage"))?;
+    let config = t.screen("Config storage button", |s| {
+        s.contains("Storage: task output")
+    })?;
     crate::support::record("RETENTION CONFIG SCREEN", true, &config);
-    t.click("k Storage")?;
+    t.click_action("k Storage")?;
     let modal = t.screen("Storage retention preview", |s| {
         s.contains("eligible:") && !s.contains("step")
     })?;
@@ -3115,7 +3118,7 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     crate::support::record("RETENTION MOUSE POLICY SAVED SCREEN", true, &mouse_saved);
     assert_eq!(self::service(root)?.retention_policy()?.days, 0);
     assert!(artifact_dir.join("step-777.log").exists());
-    t.click("k Storage")?;
+    t.click_action("k Storage")?;
     let mouse_cleanup = t.screen("mouse cleanup preview", |s| {
         s.contains(&format!("Task #{closed_id} attempt #{closed_attempt}"))
     })?;
@@ -3137,14 +3140,14 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     let applied = t.screen("Cleaned one attempt", |s| s.contains("Cleaned 1 attempt"))?;
     crate::support::record("RETENTION APPLIED SCREEN", true, &applied);
     checkpoint_cleanup()?;
-    t.click("k Storage")?;
+    t.click_action("k Storage")?;
     let repeated = t.screen("Storage retention repeated preview", |s| {
         s.contains("eligible: 0 bytes")
     })?;
     crate::support::record("RETENTION REPEAT SCREEN", true, &repeated);
     t.click("Cancel")?;
     t.screen("mouse storage cancelled", |s| {
-        !s.contains("Retain completed attempts") && s.contains("k Storage")
+        !s.contains("Retain completed attempts") && s.contains("Storage: task output")
     })?;
     quit(&mut t)?;
     let after = cli(&["storage", "--apply"])?;
@@ -3186,7 +3189,7 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
         42,
     )?;
     keyboard.send("4")?;
-    keyboard.screen("keyboard Config", |s| s.contains("k Storage"))?;
+    keyboard.screen("keyboard Config", |s| s.contains("Storage: task output"))?;
     keyboard.send("k")?;
     let keyboard_preview = keyboard.screen("keyboard cleanup preview", |s| {
         s.contains(&format!(
@@ -3221,7 +3224,7 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     keyboard.click("Close")?;
     keyboard.send("4")?;
     keyboard.screen("policy Config", |s| {
-        !s.contains("Task details / attempts") && s.contains("k Storage")
+        !s.contains("Task details / attempts") && s.contains("Storage: task output")
     })?;
     checkpoint_cleanup()?;
     keyboard.send("k")?;
@@ -3276,8 +3279,10 @@ fn storage_budget_fields_persist_and_validate_by_mouse_and_keyboard_in_real_pty(
     )?;
     mouse.screen("mouse current loaded", |s| s.contains("4 Config"))?;
     mouse.click("4 Config")?;
-    mouse.screen("mouse config loaded", |s| s.contains("k Storage"))?;
-    mouse.click("k Storage")?;
+    mouse.screen("mouse config loaded", |s| {
+        s.contains("Storage: task output")
+    })?;
+    mouse.click_action("k Storage")?;
     let opened = mouse.screen("mouse storage budget fields", |s| {
         s.contains("Maximum allocated bytes") && s.contains("Maximum files and directories")
     })?;
@@ -3304,7 +3309,7 @@ fn storage_budget_fields_persist_and_validate_by_mouse_and_keyboard_in_real_pty(
         ),
         (2_097_152, 500)
     );
-    mouse.click("k Storage")?;
+    mouse.click_action("k Storage")?;
     let reopened = mouse.screen("mouse saved budgets reopened", |s| {
         s.contains("2097152") && s.contains("500")
     })?;
@@ -3321,7 +3326,9 @@ fn storage_budget_fields_persist_and_validate_by_mouse_and_keyboard_in_real_pty(
     )?;
     keyboard.screen("keyboard current loaded", |s| s.contains("4 Config"))?;
     keyboard.send("4")?;
-    keyboard.screen("keyboard config loaded", |s| s.contains("k Storage"))?;
+    keyboard.screen("keyboard config loaded", |s| {
+        s.contains("Storage: task output")
+    })?;
     keyboard.send("k")?;
     keyboard.screen("keyboard storage budget fields", |s| {
         s.contains("Maximum allocated bytes") && s.contains("Maximum files and directories")
@@ -3654,8 +3661,10 @@ fn populated_storage_backlog_returns_to_the_terminal_between_batches() -> Result
         42,
     )?;
     terminal.send("4")?;
-    terminal.screen("keyboard Config with backlog", |s| s.contains("k Storage"))?;
-    terminal.click("k Storage")?;
+    terminal.screen("keyboard Config with backlog", |s| {
+        s.contains("Storage: task output")
+    })?;
+    terminal.click_action("k Storage")?;
     terminal.screen("mouse backlog preview", |s| s.contains("80 files"))?;
     terminal.click("Save policy")?;
     terminal.screen("mouse apply preview choice", |s| {
@@ -3850,9 +3859,9 @@ fn reservation_release_continues_in_real_terminal() -> Result {
     )?;
     terminal.send("4")?;
     terminal.screen("keyboard Config after reservation recovery", |s| {
-        s.contains("k Storage")
+        s.contains("Storage: task output")
     })?;
-    terminal.click("k Storage")?;
+    terminal.click_action("k Storage")?;
     terminal.screen("mouse recovered reservation preview", |s| {
         s.contains("Retain completed attempts")
     })?;
@@ -4120,7 +4129,7 @@ fn breakdown_pty_keyboard_mouse_pending_stopped_approval_cancel() -> Result {
                         })
                     })?;
                     if mouse {
-                        terminal.click("b Break down")?;
+                        terminal.click_action("b Break down")?;
                     } else {
                         terminal.send("b")?;
                     }
@@ -4164,8 +4173,7 @@ fn breakdown_pty_keyboard_mouse_pending_stopped_approval_cancel() -> Result {
                         } else {
                             terminal.send("\x13")?;
                         }
-                        let screen =
-                            terminal.screen("applied", |s| s.contains("Saved to SQLite"))?;
+                        let screen = terminal.screen("applied", |s| s.contains("Saved"))?;
                         crate::support::record("BREAKDOWN APPLIED", mouse, &screen);
                         let snapshot = service.snapshot()?;
                         assert_eq!(snapshot.queue.len(), 2);
@@ -4237,7 +4245,7 @@ fn breakdown_pty_uses_approval_preference_at_apply() -> Result {
             let mut terminal = terminal(root)?;
             terminal.screen("original", |s| s.contains("Preference change target"))?;
             if mouse {
-                terminal.click("b Break down")?;
+                terminal.click_action("b Break down")?;
             } else {
                 terminal.send("b")?;
             }
@@ -4265,7 +4273,7 @@ fn breakdown_pty_uses_approval_preference_at_apply() -> Result {
             crate::support::record(
                 &format!("BREAKDOWN PREFERENCE updated={updated:?} APPLIED"),
                 mouse,
-                &terminal.screen("applied", |s| s.contains("Saved to SQLite"))?,
+                &terminal.screen("applied", |s| s.contains("Saved"))?,
             );
             let snapshot = service.snapshot()?;
             assert_eq!(snapshot.queue.len(), 2);
@@ -4456,7 +4464,7 @@ fn breakdown_pending_queue_row_keeps_failed_current_in_place() -> Result {
         let selected = t.screen("selected", |s| s.contains("› #2"))?;
         crate::support::record("BREAKDOWN QUEUE SELECTED", mouse, &selected);
         if mouse {
-            t.click("b Break down")?;
+            t.click_action("b Break down")?;
         } else {
             t.send("b")?;
         }
@@ -4475,7 +4483,7 @@ fn breakdown_pending_queue_row_keeps_failed_current_in_place() -> Result {
         crate::support::record(
             "BREAKDOWN QUEUE APPLIED",
             mouse,
-            &t.screen("applied", |s| s.contains("Saved to SQLite"))?,
+            &t.screen("applied", |s| s.contains("Saved"))?,
         );
         let snapshot = service.snapshot()?;
         assert_eq!(
@@ -4698,7 +4706,7 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
         &mut t,
         "\x01codex/worker-v2\t\x01high\r",
         "╭ Task models and limits",
-        "Saved to SQLite",
+        "Saved",
     )?;
     t.send("1r")?;
     crate::support::record(
@@ -4768,7 +4776,7 @@ fn docs_kind_is_chosen_filtered_and_shown_by_keyboard_and_mouse() -> Result {
     assert!(row_shows(&saved, "[Docs] Key docs", "Pending"));
 
     // Mouse: each click on Kind advances the choice.
-    t.click("a Add")?;
+    t.click_action("a Add")?;
     t.screen("mouse form", |s| s.contains("Execution provider/model"))?;
     t.click("Title")?;
     type_field(&mut t, "Mouse docs")?;
@@ -4805,7 +4813,7 @@ fn docs_kind_is_chosen_filtered_and_shown_by_keyboard_and_mouse() -> Result {
 
     // Mouse filter reaches the same state.
     for label in ["AI", "Human", "Docs"] {
-        t.click("f Filter")?;
+        t.click_action("f Filter")?;
         t.screen(label, |s| s.contains(&format!("Filter: {label}")))?;
     }
     let docs = t.screen("docs filter by mouse", |s| !s.contains("Plain AI task"))?;
@@ -4845,7 +4853,7 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
     )?;
     crate::support::record("KEYBOARD MODEL SAVED", false, &saved);
     assert!(on_queue(&saved), "saving a new task shows it in Queue");
-    t.click("a Add")?;
+    t.click_action("a Add")?;
     let form = t.screen("mouse new task form", |s| {
         s.contains("Execution provider/model")
     })?;
@@ -4867,12 +4875,10 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
     crate::support::record("MOUSE MODEL SAVED", true, &saved);
     t.send("iInserted model task\tGoal\tCriterion\t\t1\tcodex/insert\tmax\x13")?;
     let inserted = t.screen("keyboard insert committed", |s| {
-        s.contains("Saved to SQLite")
-            && !s.contains("╭ Insert task")
-            && s.contains("Inserted model task")
+        s.contains("Saved") && !s.contains("╭ Insert task") && s.contains("Inserted model task")
     })?;
     crate::support::record("INSERTED MODEL SAVED", true, &inserted);
-    t.click("i Insert")?;
+    t.click_action("i Insert")?;
     let form = t.screen("mouse insert task form", |s| {
         s.contains("Before task ID") && s.contains("Execution provider/model")
     })?;
@@ -5014,19 +5020,19 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     s.create(&[human, definition("Cancel and copy")], None, false)?;
     let mut t = terminal(scratch.path())?;
     t.screen("draft", |s| s.contains("Current #1 · Needs approval"))?;
-    t.click("v Approve")?;
+    t.click_action("v Approve")?;
     t.screen("ready", |s| s.contains("Current #1 · Pending"))?;
-    t.click("D Mark done")?;
+    t.click_action("D Mark done")?;
     t.screen("mark done form", |s| {
         s.contains("Mark done #1 Human approval")
     })?;
     t.click("Apply")?;
     t.screen("next", |s| s.contains("Current #2 · Needs approval"))?;
-    t.click("v Approve")?;
+    t.click_action("v Approve")?;
     t.screen("ready second", |s| s.contains("Current #2 · Pending"))?;
     t.click("2 Queue")?;
-    t.screen("queue", |s| on_queue(s) && s.contains("x Cancel"))?;
-    t.click("x Cancel")?;
+    t.screen("queue", on_queue)?;
+    t.click_action("x Cancel")?;
     t.screen("confirm", |s| s.contains("Cancel #2 Cancel and copy"))?;
     t.click("Apply")?;
     t.screen("cancelled", |s| s.contains("Queue 0"))?;
@@ -5035,7 +5041,7 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     t.screen("history", |s| {
         on_history(s) && s.contains("› #2") && row_shows(s, "Cancel and", "Cancelled")
     })?;
-    t.click("C Copy to queue")?;
+    t.click_action("C Copy to queue")?;
     t.screen("copy form", |s| {
         s.contains("Copy to queue #2 Cancel and copy")
     })?;
@@ -5053,8 +5059,8 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
         ),
         ("2 Queue", on_queue, "Cancel and copy"),
         ("3 History", on_history, "Human approv"),
-        ("4 Config", anywhere, "Storage: SQLite"),
-        ("5 About", anywhere, "relational SQLite"),
+        ("4 Config", anywhere, "Storage: task output"),
+        ("5 About", anywhere, "A visual workspace"),
     ] {
         t.click(tab)?;
         crate::support::record(
@@ -5071,7 +5077,7 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     crate::support::record(
         "SQLITE STATS",
         true,
-        &key(&mut t, "S", "Project statistics · SQLite")?,
+        &key(&mut t, "S", "Project statistics")?,
     );
     submit(&mut t, "\x1b", "Project statistics", "Mouse: Enabled")?;
     crate::support::record("SQLITE EVENTS", true, &key(&mut t, "l", "Project events")?);
@@ -5142,7 +5148,7 @@ fn real_tui_disk_import_export_preview_overwrite_and_atomic_error() -> Result {
         !s.contains("Overwrite file?") && s.contains("Exported to disk")
     })?;
     assert_eq!(fs::read_to_string(&exported)?, definitions);
-    t.click("o Import")?;
+    t.click_action("o Import")?;
     t.screen("import", |s| s.contains("Import task definitions"))?;
     t.click("Apply")?;
     crate::support::record(
@@ -5274,12 +5280,12 @@ fn real_forms_save_drafts_all_model_roles_limits_and_reject_without_blocking() -
     t.screen("draft rejected", |s| {
         !s.contains("Reject pending revision")
             && !s.contains("Pending revision")
-            && s.contains("Saved to SQLite")
+            && s.contains("Saved")
     })?;
     t.screen("ready survived", |s| {
         s.contains("Keep ready") && !s.contains("Pending revision")
     })?;
-    t.click("c Models")?;
+    t.click_action("c Models")?;
     crate::support::record(
         "STORED MODEL FORM",
         true,
@@ -5299,7 +5305,7 @@ fn real_forms_save_drafts_all_model_roles_limits_and_reject_without_blocking() -
     );
     t.click("Apply")?;
     t.screen("saved", |s| {
-        !s.contains("╭ Task models and limits") && s.contains("Saved to SQLite")
+        !s.contains("╭ Task models and limits") && s.contains("Saved")
     })?;
     key(&mut t, "2i", "Insert task")?;
     submit(
@@ -5309,7 +5315,7 @@ fn real_forms_save_drafts_all_model_roles_limits_and_reject_without_blocking() -
         "Earlier task",
     )?;
     key(&mut t, "m", "Move pending task")?;
-    submit(&mut t, "1\r", "Move pending task", "Saved to SQLite")?;
+    submit(&mut t, "1\r", "Move pending task", "Saved")?;
     t.send("1")?;
     t.screen("Current", |s| on_current(s) && s.contains("Current #2"))?;
     quit(&mut t)?;
@@ -5494,7 +5500,7 @@ fn apply(t: &mut Terminal, mouse: bool) -> Result {
 /// Presses a task control by its key or clicks its labelled button, e.g. "x Cancel".
 fn control(t: &mut Terminal, mouse: bool, button: &str) -> Result {
     if mouse {
-        t.click(button)
+        t.click_action(button)
     } else {
         t.send(&button[..1])
     }
@@ -6214,31 +6220,36 @@ fn refused_keys_on_failed_current_name_the_offered_actions() -> Result {
 
 #[test]
 fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_sizes() -> Result {
-    let scratch = support::sandbox()?;
-    let root = scratch.path();
-    let (mut writer, _run) = running_fixture(root, "Running first")?;
-    writer.create(&[runnable("Pending second")], None, true)?;
     for (cols, rows) in [(100, 30), (70, 22)] {
+        let scratch = support::sandbox()?;
+        let root = scratch.path();
+        let (mut writer, _run) = running_fixture(root, "Running first")?;
+        let ids = writer.create(
+            &[runnable("Pending second"), runnable("Pending third")],
+            None,
+            true,
+        )?;
         let mut t = terminal_at(root, cols, rows)?;
         t.screen("running current", |s| s.contains("Current #1 · Running"))?;
-        key(&mut t, "2", "Queue · 2 shown")?;
+        key(&mut t, "2", "Queue · 3 shown")?;
         let screen = key(&mut t, "j", "› #2 ")?;
         crate::support::record("RUNNING PENDING QUEUE", false, &screen);
-        assert!(screen.contains("Pending"), "{screen}");
-        assert!(screen.lines().count() <= usize::from(rows), "{screen}");
-        for label in [
-            "Copy",
-            "p Pause",
-            "B Stop after",
-            "Esc Clear",
-            "S Stats",
-            "/ Search",
-            "? Help",
-            "q Quit",
-        ] {
-            assert!(screen.contains(&format!("[{label}]")), "{label}\n{screen}");
-        }
-        t.click("q Quit")?;
+        let bar = screen.lines().nth(usize::from(rows - 3)).unwrap();
+        assert_eq!(bar.trim(), "#1 [p Pause] [F8 More actions]");
+        t.click("F8 More actions")?;
+        let menu = t.screen("running Queue has selected-row controls", |s| {
+            s.contains("╭ More actions ") && s.contains("#2 [e Edit]")
+        })?;
+        crate::support::record("RUNNING PENDING QUEUE MENU", true, &menu);
+        assert!(menu.contains("#2 [B Stop after]"));
+        assert!(!menu.contains("[r Run]") && !menu.contains("[Esc Clear]"));
+        let second = target(&mut writer, ids[0])?;
+        writer.cancel(second, "Removed while the menu was open")?;
+        let refreshed = t.screen("changed selection closes a stale menu", |s| {
+            s.contains("› #1 ") && !s.contains("╭ More actions ")
+        })?;
+        crate::support::record("RUNNING QUEUE MENU INVALIDATED", true, &refreshed);
+        t.click_action("q Quit")?;
         t.finish()?;
     }
     Ok(())

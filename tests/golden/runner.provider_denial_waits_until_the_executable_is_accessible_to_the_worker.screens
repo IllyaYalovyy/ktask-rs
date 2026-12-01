@@ -1,5 +1,5 @@
 @@ provider denial wait · 110x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs dependency   |   Queue 1 · History 0
  Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: co…
@@ -25,14 +25,14 @@
 │  fixture tool: command not found           ││Observed: FAILED: --version exited 1:                         │
 │• executable missing-runtime-tool:          ││/tmp/ktask-screens-----------------------/ktask-test-scratch/r│
 │  Requested version 1.2.3. The fixture…     ││un-000000/bin/missing-runtime-tool: line 3:                   │
+│• executable missing-runtime-tool required  ││/tmp/ktask-screens-----------------------/ktask-test-scratch/r│
+│  for execution: fixture tool: command not… ││un-000000/outside-worker-roots/used: Read-only file system.   │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Recheck] [B Stop after] [s Stop] [D Mark done] [u Readiness] [Enter Details] [o Log] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Recheck] [F8 More actions]
 Dependency not verified · u Readiness shows the observed result
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ provider denial repaired · 110x32 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: co…
@@ -58,9 +58,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Supervisor yielded this attempt for resume││                                                              │
 │• executable missing-runtime-tool 1.2.3:    ││                                                              │
 │  fixture tool: command not found           ││                                                              │
+│• executable missing-runtime-tool:          ││                                                              │
+│  Requested version 1.2.3. The fixture…     ││                                                              │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit] [u Readiness]
-[Enter Details] [o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Resume] [F8 More actions]
 Dependencies verified · r Resume continues the task
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

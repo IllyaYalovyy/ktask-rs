@@ -773,7 +773,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
             })?,
         );
         if mouse {
-            t.click("p Pause")?;
+            t.click_action("p Pause")?;
         } else {
             t.send("p")?;
         }
@@ -789,7 +789,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
         assert_eq!(query::<i64>(&f, "SELECT count(*) FROM lens_reviews")?, 1);
         fs::remove_file(f.scratch.path().join("lens-sleep-security"))?;
         if mouse {
-            t.click("r Resume")?;
+            t.click_action("r Resume")?;
         } else {
             t.send("r")?;
         }
@@ -810,7 +810,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
         t.send("3")?;
         t.screen("History", |s| s.contains("Pause between lenses"))?;
         if mouse {
-            t.click("Enter Details")?;
+            t.click_action("Enter Details")?;
         } else {
             t.send("\r")?;
         }
@@ -905,12 +905,12 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
     for mouse in [false, true] {
         let f = Fixture::new()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 44)?;
-        t.screen("ready", |s| s.contains("a Add"))?;
+        t.screen("ready", |s| s.contains("No current task."))?;
         t.send("4")?;
-        let config = t.screen("configuration", |s| s.contains("L Review lenses"))?;
+        let config = t.screen("configuration", |s| s.contains("Storage: task output"))?;
         crate::support::record("LENS CONFIG", mouse, &config);
         if mouse {
-            t.click("L Review lenses")?;
+            t.click_action("L Review lenses")?;
         } else {
             t.send("L")?;
         }
@@ -967,9 +967,9 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
         } else {
             t.send("2")?;
         }
-        t.screen("queue", |s| s.contains("a Add"))?;
+        t.screen("queue", |s| s.contains("Queue · 0 shown"))?;
         if mouse {
-            t.click("a Add")?;
+            t.click_action("a Add")?;
         } else {
             t.send("a")?;
         }
@@ -1020,7 +1020,11 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
 
 /// Focus the field labelled `label`: by clicking it, or by the keys that reach it.
 fn focus(t: &mut Terminal, mouse: bool, label: &str, keys: &str) -> Result {
-    if mouse { t.click(label) } else { t.send(keys) }
+    if mouse {
+        t.click_action(label)
+    } else {
+        t.send(keys)
+    }
 }
 
 fn replace(t: &mut Terminal, mouse: bool, label: &str, keys: &str, text: &str) -> Result {
@@ -1032,7 +1036,7 @@ fn replace(t: &mut Terminal, mouse: bool, label: &str, keys: &str, text: &str) -
 
 fn open_lenses(t: &mut Terminal, mouse: bool) -> Result {
     if mouse {
-        t.click("L Review lenses")?;
+        t.click_action("L Review lenses")?;
     } else {
         t.send("L")?;
     }
@@ -1048,9 +1052,9 @@ fn a_lens_is_created_previewed_and_deleted_by_keyboard_and_mouse() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 44)?;
-        t.screen("ready", |s| s.contains("a Add"))?;
+        t.screen("ready", |s| s.contains("No current task."))?;
         t.send("4")?;
-        t.screen("configuration", |s| s.contains("L Review lenses"))?;
+        t.screen("configuration", |s| s.contains("Storage: task output"))?;
         open_lenses(&mut t, mouse)?;
         apply(&mut t, mouse)?;
         let form = t.screen("new lens form", |s| {

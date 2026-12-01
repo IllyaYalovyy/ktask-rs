@@ -1,5 +1,5 @@
 @@ REMEDIATOR QUESTION · 100x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · waiting · Awaiting answer to current task
@@ -23,14 +23,14 @@
 │• Workflow · Remediate · repair round 2/10  ││Check build failed (exit 1)                         │
 │  Why: Checks still fail after 3 attempts…  ││                                                    │
 │• Workflow · Check · repair round 2/10      ││Remediation · waiting · codex/remediation verdict:  │
+│  Why: Check build failed (exit 1) ·        ││Owner decision needed: Both readings satisfy the    │
+│• Workflow · Fix · repair round 2/10        ││criteria                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Answer] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER REMEDIATOR QUESTION · 100x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Queue · waiting · Awaiting answer to current task
@@ -54,14 +54,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │• Workflow · Remediate · repair round 2/10  ││Check build failed (exit 1)                         │
 │  Why: Checks still fail after 3 attempts…  ││                                                    │
 │• Workflow · Check · repair round 2/10      ││Remediation · waiting · codex/remediation verdict:  │
+│  Why: Check build failed (exit 1) ·        ││Owner decision needed: Both readings satisfy the    │
+│• Workflow · Fix · repair round 2/10        ││criteria                                            │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Answer] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [c Models] [e Edit]
-[u Readiness] [Enter Details] [o Log] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWERED REMEDIATION COMPLETE · 100x30 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -85,9 +85,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
-Saved to SQLite
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+[a Add] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

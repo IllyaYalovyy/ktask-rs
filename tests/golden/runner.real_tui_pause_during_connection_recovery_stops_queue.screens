@@ -1,5 +1,5 @@
 @@ RETRY BEFORE PAUSE · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 2 · History
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
@@ -10,19 +10,19 @@
 │Attempt 1                   ││Proof: result.txt contains verified   │
 │Step: Workflow · Implement …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 · o: repo╮
-│Model codex/execution / none││session                               │
-╰────────────────────────────╯│{"error":{"message":"transport        │
-╭ Activity · #1 · l: all ────╮│lost"},"type":"turn.failed"}          │
-│• Workflow · Implement ·    ││Provider turn failed · automatic      │
-│  repair round 0/10         ││retry 1/2 after 1s · same attempt,    │
-│• Supervisor started        ││work retained; Pause cancels          │
+│Model codex/execution / none││execution: codex/execution · new      │
+╰────────────────────────────╯│session                               │
+╭ Activity · #1 · l: all ────╮│{"error":{"message":"transport        │
+│• Workflow · Implement ·    ││lost"},"type":"turn.failed"}          │
+│  repair round 0/10         ││Provider turn failed · automatic      │
+│• Supervisor started        ││retry 1/2 after 1s · same attempt,    │
+│• Current task attempt      ││work retained; Pause cancels          │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY PAUSED · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume c…
@@ -33,14 +33,14 @@ Supervisor started · close TUI safely · Pause stops execution
 │Attempt 1                   ││Proof: result.txt contains verified   │
 │Tokens none reported yet    │╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following · attempt 1 · o: repo╮
-│Active <t> · waited <t>     ││session                               │
-╰────────────────────────────╯│{"error":{"message":"transport        │
-╭ Activity · #1 · l: all ────╮│lost"},"type":"turn.failed"}          │
-│• Supervisor yielded this   ││Provider turn failed · automatic      │
-│  attempt for resume        ││retry 1/2 after 1s · same attempt,    │
-│• Paused; useful work and   ││work retained; Pause cancels          │
+│Active <t> · waited <t>     ││execution: codex/execution · new      │
+╰────────────────────────────╯│session                               │
+╭ Activity · #1 · l: all ────╮│{"error":{"message":"transport        │
+│• Supervisor yielded this   ││lost"},"type":"turn.failed"}          │
+│  attempt for resume        ││Provider turn failed · automatic      │
+│• Paused; useful work and   ││retry 1/2 after 1s · same attempt,    │
+│  session retained          ││work retained; Pause cancels          │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Resume] [F8 More actions]
 Pause requested
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

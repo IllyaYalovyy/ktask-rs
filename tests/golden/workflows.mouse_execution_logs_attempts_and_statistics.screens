@@ -1,5 +1,5 @@
 @@ MINIMUM RUNNING · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 3 · History 0
  Queue · Next #2: Approve the queue interaction
@@ -16,13 +16,13 @@
 │• Current running ·         ││                                      │
 │  simulation only           ││                                      │
 │• Workspace #1: retained    ││                                      │
+│  for same-task…            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM PAUSED · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · <t> |   Queue 3 · History 0
  Queue · Next #2: Approve the queue interaction
@@ -39,13 +39,13 @@ Current running · simulation only
 │• Current paused · later    ││                                      │
 │  tasks will not start      ││                                      │
 │• Current running ·         ││                                      │
+│  simulation only           ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Resume] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#1 [r Resume] [F8 More actions]
 Current paused · later tasks will not start
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM HUMAN · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 2 · History 1
  Queue · Next #3: Choose the export format
@@ -62,13 +62,13 @@ Current paused · later tasks will not start
 │• #1 done · Marked done by  ││                                      │
 │  owner                     ││                                      │
 │• Check failed · later      ││                                      │
+│  tasks remain pending      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [B Stop after] [D Mark done] [x Cancel] [R Supersede]
-[c Models] [e Edit] [b Break down] [u Readiness] [Enter Details]
-[a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#2 [D Mark done] [F8 More actions]
 #1 done · Marked done by owner
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION SELECTED · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs input · <t> |   Queue 1 · History 2
  Queue · last task
@@ -82,16 +82,16 @@ Current paused · later tasks will not start
 │Model economy / medium      ││Which export format should be used?   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 ╭ Activity · l: all ─────────╮╭ Log · following · attempt 1 ─────────╮
-│• Current task needs your   ││Executor: inspected the task          │
-│  answer                    ││QUESTION: Which export format should  │
-│• Current running ·         ││be used?                              │
+│• Current task needs your   ││1 · session 3 (mock)                  │
+│  answer                    ││Executor: inspected the task          │
+│• Current running ·         ││QUESTION: Which export format should  │
+│  simulation only           ││be used?                              │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#3 [r Answer] [F8 More actions] [Copy]
 Current task needs your answer
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #3 · Needs input · <t> |   Queue 1 · History 2
  Queue · last task
@@ -108,13 +108,13 @@ Current task needs your answer
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
+│  simulation only           ││be used?                              │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [r Answer] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[c Models] [e Edit] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
+#3 [r Answer] [F8 More actions]
 Sent 19 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STATISTICS · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 3
 ╭ Project statistics · simulated ────────────────────────────────────╮
@@ -132,7 +132,7 @@ Sent 19 characters via OSC 52 · F7: native selection fallback
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats]
-[? Help] [q Quit]
-
+╰────────────────────────────────────────────────────────────────────╯
+[a Add] [F8 More actions]
 #3 completed · queue complete
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

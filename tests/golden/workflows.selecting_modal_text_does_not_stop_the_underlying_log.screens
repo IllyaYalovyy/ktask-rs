@@ -1,9 +1,10 @@
 @@ MODAL MOUSE SELECTED · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │0 Projects  1 Current  2 Queue  3 History  4 Config  5 About        │
 │Tab / Shift-Tab: next / previous screen                             │
 │Click tabs, rows, buttons, and fields; wheel scrolls.               │
+│F8 opens More actions; arrows choose, Enter applies, Esc closes.    │
 │Drag body text to select; click Copy or press F6 for OSC 52.        │
 │Ctrl-Shift-C copies selection when terminal reports modifiers.      │
 │F2 selects a text pane; F2 again moves to the next pane.            │
@@ -14,15 +15,14 @@
 │Current: D mark done, x cancel pending, R supersede pending         │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
 │Current: w answer, o report / raw log, u readiness, B stop after    │
-│completion                                                          │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL MOUSE CLOSED · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -39,13 +39,13 @@ Current running · simulation only
 │• Current running ·         ││                                      │
 │  simulation only           ││                                      │
 │• Workspace #1: retained    ││                                      │
+│  for same-task…            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Sent 10 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL KEYBOARD CLOSED · 70x22 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -62,44 +62,44 @@ Sent 10 characters via OSC 52 · F7: native selection fallback
 │• Current running ·         ││                                      │
 │  simulation only           ││                                      │
 │• Workspace #1: retained    ││                                      │
+│  for same-task…            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix]
-[S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Sent 10 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL MOUSE SELECTED · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Curre╭ Keyboard help ─────────────────────────────────────────────────────────────╮
  Current #1 · Running│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
  Queue · Next #2: App│Tab / Shift-Tab: next / previous screen                                     │
  #1 Recover a failed │Click tabs, rows, buttons, and fields; wheel scrolls.                       │
- Running (simulated) │Drag body text to select; click Copy or press F6 for OSC 52.                │
-╭ Status · Enter: det│Ctrl-Shift-C copies selection when terminal reports modifiers.              │────────────────────╮
-│Running · AI        │F2 selects a text pane; F2 again moves to the next pane.                    │                    │
-│Attempt 2 · step <n>/6│Shift-arrows extend selection; Enter copies; Esc clears.                    │                    │
-│Budget 1 of 3 used  │F7 releases mouse capture for native terminal selection.                    │────────────────────╯
-│Model economy / medi│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │────────────────────╮
-│Cost <cost> (mock)  │Current: D mark done, x cancel pending, R supersede pending                 │(mock)              │
+ Running (simulated) │F8 opens More actions; arrows choose, Enter applies, Esc closes.            │
+╭ Status · Enter: det│Drag body text to select; click Copy or press F6 for OSC 52.                │────────────────────╮
+│Running · AI        │Ctrl-Shift-C copies selection when terminal reports modifiers.              │                    │
+│Attempt 2 · step <n>/6│F2 selects a text pane; F2 again moves to the next pane.                    │                    │
+│Budget 1 of 3 used  │Shift-arrows extend selection; Enter copies; Esc clears.                    │────────────────────╯
+│Model economy / medi│F7 releases mouse capture for native terminal selection.                    │────────────────────╮
+│Cost <cost> (mock)  │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │(mock)              │
+│                    │Current: D mark done, x cancel pending, R supersede pending                 │                    │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
 │                    │Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
-│                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
-╰────────────────────│Queue/History: / search, f filter, Esc clear                                │                    │
-╭ Activity · l: all ─│History: C copy to queue, V reviews, F failures                             │                    │
-│• Current running · │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
-│• Workspace #1: reta│Home/End: first/last; End follows current output                            │                    │
-│  retry/resume (mock│Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
-│• Configuration appl│Details: s summary, v reviews, f failures, g results, o output, t           │                    │
-│• Check failed · #1 │transcripts                                                                 │                    │
-╰────────────────────│Wheel / PgUp / PgDn: scroll · Esc: close                                    │────────────────────╯
-[Copy] [p Pause] [B S│                                                                            │ Add] [i Investigate]
-[f Fix] [S Stats] [? │[Copy] [Close] [Up] [Down]                                                  │
-                     │                                                                            │
+╰────────────────────│Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
+╭ Activity · l: all ─│Queue/History: / search, f filter, Esc clear                                │                    │
+│• Current running · │History: C copy to queue, V reviews, F failures                             │                    │
+│• Workspace #1: reta│j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
+│  retry/resume (mock│Home/End: first/last; End follows current output                            │                    │
+│• Configuration appl│Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
+│• Check failed · #1 │Details: s summary, v reviews, f failures, g results, o output, t           │                    │
+│• Execution stopped │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│• Stopped for a deci│                                                                            │                    │
+╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
+#1 [p Pause] [F8 More│                                                                            │
 Current running · sim╰────────────────────────────────────────────────────────────────────────────╯
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL MOUSE CLOSED · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -123,14 +123,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  retry/resume (mock)                       ││                                                                        │
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
+│• Execution stopped                         ││                                                                        │
+│• Stopped for a decision                    ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Sent 10 characters via OSC 52 · F7: native selection fallback
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL KEYBOARD CLOSED · 120x30 · mouse
- ktask-dev  / demo workspace   MOCK DATA · session only
+ demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · <t> |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
@@ -154,9 +154,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │  retry/resume (mock)                       ││                                                                        │
 │• Configuration applied · session only      ││                                                                        │
 │• Check failed · #1                         ││                                                                        │
+│• Execution stopped                         ││                                                                        │
+│• Stopped for a decision                    ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Sent 10 characters via OSC 52 · F7: native selection fallback
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

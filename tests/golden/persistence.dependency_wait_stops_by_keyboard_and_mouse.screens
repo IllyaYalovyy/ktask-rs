@@ -1,5 +1,5 @@
 @@ dependency stop · 100x28 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
@@ -12,18 +12,18 @@
 │Model unconfigured / none                   │╭ Log · following ───────────────────────────────────╮
 │Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause    │
 │                                            ││and a direct action. Refresh after setup; Run       │
-╰────────────────────────────────────────────╯│retries from Current.                               │
+│                                            ││retries from Current.                               │
+│                                            ││                                                    │
+│                                            ││                                                    │
+│                                            ││                                                    │
+╰────────────────────────────────────────────╯│                                                    │
 ╭ Activity · #1 · l: all ────────────────────╮│                                                    │
 │• Back to Pending; the next Run starts fresh││                                                    │
 │• Prerequisite probe did not pass:          ││                                                    │
 │  executable…                               ││                                                    │
 │• executable                                ││                                                    │
 │  /tmp/ktask-screens-----------------------…││                                                    │
-│• #1 created: Stop missing dependency       ││                                                    │
-│                                            ││                                                    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
-[Copy] [r Run] [B Stop after] [D Mark done] [x Cancel] [R Supersede] [c Models] [e Edit]
-[b Break down] [u Readiness] [Enter Details] [a Add] [i Investigate] [f Fix] [S Stats] [? Help]
-[q Quit]
+#1 [u Readiness] [F8 More actions]
 #1 stopped · back to Pending
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

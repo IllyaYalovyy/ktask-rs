@@ -1,5 +1,5 @@
 @@ USAGE LIMIT CURRENT · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
  Until <date>99 <date> · continues automatically
@@ -29,14 +29,14 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
+│                                            ││                                                                        │
+│                                            ││                                                                        │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done] [u Readiness] [Enter Details] [o Report] [a Add]
-[i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT QUEUE · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
  Until <date>99 <date> · continues automatically
@@ -66,14 +66,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop] [T Restart] [D Mark done] [o Import] [E Export]
-[Enter Details] [f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
-
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT PROJECTS · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
  Until <date>99 <date> · continues automatically
@@ -103,14 +103,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit]
-
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT PROJECTS · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
  Until <date>99 <date> · continues automatically
@@ -126,14 +126,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││---------------/ktask-test│
 │                                        ││-scratch/run-000000/projec│
 │                                        ││t                         │
+│                                        ││Runner: supervisor alive  │
+│                                        ││Current: #1 Quota wait ·  │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix]
-[? Help] [q Quit]
-
+[Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT QUEUE · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
  Until <date>99 <date> · continues automatically
@@ -149,14 +149,14 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                        ││Goal: Create result.txt   │
 │                                        ││containing verified       │
 │                                        ││                          │
+│                                        ││Check: result.txt contains│
+│                                        ││verified                  │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Copy] [p Pause] [B Stop after] [a Add] [i Insert] [s Stop]
-[T Restart] [D Mark done] [o Import] [E Export] [Enter Details]
-[f Filter] [/ Search] [Esc Clear] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT CURRENT · 70x22 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
  Until <date>99 <date> · continues automatically
@@ -167,19 +167,19 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │Attempt 1                   ││Proof: result.txt contains verified   │
 │Resumes in <t>              │╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 · o: repo╮
-│Model codex/execution / none││purchase more credits or try again at │
-╰────────────────────────────╯│<date>th, 2099 <date>                 │
-╭ Activity · #1 · l: all ────╮│PM."},"type":"turn.failed"}           │
-│• Provider usage limit;     ││Automatic rate-limit backoff; Pause   │
-│  resumes <date>99 <date>…  ││stops the scheduler without           │
-│• Workflow · Implement ·    ││discarding the wait or session        │
+│Model codex/execution / none││https://chatgpt.com/settings/usage to │
+╰────────────────────────────╯│purchase more credits or try again at │
+╭ Activity · #1 · l: all ────╮│<date>th, 2099 <date>                 │
+│• Provider usage limit;     ││PM."},"type":"turn.failed"}           │
+│  resumes <date>99 <date>…  ││Automatic rate-limit backoff; Pause   │
+│• Workflow · Implement ·    ││stops the scheduler without           │
+│  repair round 0/10         ││discarding the wait or session        │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[Copy] [p Pause] [B Stop after] [s Stop] [T Restart] [D Mark done]
-[u Readiness] [Enter Details] [o Report] [a Add] [i Investigate]
-[f Fix] [S Stats] [? Help] [q Quit]
+#1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT READINESS · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · p╭ Execution readiness ───────────────────────────────────────────────────────╮
@@ -209,14 +209,14 @@ Runs happen in a background supervisor; quitting this screen does not…
 │ <date> with the sam│                                                                            │                    │
 │• Workflow · Impleme│[c Checks] [m Models] [r Resume] [u Refresh] [Close]                        │                    │
 │• Current task attem│                                                                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-[Copy] [r Resume] [B ╰────────────────────────────────────────────────────────────────────────────╯s] [Enter Details]
-[o Report] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
+│• #1 created: Quota │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [r Resume] [F8 More actions]
 Pause requested
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT RESUMED NOW · 120x36 · keyboard+mouse
- ktask-dev  / project   SQLite · real tasks
+ project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
@@ -246,9 +246,9 @@ Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Copy] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [? Help] [q Quit]
-
-
+[a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
-Drag · F6 copy / Copy · F2 select · Shift arrows · F7 native
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
