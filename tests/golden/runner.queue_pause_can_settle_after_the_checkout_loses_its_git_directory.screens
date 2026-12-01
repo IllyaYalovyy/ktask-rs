@@ -5,29 +5,29 @@
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared capacity
  Queue paused before the next task
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified              │
-│No attempts yet                             ││Proof: result.txt contains verified                      │
-│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ────────────────────────────────────────╮
-│                                            ││Run is blocked. Press u Readiness for each cause and a   │
-│                                            ││direct action. Refresh after setup; Run retries from     │
-│                                            ││Current.                                                 │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
-│• Pause requested; no later task will start ││                                                         │
-│• #1 created: Wait for shared capacity      ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Queue paused before the next task                                                                      │
+│Run blocked (4) · u Readiness                                                                          │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
+│• #1 created: Wait for shared capacity             ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -38,21 +38,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Que│                                                                            │
  #1 Wait for │OK · Execution state                                                        │
  Queue paused│OK · Project checks                                                         │
-╭ Status ────│OK · Approval                                                               │nter Details]╮
-│Pending · AI│OK · Task                                                                   │             │
-│No attempts │OK · execution model                                                        │             │
-│Model codex/│OK · review model                                                           │─────────────╯
-│Budget 0 of │OK · validation model                                                       │─────────────╮
-│            │OK · remediation model                                                      │ause and a   │
-│            │OK · Writable workers (execution and repair) · Agent network Off · Codex    │ies from     │
-│            │OK · Codex CLI                                                              │             │
-│            │OK · Read-only sandbox                                                      │             │
-│            │BLOCK · Git commit identity: Git user.name and user.email must be           │             │
+╭ Workflow ──│OK · Approval                                                               │─────────────╮
+│Setup · Next│OK · Task                                                                   │             │
+│‖ Setup → – │OK · execution model                                                        │             │
+│Queue paused│OK · review model                                                           │             │
+│Run blocked │OK · validation model                                                       │             │
+│Budget 0 of │OK · remediation model                                                      │             │
+╰────────────│OK · Writable workers (execution and repair) · Agent network Off · Codex    │─────────────╯
+╭ Activity · │OK · Codex CLI                                                              │nter Details]╮
+│• Pause requ│OK · Read-only sandbox                                                      │rified       │
+│• #1 created│BLOCK · Git commit identity: Git user.name and user.email must be           │             │
 │            │configured for this project → git config user.name 'Your Name' && git       │             │
-╰────────────│config user.email 'you@example.com'                                         │             │
-╭ Activity · │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │             │
-│• Pause requ│inspect Git worktree                                                        │             │
-│• #1 created│BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │             │
+│            │config user.email 'you@example.com'                                         │             │
+│            │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │             │
+│            │inspect Git worktree                                                        │             │
+│            │BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │             │
 │            │Git worktree                                                                │             │
 │            │BLOCK · Workspace baseline: git rev-parse --show-toplevel: fatal: not a git │             │
 │            │repository (or any of the parent directories): .git → inspect Git worktree  │             │
@@ -71,39 +71,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared capacity
  Queue paused before the next task
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
-│                                            ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Pause requested; no later task will start ││                                                                        │
-│• #1 created: Wait for shared capacity      ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Queue paused before the next task                                                                                     │
+│Run blocked (4) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
+│• #1 created: Wait for shared capacity                    ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -114,24 +114,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared c╭ Execution readiness ───────────────────────────────────────────────────────╮
  Queue paused before │Capacity limit                                                              │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │OK · Execution state                                                        │                    │
-│No attempts yet     │OK · Project checks                                                         │                    │
-│Model codex/executio│OK · Approval                                                               │────────────────────╯
-│Budget 0 of 3 used  │OK · Task                                                                   │────────────────────╮
-│                    │OK · execution model                                                        │ a direct action.   │
-│                    │OK · review model                                                           │                    │
-│                    │OK · validation model                                                       │                    │
-│                    │OK · remediation model                                                      │                    │
-│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │OK · Execution state                                                        │                    │
+│‖ Setup → – Baseline│OK · Project checks                                                         │                    │
+│Queue paused before │OK · Approval                                                               │                    │
+│Run blocked (4) · u │OK · Task                                                                   │                    │
+│Budget 0 of 3 used  │OK · execution model                                                        │                    │
+╰────────────────────│OK · review model                                                           │────────────────────╯
+╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
+│• Pause requested; n│OK · remediation model                                                      │ified               │
+│• #1 created: Wait f│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │BLOCK · Git commit identity: Git user.name and user.email must be           │                    │
 │                    │configured for this project → git config user.name 'Your Name' && git       │                    │
-╰────────────────────│config user.email 'you@example.com'                                         │                    │
-╭ Activity · #1 ─────│BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │                    │
-│• Pause requested; n│inspect Git worktree                                                        │                    │
-│• #1 created: Wait f│BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │                    │
+│                    │config user.email 'you@example.com'                                         │                    │
+│                    │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │                    │
+│                    │inspect Git worktree                                                        │                    │
+│                    │BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │                    │
 │                    │Git worktree                                                                │                    │
 │                    │BLOCK · Workspace baseline: Project must be Git root → inspect Git worktree │                    │
 │                    │                                                                            │                    │
@@ -145,8 +145,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

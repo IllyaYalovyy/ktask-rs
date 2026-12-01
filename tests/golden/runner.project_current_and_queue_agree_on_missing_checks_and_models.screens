@@ -5,19 +5,19 @@
  Queue · Next #2: Later task readiness is unknown
  #1 Task missing launch setup
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Create result.txt containing ve…│
-│No attempts yet             ││Proof: result.txt contains verified   │
-│Run blocked (5) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• #1 revision 2 saved       ││Current.                              │
-│• #1 created: Task missing  ││                                      │
-│  launch setup              ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Run blocked · Missing check and role models · u Readiness           │
+│Run blocked (5) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #1 revision 2 saved            ││Goal: Create result.txt containi…│
+│• #1 created: Task missing       ││Proof: result.txt contains verif…│
+│  launch setup                   ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -97,33 +97,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Later task readiness is unknown
  #1 Task missing launch setup
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (5) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• #1 revision 2 saved                       ││                                                                        │
-│• #1 created: Task missing launch setup     ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · Missing check and role models · u Readiness                                                             │
+│Run blocked (5) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 revision 2 saved                                     ││Goal: Create result.txt containing verified               │
+│• #1 created: Task missing launch setup                   ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -582,6 +582,8 @@ Check counts sum completed Rust test-harness summaries in an actual check's reta
 | `source_tree` | TEXT | yes | Git tree fingerprint used to match a check result or identify the inputs of a timed-out check. |
 | `environment_fingerprint` | TEXT | yes | Retained, no longer used: NULL on new steps. |
 | `reused_from_step_id` | INTEGER | yes | Source check step whose passing result was reused; NULL for actual runs and AI phases. |
+| `workflow_phase` | TEXT | yes | Workflow phase captured when the step is recorded. A supervisor repair records `fix`. NULL when no phase was recorded. |
+| `workflow_event_id` | INTEGER | yes | Progress or recheck event in this attempt in effect when the step started. NULL when unavailable. |
 | `exit_code` | INTEGER | yes | Tool exit status; NULL if no exit was observed. |
 | `passed_count` | INTEGER | yes | Nonnegative passed test count parsed from the check transcript; NULL when no supported summary was found. |
 | `failed_count` | INTEGER | yes | Nonnegative failed test count, stored with passed and ignored counts. |
@@ -725,6 +727,7 @@ Append-only command/runner audit and activity feed. Task and attempt are optiona
 | `kind` | TEXT | no | Namespaced event type, e.g. task.override. |
 | `level` | TEXT | no | info, warning, error. |
 | `message` | TEXT | no | Nonblank readable event detail. |
+| `workflow_key` | TEXT | yes | Stable phase for a workflow progress event or source stage for a recheck. |
 
 - PK `(id)`.
 - FK `(attempt_id, task_id)` → `attempts(id, task_id)`.

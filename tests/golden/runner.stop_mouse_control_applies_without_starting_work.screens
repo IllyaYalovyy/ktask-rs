@@ -5,27 +5,27 @@
  Queue · last task
  #1 Mouse stop
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Model code╭ Stop #1 Mouse stop ────────────────────────────────────────────────────────╮──────────╯
-│Active <t>│The worker stops and this attempt ends. Its uncommitted changes are saved   │──────────╮
-│Tokens non│as a git stash (git stash pop restores them).                               │          │
-│none yet  │The task returns to Pending; Run starts it fresh with full limits.          │          │
-│Budget 0 o│                                                                            │          │
-│Can run · │Reason (optional)                                                           │          │
-│          │▏                                                                           │          │
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                   │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
+│Paused · r╭ Stop #1 Mouse stop ────────────────────────────────────────────────────────╮          │
+│Budget 0 o│The worker stops and this attempt ends. Its uncommitted changes are saved   │          │
+╰──────────│as a git stash (git stash pop restores them).                               │──────────╯
+╭ Activity │The task returns to Pending; Run starts it fresh with full limits.          │r Details]╮
+│• Fixture │                                                                            │ified     │
+│• Current │Reason (optional)                                                           │          │
+│• #1 creat│▏                                                                           │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-╰──────────│                                                                            │          │
-╭ Activity │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• Fixture │                                                                            │          │
-│• Current ╰────────────────────────────────────────────────────────────────────────────╯          │
-│• #1 created: Mouse stop                    ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -36,27 +36,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Mouse stop
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│Tokens none reported yet                    ││Outcome: Stopped by owner                           │
-│none yet                                    ││                                                    │
-│Budget 0 of 3 used                          ││Supervisor outcome: Stopped by owner                │
-│Can run · u Readiness                       ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
-│• Back to Pending; the next Run starts fresh││                                                    │
-│• Stopped by owner                          ││                                                    │
-│• Fixture handoff                           ││                                                    │
-│• Current task attempt recorded             ││                                                    │
-│• #1 created: Mouse stop                    ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                   │
+│× Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Back to Pending; the next Run starts fresh    ││Goal: Create result.txt containing verified     │
+│• Stopped by owner                              ││Proof: result.txt contains verified             │
+│• Fixture handoff                               ││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• #1 created: Mouse stop                        ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

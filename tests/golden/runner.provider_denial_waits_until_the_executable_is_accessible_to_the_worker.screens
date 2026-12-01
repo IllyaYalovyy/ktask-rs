@@ -1,35 +1,35 @@
 @@ provider denial wait · 110x32 · keyboard+mouse
  project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs dependency   |   Queue 1 · History 0
-
- #1 Use a worker-denied tool
- Make missing-runtime-tool 1.2.3 accessible to the worker · r Recheck · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Needs dependency · AI                       ││Goal: Create result.txt containing verified                   │
-│Attempt 1                                   ││Proof: result.txt contains verified                           │
-│Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
-│Tokens none reported yet                    ││Outcome: Waiting                                              │
-│? new tokens                                ││                                                              │
-│Budget 0 of 3 used                          ││Execution · interrupted · codex/execution verdict: executable │
-│Run blocked (1) · u Readiness               ││missing-runtime-tool 1.2.3: fixture tool: command not found   │
-│Execution   ! interrupted                   ││                                                              │
-│Remediation ! waiting                       ││Remediation · waiting · codex/remediation verdict: The        │
-╰────────────────────────────────────────────╯│fixture acceptance procedure requires the named runtime and   │
-╭ Activity · #1 ───────────────────[l Events]╮│version.                                                      │
-│• Prerequisite probe did not pass:          ││                                                              │
-│  executable missing-runtime-tool:…         ││Supervisor outcome: Prerequisite probe did not pass:          │
-│• Supervisor yielded this attempt for resume││executable missing-runtime-tool: PROVIDER_DENIED|Worker       │
-│• executable missing-runtime-tool 1.2.3:    ││access is still denied; repair the tool, then Recheck.        │
-│  fixture tool: command not found           ││Observed: FAILED: --version exited 1:                         │
-│• executable missing-runtime-tool:          ││/tmp/ktask-screens-----------------------/ktask-test-scratch/r│
-│  Requested version 1.2.3. The fixture…     ││un-000000/bin/missing-runtime-tool: line 3:                   │
-│• executable missing-runtime-tool required  ││/tmp/ktask-screens-----------------------/ktask-test-scratch/r│
-│  for execution: fixture tool: command not… ││un-000000/outside-worker-roots/used: Read-only file system.   │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
-#1 [r Recheck] [F8 More actions]
-Dependency not verified · u Readiness shows the observed result
+ 0 Projects   1 ╭ Execution readiness ───────────────────────────────────────────────────────╮
+ Current #1 · Ne│Run blocked · 1 blocker(s)                                                  │
+                │                                                                            │
+ #1 Use a worker│BLOCK · executable missing-runtime-tool 1.2.3 · execution:                  │
+ Make missing-ru│PROVIDER_DENIED|Worker access is still denied; repair the tool, then        │
+╭ Workflow ─────│Recheck. Observed: FAILED: --version exited 1:                              │ath]─[o Report]╮
+│Implement · Nex│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/bin/│               │
+│✓ Setup <t> → –│missing-runtime-tool: line 3:                                               │→ ○ Commit     │
+│→ – Push       │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/outs│               │
+│Make missing-ru│ide-worker-roots/used: Read-only file system · fixture tool: command not    │               │
+│Budget 0 of 3 u│found → install/configure externally, then r Recheck                        │               │
+╰───────────────│OK · Execution state                                                        │───────────────╯
+╭ Activity · #1 │OK · Project checks                                                         │[Enter Details]╮
+│• Prerequisite │OK · Approval                                                               │ified          │
+│  missing-runti│OK · Task                                                                   │               │
+│• Supervisor yi│OK · execution model                                                        │               │
+│• executable mi│OK · review model                                                           │               │
+│  tool: command│OK · validation model                                                       │               │
+│• executable mi│OK · remediation model                                                      │               │
+│  1.2.3. The fi│OK · Writable workers (execution and repair) · Agent network Off · Codex    │               │
+│• executable mi│OK · Codex CLI                                                              │               │
+│  execution: fi│OK · Read-only sandbox                                                      │               │
+│• Workflow · Im│OK · Commit identity: Project Author <project@example.com>                  │               │
+│• Current task │OK · Supervisor ownership                                                   │               │
+│• #1 created: U│Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
+│               │                                                                            │               │
+│               │[c Checks] [r Recheck] [u Refresh] [Close]                                  │               │
+╰───────────────│                                                                            │───────────────╯
+#1 [r Recheck] [│                                                                            │
+Dependency not v╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ provider denial repaired · 110x32 · keyboard+mouse
  project
@@ -38,29 +38,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: co…
  #1 Use a worker-denied tool
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                   │
-│Attempt 1                                   ││Proof: result.txt contains verified                           │
-│Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ─────────────────────╮
-│Tokens none reported yet                    ││Execution started; results require checks, review and         │
-│? new tokens                                ││validation                                                    │
-│Budget 0 of 3 used                          ││execution: codex/execution · new session                      │
-│Can run · u Readiness                       ││Verifying worker dependency: codex/remediation · read-only    │
-│Execution   ! interrupted                   ││Remediation decision: {"required":true,"reason":"The fixture  │
-│Remediation ✓ succeeded                     ││acceptance procedure requires the named runtime and version."}│
-╰────────────────────────────────────────────╯│Dependency confirmed: executable missing-runtime-tool:        │
-╭ Activity · #1 ───────────────────[l Events]╮│Requested version 1.2.3. The fixture acceptance procedure     │
-│• All prerequisites verified; Run resumes   ││requires the named runtime and version.                       │
-│  the task                                  ││                                                              │
-│• Prerequisite probe did not pass:          ││                                                              │
-│  executable missing-runtime-tool:…         ││                                                              │
-│• Supervisor yielded this attempt for resume││                                                              │
-│• executable missing-runtime-tool 1.2.3:    ││                                                              │
-│  fixture tool: command not found           ││                                                              │
-│• executable missing-runtime-tool:          ││                                                              │
-│  Requested version 1.2.3. The fixture…     ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                         │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
+│→ – Push                                                                                                    │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                     │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• All prerequisites verified; Run resumes the task   ││Goal: Create result.txt containing verified          │
+│• Prerequisite probe did not pass: executable        ││Proof: result.txt contains verified                  │
+│  missing-runtime-tool: PROVIDER_DENIED|Worker…      ││                                                     │
+│• Supervisor yielded this attempt for resume         ││                                                     │
+│• executable missing-runtime-tool 1.2.3: fixture     ││                                                     │
+│  tool: command not found                            ││                                                     │
+│• executable missing-runtime-tool: Requested version ││                                                     │
+│  1.2.3. The fixture acceptance procedure requires…  ││                                                     │
+│• executable missing-runtime-tool required for       ││                                                     │
+│  execution: fixture tool: command not found         ││                                                     │
+│• Workflow · Implement · repair round 0/10           ││                                                     │
+│• Current task attempt recorded                      ││                                                     │
+│• #1 created: Use a worker-denied tool               ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Dependencies verified · r Resume continues the task
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

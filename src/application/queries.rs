@@ -906,17 +906,19 @@ impl Service {
         let events = {
             let mut stmt = tx.prepare(
                 "SELECT task_id, message FROM events WHERE project_id = ?1
-                   AND kind <> 'recovery.preparation_tree' ORDER BY id DESC LIMIT 500",
+                   AND kind NOT IN ('recovery.preparation_tree','workflow.delivery','workflow.recheck','workflow.publish') ORDER BY id DESC LIMIT 500",
             )?;
             stmt.query_map([self.project_id], |r| Ok((r.get(0)?, r.get(1)?)))?
                 .collect::<rusqlite::Result<Vec<_>>>()?
         };
         // A marked completion moves the task to History and stops the session together.
         let session = super::session::read_session(&tx, self.project_id)?;
+        let workflow_config = super::workflow::config(&tx, self.project_id)?;
         tx.commit()?;
         self.observed_data_version = version;
         Ok(Snapshot {
             session,
+            workflow_config,
             queue,
             history,
             events,
@@ -1149,6 +1151,7 @@ fn attempts(
                 repair: None,
                 observer_handoff: r.get(15)?,
                 observer_blocker: r.get(16)?,
+                workflow: None,
                 worker_claim: None,
                 question: r.get(10)?,
                 steps: Vec::new(),
@@ -1186,6 +1189,9 @@ fn attempts(
         // The live pane only follows the current attempt. Historical output is
         // fetched in bounded pages when its evidence browser is opened.
         let live = live.as_deref_mut().filter(|_| Some(attempt.id) == latest);
+        if !historical_logs {
+            attempt.workflow = Some(super::workflow::read(db, attempt.id)?);
+        }
         if historical_logs || live.is_some() {
             attempt.logs = match live {
                 Some(live) => live.read(db, attempt.id)?,

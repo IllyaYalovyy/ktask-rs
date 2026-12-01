@@ -5,19 +5,19 @@
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
-│Model codex/fixture-model /…││Persistent line 12                    │
-╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
-│• Current task attempt      ││Persistent line 15                    │
-│  recorded                  ││Persistent line 16                    │
-│• #1 created: Live log      ││Persistent line 17                    │
-│  selection                 ││ANCHOR fixed text for mouse copy      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│Persistent line 15                                                  │
+│Persistent line 16                                                  │
+│Persistent line 17                                                  │
+│ANCHOR fixed text for mouse copy                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,19 +28,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · scrolled · attempt 1 ──────────╮
-│Model codex/fixture-model /…││Persistent line 12                    │
-╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
-│• Current task attempt      ││Persistent line 15                    │
-│  recorded                  ││Persistent line 16                    │
-│• #1 created: Live log      ││Persistent line 17                    │
-│  selection                 ││ANCHOR fixed text for mouse copy      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 1 ─────────────────────────[Enter Details]╮
+│Persistent line 15                                                  │
+│Persistent line 16                                                  │
+│Persistent line 17                                                  │
+│ANCHOR fixed text for mouse copy                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions] [Copy]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · scrolled · attempt 1 ──────────╮
-│Model codex/fixture-model /…││Persistent line 12                    │
-╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
-│• Current task attempt      ││Persistent line 15                    │
-│  recorded                  ││Persistent line 16                    │
-│• #1 created: Live log      ││Persistent line 17                    │
-│  selection                 ││ANCHOR fixed text for mouse copy      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 1 ─────────────────────────[Enter Details]╮
+│Persistent line 15                                                  │
+│Persistent line 16                                                  │
+│Persistent line 17                                                  │
+│ANCHOR fixed text for mouse copy                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions] [Copy]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,19 +74,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
-│Model codex/fixture-model /…││NEW SQLITE OUTPUT 01                  │
-╰────────────────────────────╯│NEW SQLITE OUTPUT 02                  │
-╭ Activity · #1 ───[l Events]╮│NEW SQLITE OUTPUT 03                  │
-│• Current task attempt      ││NEW SQLITE OUTPUT 04                  │
-│  recorded                  ││NEW SQLITE OUTPUT 05                  │
-│• #1 created: Live log      ││NEW SQLITE OUTPUT 06                  │
-│  selection                 ││NEW SQLITE OUTPUT 07                  │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│NEW SQLITE OUTPUT 04                                                │
+│NEW SQLITE OUTPUT 05                                                │
+│NEW SQLITE OUTPUT 06                                                │
+│NEW SQLITE OUTPUT 07                                                │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -97,27 +97,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Active <t>                                  ││Persistent line 04                                                      │
-│Tokens none reported yet                    ││Persistent line 05                                                      │
-│none yet                                    ││Persistent line 06                                                      │
-│Budget 0 of 3 used                          ││Persistent line 07                                                      │
-│                                            ││Persistent line 08                                                      │
-│                                            ││Persistent line 09                                                      │
-╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
-│• Current task attempt recorded             ││Persistent line 12                                                      │
-│• #1 created: Live log selection            ││Persistent line 13                                                      │
-│                                            ││Persistent line 14                                                      │
-│                                            ││Persistent line 15                                                      │
-│                                            ││Persistent line 16                                                      │
-│                                            ││Persistent line 17                                                      │
-│                                            ││ANCHOR fixed text for mouse copy                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 06                                                                                                    │
+│Persistent line 07                                                                                                    │
+│Persistent line 08                                                                                                    │
+│Persistent line 09                                                                                                    │
+│Persistent line 10                                                                                                    │
+│Persistent line 11                                                                                                    │
+│Persistent line 12                                                                                                    │
+│Persistent line 13                                                                                                    │
+│Persistent line 14                                                                                                    │
+│Persistent line 15                                                                                                    │
+│Persistent line 16                                                                                                    │
+│Persistent line 17                                                                                                    │
+│ANCHOR fixed text for mouse copy                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -128,27 +128,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · scrolled · attempt 1 ────────────────────────────────────────────╮
-│Active <t>                                  ││Persistent line 04                                                      │
-│Tokens none reported yet                    ││Persistent line 05                                                      │
-│none yet                                    ││Persistent line 06                                                      │
-│Budget 0 of 3 used                          ││Persistent line 07                                                      │
-│                                            ││Persistent line 08                                                      │
-│                                            ││Persistent line 09                                                      │
-╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
-│• Current task attempt recorded             ││Persistent line 12                                                      │
-│• #1 created: Live log selection            ││Persistent line 13                                                      │
-│                                            ││Persistent line 14                                                      │
-│                                            ││Persistent line 15                                                      │
-│                                            ││Persistent line 16                                                      │
-│                                            ││Persistent line 17                                                      │
-│                                            ││ANCHOR fixed text for mouse copy                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 1 ───────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 06                                                                                                    │
+│Persistent line 07                                                                                                    │
+│Persistent line 08                                                                                                    │
+│Persistent line 09                                                                                                    │
+│Persistent line 10                                                                                                    │
+│Persistent line 11                                                                                                    │
+│Persistent line 12                                                                                                    │
+│Persistent line 13                                                                                                    │
+│Persistent line 14                                                                                                    │
+│Persistent line 15                                                                                                    │
+│Persistent line 16                                                                                                    │
+│Persistent line 17                                                                                                    │
+│ANCHOR fixed text for mouse copy                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions] [Copy]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -159,27 +159,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · scrolled · attempt 1 ────────────────────────────────────────────╮
-│Active <t>                                  ││Persistent line 04                                                      │
-│Tokens none reported yet                    ││Persistent line 05                                                      │
-│none yet                                    ││Persistent line 06                                                      │
-│Budget 0 of 3 used                          ││Persistent line 07                                                      │
-│                                            ││Persistent line 08                                                      │
-│                                            ││Persistent line 09                                                      │
-╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
-│• Current task attempt recorded             ││Persistent line 12                                                      │
-│• #1 created: Live log selection            ││Persistent line 13                                                      │
-│                                            ││Persistent line 14                                                      │
-│                                            ││Persistent line 15                                                      │
-│                                            ││Persistent line 16                                                      │
-│                                            ││Persistent line 17                                                      │
-│                                            ││ANCHOR fixed text for mouse copy                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 1 ───────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 06                                                                                                    │
+│Persistent line 07                                                                                                    │
+│Persistent line 08                                                                                                    │
+│Persistent line 09                                                                                                    │
+│Persistent line 10                                                                                                    │
+│Persistent line 11                                                                                                    │
+│Persistent line 12                                                                                                    │
+│Persistent line 13                                                                                                    │
+│Persistent line 14                                                                                                    │
+│Persistent line 15                                                                                                    │
+│Persistent line 16                                                                                                    │
+│Persistent line 17                                                                                                    │
+│ANCHOR fixed text for mouse copy                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions] [Copy]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -190,27 +190,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Active <t>                                  ││Persistent line 12                                                      │
-│Tokens none reported yet                    ││Persistent line 13                                                      │
-│none yet                                    ││Persistent line 14                                                      │
-│Budget 0 of 3 used                          ││Persistent line 15                                                      │
-│                                            ││Persistent line 16                                                      │
-│                                            ││Persistent line 17                                                      │
-╰────────────────────────────────────────────╯│ANCHOR fixed text for mouse copy                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│NEW SQLITE OUTPUT 00                                                    │
-│• Current task attempt recorded             ││NEW SQLITE OUTPUT 01                                                    │
-│• #1 created: Live log selection            ││NEW SQLITE OUTPUT 02                                                    │
-│                                            ││NEW SQLITE OUTPUT 03                                                    │
-│                                            ││NEW SQLITE OUTPUT 04                                                    │
-│                                            ││NEW SQLITE OUTPUT 05                                                    │
-│                                            ││NEW SQLITE OUTPUT 06                                                    │
-│                                            ││NEW SQLITE OUTPUT 07                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 14                                                                                                    │
+│Persistent line 15                                                                                                    │
+│Persistent line 16                                                                                                    │
+│Persistent line 17                                                                                                    │
+│ANCHOR fixed text for mouse copy                                                                                      │
+│NEW SQLITE OUTPUT 00                                                                                                  │
+│NEW SQLITE OUTPUT 01                                                                                                  │
+│NEW SQLITE OUTPUT 02                                                                                                  │
+│NEW SQLITE OUTPUT 03                                                                                                  │
+│NEW SQLITE OUTPUT 04                                                                                                  │
+│NEW SQLITE OUTPUT 05                                                                                                  │
+│NEW SQLITE OUTPUT 06                                                                                                  │
+│NEW SQLITE OUTPUT 07                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -221,19 +221,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
-│Model codex/fixture-model /…││Persistent line 12                    │
-╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
-│• Current task attempt      ││Persistent line 15                    │
-│  recorded                  ││Persistent line 16                    │
-│• #1 created: Live log      ││Persistent line 17                    │
-│  selection                 ││ANCHOR fixed text for mouse copy      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│Persistent line 15                                                  │
+│Persistent line 16                                                  │
+│Persistent line 17                                                  │
+│ANCHOR fixed text for mouse copy                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -244,19 +244,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · scrolled · attempt 1 ──────────╮
-│Model codex/fixture-model /…││Persistent line 12                    │
-╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
-│• Current task attempt      ││Persistent line 15                    │
-│  recorded                  ││Persistent line 16                    │
-│• #1 created: Live log      ││Persistent line 17                    │
-│  selection                 ││ANCHOR fixed text for mouse copy      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 1 ─────────────────────────[Enter Details]╮
+│Persistent line 15                                                  │
+│Persistent line 16                                                  │
+│Persistent line 17                                                  │
+│ANCHOR fixed text for mouse copy                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions] [Copy]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -267,19 +267,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · scrolled · attempt 1 ──────────╮
-│Model codex/fixture-model /…││Persistent line 12                    │
-╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
-│• Current task attempt      ││Persistent line 15                    │
-│  recorded                  ││Persistent line 16                    │
-│• #1 created: Live log      ││Persistent line 17                    │
-│  selection                 ││ANCHOR fixed text for mouse copy      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 1 ─────────────────────────[Enter Details]╮
+│Persistent line 15                                                  │
+│Persistent line 16                                                  │
+│Persistent line 17                                                  │
+│ANCHOR fixed text for mouse copy                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions] [Copy]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -290,19 +290,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
-│Model codex/fixture-model /…││NEW SQLITE OUTPUT 01                  │
-╰────────────────────────────╯│NEW SQLITE OUTPUT 02                  │
-╭ Activity · #1 ───[l Events]╮│NEW SQLITE OUTPUT 03                  │
-│• Current task attempt      ││NEW SQLITE OUTPUT 04                  │
-│  recorded                  ││NEW SQLITE OUTPUT 05                  │
-│• #1 created: Live log      ││NEW SQLITE OUTPUT 06                  │
-│  selection                 ││NEW SQLITE OUTPUT 07                  │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│NEW SQLITE OUTPUT 04                                                │
+│NEW SQLITE OUTPUT 05                                                │
+│NEW SQLITE OUTPUT 06                                                │
+│NEW SQLITE OUTPUT 07                                                │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -313,27 +313,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Active <t>                                  ││Persistent line 04                                                      │
-│Tokens none reported yet                    ││Persistent line 05                                                      │
-│none yet                                    ││Persistent line 06                                                      │
-│Budget 0 of 3 used                          ││Persistent line 07                                                      │
-│                                            ││Persistent line 08                                                      │
-│                                            ││Persistent line 09                                                      │
-╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
-│• Current task attempt recorded             ││Persistent line 12                                                      │
-│• #1 created: Live log selection            ││Persistent line 13                                                      │
-│                                            ││Persistent line 14                                                      │
-│                                            ││Persistent line 15                                                      │
-│                                            ││Persistent line 16                                                      │
-│                                            ││Persistent line 17                                                      │
-│                                            ││ANCHOR fixed text for mouse copy                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 06                                                                                                    │
+│Persistent line 07                                                                                                    │
+│Persistent line 08                                                                                                    │
+│Persistent line 09                                                                                                    │
+│Persistent line 10                                                                                                    │
+│Persistent line 11                                                                                                    │
+│Persistent line 12                                                                                                    │
+│Persistent line 13                                                                                                    │
+│Persistent line 14                                                                                                    │
+│Persistent line 15                                                                                                    │
+│Persistent line 16                                                                                                    │
+│Persistent line 17                                                                                                    │
+│ANCHOR fixed text for mouse copy                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -344,27 +344,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · scrolled · attempt 1 ────────────────────────────────────────────╮
-│Active <t>                                  ││Persistent line 04                                                      │
-│Tokens none reported yet                    ││Persistent line 05                                                      │
-│none yet                                    ││Persistent line 06                                                      │
-│Budget 0 of 3 used                          ││Persistent line 07                                                      │
-│                                            ││Persistent line 08                                                      │
-│                                            ││Persistent line 09                                                      │
-╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
-│• Current task attempt recorded             ││Persistent line 12                                                      │
-│• #1 created: Live log selection            ││Persistent line 13                                                      │
-│                                            ││Persistent line 14                                                      │
-│                                            ││Persistent line 15                                                      │
-│                                            ││Persistent line 16                                                      │
-│                                            ││Persistent line 17                                                      │
-│                                            ││ANCHOR fixed text for mouse copy                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 1 ───────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 06                                                                                                    │
+│Persistent line 07                                                                                                    │
+│Persistent line 08                                                                                                    │
+│Persistent line 09                                                                                                    │
+│Persistent line 10                                                                                                    │
+│Persistent line 11                                                                                                    │
+│Persistent line 12                                                                                                    │
+│Persistent line 13                                                                                                    │
+│Persistent line 14                                                                                                    │
+│Persistent line 15                                                                                                    │
+│Persistent line 16                                                                                                    │
+│Persistent line 17                                                                                                    │
+│ANCHOR fixed text for mouse copy                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions] [Copy]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -375,27 +375,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · scrolled · attempt 1 ────────────────────────────────────────────╮
-│Active <t>                                  ││Persistent line 04                                                      │
-│Tokens none reported yet                    ││Persistent line 05                                                      │
-│none yet                                    ││Persistent line 06                                                      │
-│Budget 0 of 3 used                          ││Persistent line 07                                                      │
-│                                            ││Persistent line 08                                                      │
-│                                            ││Persistent line 09                                                      │
-╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
-│• Current task attempt recorded             ││Persistent line 12                                                      │
-│• #1 created: Live log selection            ││Persistent line 13                                                      │
-│                                            ││Persistent line 14                                                      │
-│                                            ││Persistent line 15                                                      │
-│                                            ││Persistent line 16                                                      │
-│                                            ││Persistent line 17                                                      │
-│                                            ││ANCHOR fixed text for mouse copy                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 1 ───────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 06                                                                                                    │
+│Persistent line 07                                                                                                    │
+│Persistent line 08                                                                                                    │
+│Persistent line 09                                                                                                    │
+│Persistent line 10                                                                                                    │
+│Persistent line 11                                                                                                    │
+│Persistent line 12                                                                                                    │
+│Persistent line 13                                                                                                    │
+│Persistent line 14                                                                                                    │
+│Persistent line 15                                                                                                    │
+│Persistent line 16                                                                                                    │
+│Persistent line 17                                                                                                    │
+│ANCHOR fixed text for mouse copy                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions] [Copy]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -406,27 +406,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Active <t>                                  ││Persistent line 12                                                      │
-│Tokens none reported yet                    ││Persistent line 13                                                      │
-│none yet                                    ││Persistent line 14                                                      │
-│Budget 0 of 3 used                          ││Persistent line 15                                                      │
-│                                            ││Persistent line 16                                                      │
-│                                            ││Persistent line 17                                                      │
-╰────────────────────────────────────────────╯│ANCHOR fixed text for mouse copy                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│NEW SQLITE OUTPUT 00                                                    │
-│• Current task attempt recorded             ││NEW SQLITE OUTPUT 01                                                    │
-│• #1 created: Live log selection            ││NEW SQLITE OUTPUT 02                                                    │
-│                                            ││NEW SQLITE OUTPUT 03                                                    │
-│                                            ││NEW SQLITE OUTPUT 04                                                    │
-│                                            ││NEW SQLITE OUTPUT 05                                                    │
-│                                            ││NEW SQLITE OUTPUT 06                                                    │
-│                                            ││NEW SQLITE OUTPUT 07                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 14                                                                                                    │
+│Persistent line 15                                                                                                    │
+│Persistent line 16                                                                                                    │
+│Persistent line 17                                                                                                    │
+│ANCHOR fixed text for mouse copy                                                                                      │
+│NEW SQLITE OUTPUT 00                                                                                                  │
+│NEW SQLITE OUTPUT 01                                                                                                  │
+│NEW SQLITE OUTPUT 02                                                                                                  │
+│NEW SQLITE OUTPUT 03                                                                                                  │
+│NEW SQLITE OUTPUT 04                                                                                                  │
+│NEW SQLITE OUTPUT 05                                                                                                  │
+│NEW SQLITE OUTPUT 06                                                                                                  │
+│NEW SQLITE OUTPUT 07                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

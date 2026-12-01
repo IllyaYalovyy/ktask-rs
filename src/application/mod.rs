@@ -95,6 +95,7 @@ pub mod stop;
 pub(crate) mod task_query;
 pub mod usage_report;
 pub mod user_defaults;
+pub(crate) mod workflow;
 pub use queries::{Event, WaitingResume};
 pub mod transfer;
 
@@ -318,6 +319,8 @@ pub struct Attempt {
     pub(crate) observer_handoff: Option<execution::ObserverHandoff>,
     #[serde(skip)]
     pub(crate) observer_blocker: Option<String>,
+    #[serde(skip)]
+    pub(crate) workflow: Option<workflow::Workflow>,
     /// Most recent completed execution step's claim, separate from supervisor evidence.
     pub worker_claim: Option<String>,
     /// Open question text while the attempt waits for an answer.
@@ -415,6 +418,7 @@ impl Task {
 }
 pub struct Snapshot {
     pub(crate) session: Option<session::ExecutionSession>,
+    pub(crate) workflow_config: workflow::Config,
     pub queue: Vec<Task>,
     pub history: Vec<Task>,
     /// Newest first: (task id, message).

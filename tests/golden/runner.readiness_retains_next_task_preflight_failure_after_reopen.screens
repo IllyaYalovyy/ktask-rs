@@ -5,33 +5,33 @@
  Session: Queue · stopped · Configure all four task roles in Models (codex, claude or opencode); defaults only apply to…
  #2 Second task needs review model
  Run blocked · Missing review model · u Readiness
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · Missing review model · u Readiness                                                                      │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Configure all four task roles in Models (codex, claude or opencode); defaults only apply to new tasks         ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
-│• #2 revision 2 saved                       ││                                                                        │
-│• #2 created: Second task needs review model││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #2 revision 2 saved                                     ││Goal: Create result.txt containing verified               │
+│• #2 created: Second task needs review model              ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -42,26 +42,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · sto╭ Execution readiness ───────────────────────────────────────────────────────╮faults only apply to…
  #2 Second task needs│Run blocked · 1 blocker(s)                                                  │
  Run blocked · Missin│                                                                            │
-┏ ■ EXECUTION STOPPED│OK · Execution state                                                        │━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Configure al│OK · Project checks                                                         │o new tasks         ┃
-┃Not resolved automat│OK · Approval                                                               │                    ┃
-┃Next: Fix the cause,│OK · Task                                                                   │                    ┃
-┗━━━━━━━━━━━━━━━━━━━━│OK · execution model                                                        │━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────│BLOCK · review model: No model selected → m Models                          │─────[Enter Details]╮
-│Pending · AI        │OK · validation model                                                       │                    │
-│No attempts yet     │OK · remediation model                                                      │                    │
-│Run blocked (1) · u │OK · Writable workers (execution and repair) · Agent network Off · Codex    │────────────────────╯
-│Model codex/executio│OK · Codex CLI                                                              │────────────────────╮
-│Budget 0 of 3 used  │OK · Read-only sandbox                                                      │ a direct action.   │
-│                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
-│                    │OK · Supervisor ownership                                                   │                    │
-│                    │OK · Worker ownership                                                       │                    │
-│                    │OK · Workspace baseline                                                     │                    │
+╭ Workflow ──────────│OK · Execution state                                                        │────────────────────╮
+│Setup · Next: Owner │OK · Project checks                                                         │                    │
+│‖ Setup → – Baseline│OK · Approval                                                               │                    │
+│Run blocked · Missin│OK · Task                                                                   │                    │
+│Run blocked (1) · u │OK · execution model                                                        │                    │
+│Budget 0 of 3 used  │BLOCK · review model: No model selected → m Models                          │                    │
+╰────────────────────│OK · validation model                                                       │────────────────────╯
+┏ ■ EXECUTION STOPPED│OK · remediation model                                                      │━━━━━━━━━━━━━━━━━━━━┓
+┃Reason: Configure al│OK · Writable workers (execution and repair) · Agent network Off · Codex    │o new tasks         ┃
+┃Not resolved automat│OK · Codex CLI                                                              │                    ┃
+┃Next: Fix the cause,│OK · Read-only sandbox                                                      │                    ┃
+┗━━━━━━━━━━━━━━━━━━━━│OK · Commit identity: Project Author <project@example.com>                  │━━━━━━━━━━━━━━━━━━━━┛
+╭ Activity · #2 ─────│OK · Supervisor ownership                                                   │─────[Enter Details]╮
+│• #2 revision 2 save│OK · Worker ownership                                                       │ified               │
+│• #2 created: Second│OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
-╰────────────────────│Queue: stopped · command conflict: Configure all four task roles in Models  │                    │
-╭ Activity · #2 ─────│(codex, claude or opencode); defaults only apply to new tasks               │                    │
-│• #2 revision 2 save│                                                                            │                    │
-│• #2 created: Second│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │Queue: stopped · command conflict: Configure all four task roles in Models  │                    │
+│                    │(codex, claude or opencode); defaults only apply to new tasks               │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
@@ -79,33 +79,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Configure all four task roles in Models (codex, claude or opencode); defaults only apply to…
  #2 Second task needs review model
  Supervisor preparing the next task · p Pause stops the queue
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Supervisor · No attempts yet                                                                            │
+│▶ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Supervisor preparing the next task · p Pause stops the queue                                                          │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Configure all four task roles in Models (codex, claude or opencode); defaults only apply to new tasks         ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
-│                                            ││Supervisor preparing the task.                                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
-│• #2 revision 3 saved                       ││                                                                        │
-│• #2 revision 2 saved                       ││                                                                        │
-│• #2 created: Second task needs review model││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #2 revision 3 saved                                     ││Goal: Create result.txt containing verified               │
+│• #2 revision 2 saved                                     ││Proof: result.txt contains verified                       │
+│• #2 created: Second task needs review model              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #2 [r Run] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

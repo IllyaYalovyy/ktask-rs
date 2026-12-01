@@ -5,27 +5,27 @@
  Session: Queue · running · Run requested
  #2 Do not start across pause
  Supervisor preparing the next task · p Pause stops the queue
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified         │
-│No attempts yet                             ││Proof: result.txt contains verified                 │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────╮
-│                                            ││Supervisor preparing the task.                      │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
-│• #2 created: Do not start across pause     ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Supervisor · No attempts yet                                                        │
+│▶ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Supervisor preparing the next task · p Pause stops the queue                                      │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• #2 created: Do not start across pause         ││Goal: Create result.txt containing verified     │
+│                                                ││Proof: result.txt contains verified             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -36,27 +36,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Pause requested; no later task will start
  #2 Do not start across pause
  Queue paused before the next task
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified         │
-│No attempts yet                             ││Proof: result.txt contains verified                 │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────╮
-│                                            ││Run is blocked. Press u Readiness for each cause    │
-│                                            ││and a direct action. Refresh after setup; Run       │
-│                                            ││retries from Current.                               │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
-│• Pause requested; no later task will start ││                                                    │
-│• #2 created: Do not start across pause     ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Queue paused before the next task                                                                 │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Pause requested; no later task will start     ││Goal: Create result.txt containing verified     │
+│• #2 created: Do not start across pause         ││Proof: result.txt contains verified             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #2 [Enter Details] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

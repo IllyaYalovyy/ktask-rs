@@ -5,27 +5,27 @@
  Session: Queue · waiting · Next #2 · Awaiting answer to current task
  #1 Question before exit
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Waiting for your answer · r Answer          │╰────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker ────────────────[w Answer]╮
-│Active <t> · waited <t>                     ││Which content?                                      │
-│Tokens 60 new · 40 cached · 10 out          │╰────────────────────────────────────────────────────╯
-│70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│Budget 0 of 3 used                          ││Outcome: Waiting                                    │
-│Execution   ✓ succeeded                     ││                                                    │
-│Repair      ✓ succeeded                     ││Worker claim (unverified):                          │
-╰────────────────────────────────────────────╯│Need direction                                      │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
-│• Supervisor yielded this attempt for resume││Remediation · waiting · codex/remediation verdict:  │
-│• Which content?                            ││Owner action is required before delivery can        │
-│• Workflow · Implement · repair round 0/10  ││continue                                            │
-│• Supervisor started                        ││                                                    │
-│• Current task attempt recorded             ││                                                    │
-│• #1 created: Question before exit          ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Implement · Next: Owner · Attempt 1                                                               │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│→ ○ Commit → – Push                                                                               │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                            │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Question from the worker ────────────[w Answer]╮
+│• Supervisor yielded this attempt for resume    ││Which content?                                  │
+│• Which content?                                ││                                                │
+│• Workflow · Implement · repair round 0/10      ││                                                │
+│• Supervisor started                            ││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• #1 created: Question before exit              ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

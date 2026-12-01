@@ -1,11 +1,12 @@
 //! Frame chrome: header, tabs, run status, toolbar, buttons and footer around each screen.
 pub(crate) mod actions;
 mod catalog;
-mod current;
+pub(crate) mod current;
 mod dialog;
 mod projects;
 mod queue_move;
 mod text;
+pub(crate) mod workflow;
 
 pub(crate) use text::OutputCache;
 

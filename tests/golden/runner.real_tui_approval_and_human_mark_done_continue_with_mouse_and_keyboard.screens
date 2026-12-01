@@ -5,19 +5,19 @@
  Session: Queue · waiting · Next #3 · Stopped: task #2 needs approval
  #2 Owner gate
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Needs approval · AI         ││Goal: Confirm direction               │
-│No attempts yet             ││Proof: Direction confirmed            │
-│Run blocked (2) · u Readines│╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Needs approval. Review the task, then │
-╰────────────────────────────╯│Approve or Reject.                    │
-╭ Activity · #2 ───[l Events]╮│                                      │
-│• #2 created: Owner gate    ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Pending revision 1 · needs approval · v Approve / n Reject          │
+│Run blocked (2) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #2 created: Owner gate         ││Goal: Confirm direction          │
+│                                 ││Proof: Direction confirmed       │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Next #3 · Human task #2 needs Mark done
  #2 Owner gate
  Human task · D Mark done when it is done
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · Human             ││Goal: Confirm direction               │
-│No attempts yet             ││Proof: Direction confirmed            │
-│Run blocked (1) · u Readines│╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Human task: do the work, then D Mark  │
-╰────────────────────────────╯│done.                                 │
-╭ Activity · #2 ───[l Events]╮│                                      │
-│• #2 created: Owner gate    ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│○ Setup → – Baseline → – Implement → – Verify → – Review            │
+│→ – Validate → – Commit → – Push                                    │
+│Human task · D Mark done when it is done                            │
+│Run blocked (1) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #2 created: Owner gate         ││Goal: Confirm direction          │
+│                                 ││Proof: Direction confirmed       │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -85,8 +85,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

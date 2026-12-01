@@ -5,27 +5,27 @@
  Session: Queue · running · Workflow · Fix · repair round 1/10 · Run requested
  #1 Pause and resume repair
  Round 1/10 · ktask is fixing · result.txt:1: the reviewers finding is real and in scope… · l Events
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Step: Repair                                │╰────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────╮
-│Active <t>                                  ││Check build: test -f result.txt (timeout 3600000 ms)│
-│Tokens 180 new · 120 cached · 30 out        ││review: codex/review · new session                  │
-│210 new tokens + 1 call(s) unreported       ││Review verdict · changes requested: result.txt:1:   │
-│Budget 0 of 3 used                          ││boundary case is wrong                              │
-│Execution   ✓ succeeded                     ││Review criterion verdict #1 · needs work: Boundary  │
-│Checks      ✓ succeeded                     ││case fails                                          │
-╰────────────────────────────────────────────╯│validation: codex/validation · new session          │
-╭ Activity · #1 ───────────────────[l Events]╮│Validation verdict · changes requested: Confirmed   │
-│• Workflow · Fix · repair round 1/10        ││the reviewers blocker                               │
-│  Why: result.txt:1: the reviewers finding… ││Validation criterion verdict #1 · needs work: The   │
-│• Workflow · Validate · repair round 0/10   ││reviewers finding is real and in scope              │
-│• Workflow · Review · repair round 0/10     ││Changes requested · worker fixing, round 1/10 ·     │
-│• Workflow · Check · repair round 0/10      ││result.txt:1: the reviewers finding is real and in  │
-│• Workflow · Implement · repair round 0/10  ││scope; fix it                                       │
-│• Supervisor started                        ││repair: codex/execution · resume session            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ✗ Validate <t>         │
+│→ ▶ Repair <t> → ○ Commit → – Push                                                                │
+│↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it            │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Workflow · Fix · repair round 1/10            ││Goal: Create result.txt containing verified     │
+│  Why: result.txt:1: the reviewers finding is…  ││Proof: result.txt contains verified             │
+│• Workflow · Validate · repair round 0/10       ││                                                │
+│• Workflow · Review · repair round 0/10         ││                                                │
+│• Workflow · Check · repair round 0/10          ││                                                │
+│• Workflow · Implement · repair round 0/10      ││                                                │
+│• Supervisor started                            ││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• #1 created: Pause and resume repair           ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -36,19 +36,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Fix · repair round 1/10 · Run …
  #1 Pause and resume repair
  Round 1/10 · ktask is fixing · result.txt:1: the reviewer… · l Events
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-│Step: Repair                │╰──────────────────────────────────────╯
-│in 180, cache 120, out 30   │╭ Log · following · attempt 1 · o: repo╮
-│Model codex/execution / none││real and in scope                     │
-╰────────────────────────────╯│Changes requested · worker fixing,    │
-╭ Activity · #1 ───[l Events]╮│round 1/10 · result.txt:1: the        │
-│• Workflow · Fix · repair   ││reviewers finding is real and in      │
-│  round 1/10…               ││scope; fix it                         │
-│• Workflow · Validate ·     ││repair: codex/execution · resume      │
-│  repair round 0/10         ││session                               │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                   │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
+│→ ✗ Review <t> → ✗ Validate <t> → ▶ Repair <t> → ○ Commit → – Push  │
+│↶ Validate → Repair · result.txt:1: the reviewers finding is real a…│
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Workflow · Fix · repair round  ││Goal: Create result.txt containi…│
+│  1/10…                          ││Proof: result.txt contains verif…│
+│• Workflow · Validate · repair   ││                                 │
+│  round 0/10                     ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -59,27 +59,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Pause and resume repair
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────╮
-│Tokens 180 new · 120 cached · 30 out        ││Check build: test -f result.txt (timeout 3600000 ms)│
-│210 new tokens + 1 call(s) unreported       ││review: codex/review · new session                  │
-│Budget 0 of 3 used                          ││Review verdict · changes requested: result.txt:1:   │
-│Can run · u Readiness                       ││boundary case is wrong                              │
-│Execution   ✓ succeeded                     ││Review criterion verdict #1 · needs work: Boundary  │
-│Checks      ✓ succeeded                     ││case fails                                          │
-╰────────────────────────────────────────────╯│validation: codex/validation · new session          │
-╭ Activity · #1 ───────────────────[l Events]╮│Validation verdict · changes requested: Confirmed   │
-│• Supervisor yielded this attempt for resume││the reviewers blocker                               │
-│• Paused; useful work and session retained  ││Validation criterion verdict #1 · needs work: The   │
-│• Pause requested; stopping worker          ││reviewers finding is real and in scope              │
-│• Workflow · Fix · repair round 1/10        ││Changes requested · worker fixing, round 1/10 ·     │
-│  Why: result.txt:1: the reviewers finding… ││result.txt:1: the reviewers finding is real and in  │
-│• Workflow · Validate · repair round 0/10   ││scope; fix it                                       │
-│• Workflow · Review · repair round 0/10     ││repair: codex/execution · resume session            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Owner · Attempt 1                                                                  │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ✗ Validate <t>         │
+│→ ‖ Repair <t> → ○ Commit → – Push                                                                │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
+│↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it            │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
+│• Paused; useful work and session retained      ││Proof: result.txt contains verified             │
+│• Pause requested; stopping worker              ││                                                │
+│• Workflow · Fix · repair round 1/10            ││                                                │
+│  Why: result.txt:1: the reviewers finding is…  ││                                                │
+│• Workflow · Validate · repair round 0/10       ││                                                │
+│• Workflow · Review · repair round 0/10         ││                                                │
+│• Workflow · Check · repair round 0/10          ││                                                │
+│• Workflow · Implement · repair round 0/10      ││                                                │
+│• Supervisor started                            ││                                                │
+│• Current task attempt recorded                 ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

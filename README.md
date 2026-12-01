@@ -60,9 +60,11 @@ Enter to choose, or use a command’s shortcut from the screen. `?` shows shortc
 
 **Current Task** leads with the situation: one line says what is happening and which action it
 calls for, and the action bar lists that action first. An open question from the worker gets its
-own panel. The output pane shows the attempt report once work settles and the raw log while it
-runs; `o` switches between them. The status panel lists budget, model, and each supervisor step
-with its result. Activity shows events for the current task; `l` opens all events.
+own panel. The workflow shows the current stage, who acts next, and what sent work back for
+repair. Press `g` or click **Path** in Current Task or History for stage timings, earlier attempts,
+and the source of any reused checks. Press `o` to open the log or report and switch between them.
+Press Enter for task details, including models and token usage. Activity shows events for the
+current task and `l` opens all events.
 
 The task state determines which commands appear. Each task command shows the ID of the
 task it acts on.

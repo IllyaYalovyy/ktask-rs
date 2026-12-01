@@ -73,7 +73,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────╮
 │› #121 Done     Queue pagination · case 121               1 <t> $0.03│
 │  #122 Done     Keyboard navigation · case 122            1 <t> $0.03│
@@ -212,7 +212,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #121 Done     Queue pagination · case 121                       1 <t> $0.03││Queue pagination · case 121             │
 │  #122 Done     Keyboard navigation · case 122                    1 <t> $0.03││#121 · Done · AI                        │

@@ -5,19 +5,19 @@
  Queue · Next #2: Selected later task
  #1 First configured task
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Create result.txt containing ve…│
-│No attempts yet             ││Proof: result.txt contains verified   │
-│Can run · u Readiness       │╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Ready. r starts an attempt in the     │
-╰────────────────────────────╯│background supervisor; this pane      │
-╭ Activity · #1 ───[l Events]╮│follows its log.                      │
-│• #1 created: First         ││Defaults and checks live in Config; c │
-│  configured task           ││pins models for this task.            │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Ready · r Run; checks and repair run automatically                  │
+│Can run · u Readiness                                               │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #1 created: First configured   ││Goal: Create result.txt containi…│
+│  task                           ││Proof: result.txt contains verif…│
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,19 +74,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Selected later task
  #1 First configured task
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Create result.txt containing ve…│
-│No attempts yet             ││Proof: result.txt contains verified   │
-│Can run · u Readiness       │╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Ready. r starts an attempt in the     │
-╰────────────────────────────╯│background supervisor; this pane      │
-╭ Activity · #1 ───[l Events]╮│follows its log.                      │
-│• #1 created: First         ││Defaults and checks live in Config; c │
-│  configured task           ││pins models for this task.            │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Ready · r Run; checks and repair run automatically                  │
+│Can run · u Readiness                                               │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #1 created: First configured   ││Goal: Create result.txt containi…│
+│  task                           ││Proof: result.txt contains verif…│
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -143,27 +143,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Selected later task
  #1 First configured task
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• #1 created: First configured task         ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: First configured task                       ││Goal: Create result.txt containing verified               │
+│                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -236,27 +236,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Selected later task
  #1 First configured task
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• #1 created: First configured task         ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: First configured task                       ││Goal: Create result.txt containing verified               │
+│                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

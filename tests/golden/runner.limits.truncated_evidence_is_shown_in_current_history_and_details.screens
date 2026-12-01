@@ -5,33 +5,33 @@
  Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guar…
  #1 Show what was left out
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Limit scratch_bytes                         ││Proof: result.txt contains verified                                     │
-│Now 1048576 · needed 3022848                │╰────────────────────────────────────────────────────────────────────────╯
-│+ Raise to 4194304 and resume               │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Truncated evidence 2/5                      ││Execution started; results require checks, review and validation        │
-│Attempt 1                                   ││execution: codex/execution · new session                                │
-│Model codex/remediation / none              ││Worker claim (unverified) · complete: Verified result                   │
-│Active <t> · waited <t>                     ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│Tokens 60 new · 40 cached · 10 out          ││result.txt                                                              │
-│70 new tokens + 1 call(s) unreported        ││Check build: if [ ! -f "$HOME/proof-created" ]; then touch              │
-│Budget 0 of 3 used                          ││"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                │
-│Execution   ✓ succeeded                     ││"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >   │
-│Checks      ! interrupted                   ││"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000   │
-╰────────────────────────────────────────────╯│ms)                                                                     │
-╭ Activity · #1 ───────────────────[l Events]╮│Evidence truncated: 2 of 5 files archived, 3 not archived. Not archived │
-│• Supervisor yielded this attempt for resume││from proof-3.txt: over artifact_attempt_files (2).                      │
-│• Resource limit: managed scratch exceeded  ││Diagnosing resource limit breach: codex/remediation · read-only         │
-│  1048576 bytes or 200000 entries; the…     ││{"judgment":{"action":"escalate","reason":"The use is not something a   │
-│• Resource limit scratch_bytes: measured    ││worker repair would change"}}                                           │
-│  3022848 against 1048576; decision…        ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Evidence truncated: 2 of 5 files          ││                                                                        │
-│  archived, 3 not archived. Not archived…   ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
+│Budget 0 of 3 used                                                                                                    │
+│Limit scratch_bytes                                                                                                   │
+│Now 1048576 · needed 3022848                                                                                          │
+│+ Raise to 4194304 and resume                                                                                         │
+│Truncated evidence 2/5                                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Resource limit: managed scratch exceeded 1048576 bytes  ││Proof: result.txt contains verified                       │
+│  or 200000 entries; the guardian stopped the worker and… ││                                                          │
+│• Resource limit scratch_bytes: measured 3022848 against  ││                                                          │
+│  1048576; decision escalate: The use is not something a… ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Evidence truncated: 2 of 5 files archived, 3 not        ││                                                          │
+│  archived. Not archived from proof-3.txt: over…          ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• Resource limit artifact_attempt_files (project) set to  ││                                                          │
+│  2 with ceiling 2 by human owner                         ││                                                          │
+│• #1 created: Show what was left out                      ││                                                          │
+│• Resource limit scratch_bytes (project) set to 1048576   ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -79,21 +79,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1…
  #1 Show what was left out
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status ────────────────────╮╭ Task brief ─────────────────────[Enter Details]╮
-│Paused · AI                 ││Goal: Create result.txt containing verified     │
-│Limit scratch_bytes         ││Proof: result.txt contains verified             │
-│Now 1048576 · needed 3022848│╰────────────────────────────────────────────────╯
-│+ Raise to 4194304 and      │╭ Log · following · attempt 1 · o: report ───────╮
-│resume                      ││3600000 ms)                                     │
-│Truncated evidence 2/5      ││Evidence truncated: 2 of 5 files archived, 3    │
-╰────────────────────────────╯│not archived. Not archived from proof-3.txt:    │
-╭ Activity · #1 ───[l Events]╮│over artifact_attempt_files (2).                │
-│• Supervisor yielded this   ││Diagnosing resource limit breach:               │
-│  attempt for resume        ││codex/remediation · read-only                   │
-│• Resource limit: managed   ││{"judgment":{"action":"escalate","reason":"The  │
-│  scratch exceeded 1048576… ││use is not something a worker repair would      │
-│• Resource limit            ││change"}}                                       │
-╰────────────────────────────╯╰────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                              │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t>      │
+│→ ○ Review → ○ Validate → ○ Commit → – Push                                   │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending     │
+│Budget 0 of 3 used                                                            │
+│Limit scratch_bytes                                                           │
+│Now 1048576 · needed 3022848                                                  │
+│+ Raise to 4194304 and resume                                                 │
+│Truncated evidence 2/5                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Supervisor yielded this attempt for ││Goal: Create result.txt containing ve…│
+│  resume                              ││Proof: result.txt contains verified   │
+╰──────────────────────────────────────╯╰──────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

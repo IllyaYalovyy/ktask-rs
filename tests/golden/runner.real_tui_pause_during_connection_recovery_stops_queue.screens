@@ -5,19 +5,19 @@
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
  #1 Pause connection recovery
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-│Step: Workflow · Implement …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 · o: repo╮
-│Model codex/execution / none││execution: codex/execution · new      │
-╰────────────────────────────╯│session                               │
-╭ Activity · #1 ───[l Events]╮│{"error":{"message":"transport        │
-│• Workflow · Implement ·    ││lost"},"type":"turn.failed"}          │
-│  repair round 0/10         ││Provider turn failed · automatic      │
-│• Supervisor started        ││retry 1/2 after 1s · same attempt,    │
-│• Current task attempt      ││work retained; Pause cancels          │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+│Implement · Next: Worker · Attempt 1                                │
+│✓ Setup <t> → – Baseline → ▶ Implement! <t> → ○ Verify → ○ Review   │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 · o: report ────────────[Enter Details]╮
+│execution: codex/execution · new session                            │
+│{"error":{"message":"transport lost"},"type":"turn.failed"}         │
+│Provider turn failed · automatic retry 1/2 after 1s · same attempt, │
+│work retained; Pause cancels                                        │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,19 +28,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume c…
  #1 Pause connection recovery
  Paused · r Resume continues this attempt · s Stop returns it to Pendi
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Paused · AI                 ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-│Tokens none reported yet    │╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following · attempt 1 · o: repo╮
-│Active <t> · waited <t>     ││execution: codex/execution · new      │
-╰────────────────────────────╯│session                               │
-╭ Activity · #1 ───[l Events]╮│{"error":{"message":"transport        │
-│• Supervisor yielded this   ││lost"},"type":"turn.failed"}          │
-│  attempt for resume        ││Provider turn failed · automatic      │
-│• Paused; useful work and   ││retry 1/2 after 1s · same attempt,    │
-│  session retained          ││work retained; Pause cancels          │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+│Implement · Next: Owner · Attempt 1                                 │
+│✓ Setup <t> → – Baseline → ‖ Implement! <t> → ○ Verify → ○ Review   │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Paused · r Resume continues this attempt · s Stop returns it to Pen…│
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 · o: report ────────────[Enter Details]╮
+│execution: codex/execution · new session                            │
+│{"error":{"message":"transport lost"},"type":"turn.failed"}         │
+│Provider turn failed · automatic retry 1/2 after 1s · same attempt, │
+│work retained; Pause cancels                                        │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

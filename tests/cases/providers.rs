@@ -481,7 +481,7 @@ fn real_tui_runs_a_claude_task_by_keyboard_and_mouse() -> Result {
         f.add("Claude in the TUI")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
         t.screen("claude current", |s| {
-            s.contains("Claude in the TUI") && s.contains("claude/execution")
+            s.contains("Claude in the TUI") && s.contains("╭ Workflow")
         })?;
         if mouse {
             t.click_action("u Readiness")?;

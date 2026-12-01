@@ -222,6 +222,9 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
     if app.enabled(Action::Inspect) {
         controls.push(("Enter Details", Action::Inspect));
     }
+    if app.enabled(Action::Workflow) {
+        controls.push(("g Path", Action::Workflow));
+    }
     if app.enabled(Action::Move) {
         controls.push(("m Move", Action::Move));
     }

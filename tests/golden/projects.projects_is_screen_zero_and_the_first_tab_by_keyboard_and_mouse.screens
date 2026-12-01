@@ -5,27 +5,27 @@
  Queue · last task
  #2 Waiting task
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Show this project among the others                      │
-│No attempts yet                             ││Proof: Listed on Projects                                     │
-│Run blocked (9) · u Readiness               │╰──────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ─────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct │
-│                                            ││action. Refresh after setup; Run retries from Current.        │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                              │
-│• #2 created: Waiting task                  ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                       │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
+│Run blocked · Missing check and role models · u Readiness                                                   │
+│Run blocked (9) · u Readiness                                                                               │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• #2 created: Waiting task                           ││Goal: Show this project among the others             │
+│                                                     ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -67,27 +67,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #2 Waiting task
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Show this project among the others                      │
-│No attempts yet                             ││Proof: Listed on Projects                                     │
-│Run blocked (9) · u Readiness               │╰──────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ─────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct │
-│                                            ││action. Refresh after setup; Run retries from Current.        │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                              │
-│• #2 created: Waiting task                  ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                       │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
+│Run blocked · Missing check and role models · u Readiness                                                   │
+│Run blocked (9) · u Readiness                                                                               │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• #2 created: Waiting task                           ││Goal: Show this project among the others             │
+│                                                     ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -315,19 +315,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #2 Waiting task
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Show this project among the oth…│
-│No attempts yet             ││Proof: Listed on Projects             │
-│Run blocked (9) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #2 ───[l Events]╮│Refresh after setup; Run retries from │
-│• #2 created: Waiting task  ││Current.                              │
-│                            ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Run blocked · Missing check and role models · u Readiness           │
+│Run blocked (9) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #2 created: Waiting task       ││Goal: Show this project among th…│
+│                                 ││Proof: Listed on Projects        │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -361,19 +361,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #2 Waiting task
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Show this project among the oth…│
-│No attempts yet             ││Proof: Listed on Projects             │
-│Run blocked (9) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #2 ───[l Events]╮│Refresh after setup; Run retries from │
-│• #2 created: Waiting task  ││Current.                              │
-│                            ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Run blocked · Missing check and role models · u Readiness           │
+│Run blocked (9) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #2 created: Waiting task       ││Goal: Show this project among th…│
+│                                 ││Proof: Listed on Projects        │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

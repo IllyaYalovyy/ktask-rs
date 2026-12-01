@@ -5,19 +5,19 @@
  Queue · last task
  #1 Configuration preflight
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Create result.txt containing ve…│
-│No attempts yet             ││Proof: result.txt contains verified   │
-│Run blocked (2) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• command conflict:         ││Current.                              │
-│  Configure an enabled…     ││                                      │
-│• #1 revision 2 saved       ││                                      │
-│• #1 created: Configuration ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Run blocked · Missing check and role models · u Readiness           │
+│Run blocked (2) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• command conflict: Configure an ││Goal: Create result.txt containi…│
+│  enabled check in Configuration…││Proof: result.txt contains verif…│
+│• #1 revision 2 saved            ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: Configure an enabled check in Configuration > Check…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,19 +28,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Configuration preflight
  Run blocked · Missing execution model · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Create result.txt containing ve…│
-│No attempts yet             ││Proof: result.txt contains verified   │
-│Run blocked (1) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• command conflict:         ││Current.                              │
-│  Configure all four task…  ││                                      │
-│• command conflict:         ││                                      │
-│  Configure an enabled…     ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Run blocked · Missing execution model · u Readiness                 │
+│Run blocked (1) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• command conflict: Configure    ││Goal: Create result.txt containi…│
+│  all four task roles in Models… ││Proof: result.txt contains verif…│
+│• command conflict: Configure an ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: Configure all four task roles in Models (codex, cla…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

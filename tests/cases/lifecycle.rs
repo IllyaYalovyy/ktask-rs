@@ -120,10 +120,17 @@ fn model_form_all_fields_mouse_keyboard_validation_and_attempt_snapshot() -> Res
     t.screen("old snapshot retained", |s| {
         s.contains("Execution: economy / medium")
     })?;
-    key(&mut t, "\x1b", "Model worker-v2")?;
-    key(&mut t, "c", "Execution model")?;
+    t.send("\x1b")?;
+    t.screen("attempt details closed", |s| {
+        !s.contains("Task details / attempts") && s.contains("╭ Workflow ")
+    })?;
+    let saved = key(&mut t, "c", "Execution model")?;
+    assert!(saved.contains("worker-v2"), "{saved}");
     key(&mut t, "\x01discard-this", "discard-this")?;
-    click(&mut t, "Cancel", "Model worker-v2")?;
+    click(&mut t, "Cancel", "╭ Workflow ")?;
+    let after_cancel = key(&mut t, "c", "Execution model")?;
+    assert!(after_cancel.contains("worker-v2"), "{after_cancel}");
+    key(&mut t, "\x1b", "╭ Workflow ")?;
     key(&mut t, "2E\r", "Exported to /demo/export.tsv")?;
     key(&mut t, "o\x01/demo/export.tsv\r\r", "Imported 120 tasks")?;
     key(&mut t, "c", "worker-v2")?;
@@ -376,7 +383,7 @@ fn review_all_views_at_minimum_size() -> Result {
         ("3 History", "History · 120 shown"),
         ("4 Config", "Planner approval:"),
         ("5 About", "A visual workspace"),
-        ("1 Current", "Log · following"),
+        ("1 Current", "╭ Workflow "),
     ] {
         let screen = click(&mut t, tab, marker)?;
         assert!(screen.contains("[F8 More actions]"), "{screen}");

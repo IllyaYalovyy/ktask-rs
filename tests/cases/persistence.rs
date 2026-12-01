@@ -137,54 +137,60 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
 #[test]
 fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
     use ktask_rs_mk3::application::dependency::Requirement;
-    for mouse in [false, true] {
-        let scratch = support::sandbox()?;
-        let root = scratch.path();
-        support::empty_repository(&project(root))?;
-        let mut service = service(root)?;
-        let id = service.create(&[definition("Stop missing dependency")], None, true)?[0];
-        let declaration_target = target(&mut service, id)?;
-        service.declare_requirement(
-            declaration_target,
-            &Requirement {
-                kind: "executable".into(),
-                item: root.join("missing-tool").to_string_lossy().into_owned(),
-                version: None,
-                scope: "task".into(),
-                stage: "execution".into(),
-                reproduction: "missing-tool: command not found".into(),
-            },
-        )?;
-        let target = target(&mut service, id)?;
-        assert!(!service.recheck_dependencies(
-            target,
-            &root.join("cache/workers"),
-            Path::new(env!("CARGO_BIN_EXE_ktask-dev"))
-        )?);
-        drop(service);
-        let mut t = terminal_at(root, 100, 28)?;
-        t.screen("dependency before Stop", |s| {
-            s.contains("Current #1 · Needs dependency")
-        })?;
-        if mouse {
-            t.click_action("s Stop")?;
-        } else {
-            t.send("s")?;
+    for (cols, rows) in [(70, 22), (100, 28)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            support::empty_repository(&project(root))?;
+            let mut service = service(root)?;
+            let id = service.create(&[definition("Stop missing dependency")], None, true)?[0];
+            let declaration_target = target(&mut service, id)?;
+            service.declare_requirement(
+                declaration_target,
+                &Requirement {
+                    kind: "executable".into(),
+                    item: root.join("missing-tool").to_string_lossy().into_owned(),
+                    version: None,
+                    scope: "task".into(),
+                    stage: "execution".into(),
+                    reproduction: "missing-tool: command not found".into(),
+                },
+            )?;
+            let target = target(&mut service, id)?;
+            assert!(!service.recheck_dependencies(
+                target,
+                &root.join("cache/workers"),
+                Path::new(env!("CARGO_BIN_EXE_ktask-dev"))
+            )?);
+            drop(service);
+            let mut t = terminal_at(root, cols, rows)?;
+            let waiting = t.screen("setup dependency in the workflow", |s| {
+                s.contains("Current #1 · Needs dependency")
+                    && s.contains("Setup · Next: Owner")
+                    && s.contains("‖ Setup")
+                    && s.contains("Make missing-tool executable")
+            })?;
+            crate::support::record("DEPENDENCY WORKFLOW WAIT", mouse, &waiting);
+            if mouse {
+                t.click_action("s Stop")?;
+            } else {
+                t.send("s")?;
+            }
+            t.screen("dependency Stop dialog", |s| {
+                s.contains("Stop #1 Stop missing dependency") && s.contains("[Apply]")
+            })?;
+            if mouse {
+                t.click("[Apply]")?;
+            } else {
+                t.send("\x13")?;
+            }
+            let stopped = t.screen("dependency after Stop", |s| {
+                s.contains("Current #1 · Pending") && !s.contains("Stop #1")
+            })?;
+            crate::support::record("dependency stop", mouse, &stopped);
+            t.send("q")?;
+            t.finish()?;
         }
-        t.screen("dependency Stop dialog", |s| {
-            s.contains("Stop #1 Stop missing dependency") && s.contains("[Apply]")
-        })?;
-        if mouse {
-            t.click("[Apply]")?;
-        } else {
-            t.send("\x13")?;
-        }
-        let stopped = t.screen("dependency after Stop", |s| {
-            s.contains("Current #1 · Pending") && !s.contains("Stop #1")
-        })?;
-        crate::support::record("dependency stop", mouse, &stopped);
-        t.send("q")?;
-        t.finish()?;
     }
     Ok(())
 }
@@ -723,7 +729,7 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
         )?;
         let current = t.screen("multiple activity events", |screen| {
             screen.contains("Latest event detailed")
-                && screen.contains("context continues")
+                && screen.contains("continues here")
                 && screen.contains("Event 8")
         })?;
         if rows == 30 {
@@ -946,10 +952,9 @@ fn codex_only_usage_reaches_current_history_stats_and_cli() -> Result {
     for mouse in [false, true] {
         let mut t = terminal_at(root, 100, 45)?;
         let current = t.screen("Codex current usage", |s| {
-            s.contains("Tokens 2k new · 1k cached · 100 out")
-                && s.contains("2k new tokens")
-                && !s.contains("Cost unknown")
+            s.contains("╭ Workflow ") && s.contains("Current #1")
         })?;
+        assert!(!current.contains("2k new tokens"), "{current}");
         crate::support::record("CODEX CURRENT", mouse, &current);
         if mouse {
             t.click("Enter Details")?;
@@ -1068,7 +1073,7 @@ fn recorded_usage_is_visible_in_current_details_history_and_statistics() -> Resu
     )?;
     // Validation reported no input, cache write or cost: what the review reported still shows.
     let current = t.screen("current recorded usage", |s| {
-        s.contains("Tokens 10 new · 15 cached · 7 out") && s.contains("Cost $0.000100")
+        s.contains("╭ Workflow ") && s.contains("Current #1")
     })?;
     crate::support::record("USAGE CURRENT", false, &current);
     let details = key(&mut t, "\r", "Task details / attempts")?;
@@ -1175,15 +1180,13 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
                 cols,
                 rows,
             )?;
-            // The short form fits from 100 columns; narrower screens point to the details.
-            let tokens = if cols >= 100 {
-                "in 246G, cache 372G, out 153G"
-            } else {
-                "Tokens · Enter: details"
-            };
-            let current = t.screen("compact large tokens", |s| {
-                s.contains(tokens) && s.contains("Current #1")
+            let current = t.screen("workflow with usage in Details", |s| {
+                s.contains("╭ Workflow ") && s.contains("Current #1")
             })?;
+            assert!(
+                !current.contains("246G") && !current.contains("246,913,578,024"),
+                "{current}"
+            );
             crate::support::record("LARGE USAGE CURRENT", mouse, &current);
             if mouse {
                 t.click("Enter Details")?;
@@ -1408,8 +1411,8 @@ fn running_step_and_token_expansion_stay_visible_at_minimum_size() -> Result {
         let mut t = terminal(root)?;
         let screen = t.screen("minimum running step and exact token path", |s| {
             s.contains("Current #1 · Running · runner stopped")
-                && s.contains("Step: Execution")
-                && s.contains("in 123G, cache 186G, out 76G")
+                && s.contains("Implement · Next:")
+                && !s.contains("in 123G, cache 186G, out 76G")
                 && s.contains("Run")
         })?;
         crate::support::record("RUNNING USAGE MINIMUM", mouse, &screen);
@@ -1433,11 +1436,11 @@ fn persistent_report_and_log_support_mouse_text_copy() -> Result {
     let root = scratch.path();
     failed_task(root)?;
     let mut t = terminal(root)?;
-    let report = t.screen("real failed report", |s| {
-        s.contains("Current #1") && s.contains("Report")
+    let current = t.screen("real failed workflow", |s| {
+        s.contains("Current #1") && s.contains("╭ Workflow ")
     })?;
-    crate::support::record("PERSISTENT REPORT BEFORE SELECTION", false, &report);
-    let goal = location(&report, "Goal:")?;
+    crate::support::record("PERSISTENT REPORT BEFORE SELECTION", false, &current);
+    let goal = location(&current, "Goal:")?;
     let selected = drag_select(
         &mut t,
         goal,
@@ -1448,6 +1451,7 @@ fn persistent_report_and_log_support_mouse_text_copy() -> Result {
     assert!(copy(&mut t)?.starts_with("Goal: Persist"));
     assert!(t.output_bytes().windows(7).any(|w| w == b"\x1b]52;c;"));
     clear_selection(&mut t, "Current #1")?;
+    let report = key(&mut t, "o", "Review · failed")?;
     let report_at = location(&report, "Review · failed")?;
     drag_select(
         &mut t,
@@ -2474,6 +2478,8 @@ fn live_sqlite_log_selection_survives_new_output_and_mouse_copy() -> Result {
             cols,
             rows,
         )?;
+        t.screen("SQLite workflow ready", |s| s.contains("╭ Workflow "))?;
+        t.send("o")?;
         let before = t.screen("SQLite log ready", |s| s.contains("ANCHOR fixed text"))?;
         assert!(!before.contains("[Copy]"));
         crate::support::record(
@@ -5236,11 +5242,11 @@ fn running_guards_and_real_failure_resolution_preserve_attempt_evidence() -> Res
     db.connection().execute("INSERT INTO attempt_output(attempt_id, sequence, stream, recorded_at_ms, content) VALUES (?1, 1, 'system', ?2, 'Original evidence retained')", rusqlite::params![attempt, now])?;
     let mut t = terminal(scratch.path())?;
     t.screen("failed", |s| s.contains("Current #1 · Failed"))?;
-    crate::support::record(
-        "STORED FAILURE",
-        false,
-        &key(&mut t, "\r", "Recorded fixture failure")?,
-    );
+    t.send("\r")?;
+    let details = t.screen("stored failure details", |s| {
+        s.contains("Task details / attempts") && s.contains("Outcome: Recorded fixture failure")
+    })?;
+    crate::support::record("STORED FAILURE", false, &details);
     submit(
         &mut t,
         "\x1b",
@@ -5619,6 +5625,8 @@ fn large_current_log_stays_responsive_to_mouse_motion_and_screen_switches() -> R
             cols,
             rows,
         )?;
+        t.screen("workflow ready", |s| s.contains("╭ Workflow "))?;
+        t.send("o")?;
         crate::support::record(
             "LARGE CURRENT",
             false,

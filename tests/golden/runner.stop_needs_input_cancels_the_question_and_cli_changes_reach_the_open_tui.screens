@@ -5,37 +5,37 @@
  Session: Queue · waiting · Awaiting answer to current task
  #1 Stop waiting question
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Waiting for your answer · r Answer          │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker ────────────────────────────────────────────────────────[w Answer]╮
-│Active <t> · waited <t>                     ││Which content?                                                                              │
-│Tokens 60 new · 40 cached · 10 out          │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Outcome: Waiting                                                                            │
-│Execution   ✓ succeeded                     ││                                                                                            │
-│Repair      ✓ succeeded                     ││Worker claim (unverified):                                                                  │
-│Remediation ! waiting                       ││Need direction                                                                              │
-│                                            ││                                                                                            │
-│                                            ││Remediation · waiting · codex/remediation verdict: Owner action is required before delivery │
-╰────────────────────────────────────────────╯│can continue                                                                                │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
-│• Supervisor yielded this attempt for resume││                                                                                            │
-│• Which content?                            ││                                                                                            │
-│• Workflow · Implement · repair round 0/10  ││                                                                                            │
-│• Supervisor started                        ││                                                                                            │
-│• Current task attempt recorded             ││                                                                                            │
-│• #1 created: Stop waiting question         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Implement · Next: Owner · Attempt 1                                                                                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                                                                    │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Question from the worker ────────────────────────────────[w Answer]╮
+│• Supervisor yielded this attempt for resume                        ││Which content?                                                      │
+│• Which content?                                                    ││                                                                    │
+│• Workflow · Implement · repair round 0/10                          ││                                                                    │
+│• Supervisor started                                                ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 created: Stop waiting question                                 ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -46,37 +46,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Awaiting answer to current task
  #1 Stop waiting question
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Waiting for your answer · r Answer          │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker ────────────────────────────────────────────────────────[w Answer]╮
-│Active <t> · waited <t>                     ││Which content?                                                                              │
-│Tokens 60 new · 40 cached · 10 out          │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────────────────────────╮
-│Budget 0 of 3 used            ╭ Stop #1 Stop waiting question ─────────────────────────────────────────────╮                              │
-│Execution   ✓ succeeded       │The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
-│Repair      ✓ succeeded       │as a git stash (git stash pop restores them).                               │                              │
-│Remediation ! waiting         │The task returns to Pending; Run starts it fresh with full limits.          │                              │
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Implement · Next: Owner · Attempt 1                                                                                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                                                                    │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Question from the worker ────────────────────────────────[w Answer]╮
+│• Supervisor yielded this attempt for resume                        ││Which content?                                                      │
+│• Which content?              ╭ Stop #1 Stop waiting question ─────────────────────────────────────────────╮                              │
+│• Workflow · Implement · repai│The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
+│• Supervisor started          │as a git stash (git stash pop restores them).                               │                              │
+│• Current task attempt recorde│The task returns to Pending; Run starts it fresh with full limits.          │                              │
+│• #1 created: Stop waiting que│                                                                            │                              │
+│                              │Reason (optional)                                                           │                              │
+│                              │▏                                                                           │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
-│                              │Reason (optional)                                                           │n is required before delivery │
-╰──────────────────────────────│▏                                                                           │                              │
-╭ Activity · #1 ───────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│• Supervisor yielded this atte│                                                                            │                              │
-│• Which content?              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│• Workflow · Implement · repai│                                                                            │                              │
-│• Supervisor started          ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│• Current task attempt recorded             ││                                                                                            │
-│• #1 created: Stop waiting question         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -87,37 +87,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Asked the wrong thing
  #1 Stop waiting question
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────────────────────────╮
-│Tokens 60 new · 40 cached · 10 out          ││Outcome: Stopped: Asked the wrong thing                                                     │
-│70 new tokens + 1 call(s) unreported        ││                                                                                            │
-│Budget 0 of 3 used                          ││Worker claim (unverified):                                                                  │
-│Can run · u Readiness                       ││Need direction                                                                              │
-│Execution   ✓ succeeded                     ││                                                                                            │
-│Repair      ✓ succeeded                     ││Remediation · succeeded · codex/remediation verdict: Owner action is required before        │
-│Remediation ✓ succeeded                     ││delivery can continue                                                                       │
-│                                            ││                                                                                            │
-│                                            ││Supervisor outcome: Stopped: Asked the wrong thing                                          │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
-│• Back to Pending; the next Run starts fresh││                                                                                            │
-│• Stopped: Asked the wrong thing            ││                                                                                            │
-│• Supervisor yielded this attempt for resume││                                                                                            │
-│• Which content?                            ││                                                                                            │
-│• Workflow · Implement · repair round 0/10  ││                                                                                            │
-│• Supervisor started                        ││                                                                                            │
-│• Current task attempt recorded             ││                                                                                            │
-│• #1 created: Stop waiting question         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                                                           │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
+│• Stopped: Asked the wrong thing                                    ││Proof: result.txt contains verified                                 │
+│• Supervisor yielded this attempt for resume                        ││                                                                    │
+│• Which content?                                                    ││                                                                    │
+│• Workflow · Implement · repair round 0/10                          ││                                                                    │
+│• Supervisor started                                                ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 created: Stop waiting question                                 ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -169,37 +169,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Asked the wrong thing
  #2 Stop waiting question
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
-│No attempts yet                             ││Proof: result.txt contains verified                                                         │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane follows its log.         │
-│                                            ││Defaults and checks live in Config; c pins models for this task.                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                                                            │
-│• #2 created: Stop waiting question         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #2 created: Stop waiting question                                 ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #2 [r Run] [F8 More actions]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -251,37 +251,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped by owner
  #1 Stop waiting question
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────────────────────────╮
-│Tokens 60 new · 40 cached · 10 out          ││Outcome: Stopped by owner                                                                   │
-│70 new tokens + 1 call(s) unreported        ││                                                                                            │
-│Budget 0 of 3 used                          ││Worker claim (unverified):                                                                  │
-│Can run · u Readiness                       ││Need direction                                                                              │
-│Execution   ✓ succeeded                     ││                                                                                            │
-│Repair      ✓ succeeded                     ││Remediation · succeeded · codex/remediation verdict: Owner action is required before        │
-│Remediation ✓ succeeded                     ││delivery can continue                                                                       │
-│                                            ││                                                                                            │
-│                                            ││Supervisor outcome: Stopped by owner                                                        │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
-│• Back to Pending; the next Run starts fresh││                                                                                            │
-│• Stopped by owner                          ││                                                                                            │
-│• Supervisor yielded this attempt for resume││                                                                                            │
-│• Which content?                            ││                                                                                            │
-│• Workflow · Implement · repair round 0/10  ││                                                                                            │
-│• Supervisor started                        ││                                                                                            │
-│• Current task attempt recorded             ││                                                                                            │
-│• #1 created: Stop waiting question         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                                                           │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
+│• Stopped by owner                                                  ││Proof: result.txt contains verified                                 │
+│• Supervisor yielded this attempt for resume                        ││                                                                    │
+│• Which content?                                                    ││                                                                    │
+│• Workflow · Implement · repair round 0/10                          ││                                                                    │
+│• Supervisor started                                                ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 created: Stop waiting question                                 ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -333,37 +333,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped by owner
  #2 Stop waiting question
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
-│No attempts yet                             ││Proof: result.txt contains verified                                                         │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane follows its log.         │
-│                                            ││Defaults and checks live in Config; c pins models for this task.                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                                                            │
-│• #2 created: Stop waiting question         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #2 created: Stop waiting question                                 ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #2 [r Run] [F8 More actions]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

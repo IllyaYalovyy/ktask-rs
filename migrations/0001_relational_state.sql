@@ -578,6 +578,8 @@ CREATE TABLE attempt_steps (
     source_tree TEXT CHECK (source_tree IS NULL OR length(source_tree) IN (40,64)),
     environment_fingerprint TEXT,
     reused_from_step_id INTEGER REFERENCES attempt_steps(id),
+    workflow_phase TEXT,
+    workflow_event_id INTEGER,
     exit_code INTEGER,
     passed_count INTEGER CHECK (passed_count >= 0),
     failed_count INTEGER CHECK (failed_count >= 0),
@@ -795,6 +797,7 @@ CREATE TABLE events (
     kind TEXT NOT NULL CHECK (length(trim(kind)) > 0),
     level TEXT NOT NULL CHECK (level IN ('info', 'warning', 'error')),
     message TEXT NOT NULL CHECK (length(trim(message)) > 0),
+    workflow_key TEXT,
     FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
     FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id),
     CHECK (attempt_id IS NULL OR task_id IS NOT NULL)
@@ -1187,6 +1190,16 @@ CREATE INDEX ix_questions_attempt ON questions(attempt_id, id);
 CREATE INDEX ix_events_project ON events(project_id, id);
 CREATE INDEX ix_events_task ON events(task_id, id);
 CREATE INDEX ix_events_attempt ON events(attempt_id, id);
+
+-- The stage and its timestamp commit together, including during checkpoint recovery.
+CREATE TRIGGER workflow_delivery_transition AFTER UPDATE OF stage ON attempt_delivery
+WHEN old.stage <> new.stage
+BEGIN
+    INSERT INTO events(project_id, task_id, attempt_id, occurred_at_ms, kind, level, message)
+        SELECT project_id, task_id, id, CAST(unixepoch('subsec') * 1000 AS INTEGER),
+            'workflow.delivery', 'info', new.stage
+        FROM attempts WHERE id = new.attempt_id;
+END;
 CREATE INDEX ix_artifacts_attempt ON artifacts(attempt_id, id);
 CREATE INDEX ix_artifacts_content ON artifacts(checksum_sha256,size_bytes,needs_compaction,id)
     WHERE pruned_at_ms IS NULL AND pruning_requested_at_ms IS NULL;

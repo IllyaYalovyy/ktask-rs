@@ -5,29 +5,29 @@
  Session: Run one · supervisor absent · Workflow · Implement · repair round 0/10 · Supervisor absent; the nex…
  #1 Settle after guardian cleanup
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                   │
-│Attempt 1                                   ││Proof: result.txt contains verified                           │
-│Step: Execution                             │╰──────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ─────────────────────╮
-│Active <t>                                  ││Execution started; results require checks, review and         │
-│Tokens none reported yet                    ││validation                                                    │
-│? new tokens                                ││execution: codex/execution · new session                      │
-│Budget 0 of 3 used                          ││                                                              │
-│Execution   … running                       ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
-│• Workflow · Implement · repair round 0/10  ││                                                              │
-│• Current task attempt recorded             ││                                                              │
-│• #1 created: Settle after guardian cleanup ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                         │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
+│Supervisor missing · Resume continues the attempt                                                           │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Workflow · Implement · repair round 0/10           ││Goal: Create result.txt containing verified          │
+│• Current task attempt recorded                      ││Proof: result.txt contains verified                  │
+│• #1 created: Settle after guardian cleanup          ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -38,29 +38,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  #1 Settle after guardian cleanup
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                   │
-│Attempt 1                                   ││Proof: result.txt contains verified                           │
-│Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ─────────────────────╮
-│Tokens none reported yet                    ││Execution started; results require checks, review and         │
-│? new tokens                                ││validation                                                    │
-│Budget 0 of 3 used                          ││execution: codex/execution · new session                      │
-│Can run · u Readiness                       ││                                                              │
-│Execution   ! interrupted                   ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
-│• The supervisor stopped unexpectedly;      ││                                                              │
-│  Resume continues this attempt             ││                                                              │
-│• The supervisor stopped unexpectedly;      ││                                                              │
-│  Resume continues this attempt             ││                                                              │
-│• Workflow · Implement · repair round 0/10  ││                                                              │
-│• Current task attempt recorded             ││                                                              │
-│• #1 created: Settle after guardian cleanup ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                         │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
+│Supervisor missing · Resume continues the attempt                                                           │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• The supervisor stopped unexpectedly; Resume        ││Goal: Create result.txt containing verified          │
+│  continues this attempt                             ││Proof: result.txt contains verified                  │
+│• The supervisor stopped unexpectedly; Resume        ││                                                     │
+│  continues this attempt                             ││                                                     │
+│• Workflow · Implement · repair round 0/10           ││                                                     │
+│• Current task attempt recorded                      ││                                                     │
+│• #1 created: Settle after guardian cleanup          ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

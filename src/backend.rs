@@ -5,7 +5,7 @@ use crate::{
     app::{Action, EvidenceSection, Screen},
     application::{EvidenceCursor, EvidenceSearch},
     dialog::Dialog,
-    presentation::{self as model, Status, Task, attempt_time, budget, model_label},
+    presentation::{self as model, Task, attempt_time},
 };
 
 /// A History column after the title: its header and whether its cells align left.
@@ -98,55 +98,6 @@ pub(crate) trait Backend {
     fn information(&self, screen: &Screen) -> String;
     /// Buttons on the Config screen; their keys work only when listed.
     fn config_controls(&self) -> Vec<(&'static str, Action)>;
-    /// Status lines about attempts and budget, under the state line.
-    fn status_progress(&self, task: &Task) -> Vec<String> {
-        vec![if task.attempts.is_empty() {
-            "No attempts yet".to_owned()
-        } else {
-            format!("Attempt {}", task.attempts.len())
-        }]
-    }
-    /// The running step the Status panel highlights, if this workspace records steps.
-    fn status_step(&self, task: &Task) -> Option<String> {
-        (task.status() == Status::Running).then(|| {
-            format!(
-                "Step: {}",
-                model::running_step(task).map_or_else(|| model::active_phase(task), str::to_owned)
-            )
-        })
-    }
-    /// Model, usage and budget lines of the Status panel; `compact` panels have 7 rows.
-    fn status_meter(&self, task: &Task, width: usize, compact: bool) -> Vec<String> {
-        let attempt = task.attempts.last();
-        // An attempt runs on the revision it started with.
-        let settings = &attempt
-            .map_or_else(|| task.definition(), |a| &a.revision)
-            .settings;
-        let model = &settings.models[model::active_role(task)];
-        let mut usage = attempt.map_or_else(Vec::new, |attempt| {
-            let tokens = if attempt.usage_tokens.chars().count() <= width {
-                attempt.usage_tokens.clone()
-            } else if attempt.usage_tokens_short.chars().count() <= width {
-                attempt.usage_tokens_short.clone()
-            } else if attempt.usage_tokens.contains('?') {
-                "Tokens ? · Enter: details".to_owned()
-            } else {
-                "Tokens · Enter: details".to_owned()
-            };
-            vec![attempt_time(attempt), tokens, attempt.usage_cost.clone()]
-        });
-        let mut lines = Vec::new();
-        if compact && usage.len() == 3 {
-            lines.push(usage.remove(1));
-        }
-        lines.push(format!(
-            "Model {}",
-            model_label(&model.name, model.effort.as_deref())
-        ));
-        lines.extend(usage);
-        lines.push(budget(task.used(), settings.attempt_limit));
-        lines
-    }
     /// What a running task is doing, before its Pause/Stop hint.
     fn running_situation(&self, task: &Task) -> String {
         model::active_phase(task)
@@ -154,10 +105,6 @@ pub(crate) trait Backend {
     /// The situation of a pending current task that can run.
     fn ready_situation(&self) -> &'static str {
         "Ready · r Run; checks and repair run automatically"
-    }
-    /// The output pane of a current task with no attempt that can run.
-    fn idle_output(&self) -> &'static str {
-        "Ready. r starts an attempt in the background supervisor; this pane follows its log.\nDefaults and checks live in Config; c pins models for this task."
     }
     fn activity_title(&self, task: usize) -> String {
         format!(" Activity · #{task} ")

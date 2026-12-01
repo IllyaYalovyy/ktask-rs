@@ -5,31 +5,31 @@
  Queue · Next #2: Stays pending
  #1 Cancel from current
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Persist a real task                                               │
-│No attempts yet                             ││Proof: Survives restart                                                 │
-│Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used  ╭ Cancel #1 Cancel from current ─────────────────────────────────────────────╮ a direct action.   │
-│                    │The task moves to History as cancelled. Copy to queue brings it back as a   │                    │
-│                    │new task.                                                                   │                    │
-│                    │                                                                            │                    │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Run blocked · Missing check and role models · u Readiness                                                             │
+│Run blocked (9) · u Readiness                                                                                         │
+│Budget 0 of 3 used  ╭ Cancel #1 Cancel from current ─────────────────────────────────────────────╮                    │
+╰────────────────────│The task moves to History as cancelled. Copy to queue brings it back as a   │────────────────────╯
+╭ Activity · #1 ─────│new task.                                                                   │─────[Enter Details]╮
+│• #1 created: Cancel│                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Reason (optional)                                                           │                    │
 │                    │▏                                                                           │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• #1 created: Cancel╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

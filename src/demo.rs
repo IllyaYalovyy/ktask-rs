@@ -9,8 +9,8 @@ use crate::{
     dialog::{Dialog, DialogKind, Field},
     forms, mock,
     presentation::{
-        Attempt, Kind, ROLES, RevisionState, Status, Task, TaskAction, badge, budget, duration,
-        model_label, money, settings_report,
+        Attempt, Kind, ROLES, RevisionState, Status, Task, TaskAction, badge, duration, money,
+        settings_report,
     },
 };
 use std::{
@@ -143,7 +143,7 @@ impl DemoWorkspace {
         screen.history_catalog.selected = Some(task.id);
         screen.history.insert(0, task);
         screen.follow = true;
-        screen.show_log = false;
+        screen.output = crate::app::Output::Hidden;
         screen.log_offset = 0;
         screen.reconcile();
         if self.queue_running
@@ -1163,41 +1163,12 @@ impl Backend for DemoWorkspace {
         ]
     }
 
-    fn status_progress(&self, task: &Task) -> Vec<String> {
-        let limit = task.definition().settings.attempt_limit;
-        vec![
-            task.attempts.last().map_or("No attempts yet".into(), |a| {
-                format!("Attempt {} · step {}/6", task.attempts.len(), a.step)
-            }),
-            budget(task.used(), limit),
-        ]
-    }
-
-    fn status_step(&self, _task: &Task) -> Option<String> {
-        None
-    }
-
-    fn status_meter(&self, task: &Task, _width: usize, _compact: bool) -> Vec<String> {
-        let model = &task.definition().settings.models[crate::presentation::active_role(task)];
-        vec![
-            format!(
-                "Model {}",
-                model_label(&model.name, model.effort.as_deref())
-            ),
-            format!("Cost {} (mock)", money(task.cost())),
-        ]
-    }
-
     fn running_situation(&self, _task: &Task) -> String {
         "Running (simulated)".into()
     }
 
     fn ready_situation(&self) -> &'static str {
         "Ready · r Run starts a simulated attempt"
-    }
-
-    fn idle_output(&self) -> &'static str {
-        "Ready. Run current to begin a simulated attempt."
     }
 
     fn activity_title(&self, _task: usize) -> String {
@@ -1328,6 +1299,9 @@ fn close(screen: &mut Screen, id: usize, status: Status, reason: &str) -> Result
     screen.history.insert(0, task);
     screen.history_catalog.selected = Some(id);
     screen.follow = true;
+    if index == 0 {
+        screen.output = crate::app::Output::Hidden;
+    }
     screen.log_offset = 0;
     screen.record(format!("#{id} {} · {reason}", badge(status).to_lowercase()));
     Ok(())

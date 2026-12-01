@@ -5,27 +5,27 @@
  Queue · Next #112: Projects fixture 112
  #111 Projects fixture 111
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Show this project among the others                      │
-│No attempts yet                             ││Proof: Listed on Projects                                     │
-│Run blocked (9) · u Readiness               │╰──────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ─────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct │
-│                                            ││action. Refresh after setup; Run retries from Current.        │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #111 ─────────────────[l Events]╮│                                                              │
-│• #111 created: Projects fixture 111        ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                       │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
+│Run blocked · Missing check and role models · u Readiness                                                   │
+│Run blocked (9) · u Readiness                                                                               │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #111 ──────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• #111 created: Projects fixture 111                 ││Goal: Show this project among the others             │
+│                                                     ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #111 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -129,27 +129,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #221 Approve the beta plan
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Needs approval · AI                         ││Goal: Show this project among the others                      │
-│No attempts yet                             ││Proof: Listed on Projects                                     │
-│Run blocked (11) · u Readiness              │╰──────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ─────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Needs approval. Review the task, then Approve or Reject.      │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #221 ─────────────────[l Events]╮│                                                              │
-│• #221 created: Approve the beta plan       ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                       │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
+│Pending revision 1 · needs approval · v Approve / n Reject                                                  │
+│Run blocked (11) · u Readiness                                                                              │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #221 ──────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• #221 created: Approve the beta plan                ││Goal: Show this project among the others             │
+│                                                     ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #221 [v Approve] [F8 More actions]
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

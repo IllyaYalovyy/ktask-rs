@@ -5,19 +5,19 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Include every task on the final…│
-│Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
-│Cost <cost> (mock)          ││Executor: economy / medium · revision │
-╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity ────────[l Events]╮│Executor: inspected the task          │
-│• Current running ·         ││Executor: implementing                │
-│  simulation only           ││Checks: running                       │
-│• Workspace #1: retained    ││Review: checking the result           │
-│  for same-task…            ││Validation: checking the goal         │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Validate · Next: Final judge · Attempt 2                            │
+│○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ✓ Review   ?│
+│→ ▶ Validate   ? → – Commit → – Push                                │
+│Running (simulated) · p Pause · s Stop                              │
+│Simulation · step 5/6                                               │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+│Checks: running                                                     │
+│Review: checking the result                                         │
+│Validation: checking the goal                                       │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,19 +28,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Include every task on the final…│
-│Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · scrolled · attempt 2 ──────────╮
-│Cost <cost> (mock)          ││Executor: economy / medium · revision │
-╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity ────────[l Events]╮│Executor: inspected the task          │
-│• Current running ·         ││Executor: implementing                │
-│  simulation only           ││Checks: running                       │
-│• Workspace #1: retained    ││Review: checking the result           │
-│  for same-task…            ││Validation: checking the goal         │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Validate · Next: Final judge · Attempt 2                            │
+│○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ✓ Review   ?│
+│→ ▶ Validate   ? → – Commit → – Push                                │
+│Running (simulated) · p Pause · s Stop                              │
+│Simulation · step 5/6                                               │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+│Checks: running                                                     │
+│Review: checking the result                                         │
+│Validation: checking the goal                                       │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Failed · AI                 ││Goal: Include every task on the final…│
-│Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 2 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · scrolled · attempt 2 ──────────╮
-│Cost <cost> (mock)          ││Executor: economy / medium · revision │
-╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity ────────[l Events]╮│Executor: inspected the task          │
-│• Check failed · later      ││Executor: implementing                │
-│  tasks remain pending      ││Checks: running                       │
-│• Current running ·         ││Review: checking the result           │
-│  simulation only           ││Validation: checking the goal         │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Verify · Next: Owner · Attempt 2                                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
+│→ ○ Validate → – Commit → – Push                                    │
+│Failed: boundary error                                              │
+│Simulation · step 6/6                                               │
+│Budget 2 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+│Checks: running                                                     │
+│Review: checking the result                                         │
+│Validation: checking the goal                                       │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Check failed · later tasks remain pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,19 +74,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Failed · AI                 ││Goal: Include every task on the final…│
-│Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 2 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · scrolled · attempt 2 ──────────╮
-│Cost <cost> (mock)          ││Executor: economy / medium · revision │
-╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity ────────[l Events]╮│Executor: inspected the task          │
-│• Check failed · later      ││Executor: implementing                │
-│  tasks remain pending      ││Checks: running                       │
-│• Current running ·         ││Review: checking the result           │
-│  simulation only           ││Validation: checking the goal         │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Verify · Next: Owner · Attempt 2                                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
+│→ ○ Validate → – Commit → – Push                                    │
+│Failed: boundary error                                              │
+│Simulation · step 6/6                                               │
+│Budget 2 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+│Checks: running                                                     │
+│Review: checking the result                                         │
+│Validation: checking the goal                                       │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions] [Copy]
 Check failed · later tasks remain pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

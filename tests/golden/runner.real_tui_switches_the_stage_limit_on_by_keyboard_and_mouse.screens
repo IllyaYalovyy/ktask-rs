@@ -5,23 +5,23 @@
  Queue · last task   │means unconfigured.                                                         │
  #1 Limit me         │Apply current project defaults replaces all four role settings on Save.     │
  Ready · r Run; check│Effective defaults preview:                                                 │
-╭ Status ────────────│Execution: codex/execution / none                                           │─────[Enter Details]╮
-│Pending · AI        │Review: codex/review / none                                                 │                    │
-│No attempts yet     │Validation: codex/validation / none                                         │                    │
-│Can run · u Readines│Remediation: codex/remediation / none                                       │────────────────────╯
-│Model codex/executio│Save approves a new revision.                                               │────────────────────╮
-│Budget 0 of 3 used  │                                                                            │sor; this pane      │
-│                    │                                                                            │                    │
-│                    │                                                                            │r this task.        │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
+╭ Workflow ──────────│Execution: codex/execution / none                                           │────────────────────╮
+│Setup · Next: Owner │Review: codex/review / none                                                 │                    │
+│○ Setup → – Baseline│Validation: codex/validation / none                                         │                    │
+│Ready · r Run; check│Remediation: codex/remediation / none                                       │                    │
+│Can run · u Readines│Save approves a new revision.                                               │                    │
+│Budget 0 of 3 used  │                                                                            │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 created: Limit │                                                                            │ified               │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
-╰────────────────────│Validation provider/model                                                   │                    │
-╭ Activity · #1 ─────│codex/validation                                                            │                    │
-│• #1 created: Limit │Validation effort (blank = none)                                            │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Validation provider/model                                                   │                    │
+│                    │codex/validation                                                            │                    │
+│                    │Validation effort (blank = none)                                            │                    │
 │                    │                                                                            │                    │
 │                    │Remediation provider/model                                                  │                    │
 │                    │codex/remediation                                                           │                    │

@@ -5,19 +5,19 @@
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
-│Model codex/fixture-model /…││without rewrapping on every pointer   │
-╰────────────────────────────╯│move.                                 │
-╭ Activity · #1 ───[l Events]╮│Large task output: retain every line  │
-│• Current task attempt      ││without rewrapping on every pointer   │
-│  recorded                  ││move.                                 │
-│• #1 created: Large current ││                                      │
-│  log                       ││LAST LOG MARKER                       │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│Large task output: retain every line without rewrapping on every    │
+│pointer move.                                                       │
+│                                                                    │
+│LAST LOG MARKER                                                     │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,19 +74,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
-│Model codex/fixture-model /…││move.                                 │
-╰────────────────────────────╯│Large task output: retain every line  │
-╭ Activity · #1 ───[l Events]╮│without rewrapping on every pointer   │
-│• Current task attempt      ││move.                                 │
-│  recorded                  ││                                      │
-│• #1 created: Large current ││LAST LOG MARKER                       │
-│  log                       ││NEW OUTPUT INVALIDATES CACHE          │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│pointer move.                                                       │
+│                                                                    │
+│LAST LOG MARKER                                                     │
+│NEW OUTPUT INVALIDATES CACHE                                        │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -97,19 +97,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Supervisor preparing …│╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
-│Model codex/fixture-model /…││Large task output: retain every line  │
-╰────────────────────────────╯│without rewrapping on every pointer   │
-╭ Activity · #1 ───[l Events]╮│move.                                 │
-│• Current task attempt      ││                                      │
-│  recorded                  ││LAST LOG MARKER                       │
-│• #1 created: Large current ││NEW OUTPUT INVALIDATES CACHE          │
-│  log                       ││OUTPUT DURING CONTINUOUS HOVER        │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│                                                                    │
+│LAST LOG MARKER                                                     │
+│NEW OUTPUT INVALIDATES CACHE                                        │
+│OUTPUT DURING CONTINUOUS HOVER                                      │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -120,27 +120,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Active <t>                                  ││pointer move.                                                           │
-│Tokens none reported yet                    ││Large task output: retain every line without rewrapping on every        │
-│none yet                                    ││pointer move.                                                           │
-│Budget 0 of 3 used                          ││Large task output: retain every line without rewrapping on every        │
-│                                            ││pointer move.                                                           │
-│                                            ││Large task output: retain every line without rewrapping on every        │
-╰────────────────────────────────────────────╯│pointer move.                                                           │
-╭ Activity · #1 ───────────────────[l Events]╮│Large task output: retain every line without rewrapping on every        │
-│• Current task attempt recorded             ││pointer move.                                                           │
-│• #1 created: Large current log             ││Large task output: retain every line without rewrapping on every        │
-│                                            ││pointer move.                                                           │
-│                                            ││Large task output: retain every line without rewrapping on every        │
-│                                            ││pointer move.                                                           │
-│                                            ││                                                                        │
-│                                            ││LAST LOG MARKER                                                         │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│                                                                                                                      │
+│LAST LOG MARKER                                                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -213,27 +213,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Active <t>                                  ││Large task output: retain every line without rewrapping on every        │
-│Tokens none reported yet                    ││pointer move.                                                           │
-│none yet                                    ││Large task output: retain every line without rewrapping on every        │
-│Budget 0 of 3 used                          ││pointer move.                                                           │
-│                                            ││Large task output: retain every line without rewrapping on every        │
-│                                            ││pointer move.                                                           │
-╰────────────────────────────────────────────╯│Large task output: retain every line without rewrapping on every        │
-╭ Activity · #1 ───────────────────[l Events]╮│pointer move.                                                           │
-│• Current task attempt recorded             ││Large task output: retain every line without rewrapping on every        │
-│• #1 created: Large current log             ││pointer move.                                                           │
-│                                            ││Large task output: retain every line without rewrapping on every        │
-│                                            ││pointer move.                                                           │
-│                                            ││                                                                        │
-│                                            ││LAST LOG MARKER                                                         │
-│                                            ││NEW OUTPUT INVALIDATES CACHE                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│                                                                                                                      │
+│LAST LOG MARKER                                                                                                       │
+│NEW OUTPUT INVALIDATES CACHE                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -244,27 +244,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Active <t>                                  ││pointer move.                                                           │
-│Tokens none reported yet                    ││Large task output: retain every line without rewrapping on every        │
-│none yet                                    ││pointer move.                                                           │
-│Budget 0 of 3 used                          ││Large task output: retain every line without rewrapping on every        │
-│                                            ││pointer move.                                                           │
-│                                            ││Large task output: retain every line without rewrapping on every        │
-╰────────────────────────────────────────────╯│pointer move.                                                           │
-╭ Activity · #1 ───────────────────[l Events]╮│Large task output: retain every line without rewrapping on every        │
-│• Current task attempt recorded             ││pointer move.                                                           │
-│• #1 created: Large current log             ││Large task output: retain every line without rewrapping on every        │
-│                                            ││pointer move.                                                           │
-│                                            ││                                                                        │
-│                                            ││LAST LOG MARKER                                                         │
-│                                            ││NEW OUTPUT INVALIDATES CACHE                                            │
-│                                            ││OUTPUT DURING CONTINUOUS HOVER                                          │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Supervisor missing · Resume continues the attempt                                                                     │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│                                                                                                                      │
+│LAST LOG MARKER                                                                                                       │
+│NEW OUTPUT INVALIDATES CACHE                                                                                          │
+│OUTPUT DURING CONTINUOUS HOVER                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

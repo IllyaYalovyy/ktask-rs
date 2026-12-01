@@ -5,33 +5,33 @@
  Session: Run one · paused · Paused: command conflict: Remote advanced beyond six synchronization cycles. Work and proof are reta…
  #1 Bound remote synchronization
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                                       │
-│Attempt 1                                   ││Proof: result.txt contains verified                                               │
-│Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ─────────────────────────────────────────╮
-│Tokens 180 new · 120 cached · 30 out        ││Validation verdict · complete: Verified result                                    │
-│210 new tokens + 2 call(s) unreported       ││Validation criterion verdict #1 · claimed pass: Inspected result.txt              │
-│Budget 0 of 3 used                          ││Supervisor needs remediation: command conflict: Remote advanced beyond six        │
-│Can run · u Readiness                       ││synchronization cycles. Work and proof are retained; Resume preserves this bound. │
-│Checks      ✓ succeeded                     ││After remote writers settle, s Stop, then r Run for a fresh bounded               │
-│Review      ✓ succeeded                     ││synchronization batch.                                                            │
-│Validation  ✓ succeeded                     ││Diagnosing supervisor stop: codex/remediation · read-only                         │
-│Remediation ✓ succeeded                     ││{"judgment":{"action":"escalate","reason":"Owner action is required before        │
-│Remediation ✓ succeeded                     ││delivery can continue"}}                                                          │
-╰────────────────────────────────────────────╯│Remediator cannot resolve this issue: Owner action is required before delivery    │
-╭ Activity · #1 ───────────────────[l Events]╮│can continue                                                                      │
-│• Supervisor yielded this attempt for resume││Execution started; results require checks, review and validation                  │
-│• command conflict: Remote advanced beyond  ││Supervisor needs remediation: command conflict: Remote advanced beyond six        │
-│  six synchronization cycles. Work and…     ││synchronization cycles. Work and proof are retained; Resume preserves this bound. │
-│• Workflow · Complete · repair round 0/10   ││After remote writers settle, s Stop, then r Run for a fresh bounded               │
-│• Existing attempt resumed                  ││synchronization batch.                                                            │
-│• Supervisor yielded this attempt for resume││Diagnosing supervisor stop: codex/remediation · read-only                         │
-│• command conflict: Remote advanced beyond  ││{"judgment":{"action":"escalate","reason":"Owner action is required before        │
-│  six synchronization cycles. Work and…     ││delivery can continue"}}                                                          │
-│• Workflow · Complete · repair round 0/10   ││Remediator cannot resolve this issue: Owner action is required before delivery    │
-│• Workflow · Validate · repair round 0/10   ││can continue                                                                      │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Push · Next: Owner · Attempt 1                                                                                                  │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ✓ Sync×6 <t> → ✓ Verify×7 <t> → ✓ Review×7 <t> → ✓ Validate×7 <t>   │
+│→ ✓ Commit×7 <t> → ‖ Push×7 <t>                                                                                                 │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                                         │
+│↶ Sync → Verify · Remote base advanced; rebased checkpoint requires new checks and independent review                           │
+│Budget 0 of 3 used                                                                                                              │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ──────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume                   ││Goal: Create result.txt containing verified                    │
+│• command conflict: Remote advanced beyond six synchronization ││Proof: result.txt contains verified                            │
+│  cycles. Work and proof are retained; Resume preserves this…  ││                                                               │
+│• Workflow · Complete · repair round 0/10                      ││                                                               │
+│• Existing attempt resumed                                     ││                                                               │
+│• Supervisor yielded this attempt for resume                   ││                                                               │
+│• command conflict: Remote advanced beyond six synchronization ││                                                               │
+│  cycles. Work and proof are retained; Resume preserves this…  ││                                                               │
+│• Workflow · Complete · repair round 0/10                      ││                                                               │
+│• Workflow · Validate · repair round 0/10                      ││                                                               │
+│• Workflow · Review · repair round 0/10                        ││                                                               │
+│• Workflow · Check · repair round 0/10                         ││                                                               │
+│• Workflow · Complete · repair round 0/10                      ││                                                               │
+│• Workflow · Validate · repair round 0/10                      ││                                                               │
+│• Workflow · Review · repair round 0/10                        ││                                                               │
+│• Workflow · Check · repair round 0/10                         ││                                                               │
+│• Workflow · Complete · repair round 0/10                      ││                                                               │
+╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

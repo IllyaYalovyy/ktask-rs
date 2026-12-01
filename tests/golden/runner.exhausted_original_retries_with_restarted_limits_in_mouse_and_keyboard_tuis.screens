@@ -5,6 +5,15 @@
  Session: Run one · stopped · Task #1 stopped (review): Remediation did not finish the task after 3…
  #1 Original at its coding limit
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Repair · Next: Owner · Attempt 1                                                                  │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺ → ✗ Review×23 <t> → ✗ Validate×23 <t>  │
+│→ ✗ Repair×25 <t> → ○ Commit → – Push                                                             │
+│Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.     │
+│↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it · Blockers…│
+│Verify reused from task #1 · build                                                                │
+│Budget 1 of 1 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Remediation did not finish the task after 3 remediator turns. Work and evidence are       ┃
 ┃retained.                                                                                         ┃
@@ -12,30 +21,21 @@
 ┃accept or change is your decision.                                                                ┃
 ┃Next: Read the latest findings, then e Edit the task or c Models and r Retry, or D Mark done      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Model codex/validation / none               │╰────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│Tokens 240 new · 160 cached · 40 out        ││Outcome: Remediation did not finish the task after  │
-│280 new tokens                              ││3 remediator turns. Work and evidence are retained. │
-│Budget 1 of 1 used                          ││                                                    │
-│Can run · u Readiness                       ││Worker claim (unverified):                          │
-│Validation  ↻ fixes                         ││Verified result                                     │
-│Repair      ✓ succeeded                     ││                                                    │
-╰────────────────────────────────────────────╯│Review · fixes requested · codex/review verdict:    │
-╭ Activity · #1 ───────────────────[l Events]╮│Review findings to address                          │
-│• Remediation did not finish the task after ││Critical: result.txt:1: missing boundary handling   │
-│  3 remediator turns. Work and evidence are…││produces incorrect results; implement the boundary  │
-│• Workflow · Remediate · repair round 10/10 ││case                                                │
-│  Why: result.txt:1: the reviewers finding… ││                                                    │
-│• Workflow · Validate · repair round 10/10  ││Validation · fixes requested · codex/validation     │
-│• Workflow · Review · repair round 10/10    ││verdict: Confirmed the reviewers blocker            │
-│• Workflow · Check · repair round 10/10     ││Critical: result.txt:1: the reviewers finding is    │
-│  Why: result.txt:1: the reviewers finding… ││real and in scope; fix it                           │
-│• Workflow · Fix · repair round 10/10       ││                                                    │
-│  Why: result.txt:1: the reviewers finding… ││Review · fixes requested · codex/review verdict:    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Remediation did not finish the task after 3   ││Goal: Create result.txt containing verified     │
+│  remediator turns. Work and evidence are…      ││Proof: result.txt contains verified             │
+│• Workflow · Remediate · repair round 10/10     ││                                                │
+│  Why: result.txt:1: the reviewers finding is…  ││                                                │
+│• Workflow · Validate · repair round 10/10      ││                                                │
+│• Workflow · Review · repair round 10/10        ││                                                │
+│• Workflow · Check · repair round 10/10         ││                                                │
+│  Why: result.txt:1: the reviewers finding is…  ││                                                │
+│• Workflow · Fix · repair round 10/10           ││                                                │
+│  Why: result.txt:1: the reviewers finding is…  ││                                                │
+│• Workflow · Validate · repair round 9/10       ││                                                │
+│• Workflow · Review · repair round 9/10         ││                                                │
+│• Workflow · Check · repair round 9/10          ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

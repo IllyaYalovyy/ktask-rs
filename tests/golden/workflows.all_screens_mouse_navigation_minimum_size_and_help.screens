@@ -5,27 +5,27 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
-│Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
-│Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
-│Model economy / medium                      │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Cost <cost> (mock)                          ││PASS  queue fixture 53                                                  │
-│                                            ││PASS  queue fixture 54                                                  │
-│                                            ││PASS  queue fixture 55                                                  │
-│                                            ││PASS  queue fixture 56                                                  │
-│                                            ││PASS  queue fixture 57                                                  │
-│                                            ││PASS  queue fixture 58                                                  │
-╰────────────────────────────────────────────╯│PASS  queue fixture 59                                                  │
-╭ Activity ────────────────────────[l Events]╮│PASS  queue fixture 60                                                  │
-│• Check failed · #1                         ││PASS  queue fixture 61                                                  │
-│• Execution stopped                         ││PASS  queue fixture 62                                                  │
-│• Stopped for a decision                    ││PASS  queue fixture 63                                                  │
-│                                            ││PASS  queue fixture 64                                                  │
-│                                            ││FAIL  final_page_includes_last_row                                      │
-│                                            ││Expected 240 tasks; received 239.                                       │
-│                                            ││Execution stopped after a failing check.                                │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
+│Failed: final row omitted                                                                                             │
+│Simulation · step 6/6                                                                                                 │
+│Budget 1 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Check failed · #1                                       ││Goal: Include every task on the final queue page.         │
+│• Execution stopped                                       ││Proof: All 240 tasks are reachable.                       │
+│• Stopped for a decision                                  ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -66,7 +66,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #121 Done     Queue pagination · case 121                       1 <t> $0.03││Queue pagination · case 121             │
 │  #122 Done     Keyboard navigation · case 122                    1 <t> $0.03││#121 · Done · AI                        │
@@ -183,19 +183,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Failed · AI                 ││Goal: Include every task on the final…│
-│Attempt 1 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following · attempt 1 ─────────╮
-│Cost <cost> (mock)          ││PASS  queue fixture 62                │
-╰────────────────────────────╯│PASS  queue fixture 63                │
-╭ Activity ────────[l Events]╮│PASS  queue fixture 64                │
-│• Check failed · #1         ││FAIL  final_page_includes_last_row    │
-│• Execution stopped         ││Expected 240 tasks; received 239.     │
-│• Stopped for a decision    ││Execution stopped after a failing     │
-│                            ││check.                                │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
+│→ ○ Validate → – Commit → – Push                                    │
+│Failed: final row omitted                                           │
+│Simulation · step 6/6                                               │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Check failed · #1              ││Goal: Include every task on the …│
+│• Execution stopped              ││Proof: All 240 tasks are reachab…│
+│• Stopped for a decision         ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -228,7 +228,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────╮
 │› #121 Done     Queue pagination · case 121               1 <t> $0.03│
 │  #122 Done     Keyboard navigation · case 122            1 <t> $0.03│

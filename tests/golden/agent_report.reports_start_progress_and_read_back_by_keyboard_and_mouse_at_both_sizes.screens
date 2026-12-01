@@ -419,33 +419,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Explain me
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Be investigated                                                   │
-│No attempts yet                             ││Proof: Reported                                                         │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/executio╭ Agent reports · project ───────────────────────────────────────────────────╮────────────────────╮
-│Budget 0 of 3 used  │A read-only agent investigates this project on this host and reports what   │sor; this pane      │
-│                    │happened and how to fix it. It changes nothing.                             │                    │
-│                    │Model: codex/operator · 15 min · $2.00                                      │r this task.        │
-│                    │No reports yet.                                                             │                    │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readines╭ Agent reports · project ───────────────────────────────────────────────────╮                    │
+│Budget 0 of 3 used  │A read-only agent investigates this project on this host and reports what   │                    │
+╰────────────────────│happened and how to fix it. It changes nothing.                             │────────────────────╯
+╭ Activity · #1 ─────│Model: codex/operator · 15 min · $2.00                                      │─────[Enter Details]╮
+│• #1 created: Explai│No reports yet.                                                             │                    │
 │                    │Report                                                                      │                    │
 │                    │< New report >   click / Space to change                                    │                    │
 │                    │Question (blank: explain the current state)                                 │                    │
 │                    │                                                                            │                    │
 │                    │Task ID (blank: current task)                                               │                    │
-╰────────────────────│                                                                            │                    │
-╭ Activity · #1 ─────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│• #1 created: Explai│                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -456,23 +456,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Explain me
  Ready · r Run; check╭ Agent report #1 · Running · project ───────────────────────────────────────╮
-╭ Status ────────────│Agent report #1 · Running                                                   │─────[Enter Details]╮
-│Pending · AI        │Question: Why is it waiting?                                                │                    │
-│No attempts yet     │Task: the current task                                                      │                    │
-│Can run · u Readines│Requested by human: owner                                                   │────────────────────╯
-│Model codex/executio│Model: codex/operator                                                       │────────────────────╮
-│Budget 0 of 3 used  │Started <date> · running for <t>                                            │sor; this pane      │
-│                    │Usage: tokens not reported                                                  │                    │
-│                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │r this task.        │
-│                    │                                                                            │                    │
+╭ Workflow ──────────│Agent report #1 · Running                                                   │────────────────────╮
+│Setup · Next: Owner │Question: Why is it waiting?                                                │                    │
+│○ Setup → ○ Baseline│Task: the current task                                                      │                    │
+│Ready · r Run; check│Requested by human: owner                                                   │                    │
+│Can run · u Readines│Model: codex/operator                                                       │                    │
+│Budget 0 of 3 used  │Started <date> · running for <t>                                            │                    │
+╰────────────────────│Usage: tokens not reported                                                  │────────────────────╯
+╭ Activity · #1 ─────│Cost: not reported (limit $2.00) · time limit 15m 00s                       │─────[Enter Details]╮
+│• #1 created: Explai│                                                                            │                    │
 │                    │PROGRESS (no report yet)                                                    │                    │
 │                    │· Collecting ktask records · codex/operator · time limit 15m 00s · cost     │                    │
 │                    │limit $2.00                                                                 │                    │
 │                    │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │                    │limit bounds it                                                             │                    │
-╰────────────────────│· Codex is investigating · read-only                                        │                    │
-╭ Activity · #1 ─────│» Fixture agent read the ktask records                                      │                    │
-│• #1 created: Explai│  $ df -h .                                                                 │                    │
+│                    │· Codex is investigating · read-only                                        │                    │
+│                    │» Fixture agent read the ktask records                                      │                    │
+│                    │  $ df -h .                                                                 │                    │
 │                    │fixture disk                                                                │                    │
 │                    │exit 0                                                                      │                    │
 │                    │                                                                            │                    │
@@ -481,8 +481,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Copy] [s Stop] [Older] [Newer] [b Reports] [Up] [Down] [Close]             │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -493,23 +493,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │CAUSE                                                                       │                    │
-│No attempts yet     │Fixture cause from the records.                                             │                    │
-│Can run · u Readines│                                                                            │────────────────────╯
-│Model codex/executio│Shown by:                                                                   │────────────────────╮
-│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │sor; this pane      │
-│                    │- command df -h .: The disk has room                                        │                    │
-│                    │- attempt 987654: An attempt that does not exist [not found in ktask        │r this task.        │
-│                    │records]                                                                    │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │CAUSE                                                                       │                    │
+│○ Setup → ○ Baseline│Fixture cause from the records.                                             │                    │
+│Ready · r Run; check│                                                                            │                    │
+│Can run · u Readines│Shown by:                                                                   │                    │
+│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │                    │
+╰────────────────────│- command df -h .: The disk has room                                        │────────────────────╯
+╭ Activity · #1 ─────│- attempt 987654: An attempt that does not exist [not found in ktask        │─────[Enter Details]╮
+│• #1 created: Explai│records]                                                                    │                    │
 │                    │                                                                            │                    │
 │                    │PROPOSED FIX (nothing was applied)                                          │                    │
 │                    │1. [ktask action] Run ktask run                                             │                    │
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
-╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
-│• #1 created: Explai│                                                                            │                    │
+│                    │4. [host change] Free disk space                                            │                    │
+│                    │5. [owner only] Decide the content                                          │                    │
+│                    │                                                                            │                    │
 │                    │Question: Why is it waiting?                                                │                    │
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
@@ -530,23 +530,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │CAUSE                                                                       │                    │
-│No attempts yet     │Fixture cause from the records.                                             │                    │
-│Can run · u Readines│                                                                            │────────────────────╯
-│Model codex/executio│Shown by:                                                                   │────────────────────╮
-│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │sor; this pane      │
-│                    │- command df -h .: The disk has room                                        │                    │
-│                    │- attempt 987654: An attempt that does not exist [not found in ktask        │r this task.        │
-│                    │records]                                                                    │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │CAUSE                                                                       │                    │
+│○ Setup → ○ Baseline│Fixture cause from the records.                                             │                    │
+│Ready · r Run; check│                                                                            │                    │
+│Can run · u Readines│Shown by:                                                                   │                    │
+│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │                    │
+╰────────────────────│- command df -h .: The disk has room                                        │────────────────────╯
+╭ Activity · #1 ─────│- attempt 987654: An attempt that does not exist [not found in ktask        │─────[Enter Details]╮
+│• #1 created: Explai│records]                                                                    │                    │
 │                    │                                                                            │                    │
 │                    │PROPOSED FIX (nothing was applied)                                          │                    │
 │                    │1. [ktask action] Run ktask run                                             │                    │
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
-╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
-│• #1 created: Explai│                                                                            │                    │
+│                    │4. [host change] Free disk space                                            │                    │
+│                    │5. [owner only] Decide the content                                          │                    │
+│                    │                                                                            │                    │
 │                    │Question: Why is it waiting?                                                │                    │
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
@@ -567,23 +567,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │CAUSE                                                                       │                    │
-│No attempts yet     │Fixture cause from the records.                                             │                    │
-│Can run · u Readines│                                                                            │────────────────────╯
-│Model codex/executio│Shown by:                                                                   │────────────────────╮
-│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │sor; this pane      │
-│                    │- command df -h .: The disk has room                                        │                    │
-│                    │- attempt 987654: An attempt that does not exist [not found in ktask        │r this task.        │
-│                    │records]                                                                    │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │CAUSE                                                                       │                    │
+│○ Setup → ○ Baseline│Fixture cause from the records.                                             │                    │
+│Ready · r Run; check│                                                                            │                    │
+│Can run · u Readines│Shown by:                                                                   │                    │
+│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │                    │
+╰────────────────────│- command df -h .: The disk has room                                        │────────────────────╯
+╭ Activity · #1 ─────│- attempt 987654: An attempt that does not exist [not found in ktask        │─────[Enter Details]╮
+│• #1 created: Explai│records]                                                                    │                    │
 │                    │                                                                            │                    │
 │                    │PROPOSED FIX (nothing was applied)                                          │                    │
 │                    │1. [ktask action] Run ktask run                                             │                    │
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
-╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
-│• #1 created: Explai│                                                                            │                    │
+│                    │4. [host change] Free disk space                                            │                    │
+│                    │5. [owner only] Decide the content                                          │                    │
+│                    │                                                                            │                    │
 │                    │Question: Why is it waiting?                                                │                    │
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
@@ -1011,23 +1011,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Explain me
  Ready · r Run; check╭ Agent report #1 · Running · project ───────────────────────────────────────╮
-╭ Status ────────────│Agent report #1 · Running                                                   │─────[Enter Details]╮
-│Pending · AI        │Question: Explain the current state                                         │                    │
-│No attempts yet     │Task: the current task                                                      │                    │
-│Can run · u Readines│Requested by human: owner                                                   │────────────────────╯
-│Model codex/executio│Model: codex/operator                                                       │────────────────────╮
-│Budget 0 of 3 used  │Started <date> · running for <t>                                            │sor; this pane      │
-│                    │Usage: tokens not reported                                                  │                    │
-│                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │r this task.        │
-│                    │                                                                            │                    │
+╭ Workflow ──────────│Agent report #1 · Running                                                   │────────────────────╮
+│Setup · Next: Owner │Question: Explain the current state                                         │                    │
+│○ Setup → ○ Baseline│Task: the current task                                                      │                    │
+│Ready · r Run; check│Requested by human: owner                                                   │                    │
+│Can run · u Readines│Model: codex/operator                                                       │                    │
+│Budget 0 of 3 used  │Started <date> · running for <t>                                            │                    │
+╰────────────────────│Usage: tokens not reported                                                  │────────────────────╯
+╭ Activity · #1 ─────│Cost: not reported (limit $2.00) · time limit 15m 00s                       │─────[Enter Details]╮
+│• #1 created: Explai│                                                                            │                    │
 │                    │PROGRESS (no report yet)                                                    │                    │
 │                    │· Collecting ktask records · codex/operator · time limit 15m 00s · cost     │                    │
 │                    │limit $2.00                                                                 │                    │
 │                    │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │                    │limit bounds it                                                             │                    │
-╰────────────────────│· Codex is investigating · read-only                                        │                    │
-╭ Activity · #1 ─────│» Fixture agent read the ktask records                                      │                    │
-│• #1 created: Explai│  $ df -h .                                                                 │                    │
+│                    │· Codex is investigating · read-only                                        │                    │
+│                    │» Fixture agent read the ktask records                                      │                    │
+│                    │  $ df -h .                                                                 │                    │
 │                    │fixture disk                                                                │                    │
 │                    │exit 0                                                                      │                    │
 │                    │                                                                            │                    │
@@ -1036,8 +1036,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Copy] [s Stop] [Older] [Newer] [b Reports] [Up] [Down] [Close]             │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -1048,23 +1048,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │CAUSE                                                                       │                    │
-│No attempts yet     │Fixture cause from the records.                                             │                    │
-│Can run · u Readines│                                                                            │────────────────────╯
-│Model codex/executio│Shown by:                                                                   │────────────────────╮
-│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │sor; this pane      │
-│                    │- command df -h .: The disk has room                                        │                    │
-│                    │- attempt 987654: An attempt that does not exist [not found in ktask        │r this task.        │
-│                    │records]                                                                    │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │CAUSE                                                                       │                    │
+│○ Setup → ○ Baseline│Fixture cause from the records.                                             │                    │
+│Ready · r Run; check│                                                                            │                    │
+│Can run · u Readines│Shown by:                                                                   │                    │
+│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │                    │
+╰────────────────────│- command df -h .: The disk has room                                        │────────────────────╯
+╭ Activity · #1 ─────│- attempt 987654: An attempt that does not exist [not found in ktask        │─────[Enter Details]╮
+│• #1 created: Explai│records]                                                                    │                    │
 │                    │                                                                            │                    │
 │                    │PROPOSED FIX (nothing was applied)                                          │                    │
 │                    │1. [ktask action] Run ktask run                                             │                    │
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
-╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
-│• #1 created: Explai│                                                                            │                    │
+│                    │4. [host change] Free disk space                                            │                    │
+│                    │5. [owner only] Decide the content                                          │                    │
+│                    │                                                                            │                    │
 │                    │Question: Explain the current state                                         │                    │
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
@@ -1085,23 +1085,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │CAUSE                                                                       │                    │
-│No attempts yet     │Fixture cause from the records.                                             │                    │
-│Can run · u Readines│                                                                            │────────────────────╯
-│Model codex/executio│Shown by:                                                                   │────────────────────╮
-│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │sor; this pane      │
-│                    │- command df -h .: The disk has room                                        │                    │
-│                    │- attempt 987654: An attempt that does not exist [not found in ktask        │r this task.        │
-│                    │records]                                                                    │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │CAUSE                                                                       │                    │
+│○ Setup → ○ Baseline│Fixture cause from the records.                                             │                    │
+│Ready · r Run; check│                                                                            │                    │
+│Can run · u Readines│Shown by:                                                                   │                    │
+│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │                    │
+╰────────────────────│- command df -h .: The disk has room                                        │────────────────────╯
+╭ Activity · #1 ─────│- attempt 987654: An attempt that does not exist [not found in ktask        │─────[Enter Details]╮
+│• #1 created: Explai│records]                                                                    │                    │
 │                    │                                                                            │                    │
 │                    │PROPOSED FIX (nothing was applied)                                          │                    │
 │                    │1. [ktask action] Run ktask run                                             │                    │
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
-╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
-│• #1 created: Explai│                                                                            │                    │
+│                    │4. [host change] Free disk space                                            │                    │
+│                    │5. [owner only] Decide the content                                          │                    │
+│                    │                                                                            │                    │
 │                    │Question: Explain the current state                                         │                    │
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
@@ -1122,23 +1122,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │CAUSE                                                                       │                    │
-│No attempts yet     │Fixture cause from the records.                                             │                    │
-│Can run · u Readines│                                                                            │────────────────────╯
-│Model codex/executio│Shown by:                                                                   │────────────────────╮
-│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │sor; this pane      │
-│                    │- command df -h .: The disk has room                                        │                    │
-│                    │- attempt 987654: An attempt that does not exist [not found in ktask        │r this task.        │
-│                    │records]                                                                    │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │CAUSE                                                                       │                    │
+│○ Setup → ○ Baseline│Fixture cause from the records.                                             │                    │
+│Ready · r Run; check│                                                                            │                    │
+│Can run · u Readines│Shown by:                                                                   │                    │
+│Budget 0 of 3 used  │- event 1: The latest recorded event                                        │                    │
+╰────────────────────│- command df -h .: The disk has room                                        │────────────────────╯
+╭ Activity · #1 ─────│- attempt 987654: An attempt that does not exist [not found in ktask        │─────[Enter Details]╮
+│• #1 created: Explai│records]                                                                    │                    │
 │                    │                                                                            │                    │
 │                    │PROPOSED FIX (nothing was applied)                                          │                    │
 │                    │1. [ktask action] Run ktask run                                             │                    │
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
-╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
-│• #1 created: Explai│                                                                            │                    │
+│                    │4. [host change] Free disk space                                            │                    │
+│                    │5. [owner only] Decide the content                                          │                    │
+│                    │                                                                            │                    │
 │                    │Question: Explain the current state                                         │                    │
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │

@@ -5,39 +5,39 @@
  Session: Queue · waiting · Next #2 · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files…
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Capacity limit · u Readiness · r Run after reclaiming space                                                           │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Storage reserve wait: 2961408 of 1048576 bytes and 10 of 100000 files/directories projected at the pause.             ┃
 ┃Storage has room again. Run to continue.                                                                              ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Stop after completion                                                   │
-│No attempts yet                             ││Goal: Create result.txt containing verified                             │
-│Model codex/execution / none                ││Proof: result.txt contains verified                                     │
-│Budget 0 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
-│                                            │╭ Log · following ───────────────────────────────────────────────────────╮
-│                                            ││Waiting for storage capacity.                                           │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Stop after completion set                 ││                                                                        │
-│• #1 created: Wait for shared capacity      ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Stop after completion set                               ││Stop after completion                                     │
+│• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
+│                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -48,39 +48,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Stopped after task #1 completed
  #2 Successor stays ready
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
-│• #2 created: Successor stays ready         ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #2 created: Successor stays ready                       ││Goal: Create result.txt containing verified               │
+│                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #2 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -91,29 +91,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Next #2 · Storage capacity reserve reached: <used> of 1048576 bytes and 10 …
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Capacity limit · u Readiness · r Run after reclaiming space                                            │
+│Can run · u Readiness                                                                                  │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Storage reserve wait: 2961408 of 1048576 bytes and 10 of 100000 files/directories projected at the     ┃
 ┃pause.                                                                                                 ┃
 ┃Storage has room again. Run to continue.                                                               ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Stop after completion                                    │
-│No attempts yet                             ││Goal: Create result.txt containing verified              │
-│Model codex/execution / none                ││Proof: result.txt contains verified                      │
-│Budget 0 of 3 used                          │╰─────────────────────────────────────────────────────────╯
-│                                            │╭ Log · following ────────────────────────────────────────╮
-│                                            ││Waiting for storage capacity.                            │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
-│• Stop after completion set                 ││                                                         │
-│• #1 created: Wait for shared capacity      ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• Stop after completion set                        ││Stop after completion                             │
+│• #1 created: Wait for shared capacity             ││Goal: Create result.txt containing verified       │
+│                                                   ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -124,29 +124,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Stopped after task #1 completed
  #2 Successor stays ready
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified              │
-│No attempts yet                             ││Proof: result.txt contains verified                      │
-│Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; │
-│                                            ││this pane follows its log.                               │
-│                                            ││Defaults and checks live in Config; c pins models for    │
-│                                            ││this task.                                               │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                         │
-│• #2 created: Successor stays ready         ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Ready · r Run; checks and repair run automatically                                                     │
+│Can run · u Readiness                                                                                  │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• #2 created: Successor stays ready                ││Goal: Create result.txt containing verified       │
+│                                                   ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #2 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -5,31 +5,31 @@
  Queue · Next #2: Replacement one
  #1 Replaced work
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Persist a real task                                               │
-│No attempts yet                             ││Proof: Survives restart                                                 │
-│Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used  ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮ a direct action.   │
-│                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
-│                    │                                                                            │                    │
-│                    │Replaced by task IDs (comma separated)                                      │                    │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Run blocked · Missing check and role models · u Readiness                                                             │
+│Run blocked (9) · u Readiness                                                                                         │
+│Budget 0 of 3 used  ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
+╰────────────────────│Name the tasks that replace this one. It moves to History as superseded.    │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 created: Replac│Replaced by task IDs (comma separated)                                      │                    │
 │                    │▏                                                                           │                    │
 │                    │Reason (optional)                                                           │                    │
 │                    │                                                                            │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• #1 created: Replac╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -40,31 +40,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Replacement one
  #1 Replaced work
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Persist a real task                                               │
-│No attempts yet                             ││Proof: Survives restart                                                 │
-│Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used  ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮ a direct action.   │
-│                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
-│                    │                                                                            │                    │
-│                    │Replaced by task IDs (comma separated)                                      │                    │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Run blocked · Missing check and role models · u Readiness                                                             │
+│Run blocked (9) · u Readiness                                                                                         │
+│Budget 0 of 3 used  ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
+╰────────────────────│Name the tasks that replace this one. It moves to History as superseded.    │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 created: Replac│Replaced by task IDs (comma separated)                                      │                    │
 │                    │▏                                                                           │                    │
 │                    │Reason (optional)                                                           │                    │
 │                    │                                                                            │                    │
 │                    │Name at least one replacing task                                            │                    │
 │                    │                                                                            │                    │
-╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• #1 created: Replac╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -75,31 +75,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Replacement one
  #1 Replaced work
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Persist a real task                                               │
-│No attempts yet                             ││Proof: Survives restart                                                 │
-│Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used  ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮ a direct action.   │
-│                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
-│                    │                                                                            │                    │
-│                    │Replaced by task IDs (comma separated)                                      │                    │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Run blocked · Missing check and role models · u Readiness                                                             │
+│Run blocked (9) · u Readiness                                                                                         │
+│Budget 0 of 3 used  ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
+╰────────────────────│Name the tasks that replace this one. It moves to History as superseded.    │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 created: Replac│Replaced by task IDs (comma separated)                                      │                    │
 │                    │99▏                                                                         │                    │
 │                    │Reason (optional)                                                           │                    │
 │                    │                                                                            │                    │
 │                    │command conflict: Task #99 is not in this project                           │                    │
 │                    │                                                                            │                    │
-╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• #1 created: Replac╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

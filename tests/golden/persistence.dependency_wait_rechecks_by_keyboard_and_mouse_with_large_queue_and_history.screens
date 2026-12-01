@@ -5,25 +5,25 @@
 
  #111 Dependency fixture 111
  Make fixture-rg 14.1.1 executable · r Recheck · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Needs dependency · AI                       ││Goal: Persist a real task                           │
-│No attempts yet                             ││Proof: Survives restart                             │
-│Run blocked (10) · u Readiness              │╰────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause    │
-│                                            ││and a direct action. Refresh after setup; Run       │
-│                                            ││retries from Current.                               │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #111 ─────────────────[l Events]╮│                                                    │
-│• Prerequisite probe did not pass:          ││                                                    │
-│  executable…                               ││                                                    │
-│• executable                                ││                                                    │
-│  /tmp/ktask-screens-----------------------…││                                                    │
-│• #111 created: Dependency fixture 111      ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
+│Make fixture-rg 14.1.1 executable · r Recheck · u Readiness                                       │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #111 ─────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Prerequisite probe did not pass: executable   ││Goal: Persist a real task                       │
+│  /tmp/ktask-screens-----------------------/kta…││Proof: Survives restart                         │
+│• executable                                    ││                                                │
+│  /tmp/ktask-screens-----------------------/kta…││                                                │
+│• #111 created: Dependency fixture 111          ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #111 [r Recheck] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -34,24 +34,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
            │                                                                            │
  #111 Depen│BLOCK · executable                                                          │
  Make fixtu│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fixt│
-╭ Status ──│ure-rg 14.1.1 · baseline: MISSING: No such file or directory (os error 2) · │r Details]╮
-│Needs depe│rg: command not found → install/configure externally, then r Recheck        │          │
-│No attempt│OK · Execution state                                                        │          │
-│Run blocke│BLOCK · Project checks: No enabled check → c Checks                         │──────────╯
-│Model unco│OK · Approval                                                               │──────────╮
-│Budget 0 o│OK · Task                                                                   │ cause    │
-│          │BLOCK · execution model: No model selected → m Models                       │Run       │
-│          │BLOCK · review model: No model selected → m Models                          │          │
-│          │BLOCK · validation model: No model selected → m Models                      │          │
-│          │BLOCK · remediation model: No model selected → m Models                     │          │
-│          │OK · Writable workers (execution and repair) · Agent network On · provider  │          │
-╰──────────│unset                                                                       │          │
-╭ Activity │OK · Read-only sandbox                                                      │          │
-│• Prerequi│BLOCK · Git commit identity: Git user.name and user.email must be           │          │
-│  executab│configured for this project → git config user.name 'Your Name' && git       │          │
-│• executab│Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
-│  /tmp/kta│                                                                            │          │
-│• #111 cre│[c Checks] [r Recheck] [u Refresh] [Close]                                  │          │
+╭ Workflow │ure-rg 14.1.1 · baseline: MISSING: No such file or directory (os error 2) · │──────────╮
+│Setup · Ne│rg: command not found → install/configure externally, then r Recheck        │          │
+│‖ Setup → │OK · Execution state                                                        │h         │
+│Make fixtu│BLOCK · Project checks: No enabled check → c Checks                         │          │
+│Budget 0 o│OK · Approval                                                               │          │
+╰──────────│OK · Task                                                                   │──────────╯
+╭ Activity │BLOCK · execution model: No model selected → m Models                       │r Details]╮
+│• Prerequi│BLOCK · review model: No model selected → m Models                          │          │
+│  /tmp/kta│BLOCK · validation model: No model selected → m Models                      │          │
+│• executab│BLOCK · remediation model: No model selected → m Models                     │          │
+│  /tmp/kta│OK · Writable workers (execution and repair) · Agent network On · provider  │          │
+│• #111 cre│unset                                                                       │          │
+│          │OK · Read-only sandbox                                                      │          │
+│          │BLOCK · Git commit identity: Git user.name and user.email must be           │          │
+│          │configured for this project → git config user.name 'Your Name' && git       │          │
+│          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
+│          │                                                                            │          │
+│          │[c Checks] [r Recheck] [u Refresh] [Close]                                  │          │
 ╰──────────│                                                                            │──────────╯
 #111 [r Rec│                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯

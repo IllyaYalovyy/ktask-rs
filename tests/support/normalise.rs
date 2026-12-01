@@ -295,6 +295,18 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         rule(&format!(r"{RUNTIME} +(?P<v>{DURATION})\b"), "<t>"),
         // A dialog border can leave only the end of "Active" before the duration.
         rule(&format!(r"│(?:ve|e) (?P<v>{DURATION}) · waited\b"), "<t>"),
+        // Workflow rail times occupy three columns. Keep their footprint and leave unknown,
+        // reused, and skipped stages intact.
+        rule(
+            r"[▶✓✗‖×] (?:Setup|Baseline|Implement|Repair|Sync|Verify|Review|Validate|Commit|Push|PR)[!×\d]* (?P<v>[ \d]\d[smh]|99h\+)",
+            "<t>",
+        ),
+        rule(
+            &format!(
+                r"[▶✓✗‖×] (?:Setup|Baseline|Implement|Repair|Sync|Verify|Review|Validate|Commit|Push|PR) · (?:active|passed|failed|waiting|interrupted) · (?P<v>{DURATION})\b"
+            ),
+            "<t>",
+        ),
         // the header's time on the current task
         rule(&format!(r"· (?P<v>{DURATION}) +\|"), "<t>"),
         // a duration that wrapped onto its own pane line

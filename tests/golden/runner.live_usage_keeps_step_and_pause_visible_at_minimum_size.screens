@@ -5,19 +5,19 @@
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
  #1 Live recorded usage
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-│Step: Execution             │╰──────────────────────────────────────╯
-│in 123G, cache 186G, out 76G│╭ Log · following · attempt 1 · o: repo╮
-│Model codex/execution / none││Execution started; results require    │
-╰────────────────────────────╯│checks, review and validation         │
-╭ Activity · #1 ───[l Events]╮│execution: codex/execution · new      │
-│• Workflow · Implement ·    ││session                               │
-│  repair round 0/10         ││                                      │
-│• Current task attempt      ││                                      │
-│  recorded                  ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Workflow · Implement · repair  ││Goal: Create result.txt containi…│
+│  round 0/10                     ││Proof: result.txt contains verif…│
+│• Current task attempt recorded  ││                                 │
+│• #1 created: Live recorded usage││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,19 +28,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues t…
  #1 Live recorded usage
  Paused · r Resume continues this attempt · s Stop returns it to Pendi
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Paused · AI                 ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-│in 123G, cache 186G, out 76G│╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following · attempt 1 · o: repo╮
-│Active <t> · waited <t>     ││Execution started; results require    │
-╰────────────────────────────╯│checks, review and validation         │
-╭ Activity · #1 ───[l Events]╮│execution: codex/execution · new      │
-│• Supervisor yielded this   ││session                               │
-│  attempt for resume        ││                                      │
-│• Paused; useful work and   ││                                      │
-│  session retained          ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                 │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Paused · r Resume continues this attempt · s Stop returns it to Pen…│
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Supervisor yielded this        ││Goal: Create result.txt containi…│
+│  attempt for resume             ││Proof: result.txt contains verif…│
+│• Paused; useful work and        ││                                 │
+│  session retained               ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

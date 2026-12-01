@@ -981,6 +981,7 @@ pub(super) fn publish(
     if delivery.mode == "local" {
         return Ok(DeliveryOutcome::Done(summary.into()));
     }
+    service.record_publish(run)?;
     if delivery.mode == "pr" {
         repository_identity(&delivery.destination_url)?;
     }

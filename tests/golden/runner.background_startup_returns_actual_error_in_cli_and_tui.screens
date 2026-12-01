@@ -5,19 +5,19 @@
  Queue · last task
  #1 Commit identity is missing
  Run blocked · Git commit identity: Git user.name and user.email must
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Create result.txt containing ve…│
-│No attempts yet             ││Proof: result.txt contains verified   │
-│Run blocked (1) · u Readines│╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• command conflict: Git     ││Current.                              │
-│  commit identity is not…   ││                                      │
-│• #1 created: Commit        ││                                      │
-│  identity is missing       ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Run blocked · Git commit identity: Git user.name and user.email mus…│
+│Run blocked (1) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• command conflict: Git commit   ││Goal: Create result.txt containi…│
+│  identity is not configured for…││Proof: result.txt contains verif…│
+│• #1 created: Commit identity is ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: Git commit identity is not configured for this proj…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,27 +28,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Commit identity is missing
  Run blocked · Git commit identity: Git user.name and user.email must be configured for this project · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: Git commit identity is  ││                                                                        │
-│  not configured for this project; run git… ││                                                                        │
-│• #1 created: Commit identity is missing    ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · Git commit identity: Git user.name and user.email must be configured for this project · u Readiness     │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: Git commit identity is not configured ││Goal: Create result.txt containing verified               │
+│  for this project; run git config user.name 'Your Name'… ││Proof: result.txt contains verified                       │
+│• #1 created: Commit identity is missing                  ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: Git commit identity is not configured for this project; run git config user.name 'Your Name' && git c…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

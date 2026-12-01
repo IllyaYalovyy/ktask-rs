@@ -5,31 +5,31 @@
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
  #1 Recover check guardian launch
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Step: Workflow · Check · repair round 0/10  │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Active <t>                                  ││Execution started; results require checks, review and validation        │
-│Tokens 60 new · 40 cached · 10 out          ││execution: codex/execution · new session                                │
-│70 new tokens                               ││Worker claim (unverified) · complete: Verified result                   │
-│Budget 0 of 1 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✗ failed                        ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-│                                            ││Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
-│                                            ││retained; Pause cancels                                                 │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 revision 2 saved                       ││                                                                        │
-│• #1 created: Recover check guardian launch ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+│Verify · Next: Supervisor · Attempt 1                                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
+│storage: Permission denied (os error 13)                                                                              │
+│Budget 0 of 1 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│Worker claim (unverified) · complete: Verified result                                                                 │
+│Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
+│Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
+│Check infrastructure failed · automatic retry 1/2 after 1s · transcript retained; Pause cancels                       │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -40,31 +40,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
  #1 Recover check guardian launch
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Step: Workflow · Check · repair round 0/10  │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Active <t>                                  ││Execution started; results require checks, review and validation        │
-│Tokens 60 new · 40 cached · 10 out          ││execution: codex/execution · new session                                │
-│70 new tokens                               ││Worker claim (unverified) · complete: Verified result                   │
-│Budget 0 of 1 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✗ failed                        ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-│Checks      ✗ failed                        ││Check infrastructure failed · automatic retry 1/2 after 1s · transcript │
-│                                            ││retained; Pause cancels                                                 │
-│                                            ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 2/2 after 2s · transcript │
-╭ Activity · #1 ───────────────────[l Events]╮│retained; Pause cancels                                                 │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 revision 2 saved                       ││                                                                        │
-│• #1 created: Recover check guardian launch ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+│Verify · Next: Supervisor · Attempt 1                                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
+│storage: Permission denied (os error 13)                                                                              │
+│Budget 0 of 1 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│Worker claim (unverified) · complete: Verified result                                                                 │
+│Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
+│Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
+│Check infrastructure failed · automatic retry 1/2 after 1s · transcript retained; Pause cancels                       │
+│Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
+│Check infrastructure failed · automatic retry 2/2 after 2s · transcript retained; Pause cancels                       │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -75,31 +75,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Next #2 · Task #1 stopped (environment): storage: Permission denied (os error 13) The provi…
  #1 Recover check guardian launch
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Repair · Next: Owner · Attempt 3                                                                                      │
+│✓ Setup <t> → – Baseline → ○ Implement → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push          │
+│storage: Permission denied (os error 13)                                                                              │
+│↶ Prior attempt → Repair · storage: Permission denied (os error 13)                                                   │
+│Budget 0 of 1 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: storage: Permission denied (os error 13)                                                                      ┃
 ┃Not resolved automatically: The provider or environment failed 3 attempts in a row; another retry would fail the same ┃
 ┃way.                                                                                                                  ┃
 ┃Next: Fix the cause above, then r Retry                                                                               ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 3                                   ││Proof: result.txt contains verified                                     │
-│Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 3 · o: raw log ───────────────────────────────────────╮
-│Tokens none reported yet                    ││Outcome: storage: Permission denied (os error 13)                       │
-│? new tokens                                ││                                                                        │
-│Budget 0 of 1 used                          ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│Can run · u Readiness                       ││denied (os error 13)                                                    │
-│Remediation ✗ failed                        ││                                                                        │
-│Remediation ✗ failed                        ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-╰────────────────────────────────────────────╯│denied (os error 13)                                                    │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Instance observer assessment unavailable: ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│  storage: Permission denied (os error 13)  ││denied (os error 13)                                                    │
-│• storage: Permission denied (os error 13)  ││                                                                        │
-│  Supervisor diagnosis unavailable…         ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│• Workflow · Remediate · repair round 0/10  ││denied (os error 13)                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Instance observer assessment unavailable: storage:      ││Goal: Create result.txt containing verified               │
+│  Permission denied (os error 13)                         ││Proof: result.txt contains verified                       │
+│• storage: Permission denied (os error 13)                ││                                                          │
+│  Supervisor diagnosis unavailable (environment):…        ││                                                          │
+│• Workflow · Remediate · repair round 0/10                ││                                                          │
+│  Why: storage: Permission denied (os error 13)           ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• storage: Permission denied (os error 13)                ││                                                          │
+│• Workflow · Remediate · repair round 0/10                ││                                                          │
+│  Why: storage: Permission denied (os error 13)           ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -110,31 +110,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Next #2 · Task #1 stopped (environment): storage: Permission denied (os error 13) The provi…
  #1 Recover check guardian launch
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Repair · Next: Owner · Attempt 3                                                                                      │
+│✓ Setup <t> → – Baseline → ○ Implement → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push          │
+│storage: Permission denied (os error 13)                                                                              │
+│↶ Prior attempt → Repair · storage: Permission denied (os error 13)                                                   │
+│Budget 0 of 1 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: storage: Permission denied (os error 13)                                                                      ┃
 ┃Not resolved automatically: The provider or environment failed 3 attempts in a row; another retry would fail the same ┃
 ┃way.                                                                                                                  ┃
 ┃Next: Fix the cause above, then r Retry                                                                               ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 3                                   ││Proof: result.txt contains verified                                     │
-│Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 3 · o: raw log ───────────────────────────────────────╮
-│Tokens none reported yet                    ││Outcome: storage: Permission denied (os error 13)                       │
-│? new tokens                                ││                                                                        │
-│Budget 0 of 1 used                          ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│Can run · u Readiness                       ││denied (os error 13)                                                    │
-│Remediation ✗ failed                        ││                                                                        │
-│Remediation ✗ failed                        ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-╰────────────────────────────────────────────╯│denied (os error 13)                                                    │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Instance observer assessment unavailable: ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│  storage: Permission denied (os error 13)  ││denied (os error 13)                                                    │
-│• storage: Permission denied (os error 13)  ││                                                                        │
-│  Supervisor diagnosis unavailable…         ││Remediation · failed · codex/remediation verdict: storage: Permission   │
-│• Workflow · Remediate · repair round 0/10  ││denied (os error 13)                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Instance observer assessment unavailable: storage:      ││Goal: Create result.txt containing verified               │
+│  Permission denied (os error 13)                         ││Proof: result.txt contains verified                       │
+│• storage: Permission denied (os error 13)                ││                                                          │
+│  Supervisor diagnosis unavailable (environment):…        ││                                                          │
+│• Workflow · Remediate · repair round 0/10                ││                                                          │
+│  Why: storage: Permission denied (os error 13)           ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• storage: Permission denied (os error 13)                ││                                                          │
+│• Workflow · Remediate · repair round 0/10                ││                                                          │
+│  Why: storage: Permission denied (os error 13)           ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

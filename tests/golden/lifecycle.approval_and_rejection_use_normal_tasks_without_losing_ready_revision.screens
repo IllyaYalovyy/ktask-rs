@@ -5,19 +5,19 @@
  Queue · Next #2: Approve the queue interaction
  #1 Review planned work
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Needs approval · AI         ││Goal: Include every task on the final…│
-│No attempts yet             ││Proof: All 240 tasks are reachable.   │
-│Budget 0 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following ─────────────────────╮
-│Cost <cost> (mock)          ││Needs approval. Review the task, then │
-╰────────────────────────────╯│Approve or Reject.                    │
-╭ Activity ────────[l Events]╮│                                      │
-│• Configuration applied ·   ││                                      │
-│  session only              ││                                      │
-│• Mock workspace reset      ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → – Commit → – Push                                    │
+│Pending revision 1 · needs approval · v Approve / n Reject          │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Configuration applied ·        ││Goal: Include every task on the …│
+│  session only                   ││Proof: All 240 tasks are reachab…│
+│• Mock workspace reset           ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [v Approve] [F8 More actions]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -39,8 +39,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [v Approve] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

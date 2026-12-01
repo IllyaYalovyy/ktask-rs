@@ -5,33 +5,33 @@
  Session: Run one · w╭ Execution readiness ───────────────────────────────────────────────────────╮
  #1 Answer then resum│Needs input · answer to continue                                            │
  The worker needs you│                                                                            │
-╭ Status ────────────│OK · Execution state                                                        │─────[Enter Details]╮
-│Needs input · AI    │OK · Project checks                                                         │                    │
-│Attempt 1           │OK · Approval                                                               │                    │
-│Waiting for your ans│OK · Task                                                                   │────────────────────╯
-│Model codex/remediat│OK · execution model                                                        │──────────[w Answer]╮
-│Active <t> · waited 0│OK · review model                                                           │                    │
-│Tokens 60 new · 40 c│OK · validation model                                                       │────────────────────╯
-│70 new tokens + 1 ca│OK · remediation model                                                      │────────────────────╮
-│Budget 0 of 3 used  │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│Execution   ✓ succee│OK · Codex CLI                                                              │                    │
-│Repair      ✓ succee│OK · Read-only sandbox                                                      │                    │
-│Remediation ! waitin│OK · Commit identity: Project Author <project@example.com>                  │                    │
+╭ Workflow ──────────│OK · Execution state                                                        │─[g Path]─[o Report]╮
+│Implement · Next: Ow│OK · Project checks                                                         │                    │
+│✓ Setup <t> → – Base│OK · Approval                                                               │ommit → – Push      │
+│The worker needs you│OK · Task                                                                   │                    │
+│Budget 0 of 3 used  │OK · execution model                                                        │                    │
+╰────────────────────│OK · review model                                                           │────────────────────╯
+╭ Activity · #1 ─────│OK · validation model                                                       │──────────[w Answer]╮
+│• Supervisor yielded│OK · remediation model                                                      │                    │
+│• Which content?    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│• Workflow · Impleme│OK · Codex CLI                                                              │                    │
+│• Current task attem│OK · Read-only sandbox                                                      │                    │
+│• #1 created: Answer│OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
-│                    │OK · Worker ownership                                                       │wner action is      │
-╰────────────────────│OK · Workspace baseline                                                     │                    │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• Supervisor yielded│Queue: waiting · Waiting for answer: Which content?                         │                    │
-│• Which content?    │                                                                            │                    │
-│• Workflow · Impleme│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│• Current task attem│no attempt.                                                                 │                    │
-│• #1 created: Answer│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │OK · Worker ownership                                                       │                    │
+│                    │OK · Workspace baseline                                                     │                    │
+│                    │                                                                            │                    │
+│                    │Queue: waiting · Waiting for answer: Which content?                         │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │no attempt.                                                                 │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [r Answer] [u Refresh] [Close]                        │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

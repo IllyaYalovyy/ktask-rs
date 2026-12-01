@@ -5,32 +5,32 @@
  Session: Run one · s│Can run · 0 blocker(s)                                                      │t: EOF while parsing…
  #1 Failed with stale│                                                                            │
  Failed · r Retry kee│OK · Execution state                                                        │
-┏ ■ EXECUTION STOPPED│OK · Project checks                                                         │━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: command conf│OK · Approval                                                               │                    ┃
-┃Not resolved automat│OK · Task                                                                   │would fail the same ┃
-┃way.                │OK · execution model                                                        │                    ┃
-┃Next: Fix the cause │OK · review model                                                           │                    ┃
-┗━━━━━━━━━━━━━━━━━━━━│OK · validation model                                                       │━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────│OK · remediation model                                                      │─────[Enter Details]╮
-│Failed · AI         │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│Attempt 3           │OK · Codex CLI                                                              │                    │
-│Model codex/remediat│OK · Read-only sandbox                                                      │────────────────────╯
-│Active <t>          │OK · Commit identity: Project Author <project@example.com>                  │────────────────────╮
-│Tokens 0 new · 0 cac│OK · Supervisor ownership                                                   │ EOF while parsing  │
-│0 new tokens + 4 cal│OK · Worker ownership                                                       │                    │
-│Budget 0 of 3 used  │OK · Workspace baseline                                                     │                    │
-│Can run · u Readines│                                                                            │ Repair: The check  │
-│Remediation ✓ succee│Queue: stopped · command conflict: Task #1 stopped (protocol): command      │                    │
-│Repair      ✗ failed│conflict: Invalid agent assessment: EOF while parsing a value at line 1     │                    │
-╰────────────────────│column 0 The provider or environment failed 3 attempts in a row; another    │                    │
-╭ Activity · #1 ─────│retry would fail the same way.                                              │                    │
-│• command conflict: │                                                                            │onflict: Invalid    │
-│  assessment: EOF wh│After fixing setup, Refresh here or press r on Current. Inspection creates  │1 column 0          │
-│• Workflow · Fix · r│no attempt.                                                                 │                    │
-│  Why: command confl│Wheel / PgUp / PgDn: scroll · Esc: close                                    │onflict: Invalid    │
-│• Workflow · Remedia│                                                                            │1 column 0          │
+╭ Workflow ──────────│OK · Project checks                                                         │─[g Path]─[o Report]╮
+│Repair · Next: Owner│OK · Approval                                                               │                    │
+│✓ Setup <t> → – Base│OK · Task                                                                   │mit → – Push        │
+│command conflict: In│OK · execution model                                                        │                    │
+│↶ Repair → Repair · │OK · review model                                                           │1 column 0          │
+│Budget 0 of 3 used  │OK · validation model                                                       │                    │
+╰────────────────────│OK · remediation model                                                      │────────────────────╯
+┏ ■ EXECUTION STOPPED│OK · Writable workers (execution and repair) · Agent network Off · Codex    │━━━━━━━━━━━━━━━━━━━━┓
+┃Reason: command conf│OK · Codex CLI                                                              │                    ┃
+┃Not resolved automat│OK · Read-only sandbox                                                      │would fail the same ┃
+┃way.                │OK · Commit identity: Project Author <project@example.com>                  │                    ┃
+┃Next: Fix the cause │OK · Supervisor ownership                                                   │                    ┃
+┗━━━━━━━━━━━━━━━━━━━━│OK · Worker ownership                                                       │━━━━━━━━━━━━━━━━━━━━┛
+╭ Activity · #1 ─────│OK · Workspace baseline                                                     │─────[Enter Details]╮
+│• command conflict: │                                                                            │ified               │
+│  parsing a value at│Queue: stopped · command conflict: Task #1 stopped (protocol): command      │                    │
+│• Workflow · Fix · r│conflict: Invalid agent assessment: EOF while parsing a value at line 1     │                    │
+│  Why: command confl│column 0 The provider or environment failed 3 attempts in a row; another    │                    │
+│• Workflow · Remedia│retry would fail the same way.                                              │                    │
+│  Why: command confl│                                                                            │                    │
+│• Current task attem│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│• command conflict: │no attempt.                                                                 │                    │
+│  parsing a value at│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│• Workflow · Fix · r│                                                                            │                    │
 │  Why: command confl│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │                    │
-│• Current task attem│                                                                            │onflict: Invalid    │
+│• Workflow · Remedia│                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [r Retry] [F8 More╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them

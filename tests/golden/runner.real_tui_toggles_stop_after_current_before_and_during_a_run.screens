@@ -5,19 +5,19 @@
  Queue · Next #2: Starts on the next Run
  #1 Task with a mutable completion stop
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Stop after completion                 │
-│No attempts yet             ││Goal: Create result.txt containing ve…│
-│Can run · u Readiness       ││Proof: result.txt contains verified   │
-│Model codex/execution / none│╰──────────────────────────────────────╯
-│Budget 0 of 3 used          │╭ Log · following ─────────────────────╮
-╰────────────────────────────╯│Ready. r starts an attempt in the     │
-╭ Activity · #1 ───[l Events]╮│background supervisor; this pane      │
-│• Stop after completion set ││follows its log.                      │
-│• #1 created: Task with a   ││Defaults and checks live in Config; c │
-│  mutable completion stop   ││pins models for this task.            │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Ready · r Run; checks and repair run automatically                  │
+│Can run · u Readiness                                               │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Stop after completion set      ││Stop after completion            │
+│• #1 created: Task with a        ││Goal: Create result.txt containi…│
+│  mutable completion stop        ││Proof: result.txt contains verif…│
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,19 +28,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
  #1 Task with a mutable completion stop
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-│Step: Execution             │╰──────────────────────────────────────╯
-│Tokens none reported yet    │╭ Log · following · attempt 1 · o: repo╮
-│Model codex/execution / none││Execution started; results require    │
-╰────────────────────────────╯│checks, review and validation         │
-╭ Activity · #1 ───[l Events]╮│execution: codex/execution · new      │
-│• Stop after completion     ││session                               │
-│  cleared                   ││                                      │
-│• Workflow · Implement ·    ││                                      │
-│  repair round 0/10         ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Stop after completion cleared  ││Goal: Create result.txt containi…│
+│• Workflow · Implement · repair  ││Proof: result.txt contains verif…│
+│  round 0/10                     ││                                 │
+│• Supervisor started             ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Stop after completion cleared
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
  #1 Task with a mutable completion stop
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Stop after completion                 │
-│Attempt 1                   ││Goal: Create result.txt containing ve…│
-│Step: Execution             ││Proof: result.txt contains verified   │
-│Tokens none reported yet    │╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following · attempt 1 · o: repo╮
-╰────────────────────────────╯│Execution started; results require    │
-╭ Activity · #1 ───[l Events]╮│checks, review and validation         │
-│• Stop after completion set ││execution: codex/execution · new      │
-│• Stop after completion     ││session                               │
-│  cleared                   ││                                      │
-│• Workflow · Implement ·    ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Stop after completion set      ││Stop after completion            │
+│• Stop after completion cleared  ││Goal: Create result.txt containi…│
+│• Workflow · Implement · repair  ││Proof: result.txt contains verif…│
+│  round 0/10                     ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,19 +74,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume c…
  #1 Task with a mutable completion stop
  Paused · r Resume continues this attempt · s Stop returns it to Pendi
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Paused · AI                 ││Stop after completion                 │
-│Attempt 1                   ││Goal: Create result.txt containing ve…│
-│Tokens none reported yet    ││Proof: result.txt contains verified   │
-│Model codex/execution / none│╰──────────────────────────────────────╯
-│Active <t> · waited <t>     │╭ Log · following · attempt 1 · o: repo╮
-╰────────────────────────────╯│Execution started; results require    │
-╭ Activity · #1 ───[l Events]╮│checks, review and validation         │
-│• Supervisor yielded this   ││execution: codex/execution · new      │
-│  attempt for resume        ││session                               │
-│• Paused; useful work and   ││                                      │
-│  session retained          ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                 │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Paused · r Resume continues this attempt · s Stop returns it to Pen…│
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Supervisor yielded this        ││Stop after completion            │
+│  attempt for resume             ││Goal: Create result.txt containi…│
+│• Paused; useful work and        ││Proof: result.txt contains verif…│
+│  session retained               ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -97,27 +97,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Starts on the next Run
  #1 Task with a mutable completion stop
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Stop after completion                                                   │
-│No attempts yet                             ││Goal: Create result.txt containing verified                             │
-│Can run · u Readiness                       ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
-│                                            ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Stop after completion set                 ││                                                                        │
-│• #1 created: Task with a mutable           ││                                                                        │
-│  completion stop                           ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Stop after completion set                               ││Stop after completion                                     │
+│• #1 created: Task with a mutable completion stop         ││Goal: Create result.txt containing verified               │
+│                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -128,27 +128,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
  #1 Task with a mutable completion stop
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Step: Execution                             │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Active <t>                                  ││Execution started; results require checks, review and validation        │
-│Tokens none reported yet                    ││execution: codex/execution · new session                                │
-│? new tokens                                ││                                                                        │
-│Budget 0 of 3 used                          ││                                                                        │
-│Execution   … running                       ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Stop after completion cleared             ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• Stop after completion set                 ││                                                                        │
-│• #1 created: Task with a mutable           ││                                                                        │
-│  completion stop                           ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                                                                  │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                           │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Stop after completion cleared                           ││Goal: Create result.txt containing verified               │
+│• Workflow · Implement · repair round 0/10                ││Proof: result.txt contains verified                       │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• Stop after completion set                               ││                                                          │
+│• #1 created: Task with a mutable completion stop         ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Stop after completion cleared
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -159,27 +159,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
  #1 Task with a mutable completion stop
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Stop after completion                                                   │
-│Attempt 1                                   ││Goal: Create result.txt containing verified                             │
-│Step: Execution                             ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Tokens none reported yet                    ││Execution started; results require checks, review and validation        │
-│? new tokens                                ││execution: codex/execution · new session                                │
-│Budget 0 of 3 used                          ││                                                                        │
-│Execution   … running                       ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Stop after completion set                 ││                                                                        │
-│• Stop after completion cleared             ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• Stop after completion set                 ││                                                                        │
-│• #1 created: Task with a mutable           ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                                                                  │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                           │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Stop after completion set                               ││Stop after completion                                     │
+│• Stop after completion cleared                           ││Goal: Create result.txt containing verified               │
+│• Workflow · Implement · repair round 0/10                ││Proof: result.txt contains verified                       │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• Stop after completion set                               ││                                                          │
+│• #1 created: Task with a mutable completion stop         ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -190,27 +190,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
  #1 Task with a mutable completion stop
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Stop after completion                                                   │
-│Attempt 1                                   ││Goal: Create result.txt containing verified                             │
-│Model codex/execution / none                ││Proof: result.txt contains verified                                     │
-│Active <t> · waited <t>                     │╰────────────────────────────────────────────────────────────────────────╯
-│Tokens none reported yet                    │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│? new tokens                                ││Execution started; results require checks, review and validation        │
-│Budget 0 of 3 used                          ││execution: codex/execution · new session                                │
-│Can run · u Readiness                       ││                                                                        │
-│Execution   ! interrupted                   ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Paused; useful work and session retained  ││                                                                        │
-│• Pause requested; stopping worker          ││                                                                        │
-│• Stop after completion set                 ││                                                                        │
-│• Stop after completion cleared             ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                                   │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume              ││Stop after completion                                     │
+│• Paused; useful work and session retained                ││Goal: Create result.txt containing verified               │
+│• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
+│• Stop after completion set                               ││                                                          │
+│• Stop after completion cleared                           ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• Stop after completion set                               ││                                                          │
+│• #1 created: Task with a mutable completion stop         ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

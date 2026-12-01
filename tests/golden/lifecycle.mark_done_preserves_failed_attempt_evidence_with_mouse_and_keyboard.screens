@@ -16,8 +16,8 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                            ││check.                                │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+│• Stopped for a decision         ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

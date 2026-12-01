@@ -28,19 +28,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Include every task on the final…│
-│Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
-│Cost <cost> (mock)          ││Executor: economy / medium · revision │
-╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity ────────[l Events]╮│                                      │
-│• Current running ·         ││                                      │
-│  simulation only           ││                                      │
-│• Workspace #1: retained    ││                                      │
-│  for same-task…            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Implement · Next: Worker · Attempt 2                                │
+│○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
+│→ ○ Validate → – Commit → – Push                                    │
+│Running (simulated) · p Pause · s Stop                              │
+│Simulation · step 0/6                                               │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+│Executor: economy / medium · revision 1 · session 1 (mock)          │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Include every task on the final…│
-│Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
-│Cost <cost> (mock)          ││Executor: economy / medium · revision │
-╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity ────────[l Events]╮│                                      │
-│• Current running ·         ││                                      │
-│  simulation only           ││                                      │
-│• Workspace #1: retained    ││                                      │
-│  for same-task…            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Implement · Next: Worker · Attempt 2                                │
+│○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
+│→ ○ Validate → – Commit → – Push                                    │
+│Running (simulated) · p Pause · s Stop                              │
+│Simulation · step 0/6                                               │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+│Executor: economy / medium · revision 1 · session 1 (mock)          │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,26 +74,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: App│Tab / Shift-Tab: next / previous screen                                     │
  #1 Recover a failed │Click tabs, rows, buttons, and fields; wheel scrolls.                       │
  Running (simulated) │F8 opens More actions; arrows choose, Enter applies, Esc closes.            │
-╭ Status ────────────│Drag body text to select; click Copy or press F6 for OSC 52.                │─────[Enter Details]╮
-│Running · AI        │Ctrl-Shift-C copies selection when terminal reports modifiers.              │                    │
-│Attempt 2 · step <n>/6│F2 selects a text pane; F2 again moves to the next pane.                    │                    │
-│Budget 1 of 3 used  │Shift-arrows extend selection; Enter copies; Esc clears.                    │────────────────────╯
-│Model economy / medi│F7 releases mouse capture for native terminal selection.                    │────────────────────╮
-│Cost <cost> (mock)  │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │(mock)              │
-│                    │Current: D mark done, x cancel pending, R supersede pending                 │                    │
-│                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│                    │Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
+╭ Workflow ──────────│Drag body text to select; click Copy or press F6 for OSC 52.                │th]─[o Close output]╮
+│Implement · Next: Wo│Ctrl-Shift-C copies selection when terminal reports modifiers.              │                    │
+│○ Setup → – Baseline│F2 selects a text pane; F2 again moves to the next pane.                    │                    │
+│Running (simulated) │Shift-arrows extend selection; Enter copies; Esc clears.                    │                    │
+│Simulation · step 0/│F7 releases mouse capture for native terminal selection.                    │                    │
+│Budget 1 of 3 used  │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
+╰────────────────────│Current: D mark done, x cancel pending, R supersede pending                 │────────────────────╯
+╭ Log · following · a│Current: c models/limits, e edit, b break down; v approve, n reject         │─────[Enter Details]╮
+│Executor: economy / │Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
-╰────────────────────│Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
-╭ Activity ──────────│Queue/History: / search, f filter, Esc clear                                │                    │
-│• Current running · │History: C copy to queue, V reviews, F failures                             │                    │
-│• Workspace #1: reta│j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
-│  retry/resume (mock│Home/End: first/last; End follows current output                            │                    │
-│• Configuration appl│Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
-│• Check failed · #1 │Details: s summary, v reviews, f failures, g results, o output, t           │                    │
-│• Execution stopped │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
-│• Stopped for a deci│                                                                            │                    │
+│                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
+│                    │Queue/History: / search, f filter, Esc clear                                │                    │
+│                    │History: C copy to queue, V reviews, F failures                             │                    │
+│                    │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
+│                    │Home/End: first/last; End follows current output                            │                    │
+│                    │Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
+│                    │Details: s summary, v reviews, f failures, g results, o output, t           │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [p Pause] [F8 More│                                                                            │
 Current running · sim╰────────────────────────────────────────────────────────────────────────────╯
@@ -105,27 +105,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Include every task on the final queue page.                       │
-│Attempt 2 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
-│Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
-│Model economy / medium                      │╭ Log · following · attempt 2 ───────────────────────────────────────────╮
-│Cost <cost> (mock)                          ││Executor: economy / medium · revision 1 · session 1 (mock)              │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity ────────────────────────[l Events]╮│                                                                        │
-│• Current running · simulation only         ││                                                                        │
-│• Workspace #1: retained for same-task      ││                                                                        │
-│  retry/resume (mock)                       ││                                                                        │
-│• Configuration applied · session only      ││                                                                        │
-│• Check failed · #1                         ││                                                                        │
-│• Execution stopped                         ││                                                                        │
-│• Stopped for a decision                    ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Implement · Next: Worker · Attempt 2                                                                                  │
+│○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
+│Running (simulated) · p Pause · s Stop                                                                                │
+│Simulation · step 0/6                                                                                                 │
+│Budget 1 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Executor: economy / medium · revision 1 · session 1 (mock)                                                            │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -136,27 +136,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Include every task on the final queue page.                       │
-│Attempt 2 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
-│Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
-│Model economy / medium                      │╭ Log · following · attempt 2 ───────────────────────────────────────────╮
-│Cost <cost> (mock)                          ││Executor: economy / medium · revision 1 · session 1 (mock)              │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity ────────────────────────[l Events]╮│                                                                        │
-│• Current running · simulation only         ││                                                                        │
-│• Workspace #1: retained for same-task      ││                                                                        │
-│  retry/resume (mock)                       ││                                                                        │
-│• Configuration applied · session only      ││                                                                        │
-│• Check failed · #1                         ││                                                                        │
-│• Execution stopped                         ││                                                                        │
-│• Stopped for a decision                    ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
+│Implement · Next: Worker · Attempt 2                                                                                  │
+│○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
+│Running (simulated) · p Pause · s Stop                                                                                │
+│Simulation · step 0/6                                                                                                 │
+│Budget 1 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Executor: economy / medium · revision 1 · session 1 (mock)                                                            │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

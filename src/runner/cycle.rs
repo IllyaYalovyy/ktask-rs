@@ -403,11 +403,16 @@ fn refresh_verified_proof(
         "Worktree changed since verification · expected tree {}; observed tree {observed}; differing paths: {paths} · rerunning checks, review and validation; repair count retained",
         progress.verified_tree
     );
+    let previous = progress.phase;
     progress.phase = Phase::Check;
     progress.evidence = format!("{}\n{change}", progress.context);
     progress.verified_tree.clear();
     service.note(run, &change)?;
-    service.save_progress(run, progress)
+    service.save_decision(
+        run,
+        progress,
+        &crate::application::workflow::Recheck(previous, &change),
+    )
 }
 
 /// What the reviewers examine: the attempt's change from its baseline to the verified tree.

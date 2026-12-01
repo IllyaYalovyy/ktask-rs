@@ -5,19 +5,19 @@
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Failed · AI                 ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Tokens · Enter: details     │╰──────────────────────────────────────╯
-│Model codex/fixture-judge-2…│╭ Report · attempt 1 · o: raw log ─────╮
-│Active <t>                  ││Outcome: Failed check with review     │
-╰────────────────────────────╯│finding                               │
-╭ Activity · #1 ───[l Events]╮│                                      │
-│• Failed check with review  ││Review · failed · codex/fixture-model │
-│  finding                   ││verdict: review structured finding    │
-│• Current task attempt      ││                                      │
-│  recorded                  ││Validation · failed ·                 │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                  │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
+│→ ✗ Validate <t> → ○ Commit → ○ Push                                │
+│Failed check with review finding                                    │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Failed check with review       ││Goal: Persist a real task        │
+│  finding                        ││Proof: Survives restart          │
+│• Current task attempt recorded  ││                                 │
+│• #1 created: Failed current     ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -155,7 +155,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -178,7 +178,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -201,7 +201,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -224,7 +224,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -327,42 +327,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Persist a real task                           │
-│Attempt 1                                   ││Proof: Survives restart                             │
-│Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│in 246G, cache 372G, out 153G               ││Outcome: Failed check with review finding           │
-│Cost $0.000200                              ││                                                    │
-│Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
-│Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review      ✗ failed                        ││                                                    │
-│Validation  ✗ failed                        ││Validation · failed · codex/fixture-model verdict:  │
-│                                            ││validation structured finding                       │
-│                                            ││                                                    │
-│                                            ││Supervisor outcome: Failed check with review finding│
-╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
-│• Failed check with review finding          ││                                                    │
-│• Current task attempt recorded             ││                                                    │
-│• #1 created: Failed current                ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
+│→ ○ Push                                                                                          │
+│Failed check with review finding                                                                  │
+│Budget 1 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Failed check with review finding              ││Goal: Persist a real task                       │
+│• Current task attempt recorded                 ││Proof: Survives restart                         │
+│• #1 created: Failed current                    ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -373,25 +373,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
-│Failed · A│                                                                            │          │
-│Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
-│Model code│Revision 1 · Failed current                                                 │──────────╯
-│Active <t>│Approval: ready · human: owner · Category: code (built-in, checks apply)    │──────────╮
-│in 246G, c│Goal: Persist a real task                                                   │          │
-│Cost $0.00│Acceptance: 1: Survives restart                                             │          │
-│Budget 1 o│execution: codex/fixture-model / high                                       │ict:      │
-│Run blocke│review: codex/fixture-judge-1 / high                                        │          │
-│Review    │validation: codex/fixture-judge-2 / high                                    │          │
-│Validation│remediation: codex/fixture-judge-3 / high                                   │verdict:  │
+╭ Workflow │#1 [stderr] Check failed: transcript evidence                               │[o Report]╮
+│Validate ·│                                                                            │          │
+│✓ Setup  0│Attempt inputs: revision 1 · session not recorded                           │mmit      │
+│→ ○ Push  │Revision 1 · Failed current                                                 │          │
+│Failed che│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│Budget 1 o│Goal: Persist a real task                                                   │          │
+╰──────────│Acceptance: 1: Survives restart                                             │──────────╯
+╭ Activity │execution: codex/fixture-model / high                                       │r Details]╮
+│• Failed c│review: codex/fixture-judge-1 / high                                        │          │
+│• Current │validation: codex/fixture-judge-2 / high                                    │          │
+│• #1 creat│remediation: codex/fixture-judge-3 / high                                   │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Active <t> · waiting <t>                                                    │          │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │ew finding│
-╰──────────│cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
-╭ Activity │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│• Failed c│cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
-│• Current │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│• #1 creat│validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
+│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
+│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
 │          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │          │
 │          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
 │          │                                                                            │          │
@@ -419,25 +419,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
-│Failed · A│                                                                            │          │
-│Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
-│Model code│Revision 1 · Failed current                                                 │──────────╯
-│Active <t>│Approval: ready · human: owner · Category: code (built-in, checks apply)    │──────────╮
-│in 246G, c│Goal: Persist a real task                                                   │          │
-│Cost $0.00│Acceptance: 1: Survives restart                                             │          │
-│Budget 1 o│execution: codex/fixture-model / high                                       │ict:      │
-│Run blocke│review: codex/fixture-judge-1 / high                                        │          │
-│Review    │validation: codex/fixture-judge-2 / high                                    │          │
-│Validation│remediation: codex/fixture-judge-3 / high                                   │verdict:  │
+╭ Workflow │#1 [stderr] Check failed: transcript evidence                               │[o Report]╮
+│Validate ·│                                                                            │          │
+│✓ Setup  0│Attempt inputs: revision 1 · session not recorded                           │mmit      │
+│→ ○ Push  │Revision 1 · Failed current                                                 │          │
+│Failed che│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│Budget 1 o│Goal: Persist a real task                                                   │          │
+╰──────────│Acceptance: 1: Survives restart                                             │──────────╯
+╭ Activity │execution: codex/fixture-model / high                                       │r Details]╮
+│• Failed c│review: codex/fixture-judge-1 / high                                        │          │
+│• Current │validation: codex/fixture-judge-2 / high                                    │          │
+│• #1 creat│remediation: codex/fixture-judge-3 / high                                   │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Active <t> · waiting <t>                                                    │          │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │ew finding│
-╰──────────│cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
-╭ Activity │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│• Failed c│cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
-│• Current │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│• #1 creat│validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
+│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
+│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
 │          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │          │
 │          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
 │          │                                                                            │          │
@@ -465,25 +465,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
-│Failed · A│                                                                            │          │
-│Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
-│Model code│Revision 1 · Failed current                                                 │──────────╯
-│Active <t>│Approval: ready · human: owner · Category: code (built-in, checks apply)    │──────────╮
-│in 246G, c│Goal: Persist a real task                                                   │          │
-│Cost $0.00│Acceptance: 1: Survives restart                                             │          │
-│Budget 1 o│execution: codex/fixture-model / high                                       │ict:      │
-│Run blocke│review: codex/fixture-judge-1 / high                                        │          │
-│Review    │validation: codex/fixture-judge-2 / high                                    │          │
-│Validation│remediation: codex/fixture-judge-3 / high                                   │verdict:  │
+╭ Workflow │#1 [stderr] Check failed: transcript evidence                               │[o Report]╮
+│Validate ·│                                                                            │          │
+│✓ Setup  0│Attempt inputs: revision 1 · session not recorded                           │mmit      │
+│→ ○ Push  │Revision 1 · Failed current                                                 │          │
+│Failed che│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│Budget 1 o│Goal: Persist a real task                                                   │          │
+╰──────────│Acceptance: 1: Survives restart                                             │──────────╯
+╭ Activity │execution: codex/fixture-model / high                                       │r Details]╮
+│• Failed c│review: codex/fixture-judge-1 / high                                        │          │
+│• Current │validation: codex/fixture-judge-2 / high                                    │          │
+│• #1 creat│remediation: codex/fixture-judge-3 / high                                   │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Active <t> · waiting <t>                                                    │          │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │ew finding│
-╰──────────│cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
-╭ Activity │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│• Failed c│cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
-│• Current │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│• #1 creat│validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
+│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
+│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
 │          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │          │
 │          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
 │          │                                                                            │          │
@@ -511,25 +511,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
-│Failed · A│                                                                            │          │
-│Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
-│Model code│Revision 1 · Failed current                                                 │──────────╯
-│Active <t>│Approval: ready · human: owner · Category: code (built-in, checks apply)    │──────────╮
-│in 246G, c│Goal: Persist a real task                                                   │          │
-│Cost $0.00│Acceptance: 1: Survives restart                                             │          │
-│Budget 1 o│execution: codex/fixture-model / high                                       │ict:      │
-│Run blocke│review: codex/fixture-judge-1 / high                                        │          │
-│Review    │validation: codex/fixture-judge-2 / high                                    │          │
-│Validation│remediation: codex/fixture-judge-3 / high                                   │verdict:  │
+╭ Workflow │#1 [stderr] Check failed: transcript evidence                               │[o Report]╮
+│Validate ·│                                                                            │          │
+│✓ Setup  0│Attempt inputs: revision 1 · session not recorded                           │mmit      │
+│→ ○ Push  │Revision 1 · Failed current                                                 │          │
+│Failed che│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│Budget 1 o│Goal: Persist a real task                                                   │          │
+╰──────────│Acceptance: 1: Survives restart                                             │──────────╯
+╭ Activity │execution: codex/fixture-model / high                                       │r Details]╮
+│• Failed c│review: codex/fixture-judge-1 / high                                        │          │
+│• Current │validation: codex/fixture-judge-2 / high                                    │          │
+│• #1 creat│remediation: codex/fixture-judge-3 / high                                   │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Active <t> · waiting <t>                                                    │          │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │ew finding│
-╰──────────│cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
-╭ Activity │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│• Failed c│cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
-│• Current │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│• #1 creat│validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
+│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
+│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
 │          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │          │
 │          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
 │          │                                                                            │          │
@@ -557,25 +557,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
-│Failed · A│                                                                            │          │
-│Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
-│Model code│Revision 1 · Failed current                                                 │──────────╯
-│Active <t>│Approval: ready · human: owner · Category: code (built-in, checks apply)    │──────────╮
-│in 246G, c│Goal: Persist a real task                                                   │          │
-│Cost $0.00│Acceptance: 1: Survives restart                                             │          │
-│Budget 1 o│execution: codex/fixture-model / high                                       │ict:      │
-│Run blocke│review: codex/fixture-judge-1 / high                                        │          │
-│Review    │validation: codex/fixture-judge-2 / high                                    │          │
-│Validation│remediation: codex/fixture-judge-3 / high                                   │verdict:  │
+╭ Workflow │#1 [stderr] Check failed: transcript evidence                               │[o Report]╮
+│Validate ·│                                                                            │          │
+│✓ Setup  0│Attempt inputs: revision 1 · session not recorded                           │mmit      │
+│→ ○ Push  │Revision 1 · Failed current                                                 │          │
+│Failed che│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│Budget 1 o│Goal: Persist a real task                                                   │          │
+╰──────────│Acceptance: 1: Survives restart                                             │──────────╯
+╭ Activity │execution: codex/fixture-model / high                                       │r Details]╮
+│• Failed c│review: codex/fixture-judge-1 / high                                        │          │
+│• Current │validation: codex/fixture-judge-2 / high                                    │          │
+│• #1 creat│remediation: codex/fixture-judge-3 / high                                   │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Active <t> · waiting <t>                                                    │          │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │ew finding│
-╰──────────│cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
-╭ Activity │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│• Failed c│cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
-│• Current │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│• #1 creat│validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
+│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │          │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
+│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
 │          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │          │
 │          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
 │          │                                                                            │          │
@@ -603,42 +603,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Persist a real task                           │
-│Attempt 1                                   ││Proof: Survives restart                             │
-│Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│in 246G, cache 372G, out 153G               ││Outcome: Failed check with review finding           │
-│Cost $0.000200                              ││                                                    │
-│Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
-│Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
-│Validation│Queue: 1                                                                    │verdict:  │
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
+│→ ○ Push                                                                                          │
+│Failed check with review finding                                                                  │
+│Budget 1 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Failed check with review finding              ││Goal: Persist a real task                       │
+│• Current ╭ Project statistics ────────────────────────────────────────────────────────╮          │
+│• #1 creat│Queue: 1                                                                    │          │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
-│          │Active time: <t>                                                            │ew finding│
-╰──────────│Waiting time: <t>                                                           │          │
-╭ Activity │Project usage: 2 calls · uncached 246,913,578,024 · cache read              │          │
-│• Failed c│197,530,864,218 · cache write 175,308,642,196 · output 153,086,421,974 ·    │          │
-│• Current │cost $0.000200                                                              │          │
-│• #1 creat│Human tasks are marked done without AI attempts.                            │          │
+│          │Active time: <t>                                                            │          │
+│          │Waiting time: <t>                                                           │          │
+│          │Project usage: 2 calls · uncached 246,913,578,024 · cache read              │          │
+│          │197,530,864,218 · cache write 175,308,642,196 · output 153,086,421,974 ·    │          │
+│          │cost $0.000200                                                              │          │
+│          │Human tasks are marked done without AI attempts.                            │          │
 │          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │          │                                                                            │          │
 │          │[Copy] [Close] [Up] [Down]                                                  │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -649,42 +649,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Persist a real task                           │
-│Attempt 1                                   ││Proof: Survives restart                             │
-│Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│in 246G, cache 372G, out 153G               ││Outcome: Failed check with review finding           │
-│Cost $0.000200                              ││                                                    │
-│Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
-│Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
-│Validation│Queue: 1                                                                    │verdict:  │
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
+│→ ○ Push                                                                                          │
+│Failed check with review finding                                                                  │
+│Budget 1 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Failed check with review finding              ││Goal: Persist a real task                       │
+│• Current ╭ Project statistics ────────────────────────────────────────────────────────╮          │
+│• #1 creat│Queue: 1                                                                    │          │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
-│          │Active time: <t>                                                            │ew finding│
-╰──────────│Waiting time: <t>                                                           │          │
-╭ Activity │Project usage: 2 calls · uncached 246,913,578,024 · cache read              │          │
-│• Failed c│197,530,864,218 · cache write 175,308,642,196 · output 153,086,421,974 ·    │          │
-│• Current │cost $0.000200                                                              │          │
-│• #1 creat│Human tasks are marked done without AI attempts.                            │          │
+│          │Active time: <t>                                                            │          │
+│          │Waiting time: <t>                                                           │          │
+│          │Project usage: 2 calls · uncached 246,913,578,024 · cache read              │          │
+│          │197,530,864,218 · cache write 175,308,642,196 · output 153,086,421,974 ·    │          │
+│          │cost $0.000200                                                              │          │
+│          │Human tasks are marked done without AI attempts.                            │          │
 │          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │          │                                                                            │          │
 │          │[Copy] [Close] [Up] [Down]                                                  │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -695,42 +695,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Persist a real task                           │
-│Attempt 1                                   ││Proof: Survives restart                             │
-│Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│in 246G, cache 372G, out 153G               ││Outcome: Failed check with review finding           │
-│Cost $0.000200                              ││                                                    │
-│Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
-│Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
-│Validation│Queue: 1                                                                    │verdict:  │
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
+│→ ○ Push                                                                                          │
+│Failed check with review finding                                                                  │
+│Budget 1 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Failed check with review finding              ││Goal: Persist a real task                       │
+│• Current ╭ Project statistics ────────────────────────────────────────────────────────╮          │
+│• #1 creat│Queue: 1                                                                    │          │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
-│          │Active time: <t>                                                            │ew finding│
-╰──────────│Waiting time: <t>                                                           │          │
-╭ Activity │Project usage: 2 calls · uncached 246,913,578,024 · cache read              │          │
-│• Failed c│197,530,864,218 · cache write 175,308,642,196 · output 153,086,421,974 ·    │          │
-│• Current │cost $0.000200                                                              │          │
-│• #1 creat│Human tasks are marked done without AI attempts.                            │          │
+│          │Active time: <t>                                                            │          │
+│          │Waiting time: <t>                                                           │          │
+│          │Project usage: 2 calls · uncached 246,913,578,024 · cache read              │          │
+│          │197,530,864,218 · cache write 175,308,642,196 · output 153,086,421,974 ·    │          │
+│          │cost $0.000200                                                              │          │
+│          │Human tasks are marked done without AI attempts.                            │          │
 │          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │          │                                                                            │          │
 │          │[Copy] [Close] [Up] [Down]                                                  │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -741,42 +741,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Persist a real task                           │
-│Attempt 1                                   ││Proof: Survives restart                             │
-│Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│in 246G, cache 372G, out 153G               ││Outcome: Failed check with review finding           │
-│Cost $0.000200                              ││                                                    │
-│Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict:      │
-│Run blocked (6) · u Readiness               ││review structured finding                           │
-│Review    ╭ Project statistics ────────────────────────────────────────────────────────╮          │
-│Validation│Queue: 1                                                                    │verdict:  │
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
+│→ ○ Push                                                                                          │
+│Failed check with review finding                                                                  │
+│Budget 1 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Failed check with review finding              ││Goal: Persist a real task                       │
+│• Current ╭ Project statistics ────────────────────────────────────────────────────────╮          │
+│• #1 creat│Queue: 1                                                                    │          │
 │          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
-│          │Active time: <t>                                                            │ew finding│
-╰──────────│Waiting time: <t>                                                           │          │
-╭ Activity │Project usage: 2 calls · uncached 246,913,578,024 · cache read              │          │
-│• Failed c│197,530,864,218 · cache write 175,308,642,196 · output 153,086,421,974 ·    │          │
-│• Current │cost $0.000200                                                              │          │
-│• #1 creat│Human tasks are marked done without AI attempts.                            │          │
+│          │Active time: <t>                                                            │          │
+│          │Waiting time: <t>                                                           │          │
+│          │Project usage: 2 calls · uncached 246,913,578,024 · cache read              │          │
+│          │197,530,864,218 · cache write 175,308,642,196 · output 153,086,421,974 ·    │          │
+│          │cost $0.000200                                                              │          │
+│          │Human tasks are marked done without AI attempts.                            │          │
 │          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │          │                                                                            │          │
 │          │[Copy] [Close] [Up] [Down]                                                  │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -786,7 +786,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Queue · no queued work
  History · 1 shown / 1 total · closed tasks
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
 │› #1   Done     Failed current <date> 1 <t> $0.00                   │
 │                                                                    │
@@ -1016,7 +1016,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Queue · no queued work
  History · 1 shown / 1 total · closed tasks
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
 │› #1   Done     Failed current <date> 1 <t> $0.00              ││Failed current                   │
 │                                                               ││#1 · Done · AI · finished <date> │

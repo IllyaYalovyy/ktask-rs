@@ -5,29 +5,29 @@
  Session: Queue · running · Instance observer is continuing the queue
  #1 Wait for shared capacity
  Supervisor preparing the next task · p Pause stops the queue
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified              │
-│No attempts yet                             ││Proof: result.txt contains verified                      │
-│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ────────────────────────────────────────╮
-│                                            ││Run is blocked. Press u Readiness for each cause and a   │
-│                                            ││direct action. Refresh after setup; Run retries from     │
-│                                            ││Current.                                                 │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
-│• #1 created: Wait for shared capacity      ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Supervisor preparing the next task · p Pause stops the queue                                           │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• #1 created: Wait for shared capacity             ││Goal: Create result.txt containing verified       │
+│                                                   ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Queue continuation pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -38,29 +38,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Instance observer could not continue: command conflict: Git commit identity …
  #1 Wait for shared capacity
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified              │
-│No attempts yet                             ││Proof: result.txt contains verified                      │
-│Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; │
-│                                            ││this pane follows its log.                               │
-│                                            ││Defaults and checks live in Config; c pins models for    │
-│                                            ││this task.                                               │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
-│• #1 created: Wait for shared capacity      ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Ready · r Run; checks and repair run automatically                                                     │
+│Can run · u Readiness                                                                                  │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• #1 created: Wait for shared capacity             ││Goal: Create result.txt containing verified       │
+│                                                   ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Queue continuation ended before a supervisor started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -104,39 +104,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Instance observer is continuing the queue
  #1 Wait for shared capacity
  Supervisor preparing the next task · p Pause stops the queue
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
-│                                            ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• #1 created: Wait for shared capacity      ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Supervisor preparing the next task · p Pause stops the queue                                                          │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
+│                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Queue continuation pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -147,39 +147,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Instance observer could not continue: command conflict: Git commit identity is not configur…
  #1 Wait for shared capacity
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• #1 created: Wait for shared capacity      ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
+│                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Queue continuation ended before a supervisor started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -233,29 +233,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared capacity
  Queue paused before the next task
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified              │
-│No attempts yet                             ││Proof: result.txt contains verified                      │
-│Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; │
-│                                            ││this pane follows its log.                               │
-│                                            ││Defaults and checks live in Config; c pins models for    │
-│                                            ││this task.                                               │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
-│• Pause requested; no later task will start ││                                                         │
-│• #1 created: Wait for shared capacity      ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Queue paused before the next task                                                                      │
+│Can run · u Readiness                                                                                  │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
+│• #1 created: Wait for shared capacity             ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -266,39 +266,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared capacity
  Queue paused before the next task
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Pause requested; no later task will start ││                                                                        │
-│• #1 created: Wait for shared capacity      ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Queue paused before the next task                                                                                     │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
+│• #1 created: Wait for shared capacity                    ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

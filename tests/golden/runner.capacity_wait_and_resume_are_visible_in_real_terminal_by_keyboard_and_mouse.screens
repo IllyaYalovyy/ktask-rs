@@ -5,39 +5,39 @@
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
-│                                            ││Waiting for storage capacity.                                           │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• #1 created: Wait for shared capacity      ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Capacity limit · u Readiness · r Run after reclaiming space                                                           │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
+│                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -48,39 +48,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
-│                                            ││Waiting for storage capacity.                                           │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Capacity limit · u Readiness · r Run after reclaiming space                                                           │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
 │                    ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
 │                    │Storage capacity reserve reached. 2961408 of 1048576 bytes and 17 of 100000 │                    │
 │                    │files/directories projected at the pause.                                   │                    │
 │                    │                                                                            │                    │
 │                    │Raise storage_max_bytes from 1048576 bytes to 11845634 bytes                │                    │
-╰────────────────────│                                                                            │                    │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• #1 created: Wait f│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -134,29 +134,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified              │
-│No attempts yet                             ││Proof: result.txt contains verified                      │
-│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ────────────────────────────────────────╮
-│                                            ││Waiting for storage capacity.                            │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
-│• #1 created: Wait for shared capacity      ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Capacity limit · u Readiness · r Run after reclaiming space                                            │
+│Can run · u Readiness                                                                                  │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• #1 created: Wait for shared capacity             ││Goal: Create result.txt containing verified       │
+│                                                   ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -167,29 +167,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified              │
-│No attempts yet                             ││Proof: result.txt contains verified                      │
-│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
-│Budget 0 of ╭ Raise and resume ──────────────────────────────────────────────────────────╮─────────────╮
-│            │Storage capacity reserve reached. 2961408 of 1048576 bytes and 17 of 100000 │             │
-│            │files/directories projected at the pause.                                   │             │
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Capacity limit · u Readiness · r Run after reclaiming space                                            │
+│Can run · u ╭ Raise and resume ──────────────────────────────────────────────────────────╮             │
+│Budget 0 of │Storage capacity reserve reached. 2961408 of 1048576 bytes and 17 of 100000 │             │
+╰────────────│files/directories projected at the pause.                                   │─────────────╯
+╭ Activity · │                                                                            │nter Details]╮
+│• #1 created│Raise storage_max_bytes from 1048576 bytes to 11845634 bytes                │rified       │
 │            │                                                                            │             │
-│            │Raise storage_max_bytes from 1048576 bytes to 11845634 bytes                │             │
 │            │                                                                            │             │
+│            │Enter / Ctrl-S: raise and resume · Esc: cancel                              │             │
 │            │                                                                            │             │
-╰────────────│Enter / Ctrl-S: raise and resume · Esc: cancel                              │             │
-╭ Activity · │                                                                            │             │
-│• #1 created│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │             │
+│            │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │             │
 │            │                                                                            │             │
 │            ╰────────────────────────────────────────────────────────────────────────────╯             │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

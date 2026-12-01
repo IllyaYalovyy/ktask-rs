@@ -5,31 +5,31 @@
  Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
  #1 Inspect startup output pressure
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Limit output_bytes                          ││Proof: result.txt contains verified                                     │
-│Now 1 · needed 64                           │╰────────────────────────────────────────────────────────────────────────╯
-│Cannot raise · + explains                   │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Attempt 1                                   ││                                                                        │
-│Model codex/execution / none                ││                                                                        │
-│Active <t> · waited <t>                     ││                                                                        │
-│Tokens none reported yet                    ││                                                                        │
-│none yet                                    ││                                                                        │
-│Budget 0 of 3 used                          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Resource limit: attempt output exceeds 1  ││                                                                        │
-│  bytes or 100000 rows; captured output…    ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Inspect startup output        ││                                                                        │
-│  pressure                                  ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
+│Budget 0 of 3 used                                                                                                    │
+│Limit output_bytes                                                                                                    │
+│Now 1 · needed 64                                                                                                     │
+│Cannot raise · + explains                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Resource limit: attempt output exceeds 1 bytes or       ││Proof: result.txt contains verified                       │
+│  100000 rows; captured output retained. Raise the limit… ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Inspect startup output pressure             ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -40,31 +40,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
  #1 Inspect startup output pressure
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Limit output_bytes                          ││Proof: result.txt contains verified                                     │
-│Now 1 · needed 64                           │╰────────────────────────────────────────────────────────────────────────╯
-│Cannot raise · + exp╭ Raise and resume ──────────────────────────────────────────────────────────╮────────────────────╮
-│Attempt 1           │Resume refused: output_bytes is 1 bytes, needed 64 bytes and nothing that   │                    │
-│Model codex/executio│caused the pause has changed, so the same work would pause again.           │                    │
-│Active <t> · waited 0│KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │                    │
-│Tokens none reported│variable                                                                    │                    │
-│none yet            │KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │                    │
-│Budget 0 of 3 used  │variable                                                                    │                    │
-│                    │New value                                                                   │                    │
-│                    │▏                                                                           │                    │
-│                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
-╰────────────────────│                                                                            │                    │
-╭ Activity · #1 ─────│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
-│• command conflict: │                                                                            │                    │
-│  output_bytes is 1 ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Resource limit: attempt output exceeds 1  ││                                                                        │
-│  bytes or 100000 rows; captured output…    ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Inspect startup output        ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
+│Budget 0 of 3 used  ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
+│Limit output_bytes  │Resume refused: output_bytes is 1 bytes, needed 64 bytes and nothing that   │                    │
+│Now 1 · needed 64   │caused the pause has changed, so the same work would pause again.           │                    │
+│Cannot raise · + exp│KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │                    │
+╰────────────────────│variable                                                                    │────────────────────╯
+╭ Activity · #1 ─────│KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │─────[Enter Details]╮
+│• command conflict: │variable                                                                    │ified               │
+│  bytes, needed 64 b│New value                                                                   │                    │
+│• Supervisor yielded│▏                                                                           │                    │
+│• Resource limit: at│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+│  100000 rows; captu│                                                                            │                    │
+│• Supervisor started│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
+│• Current task attem│                                                                            │                    │
+│• #1 created: Inspec╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 command conflict: Resume refused: output_bytes is 1 bytes, needed 64 bytes and nothing that caused the pause has change…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,7 +74,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
  History · 1 shown / 1 total · closed tasks
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     Inspect startup output pressure <date> 1 <t> 210 tkn        ││Inspect startup output pressure         │
 │                                                                            ││#1 · Done · AI · finished <date>        │

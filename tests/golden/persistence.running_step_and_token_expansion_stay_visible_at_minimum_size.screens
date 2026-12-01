@@ -5,19 +5,19 @@
  Queue · last task
  #1 Running usage
  Supervisor missing · Resume continues the attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Step: Execution             │╰──────────────────────────────────────╯
-│in 123G, cache 186G, out 76G│╭ Log · following · attempt 1 ─────────╮
-│Model codex/fixture-model /…││                                      │
-╰────────────────────────────╯│                                      │
-╭ Activity · #1 ───[l Events]╮│                                      │
-│• Current task attempt      ││                                      │
-│  recorded                  ││                                      │
-│• #1 created: Running usage ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                 │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Current task attempt recorded  ││Goal: Persist a real task        │
+│• #1 created: Running usage      ││Proof: Survives restart          │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

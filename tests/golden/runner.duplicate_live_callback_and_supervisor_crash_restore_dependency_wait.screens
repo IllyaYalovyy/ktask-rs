@@ -5,25 +5,25 @@
 
  #1 Recover committed prerequisite request
  Make fixture-rg executable on PATH · r Recheck · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Needs dependency · AI                       ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│Tokens none reported yet                    ││Outcome: Waiting                                    │
-│? new tokens                                ││                                                    │
-│Budget 0 of 3 used                          ││Supervisor check build · failed                     │
-│Run blocked (1) · u Readiness               ││Check build: test counts unavailable                │
-│Starting checks✗ failed                     ││Check build failed (exit 127)                       │
-│Execution   ! waiting                       ││                                                    │
-╰────────────────────────────────────────────╯│Execution · waiting · codex/execution verdict:      │
-╭ Activity · #1 ───────────────────[l Events]╮│executable fixture-rg: fixture tool: command not    │
-│• executable fixture-rg: fixture tool:      ││found                                               │
-│  command not found                         ││                                                    │
-│• Dependency discovery returned the         ││Supervisor outcome: executable fixture-rg: fixture  │
-│  provisional baseline repair round; repair…││tool: command not found                             │
-│• executable fixture-rg required for        ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Repair · Next: Owner · Attempt 1                                                                  │
+│✓ Setup <t> → ✗ Baseline <t> → ‖ Repair <t> → ○ Implement → ○ Verify → ○ Review → ○ Validate      │
+│→ ○ Commit → – Push                                                                               │
+│Make fixture-rg executable on PATH · r Recheck · u Readiness                                      │
+│↶ Baseline → Repair · Check build failed (exit 127) · /bin/sh: line 1: fixture-rg: command not fo…│
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• executable fixture-rg: fixture tool: command  ││Goal: Create result.txt containing verified     │
+│  not found                                     ││Proof: result.txt contains verified             │
+│• Dependency discovery returned the provisional ││                                                │
+│  baseline repair round; repair round 0/10      ││                                                │
+│• executable fixture-rg required for baseline:  ││                                                │
+│  fixture tool: command not found               ││                                                │
+│• executable fixture-rg: The supervisor's       ││                                                │
+│  direct check reported the executable missing  ││                                                │
+│• Workflow · Fix · repair round 1/10            ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Recheck] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

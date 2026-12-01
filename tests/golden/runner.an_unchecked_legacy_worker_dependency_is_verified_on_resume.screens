@@ -5,25 +5,25 @@
  Queue · last task
  #1 Verify a local text file without Android
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────╮
-│Tokens none reported yet                    ││                                                    │
-│none yet                                    ││                                                    │
-│Budget 0 of 3 used                          ││                                                    │
-│Can run · u Readiness                       ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
-│• Unverified worker dependency request.     ││                                                    │
-│  Resume to verify it against the task      ││                                                    │
-│• Unverified worker dependency request.     ││                                                    │
-│  Resume to verify it against the task      ││                                                    │
-│• Current task attempt recorded             ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                   │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Unverified worker dependency request. Resume  ││Goal: Create result.txt containing verified     │
+│  to verify it against the task                 ││Proof: result.txt contains verified             │
+│• Unverified worker dependency request. Resume  ││                                                │
+│  to verify it against the task                 ││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• All prerequisites verified; Run resumes the   ││                                                │
+│  task                                          ││                                                │
+│• executable /bin/sh required for baseline: The ││                                                │
+│  owner explicitly requires a shell for this…   ││                                                │
+│• #1 created: Verify a local text file without  ││                                                │
+│  Android                                       ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -63,42 +63,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Verify a local text file without Android
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────────────────────────────────────────────╮
-│Tokens none reported yet                    ││                                                                                            │
-│none yet                                    ││                                                                                            │
-│Budget 0 of 3 used                          ││                                                                                            │
-│Can run · u Readiness                       ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
-│• Unverified worker dependency request.     ││                                                                                            │
-│  Resume to verify it against the task      ││                                                                                            │
-│• Unverified worker dependency request.     ││                                                                                            │
-│  Resume to verify it against the task      ││                                                                                            │
-│• Current task attempt recorded             ││                                                                                            │
-│• All prerequisites verified; Run resumes   ││                                                                                            │
-│  the task                                  ││                                                                                            │
-│• executable /bin/sh required for baseline: ││                                                                                            │
-│  The owner explicitly requires a shell for…││                                                                                            │
-│• #1 created: Verify a local text file      ││                                                                                            │
-│  without Android                           ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                                                           │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                             │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                                                   │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Unverified worker dependency request. Resume to verify it against ││Goal: Create result.txt containing verified                         │
+│  the task                                                          ││Proof: result.txt contains verified                                 │
+│• Unverified worker dependency request. Resume to verify it against ││                                                                    │
+│  the task                                                          ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• All prerequisites verified; Run resumes the task                  ││                                                                    │
+│• executable /bin/sh required for baseline: The owner explicitly    ││                                                                    │
+│  requires a shell for this task                                    ││                                                                    │
+│• #1 created: Verify a local text file without Android              ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

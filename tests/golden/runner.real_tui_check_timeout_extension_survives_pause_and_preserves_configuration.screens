@@ -5,31 +5,31 @@
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Finish a progressing verification
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Tokens none reported yet                    ││Execution started; results require checks, review and validation        │
-│? new tokens                                ││Check build: if test -f result.txt; then exit 0; fi; /usr/bin/printf    │
-│Budget 0 of 3 used                          ││'suite started\nstage 1 complete\n'; sleep 1.3; printf 'suite           │
-│Can run · u Readiness                       ││completed\n' (timeout 1000 ms)                                          │
-│Starting checks✗ failed                     ││suite started                                                           │
-│Remediation ! interrupted                   ││stage 1 complete                                                        │
-│                                            ││                                                                        │
-│                                            ││Check build timed out after 1000 ms.                                    │
-│                                            ││Command: if test -f result.txt; then exit 0; fi; /usr/bin/printf 'suite │
-╰────────────────────────────────────────────╯│started\nstage 1 complete\n'; sleep 1.3; printf 'suite completed\n'     │
-╭ Activity · #1 ───────────────────[l Events]╮│Partial output:                                                         │
-│• Supervisor yielded this attempt for resume││suite started                                                           │
-│• Paused; useful work and session retained  ││stage 1 complete                                                        │
-│• Pause requested; stopping worker          ││Full log:                                                               │
-│• Workflow · Starting checks · repair round ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
-│  0/10                                      ││state/ktask-dev/evidence/attempt-1/step-1.log                           │
-│• Supervisor started                        ││Diagnosing check timeout: codex/remediation · read-only                 │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Finish a progressing          ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Baseline · Next: Owner · Attempt 1                                                                                    │
+│✓ Setup <t> → ‖ Baseline! <t> → ○ Implement → × Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Paused; useful work and session retained                ││Proof: result.txt contains verified                       │
+│• Pause requested; stopping worker                        ││                                                          │
+│• Workflow · Starting checks · repair round 0/10          ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Finish a progressing verification           ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -75,31 +75,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Finish a progressing verification
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Tokens 60 new · 40 cached · 10 out          ││execution: codex/execution · new session                                │
-│70 new tokens + 1 call(s) unreported        ││Worker claim (unverified) · complete: Verified result                   │
-│Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│Can run · u Readiness                       ││result.txt                                                              │
-│Execution   ✓ succeeded                     ││Check build: /usr/bin/printf 'suite started\nstage 1 complete\n'; sleep │
-│Checks      ✗ failed                        ││1.3; printf 'suite completed\n' (timeout 1000 ms)                       │
-│Remediation ! interrupted                   ││suite started                                                           │
-│                                            ││stage 1 complete                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│Check build timed out after 1000 ms.                                    │
-╭ Activity · #1 ───────────────────[l Events]╮│Command: /usr/bin/printf 'suite started\nstage 1 complete\n'; sleep     │
-│• Supervisor yielded this attempt for resume││1.3; printf 'suite completed\n'                                         │
-│• Paused; useful work and session retained  ││Partial output:                                                         │
-│• Pause requested; stopping worker          ││suite started                                                           │
-│• Workflow · Check · repair round 0/10      ││stage 1 complete                                                        │
-│• Workflow · Implement · repair round 0/10  ││Full log:                                                               │
-│• Supervisor started                        ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
-│• Current task attempt recorded             ││state/ktask-dev/evidence/attempt-1/step-2.log                           │
-│• #1 created: Finish a progressing          ││Diagnosing check timeout: codex/remediation · read-only                 │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → × Repair <t> → ‖ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Paused; useful work and session retained                ││Proof: result.txt contains verified                       │
+│• Pause requested; stopping worker                        ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Finish a progressing verification           ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -5,27 +5,27 @@
  Session: Queue · waiting · Awaiting answer to current task
  #1 Checks keep failing
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Waiting for your answer · r Answer          │╰────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker ────────────────[w Answer]╮
-│Active <t> · waited <t>                     ││Keep or drop the legacy export?                     │
-│Tokens 120 new · 80 cached · 20 out         │╰────────────────────────────────────────────────────╯
-│140 new tokens                              │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│Budget 0 of 3 used                          ││Outcome: Waiting                                    │
-│Repair      ✓ succeeded                     ││                                                    │
-│Checks      ✗ failed                        ││Worker claim (unverified):                          │
-╰────────────────────────────────────────────╯│Verified result                                     │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
-│• Supervisor yielded this attempt for resume││Supervisor check build · failed                     │
-│• Keep or drop the legacy export?           ││Check build: test counts unavailable                │
-│• Workflow · Remediate · repair round 2/10  ││Check build failed (exit 1)                         │
-│  Why: Check build failed (exit 1) · Checks…││                                                    │
-│• Workflow · Check · repair round 2/10      ││Remediation · waiting · codex/remediation verdict:  │
-│  Why: Check build failed (exit 1) ·        ││Owner decision needed: Both readings satisfy the    │
-│• Workflow · Fix · repair round 2/10        ││criteria                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Repair · Next: Owner · Attempt 1                                                                  │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×3 <t> → ‖ Repair!×3 <t> → ○ Review          │
+│→ ○ Validate → ○ Commit → – Push                                                                  │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                            │
+│↶ Verify → Repair · Check build failed (exit 1) · Checks still fail after 3 attempts in a row     │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Question from the worker ────────────[w Answer]╮
+│• Supervisor yielded this attempt for resume    ││Keep or drop the legacy export?                 │
+│• Keep or drop the legacy export?               ││                                                │
+│• Workflow · Remediate · repair round 2/10      ││                                                │
+│  Why: Check build failed (exit 1) · Checks…    ││                                                │
+│• Workflow · Check · repair round 2/10          ││                                                │
+│  Why: Check build failed (exit 1) ·            ││                                                │
+│• Workflow · Fix · repair round 2/10            ││                                                │
+│  Why: Check build failed (exit 1) ·            ││                                                │
+│• Workflow · Check · repair round 1/10          ││                                                │
+│  Why: Check build failed (exit 1) ·            ││                                                │
+│• Workflow · Fix · repair round 1/10            ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -36,27 +36,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Awaiting answer to current task
  #1 Checks keep failing
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Waiting fo╭ Answer AI question ────────────────────────────────────────────────────────╮──────────╯
-│Model code│Keep or drop the legacy export?                                             │[w Answer]╮
-│Active <t>│                                                                            │          │
-│Tokens 120│                                                                            │──────────╯
-│140 new to│                                                                            │──────────╮
-│Budget 0 o│Answer                                                                      │          │
-│Repair    │▏                                                                           │          │
-│Checks    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-╰──────────│                                                                            │          │
-╭ Activity │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• Supervis│                                                                            │          │
-│• Keep or ╰────────────────────────────────────────────────────────────────────────────╯          │
-│• Workflow · Remediate · repair round 2/10  ││Check build failed (exit 1)                         │
-│  Why: Check build failed (exit 1) · Checks…││                                                    │
-│• Workflow · Check · repair round 2/10      ││Remediation · waiting · codex/remediation verdict:  │
-│  Why: Check build failed (exit 1) ·        ││Owner decision needed: Both readings satisfy the    │
-│• Workflow · Fix · repair round 2/10        ││criteria                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Repair · Next: Owner · Attempt 1                                                                  │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×3 <t> → ‖ Repair!×3 <t> → ○ Review          │
+│→ ○ Valida╭ Answer AI question ────────────────────────────────────────────────────────╮          │
+│The worker│Keep or drop the legacy export?                                             │          │
+│↶ Verify →│                                                                            │a row     │
+│Budget 0 o│                                                                            │          │
+╰──────────│                                                                            │──────────╯
+╭ Activity │Answer                                                                      │[w Answer]╮
+│• Supervis│▏                                                                           │          │
+│• Keep or │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│• Workflow│                                                                            │          │
+│  Why: Che│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│• Workflow│                                                                            │          │
+│  Why: Che╰────────────────────────────────────────────────────────────────────────────╯          │
+│• Workflow · Fix · repair round 2/10            ││                                                │
+│  Why: Check build failed (exit 1) ·            ││                                                │
+│• Workflow · Check · repair round 1/10          ││                                                │
+│  Why: Check build failed (exit 1) ·            ││                                                │
+│• Workflow · Fix · repair round 1/10            ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

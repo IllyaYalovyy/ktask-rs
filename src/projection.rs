@@ -230,22 +230,12 @@ pub(crate) fn project_task(task: &domain::Task) -> Result<model::Task, String> {
                         (step_label(&a.steps, i), state)
                     })
                     .collect(),
+                workflow: a.workflow.clone(),
                 step: 0,
                 cost_cents: a.cost_microusd.unwrap_or(0) as usize / 10_000,
                 elapsed_ms: a.active_ms as u64,
                 waiting_ms: a.waiting_ms as u64,
                 usage: a.usage.label(),
-                usage_tokens: a.usage.token_line(),
-                usage_tokens_short: a.usage.short_token_line(),
-                usage_cost: format!(
-                    "{}{}",
-                    if a.usage.cost_microusd.is_some() {
-                        "Cost "
-                    } else {
-                        ""
-                    },
-                    a.usage.cost_label()
-                ),
             })
         })
         .collect::<Result<Vec<_>, String>>()?;

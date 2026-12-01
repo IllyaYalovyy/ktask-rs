@@ -5,23 +5,23 @@
  Queue · last task
  #3 Draft from MCP
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Needs approval · AI                         ││Goal: Preserve read position                        │
-│No attempts yet                             ││Proof: The last row remains visible                 │
-│Run blocked (4) · u Readiness               │╰────────────────────────────────────────────────────╯
-│Model claude/sonnet / high                  │╭ Log · following ───────────────────────────────────╮
-│Budget 0 of 3 used                          ││Needs approval. Review the task, then Approve or    │
-│                                            ││Reject.                                             │
-╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #3 ───────────────────[l Events]╮│                                                    │
-│• #3 created: Draft from MCP                ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
+│Pending revision 1 · needs approval · v Approve / n Reject                                        │
+│Run blocked (4) · u Readiness                                                                     │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #3 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• #3 created: Draft from MCP                    ││Goal: Preserve read position                    │
+│                                                ││Proof: The last row remains visible             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #3 [v Approve] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -59,23 +59,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #3 Draft from MCP
  Run blocked · Missing project check · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Preserve read position                        │
-│No attempts yet                             ││Proof: The last row remains visible                 │
-│Run blocked (2) · u Readiness               │╰────────────────────────────────────────────────────╯
-│Model claude/sonnet / high                  │╭ Log · following ───────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause    │
-│                                            ││and a direct action. Refresh after setup; Run       │
-╰────────────────────────────────────────────╯│retries from Current.                               │
-╭ Activity · #3 ───────────────────[l Events]╮│                                                    │
-│• #3 revision 1 approved by human: owner    ││                                                    │
-│• #3 created: Draft from MCP                ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
+│Run blocked · Missing project check · u Readiness                                                 │
+│Run blocked (2) · u Readiness                                                                     │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #3 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• #3 revision 1 approved by human: owner        ││Goal: Preserve read position                    │
+│• #3 created: Draft from MCP                    ││Proof: The last row remains visible             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #3 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

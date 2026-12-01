@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Real durable task
  Run blocked · Missing project check · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Goal                            │
-│No attempts yet             ││Proof: Check                          │
-│Run blocked (7) · u Readines│╰──────────────────────────────────────╯
-│Model codex/worker-v2 / high│╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• command conflict: git     ││Current.                              │
-│  rev-parse…                ││                                      │
-│• #1 revision 2 saved       ││                                      │
-│• #1 created: Real durable  ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Run blocked · Missing project check · u Readiness                   │
+│Run blocked (7) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• command conflict: git          ││Goal: Goal                       │
+│  rev-parse --show-toplevel:…    ││Proof: Check                     │
+│• #1 revision 2 saved            ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,19 +74,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Real durable task
  Run blocked · Missing project check · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Goal                            │
-│No attempts yet             ││Proof: Check                          │
-│Run blocked (7) · u Readines│╰──────────────────────────────────────╯
-│Model codex/worker-v2 / high│╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• command conflict: git     ││Current.                              │
-│  rev-parse…                ││                                      │
-│• #1 revision 2 saved       ││                                      │
-│• #1 created: Real durable  ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Run blocked · Missing project check · u Readiness                   │
+│Run blocked (7) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• command conflict: git          ││Goal: Goal                       │
+│  rev-parse --show-toplevel:…    ││Proof: Check                     │
+│• #1 revision 2 saved            ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

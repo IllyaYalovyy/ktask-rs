@@ -5,23 +5,23 @@
  Queue · last task
  #1 Approval readines╭ Execution readiness ───────────────────────────────────────────────────────╮
  Pending revision 1 ·│Run blocked · 2 blocker(s)                                                  │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Needs approval · AI │BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
-│No attempts yet     │Answer / r Run                                                              │                    │
-│Run blocked (2) · u │OK · Project checks                                                         │────────────────────╯
-│Model codex/executio│BLOCK · Approval: Current revision needs approval → v Approve               │────────────────────╮
-│Budget 0 of 3 used  │OK · Task                                                                   │ect.                │
-│                    │OK · execution model                                                        │                    │
-│                    │OK · review model                                                           │                    │
-│                    │OK · validation model                                                       │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
+│‖ Setup → – Baseline│Answer / r Run                                                              │                    │
+│Pending revision 1 ·│OK · Project checks                                                         │                    │
+│Run blocked (2) · u │BLOCK · Approval: Current revision needs approval → v Approve               │                    │
+│Budget 0 of 3 used  │OK · Task                                                                   │                    │
+╰────────────────────│OK · execution model                                                        │────────────────────╯
+╭ Activity · #1 ─────│OK · review model                                                           │─────[Enter Details]╮
+│• #1 created: Approv│OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
-╰────────────────────│OK · Supervisor ownership                                                   │                    │
-╭ Activity · #1 ─────│OK · Worker ownership                                                       │                    │
-│• #1 created: Approv│OK · Workspace baseline                                                     │                    │
+│                    │OK · Supervisor ownership                                                   │                    │
+│                    │OK · Worker ownership                                                       │                    │
+│                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
@@ -31,7 +31,7 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [v Approve] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -42,33 +42,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Approval readiness
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt                                                 │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Ready. r starts an attempt in the background supervisor; this pane      │
-│                                            ││follows its log.                                                        │
-│                                            ││Defaults and checks live in Config; c pins models for this task.        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• #1 revision 1 approved by human: owner    ││                                                                        │
-│• #1 created: Approval readiness            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 revision 1 approved by human: owner                  ││Goal: Create result.txt                                   │
+│• #1 created: Approval readiness                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

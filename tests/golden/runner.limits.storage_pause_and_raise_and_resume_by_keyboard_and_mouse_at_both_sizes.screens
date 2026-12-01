@@ -5,33 +5,33 @@
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
  #1 Raise the storage budget
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Limit storage_max_bytes                     ││Proof: result.txt contains verified                                     │
-│Now 1048576 · needed 0000000                │╰────────────────────────────────────────────────────────────────────────╯
-│+ Raise to 0000000 and resume               │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Attempt 1                                   ││Execution started; results require checks, review and validation        │
-│Model codex/execution / none                ││execution: codex/execution · new session                                │
-│Active <t> · waited <t>                     ││Worker claim (unverified) · complete: Verified result                   │
-│Tokens 60 new · 40 cached · 10 out          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│70 new tokens                               ││result.txt                                                              │
-│Budget 0 of 3 used                          ││Check build: printf x >> "$HOME/check-runs"; if [ ! -f                  │
-│Execution   ✓ succeeded                     ││"$HOME/storage-flooded" ]; then touch "$HOME/storage-flooded"; env -u   │
-│Checks      ! interrupted                   ││KTASK_WORKER_CALLBACK                                                   │
-│                                            ││'<checkout>                                          retention 30       │
-╰────────────────────────────────────────────╯│--max-bytes 1048576 >/dev/null 2>&1; printf 'live output'; fi; test -f  │
-╭ Activity · #1 ───────────────────[l Events]╮│result.txt (timeout 3600000 ms)                                         │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Resource limit: shared storage capacity   ││                                                                        │
-│  reserve reached (projected 0000000 /…     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Raise the storage budget      ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push                 │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
+│Budget 0 of 3 used                                                                                                    │
+│Limit storage_max_bytes                                                                                               │
+│Now 1048576 · needed 0000000                                                                                          │
+│+ Raise to 0000000 and resume                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Resource limit: shared storage capacity reserve reached ││Proof: result.txt contains verified                       │
+│  (projected 876544 / 1048576 bytes, 18 / 100000 files);… ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Raise the storage budget                    ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -42,33 +42,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
  #1 Raise the storage budget
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Limit storage_max_bytes                     ││Proof: result.txt contains verified                                     │
-│Now 1048576 · needed 0000000                │╰────────────────────────────────────────────────────────────────────────╯
-│+ Raise to 0000000 and resume               │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Attempt 1           ╭ Raise and resume ──────────────────────────────────────────────────────────╮d validation        │
-│Model codex/executio│Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes    │                    │
-│Active <t> · waited 0│and nothing that caused the pause has changed, so the same work would pause │t                   │
-│Tokens 60 new · 40 c│again. Raise and resume sets storage_max_bytes to 0000000 bytes (TUI + on   │s: Inspected        │
-│70 new tokens       │Current, or ktask run --raise)                                              │                    │
-│Budget 0 of 3 used  │Raise this project's storage_max_bytes (ceiling 1099511627776) and resume   │-f                  │
-│Execution   ✓ succee│the same attempt. Recorded results are not repeated.                        │-flooded"; env -u   │
-│Checks      ! interr│New value                                                                   │                    │
-│                    │0000000▏                                                                    │ retention 30       │
-╰────────────────────│Enter / Ctrl-S: raise and resume · Esc: cancel                              │tput'; fi; test -f  │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• command conflict: │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
-│  storage_max_bytes │                                                                            │                    │
-│• Supervisor yielded╰────────────────────────────────────────────────────────────────────────────╯                    │
-│• Resource limit: shared storage capacity   ││                                                                        │
-│  reserve reached (projected 0000000 /…     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Raise the storage budget      ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push                 │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
+│Budget 0 of 3 used                                                                                                    │
+│Limit storage_max_by╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
+│Now 1048576 · needed│Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes    │                    │
+│+ Raise to 0000000 a│and nothing that caused the pause has changed, so the same work would pause │                    │
+╰────────────────────│again. Raise and resume sets storage_max_bytes to 0000000 bytes (TUI + on   │────────────────────╯
+╭ Activity · #1 ─────│Current, or ktask run --raise)                                              │─────[Enter Details]╮
+│• command conflict: │Raise this project's storage_max_bytes (ceiling 1099511627776) and resume   │ified               │
+│  1048576 bytes, nee│the same attempt. Recorded results are not repeated.                        │                    │
+│• Supervisor yielded│New value                                                                   │                    │
+│• Resource limit: sh│0000000▏                                                                    │                    │
+│  (projected 876544 │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+│• Workflow · Check ·│                                                                            │                    │
+│• Workflow · Impleme│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
+│• Supervisor started│                                                                            │                    │
+│• Current task attem╰────────────────────────────────────────────────────────────────────────────╯                    │
+│• #1 created: Raise the storage budget                    ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes and nothing that caused the …
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -79,33 +79,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
  #1 Raise the storage budget
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Limit storage_max_bytes                     ││Proof: result.txt contains verified                                     │
-│Now 1048576 · needed 0000000                │╰────────────────────────────────────────────────────────────────────────╯
-│+ Raise to 0000000 and resume               │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Attempt 1                                   ││Execution started; results require checks, review and validation        │
-│Model codex/executio╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
-│Active <t> · waited 0│Task #1 is paused on a resource limit: storage_max_bytes is 1048576 bytes,  │t                   │
-│Tokens 60 new · 40 c│needed 0000000 bytes.                                                       │s: Inspected        │
-│70 new tokens       │Raise this project's storage_max_bytes (ceiling 1099511627776) and resume   │                    │
-│Budget 0 of 3 used  │the same attempt. Recorded results are not repeated.                        │-f                  │
-│Execution   ✓ succee│New value                                                                   │-flooded"; env -u   │
-│Checks      ! interr│0000000▏                                                                    │                    │
-│                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │ retention 30       │
-╰────────────────────│                                                                            │tput'; fi; test -f  │
-╭ Activity · #1 ─────│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
-│• command conflict: │                                                                            │                    │
-│  storage_max_bytes ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Resource limit: shared storage capacity   ││                                                                        │
-│  reserve reached (projected 0000000 /…     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Raise the storage budget      ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push                 │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
+│Budget 0 of 3 used                                                                                                    │
+│Limit storage_max_bytes                                                                                               │
+│Now 1048576 · needed╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
+│+ Raise to 0000000 a│Task #1 is paused on a resource limit: storage_max_bytes is 1048576 bytes,  │                    │
+╰────────────────────│needed 0000000 bytes.                                                       │────────────────────╯
+╭ Activity · #1 ─────│Raise this project's storage_max_bytes (ceiling 1099511627776) and resume   │─────[Enter Details]╮
+│• command conflict: │the same attempt. Recorded results are not repeated.                        │ified               │
+│  1048576 bytes, nee│New value                                                                   │                    │
+│• Supervisor yielded│0000000▏                                                                    │                    │
+│• Resource limit: sh│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+│  (projected 876544 │                                                                            │                    │
+│• Workflow · Check ·│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
+│• Workflow · Impleme│                                                                            │                    │
+│• Supervisor started╰────────────────────────────────────────────────────────────────────────────╯                    │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Raise the storage budget                    ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes and nothing that caused the …
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -153,21 +153,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused: Resource limit: shared storage capacity rese…
  #1 Raise the storage budget
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status ────────────────────╮╭ Task brief ─────────────────────[Enter Details]╮
-│Paused · AI                 ││Goal: Create result.txt containing verified     │
-│Limit storage_max_bytes     ││Proof: result.txt contains verified             │
-│Now 1048576 · needed 0000000│╰────────────────────────────────────────────────╯
-│+ Raise to 0000000 and      │╭ Log · following · attempt 1 · o: report ───────╮
-│resume                      ││claimed pass: Inspected result.txt              │
-│Attempt 1                   ││Check build: printf x >> "$HOME/check-runs"; if │
-╰────────────────────────────╯│[ ! -f "$HOME/storage-flooded" ]; then touch    │
-╭ Activity · #1 ───[l Events]╮│"$HOME/storage-flooded"; env -u                 │
-│• Supervisor yielded this   ││KTASK_WORKER_CALLBACK                           │
-│  attempt for resume        ││'<checkout>                                     │
-│• Resource limit: shared    ││dev' retention 30 --max-bytes 1048576           │
-│  storage capacity reserve… ││>/dev/null 2>&1; printf 'live output'; fi; test │
-│• Workflow · Check · repair ││-f result.txt (timeout 3600000 ms)              │
-╰────────────────────────────╯╰────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                              │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify <t> → ○ Review          │
+│→ ○ Validate → ○ Commit → – Push                                              │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending     │
+│Budget 0 of 3 used                                                            │
+│Limit storage_max_bytes                                                       │
+│Now 1048576 · needed 0000000                                                  │
+│+ Raise to 0000000 and resume                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Supervisor yielded this attempt for ││Goal: Create result.txt containing ve…│
+│  resume                              ││Proof: result.txt contains verified   │
+│• Resource limit: shared storage      ││                                      │
+╰──────────────────────────────────────╯╰──────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -181,18 +181,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭│Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes    │╮
 ││and nothing that caused the pause has changed, so the same work would pause ││
 ││again. Raise and resume sets storage_max_bytes to 0000000 bytes (TUI + on   ││
-││Current, or ktask run --raise)                                              │╯
-││Raise this project's storage_max_bytes (ceiling 1099511627776) and resume   │╮
+││Current, or ktask run --raise)                                              ││
+││Raise this project's storage_max_bytes (ceiling 1099511627776) and resume   ││
 ││the same attempt. Recorded results are not repeated.                        ││
 ││New value                                                                   ││
-╰│0000000▏                                                                    ││
-╭│Enter / Ctrl-S: raise and resume · Esc: cancel                              ││
-││                                                                            ││
-││[Copy] [Raise and resume] [Cancel] [Up] [Down]                              ││
+││0000000▏                                                                    ││
+││Enter / Ctrl-S: raise and resume · Esc: cancel                              ││
+╰│                                                                            │╯
+╭│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │╮
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
-│• Resource limit: shared    ││-f result.txt (timeout 3600000 ms)              │
-╰────────────────────────────╯╰────────────────────────────────────────────────╯
+│• Supervisor yielded this attempt for ││                                      │
+╰──────────────────────────────────────╯╰──────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -206,18 +206,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭╭ Raise and resume ──────────────────────────────────────────────────────────╮╮
 ││Task #1 is paused on a resource limit: storage_max_bytes is 1048576 bytes,  ││
 ││needed 0000000 bytes.                                                       ││
-││Raise this project's storage_max_bytes (ceiling 1099511627776) and resume   │╯
-││the same attempt. Recorded results are not repeated.                        │╮
+││Raise this project's storage_max_bytes (ceiling 1099511627776) and resume   ││
+││the same attempt. Recorded results are not repeated.                        ││
 ││New value                                                                   ││
 ││0000000▏                                                                    ││
-╰│Enter / Ctrl-S: raise and resume · Esc: cancel                              ││
-╭│                                                                            ││
-││[Copy] [Raise and resume] [Cancel] [Up] [Down]                              ││
+││Enter / Ctrl-S: raise and resume · Esc: cancel                              ││
 ││                                                                            ││
+╰│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │╯
+╭│                                                                            │╮
 │╰────────────────────────────────────────────────────────────────────────────╯│
-│  attempt for resume        ││>/dev/null 2>&1; printf 'live output'; fi; test │
-│• Resource limit: shared    ││-f result.txt (timeout 3600000 ms)              │
-╰────────────────────────────╯╰────────────────────────────────────────────────╯
+│  storage_max_bytes is 1048576 bytes,…││Proof: result.txt contains verified   │
+│• Supervisor yielded this attempt for ││                                      │
+╰──────────────────────────────────────╯╰──────────────────────────────────────╯
 #1 [+ Raise and resume] [F8 More actions]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

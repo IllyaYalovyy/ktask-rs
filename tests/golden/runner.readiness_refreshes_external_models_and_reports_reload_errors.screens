@@ -5,24 +5,24 @@
  Queue · last task
  #1 External setup re╭ Execution readiness ───────────────────────────────────────────────────────╮
  Run blocked · Missin│Run blocked · 1 blocker(s)                                                  │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │OK · Execution state                                                        │                    │
-│No attempts yet     │OK · Project checks                                                         │                    │
-│Run blocked (1) · u │OK · Approval                                                               │────────────────────╯
-│Model codex/executio│OK · Task                                                                   │────────────────────╮
-│Budget 0 of 3 used  │OK · execution model                                                        │ a direct action.   │
-│                    │BLOCK · review model: No model selected → m Models                          │                    │
-│                    │OK · validation model                                                       │                    │
-│                    │OK · remediation model                                                      │                    │
-│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │OK · Execution state                                                        │                    │
+│‖ Setup → – Baseline│OK · Project checks                                                         │                    │
+│Run blocked · Missin│OK · Approval                                                               │                    │
+│Run blocked (1) · u │OK · Task                                                                   │                    │
+│Budget 0 of 3 used  │OK · execution model                                                        │                    │
+╰────────────────────│BLOCK · review model: No model selected → m Models                          │────────────────────╯
+╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
+│• #1 revision 2 save│OK · remediation model                                                      │ified               │
+│• #1 created: Extern│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
-╰────────────────────│OK · Worker ownership                                                       │                    │
-╭ Activity · #1 ─────│OK · Workspace baseline                                                     │                    │
-│• #1 revision 2 save│                                                                            │                    │
-│• #1 created: Extern│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │OK · Worker ownership                                                       │                    │
+│                    │OK · Workspace baseline                                                     │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
@@ -30,8 +30,8 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -42,33 +42,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 External setup re╭ Execution readiness ───────────────────────────────────────────────────────╮
  Ready · r Run; check│Can run · 0 blocker(s)                                                      │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │OK · Execution state                                                        │                    │
-│No attempts yet     │OK · Project checks                                                         │                    │
-│Can run · u Readines│OK · Approval                                                               │────────────────────╯
-│Model codex/executio│OK · Task                                                                   │────────────────────╮
-│Budget 0 of 3 used  │OK · execution model                                                        │sor; this pane      │
-│                    │OK · review model                                                           │                    │
-│                    │OK · validation model                                                       │r this task.        │
-│                    │OK · remediation model                                                      │                    │
-│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│                    │OK · Codex CLI                                                              │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │OK · Execution state                                                        │                    │
+│○ Setup → – Baseline│OK · Project checks                                                         │                    │
+│Ready · r Run; check│OK · Approval                                                               │                    │
+│Can run · u Readines│OK · Task                                                                   │                    │
+│Budget 0 of 3 used  │OK · execution model                                                        │                    │
+╰────────────────────│OK · review model                                                           │────────────────────╯
+╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
+│• #1 revision 3 save│OK · remediation model                                                      │ified               │
+│• #1 revision 2 save│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│• #1 created: Extern│OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
-╰────────────────────│OK · Worker ownership                                                       │                    │
-╭ Activity · #1 ─────│OK · Workspace baseline                                                     │                    │
-│• #1 revision 3 save│                                                                            │                    │
-│• #1 revision 2 save│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│• #1 created: Extern│no attempt.                                                                 │                    │
+│                    │OK · Worker ownership                                                       │                    │
+│                    │OK · Workspace baseline                                                     │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -79,33 +79,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 External setup repair
  Queued · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used  ╭ Execution readiness ───────────────────────────────────────────────────────╮ a direct action.   │
-│                    │Run blocked · 1 blocker(s)                                                  │                    │
-│                    │                                                                            │                    │
-│                    │BLOCK · Refresh failed: database: no such table: execution_sessions →       │                    │
-│                    │Refresh before running                                                      │                    │
-│                    │                                                                            │                    │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: — · No attempts yet                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Queued · u Readiness                                                                                                  │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used  ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+╰────────────────────│Run blocked · 1 blocker(s)                                                  │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 revision 3 save│BLOCK · Refresh failed: database: no such table: execution_sessions →       │ified               │
+│• #1 revision 2 save│Refresh before running                                                      │                    │
+│• #1 created: Extern│                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
-╰────────────────────│                                                                            │                    │
-╭ Activity · #1 ─────│[c Checks] [m Models] [u Refresh] [Close]                                   │                    │
-│• #1 revision 3 save│                                                                            │                    │
-│• #1 revision 2 save│                                                                            │                    │
-│• #1 created: Extern╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                    │                                                                            │                    │
+│                    │[c Checks] [m Models] [u Refresh] [Close]                                   │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

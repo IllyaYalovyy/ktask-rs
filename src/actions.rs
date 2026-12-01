@@ -91,15 +91,17 @@ impl App {
             Action::Models | Action::Edit => queue_or_current && allows(selected, TaskAction::Edit),
             Action::Move => self.view == View::Queue && allows(selected, TaskAction::Move),
             Action::Output => {
-                self.view == View::Current
-                    && current.is_some_and(|t| {
-                        t.attempts
-                            .last()
-                            .is_some_and(|a| !a.report.is_empty() || a.question.is_some())
-                    })
+                self.view == View::Current && current.is_some_and(|t| !t.attempts.is_empty())
+            }
+            Action::Workflow => {
+                matches!(self.view, View::Current | View::History)
+                    && selected.is_some_and(|t| !t.attempts.is_empty())
             }
             Action::Insert | Action::Import => self.view == View::Queue,
             Action::Inspect | Action::InspectSection(_) => selected.is_some(),
+            Action::Clear if self.view == View::Current => {
+                self.output != crate::app::Output::Hidden
+            }
             Action::Filter | Action::Search | Action::Clear | Action::Export => {
                 matches!(self.view, View::Queue | View::History)
             }
@@ -174,6 +176,27 @@ impl App {
                 format!("#{} has no revision waiting for approval", task.id)
             }
             _ => ELSEWHERE.into(),
+        }
+    }
+
+    fn clear_view(&mut self) {
+        if self.view == View::Current {
+            self.output = crate::app::Output::Hidden;
+        } else {
+            self.catalog_mut().query.clear();
+            self.catalog_mut().filter = 0;
+            self.reconcile();
+        }
+    }
+
+    fn open_workflow(&mut self) {
+        if let Some(task) = self.selected_task() {
+            self.dialog = Some(Dialog::new(
+                DialogKind::Events,
+                "Attempt workflow",
+                &crate::ui::workflow::details(task),
+                vec![],
+            ));
         }
     }
 
@@ -324,20 +347,17 @@ impl App {
             Action::FindEvidence => self.find_evidence(),
             Action::RefreshEvidence => self.refresh_evidence(),
             Action::Search => self.search_before = Some(self.catalog().clone()),
-            Action::Clear => {
-                self.catalog_mut().query.clear();
-                self.catalog_mut().filter = 0;
-                self.reconcile();
-            }
+            Action::Clear => self.clear_view(),
             Action::Filter => {
                 self.catalog_mut().filter = (self.catalog().filter + 1) % 4;
                 self.reconcile();
             }
             Action::Follow => self.follow = true,
             Action::Output => {
-                self.show_log = !self.show_log;
+                self.output = crate::ui::current::next_output(self);
                 self.follow = true;
             }
+            Action::Workflow => self.open_workflow(),
             Action::Events => {
                 self.dialog = Some(Dialog::new(
                     DialogKind::Events,

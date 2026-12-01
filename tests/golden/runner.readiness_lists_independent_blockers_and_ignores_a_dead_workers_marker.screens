@@ -5,24 +5,24 @@
  Queue · last task
  #1 Blocked setup
  Run blocked · Missin╭ Execution readiness ───────────────────────────────────────────────────────╮
-╭ Status ────────────│Run blocked · 3 blocker(s)                                                  │─────[Enter Details]╮
-│Pending · AI        │                                                                            │                    │
-│No attempts yet     │OK · Execution state                                                        │                    │
-│Run blocked (3) · u │BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
-│Model codex/executio│OK · Approval                                                               │────────────────────╮
-│Budget 0 of 3 used  │OK · Task                                                                   │ a direct action.   │
-│                    │OK · execution model                                                        │                    │
-│                    │OK · review model                                                           │                    │
-│                    │BLOCK · validation model: No model selected → m Models                      │                    │
-│                    │OK · remediation model                                                      │                    │
+╭ Workflow ──────────│Run blocked · 3 blocker(s)                                                  │────────────────────╮
+│Setup · Next: Owner │                                                                            │                    │
+│‖ Setup → – Baseline│OK · Execution state                                                        │                    │
+│Run blocked · Missin│BLOCK · Project checks: No enabled check → c Checks                         │                    │
+│Run blocked (3) · u │OK · Approval                                                               │                    │
+│Budget 0 of 3 used  │OK · Task                                                                   │                    │
+╰────────────────────│OK · execution model                                                        │────────────────────╯
+╭ Activity · #1 ─────│OK · review model                                                           │─────[Enter Details]╮
+│• #1 revision 2 save│BLOCK · validation model: No model selected → m Models                      │ified               │
+│• #1 created: Blocke│OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │BLOCK · Codex CLI: command conflict: codex executable not found on PATH →   │                    │
 │                    │install/sign in to Codex, then Refresh                                      │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
-╰────────────────────│OK · Commit identity: Project Author <project@example.com>                  │                    │
-╭ Activity · #1 ─────│OK · Supervisor ownership                                                   │                    │
-│• #1 revision 2 save│OK · Worker ownership                                                       │                    │
-│• #1 created: Blocke│OK · Workspace baseline                                                     │                    │
+│                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
+│                    │OK · Supervisor ownership                                                   │                    │
+│                    │OK · Worker ownership                                                       │                    │
+│                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
@@ -32,8 +32,8 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -44,35 +44,35 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Blocked setup
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (3) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                    ╭ Project checks ────────────────────────────────────────────────────────────╮                    │
-│                    │Select a check, then Apply to edit or enable/disable.                       │                    │
-│                    │build [disabled]: test -f result.txt                                        │                    │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · Missing check and role models · u Readiness                                                             │
+│Run blocked (3) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────╭ Project checks ────────────────────────────────────────────────────────────╮─────[Enter Details]╮
+│• #1 revision 2 save│Select a check, then Apply to edit or enable/disable.                       │ified               │
+│• #1 created: Blocke│build [disabled]: test -f result.txt                                        │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Check to open                                                               │                    │
 │                    │< Add new check >   click / Space to change                                 │                    │
-╰────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• #1 revision 2 save│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│• #1 created: Blocke│                                                                            │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -310,6 +310,17 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let previous: Stage = tx.query_row(
+            "SELECT stage FROM attempt_delivery WHERE attempt_id=?1",
+            [run.attempt],
+            |r| r.get(0),
+        )?;
+        let from = if previous == Stage::Integrating {
+            super::workflow::Stage::Sync
+        } else {
+            super::workflow::Stage::Commit
+        };
+        super::workflow::record_recheck(&tx, run, from, reason)?;
         require(tx.execute("UPDATE attempt_delivery SET stage=?4,checkpoint_head=?3 WHERE attempt_id=?1 AND EXISTS(SELECT 1 FROM attempts WHERE id=?1 AND execution_token=?2 AND state='running')",params![run.attempt,run.token,head,Stage::Checkpointed])? == 1,"Delivery ownership lost")?;
         require(tx.execute("UPDATE attempt_progress SET phase=?3,verified_tree='',evidence=context || char(10) || ?2 WHERE attempt_id=?1",params![run.attempt,reason,Phase::Check])? == 1,"Delivery proof missing")?;
         tx.commit().map_err(Into::into)

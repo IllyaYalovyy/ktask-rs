@@ -5,27 +5,27 @@
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
  #1 Origin task
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified              │
-│Attempt 1                                   ││Proof: result.txt contains verified                      │
-│Step: Execution                             ││Follow-ups: #3, #4 · Queue for details                   │
-│Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Log · following · attempt 1 · o: report ────────────────╮
-│Tokens none reported yet                    ││Execution started; results require checks, review and    │
-│? new tokens                                ││validation                                               │
-│Budget 0 of 3 used                          ││execution: codex/execution · new session                 │
-│Execution   … running                       ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
-│• Workflow · Implement · repair round 0/10  ││                                                         │
-│• Current task attempt recorded             ││                                                         │
-│• #1 created: Origin task                   ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                                                   │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push      │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                            │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• Workflow · Implement · repair round 0/10         ││Goal: Create result.txt containing verified       │
+│• Current task attempt recorded                    ││Proof: result.txt contains verified               │
+│• #1 created: Origin task                          ││Follow-ups: #3, #4 · Queue for details            │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -67,22 +67,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Que│Current Revision 1 · Origin task                                            │ted
  #1 Origin ta│Approval: ready · human: owner · Category: code (built-in, checks apply)    │
  Workflow · I│Goal: Create result.txt containing verified                                 │
-╭ Status ────│Acceptance: 1: result.txt contains verified                                 │nter Details]╮
-│Running · AI│execution: codex/execution / none                                           │             │
-│Attempt 1   │review: codex/review / none                                                 │             │
-│Step: Execut│validation: codex/validation / none                                         │             │
-│Model codex/│remediation: codex/remediation / none                                       │─────────────╯
-│Active <t>  │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │─────────────╮
-│Tokens none │Task usage: ? new tokens                                                    │eview and    │
-│? new tokens│Follow-up #3: Discovered follow-up                                          │             │
-│Budget 0 of │Follow-up #4: Second discovery                                              │             │
-│Execution   │Attempt 1 · #1: running · revision 1 · active <t> · waiting <t>             │             │
+╭ Workflow ──│Acceptance: 1: result.txt contains verified                                 │Path]─[o Log]╮
+│Implement · │execution: codex/execution / none                                           │             │
+│✓ Setup <t> │review: codex/review / none                                                 │ – Push      │
+│Workflow · I│validation: codex/validation / none                                         │             │
+│Budget 0 of │remediation: codex/remediation / none                                       │             │
+╰────────────│Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │─────────────╯
+╭ Activity · │Task usage: ? new tokens                                                    │nter Details]╮
+│• Workflow ·│Follow-up #3: Discovered follow-up                                          │rified       │
+│• Current ta│Follow-up #4: Second discovery                                              │             │
+│• #1 created│Attempt 1 · #1: running · revision 1 · active <t> · waiting <t>             │s            │
 │            │  Outcome: in progress                                                      │             │
-╰────────────│  Usage: 1 calls · uncached unknown · cache read unknown · cache write      │             │
-╭ Activity · │unknown · output unknown · ? new tokens                                     │             │
-│• Workflow ·│  execution: codex/execution / none · 1 calls · uncached unknown · cache    │             │
-│• Current ta│read unknown · cache write unknown · output unknown · ? new tokens ·        │             │
-│• #1 created│provider time <t>                                                           │             │
+│            │  Usage: 1 calls · uncached unknown · cache read unknown · cache write      │             │
+│            │unknown · output unknown · ? new tokens                                     │             │
+│            │  execution: codex/execution / none · 1 calls · uncached unknown · cache    │             │
+│            │read unknown · cache write unknown · output unknown · ? new tokens ·        │             │
+│            │provider time <t>                                                           │             │
 │            │Find output                                                                 │             │
 │            │▏                                                                           │             │
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
@@ -98,19 +98,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
  #1 Origin task
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-│Step: Execution             ││Follow-ups: #3, #4 · Queue for details│
-│Tokens none reported yet    │╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following · attempt 1 · o: repo╮
-╰────────────────────────────╯│Execution started; results require    │
-╭ Activity · #1 ───[l Events]╮│checks, review and validation         │
-│• Workflow · Implement ·    ││execution: codex/execution · new      │
-│  repair round 0/10         ││session                               │
-│• Current task attempt      ││                                      │
-│  recorded                  ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Workflow · Implement · repair  ││Goal: Create result.txt containi…│
+│  round 0/10                     ││Proof: result.txt contains verif…│
+│• Current task attempt recorded  ││Follow-ups: #3, #4 · Queue for d…│
+│• #1 created: Origin task        ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -167,27 +167,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
  #3 Discovered follow-up
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
-│Needs approval · AI                         ││Goal: Investigate discovered work                        │
-│No attempts yet                             ││Proof: Review the discovery                              │
-│Run blocked (2) · u Readiness               │╰─────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Needs approval. Review the task, then Approve or Reject. │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #3 ───────────────────[l Events]╮│                                                         │
-│• #3 follow-up draft from task #1, attempt  ││                                                         │
-│  #1: Discovered follow-up                  ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-│                                            ││                                                         │
-╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                  │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+│Pending revision 1 · needs approval · v Approve / n Reject                                             │
+│Run blocked (2) · u Readiness                                                                          │
+│Budget 0 of 3 used                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #3 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• #3 follow-up draft from task #1, attempt #1:     ││Goal: Investigate discovered work                 │
+│  Discovered follow-up                             ││Proof: Review the discovery                       │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #3 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -259,7 +259,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Needs approval   |   Queue 2 · History 2
  Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
  History · 2 shown / 2 total · closed tasks
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 2 / 2 · Finished Attempts Time Usage ──────────────────╮╭ Details ──────────────────────────╮
 │  #2   Done     Later task <date> 1 <t> 210 tkn                   ││Origin task                        │
 │› #1   Done     Origin task <date> 1 <t> 210 tkn                  ││#1 · Done · AI · finished <date>   │

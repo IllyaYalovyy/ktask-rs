@@ -353,6 +353,7 @@ mod tests {
                 worker_claim: None,
                 question: None,
                 steps: Vec::new(),
+                workflow: None,
                 lens_reviews: Vec::new(),
                 artifacts: Vec::new(),
                 resource_pause: None,

@@ -5,19 +5,19 @@
  Queue · Next #1: Recover a failed check
  #241 Repair first
  Ready · r Run starts a simulated attempt
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Goal                            │
-│No attempts yet             ││Proof: Check                          │
-│Budget 0 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following ─────────────────────╮
-│Cost <cost> (mock)          ││Ready. Run current to begin a         │
-╰────────────────────────────╯│simulated attempt.                    │
-╭ Activity ────────[l Events]╮│                                      │
-│• Cleanup blocked (mock) ·  ││                                      │
-│  work preserved · retry…   ││                                      │
-│• Workspace #241: useful    ││                                      │
-│  work checkpointed (mock);…││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Supervisor · No attempts yet                          │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → – Commit → – Push                                    │
+│Ready · r Run starts a simulated attempt                            │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Cleanup blocked (mock) · work  ││Goal: Goal                       │
+│  preserved · retry Run/Retry to…││Proof: Check                     │
+│• Workspace #241: useful work    ││                                 │
+│  checkpointed (mock); existing… ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #241 [r Run] [F8 More actions]
 Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

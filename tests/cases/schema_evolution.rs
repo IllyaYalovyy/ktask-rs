@@ -54,7 +54,7 @@ fn retained_data(db: &Connection) -> Result<Vec<Vec<Vec<rusqlite::types::Value>>
             "attempts" => {
                 "id,project_id,task_id,revision,number,state,execution_token,started_at_ms,finished_at_ms,active_ms,wait_reason,waiting_since_ms,resume_at_ms,outcome,failure_category,base_commit,head_commit,report"
             }
-            _ => "*",
+            _ => "id,project_id,task_id,attempt_id,occurred_at_ms,kind,level,message",
         };
         let mut query = db.prepare(&format!("SELECT {columns} FROM {table} ORDER BY rowid"))?;
         data.push(
@@ -116,6 +116,14 @@ fn previous_v1_opens_in_real_binary_with_history_and_tui_screen() -> Result {
         "Retained event"
     );
     assert_eq!(
+        db.query_row(
+            "SELECT workflow_key FROM events WHERE message = 'Retained event'",
+            [],
+            |row| row.get::<_, Option<String>>(0),
+        )?,
+        None
+    );
+    assert_eq!(
         db.query_row("SELECT sql FROM schema_migrations", [], |row| row
             .get::<_, String>(0))?,
         include_str!("../../migrations/0001_relational_state.sql")
@@ -149,6 +157,15 @@ fn previous_v1_opens_in_real_binary_with_history_and_tui_screen() -> Result {
         screen.contains("Retained task") && screen.contains("Current #1 · Failed")
     })?;
     crate::support::record("RECONCILED CURRENT SCREEN", false, &screen);
+    terminal.send("g")?;
+    let legacy = terminal.screen("legacy stage duration is unknown", |s| {
+        s.contains("Attempt workflow") && s.contains("time unknown")
+    })?;
+    crate::support::record("LEGACY WORKFLOW TIMING", false, &legacy);
+    terminal.send("\x1b")?;
+    terminal.screen("legacy workflow closed", |s| {
+        !s.contains("Attempt workflow")
+    })?;
     terminal.send("q")?;
     terminal.finish()?;
     Ok(())

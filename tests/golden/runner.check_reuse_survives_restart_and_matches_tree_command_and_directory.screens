@@ -1,3 +1,98 @@
+@@ MIXED BASELINE · 120x35 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Running · supervisor alive · <t> |   Queue 1 · History 1
+ Session: Run one · running · Workflow · Implement · repair round 0/10 · Run requested
+ #2 Reuse check
+ Workflow · Implement · repair round 0/10 · p Pause · s Stop
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                                                                  │
+│✓ Setup <t> → ✓ Baseline <t> → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                 │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                           │
+│Baseline reused from task #1 · verify                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Workflow · Implement · repair round 0/10                ││Goal: Create result.txt containing verified               │
+│• Workflow · Starting checks · repair round 0/10          ││Proof: result.txt contains verified                       │
+│• Current task attempt recorded                           ││                                                          │
+│• #2 created: Reuse check                                 ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#2 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MIXED BASELINE · 70x22 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Running · supervisor alive · <t> |   Queue 1 · History
+ Session: Run one · running · Workflow · Implement · repair round 0/1…
+ #2 Reuse check
+ Workflow · Implement · repair round 0/10 · p Pause · s Stop
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                │
+│✓ Setup <t> → ✓ Baseline <t> → ▶ Implement <t> → ○ Verify → ○ Review│
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
+│Baseline reused from task #1 · verify                               │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Workflow · Implement · repair  ││Goal: Create result.txt containi…│
+│  round 0/10                     ││Proof: result.txt contains verif…│
+│• Workflow · Starting checks ·   ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#2 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ EXECUTED AND REUSED CHECKS · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 2
+ Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
+ History · 2 shown / 2 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #2   Done     Reuse check <date> 1 <t> 210 tkn                            ││Reuse check                             │
+│  #1   Done     Firs╭ Attempt workflow ──────────────────────────────────────────────────────────╮ished <date>        │
+│                    │#2 Reuse check                                                              │                    │
+│                    │                                                                            │txt containing      │
+│                    │Attempt 1 · Done                                                            │                    │
+│                    │✓ Setup · passed · <t>                                                      │                    │
+│                    │✓ Baseline · passed · <t> · fresh · executed                                │ntains verified     │
+│                    │✓ Baseline · passed · reused from task #1 · verify                          │                    │
+│                    │✓ Implement · passed · <t>                                                  │w tokens            │
+│                    │✓ Verify · passed · <t> · fresh · executed                                  │                    │
+│                    │✓ Verify · passed · <t> · verify · executed                                 │                    │
+│                    │✓ Review · passed · <t>                                                     │cution / none       │
+│                    │✓ Validate · passed · <t>                                                   │ / none             │
+│                    │✓ Commit · passed · <t>                                                     │lidation / none     │
+│                    │                                                                            │emediation / none   │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │ctive <t>           │
+│                    │                                                                            │80 · cache read 120 │
+│                    │[Copy] [Close] [Up] [Down]                                                  │tput 30 · 210 new   │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#2 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REUSED BASELINE STEP · 120x35 · keyboard+mouse
  project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
@@ -8,31 +103,54 @@
 ╭ History · 1 / 2 · F│                                                                            │────────────────────╮
 │› #2   Done     Reus│Recorded steps (select Reviews or Failures for findings)                    │                    │
 │  #1   Done     Firs│Step 1 · check · succeeded                                                  │ished <date>        │
+│                    │Supervisor check fresh · succeeded: Check exited 0                          │                    │
+│                    │Suite results: {"suites":[],"errors":[]}                                    │txt containing      │
+│                    │Step 2 · check · succeeded                                                  │                    │
 │                    │Supervisor check verify · reused step #3 (attempt #1)                       │                    │
-│                    │Step 2 · execution · succeeded · codex/execution                            │txt containing      │
+│                    │Step 3 · execution · succeeded · codex/execution                            │ntains verified     │
 │                    │Worker claim (unverified): Verified result                                  │                    │
-│                    │Step 3 · check · succeeded                                                  │                    │
-│                    │Supervisor check verify · succeeded: Check exited 0                         │ntains verified     │
-│                    │Suite results: {"suites":[{"name":"framework summary at line                │                    │
-│                    │1","status":"passed","passed":3,"failed":0,"skipped":0,"evidence":"transcrip│w tokens            │
-│                    │t line 1"}],"errors":[]}                                                    │                    │
-│                    │Step 4 · review · succeeded · codex/review                                  │                    │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │cution / none       │
-│                    │Step 5 · validation · succeeded · codex/validation                          │ / none             │
-│                    │validation verdict · succeeded (open Reviews or Results for findings)       │lidation / none     │
-│                    │Accepted: validation passed                                                 │emediation / none   │
-│                    │                                                                            │ctive <t>           │
-│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │80 · cache read 120 │
-│                    │#3 verify · text/plain · 75 bytes                                           │tput 30 · 210 new   │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
+│                    │Step 4 · check · succeeded                                                  │w tokens            │
+│                    │Supervisor check fresh · succeeded: Check exited 0                          │                    │
+│                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
+│                    │Step 5 · check · succeeded                                                  │cution / none       │
+│                    │Supervisor check verify · succeeded: Check exited 0                         │ / none             │
+│                    │Suite results: {"suites":[{"name":"framework summary at line                │lidation / none     │
+│                    │1","status":"passed","passed":3,"failed":0,"skipped":0,"evidence":"transcrip│emediation / none   │
+│                    │t line 1"}],"errors":[]}                                                    │ctive <t>           │
+│                    │Step 6 · review · succeeded · codex/review                                  │80 · cache read 120 │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │tput 30 · 210 new   │
+│                    │Step 7 · validation · succeeded · codex/validation                          │                    │
+│                    │validation verdict · succeeded (open Reviews or Results for findings)       │                    │
+│                    │Accepted: validation passed                                                 │                    │
 │                    │                                                                            │                    │
 │                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-│                    │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                    │
-╰────────────────────│                                                                            │────────────────────╯
-#2 [C Copy to queue] ╰────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+╰────────────────────│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │────────────────────╯
+#2 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ EXECUTED AND REUSED CHECKS · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#2 Reuse check                                                      │
+│                                                                    │
+│Attempt 1 · Done                                                    │
+│✓ Setup · passed · <t>                                              │
+│✓ Baseline · passed · <t> · fresh · executed                        │
+│✓ Baseline · passed · reused from task #1 · verify                  │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · fresh · executed                          │
+│✓ Verify · passed · <t> · verify · executed                         │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REUSED BASELINE STEP · 70x22 · keyboard+mouse
  project
@@ -44,13 +162,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Recorded steps (select Reviews or Failures for findings)            │
 │Step 1 · check · succeeded                                          │
+│Supervisor check fresh · succeeded: Check exited 0                  │
+│Suite results: {"suites":[],"errors":[]}                            │
+│Step 2 · check · succeeded                                          │
 │Supervisor check verify · reused step #3 (attempt #1)               │
-│Step 2 · execution · succeeded · codex/execution                    │
+│Step 3 · execution · succeeded · codex/execution                    │
 │Worker claim (unverified): Verified result                          │
-│Step 3 · check · succeeded                                          │
-│Supervisor check verify · succeeded: Check exited 0                 │
-│Suite results: {"suites":[{"name":"framework summary at line        │
-│1","status":"passed","passed":3,"failed":0,"skipped":0,"evidence":"t│
+│Step 4 · check · succeeded                                          │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
 │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]            │

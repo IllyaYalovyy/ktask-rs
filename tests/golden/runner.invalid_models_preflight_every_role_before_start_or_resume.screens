@@ -5,33 +5,33 @@
  Session: Run one · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, m…
  #1 Invalid stored model
  Run blocked · execution model: command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medi
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · execution model: command conflict: execution effort "hight" is invalidaccepted values: minimal, low, m… │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel        ┃
 ┃codex/typo-model                                                                                                      ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/typo-model / hight              │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: execution effort        ││                                                                        │
-│  "hight" is invalid…                       ││                                                                        │
-│• #1 created: Invalid stored model          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: execution effort "hight" is invalid   ││Goal: Create result.txt containing verified               │
+│  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
+│• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraMo…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -42,33 +42,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,…
  #1 Invalid stored model
  Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, hi
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium,… │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel           ┃
 ┃codex/typo-model                                                                                                      ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: review effort "hight"   ││                                                                        │
-│  is invalid…                               ││                                                                        │
-│• #1 created: Invalid stored model          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: review effort "hight" is invalid      ││Goal: Create result.txt containing verified               │
+│  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
+│• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -79,33 +79,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, …
  #1 Invalid stored model
  Run blocked · validation model: command conflict: validation effort "hight" is invalidaccepted values: minimal, low, me
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · validation model: command conflict: validation effort "hight" is invalidaccepted values: minimal, low,… │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel       ┃
 ┃codex/typo-model                                                                                                      ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: validation effort       ││                                                                        │
-│  "hight" is invalid…                       ││                                                                        │
-│• #1 created: Invalid stored model          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: validation effort "hight" is invalid  ││Goal: Create result.txt containing verified               │
+│  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
+│• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraM…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -116,33 +116,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh,…
  #1 Invalid stored model
  Run blocked · remediation model: command conflict: remediation effort "hight" is invalidaccepted values: minimal, low,
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · remediation model: command conflict: remediation effort "hight" is invalidaccepted values: minimal, lo… │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel      ┃
 ┃codex/typo-model                                                                                                      ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: remediation effort      ││                                                                        │
-│  "hight" is invalid…                       ││                                                                        │
-│• #1 created: Invalid stored model          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: remediation effort "hight" is invalid ││Goal: Create result.txt containing verified               │
+│  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
+│• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 command conflict: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultra…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -153,33 +153,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, m…
  #1 Invalid stored model
  Paused · r Resume continues this attempt · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel        ┃
 ┃codex/typo-model                                                                                                      ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/typo-model / hight              │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Tokens none reported yet                    ││                                                                        │
-│none yet                                    ││                                                                        │
-│Budget 0 of 3 used                          ││                                                                        │
-│Run blocked (1) · u Readiness               ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: execution effort        ││                                                                        │
-│  "hight" is invalid…                       ││                                                                        │
-│• Fixture handoff                           ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Invalid stored model          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: execution effort "hight" is invalid   ││Goal: Create result.txt containing verified               │
+│  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
+│• Fixture handoff                                         ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraMo…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -190,33 +190,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,…
  #1 Invalid stored model
  Paused · r Resume continues this attempt · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel           ┃
 ┃codex/typo-model                                                                                                      ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Tokens none reported yet                    ││                                                                        │
-│none yet                                    ││                                                                        │
-│Budget 0 of 3 used                          ││                                                                        │
-│Run blocked (1) · u Readiness               ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: review effort "hight"   ││                                                                        │
-│  is invalid…                               ││                                                                        │
-│• Fixture handoff                           ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Invalid stored model          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: review effort "hight" is invalid      ││Goal: Create result.txt containing verified               │
+│  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
+│• Fixture handoff                                         ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -227,33 +227,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, …
  #1 Invalid stored model
  Paused · r Resume continues this attempt · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel       ┃
 ┃codex/typo-model                                                                                                      ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Tokens none reported yet                    ││                                                                        │
-│none yet                                    ││                                                                        │
-│Budget 0 of 3 used                          ││                                                                        │
-│Run blocked (1) · u Readiness               ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: validation effort       ││                                                                        │
-│  "hight" is invalid…                       ││                                                                        │
-│• Fixture handoff                           ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Invalid stored model          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: validation effort "hight" is invalid  ││Goal: Create result.txt containing verified               │
+│  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
+│• Fixture handoff                                         ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 command conflict: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraM…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -264,33 +264,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh,…
  #1 Invalid stored model
  Paused · r Resume continues this attempt · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel      ┃
 ┃codex/typo-model                                                                                                      ┃
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Tokens none reported yet                    ││                                                                        │
-│none yet                                    ││                                                                        │
-│Budget 0 of 3 used                          ││                                                                        │
-│Run blocked (1) · u Readiness               ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• command conflict: remediation effort      ││                                                                        │
-│  "hight" is invalid…                       ││                                                                        │
-│• Fixture handoff                           ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Invalid stored model          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: remediation effort "hight" is invalid ││Goal: Create result.txt containing verified               │
+│  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
+│• Fixture handoff                                         ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 command conflict: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultra…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

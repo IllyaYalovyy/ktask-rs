@@ -74,19 +74,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Pending original
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Persist a real task             │
-│No attempts yet             ││Proof: Survives restart               │
-│Run blocked (9) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• #1 created: Pending       ││Current.                              │
-│  original                  ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Run blocked · Missing check and role models · u Readiness           │
+│Run blocked (9) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #1 created: Pending original   ││Goal: Persist a real task        │
+│                                 ││Proof: Survives restart          │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -166,19 +166,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Pending original
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Persist a real task             │
-│No attempts yet             ││Proof: Survives restart               │
-│Run blocked (9) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• #1 created: Pending       ││Current.                              │
-│  original                  ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Run blocked · Missing check and role models · u Readiness           │
+│Run blocked (9) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #1 created: Pending original   ││Goal: Persist a real task        │
+│                                 ││Proof: Survives restart          │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -258,19 +258,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Run blocked · Missing project check · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Tokens none reported yet    │╰──────────────────────────────────────╯
-│Model codex/fixture-judge-2…│╭ Report · attempt 1 · o: raw log ─────╮
-│Active <t>                  ││Outcome: Failed check with review     │
-╰────────────────────────────╯│finding                               │
-╭ Activity · #1 ───[l Events]╮│                                      │
-│• Back to Pending; the next ││Review · failed · codex/fixture-model │
-│  Run starts fresh          ││verdict: review structured finding    │
-│• Failed check with review  ││                                      │
-│  finding                   ││Validation · failed ·                 │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup <t> → ○ Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
+│→ ✗ Validate <t> → ○ Commit → ○ Push                                │
+│Run blocked · Missing project check · u Readiness                   │
+│Run blocked (5) · u Readiness                                       │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Back to Pending; the next Run  ││Goal: Persist a real task        │
+│  starts fresh                   ││Proof: Survives restart          │
+│• Failed check with review       ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -350,19 +350,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Run blocked · Missing project check · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Tokens none reported yet    │╰──────────────────────────────────────╯
-│Model codex/fixture-judge-2…│╭ Report · attempt 1 · o: raw log ─────╮
-│Active <t>                  ││Outcome: Failed check with review     │
-╰────────────────────────────╯│finding                               │
-╭ Activity · #1 ───[l Events]╮│                                      │
-│• Back to Pending; the next ││Review · failed · codex/fixture-model │
-│  Run starts fresh          ││verdict: review structured finding    │
-│• Failed check with review  ││                                      │
-│  finding                   ││Validation · failed ·                 │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup <t> → ○ Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
+│→ ✗ Validate <t> → ○ Commit → ○ Push                                │
+│Run blocked · Missing project check · u Readiness                   │
+│Run blocked (5) · u Readiness                                       │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Back to Pending; the next Run  ││Goal: Persist a real task        │
+│  starts fresh                   ││Proof: Survives restart          │
+│• Failed check with review       ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

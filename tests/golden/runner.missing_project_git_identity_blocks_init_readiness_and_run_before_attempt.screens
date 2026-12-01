@@ -5,23 +5,23 @@
  Queue · last task
  #1 Needs a commit identity              ╭ Execution readiness ───────────────────────────────────────────────────────╮
  Run blocked · Git commit identity: Git u│Run blocked · 1 blocker(s)                                                  │
-╭ Status ────────────────────────────────│                                                                            │─────────────────────────[Enter Details]╮
-│Pending · AI                            │OK · Execution state                                                        │                                        │
-│No attempts yet                         │OK · Project checks                                                         │                                        │
-│Run blocked (1) · u Readiness           │OK · Approval                                                               │────────────────────────────────────────╯
-│Model codex/execution / none            │OK · Task                                                                   │────────────────────────────────────────╮
-│Budget 0 of 3 used                      │OK · execution model                                                        │fresh after setup; Run retries from     │
-│                                        │OK · review model                                                           │                                        │
-│                                        │OK · validation model                                                       │                                        │
-│                                        │OK · remediation model                                                      │                                        │
+╭ Workflow ──────────────────────────────│                                                                            │────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet   │OK · Execution state                                                        │                                        │
+│‖ Setup → – Baseline → ○ Implement → ○ V│OK · Project checks                                                         │                                        │
+│Run blocked · Git commit identity: Git u│OK · Approval                                                               │                                        │
+│Run blocked (1) · u Readiness           │OK · Task                                                                   │                                        │
+│Budget 0 of 3 used                      │OK · execution model                                                        │                                        │
+╰────────────────────────────────────────│OK · review model                                                           │────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────│OK · validation model                                                       │─────────────────────────[Enter Details]╮
+│• #1 created: Needs a commit identity   │OK · remediation model                                                      │ified                                   │
 │                                        │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                                        │
 │                                        │OK · Codex CLI                                                              │                                        │
 │                                        │OK · Read-only sandbox                                                      │                                        │
 │                                        │BLOCK · Git commit identity: Git user.name and user.email must be           │                                        │
 │                                        │configured for this project → git config user.name 'Your Name' && git       │                                        │
-╰────────────────────────────────────────│config user.email 'you@example.com'                                         │                                        │
-╭ Activity · #1 ───────────────────[l Eve│OK · Supervisor ownership                                                   │                                        │
-│• #1 created: Needs a commit identity   │OK · Worker ownership                                                       │                                        │
+│                                        │config user.email 'you@example.com'                                         │                                        │
+│                                        │OK · Supervisor ownership                                                   │                                        │
+│                                        │OK · Worker ownership                                                       │                                        │
 │                                        │OK · Workspace baseline                                                     │                                        │
 │                                        │                                                                            │                                        │
 │                                        │After fixing setup, Refresh here or press r on Current. Inspection creates  │                                        │
@@ -32,8 +32,8 @@
 │                                        │                                                                            │                                        │
 │                                        │                                                                            │                                        │
 │                                        ╰────────────────────────────────────────────────────────────────────────────╯                                        │
-│                                            ││                                                                                                                │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                                                              ││                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -44,23 +44,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Needs a commit identity
  Ready · r Run; checks and repair run aut╭ Execution readiness ───────────────────────────────────────────────────────╮
-╭ Status ────────────────────────────────│Can run · 0 blocker(s)                                                      │─────────────────────────[Enter Details]╮
-│Pending · AI                            │                                                                            │                                        │
-│No attempts yet                         │OK · Execution state                                                        │                                        │
-│Can run · u Readiness                   │OK · Project checks                                                         │────────────────────────────────────────╯
-│Model codex/execution / none            │OK · Approval                                                               │────────────────────────────────────────╮
-│Budget 0 of 3 used                      │OK · Task                                                                   │ws its log.                             │
-│                                        │OK · execution model                                                        │                                        │
-│                                        │OK · review model                                                           │                                        │
-│                                        │OK · validation model                                                       │                                        │
+╭ Workflow ──────────────────────────────│Can run · 0 blocker(s)                                                      │────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet   │                                                                            │                                        │
+│○ Setup → – Baseline → ○ Implement → ○ V│OK · Execution state                                                        │                                        │
+│Ready · r Run; checks and repair run aut│OK · Project checks                                                         │                                        │
+│Can run · u Readiness                   │OK · Approval                                                               │                                        │
+│Budget 0 of 3 used                      │OK · Task                                                                   │                                        │
+╰────────────────────────────────────────│OK · execution model                                                        │────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────│OK · review model                                                           │─────────────────────────[Enter Details]╮
+│• #1 created: Needs a commit identity   │OK · validation model                                                       │ified                                   │
 │                                        │OK · remediation model                                                      │                                        │
 │                                        │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                                        │
 │                                        │OK · Codex CLI                                                              │                                        │
 │                                        │OK · Read-only sandbox                                                      │                                        │
 │                                        │OK · Commit identity: Project Author <project@example.com>                  │                                        │
-╰────────────────────────────────────────│OK · Supervisor ownership                                                   │                                        │
-╭ Activity · #1 ───────────────────[l Eve│OK · Worker ownership                                                       │                                        │
-│• #1 created: Needs a commit identity   │OK · Workspace baseline                                                     │                                        │
+│                                        │OK · Supervisor ownership                                                   │                                        │
+│                                        │OK · Worker ownership                                                       │                                        │
+│                                        │OK · Workspace baseline                                                     │                                        │
 │                                        │                                                                            │                                        │
 │                                        │After fixing setup, Refresh here or press r on Current. Inspection creates  │                                        │
 │                                        │no attempt.                                                                 │                                        │
@@ -70,9 +70,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        │                                                                            │                                        │
 │                                        │                                                                            │                                        │
 │                                        ╰────────────────────────────────────────────────────────────────────────────╯                                        │
-│                                            ││                                                                                                                │
-│                                            ││                                                                                                                │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                                                              ││                                                                              │
+│                                                                              ││                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

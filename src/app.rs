@@ -79,6 +79,7 @@ pub enum Action {
     Breakdown,
     Answer,
     Output,
+    Workflow,
     Stats,
     Events,
     Import,
@@ -280,10 +281,17 @@ pub struct Screen {
     pub log_height: usize,
     pub follow: bool,
     log_follow_before_mouse_down: Option<bool>,
-    /// Show the raw log instead of the attempt report when a report exists.
-    pub show_log: bool,
+    pub(crate) output: Output,
+    pub(crate) workflow_config: crate::application::workflow::Config,
     pub quit: bool,
     pub last_tick: Instant,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Output {
+    Hidden,
+    Log,
+    Report,
 }
 
 /// The terminal application: view state and the workspace backend behind it.
@@ -399,7 +407,8 @@ impl Screen {
             log_height: 1,
             follow: true,
             log_follow_before_mouse_down: None,
-            show_log: false,
+            output: Output::Hidden,
+            workflow_config: Default::default(),
             quit: false,
             last_tick: Instant::now(),
         }
@@ -702,6 +711,7 @@ impl App {
                 KeyCode::Char('c') => Some(Action::Models),
                 KeyCode::Char('w') => Some(Action::Answer),
                 KeyCode::Char('o') => Some(Action::Output),
+                KeyCode::Char('g') => Some(Action::Workflow),
                 KeyCode::Char('e') => Some(Action::Edit),
                 KeyCode::Char('b') => Some(Action::Breakdown),
                 KeyCode::Char('i') => Some(Action::Investigate),
@@ -714,6 +724,7 @@ impl App {
                 }
             },
             View::History if code == KeyCode::Char('C') => Some(Action::CopyToQueue),
+            View::History if code == KeyCode::Char('g') => Some(Action::Workflow),
             View::History if code == KeyCode::Char('V') => Some(Action::InspectSection(4)),
             View::History if code == KeyCode::Char('F') => Some(Action::InspectSection(5)),
             View::Queue | View::History => match code {

@@ -1336,7 +1336,18 @@ impl Service {
             tx.execute("INSERT INTO ai_sessions(project_id,task_id,role,provider,provider_scope,state,created_at_ms,last_used_at_ms) VALUES (?1,?2,?3,?4,?5,'open',?6,?6)", params![self.project_id,run.task,role,model.provider,scope,now_ms()])?;
             (tx.last_insert_rowid(), None)
         };
-        tx.execute("INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,session_id,provider,model,effort,invocation,started_at_ms) SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,?5,'running',?6,?7,?8,?9,?10,?11 FROM attempt_steps WHERE attempt_id=?1", params![run.attempt,self.project_id,run.task,run.revision,role,session,model.provider,model.model,model.effort,if nudge {"nudge"} else if provider_session.is_some() {"resume"} else {"start"},now_ms()])?;
+        tx.execute(
+            "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
+                session_id,provider,model,effort,invocation,started_at_ms,workflow_phase,workflow_event_id)
+             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,?5,'running',?6,?7,?8,?9,?10,?11,
+                CASE WHEN ?5='execution' AND EXISTS(
+                    SELECT 1 FROM attempts WHERE id=?1 AND supervisor_repair_prompt IS NOT NULL
+                ) THEN 'fix' ELSE (SELECT phase FROM attempt_progress WHERE attempt_id=?1) END,
+                (SELECT id FROM events WHERE attempt_id=?1
+                    AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1)
+             FROM attempt_steps WHERE attempt_id=?1",
+            params![run.attempt,self.project_id,run.task,run.revision,role,session,model.provider,model.model,model.effort,if nudge {"nudge"} else if provider_session.is_some() {"resume"} else {"start"},now_ms()],
+        )?;
         let id = tx.last_insert_rowid();
         tx.execute("INSERT INTO model_calls(project_id,task_id,revision,step_id,session_id,role,provider,model,effort,request_key,state,started_at_ms) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,'running',?11)", params![self.project_id,run.task,run.revision,id,session,role,model.provider,model.model,model.effort,format!("{}:{id}",run.token),now_ms()])?;
         tx.commit()?;
@@ -1400,7 +1411,28 @@ impl Service {
         Ok(())
     }
     pub fn start_check(&self, run: &Run, check: &Check) -> Result<Step> {
-        self.db.connection().execute("INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,project_check_id,check_name,command,working_directory,timeout_ms,started_at_ms) SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,'check','running',?5,?6,?7,?8,?9,?10 FROM attempt_steps WHERE attempt_id=?1", params![run.attempt,self.project_id,run.task,run.revision,check.id,check.name,check.command,check.directory,check.timeout_ms,now_ms()])?;
+        self.db.connection().execute(
+            "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
+                project_check_id,check_name,command,working_directory,timeout_ms,started_at_ms,
+                workflow_phase,workflow_event_id)
+             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,'check','running',?5,?6,?7,?8,?9,?10,
+                (SELECT phase FROM attempt_progress WHERE attempt_id=?1),
+                (SELECT id FROM events WHERE attempt_id=?1
+                    AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1)
+             FROM attempt_steps WHERE attempt_id=?1",
+            params![
+                run.attempt,
+                self.project_id,
+                run.task,
+                run.revision,
+                check.id,
+                check.name,
+                check.command,
+                check.directory,
+                check.timeout_ms,
+                now_ms()
+            ],
+        )?;
         Ok(Step {
             id: self.db.connection().last_insert_rowid(),
             session: None,
@@ -1462,9 +1494,12 @@ impl Service {
             source.transcript.display()
         );
         require(tx.execute(
-            "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,project_check_id,check_name,command,working_directory,timeout_ms,source_tree,reused_from_step_id,exit_code,passed_count,failed_count,ignored_count,started_at_ms,finished_at_ms,report)
+            "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,project_check_id,check_name,command,working_directory,timeout_ms,source_tree,reused_from_step_id,exit_code,passed_count,failed_count,ignored_count,started_at_ms,finished_at_ms,report,workflow_phase,workflow_event_id)
              SELECT id,project_id,task_id,revision,(SELECT coalesce(max(ordinal),0)+1 FROM attempt_steps WHERE attempt_id=?1),
-                    'check','succeeded',?2,?3,?4,?5,?6,?7,?8,0,?9,?10,?11,?12,?12,?13
+                    'check','succeeded',?2,?3,?4,?5,?6,?7,?8,0,?9,?10,?11,?12,?12,?13,
+                    (SELECT phase FROM attempt_progress WHERE attempt_id=?1),
+                    (SELECT id FROM events WHERE attempt_id=?1
+                        AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1)
              FROM attempts WHERE id=?1 AND execution_token=?14 AND state='running'",
             params![run.attempt,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,source.step,source.counts.map(|c|c.passed),source.counts.map(|c|c.failed),source.counts.map(|c|c.ignored),now_ms(),report,run.token],
         )? == 1, "Runner lost ownership before recording the reused check")?;

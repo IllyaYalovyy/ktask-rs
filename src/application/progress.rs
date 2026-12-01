@@ -35,6 +35,23 @@ stored_names! {
     }
 }
 
+impl Phase {
+    pub(crate) fn label(self) -> &'static str {
+        match self {
+            Self::Baseline => "Starting checks",
+            Self::Implement => "Implement",
+            Self::Judge | Self::FinalJudge => "Remediate",
+            Self::Fix => "Fix",
+            Self::Integrate => "Integrate remote changes",
+            Self::Check => "Check",
+            Self::Review => "Review",
+            Self::Validate | Self::Decide => "Validate",
+            Self::VerifyFix => "Check the remediator's fix",
+            Self::Replanned | Self::Complete => "Complete",
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Progress {
     pub round: i64,
@@ -83,20 +100,9 @@ impl Progress {
     }
 
     pub fn label(&self) -> String {
-        let phase = match self.phase {
-            Phase::Baseline => "Starting checks",
-            Phase::Implement => "Implement",
-            Phase::Judge | Phase::FinalJudge => "Remediate",
-            Phase::Fix => "Fix",
-            Phase::Integrate => "Integrate remote changes",
-            Phase::Check => "Check",
-            Phase::Review => "Review",
-            Phase::Validate | Phase::Decide => "Validate",
-            Phase::VerifyFix => "Check the remediator's fix",
-            Phase::Replanned | Phase::Complete => "Complete",
-        };
         let label = format!(
-            "Workflow · {phase} · repair round {}/{REPAIR_ROUNDS}",
+            "Workflow · {} · repair round {}/{REPAIR_ROUNDS}",
+            self.phase.label(),
             self.round
         );
         match self.why.as_str() {
@@ -262,9 +268,9 @@ impl Service {
             ],
         )?;
         tx.execute(
-            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
-             VALUES (?1,?2,?3,?4,'workflow.progress','info',?5)",
-            params![self.project_id, run.task, run.attempt, now_ms(), label],
+            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key)
+             VALUES (?1,?2,?3,?4,'workflow.progress','info',?5,?6)",
+            params![self.project_id, run.task, run.attempt, now_ms(), label, progress.phase],
         )?;
         if let Some(decision) = decision {
             decision.record(&tx, run)?;

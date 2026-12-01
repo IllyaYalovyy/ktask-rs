@@ -150,15 +150,12 @@ pub struct Attempt {
     pub truncated: Option<crate::application::collection::Truncated>,
     /// Supervisor steps in order: (role label, state).
     pub steps: Vec<(String, String)>,
+    pub(crate) workflow: Option<crate::application::workflow::Workflow>,
     pub step: usize,
     pub cost_cents: usize,
     pub elapsed_ms: u64,
     pub waiting_ms: u64,
     pub usage: String,
-    pub usage_tokens: String,
-    /// The same counts for narrow screens, cache reads and writes together.
-    pub usage_tokens_short: String,
-    pub usage_cost: String,
 }
 impl Attempt {
     pub fn start(revision: Revision, session: usize) -> Self {
@@ -182,14 +179,12 @@ impl Attempt {
             resource: None,
             truncated: None,
             steps: Vec::new(),
+            workflow: None,
             step: 0,
             cost_cents: 0,
             elapsed_ms: 0,
             waiting_ms: 0,
             usage: String::new(),
-            usage_tokens: String::new(),
-            usage_tokens_short: String::new(),
-            usage_cost: String::new(),
         }
     }
 }
@@ -432,25 +427,6 @@ pub fn running_step(task: &Task) -> Option<&str> {
         .map(|(label, _)| label.as_str())
 }
 
-/// The role whose model is at work: the workflow phase of a running attempt, else its
-/// latest step. The judge plans with the remediation model; the worker fixes with execution's.
-pub fn active_role(task: &Task) -> usize {
-    let attempt = task.attempts.last();
-    let role = attempt
-        .and_then(|a| a.steps.last())
-        .map(|(label, _)| label.as_str());
-    let phase = attempt
-        .filter(|_| task.status() == Status::Running)
-        .and_then(|a| a.supervisor_status.strip_prefix("Workflow · "))
-        .and_then(|report| report.split(" · ").next());
-    match phase.or(role) {
-        Some("Review") => 1,
-        Some("Validate" | "Validation") => 2,
-        Some("Remediate" | "Check the remediator's fix" | "Remediation") => 3,
-        _ => 0,
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -527,21 +503,18 @@ mod tests {
     }
 
     #[test]
-    fn active_phase_and_role_follow_the_running_step() {
+    fn active_phase_follows_the_running_step() {
         let mut task = Task::pending(1, "t");
-        assert_eq!(active_role(&task), 0);
         task.attempts.push(attempt(
             &[("Execution", "succeeded"), ("Review", "running")],
             "",
         ));
         assert_eq!(active_phase(&task), "Independent review of the changes");
-        assert_eq!(active_role(&task), 1);
         task.attempts.push(attempt(
             &[("Execution", "succeeded")],
             "Workflow · Remediate · round 2",
         ));
         assert_eq!(active_phase(&task), "Workflow · Remediate · round 2");
-        assert_eq!(active_role(&task), 3);
         task.attempts.push(attempt(&[("Checks", "running")], ""));
         assert_eq!(active_phase(&task), "Checking: Checks");
     }

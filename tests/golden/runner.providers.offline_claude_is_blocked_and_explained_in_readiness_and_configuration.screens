@@ -5,23 +5,23 @@
  Queue · last task
  #1 Offline Claude             ╭ Execution readiness ───────────────────────────────────────────────────────╮
  Run blocked · Writable workers│Run blocked · 1 blocker(s)                                                  │laude Code cannot enforce Agent
-╭ Status ──────────────────────│                                                                            │───────────────[Enter Details]╮
-│Pending · AI                  │OK · Execution state                                                        │                              │
-│No attempts yet               │OK · Project checks                                                         │                              │
-│Run blocked (1) · u Readiness │OK · Approval                                                               │──────────────────────────────╯
-│Model claude/execution / none │OK · Task                                                                   │──────────────────────────────╮
-│Budget 0 of 3 used            │OK · execution model                                                        │action. Refresh after setup;  │
-│                              │OK · review model                                                           │                              │
-│                              │OK · validation model                                                       │                              │
-│                              │OK · remediation model                                                      │                              │
+╭ Workflow ────────────────────│                                                                            │──────────────────────────────╮
+│Setup · Next: Owner · No attem│OK · Execution state                                                        │                              │
+│‖ Setup → – Baseline → ○ Imple│OK · Project checks                                                         │                              │
+│Run blocked · Writable workers│OK · Approval                                                               │laude Code cannot enforce Age…│
+│Run blocked (1) · u Readiness │OK · Task                                                                   │                              │
+│Budget 0 of 3 used            │OK · execution model                                                        │                              │
+╰──────────────────────────────│OK · review model                                                           │──────────────────────────────╯
+╭ Activity · #1 ───────────────│OK · validation model                                                       │───────────────[Enter Details]╮
+│• #1 created: Offline Claude  │OK · remediation model                                                      │ified                         │
 │                              │BLOCK · Writable workers (execution and repair) · Agent network Off ·       │                              │
 │                              │Claude Code: command conflict: Claude Code cannot enforce Agent network Off │                              │
 │                              │for writable workers; set Agent network On or choose Codex for execution    │                              │
 │                              │and repair → Esc, 4 Config, e Preferences: Agent network On; or m Models:   │                              │
 │                              │Codex execution                                                             │                              │
-╰──────────────────────────────│OK · Claude Code CLI                                                        │                              │
-╭ Activity · #1 ───────────────│OK · Read-only sandbox                                                      │                              │
-│• #1 created: Offline Claude  │OK · Commit identity: Project Author <project@example.com>                  │                              │
+│                              │OK · Claude Code CLI                                                        │                              │
+│                              │OK · Read-only sandbox                                                      │                              │
+│                              │OK · Commit identity: Project Author <project@example.com>                  │                              │
 │                              │OK · Supervisor ownership                                                   │                              │
 │                              │OK · Worker ownership                                                       │                              │
 │                              │OK · Workspace baseline                                                     │                              │
@@ -34,8 +34,8 @@
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

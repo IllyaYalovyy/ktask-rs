@@ -1114,15 +1114,18 @@ fn retargeted_direct_repair_edits_survive_pause_and_resume_in_real_pty() -> Resu
         .then_some(()))
     })?;
     let running = t.screen("repair running", |s| {
-        s.contains("repair: codex/execution · new session") && {
-            s.contains("p Pause") && s.contains("Step: Repair")
-        }
+        s.contains("▶ Repair")
+            && s.contains("p Pause")
+            && s.contains("Repair · Next:")
+            && s.contains("↶ Sync → Repair · Remote rebase conflict")
     })?;
     t.send("p")?;
     let paused = t.screen("repair paused", |s| {
-        s.contains("Paused; worker stopped, Resume continues") && {
-            s.contains("Paused · runner stopped") && s.contains("r Resume")
-        }
+        s.contains("Paused; worker stopped, Resume continues")
+            && s.contains("Paused · runner stopped")
+            && s.contains("r Resume")
+            && s.contains("‖ Repair ")
+            && s.contains("× Sync ")
     })?;
     let attempt: i64 = f
         .db()?
@@ -1486,11 +1489,63 @@ exec /usr/bin/git "$@"
     f.ok(&["pause"])?;
     assert!(runner.0.wait()?.success());
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
+    for (cols, rows) in [(70, 22), (120, 35)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            let screen = t.screen("paused push still shows its PR workflow", |s| {
+                s.contains("Push · Next: Owner") && s.contains("‖ Push") && s.contains("○ PR")
+            })?;
+            support::record("PAUSED PR PUSH", mouse, &screen);
+            press(&mut t, mouse, "g Path", "g")?;
+            let path = t.screen("recorded commit kept across interruption", |s| {
+                s.contains("Attempt workflow")
+                    && s.contains("✓ Commit · passed")
+                    && s.contains("Current · Push · waiting")
+            })?;
+            support::record("PAUSED PR PATH", mouse, &path);
+            t.send("\x1b")?;
+            t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
     peer_commit(&f, "main", "remote.txt")?;
     f.ok(&["run", "--one"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert!(f.root.join("remote.txt").exists());
-    one_attempt(&f)
+    one_attempt(&f)?;
+    for (cols, rows) in [(70, 22), (120, 35)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("no more current work", |s| s.contains("Queue complete"))?;
+            press(&mut t, mouse, "3 History", "3")?;
+            t.screen("delivered task", |s| {
+                shows_view(s, "History") && s.contains("Reconcile pushed")
+            })?;
+            press(&mut t, mouse, "g Path", "g")?;
+            let complete = |s: &str| s.contains("✓ Push · passed") && s.contains("✓ PR · passed");
+            let path = t.screen("delivery path", |s| s.contains("Attempt workflow"))?;
+            let path = if complete(&path) {
+                path
+            } else {
+                if mouse {
+                    t.wheel(true, 35, 10)?;
+                    t.wheel(true, 35, 10)?;
+                    t.wheel(true, 35, 10)?;
+                    t.wheel(true, 35, 10)?;
+                } else {
+                    t.send("\x1b[4~")?;
+                }
+                t.screen("completed push and pull request", complete)?
+            };
+            support::record("FINISHED PR PATH", mouse, &path);
+            t.send("\x1b")?;
+            t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    Ok(())
 }
 #[test]
 fn external_pr_branch_tip_is_never_overwritten() -> Result {

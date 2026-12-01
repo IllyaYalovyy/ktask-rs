@@ -5,19 +5,19 @@
  Session: Run one · stopped · Task #1 stopped (review): Remediation d…
  #1 Mandatory evidence cannot be waived
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Repair · Next: Owner · Attempt 1                                    │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺          │
+│→ ✗ Review×23 <t> → ✗ Validate×23 <t> → ✗ Repair×25 <t> → ○ Commit  │
+│→ – Push                                                            │
+│Remediation did not finish the task after 3 remediator turns. Work …│
+│↶ Validate → Repair · Mandatory proof is missing · Blockers remain …│
+│Verify reused from task #1 · build                                  │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Remediation did not finish the task after 3 remediator      ┃
-┃turns. Work and evidence are retained.                              ┃
-┃Not resolved automatically: The worker's rounds and the remediator's┃
-┃turns are used up; what to accept or change is your decision.       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Failed · AI                 ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-╰────────────────────────────╯╰──────────────────────────────────────╯
-╭ Activity · #1 ───[l Events]╮╭ Report · attempt 1 · o: raw log ─────╮
-│• Remediation did not       ││Outcome: Remediation did not finish   │
-╰────────────────────────────╯╰──────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · Task #1 stopped (review): Remediation d…
  #1 Mandatory evidence cannot be waived
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Repair · Next: Owner · Attempt 1                                    │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺          │
+│→ ✓ Review×23 <t> → ✗ Validate×23 <t> → ✗ Repair×25 <t> → ○ Commit  │
+│→ – Push                                                            │
+│Remediation did not finish the task after 3 remediator turns. Work …│
+│↶ Validate → Repair · result.txt:1: boundary case needs correction …│
+│Verify reused from task #1 · build                                  │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Remediation did not finish the task after 3 remediator      ┃
-┃turns. Work and evidence are retained.                              ┃
-┃Not resolved automatically: The worker's rounds and the remediator's┃
-┃turns are used up; what to accept or change is your decision.       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Failed · AI                 ││Goal: Create result.txt containing ve…│
-│Attempt 1                   ││Proof: result.txt contains verified   │
-╰────────────────────────────╯╰──────────────────────────────────────╯
-╭ Activity · #1 ───[l Events]╮╭ Report · attempt 1 · o: raw log ─────╮
-│• Remediation did not       ││Outcome: Remediation did not finish   │
-╰────────────────────────────╯╰──────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -5,27 +5,27 @@
  Session: Queue · waiting · Human task #2 needs Mark done
  #2 Final owner gate
  Human task · D Mark done when it is done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Pending · Human                             ││Goal: Acknowledge completion                        │
-│No attempts yet                             ││Proof: Owner acknowledged                           │
-│Run blocke╭ Mark done #2 Final owner gate ─────────────────────────────────────────────╮──────────╯
-│Model code│Records the task as done by your decision and moves it to History.          │──────────╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → – Baseline → – Implement → – Verify → – Review → – Validate → – Commit → – Push         │
+│Human task╭ Mark done #2 Final owner gate ─────────────────────────────────────────────╮          │
+│Run blocke│Records the task as done by your decision and moves it to History.          │          │
 │Budget 0 o│A live attempt stops first and its uncommitted changes are stashed; commit  │          │
-│          │them first to keep them in the tree.                                        │          │
-│          │                                                                            │          │
-│          │Reason (optional)                                                           │          │
+╰──────────│them first to keep them in the tree.                                        │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #2 creat│Reason (optional)                                                           │          │
 │          │▏                                                                           │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-╰──────────│                                                                            │          │
-╭ Activity │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• #2 creat│                                                                            │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

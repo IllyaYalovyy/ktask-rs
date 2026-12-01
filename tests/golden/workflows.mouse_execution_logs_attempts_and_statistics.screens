@@ -5,19 +5,19 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Running · AI                ││Goal: Include every task on the final…│
-│Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
-│Cost <cost> (mock)          ││Executor: economy / medium · revision │
-╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity ────────[l Events]╮│                                      │
-│• Current running ·         ││                                      │
-│  simulation only           ││                                      │
-│• Workspace #1: retained    ││                                      │
-│  for same-task…            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Implement · Next: Worker · Attempt 2                                │
+│○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
+│→ ○ Validate → – Commit → – Push                                    │
+│Running (simulated) · p Pause · s Stop                              │
+│Simulation · step 0/6                                               │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+│Executor: economy / medium · revision 1 · session 1 (mock)          │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,19 +28,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Paused · r Resume continues this attempt · s Stop returns it to Pendi
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Paused · AI                 ││Goal: Include every task on the final…│
-│Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
-│Budget 1 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
-│Cost <cost> (mock)          ││Executor: economy / medium · revision │
-╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity ────────[l Events]╮│Paused by user; progress retained     │
-│• Current paused · later    ││                                      │
-│  tasks will not start      ││                                      │
-│• Current running ·         ││                                      │
-│  simulation only           ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
+│Implement · Next: Owner · Attempt 2                                 │
+│○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
+│→ ○ Validate → – Commit → – Push                                    │
+│Paused · r Resume continues this attempt · s Stop returns it to Pen…│
+│Simulation · step 0/6                                               │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+│Executor: economy / medium · revision 1 · session 1 (mock)          │
+│Paused by user; progress retained                                   │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #3: Choose the export format
  #2 Approve the queue interaction
  Human task · D Mark done when it is done
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · Human             ││Goal: Inspect the queue and mark the …│
-│No attempts yet             ││Proof: A person confirms the interact…│
-│Budget 0 of 3 used          │╰──────────────────────────────────────╯
-│Model economy / medium      │╭ Log · following ─────────────────────╮
-│Cost <cost> (mock)          ││Human task: do the work, then D Mark  │
-╰────────────────────────────╯│done.                                 │
-╭ Activity ────────[l Events]╮│                                      │
-│• #1 done · Marked done by  ││                                      │
-│  owner                     ││                                      │
-│• Check failed · later      ││                                      │
-│  tasks remain pending      ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│○ Setup → – Baseline → – Implement → – Verify → – Review            │
+│→ – Validate → – Commit → – Push                                    │
+│Human task · D Mark done when it is done                            │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #1 done · Marked done by owner ││Goal: Inspect the queue and mark…│
+│• Check failed · later tasks     ││Proof: A person confirms the int…│
+│  remain pending                 ││                                 │
+│• Current running · simulation   ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [D Mark done] [F8 More actions]
 #1 done · Marked done by owner
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,19 +74,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #3 Choose the export format
  The worker needs your answer · r Answer · s Stop returns it to Pendin
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Needs input · AI            ││Goal: Make the requested change.      │
-│Attempt 1 · step <n>/6      ││Proof: Automated checks pass.         │
-│Budget 0 of 3 used          │╰──────────────────────────────────────╯
-│Waiting for your answer · r │╭ Question from the worker ──[w Answer]╮
-│Model economy / medium      ││Which export format should be used?   │
-╰────────────────────────────╯╰──────────────────────────────────────╯
-╭ Activity ────────[l Events]╮╭ Log · following · attempt 1 ─────────╮
-│• Current task needs your   ││1 · session 3 (mock)                  │
-│  answer                    ││Executor: inspected the task          │
-│• Current running ·         ││QUESTION: Which export format should  │
-│  simulation only           ││be used?                              │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                 │
+│○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
+│→ ○ Validate → – Commit → – Push                                    │
+│The worker needs your answer · r Answer · s Stop returns it to Pend…│
+│Simulation · step 2/6                                               │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Question from the work[w Answer]╮
+│• Current task needs your answer ││Which export format should be    │
+│• Current running · simulation   ││used?                            │
+│  only                           ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #3 [r Answer] [F8 More actions] [Copy]
 Current task needs your answer
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -108,8 +108,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  simulation only           ││be used?                              │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+│  only                           ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #3 [r Answer] [F8 More actions]
 Sent 19 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

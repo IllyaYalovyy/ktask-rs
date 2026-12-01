@@ -5,19 +5,19 @@
  Queue · Next #2: AI work waiting behind the owner
  #1 Owner decision
  Human task · D Mark done when it is done
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · Human             ││Goal: Decide                          │
-│No attempts yet             ││Proof: Decision recorded              │
-│Run blocked (1) · u Readines│╰──────────────────────────────────────╯
-│Model codex/execution / none│╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Human task: do the work, then D Mark  │
-╰────────────────────────────╯│done.                                 │
-╭ Activity · #1 ───[l Events]╮│                                      │
-│• #1 created: Owner decision││                                      │
-│                            ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│○ Setup → – Baseline → – Implement → – Verify → – Review            │
+│→ – Validate → – Commit → – Push                                    │
+│Human task · D Mark done when it is done                            │
+│Run blocked (1) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #1 created: Owner decision     ││Goal: Decide                     │
+│                                 ││Proof: Decision recorded         │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [D Mark done] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,27 +74,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: AI work waiting behind the owner
  #1 Owner decision
  Human task · D Mark done when it is done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · Human                             ││Goal: Decide                                                            │
-│No attempts yet                             ││Proof: Decision recorded                                                │
-│Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Human task: do the work, then D Mark done.                              │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• #1 created: Owner decision                ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline → – Implement → – Verify → – Review → – Validate → – Commit → – Push                             │
+│Human task · D Mark done when it is done                                                                              │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Owner decision                              ││Goal: Decide                                              │
+│                                                          ││Proof: Decision recorded                                  │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [D Mark done] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

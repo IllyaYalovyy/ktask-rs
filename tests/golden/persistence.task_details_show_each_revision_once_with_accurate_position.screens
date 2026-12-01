@@ -5,25 +5,25 @@
  Queue · last task             ╭ Task details / attempts ───────────────────────────────────────────────────╮
  #1 Current ready revision     │#1 v3 · Needs approval · ai                                                 │
  Pending revision 3 · needs app│Current ready revision                                                      │
-╭ Status ──────────────────────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │───────────────[Enter Details]╮
-│Needs approval · AI           │completion                                                                  │                              │
-│No attempts yet               │Current Revision 2 · Current ready revision                                 │                              │
-│Run blocked (10) · u Readiness│Approval: ready · human: owner · Category: code (built-in, checks apply)    │──────────────────────────────╯
-│Model unconfigured / none     │Goal: Approved goal                                                         │──────────────────────────────╮
-│Budget 0 of 3 used            │Acceptance: 1: Survives restart                                             │action. Refresh after setup;  │
-│                              │execution: unconfigured                                                     │                              │
-│                              │review: unconfigured                                                        │                              │
-│                              │validation: unconfigured                                                    │                              │
-│                              │remediation: unconfigured                                                   │                              │
-│                              │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                              │
+╭ Workflow ────────────────────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │──────────────────────────────╮
+│Setup · Next: Owner · No attem│completion                                                                  │                              │
+│‖ Setup → ○ Baseline → ○ Imple│Current Revision 2 · Current ready revision                                 │                              │
+│Pending revision 3 · needs app│Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│Run blocked (10) · u Readiness│Goal: Approved goal                                                         │                              │
+│Budget 0 of 3 used            │Acceptance: 1: Survives restart                                             │                              │
+╰──────────────────────────────│execution: unconfigured                                                     │──────────────────────────────╯
+╭ Activity · #1 ───────────────│review: unconfigured                                                        │───────────────[Enter Details]╮
+│• #1 revision 3 saved         │validation: unconfigured                                                    │                              │
+│• #1 revision 2 saved         │remediation: unconfigured                                                   │                              │
+│• #1 created: Original revisio│Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                              │
 │                              │Task usage: none yet                                                        │                              │
 │                              │Earlier Revision 1 · Original revision                                      │                              │
 │                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
-╰──────────────────────────────│Goal: Persist a real task                                                   │                              │
-╭ Activity · #1 ───────────────│Acceptance: 1: Survives restart                                             │                              │
-│• #1 revision 3 saved         │execution: unconfigured                                                     │                              │
-│• #1 revision 2 saved         │review: unconfigured                                                        │                              │
-│• #1 created: Original revisio│validation: unconfigured                                                    │                              │
+│                              │Goal: Persist a real task                                                   │                              │
+│                              │Acceptance: 1: Survives restart                                             │                              │
+│                              │execution: unconfigured                                                     │                              │
+│                              │review: unconfigured                                                        │                              │
+│                              │validation: unconfigured                                                    │                              │
 │                              │remediation: unconfigured                                                   │                              │
 │                              │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                              │
 │                              │Newer draft revision 3 (needs approval)                                     │                              │

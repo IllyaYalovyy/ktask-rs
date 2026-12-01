@@ -5,32 +5,32 @@
  Session: Run one · running · Workflow · Review · repair round 0/10 · Run requested
  #1 Visible check counts
  Workflow · Review · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Step: Review                                │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/review / none                   │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Active <t>                                  ││Execution started; results require checks, review and validation        │
-│Tokens 60 new · 40 cached · 10 out          ││execution: codex/execution · new session                                │
-│70 new tokens + 1 call(s) unreported        ││Worker claim (unverified) · complete: Verified result                   │
-│Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✓ succeeded                     ││Check build: printf 'test result: ok. 3 passed; 0 failed; 1 ignored; 0  │
-│Review      … running                       ││measured; 0 filtered out\n'; test -f result.txt (timeout 3600000 ms)    │
-│                                            ││test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered  │
-│                                            ││out                                                                     │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│Check build: 3 passed, 0 failed, 1 ignored                              │
-│• Workflow · Review · repair round 0/10     ││review: codex/review · new session                                      │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Visible check counts          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+│Review · Next: Reviewer · Attempt 1                                                                                   │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ▶ Review <t> → ○ Validate → ○ Commit → – Push             │
+│Workflow · Review · repair round 0/10 · p Pause · s Stop                                                              │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│Worker claim (unverified) · complete: Verified result                                                                 │
+│Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
+│Check build: printf 'test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out\n'; test -f           │
+│result.txt (timeout 3600000 ms)                                                                                       │
+│test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out                                            │
+│                                                                                                                      │
+│Check build: 3 passed, 0 failed, 1 ignored                                                                            │
+│review: codex/review · new session                                                                                    │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -41,32 +41,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Visible check counts
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/review / none                   │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
-│Tokens 60 new · 40 cached · 10 out          ││Outcome: paused                                                         │
-│70 new tokens + 1 call(s) unreported        ││                                                                        │
-│Budget 0 of 3 used                          ││Worker claim (unverified):                                              │
-│Can run · u Readiness                       ││Verified result                                                         │
-│Execution   ✓ succeeded                     ││                                                                        │
-│Checks      ✓ succeeded                     ││Supervisor check build · succeeded                                      │
-│Review      ! interrupted                   ││Check build: 3 passed, 0 failed, 1 ignored                              │
-│                                            ││Check exited 0                                                          │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│Review · interrupted · codex/review verdict: Paused; useful work and    │
-╭ Activity · #1 ───────────────────[l Events]╮│session retained                                                        │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Paused; useful work and session retained  ││Supervisor outcome: Paused; useful work and session retained            │
-│• Pause requested; stopping worker          ││                                                                        │
-│• Workflow · Review · repair round 0/10     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Visible check counts          ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Log]╮
+│Review · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push             │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Report · attempt 1 ───────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Outcome: paused                                                                                                       │
+│                                                                                                                      │
+│Worker claim (unverified):                                                                                            │
+│Verified result                                                                                                       │
+│                                                                                                                      │
+│Supervisor check build · succeeded                                                                                    │
+│Check build: 3 passed, 0 failed, 1 ignored                                                                            │
+│Check exited 0                                                                                                        │
+│                                                                                                                      │
+│Review · interrupted · codex/review verdict: Paused; useful work and session retained                                 │
+│                                                                                                                      │
+│Supervisor outcome: Paused; useful work and session retained                                                          │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -77,32 +77,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Visible check counts
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/review / none                   │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
-│Tokens 60 new · 40 cached · 10 out          ││Outcome: paused                                                         │
-│70 new tokens + 1 call(s) unreported        ││                                                                        │
-│Budget 0 of 3 used                          ││Worker claim (unverified):                                              │
-│Can run · u Readiness                       ││Verified result                                                         │
-│Execution   ✓ succeeded                     ││                                                                        │
-│Checks      ✓ succeeded                     ││Supervisor check build · succeeded                                      │
-│Review      ! interrupted                   ││Check build: 3 passed, 0 failed, 1 ignored                              │
-│                                            ││Check exited 0                                                          │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│Review · interrupted · codex/review verdict: Paused; useful work and    │
-╭ Activity · #1 ───────────────────[l Events]╮│session retained                                                        │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Paused; useful work and session retained  ││Supervisor outcome: Paused; useful work and session retained            │
-│• Pause requested; stopping worker          ││                                                                        │
-│• Workflow · Review · repair round 0/10     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Visible check counts          ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Log]╮
+│Review · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push             │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Report · attempt 1 ───────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Outcome: paused                                                                                                       │
+│                                                                                                                      │
+│Worker claim (unverified):                                                                                            │
+│Verified result                                                                                                       │
+│                                                                                                                      │
+│Supervisor check build · succeeded                                                                                    │
+│Check build: 3 passed, 0 failed, 1 ignored                                                                            │
+│Check exited 0                                                                                                        │
+│                                                                                                                      │
+│Review · interrupted · codex/review verdict: Paused; useful work and session retained                                 │
+│                                                                                                                      │
+│Supervisor outcome: Paused; useful work and session retained                                                          │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

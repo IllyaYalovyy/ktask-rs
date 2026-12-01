@@ -5,31 +5,31 @@
  Queue · Next #2: Pending done
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
-│Tokens none reported╭ Mark done #1 Failed current ───────────────────────────────────────────────╮                    │
-│? new tokens        │Records the task as done by your decision and moves it to History.          │                    │
-│Budget 1 of 3 used  │A live attempt stops first and its uncommitted changes are stashed; commit  │w structured finding│
-│Run blocked (2) · u │them first to keep them in the tree.                                        │                    │
-│Review      ✗ failed│                                                                            │alidation           │
-│Validation  ✗ failed│Reason (optional)                                                           │                    │
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                                    │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit → ○ Push                 │
+│Failed check with review finding                                                                                      │
+│Budget 1 of 3 used                                                                                                    │
+╰────────────────────╭ Mark done #1 Failed current ───────────────────────────────────────────────╮────────────────────╯
+╭ Activity · #1 ─────│Records the task as done by your decision and moves it to History.          │─────[Enter Details]╮
+│• Failed check with │A live attempt stops first and its uncommitted changes are stashed; commit  │                    │
+│• Current task attem│them first to keep them in the tree.                                        │                    │
+│• #1 created: Failed│                                                                            │                    │
+│                    │Reason (optional)                                                           │                    │
 │                    │▏                                                                           │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 ─────│                                                                            │                    │
-│• Failed check with ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Failed current                ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -40,31 +40,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #2 Pending done
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Persist a real task                                               │
-│No attempts yet                             ││Proof: Survives restart                                                 │
-│Run blocked (5) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
-│Model unconfigured / none                   │╭ Log · following ───────────────────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                                            ││Refresh after setup; Run retries from Current.                          │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
-│• #2 created: Pending done                  ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Run blocked · Missing check and role models · u Readiness                                                             │
+│Run blocked (5) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #2 created: Pending done                                ││Goal: Persist a real task                                 │
+│                                                          ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

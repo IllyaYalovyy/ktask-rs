@@ -19,6 +19,7 @@ pub(crate) const APPROVAL: &str = "Approval";
 /// Everything the screens are drawn from, as one read of the store.
 pub(crate) struct ProjectData {
     pub session: Option<ExecutionSession>,
+    pub workflow_config: domain::workflow::Config,
     pub launch_storage_pause: Option<domain::retention::LaunchStoragePause>,
     pub queue: Vec<domain::Task>,
     pub history: Vec<domain::Task>,
@@ -43,6 +44,7 @@ pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, 
         let launch_storage_pause = service.launch_storage_pause().map_err(|e| e.to_string())?;
         Ok(ProjectData {
             session: snapshot.session,
+            workflow_config: snapshot.workflow_config,
             launch_storage_pause,
             queue: snapshot.queue,
             history: snapshot.history,
@@ -105,6 +107,7 @@ pub(crate) fn show(
         .map(|t| (t.id as usize, t))
         .collect();
     screen.execution_session = data.session;
+    screen.workflow_config = data.workflow_config;
     screen.launch_storage_pause = data.launch_storage_pause;
     screen.supervisor_alive = Some(data.supervisor_alive);
     screen.queue = queue;
@@ -123,7 +126,7 @@ pub(crate) fn show(
         .collect();
     if screen.current().map(|t| t.id) != previous {
         screen.follow = true;
-        screen.show_log = false;
+        screen.output = crate::app::Output::Hidden;
         screen.log_offset = 0;
     }
     screen.reconcile();

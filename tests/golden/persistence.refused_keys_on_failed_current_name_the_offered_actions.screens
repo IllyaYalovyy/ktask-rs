@@ -5,31 +5,31 @@
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
-│Tokens none reported yet                    ││Outcome: Failed check with review finding                               │
-│? new tokens                                ││                                                                        │
-│Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict: review structured finding│
-│Run blocked (6) · u Readiness               ││                                                                        │
-│Review      ✗ failed                        ││Validation · failed · codex/fixture-model verdict: validation           │
-│Validation  ✗ failed                        ││structured finding                                                      │
-│                                            ││                                                                        │
-│                                            ││Supervisor outcome: Failed check with review finding                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Failed check with review finding          ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Failed current                ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                                    │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit → ○ Push                 │
+│Failed check with review finding                                                                                      │
+│Budget 1 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Failed check with review finding                        ││Goal: Persist a real task                                 │
+│• Current task attempt recorded                           ││Proof: Survives restart                                   │
+│• #1 created: Failed current                              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 #1: Cancel is not available for a failed task; it offers Retry, Edit, Stop, Restart, Mark done, Set or clear stop after…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -40,31 +40,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
-│Tokens none reported yet                    ││Outcome: Failed check with review finding                               │
-│? new tokens                                ││                                                                        │
-│Budget 1 of 3 used                          ││Review · failed · codex/fixture-model verdict: review structured finding│
-│Run blocked (6) · u Readiness               ││                                                                        │
-│Review      ✗ failed                        ││Validation · failed · codex/fixture-model verdict: validation           │
-│Validation  ✗ failed                        ││structured finding                                                      │
-│                                            ││                                                                        │
-│                                            ││Supervisor outcome: Failed check with review finding                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Failed check with review finding          ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Failed current                ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                                    │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit → ○ Push                 │
+│Failed check with review finding                                                                                      │
+│Budget 1 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Failed check with review finding                        ││Goal: Persist a real task                                 │
+│• Current task attempt recorded                           ││Proof: Survives restart                                   │
+│• #1 created: Failed current                              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 #1: Supersede is not available for a failed task; it offers Retry, Edit, Stop, Restart, Mark done, Set or clear stop af…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

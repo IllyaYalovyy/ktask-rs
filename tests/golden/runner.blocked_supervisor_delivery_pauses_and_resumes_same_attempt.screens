@@ -5,33 +5,33 @@
  Session: Run one · paused · Next #2 · Paused: Resource limit: managed scratch exceeded; worker stopped and its scratch…
  #1 Keep blocked outcome
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Stop after completion                                                   │
-│Attempt 1                                   ││Goal: Create result.txt containing verified                             │
-│Model codex/execution / none                ││Proof: result.txt contains verified                                     │
-│Active <t> · waited <t>                     │╰────────────────────────────────────────────────────────────────────────╯
-│Tokens none reported yet                    │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│? new tokens                                ││Execution started; results require checks, review and validation        │
-│Budget 0 of 3 used                          ││execution: codex/execution · new session                                │
-│Can run · u Readiness                       ││                                                                        │
-│Execution   ! interrupted                   ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Stop after completion set                 ││                                                                        │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Resource limit: managed scratch exceeded; ││                                                                        │
-│  worker stopped and its scratch deleted,…  ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Keep blocked outcome          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                                   │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Stop after completion set                               ││Stop after completion                                     │
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Resource limit: managed scratch exceeded; worker        ││Proof: result.txt contains verified                       │
+│  stopped and its scratch deleted, and captured evidence… ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Keep blocked outcome                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pending   |   Queue 1 · History 1
  Stopped after task #1 completed
  History · 1 shown / 1 total · closed tasks
-[f Filter: All] [/ Search: type to find] [Enter Details]
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     Keep blocked outcome <date> 1 <t> 210 tkn +1 ?              ││Keep blocked outcome                    │
 │                                                                            ││#1 · Done · AI · finished <date>        │

@@ -5,19 +5,19 @@
  Queue · last task
  #3 Cancel and copy
  Run blocked · Missing check and role models · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Persist a real task             │
-│No attempts yet             ││Proof: Survives restart               │
-│Run blocked (9) · u Readines│╰──────────────────────────────────────╯
-│Model unconfigured / none   │╭ Log · following ─────────────────────╮
-│Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #3 ───[l Events]╮│Refresh after setup; Run retries from │
-│• #3 created: Cancel and    ││Current.                              │
-│  copy                      ││                                      │
-│                            ││                                      │
-│                            ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Run blocked · Missing check and role models · u Readiness           │
+│Run blocked (9) · u Readiness                                       │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #3 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #3 created: Cancel and copy    ││Goal: Persist a real task        │
+│                                 ││Proof: Survives restart          │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #3 [u Readiness] [F8 More actions]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

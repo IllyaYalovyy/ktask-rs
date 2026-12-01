@@ -3,7 +3,7 @@ use support::{copy, copy_key, drag, location, mouse_copy};
 
 fn ready(t: &Terminal) -> Result<String> {
     t.screen("current at startup", |s| {
-        s.contains("Current #1") && s.contains("Log · following")
+        s.contains("Current #1") && s.contains("╭ Workflow ")
     })
 }
 /// Sends keys and waits for `text`, which the screen must not show before them.
@@ -26,7 +26,7 @@ fn closed(t: &Terminal, dialog: &str, text: &str) -> Result<String> {
 /// Switches to Current; the header shows its `status` on every screen.
 fn current(t: &mut Terminal, keys: &str, status: &str) -> Result<String> {
     t.send(keys)?;
-    t.screen(status, |s| s.contains(status) && s.contains("╭ Status "))
+    t.screen(status, |s| s.contains(status) && s.contains("╭ Workflow "))
 }
 /// Clicks a form field's label, which moves the text cursor into the field below it.
 fn focus(t: &mut Terminal, label: &str) -> Result<String> {
@@ -254,8 +254,8 @@ fn live_log_selection_stays_put_as_output_arrives() -> Result {
     // The first simulated step lands well after the selection below is made.
     key(&mut t, "4e", "Step delay (ms)")?;
     key(&mut t, "\t\x015000\x13", "Configuration applied")?;
-    key(&mut t, "1", "Log · following")?;
-    t.send("r")?;
+    key(&mut t, "1", "╭ Workflow ")?;
+    t.send("ro")?;
     let running = t.screen("running log", |s| {
         s.contains("Running") && s.contains("Executor:")
     })?;
@@ -290,7 +290,7 @@ fn plain_log_click_keeps_following_as_output_arrives() -> Result {
         ready(&t)?;
         key(&mut t, "4e", "Step delay (ms)")?;
         key(&mut t, "\t\x012000\x13", "Configuration applied")?;
-        key(&mut t, "1r", "Current #1 · Running")?;
+        key(&mut t, "1ro", "Log · following")?;
         t.screen("log approaches capacity", |s| s.contains("step 2/6"))?;
         let before = t.screen("following before click", |s| {
             s.contains("step 3/6") && s.contains("Log · following")
@@ -324,7 +324,7 @@ fn selecting_modal_text_does_not_stop_the_underlying_log() -> Result {
         key(&mut t, "4e", "Step delay (ms)")?;
         // Longer than the interactions below, so no simulated step lands among them.
         key(&mut t, "\t\x0110000\x13", "Configuration applied")?;
-        t.send("1r")?;
+        t.send("1ro")?;
         let running = t.screen("running log", |s| {
             s.contains("Running") && s.contains("Log · following")
         })?;
@@ -374,14 +374,14 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     ready(&t)?;
     key(&mut t, "4e", "Step delay (ms)")?;
     key(&mut t, "\t\x012000\x13", "Configuration applied")?;
-    key(&mut t, "1r", "Current #1 · Running")?;
+    key(&mut t, "1ro", "Log · following")?;
     t.screen("log approaches capacity", |s| s.contains("step 2/6"))?;
     let full = t.screen("full following log", |s| {
         s.contains("step 5/6")
             && s.contains("Validation: checking the goal")
             && s.contains("Log · following")
     })?;
-    let start = location(&full, "Executor:")?;
+    let start = location(&full, "Checks: running")?;
     let last = location(&full, "Validation: checking the goal")?;
     let log_title = location(&full, "Log · following")?;
     assert_eq!(
@@ -394,13 +394,13 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     crate::support::record("FULL LOG BEFORE MOUSE DOWN", true, &full);
     t.send(&format!("\x1b[<0;{};{}M", start.0 + 1, start.1 + 1))?;
     let frozen = t.screen("mouse down freezes log", |s| s.contains("Log · scrolled"))?;
-    assert_eq!(location(&frozen, "Executor:")?, start);
+    assert_eq!(location(&frozen, "Checks: running")?, start);
     crate::support::record("FULL LOG FROZEN ON MOUSE DOWN", true, &frozen);
     let frozen_step = step(&frozen).ok_or("no step in frozen log")?;
     let updated = t.screen("new output before drag", |s| {
         step(s).is_some_and(|n| n > frozen_step) && s.contains("Log · scrolled")
     })?;
-    assert_eq!(location(&updated, "Executor:")?, start);
+    assert_eq!(location(&updated, "Checks: running")?, start);
     assert_eq!(location(&updated, "Validation: checking the goal")?, last);
     assert!(!updated.contains("Checks: finishing"), "{updated}");
     crate::support::record("FULL LOG UPDATED BEFORE DRAG", true, &updated);
@@ -414,7 +414,7 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     let selected = select(&mut t, |t| t.send(&release), |h| h.contains(&start))?;
     crate::support::record("FULL LOG SELECTED AFTER UPDATE", true, &selected);
     let copied = copy(&mut t)?;
-    assert!(copied.starts_with("Executor:"), "copied {copied:?}");
+    assert!(copied.starts_with("Checks:"), "copied {copied:?}");
     assert!(!copied.contains('│'));
     println!("FULL LOG COPIED AFTER UPDATE: {copied:?}");
     let cleared = select(&mut t, |t| t.send("\x1b"), |h| h.is_empty())?;
@@ -457,7 +457,7 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
     key(&mut t, "\x1b[Z", "Mouse: Enabled")?;
     for (tab, marker) in [
         ("0 Projects", "Projects · 0 registered"),
-        ("1 Current", "Log · following"),
+        ("1 Current", "╭ Workflow "),
         ("2 Queue", "Queue · 120 shown"),
         ("3 History", "History · 120 shown"),
         ("4 Config", "Mouse: Enabled"),
@@ -623,8 +623,8 @@ fn current_panels_are_selectable_and_only_buttons_open_actions() -> Result {
         })?;
         support::record("CURRENT EXPLICIT CONTROLS", false, &current);
         for text in [
-            "╭ Status",
-            "Failed · AI",
+            "╭ Workflow",
+            "Verify · Next: Owner",
             "╭ Task brief",
             "Goal:",
             "╭ Activity",
@@ -783,10 +783,12 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     let mut t = Terminal::open(70, 22)?;
     ready(&t)?;
     guided(&mut t)?;
-    t.wheel(false, 40, 10)?;
+    let log = click(&mut t, "o Log", "Log · following")?;
+    let (col, row) = location(&log, "Log · following")?;
+    t.wheel(false, col as u16, row as u16 + 1)?;
     t.screen("mouse output scroll", |s| s.contains("Log · scrolled"))?;
     key(&mut t, "\x1b[H", "PASS  queue fixture 01")?;
-    key(&mut t, "\x1b[6~", "PASS  queue fixture 10")?;
+    key(&mut t, "\x1b[6~", "PASS  queue fixture 04")?;
     key(&mut t, "\x1b[5~", "PASS  queue fixture 01")?;
     click(&mut t, "End Follow", "Log · following")?;
     crate::support::record(
@@ -1019,7 +1021,7 @@ fn resize_modal_unicode_editing_and_quit_paths() -> Result {
     for (cols, rows, modal) in [(100, 26, "?"), (100, 26, "a"), (40, 10, "")] {
         let mut t = Terminal::open(cols, rows)?;
         t.screen("startup", |s| {
-            s.contains("Log · following") || s.contains("Please resize")
+            s.contains("╭ Workflow ") || s.contains("Please resize")
         })?;
         if !modal.is_empty() {
             key(
@@ -1134,7 +1136,7 @@ fn all_dialog_types_fit_at_minimum_and_mouse_search_cancel() -> Result {
             "{screen}"
         );
         crate::support::record(&format!("MINIMUM DIALOG {title}"), true, &screen);
-        key(&mut t, "\x1b", "Log · following")?;
+        key(&mut t, "\x1b", "╭ Workflow ")?;
     }
     key(&mut t, "2j", "› #2 ")?;
     for (keys, title) in [

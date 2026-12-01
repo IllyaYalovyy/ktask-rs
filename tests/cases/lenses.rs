@@ -533,6 +533,8 @@ fn assert_results_name_each_lens_and_its_findings(f: &Fixture) -> Result {
             .unwrap()
             .starts_with("security lens: security defect found\nCritical: ")
     );
+    assert_eq!(review_steps[2]["lens"], "simplicity");
+    assert_eq!(review_steps[2]["state"], "succeeded");
     let text = String::from_utf8(f.process().args(["show", "1"]).output()?.stdout)?;
     assert!(
         text.contains("review (security lens) verdict")
@@ -558,13 +560,35 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
     set(&f, "lens-critical-concurrency", "1")?;
     set(&f, "lens-critical-security", "1")?;
     set(&f, "lens-minor-simplicity", "")?;
+    set(&f, "hold-repair", "")?;
     f.add("Reviewed through lenses")?;
-    let run = f.process().args(["run", "--one"]).output()?;
-    assert!(
-        run.status.success(),
-        "{}",
-        String::from_utf8_lossy(&run.stderr)
-    );
+    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    support::eventually("repair after the three lens verdicts", || {
+        Ok(f.scratch
+            .path()
+            .join("repair-started")
+            .exists()
+            .then_some(()))
+    })?;
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("current repair visible", |s| {
+                s.contains("Repair · Next: Worker")
+            })?;
+            press(&mut t, mouse, "2 Queue", "2")?;
+            t.screen("queue visible", |s| shows_view(s, "Queue"))?;
+            press(&mut t, mouse, "1 Current", "1")?;
+            let screen = t.screen("review failed despite the last lens passing", |s| {
+                s.contains("Repair · Next: Worker") && s.contains("✗ Review ")
+            })?;
+            crate::support::record("MIXED LENS VERDICTS", mouse, &screen);
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    set(&f, "repair-released", "")?;
+    assert!(runner.0.wait()?.success());
     f.guardian_finished()?;
 
     assert_every_lens_ran_in_a_session_of_its_own(&f)?;
@@ -767,9 +791,9 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
             mouse,
             &t.screen("review phase", |s| {
                 s.contains("Workflow · Review")
-                    && s.contains("Step: Review")
-                    && s.contains("review (security lens): codex/review · new session")
-                    && s.contains("140 new tokens + 1 call(s) unreported")
+                    && s.contains("Review · Next:")
+                    && s.contains("▶ Review ")
+                    && !s.contains("Review×")
             })?,
         );
         if mouse {
@@ -781,7 +805,10 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
             "LENS REVIEW PAUSED",
             mouse,
             &t.screen("paused", |s| {
-                s.contains("Paused · runner stopped") && s.contains("r Resume")
+                s.contains("Paused · runner stopped")
+                    && s.contains("r Resume")
+                    && s.contains("‖ Review ")
+                    && !s.contains("Review×")
             })?,
         );
         assert_eq!(lens_count(&f, "concurrency"), 1);
@@ -809,6 +836,22 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
         t.send("3")?;
         t.screen("History", |s| s.contains("Pause between lenses"))?;
+        let interrupted_ms = query::<i64>(
+            &f,
+            "SELECT finished_at_ms-started_at_ms FROM attempt_steps WHERE role='review' AND state='interrupted'",
+        )?;
+        if mouse {
+            t.click_action("g Path")?;
+        } else {
+            t.send("g")?;
+        }
+        let retained = format!("× Review · interrupted · {}s", interrupted_ms / 1000);
+        let path = t.screen("interrupted lens time survives resume and reopen", |s| {
+            s.contains("Attempt workflow") && s.contains(&retained)
+        })?;
+        crate::support::record("LENS WORKFLOW AFTER RESUME", mouse, &path);
+        t.send("\x1b")?;
+        t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
         if mouse {
             t.click_action("Enter Details")?;
         } else {

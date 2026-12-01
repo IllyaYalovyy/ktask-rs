@@ -5,19 +5,19 @@
  Queue · last task
  #1 Activity visibility
  Run blocked · Missing project check · u Readiness
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Pending · AI                ││Goal: Persist a real task             │
-│No attempts yet             ││Proof: Survives restart               │
-│Run blocked (6) · u Readines│╰──────────────────────────────────────╯
-│Model codex/activity-fixtur…│╭ Log · following ─────────────────────╮
-│Budget 0 of 1 used          ││Run is blocked. Press u Readiness for │
-╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
-│• Latest event detailed     ││Current.                              │
-│  context continues here    ││                                      │
-│• Event 8                   ││                                      │
-│• Event 7                   ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Run blocked · Missing project check · u Readiness                   │
+│Run blocked (6) · u Readiness                                       │
+│Budget 0 of 1 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Latest event detailed context  ││Goal: Persist a real task        │
+│  continues here                 ││Proof: Survives restart          │
+│• Event 8                        ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,27 +28,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Activity visibility
  Run blocked · Missing project check · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Persist a real task                           │
-│No attempts yet                             ││Proof: Survives restart                             │
-│Run blocked (6) · u Readiness               │╰────────────────────────────────────────────────────╯
-│Model codex/activity-fixture-0 / none       │╭ Log · following ───────────────────────────────────╮
-│Budget 0 of 1 used                          ││Run is blocked. Press u Readiness for each cause    │
-│                                            ││and a direct action. Refresh after setup; Run       │
-│                                            ││retries from Current.                               │
-│                                            ││                                                    │
-│                                            ││                                                    │
-│                                            ││                                                    │
-╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
-│• Latest event detailed context continues   ││                                                    │
-│  here                                      ││                                                    │
-│• Event 8                                   ││                                                    │
-│• Event 7                                   ││                                                    │
-│• Event 6                                   ││                                                    │
-│• Event 5                                   ││                                                    │
-│• Event 4                                   ││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
+│Run blocked · Missing project check · u Readiness                                                 │
+│Run blocked (6) · u Readiness                                                                     │
+│Budget 0 of 1 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Latest event detailed context continues here  ││Goal: Persist a real task                       │
+│• Event 8                                       ││Proof: Survives restart                         │
+│• Event 7                                       ││                                                │
+│• Event 6                                       ││                                                │
+│• Event 5                                       ││                                                │
+│• Event 4                                       ││                                                │
+│• Event 3                                       ││                                                │
+│• Event 2                                       ││                                                │
+│• Event 1                                       ││                                                │
+│• #1 created: Activity visibility               ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -59,19 +59,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Activity visibility
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Recorded failure                                                    │
+│Budget 1 of 1 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Recorded failure                                            ┃
-┃Not resolved automatically: All 1 coding attempts are used.         ┃
-┃Next: r Retry restarts the attempt count; c Models raises the limit ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
-│Failed · AI                 ││Goal: Persist a real task             │
-│Attempt 1                   ││Proof: Survives restart               │
-│Tokens none reported yet    │╰──────────────────────────────────────╯
-╰────────────────────────────╯╭ Report · attempt 1 · o: raw log ─────╮
-╭ Activity · #1 ───[l Events]╮│Outcome: Recorded failure             │
-│• Stop event visible        ││                                      │
-╰────────────────────────────╯╰──────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Stop event visible             ││Goal: Persist a real task        │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,35 +1,35 @@
-@@ INDIVIDUAL CHECK TIMEOUT · 120x34 · keyboard+mouse
+@@ INDIVIDUAL CHECK TIMEOUT · 120x34 · keyboard
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 2 · History 0
  Session: Queue · waiting · Next #2 · Task #1 stopped (check_timeout): Supervisor check timeout needs attention: build …
  #1 Keep supervisor checks bounded
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ✗ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.            │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.    ┃
 ┃Not resolved automatically: Automatic recovery stopped. Read the transcript and decision, then use check-set to adjust┃
 ┃the named check before retrying.                                                                                      ┃
 ┃Next: Configuration > Checks or check-set: adjust the named check, then r Retry                                       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Failed · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t>                                  │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
-│Tokens 60 new · 40 cached · 10 out          ││Outcome: Supervisor check timeout needs attention: build (400 ms). The  │
-│70 new tokens + 1 call(s) unreported        ││integration fixture needs an owner decision.                            │
-│Budget 0 of 3 used                          ││                                                                        │
-│Can run · u Readiness                       ││Worker claim (unverified):                                              │
-│Execution   ✓ succeeded                     ││Verified result                                                         │
-│Checks      ✗ failed                        ││                                                                        │
-╰────────────────────────────────────────────╯│Supervisor check build · failed                                         │
-╭ Activity · #1 ───────────────────[l Events]╮│Check build: test counts unavailable                                    │
-│• Supervisor check timeout needs attention: ││Check build timed out after 400 ms.                                     │
-│  build (400 ms). The integration fixture…  ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││Remediation · succeeded · codex/remediation verdict: The integration    │
-│• Workflow · Check · repair round 0/10      ││fixture needs an owner decision.                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor check timeout needs attention: build (400    ││Goal: Create result.txt containing verified               │
+│  ms). The integration fixture needs an owner decision.…  ││Proof: result.txt contains verified                       │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Keep supervisor checks bounded              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -66,5 +66,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [F8 More actions]
+Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ INDIVIDUAL CHECK TIMEOUT · 120x34 · mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 2 · History 0
+ Session: Queue · waiting · Next #2 · Task #1 stopped (check_timeout): Supervisor check timeout needs attention: build …
+ #1 Keep supervisor checks bounded
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ✗ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.            │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃Reason: Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.    ┃
+┃Not resolved automatically: Automatic recovery stopped. Read the transcript and decision, then use check-set to adjust┃
+┃the named check before retrying.                                                                                      ┃
+┃Next: Configuration > Checks or check-set: adjust the named check, then r Retry                                       ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor check timeout needs attention: build (400    ││Goal: Create result.txt containing verified               │
+│  ms). The integration fixture needs an owner decision.…  ││Proof: result.txt contains verified                       │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 revision 2 saved                                     ││                                                          │
+│• #1 created: Keep supervisor checks bounded              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

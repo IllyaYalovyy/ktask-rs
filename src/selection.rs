@@ -84,7 +84,11 @@ impl Selection {
     pub fn mouse_up(&mut self, x: u16, y: u16) -> bool {
         let down = self.down.take();
         if let Some(zone) = self.zone.filter(|_| self.anchor.is_some()) {
-            self.end = Some(self.clamp(Point { x, y }, zone));
+            // A release over a control ends the drag at the last selected cell.
+            // Movement outside the pane still extends the selection via mouse_drag.
+            if self.zones[zone].contains((x, y).into()) {
+                self.end = Some(Point { x, y });
+            }
             self.frozen = self.selected_text();
             return true;
         }

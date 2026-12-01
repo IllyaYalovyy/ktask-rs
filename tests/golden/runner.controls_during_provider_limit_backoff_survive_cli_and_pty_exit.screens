@@ -5,27 +5,27 @@
  Session: Queue · stopped · Stopped: Provider wait verdict
  #1 Provider wait control
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                   │
-│Attempt 1                                   ││Proof: result.txt contains verified                           │
-│Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
-│Tokens none reported yet                    ││Outcome: Stopped: Provider wait verdict                       │
-│? new tokens                                ││                                                              │
-│Budget 0 of 3 used                          ││Execution · interrupted · codex/execution verdict: Provider   │
-│Can run · u Readiness                       ││rate limited; retrying <date> with the same attempt and       │
-│Execution   ! interrupted                   ││session                                                       │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│Supervisor outcome: Stopped: Provider wait verdict            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
-│• Back to Pending; the next Run starts fresh││                                                              │
-│• Stopped: Provider wait verdict            ││                                                              │
-│• Uncommitted changes saved as git stash    ││                                                              │
-│  "ktask: task #1 attempt #1"               ││                                                              │
-│• Supervisor yielded this attempt for resume││                                                              │
-│• Paused during a provider limit wait;      ││                                                              │
-│  Resume tries again now                    ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                             │
+│✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
+│Ready · r Run; checks and repair run automatically                                                          │
+│Can run · u Readiness                                                                                       │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Back to Pending; the next Run starts fresh         ││Goal: Create result.txt containing verified          │
+│• Stopped: Provider wait verdict                     ││Proof: result.txt contains verified                  │
+│• Uncommitted changes saved as git stash "ktask:     ││                                                     │
+│  task #1 attempt #1"                                ││                                                     │
+│• Supervisor yielded this attempt for resume         ││                                                     │
+│• Paused during a provider limit wait; Resume tries  ││                                                     │
+│  again now                                          ││                                                     │
+│• Pause requested; stopping worker                   ││                                                     │
+│• Provider rate limited; retrying <date> with        ││                                                     │
+│  the same attempt and session                       ││                                                     │
+│• Workflow · Implement · repair round 0/10           ││                                                     │
+│• Supervisor started                                 ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -36,37 +36,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Supervisor preparing the next step · Pause requested; stopping worker
  #1 Provider wait control
  Supervisor preparing the next step · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────────────────────────╮
-│Active <t> · waited <t>                     ││Execution started; results require checks, review and validation                            │
-│Tokens none reported yet                    ││execution: codex/execution · new session                                                    │
-│? new tokens                                ││{"error":{"message":"rate_limit reached"},"type":"turn.failed"}                             │
-│Budget 0 of 3 used                          ││Automatic rate-limit backoff; Pause stops the scheduler without discarding the wait or      │
-│Execution   ! waiting                       ││session                                                                                     │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
-│• Pause requested; stopping worker          ││                                                                                            │
-│• Provider rate limited; retrying <date>    ││                                                                                            │
-│ <date> with the same attempt and session   ││                                                                                            │
-│• Workflow · Implement · repair round 0/10  ││                                                                                            │
-│• Supervisor started                        ││                                                                                            │
-│• Current task attempt recorded             ││                                                                                            │
-│• #1 created: Provider wait control         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
+│Supervisor preparing the next step · p Pause · s Stop                                                                                     │
+│Resumes in <t>                                                                                                                            │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Pause requested; stopping worker                                  ││Goal: Create result.txt containing verified                         │
+│• Provider rate limited; retrying <date> with the same              ││Proof: result.txt contains verified                                 │
+│  attempt and session                                               ││                                                                    │
+│• Workflow · Implement · repair round 0/10                          ││                                                                    │
+│• Supervisor started                                                ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 created: Provider wait control                                 ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 #1: stopping the worker · Stop completes when it exits
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -77,27 +77,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Provider wait verdict
  #1 Provider wait control
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                   │
-│Attempt 1                                   ││Proof: result.txt contains verified                           │
-│Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
-│Tokens none reported yet                    ││Outcome: Stopped: Provider wait verdict                       │
-│? new tokens                                ││                                                              │
-│Budget 0 of 3 used                          ││Execution · interrupted · codex/execution verdict: Provider   │
-│Can run · u Readiness                       ││rate limited; retrying <date> with the same attempt and       │
-│Execution   ! interrupted                   ││session                                                       │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│Supervisor outcome: Stopped: Provider wait verdict            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
-│• Back to Pending; the next Run starts fresh││                                                              │
-│• Stopped: Provider wait verdict            ││                                                              │
-│• Uncommitted changes saved as git stash    ││                                                              │
-│  "ktask: task #1 attempt #1"               ││                                                              │
-│• Supervisor yielded this attempt for resume││                                                              │
-│• Paused during a provider limit wait;      ││                                                              │
-│  Resume tries again now                    ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                             │
+│✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
+│Ready · r Run; checks and repair run automatically                                                          │
+│Can run · u Readiness                                                                                       │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Back to Pending; the next Run starts fresh         ││Goal: Create result.txt containing verified          │
+│• Stopped: Provider wait verdict                     ││Proof: result.txt contains verified                  │
+│• Uncommitted changes saved as git stash "ktask:     ││                                                     │
+│  task #1 attempt #1"                                ││                                                     │
+│• Supervisor yielded this attempt for resume         ││                                                     │
+│• Paused during a provider limit wait; Resume tries  ││                                                     │
+│  again now                                          ││                                                     │
+│• Pause requested; stopping worker                   ││                                                     │
+│• Provider rate limited; retrying <date> with        ││                                                     │
+│  the same attempt and session                       ││                                                     │
+│• Workflow · Implement · repair round 0/10           ││                                                     │
+│• Supervisor started                                 ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -108,37 +108,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Supervisor preparing the next step · Pause requested; stopping worker
  #1 Provider wait control
  Supervisor preparing the next step · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────────────────────────╮
-│Active <t> · waited <t>                     ││Execution started; results require checks, review and validation                            │
-│Tokens none reported yet                    ││execution: codex/execution · new session                                                    │
-│? new tokens                                ││{"error":{"message":"rate_limit reached"},"type":"turn.failed"}                             │
-│Budget 0 of 3 used                          ││Automatic rate-limit backoff; Pause stops the scheduler without discarding the wait or      │
-│Execution   ! waiting                       ││session                                                                                     │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
-│• Pause requested; stopping worker          ││                                                                                            │
-│• Provider rate limited; retrying <date>    ││                                                                                            │
-│ <date> with the same attempt and session   ││                                                                                            │
-│• Workflow · Implement · repair round 0/10  ││                                                                                            │
-│• Supervisor started                        ││                                                                                            │
-│• Current task attempt recorded             ││                                                                                            │
-│• #1 created: Provider wait control         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
+│Supervisor preparing the next step · p Pause · s Stop                                                                                     │
+│Resumes in <t>                                                                                                                            │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Pause requested; stopping worker                                  ││Goal: Create result.txt containing verified                         │
+│• Provider rate limited; retrying <date> with the same              ││Proof: result.txt contains verified                                 │
+│  attempt and session                                               ││                                                                    │
+│• Workflow · Implement · repair round 0/10                          ││                                                                    │
+│• Supervisor started                                                ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 created: Provider wait control                                 ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 #1: stopping the worker · Stop completes when it exits
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -149,27 +149,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Provider wait verdict
  #1 Provider wait control
  Ready · r Run; checks and repair run automatically
-╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                   │
-│Attempt 1                                   ││Proof: result.txt contains verified                           │
-│Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
-│Tokens none reported yet                    ││Outcome: Stopped: Provider wait verdict                       │
-│? new tokens                                ││                                                              │
-│Budget 0 of 3 used                          ││Execution · interrupted · codex/execution verdict: Provider   │
-│Can run · u Readiness                       ││rate limited; retrying <date> with the same attempt and       │
-│Execution   ! interrupted                   ││session                                                       │
-│                                            ││                                                              │
-╰────────────────────────────────────────────╯│Supervisor outcome: Stopped: Provider wait verdict            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
-│• Back to Pending; the next Run starts fresh││                                                              │
-│• Stopped: Provider wait verdict            ││                                                              │
-│• Uncommitted changes saved as git stash    ││                                                              │
-│  "ktask: task #1 attempt #1"               ││                                                              │
-│• Supervisor yielded this attempt for resume││                                                              │
-│• Paused during a provider limit wait;      ││                                                              │
-│  Resume tries again now                    ││                                                              │
-╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────╯
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                             │
+│✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
+│Ready · r Run; checks and repair run automatically                                                          │
+│Can run · u Readiness                                                                                       │
+│Budget 0 of 3 used                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Back to Pending; the next Run starts fresh         ││Goal: Create result.txt containing verified          │
+│• Stopped: Provider wait verdict                     ││Proof: result.txt contains verified                  │
+│• Uncommitted changes saved as git stash "ktask:     ││                                                     │
+│  task #1 attempt #1"                                ││                                                     │
+│• Supervisor yielded this attempt for resume         ││                                                     │
+│• Paused during a provider limit wait; Resume tries  ││                                                     │
+│  again now                                          ││                                                     │
+│• Pause requested; stopping worker                   ││                                                     │
+│• Provider rate limited; retrying <date> with        ││                                                     │
+│  the same attempt and session                       ││                                                     │
+│• Workflow · Implement · repair round 0/10           ││                                                     │
+│• Supervisor started                                 ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -211,37 +211,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Supervisor preparing the next step · Pause requested; stopping worker
  #1 Provider wait control
  Supervisor preparing the next step · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────────────────────────╮
-│Active <t> · waited <t>                     ││Execution started; results require checks, review and validation                            │
-│Tokens none reported yet                    ││execution: codex/execution · new session                                                    │
-│? new tokens                                ││{"error":{"message":"rate_limit reached"},"type":"turn.failed"}                             │
-│Budget 0 of 3 used                          ││Automatic rate-limit backoff; Pause stops the scheduler without discarding the wait or      │
-│Execution   ! waiting                       ││session                                                                                     │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
-│• Pause requested; stopping worker          ││                                                                                            │
-│• Provider rate limited; retrying <date>    ││                                                                                            │
-│ <date> with the same attempt and session   ││                                                                                            │
-│• Workflow · Implement · repair round 0/10  ││                                                                                            │
-│• Supervisor started                        ││                                                                                            │
-│• Current task attempt recorded             ││                                                                                            │
-│• #1 created: Provider wait control         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
+│Supervisor preparing the next step · p Pause · s Stop                                                                                     │
+│Resumes in <t>                                                                                                                            │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Pause requested; stopping worker                                  ││Goal: Create result.txt containing verified                         │
+│• Provider rate limited; retrying <date> with the same              ││Proof: result.txt contains verified                                 │
+│  attempt and session                                               ││                                                                    │
+│• Workflow · Implement · repair round 0/10                          ││                                                                    │
+│• Supervisor started                                                ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 created: Provider wait control                                 ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 #1: stopping the worker · Mark done completes when it exits
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -283,37 +283,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Supervisor preparing the next step · Pause requested; stopping worker
  #1 Provider wait control
  Supervisor preparing the next step · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                                                 │
-│Attempt 1                                   ││Proof: result.txt contains verified                                                         │
-│Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────────────────────────╮
-│Active <t> · waited <t>                     ││Execution started; results require checks, review and validation                            │
-│Tokens none reported yet                    ││execution: codex/execution · new session                                                    │
-│? new tokens                                ││{"error":{"message":"rate_limit reached"},"type":"turn.failed"}                             │
-│Budget 0 of 3 used                          ││Automatic rate-limit backoff; Pause stops the scheduler without discarding the wait or      │
-│Execution   ! waiting                       ││session                                                                                     │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
-│• Pause requested; stopping worker          ││                                                                                            │
-│• Provider rate limited; retrying <date>    ││                                                                                            │
-│ <date> with the same attempt and session   ││                                                                                            │
-│• Workflow · Implement · repair round 0/10  ││                                                                                            │
-│• Supervisor started                        ││                                                                                            │
-│• Current task attempt recorded             ││                                                                                            │
-│• #1 created: Provider wait control         ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-│                                            ││                                                                                            │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                                                                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
+│Supervisor preparing the next step · p Pause · s Stop                                                                                     │
+│Resumes in <t>                                                                                                                            │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Pause requested; stopping worker                                  ││Goal: Create result.txt containing verified                         │
+│• Provider rate limited; retrying <date> with the same              ││Proof: result.txt contains verified                                 │
+│  attempt and session                                               ││                                                                    │
+│• Workflow · Implement · repair round 0/10                          ││                                                                    │
+│• Supervisor started                                                ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 created: Provider wait control                                 ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 #1: stopping the worker · Mark done completes when it exits
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

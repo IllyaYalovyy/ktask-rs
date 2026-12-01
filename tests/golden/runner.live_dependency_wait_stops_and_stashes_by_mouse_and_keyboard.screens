@@ -5,25 +5,25 @@
  Session: Run one · stopped · Stopped by owner
  #1 Stop live dependency wait
  Run blocked · executable missing-runtime-tool 1.2.3 · execution: MISSING: missing-runtime-tool is n
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified         │
-│Attempt 1                                   ││Proof: result.txt contains verified                 │
-│Model codex/remediation / none              │╰────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Report · attempt 1 · o: raw log ───────────────────╮
-│Tokens none reported yet                    ││Outcome: Stopped by owner                           │
-│? new tokens                                ││                                                    │
-│Budget 0 of 3 used                          ││Execution · interrupted · codex/execution verdict:  │
-│Run blocked (1) · u Readiness               ││executable missing-runtime-tool 1.2.3: fixture      │
-│Execution   ! interrupted                   ││tool: command not found                             │
-│Remediation ✓ succeeded                     ││                                                    │
-╰────────────────────────────────────────────╯│Remediation · succeeded · codex/remediation         │
-╭ Activity · #1 ───────────────────[l Events]╮│verdict: The fixture acceptance procedure requires  │
-│• Back to Pending; the next Run starts fresh││the named runtime and version.                      │
-│• Stopped by owner                          ││                                                    │
-│• Uncommitted changes saved as git stash    ││Supervisor outcome: Stopped by owner                │
-│  "ktask: task #1 attempt #1"               ││                                                    │
-│• Supervisor yielded this attempt for resume││                                                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                   │
+│‖ Setup <t> → – Baseline → × Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│→ ○ Commit → – Push                                                                               │
+│Run blocked · executable missing-runtime-tool 1.2.3 · execution: MISSING: missing-runtime-tool is…│
+│Run blocked (1) · u Readiness                                                                     │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Back to Pending; the next Run starts fresh    ││Goal: Create result.txt containing verified     │
+│• Stopped by owner                              ││Proof: result.txt contains verified             │
+│• Uncommitted changes saved as git stash        ││                                                │
+│  "ktask: task #1 attempt #1"                   ││                                                │
+│• Supervisor yielded this attempt for resume    ││                                                │
+│• executable missing-runtime-tool 1.2.3:        ││                                                │
+│  fixture tool: command not found               ││                                                │
+│• executable missing-runtime-tool: Requested    ││                                                │
+│  version 1.2.3. The fixture acceptance…        ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

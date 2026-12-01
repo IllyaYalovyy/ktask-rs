@@ -5,31 +5,31 @@
  Queue · Next #1: Asks the owner
  #2 Other asking task
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Waiting for your answer · r Answer          │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Question from the worker ────────────────────────────────────[w Answer]╮
-│Active <t> · waited <t>                     ││Keep the other task question open?                                      │
-│Tokens none reported yet                    │╰────────────────────────────────────────────────────────────────────────╯
-│none yet                                    │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
-│• Keep the other task question open?        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #2 moved                                  ││                                                                        │
-│• #2 created: Other asking task             ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                                                │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────[w Answer]╮
+│• Keep the other task question open?                      ││Keep the other task question open?                        │
+│• Current task attempt recorded                           ││                                                          │
+│• #2 moved                                                ││                                                          │
+│• #2 created: Other asking task                           ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #2 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -40,31 +40,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #1: Asks the owner
  #2 Other asking task
  Answer saved · r Resume continues the attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Persist a real task                                               │
-│Attempt 1                                   ││Proof: Survives restart                                                 │
-│Answered · r Resume continues               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Report · attempt 1 · o: raw log ───────────────────────────────────────╮
-│Active <t> · waited <t>                     ││Outcome: Waiting                                                        │
-│Tokens none reported yet                    ││                                                                        │
-│none yet                                    ││Supervisor outcome: Keep the other task question open?                  │
-│Budget 0 of 3 used                          ││                                                                        │
-│Run blocked (6) · u Readiness               ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
-│• Answer saved; the task continues          ││                                                                        │
-│• Keep the other task question open?        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #2 moved                                  ││                                                                        │
-│• #2 created: Other asking task             ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Answer saved · r Resume continues the attempt · s Stop returns it to Pending                                          │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Answer saved; the task continues                        ││Goal: Persist a real task                                 │
+│• Keep the other task question open?                      ││Proof: Survives restart                                   │
+│• Current task attempt recorded                           ││                                                          │
+│• #2 moved                                                ││                                                          │
+│• #2 created: Other asking task                           ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #2 [r Resume] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -110,31 +110,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Asks the owner
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Persist a real task                                               │
-│Attempt 2                                   ││Proof: Survives restart                                                 │
-│Waiting for your answer · r Answer          │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Question from the worker ────────────────────────────────────[w Answer]╮
-│Active <t> · waited <t>                     ││Which behavior should the new attempt use?                              │
-│Tokens none reported yet                    │╰────────────────────────────────────────────────────────────────────────╯
-│none yet                                    │╭ Log · following · attempt 2 ───────────────────────────────────────────╮
-│Budget 0 of 3 used                          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Which behavior should the new attempt use?││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• Back to Pending; the next Run starts fresh││                                                                        │
-│• Stopped: Start over                       ││                                                                        │
-│• Which behavior should the first attempt   ││                                                                        │
-│  use?                                      ││                                                                        │
-│• Existing attempt resumed                  ││                                                                        │
-│• Answer saved; the task continues          ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 2                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                                                │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────[w Answer]╮
+│• Which behavior should the new attempt use?              ││Which behavior should the new attempt use?                │
+│• Current task attempt recorded                           ││                                                          │
+│• Back to Pending; the next Run starts fresh              ││                                                          │
+│• Stopped: Start over                                     ││                                                          │
+│• Which behavior should the first attempt use?            ││                                                          │
+│• Existing attempt resumed                                ││                                                          │
+│• Answer saved; the task continues                        ││                                                          │
+│• What was the earlier owner decision?                    ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Asks the owner                              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -145,31 +145,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Asks the owner
  Answer saved · r Resume continues the attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Needs input · AI                            ││Goal: Persist a real task                                               │
-│Attempt 2                                   ││Proof: Survives restart                                                 │
-│Answered · r Resume continues               │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/fixture-model / none            │╭ Report · attempt 2 · o: raw log ───────────────────────────────────────╮
-│Active <t> · waited <t>                     ││Outcome: Waiting                                                        │
-│Tokens none reported yet                    ││                                                                        │
-│none yet                                    ││Supervisor outcome: Which behavior should the new attempt use?          │
-│Budget 0 of 3 used                          ││                                                                        │
-│Run blocked (6) · u Readiness               ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Answer saved; the task continues          ││                                                                        │
-│• Which behavior should the new attempt use?││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• Back to Pending; the next Run starts fresh││                                                                        │
-│• Stopped: Start over                       ││                                                                        │
-│• Which behavior should the first attempt   ││                                                                        │
-│  use?                                      ││                                                                        │
-│• Existing attempt resumed                  ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 2                                                                                       │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Answer saved · r Resume continues the attempt · s Stop returns it to Pending                                          │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Answer saved; the task continues                        ││Goal: Persist a real task                                 │
+│• Which behavior should the new attempt use?              ││Proof: Survives restart                                   │
+│• Current task attempt recorded                           ││                                                          │
+│• Back to Pending; the next Run starts fresh              ││                                                          │
+│• Stopped: Start over                                     ││                                                          │
+│• Which behavior should the first attempt use?            ││                                                          │
+│• Existing attempt resumed                                ││                                                          │
+│• Answer saved; the task continues                        ││                                                          │
+│• What was the earlier owner decision?                    ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Asks the owner                              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

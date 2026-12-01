@@ -5,31 +5,31 @@
  Session: Queue · running · Workflow · Review · repair round 0/10 · Run requested
  #1 Pause between lenses
  Workflow · Review · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Step: Review                                │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/review / none                   │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Active <t>                                  ││Execution started; results require checks, review and validation        │
-│Tokens 120 new · 80 cached · 20 out         ││execution: codex/execution · new session                                │
-│140 new tokens + 1 call(s) unreported       ││Worker claim (unverified) · complete: Verified result                   │
-│Budget 0 of 3 used                          ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-│Review (concurrency lens)✓ succeeded        ││review (concurrency lens): codex/review · new session                   │
-│Review      … running                       ││Review verdict · complete: concurrency has only a polish note           │
-│                                            ││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
-╰────────────────────────────────────────────╯│review (security lens): codex/review · new session                      │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Workflow · Review · repair round 0/10     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Pause between lenses          ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Review · Next: Reviewer · Attempt 1                                                                                   │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ▶ Review <t> → ○ Validate → ○ Commit → – Push             │
+│Workflow · Review · repair round 0/10 · p Pause · s Stop                                                              │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Workflow · Review · repair round 0/10                   ││Goal: Create result.txt containing verified               │
+│• Workflow · Check · repair round 0/10                    ││Proof: result.txt contains verified                       │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Pause between lenses                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -40,33 +40,68 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Pause between lenses
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Paused · AI                                 ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Model codex/review / none                   │╰────────────────────────────────────────────────────────────────────────╯
-│Active <t> · waited <t>                     │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Tokens 120 new · 80 cached · 20 out         ││Execution started; results require checks, review and validation        │
-│140 new tokens + 1 call(s) unreported       ││execution: codex/execution · new session                                │
-│Budget 0 of 3 used                          ││Worker claim (unverified) · complete: Verified result                   │
-│Can run · u Readiness                       ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
-│Execution   ✓ succeeded                     ││result.txt                                                              │
-│Checks      ✓ succeeded                     ││Check build: test -f result.txt (timeout 3600000 ms)                    │
-│Review (concurrency lens)✓ succeeded        ││review (concurrency lens): codex/review · new session                   │
-│Review      ! interrupted                   ││Review verdict · complete: concurrency has only a polish note           │
-│                                            ││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
-╰────────────────────────────────────────────╯│review (security lens): codex/review · new session                      │
-╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
-│• Supervisor yielded this attempt for resume││                                                                        │
-│• Paused; useful work and session retained  ││                                                                        │
-│• Pause requested; stopping worker          ││                                                                        │
-│• Workflow · Review · repair round 0/10     ││                                                                        │
-│• Workflow · Check · repair round 0/10      ││                                                                        │
-│• Workflow · Implement · repair round 0/10  ││                                                                        │
-│• Supervisor started                        ││                                                                        │
-│• Current task attempt recorded             ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Review · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push             │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Paused; useful work and session retained                ││Proof: result.txt contains verified                       │
+│• Pause requested; stopping worker                        ││                                                          │
+│• Workflow · Review · repair round 0/10                   ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Supervisor started                                      ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Pause between lenses                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Pause requested
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ LENS WORKFLOW AFTER RESUME · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 1
+ Session: Queue · complete · no queued work
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Done     Pause between lenses <date> 1 <t> 280 tkn +1 ?              ││Pause between lenses                    │
+│                    ╭ Attempt workflow ──────────────────────────────────────────────────────────╮ished <date>        │
+│                    │#1 Pause between lenses                                                     │                    │
+│                    │                                                                            │txt containing      │
+│                    │Attempt 1 · Done                                                            │                    │
+│                    │✓ Setup · passed · <t>                                                      │                    │
+│                    │✓ Implement · passed · <t>                                                  │ntains verified     │
+│                    │✓ Verify · passed · <t> · build · executed                                  │                    │
+│                    │✓ Review · passed · <t>                                                     │w tokens + 1 call(s)│
+│                    │× Review · interrupted · <t>                                                │                    │
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✓ Commit · passed · <t>                                                     │cution / none       │
+│                    │                                                                            │ / none             │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │lidation / none     │
+│                    │                                                                            │emediation / none   │
+│                    │[Copy] [Close] [Up] [Down]                                                  │ctive <t> · waited <t>│
+│                    │                                                                            │40 · cache read 160 │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯tput 40 (+1 call(s) │
+│                                                                            ││unreported) · 280 new tokens + 1 call(s)│
+│                                                                            ││unreported                              │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS RESULTS · 120x34 · keyboard+mouse
  project

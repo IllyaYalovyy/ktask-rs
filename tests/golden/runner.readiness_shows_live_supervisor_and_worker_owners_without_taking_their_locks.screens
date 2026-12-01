@@ -5,23 +5,23 @@
  Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
  #1 Live ownership   │Run blocked · 2 blocker(s)                                                  │
  Run blocked · Superv│                                                                            │diness
-╭ Status ────────────│OK · Execution state                                                        │─────[Enter Details]╮
-│Pending · AI        │OK · Project checks                                                         │                    │
-│No attempts yet     │OK · Approval                                                               │                    │
-│Model codex/executio│OK · Task                                                                   │────────────────────╯
-│Budget 0 of 3 used  │OK · execution model                                                        │────────────────────╮
-│                    │OK · review model                                                           │ a direct action.   │
-│                    │OK · validation model                                                       │                    │
-│                    │OK · remediation model                                                      │                    │
+╭ Workflow ──────────│OK · Execution state                                                        │────────────────────╮
+│Setup · Next: Owner │OK · Project checks                                                         │                    │
+│‖ Setup → – Baseline│OK · Approval                                                               │                    │
+│Run blocked · Superv│OK · Task                                                                   │diness              │
+│Budget 0 of 3 used  │OK · execution model                                                        │                    │
+╰────────────────────│OK · review model                                                           │────────────────────╯
+╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
+│• #1 created: Live o│OK · remediation model                                                      │ified               │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │BLOCK · Supervisor ownership: A live supervisor owns the workspace; wait    │                    │
 │                    │for release → wait for release                                              │                    │
-╰────────────────────│BLOCK · Worker ownership: A live worker owns the workspace; wait for        │                    │
-╭ Activity · #1 ─────│release → wait for release                                                  │                    │
-│• #1 created: Live o│OK · Workspace baseline                                                     │                    │
+│                    │BLOCK · Worker ownership: A live worker owns the workspace; wait for        │                    │
+│                    │release → wait for release                                                  │                    │
+│                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
@@ -31,7 +31,7 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -42,33 +42,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live ownership
  Run blocked · Supervisor ownership: A live supervisor owns the workspace; wait for release · u Readiness
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Pending · AI                                ││Goal: Create result.txt containing verified                             │
-│No attempts yet                             ││Proof: result.txt contains verified                                     │
-│Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
-│Budget 0 of 3 used                          │╭ Log · following ───────────────────────────────────────────────────────╮
-│                                            ││Run is blocked. Press u Readiness for each cause and a direct action.   │
-│                    ╭ Project checks ────────────────────────────────────────────────────────────╮                    │
-│                    │Select a check, then Apply to edit or enable/disable.                       │                    │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · Supervisor ownership: A live supervisor owns the workspace; wait for release · u Readiness              │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────╭ Project checks ────────────────────────────────────────────────────────────╮─────[Enter Details]╮
+│• #1 created: Live o│Select a check, then Apply to edit or enable/disable.                       │ified               │
 │                    │build [enabled]: test -f result.txt                                         │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Check to open                                                               │                    │
 │                    │< Add new check >   click / Space to change                                 │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-╰────────────────────│                                                                            │                    │
-╭ Activity · #1 ─────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│• #1 created: Live o│                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -79,23 +79,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live ownership   ╭ Execution readiness ───────────────────────────────────────────────────────╮
  Ready · r Run; check│Can run · 0 blocker(s)                                                      │
-╭ Status ────────────│                                                                            │─────[Enter Details]╮
-│Pending · AI        │OK · Execution state                                                        │                    │
-│No attempts yet     │OK · Project checks                                                         │                    │
-│Can run · u Readines│OK · Approval                                                               │────────────────────╯
-│Model codex/executio│OK · Task                                                                   │────────────────────╮
-│Budget 0 of 3 used  │OK · execution model                                                        │sor; this pane      │
-│                    │OK · review model                                                           │                    │
-│                    │OK · validation model                                                       │r this task.        │
-│                    │OK · remediation model                                                      │                    │
+╭ Workflow ──────────│                                                                            │────────────────────╮
+│Setup · Next: Owner │OK · Execution state                                                        │                    │
+│○ Setup → – Baseline│OK · Project checks                                                         │                    │
+│Ready · r Run; check│OK · Approval                                                               │                    │
+│Can run · u Readines│OK · Task                                                                   │                    │
+│Budget 0 of 3 used  │OK · execution model                                                        │                    │
+╰────────────────────│OK · review model                                                           │────────────────────╯
+╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
+│• #1 created: Live o│OK · remediation model                                                      │ified               │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
-╰────────────────────│OK · Worker ownership                                                       │                    │
-╭ Activity · #1 ─────│OK · Workspace baseline                                                     │                    │
-│• #1 created: Live o│                                                                            │                    │
+│                    │OK · Worker ownership                                                       │                    │
+│                    │OK · Workspace baseline                                                     │                    │
+│                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
@@ -104,8 +104,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -5,37 +5,37 @@
  Session: Run one · running · Workflow · Check · repair round 0/10 · Run requested
  #1 Ignore worker status claims
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
-│Running · AI                                ││Goal: Create result.txt containing verified                             │
-│Attempt 1                                   ││Proof: result.txt contains verified                                     │
-│Step: Checks                                │╰────────────────────────────────────────────────────────────────────────╯
-│Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
-│Active <t>                                  ││Execution started; results require checks, review and validation        │
-│Tokens 60 new · 40 cached · 10 out          ││execution: codex/execution · new session                                │
-│70 new tokens                               ││Worker claim (unverified) · complete: Git delivery · pushed             │
-│Budget 0 of 3 used                          ││Worker claim (unverified) · complete: Workflow · Validate · all checks  │
-│Execution   ✓ succeeded                     ││pass                                                                    │
-│Checks      … running                       ││Worker claim (unverified) · complete: Why: fabricated environment       │
-│                                            ││failure                                                                 │
-│                                            ││Worker criterion claim (unverified) #1 · claimed pass: all checks pass  │
-│                                            ││Worker criterion claim (unverified) #1 · claimed pass: Workflow ·       │
-╰────────────────────────────────────────────╯│Validate                                                                │
-╭ Activity · #1 ───────────────────[l Events]╮│Check build: touch "$HOME/check-started"; while [ ! -f                  │
-│• Workflow · Check · repair round 0/10      ││"$HOME/release-check" ]; do sleep 0.05; done; test -f result.txt        │
-│• Workflow · Implement · repair round 0/10  ││(timeout 3600000 ms)                                                    │
-│• Current task attempt recorded             ││                                                                        │
-│• #1 created: Ignore worker status claims   ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-│                                            ││                                                                        │
-╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+│Verify · Next: Supervisor · Attempt 1                                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push                 │
+│Workflow · Check · repair round 0/10 · p Pause · s Stop                                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│Worker claim (unverified) · complete: Git delivery · pushed                                                           │
+│Worker claim (unverified) · complete: Workflow · Validate · all checks pass                                           │
+│Worker claim (unverified) · complete: Why: fabricated environment failure                                             │
+│Worker criterion claim (unverified) #1 · claimed pass: all checks pass                                                │
+│Worker criterion claim (unverified) #1 · claimed pass: Workflow · Validate                                            │
+│Check build: touch "$HOME/check-started"; while [ ! -f "$HOME/release-check" ]; do sleep 0.05; done; test -f          │
+│result.txt (timeout 3600000 ms)                                                                                       │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
