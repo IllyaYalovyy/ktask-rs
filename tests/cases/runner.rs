@@ -7694,7 +7694,7 @@ fn direct_delivery_pushes_only_verified_checkpoint_to_bare_remote() -> Result {
         .arg(&bare)
         .output()?;
     assert!(output.status.success());
-    f.git(&["remote", "add", "origin", bare.to_str().unwrap()])?;
+    f.git(&["remote", "add", "origin", "../remote.git"])?;
     f.git(&["push", "origin", "main"])?;
     let config = f.ok(&["delivery", "--mode", "direct"])?;
     assert_eq!(config["delivery"]["mode"], "direct");
@@ -7708,13 +7708,49 @@ fn direct_delivery_pushes_only_verified_checkpoint_to_bare_remote() -> Result {
         .output()?;
     assert!(pushed.status.success());
     assert_eq!(local.trim(), String::from_utf8(pushed.stdout)?.trim());
+    let (recorded, intent): (String, Option<String>) = f.db()?.connection().query_row(
+        "SELECT pushed_head,pending_head FROM attempt_delivery WHERE stage='pushed'",
+        [],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    assert_eq!(recorded, local.trim());
+    assert_eq!(intent, None);
     f.assert_commit_identity(
         "ktask: task #1",
         "Project Author <project@example.com>",
         "Project Author <project@example.com>",
     )?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut terminal = open_delivery_history(&f, cols, rows, mouse)?;
+            let details = terminal.screen("direct delivery receipt", |s| {
+                s.contains("Outcome: Verified AI success")
+                    && s.contains("Delivery: origin/main")
+                    && s.contains(&format!("Commit: {}", local.trim()))
+                    && s.contains("Push confirmed")
+            })?;
+            support::record("DIRECT DELIVERY", mouse, &details);
+            terminal.send("q")?;
+            terminal.screen("closed details", |s| !s.contains("Task details / attempts"))?;
+            terminal.send("q")?;
+            terminal.finish()?;
+        }
+    }
     Ok(())
+}
+
+fn open_delivery_history(f: &Fixture, cols: u16, rows: u16, mouse: bool) -> Result<Terminal> {
+    let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+    terminal.screen("started before history", |s| s.contains("3 History"))?;
+    if mouse {
+        terminal.click("3 History")?;
+    } else {
+        terminal.send("3")?;
+    }
+    terminal.screen("history", |s| s.contains("History ·"))?;
+    press(&mut terminal, mouse, "Enter Details", "\r")?;
+    Ok(terminal)
 }
 
 #[test]
@@ -7739,12 +7775,22 @@ case "$*" in
   pr\ list*) if [ -f "$HOME/pr-created" ]; then printf '[{"url":"https://github.com/owner/repo/pull/1","headRefOid":"%s"}]\n' "$(git rev-parse HEAD)"; else printf '[]\n'; fi;;
   pr\ create*) touch "$HOME/pr-created"; printf 'https://github.com/owner/repo/pull/1\n';;
   pr\ edit*) :;;
+  pr\ view\ https://github.com/owner/repo/pull/1\ --repo=github.com/owner/repo\ --json\ url,state)
+    state=$(cat "$HOME/pr-state") || exit 1
+    [ "$state" != offline ] || exit 2
+    url=https://github.com/owner/repo/pull/1
+    if [ "$state" = wrong ]; then url=https://github.com/owner/repo/pull/2; state=MERGED; fi
+    printf '{"url":"%s","state":"%s"}\n' "$url" "$state";;
   *) exit 9;;
 esac
 "#;
     support::write_executable(&f.scratch.path().join("bin/gh"), script)?;
     delivery::mock_pr_destination(&f, "upstream")?;
     f.ok(&["delivery", "--mode", "pr", "--remote", "upstream"])?;
+    f.db()?.connection().execute(
+        "UPDATE project_delivery SET branch='ktask/project-history-fixture'",
+        [],
+    )?;
     f.add("First PR task")?;
     f.add("Second PR task")?;
     f.ok(&["run"])?;
@@ -7764,6 +7810,70 @@ esac
         f.git(&["rev-parse", "HEAD"])?.trim(),
         String::from_utf8(pushed.stdout)?.trim()
     );
+    let state = f.scratch.path().join("pr-state");
+    let mut initial = open_delivery_history(&f, 70, 22, false)?;
+    initial.screen("opening PR stores its observed status", |s| {
+        s.contains("PR status: Open (last observed ")
+    })?;
+    initial.send("\x1b")?;
+    initial.screen("details closed", |s| !s.contains("Task details / attempts"))?;
+    initial.send("q")?;
+    initial.finish()?;
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let db = f.db()?;
+            // Exercise an older receipt with no observation, then use the same PR
+            // URL across closure, reopening and merge through the gh boundary.
+            db.connection()
+                .execute("DELETE FROM pull_request_observations", [])?;
+            drop(db);
+            let mut terminal = open_delivery_history(&f, cols, rows, mouse)?;
+            let unknown = terminal.screen("old PR receipt", |s| {
+                s.contains("PR status: Unknown")
+                    && s.contains("https://github.com/owner/repo/pull/1")
+            })?;
+            support::record("OLDER PR RECEIPT", mouse, &unknown);
+            fs::write(&state, "wrong")?;
+            press(&mut terminal, mouse, "Check PR", "u")?;
+            terminal.screen("unrelated PR response ignored", |s| {
+                s.contains("PR status unavailable from the remote")
+                    && s.contains("PR status: Unknown")
+            })?;
+            for (remote, label, frame) in [
+                ("OPEN", "Open", "PR OPEN"),
+                ("CLOSED", "Closed unmerged", "PR CLOSED"),
+                ("OPEN", "Open", "PR REOPENED"),
+                ("MERGED", "Merged", "PR MERGED"),
+            ] {
+                fs::write(&state, remote)?;
+                press(&mut terminal, mouse, "Check PR", "u")?;
+                let details = terminal.screen("dated PR status", |s| {
+                    s.contains(&format!("PR status: {label} (last observed "))
+                        && s.contains("Push confirmed")
+                })?;
+                support::record(frame, mouse, &details);
+            }
+            terminal.send("\x1b")?;
+            terminal.screen("details closed", |s| !s.contains("Task details / attempts"))?;
+            terminal.send("q")?;
+            terminal.finish()?;
+            fs::write(&state, "offline")?;
+            let mut terminal = open_delivery_history(&f, cols, rows, mouse)?;
+            terminal.screen("merge persisted across restart", |s| {
+                s.contains("PR status: Merged (last observed ")
+            })?;
+            press(&mut terminal, mouse, "Check PR", "u")?;
+            let offline = terminal.screen("offline keeps dated merge", |s| {
+                s.contains("PR status unavailable from the remote")
+                    && s.contains("PR status: Merged (last observed ")
+            })?;
+            support::record("PR MERGED OFFLINE", mouse, &offline);
+            terminal.send("\x1b")?;
+            terminal.screen("details closed", |s| !s.contains("Task details / attempts"))?;
+            terminal.send("q")?;
+            terminal.finish()?;
+        }
+    }
     Ok(())
 }
 
@@ -10274,7 +10384,7 @@ fn failing_supervisor_check_keeps_worker_claim_separate_in_cli_and_real_terminal
     })?;
     history.send("\r")?;
     history.screen("History attempt details", |screen| {
-        screen.contains("Task details / attempts")
+        screen.contains("Task details / attempts") && screen.contains("Outcome: Marked done")
     })?;
     history.send("s")?;
     let summary = history.screen("History labels the worker claim", |screen| {
@@ -10314,6 +10424,8 @@ fn accepted_history_shows_independent_verdict_models() -> Result {
     terminal.send("\r")?;
     terminal.screen("accepted attempt details", |screen| {
         screen.contains("Task details / attempts")
+            && screen.contains("Outcome: Verified AI success")
+            && screen.contains("Delivery: Local only")
     })?;
     terminal.send("s")?;
     let summary = terminal.screen("independent models and acceptance in History", |screen| {
@@ -12795,7 +12907,8 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
             })?;
             press(&mut terminal, mouse, "Enter Details", "\r")?;
             terminal.screen("task workflow is open", |screen| {
-                screen.contains("Task details / attempts") && screen.contains("Attempt 1 / 1 · #2")
+                screen.contains("Task details / attempts")
+                    && screen.contains("Last attempt #2: succeeded")
             })?;
             press(&mut terminal, mouse, "Summary", "s")?;
             let screen = terminal.screen("workflow identifies the original check", |screen| {

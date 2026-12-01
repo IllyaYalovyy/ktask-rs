@@ -41,6 +41,52 @@ pub struct DeliveryAttempt {
     pub retargeted: bool,
 }
 
+stored_names! {
+    pub enum PrState {
+        Open => "OPEN",
+        Merged => "MERGED",
+        Closed => "CLOSED",
+    }
+}
+
+pub(crate) struct PrObservation {
+    pub state: PrState,
+    pub observed_at_ms: i64,
+}
+
+pub(crate) struct HistoryDelivery {
+    pub commit: Option<String>,
+    pub mode: Option<String>,
+    pub remote: Option<String>,
+    pub destination: Option<String>,
+    pub base: Option<String>,
+    pub branch: Option<String>,
+    pub pushed: Option<String>,
+    pub push_pending: bool,
+    pub pr_url: Option<String>,
+    pub pr_observation: Option<PrObservation>,
+}
+
+fn write_pr_observation(
+    db: &Connection,
+    project: i64,
+    url: &str,
+    observation: PrObservation,
+) -> Result<()> {
+    // A late response must not replace a newer observation. A merge cannot be undone.
+    db.execute(
+        "INSERT INTO pull_request_observations(project_id,url,state,observed_at_ms)
+         VALUES (?1,lower(?2),?3,?4)
+         ON CONFLICT(project_id,url) DO UPDATE SET state=excluded.state,
+             observed_at_ms=excluded.observed_at_ms
+         WHERE (pull_request_observations.state<>'MERGED' OR excluded.state='MERGED')
+           AND (excluded.observed_at_ms>pull_request_observations.observed_at_ms
+                OR (excluded.state='MERGED' AND pull_request_observations.state<>'MERGED'))",
+        params![project, url, observation.state, observation.observed_at_ms],
+    )?;
+    Ok(())
+}
+
 /// A stopped attempt's checkpoint intent, before a successor can claim its delivery.
 pub struct CheckpointIntent {
     pub attempt: i64,
@@ -50,6 +96,97 @@ pub struct CheckpointIntent {
 }
 
 impl Service {
+    /// Only the latest attempt's receipt belongs beside the task's closing outcome.
+    pub(crate) fn history_delivery(&self, task: i64) -> Result<Option<HistoryDelivery>> {
+        Ok(self.db.connection().query_row(
+            "SELECT coalesce(CASE WHEN a.state='succeeded' THEN a.head_commit END,
+                       CASE WHEN d.stage IN ('checkpointed','integrating','verified','pushed','pr_ready')
+                            THEN d.checkpoint_head END, d.pushed_head),
+                    d.mode,d.remote,d.destination_url,d.base_branch,d.branch,
+                    coalesce(d.pushed_head,CASE WHEN d.mode='direct' AND d.stage='pushed'
+                                              THEN d.checkpoint_head END),
+                    d.pending_head IS NOT NULL,
+                    CASE WHEN d.stage='pr_ready' THEN d.pr_url END,
+                    o.state,o.observed_at_ms
+             FROM attempts a
+             LEFT JOIN attempt_delivery d ON d.attempt_id=a.id
+             LEFT JOIN pull_request_observations o ON o.project_id=a.project_id
+                  AND o.url=lower(d.pr_url) AND d.stage='pr_ready'
+             WHERE a.project_id=?1 AND a.task_id=?2 ORDER BY a.number DESC LIMIT 1",
+            params![self.project_id,task],
+            |r| Ok(HistoryDelivery {
+                commit: r.get(0)?,
+                mode: r.get(1)?,
+                remote: r.get(2)?,
+                destination: r.get(3)?,
+                base: r.get(4)?,
+                branch: r.get(5)?,
+                pushed: r.get(6)?,
+                push_pending: r.get(7)?,
+                pr_url: r.get(8)?,
+                pr_observation: match r.get::<_, Option<PrState>>(9)? {
+                    Some(state) => Some(PrObservation { state, observed_at_ms: r.get(10)? }),
+                    None => None,
+                },
+            }),
+        ).optional()?)
+    }
+
+    pub(crate) fn observe_history_pr(
+        &mut self,
+        url: &str,
+        observation: PrObservation,
+    ) -> Result<()> {
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        require(tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM attempt_delivery d JOIN attempts a ON a.id=d.attempt_id
+             WHERE a.project_id=?1 AND lower(d.pr_url)=lower(?2) AND d.stage='pr_ready')",
+            params![self.project_id,url], |r| r.get(0),
+        )?, "The recorded pull request is no longer available")?;
+        write_pr_observation(&tx, self.project_id, url, observation)?;
+        tx.commit().map_err(Into::into)
+    }
+
+    pub(crate) fn record_direct_push(&mut self, run: &Run, head: &str) -> Result<()> {
+        require(self.db.connection().execute(
+            "UPDATE attempt_delivery SET stage=?3,pushed_head=?4,pending_head=NULL,pending_tip=NULL
+             WHERE attempt_id=?1 AND mode='direct' AND checkpoint_head=?4 AND EXISTS(
+                SELECT 1 FROM attempts WHERE id=?1 AND execution_token=?2 AND state='running')",
+            params![run.attempt,run.token,Stage::Pushed,head],
+        )? == 1, "Delivery attempt ownership lost")?;
+        self.delivery_report(run, Stage::Pushed)
+    }
+
+    pub(crate) fn record_open_pr(&mut self, run: &Run, url: &str, at: i64) -> Result<()> {
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        require(
+            tx.execute(
+                "UPDATE attempt_delivery SET stage=?3,pr_url=?4
+             WHERE attempt_id=?1 AND stage=?5 AND pushed_head=checkpoint_head AND EXISTS(
+                SELECT 1 FROM attempts WHERE id=?1 AND execution_token=?2 AND state='running')",
+                params![run.attempt, run.token, Stage::PrReady, url, Stage::Pushed],
+            )? == 1,
+            "Delivery attempt ownership lost",
+        )?;
+        write_pr_observation(
+            &tx,
+            self.project_id,
+            url,
+            PrObservation {
+                state: PrState::Open,
+                observed_at_ms: at,
+            },
+        )?;
+        tx.commit()?;
+        self.delivery_report(run, Stage::PrReady)
+    }
+
     pub fn checkpoint_handoff(&self, task: i64) -> Result<Option<CheckpointIntent>> {
         self.db.connection().query_row(
             "SELECT d.attempt_id,a.task_id,d.checkpoint_head,p.verified_tree FROM attempt_delivery d JOIN attempts a ON a.id=d.attempt_id LEFT JOIN attempt_progress p ON p.attempt_id=a.id WHERE d.attempt_id=(SELECT d2.attempt_id FROM attempt_delivery d2 JOIN attempts a2 ON a2.id=d2.attempt_id WHERE a2.project_id=?1 AND d2.handoff_target=?2 AND d2.handoff_claimed_by IS NULL ORDER BY d2.attempt_id DESC LIMIT 1) AND d.stage=?3",
@@ -360,9 +497,11 @@ impl Service {
         stage: Stage,
         checkpoint: Option<&str>,
         base: Option<&str>,
-        pr_url: Option<&str>,
     ) -> Result<()> {
-        require(self.db.connection().execute("UPDATE attempt_delivery SET stage=?2,checkpoint_head=coalesce(?3,checkpoint_head),fetched_base=coalesce(?4,fetched_base),pr_url=coalesce(?5,pr_url) WHERE attempt_id=?1 AND EXISTS(SELECT 1 FROM attempts WHERE id=?1 AND execution_token=?6 AND state='running')", params![run.attempt,stage,checkpoint,base,pr_url,run.token])? == 1, "Delivery attempt ownership lost")?;
+        require(self.db.connection().execute("UPDATE attempt_delivery SET stage=?2,checkpoint_head=coalesce(?3,checkpoint_head),fetched_base=coalesce(?4,fetched_base) WHERE attempt_id=?1 AND EXISTS(SELECT 1 FROM attempts WHERE id=?1 AND execution_token=?5 AND state='running')", params![run.attempt,stage,checkpoint,base,run.token])? == 1, "Delivery attempt ownership lost")?;
+        self.delivery_report(run, stage)
+    }
+    fn delivery_report(&self, run: &Run, stage: Stage) -> Result<()> {
         self.db.connection().execute(
             "UPDATE attempts SET report=?3 WHERE id=?1 AND execution_token=?2 AND state='running'",
             params![run.attempt, run.token, format!("Git delivery · {stage}")],
@@ -373,7 +512,43 @@ impl Service {
 
 #[cfg(test)]
 mod tests {
-    use super::Stage;
+    use super::{PrObservation, PrState, Stage, write_pr_observation};
+
+    #[test]
+    fn a_late_pr_observation_cannot_undo_newer_evidence_or_a_merge() -> super::Result<()> {
+        let db = rusqlite::Connection::open_in_memory()?;
+        db.execute_batch(include_str!("../../migrations/0001_relational_state.sql"))?;
+        // This tests the observation ordering independently of project registration.
+        db.pragma_update(None, "foreign_keys", false)?;
+        let url = "https://github.com/owner/Repo/pull/1";
+        let write = |state, observed_at_ms| {
+            write_pr_observation(
+                &db,
+                1,
+                url,
+                PrObservation {
+                    state,
+                    observed_at_ms,
+                },
+            )
+        };
+        let read = || {
+            db.query_row(
+            "SELECT state,observed_at_ms FROM pull_request_observations WHERE project_id=1 AND url=?1",
+            [url.to_ascii_lowercase()], |r| Ok((r.get::<_, PrState>(0)?, r.get::<_, i64>(1)?)),
+        )
+        };
+        write(PrState::Open, 2)?;
+        write(PrState::Closed, 3)?;
+        write(PrState::Open, 1)?;
+        assert_eq!(read()?, (PrState::Closed, 3));
+        write(PrState::Open, 4)?;
+        assert_eq!(read()?, (PrState::Open, 4));
+        write(PrState::Merged, 5)?;
+        write(PrState::Closed, 6)?;
+        assert_eq!(read()?, (PrState::Merged, 5));
+        Ok(())
+    }
 
     #[test]
     fn every_stage_name_round_trips_and_is_allowed_by_the_schema() {

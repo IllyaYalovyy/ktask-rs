@@ -144,7 +144,16 @@ fn details(app: &App, task: &Task) -> String {
         .and_then(|attempt| attempt.truncated.as_ref())
         .map_or_else(String::new, |evidence| format!("\n{}", evidence.label()));
     let status = queue_situation(app, task).map_or_else(
-        || task.status().label().to_owned(),
+        || {
+            let outcome = (app.view == View::History)
+                .then(|| {
+                    app.backend
+                        .stored_task(task.id)
+                        .and_then(|stored| stored.history_outcome())
+                })
+                .flatten();
+            outcome.unwrap_or_else(|| task.status().label()).to_owned()
+        },
         |state| {
             if let Some(detail) = state.detail() {
                 format!("{} · {detail}", state.label())

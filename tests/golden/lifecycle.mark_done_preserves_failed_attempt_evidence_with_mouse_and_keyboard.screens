@@ -38,10 +38,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │PASS  queue fixture 02                                              │
 │PASS  queue fixture 03                                              │
 │PASS  queue fixture 04                                              │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Overview] [Summary] [Failures] [Results] [Down] [Close] [Copy]     │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY RESOLUTION · 70x22 · mouse
@@ -61,9 +61,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Validation: capable / high                                          │
 │Remediation: capable / high                                         │
 │Attempt limit: 3 · task limit: Off · stage limit: Off               │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Overview] [Summary] [Failures] [Results] [Up] [Close] [Copy]       │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

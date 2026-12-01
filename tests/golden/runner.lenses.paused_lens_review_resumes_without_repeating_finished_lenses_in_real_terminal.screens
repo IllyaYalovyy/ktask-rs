@@ -77,27 +77,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     Pause between lenses <date> 1 <t> 280 tkn +1 ?              ││Pause between lenses                    │
-│                    ╭ Attempt workflow ──────────────────────────────────────────────────────────╮ished <date>        │
+│                    ╭ Attempt workflow ──────────────────────────────────────────────────────────╮cess · AI · finished│
 │                    │#1 Pause between lenses                                                     │                    │
-│                    │                                                                            │txt containing      │
-│                    │Attempt 1 · Done                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Attempt 1 · Done                                                            │txt containing      │
 │                    │✓ Setup · passed · <t>                                                      │                    │
-│                    │✓ Implement · passed · <t>                                                  │ntains verified     │
-│                    │✓ Verify · passed · <t> · build · executed                                  │                    │
-│                    │✓ Review · passed · <t>                                                     │w tokens + 1 call(s)│
-│                    │× Review · interrupted · <t>                                                │                    │
+│                    │✓ Implement · passed · <t>                                                  │                    │
+│                    │✓ Verify · passed · <t> · build · executed                                  │ntains verified     │
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │× Review · interrupted · <t>                                                │w tokens + 1 call(s)│
 │                    │✓ Review · passed · <t>                                                     │                    │
 │                    │✓ Validate · passed · <t>                                                   │                    │
-│                    │✓ Commit · passed · <t>                                                     │cution / none       │
-│                    │                                                                            │ / none             │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │lidation / none     │
-│                    │                                                                            │emediation / none   │
-│                    │[Copy] [Close] [Up] [Down]                                                  │ctive <t> · waited <t>│
-│                    │                                                                            │40 · cache read 160 │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯tput 40 (+1 call(s) │
+│                    │✓ Commit · passed · <t>                                                     │                    │
+│                    │                                                                            │cution / none       │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │ / none             │
+│                    │                                                                            │lidation / none     │
+│                    │[Copy] [Close] [Up] [Down]                                                  │emediation / none   │
+│                    │                                                                            │ctive <t> · waited <t>│
+│                    ╰────────────────────────────────────────────────────────────────────────────╯40 · cache read 160 │
+│                                                                            ││· cache write 0 · output 40 (+1 call(s) │
 │                                                                            ││unreported) · 280 new tokens + 1 call(s)│
 │                                                                            ││unreported                              │
-│                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #1 [C Copy to queue] [F8 More actions]
@@ -112,29 +112,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Se│Role steps, findings and acceptance results                                 │
 ╭ History · 1 / 1 · F│                                                                            │────────────────────╮
 │› #1   Done     Paus│Step 1 · execution · codex/execution · succeeded                            │                    │
-│                    │Worker claim (unverified): Verified result                                  │ished <date>        │
+│                    │Worker claim (unverified): Verified result                                  │cess · AI · finished│
 │                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
-│                    │                                                                            │txt containing      │
-│                    │Step 2 · check · build · succeeded                                          │                    │
-│                    │Supervisor check result: Check exited 0                                     │                    │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │ntains verified     │
-│                    │Command: test -f result.txt                                                 │                    │
-│                    │Exit code: 0                                                                │w tokens + 1 call(s)│
 │                    │                                                                            │                    │
+│                    │Step 2 · check · build · succeeded                                          │txt containing      │
+│                    │Supervisor check result: Check exited 0                                     │                    │
+│                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
+│                    │Command: test -f result.txt                                                 │ntains verified     │
+│                    │Exit code: 0                                                                │                    │
+│                    │                                                                            │w tokens + 1 call(s)│
 │                    │Step 3 · review (concurrency lens) · codex/review · succeeded               │                    │
 │                    │Review verdict: concurrency lens: concurrency has only a polish note        │                    │
-│                    │Minor: result.txt:1: optional concurrency polish                            │cution / none       │
-│                    │Criterion 1 · passed: Inspected result.txt                                  │ / none             │
-│                    │                                                                            │lidation / none     │
-│                    │Step 4 · review · codex/review · interrupted                                │emediation / none   │
-│                    │Review verdict: Paused; useful work and session retained                    │ctive <t> · waited <t>│
-│                    │                                                                            │40 · cache read 160 │
-│                    │Step 5 · review (security lens) · codex/review · succeeded                  │tput 40 (+1 call(s) │
-│                    │Find results                                                                │w tokens + 1 call(s)│
-│                    │▏                                                                           │                    │
-│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-╰────────────────────│[Prev attempt] [Next attempt] [Find] [Up] [Down] [Close] [Copy]             │────────────────────╯
+│                    │Minor: result.txt:1: optional concurrency polish                            │                    │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │cution / none       │
+│                    │                                                                            │ / none             │
+│                    │Step 4 · review · codex/review · interrupted                                │lidation / none     │
+│                    │Review verdict: Paused; useful work and session retained                    │emediation / none   │
+│                    │                                                                            │ctive <t> · waited <t>│
+│                    │Step 5 · review (security lens) · codex/review · succeeded                  │40 · cache read 160 │
+│                    │Find results                                                                │tput 40 (+1 call(s) │
+│                    │▏                                                                           │w tokens + 1 call(s)│
+│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find]     │                    │
+╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
 #1 [C Copy to queue] │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -147,29 +147,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Se│rounds                                                                      │
 ╭ History · 1 / 1 · F│                                                                            │────────────────────╮
 │› #1   Done     Paus│Recorded steps (select Reviews or Failures for findings)                    │                    │
-│                    │Step 1 · execution · succeeded · codex/execution                            │ished <date>        │
+│                    │Step 1 · execution · succeeded · codex/execution                            │cess · AI · finished│
 │                    │Worker claim (unverified): Verified result                                  │                    │
-│                    │Step 2 · check · succeeded                                                  │txt containing      │
-│                    │Supervisor check build · succeeded: Check exited 0                          │                    │
+│                    │Step 2 · check · succeeded                                                  │                    │
+│                    │Supervisor check build · succeeded: Check exited 0                          │txt containing      │
 │                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
-│                    │Step 3 · review (concurrency lens) · succeeded · codex/review               │ntains verified     │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │                    │
-│                    │Step 4 · review · interrupted · codex/review                                │w tokens + 1 call(s)│
-│                    │review verdict · interrupted (open Reviews or Results for findings)         │                    │
+│                    │Step 3 · review (concurrency lens) · succeeded · codex/review               │                    │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │ntains verified     │
+│                    │Step 4 · review · interrupted · codex/review                                │                    │
+│                    │review verdict · interrupted (open Reviews or Results for findings)         │w tokens + 1 call(s)│
 │                    │Step 5 · review (security lens) · succeeded · codex/review                  │                    │
 │                    │review verdict · succeeded (open Reviews or Results for findings)           │                    │
-│                    │Step 6 · validation · succeeded · codex/validation                          │cution / none       │
-│                    │validation verdict · succeeded (open Reviews or Results for findings)       │ / none             │
-│                    │Accepted: validation passed                                                 │lidation / none     │
-│                    │                                                                            │emediation / none   │
-│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │ctive <t> · waited <t>│
-│                    │#1 build · text/plain · 0 bytes                                             │40 · cache read 160 │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │tput 40 (+1 call(s) │
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │w tokens + 1 call(s)│
-│                    │                                                                            │                    │
-│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-╰────────────────────│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │────────────────────╯
+│                    │Step 6 · validation · succeeded · codex/validation                          │                    │
+│                    │validation verdict · succeeded (open Reviews or Results for findings)       │cution / none       │
+│                    │Accepted: validation passed                                                 │ / none             │
+│                    │                                                                            │lidation / none     │
+│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │emediation / none   │
+│                    │#1 build · text/plain · 0 bytes                                             │ctive <t> · waited <t>│
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │40 · cache read 160 │
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │tput 40 (+1 call(s) │
+│                    │                                                                            │w tokens + 1 call(s)│
+│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │[Overview] [Reviews] [Failures] [Results] [Output] [Transcripts] [Close]    │                    │
+╰────────────────────│[Copy]                                                                      │────────────────────╯
 #1 [C Copy to queue] │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

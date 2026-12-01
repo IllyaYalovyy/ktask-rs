@@ -245,7 +245,17 @@ fn mark_done_preserves_failed_attempt_evidence_with_mouse_and_keyboard() -> Resu
         }
         t.screen("next current", |s| s.contains("Current #2 · Pending"))?;
         key(&mut t, "3/#1 \r", "› #1 ")?;
-        let details = key(&mut t, "\r", "Attempt 1 / 1")?;
+        let overview = key(&mut t, "\r", "Outcome: Done (simulated)")?;
+        assert!(
+            overview.contains("Marked done: Accepted with evidence"),
+            "{overview}"
+        );
+        assert!(overview.contains("Attempt 1 / 1 · Failed"), "{overview}");
+        let details = if mouse {
+            click(&mut t, "Output", "PASS  queue fixture 01")?
+        } else {
+            key(&mut t, "o", "PASS  queue fixture 01")?
+        };
         assert!(details.contains("Done · AI"), "{details}");
         assert!(details.contains("Failed: final row omitted"), "{details}");
         let resolution = key(&mut t, "\x1b[F", "Accepted with evidence")?;

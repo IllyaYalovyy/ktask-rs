@@ -1,0 +1,348 @@
+@@ OLDER PR RECEIPT · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Second PR task                                                   │
+│Outcome: Verified AI success                                        │
+│Delivery: upstream/ktask/project-history-fixture → main             │
+│Remote: https://github.com/owner/repo.git                           │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Push confirmed                                                      │
+│PR: https://github.com/owner/repo/pull/1                            │
+│PR status: Unknown (no dated observation)                           │
+│Last attempt #2: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; pull request               │
+│https://github.com/owner/repo/pull/1                                │
+│                                                                    │
+│#2 v3 · Done · ai                                                   │
+│Second PR task                                                      │
+│←/→ section · u check PR · PgUp/PgDn scroll · Esc close             │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR]     │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR OPEN · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Second PR task                                                   │
+│Outcome: Verified AI success                                        │
+│Delivery: upstream/ktask/project-history-fixture → main             │
+│Remote: https://github.com/owner/repo.git                           │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Push confirmed                                                      │
+│PR: https://github.com/owner/repo/pull/1                            │
+│PR status: Open (last observed <date>)                              │
+│Last attempt #2: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; pull request               │
+│https://github.com/owner/repo/pull/1                                │
+│                                                                    │
+│#2 v3 · Done · ai                                                   │
+│Second PR task                                                      │
+│←/→ section · u check PR · PgUp/PgDn scroll · Esc close             │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR]     │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR CLOSED · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Second PR task                                                   │
+│Outcome: Verified AI success                                        │
+│Delivery: upstream/ktask/project-history-fixture → main             │
+│Remote: https://github.com/owner/repo.git                           │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Push confirmed                                                      │
+│PR: https://github.com/owner/repo/pull/1                            │
+│PR status: Closed unmerged (last observed <date>)                   │
+│Last attempt #2: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; pull request               │
+│https://github.com/owner/repo/pull/1                                │
+│                                                                    │
+│#2 v3 · Done · ai                                                   │
+│Second PR task                                                      │
+│←/→ section · u check PR · PgUp/PgDn scroll · Esc close             │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR]     │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR REOPENED · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Second PR task                                                   │
+│Outcome: Verified AI success                                        │
+│Delivery: upstream/ktask/project-history-fixture → main             │
+│Remote: https://github.com/owner/repo.git                           │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Push confirmed                                                      │
+│PR: https://github.com/owner/repo/pull/1                            │
+│PR status: Open (last observed <date>)                              │
+│Last attempt #2: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; pull request               │
+│https://github.com/owner/repo/pull/1                                │
+│                                                                    │
+│#2 v3 · Done · ai                                                   │
+│Second PR task                                                      │
+│←/→ section · u check PR · PgUp/PgDn scroll · Esc close             │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR]     │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR MERGED · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Second PR task                                                   │
+│Outcome: Verified AI success                                        │
+│Delivery: upstream/ktask/project-history-fixture → main             │
+│Remote: https://github.com/owner/repo.git                           │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Push confirmed                                                      │
+│PR: https://github.com/owner/repo/pull/1                            │
+│PR status: Merged (last observed <date>)                            │
+│Last attempt #2: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; pull request               │
+│https://github.com/owner/repo/pull/1                                │
+│                                                                    │
+│#2 v3 · Done · ai                                                   │
+│Second PR task                                                      │
+│←/→ section · u check PR · PgUp/PgDn scroll · Esc close             │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR]     │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR MERGED OFFLINE · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Second PR task                                                   │
+│Outcome: Verified AI success                                        │
+│Delivery: upstream/ktask/project-history-fixture → main             │
+│Remote: https://github.com/owner/repo.git                           │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Push confirmed                                                      │
+│PR: https://github.com/owner/repo/pull/1                            │
+│PR status: Merged (last observed <date>)                            │
+│Last attempt #2: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; pull request               │
+│https://github.com/owner/repo/pull/1                                │
+│                                                                    │
+│#2 v3 · Done · ai                                                   │
+│PR status unavailable from the remote                               │
+│                                                                    │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR]     │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ OLDER PR RECEIPT · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Second PR task                                                           │
+ Session: Queue · com│Outcome: Verified AI success                                                │
+ History · 2 shown / │Delivery: upstream/ktask/project-history-fixture → main                     │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
+╭ History · 1 / 2 · F│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │────────────────────╮
+│› #2   Done     Seco│Push confirmed                                                              │                    │
+│  #1   Done     Firs│PR: https://github.com/owner/repo/pull/1                                    │cess · AI · finished│
+│                    │PR status: Unknown (no dated observation)                                   │                    │
+│                    │Last attempt #2: succeeded · Checks, independent review and validation      │                    │
+│                    │passed after 0 repair rounds; pull request                                  │txt containing      │
+│                    │https://github.com/owner/repo/pull/1                                        │                    │
+│                    │                                                                            │                    │
+│                    │#2 v3 · Done · ai                                                           │ntains verified     │
+│                    │Second PR task                                                              │                    │
+│                    │Actions: Copy to queue                                                      │w tokens            │
+│                    │Current Revision 1 · Second PR task                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t>           │
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#2 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR OPEN · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Second PR task                                                           │
+ Session: Queue · com│Outcome: Verified AI success                                                │
+ History · 2 shown / │Delivery: upstream/ktask/project-history-fixture → main                     │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
+╭ History · 1 / 2 · F│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │────────────────────╮
+│› #2   Done     Seco│Push confirmed                                                              │                    │
+│  #1   Done     Firs│PR: https://github.com/owner/repo/pull/1                                    │cess · AI · finished│
+│                    │PR status: Open (last observed <date>)                                      │                    │
+│                    │Last attempt #2: succeeded · Checks, independent review and validation      │                    │
+│                    │passed after 0 repair rounds; pull request                                  │txt containing      │
+│                    │https://github.com/owner/repo/pull/1                                        │                    │
+│                    │                                                                            │                    │
+│                    │#2 v3 · Done · ai                                                           │ntains verified     │
+│                    │Second PR task                                                              │                    │
+│                    │Actions: Copy to queue                                                      │w tokens            │
+│                    │Current Revision 1 · Second PR task                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t>           │
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#2 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR CLOSED · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Second PR task                                                           │
+ Session: Queue · com│Outcome: Verified AI success                                                │
+ History · 2 shown / │Delivery: upstream/ktask/project-history-fixture → main                     │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
+╭ History · 1 / 2 · F│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │────────────────────╮
+│› #2   Done     Seco│Push confirmed                                                              │                    │
+│  #1   Done     Firs│PR: https://github.com/owner/repo/pull/1                                    │cess · AI · finished│
+│                    │PR status: Closed unmerged (last observed <date>)                           │                    │
+│                    │Last attempt #2: succeeded · Checks, independent review and validation      │                    │
+│                    │passed after 0 repair rounds; pull request                                  │txt containing      │
+│                    │https://github.com/owner/repo/pull/1                                        │                    │
+│                    │                                                                            │                    │
+│                    │#2 v3 · Done · ai                                                           │ntains verified     │
+│                    │Second PR task                                                              │                    │
+│                    │Actions: Copy to queue                                                      │w tokens            │
+│                    │Current Revision 1 · Second PR task                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t>           │
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#2 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR REOPENED · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Second PR task                                                           │
+ Session: Queue · com│Outcome: Verified AI success                                                │
+ History · 2 shown / │Delivery: upstream/ktask/project-history-fixture → main                     │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
+╭ History · 1 / 2 · F│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │────────────────────╮
+│› #2   Done     Seco│Push confirmed                                                              │                    │
+│  #1   Done     Firs│PR: https://github.com/owner/repo/pull/1                                    │cess · AI · finished│
+│                    │PR status: Open (last observed <date>)                                      │                    │
+│                    │Last attempt #2: succeeded · Checks, independent review and validation      │                    │
+│                    │passed after 0 repair rounds; pull request                                  │txt containing      │
+│                    │https://github.com/owner/repo/pull/1                                        │                    │
+│                    │                                                                            │                    │
+│                    │#2 v3 · Done · ai                                                           │ntains verified     │
+│                    │Second PR task                                                              │                    │
+│                    │Actions: Copy to queue                                                      │w tokens            │
+│                    │Current Revision 1 · Second PR task                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t>           │
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#2 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR MERGED · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Second PR task                                                           │
+ Session: Queue · com│Outcome: Verified AI success                                                │
+ History · 2 shown / │Delivery: upstream/ktask/project-history-fixture → main                     │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
+╭ History · 1 / 2 · F│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │────────────────────╮
+│› #2   Done     Seco│Push confirmed                                                              │                    │
+│  #1   Done     Firs│PR: https://github.com/owner/repo/pull/1                                    │cess · AI · finished│
+│                    │PR status: Merged (last observed <date>)                                    │                    │
+│                    │Last attempt #2: succeeded · Checks, independent review and validation      │                    │
+│                    │passed after 0 repair rounds; pull request                                  │txt containing      │
+│                    │https://github.com/owner/repo/pull/1                                        │                    │
+│                    │                                                                            │                    │
+│                    │#2 v3 · Done · ai                                                           │ntains verified     │
+│                    │Second PR task                                                              │                    │
+│                    │Actions: Copy to queue                                                      │w tokens            │
+│                    │Current Revision 1 · Second PR task                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t>           │
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#2 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR MERGED OFFLINE · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Second PR task                                                           │
+ Session: Queue · com│Outcome: Verified AI success                                                │
+ History · 2 shown / │Delivery: upstream/ktask/project-history-fixture → main                     │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
+╭ History · 1 / 2 · F│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │────────────────────╮
+│› #2   Done     Seco│Push confirmed                                                              │                    │
+│  #1   Done     Firs│PR: https://github.com/owner/repo/pull/1                                    │cess · AI · finished│
+│                    │PR status: Merged (last observed <date>)                                    │                    │
+│                    │Last attempt #2: succeeded · Checks, independent review and validation      │                    │
+│                    │passed after 0 repair rounds; pull request                                  │txt containing      │
+│                    │https://github.com/owner/repo/pull/1                                        │                    │
+│                    │                                                                            │                    │
+│                    │#2 v3 · Done · ai                                                           │ntains verified     │
+│                    │Second PR task                                                              │                    │
+│                    │Actions: Copy to queue                                                      │w tokens            │
+│                    │Current Revision 1 · Second PR task                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t>           │
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │PR status unavailable from the remote                                       │                    │
+│                    │                                                                            │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#2 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

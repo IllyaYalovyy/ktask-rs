@@ -26,7 +26,7 @@
 //!   count of free bytes as `<size>`.
 //! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length.
 //!   Git's rebase error identifies the commit even when its abbreviation has only digits
-//!   or only letters.
+//!   or only letters. The timestamp and process ID in ktask's PR branch read as `<branch-id>`.
 use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
@@ -289,6 +289,7 @@ const MONTH: &str = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
 /// Rules that replace a token, in order: later ones may rely on earlier replacements.
 static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
     vec![
+        rule(r"\bktask/project-\d+-(?P<v>\d{13}-\d+)\b", "<branch-id>"),
         // times, also when a pane wraps them
         rule(
             &format!(r"(?P<v>\b{MONTH} [ \d]?\d(?: \d\d(?::\d\d)?)?)"),

@@ -77,7 +77,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #2   Done     Pending done <date> 0 <t> -                                 ││Pending done                            │
-│  #1   Done     Failed current <date> 1 <t> ? tkn                           ││#2 · Done · AI · finished <date>        │
+│  #1   Done     Failed current <date> 1 <t> ? tkn                           ││#2 · Marked done · AI · finished <date> │
+│                                                                            ││<date>                                  │
 │                                                                            ││                                        │
 │                                                                            ││Goal: Persist a real task               │
 │                                                                            ││                                        │
@@ -90,7 +91,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││Review: unconfigured / none             │
 │                                                                            ││Validation: unconfigured / none         │
 │                                                                            ││Remediation: unconfigured / none        │
-│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

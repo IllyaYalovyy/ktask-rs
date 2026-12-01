@@ -185,15 +185,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY DETAILS · 70x45 · keyboard+mouse
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│Attempt 1 / 1 · #1 · revision 1 · failed                            │
-│Outcome: Failed check with review finding                           │
-│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first ·        │
-│snapshot #1                                                         │
+│#1 Failed current                                                   │
+│Outcome: Marked done                                                │
+│Delivery: No receipt recorded                                       │
+│Reason: Reviewed                                                    │
+│Resolved by: human: owner                                           │
+│Last attempt #1: failed · Failed check with review finding          │
 │                                                                    │
-│#1 [stderr] Check failed: transcript evidence                       │
-│                                                                    │
-│Attempt inputs: revision 1 · session not recorded                   │
-│Revision 1 · Failed current                                         │
+│#1 v5 · Done · ai                                                   │
+│Failed current                                                      │
+│Actions: Copy to queue                                              │
+│Current Revision 2 · Failed current                                 │
+│Approval: ready · human: owner · Category: code (built-in, checks   │
+│apply)                                                              │
+│Goal: Persist a real task                                           │
+│Acceptance: 1: Survives restart                                     │
+│execution: codex/fixture-model / high                               │
+│review: codex/new-review-model / high                               │
+│validation: codex/fixture-judge-2 / high                            │
+│remediation: codex/fixture-judge-3 / high                           │
+│Attempt limit: 7 · Task limit: 10 min · Stage limit: Off            │
+│Task usage: cost $0.000100 + 1 call(s) without cost                 │
+│Earlier Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
 │Goal: Persist a real task                                           │
@@ -203,29 +216,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 10 · cache read 15 · cache write 0 ·      │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 10 · cache read 15 · cache write 0 ·    │
 │output 7 (+1 call(s) unreported) · cost $0.000100 + 1 call(s)       │
 │without cost                                                        │
-│review: codex/fixture-model / none · 1 calls · uncached 10 · cache  │
-│read 5 · cache write 0 · output 3 · cost $0.000100 · provider time  │
-│<t>                                                                 │
-│validation: codex/fixture-model / none · 1 calls · uncached unknown │
-│· cache read 10 · cache write unknown · output 4 · 4 new tokens + 1 │
-│call(s) unreported · provider time <t>                              │
+│  review: codex/fixture-model / none · 1 calls · uncached 10 ·      │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close]    │
+│[Copy]                                                              │
 │                                                                    │
-│#1 v5 · Done · ai                                                   │
-│Failed current                                                      │
-│Actions: Copy to queue                                              │
-│Current Revision 2 · Failed current                                 │
-│Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY · 100x45 · keyboard+mouse
@@ -237,7 +237,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
 │› #1   Done     Failed current <date> 1 <t> $0.00 +1 no$       ││Failed current                   │
-│                                                               ││#1 · Done · AI · finished <date> │
+│                                                               ││#1 · Marked done · AI · finished │
 │                                                               ││<date>                           │
 │                                                               ││                                 │
 │                                                               ││Goal: Persist a real task        │
@@ -277,46 +277,46 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY DETAILS · 100x45 · keyboard+mouse
  project
  0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue · no│Outcome: Failed check with review finding                                   │
- History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
-[f Filter: │                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
-│› #1   Don│                                                                            │          │
-│          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
-│          │Revision 1 · Failed current                                                 │          │
+ No current│#1 Failed current                                                           │
+ Queue · no│Outcome: Marked done                                                        │
+ History · │Delivery: No receipt recorded                                               │
+[f Filter: │Reason: Reviewed                                                            │
+╭ History ·│Resolved by: human: owner                                                   │──────────╮
+│› #1   Don│Last attempt #1: failed · Failed check with review finding                  │          │
+│          │                                                                            │ finished │
+│          │#1 v5 · Done · ai                                                           │          │
+│          │Failed current                                                              │          │
+│          │Actions: Copy to queue                                                      │sk        │
+│          │Current Revision 2 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│          │Goal: Persist a real task                                                   │sk        │
-│          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
-│          │validation: codex/fixture-judge-2 / high                                    │ + 1      │
-│          │remediation: codex/fixture-judge-3 / high                                   │          │
-│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Active <t> · waiting <t>                                                    │          │
-│          │Usage: 2 calls · uncached 10 · cache read 15 · cache write 0 · output 7 (+1 │e-model / │
-│          │call(s) unreported) · cost $0.000100 + 1 call(s) without cost               │          │
-│          │review: codex/fixture-model / none · 1 calls · uncached 10 · cache read 5 · │w-model / │
-│          │cache write 0 · output 3 · cost $0.000100 · provider time <t>               │          │
-│          │validation: codex/fixture-model / none · 1 calls · uncached unknown · cache │re-judge-2│
-│          │read 10 · cache write unknown · output 4 · 4 new tokens + 1 call(s)         │          │
-│          │unreported · provider time <t>                                              │          │
-│          │                                                                            │ high     │
-│          │#1 v5 · Done · ai                                                           │tive <t>  │
-│          │Failed current                                                              │ cache    │
-│          │Actions: Copy to queue                                                      │ · output │
-│          │Current Revision 2 · Failed current                                         │d) · cost │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ithout    │
 │          │Goal: Persist a real task                                                   │          │
-│          │Acceptance: 1: Survives restart                                             │          │
+│          │Acceptance: 1: Survives restart                                             │ + 1      │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │review: codex/new-review-model / high                                       │          │
 │          │validation: codex/fixture-judge-2 / high                                    │          │
-│          │Find output                                                                 │          │
-│          │▏                                                                           │          │
-│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
-│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
-╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│          │remediation: codex/fixture-judge-3 / high                                   │e-model / │
+│          │Attempt limit: 7 · Task limit: 10 min · Stage limit: Off                    │          │
+│          │Task usage: cost $0.000100 + 1 call(s) without cost                         │w-model / │
+│          │Earlier Revision 1 · Failed current                                         │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │re-judge-2│
+│          │Goal: Persist a real task                                                   │          │
+│          │Acceptance: 1: Survives restart                                             │          │
+│          │execution: codex/fixture-model / high                                       │ high     │
+│          │review: codex/fixture-judge-1 / high                                        │tive <t>  │
+│          │validation: codex/fixture-judge-2 / high                                    │ cache    │
+│          │remediation: codex/fixture-judge-3 / high                                   │ · output │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │d) · cost │
+│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │ithout    │
+│          │  Outcome: Failed check with review finding                                 │          │
+│          │  Usage: 2 calls · uncached 10 · cache read 15 · cache write 0 · output 7   │          │
+│          │(+1 call(s) unreported) · cost $0.000100 + 1 call(s) without cost           │          │
+│          │  review: codex/fixture-model / none · 1 calls · uncached 10 · cache read 5 │          │
+│          │· cache write 0 · output 3 · cost $0.000100 · provider time <t>             │          │
+│          │  validation: codex/fixture-model / none · 1 calls · uncached unknown ·     │          │
+│          │cache read 10 · cache write unknown · output 4 · 4 new tokens + 1 call(s)   │          │
+│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close] [Copy]     │          │
+╰──────────│                                                                            │──────────╯
+#1 [C Copy │                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

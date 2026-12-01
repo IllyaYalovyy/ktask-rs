@@ -19,7 +19,17 @@ use crate::{
     },
     runner::TerminalLaunch,
 };
-use std::{collections::BTreeMap, path::Path, time::Duration, time::Instant};
+use std::{
+    collections::BTreeMap,
+    path::Path,
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
+    thread::JoinHandle,
+    time::Duration,
+    time::Instant,
+};
 
 /// How often the terminal looks for changes other processes stored.
 pub const REFRESH_INTERVAL: Duration = Duration::from_millis(500);
@@ -36,10 +46,27 @@ pub(crate) struct StoredWorkspace {
     proposal_job: Option<ProposalJob>,
     pending_control: Option<PendingControl>,
     pending_queue_launch: Option<ExecutionSession>,
+    pr_check: Option<PrCheck>,
     /// Shown instead of "Saved" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
     pub(crate) review_required: bool,
+}
+
+struct PrCheck {
+    task: usize,
+    url: String,
+    cancelled: Arc<AtomicBool>,
+    handle: Option<JoinHandle<crate::storage::Result<domain::delivery::PrObservation>>>,
+}
+
+impl Drop for PrCheck {
+    fn drop(&mut self) {
+        self.cancelled.store(true, Ordering::Relaxed);
+        if let Some(handle) = self.handle.take() {
+            let _ = handle.join();
+        }
+    }
 }
 
 struct ProposalJob {
@@ -73,6 +100,7 @@ impl StoredWorkspace {
             proposal_job: None,
             pending_control: None,
             pending_queue_launch: None,
+            pr_check: None,
             saved_notice: None,
             launch_issue: None,
             review_required: false,
@@ -998,11 +1026,87 @@ impl StoredWorkspace {
         };
         project_view::inspect_attempt(dialog, task, record, &evidence)
     }
+
+    fn check_history_pr(&mut self, screen: &mut Screen) {
+        let Some(dialog) = screen.dialog.as_mut() else {
+            return;
+        };
+        let DialogKind::Inspect { id, .. } = dialog.kind else {
+            return;
+        };
+        let Some(receipt) = self.service.history_delivery(id as i64).ok().flatten() else {
+            return;
+        };
+        let (Some(url), Some(destination)) = (receipt.pr_url, receipt.destination) else {
+            return;
+        };
+        let paths = match screen.instance.paths() {
+            Ok(paths) => paths,
+            Err(error) => {
+                dialog.error = error.to_string();
+                return;
+            }
+        };
+        let cancelled = Arc::new(AtomicBool::new(false));
+        let stop = cancelled.clone();
+        let recorded_url = url.clone();
+        self.pr_check = Some(PrCheck {
+            task: id,
+            url,
+            cancelled,
+            handle: Some(std::thread::spawn(move || {
+                crate::runner::delivery::observe_pr(&paths, &destination, &recorded_url, &stop)
+            })),
+        });
+        dialog.error = "Checking PR status…".into();
+    }
+
+    fn poll_history_pr(&mut self, screen: &mut Screen) -> bool {
+        if !self
+            .pr_check
+            .as_ref()
+            .and_then(|check| check.handle.as_ref())
+            .is_some_and(JoinHandle::is_finished)
+        {
+            return false;
+        }
+        let mut check = self.pr_check.take().expect("finished PR check");
+        let result = check
+            .handle
+            .take()
+            .expect("PR check handle")
+            .join()
+            .ok()
+            .and_then(Result::ok)
+            .is_some_and(|observation| {
+                self.service
+                    .observe_history_pr(&check.url, observation)
+                    .is_ok()
+            });
+        let Some(dialog) = screen.dialog.as_ref().filter(|dialog| {
+            matches!(
+                dialog.kind, DialogKind::Inspect { id, section: 6, .. } if id == check.task
+            )
+        }) else {
+            return true;
+        };
+        let body = self.inspect_body(screen, dialog);
+        if let Some(dialog) = &mut screen.dialog {
+            dialog.body = body;
+            dialog.error = if result {
+                String::new()
+            } else {
+                "PR status unavailable from the remote".into()
+            };
+        }
+        true
+    }
 }
 
 impl Backend for StoredWorkspace {
     fn act(&mut self, screen: &mut Screen, action: Action) {
         match action {
+            Action::CheckHistoryPr => self.check_history_pr(screen),
             Action::Readiness => {
                 self.open_readiness(screen);
             }
@@ -1234,7 +1338,7 @@ impl Backend for StoredWorkspace {
     }
 
     fn tick(&mut self, screen: &mut Screen) -> bool {
-        if self.poll_proposal(screen) || self.poll_control(screen) {
+        if self.poll_history_pr(screen) || self.poll_proposal(screen) || self.poll_control(screen) {
             return true;
         }
         if screen.dialog.is_some() || screen.last_tick.elapsed() < REFRESH_INTERVAL {
@@ -1248,19 +1352,70 @@ impl Backend for StoredWorkspace {
     }
 
     fn busy(&self) -> bool {
-        self.pending_control.is_some()
+        self.pending_control.is_some() || self.pr_check.is_some()
     }
 
     fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> String {
-        let DialogKind::Inspect { id, attempt, .. } = dialog.kind else {
+        let DialogKind::Inspect {
+            id,
+            attempt,
+            section,
+            ..
+        } = dialog.kind
+        else {
             return String::new();
         };
         let Some(task) = self.stored.get(&id) else {
             return String::new();
         };
+        if section == EvidenceSection::Overview.index() {
+            return project_view::history_details(
+                task,
+                attempt,
+                self.service.history_delivery(id as i64),
+            );
+        }
         match task.attempts.get(attempt) {
             Some(record) => self.inspect_attempt(screen, dialog, task, record),
             None => project_view::inspect_overview(task),
+        }
+    }
+
+    fn history_pr_available(&self, task: usize) -> bool {
+        self.pr_check.is_none()
+            && self
+                .service
+                .history_delivery(task as i64)
+                .ok()
+                .flatten()
+                .is_some_and(|r| r.pr_url.is_some())
+    }
+
+    fn has_history_evidence(
+        &self,
+        _screen: &Screen,
+        at: EvidenceAt,
+        section: EvidenceSection,
+    ) -> bool {
+        let Some(record) = self
+            .stored
+            .get(&at.task)
+            .and_then(|task| task.attempts.get(at.index))
+        else {
+            return false;
+        };
+        match section {
+            EvidenceSection::Overview => true,
+            EvidenceSection::Summary | EvidenceSection::Results => !record.steps.is_empty(),
+            EvidenceSection::Reviews => record.steps.iter().any(|step| step.role == "review"),
+            EvidenceSection::Failures => record.steps.iter().any(|step| {
+                matches!(
+                    step.state.as_str(),
+                    "failed" | "interrupted" | "changes_requested"
+                ) || step.counts.is_some_and(|counts| counts.failed > 0)
+            }),
+            EvidenceSection::Transcripts => !record.artifacts.is_empty(),
+            EvidenceSection::Output => self.service.has_output_evidence(record.id).unwrap_or(false),
         }
     }
 

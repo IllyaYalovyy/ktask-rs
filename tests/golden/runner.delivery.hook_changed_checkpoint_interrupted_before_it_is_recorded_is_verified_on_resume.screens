@@ -7,23 +7,23 @@
 [f Filter: All] [/ Search: type│Output page 1 / 1 · chunk 1 / 1 · 15 records · newest first · snapshot #15  │
 ╭ History · 1 / 1 · Finished At│                                                                            │──────────────────────────────╮
 │› #1   Done     Recover a hook│#15 [stdout] Validation verdict · complete: Verified result                 │anged checkpoint              │
-│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │finished <date>               │
+│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │success · AI · finished <date>│
 │                              │#14 [system] validation: codex/validation · resume session                  │                              │
-│                              │#13 [stdout] Review verdict · complete: Verified result                     │lt.txt containing verified    │
-│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │                              │
-│                              │#12 [system] review: codex/review · resume session                          │ contains verified            │
-│                              │#11 [system] Check build: test -f result.txt (timeout 3600000 ms)           │                              │
-│                              │#10 [system] Commit hooks changed checkpoint                                │ new tokens                   │
-│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx before it was recorded; differing  │                              │
+│                              │#13 [stdout] Review verdict · complete: Verified result                     │                              │
+│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │lt.txt containing verified    │
+│                              │#12 [system] review: codex/review · resume session                          │                              │
+│                              │#11 [system] Check build: test -f result.txt (timeout 3600000 ms)           │ contains verified            │
+│                              │#10 [system] Commit hooks changed checkpoint                                │                              │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx before it was recorded; differing  │ new tokens                   │
 │                              │paths: A stamp.txt · rerunning checks, review and validation before         │                              │
-│                              │delivery; repair count retained                                             │execution / none              │
-│                              │#9 [system] Execution started; results require checks, review and validation│iew / none                    │
-│                              │#8 [stdout] Validation verdict · complete: Verified result                  │/validation / none            │
-│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │x/remediation / none          │
-│                              │#7 [system] validation: codex/validation · new session                      │· Active <t> · waited <t>     │
-│                              │#6 [stdout] Review verdict · complete: Verified result                      │d 180 · cache read 120 · cache│
-│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │30 · 210 new tokens           │
-│                              │#5 [system] review: codex/review · new session                              │                              │
+│                              │delivery; repair count retained                                             │                              │
+│                              │#9 [system] Execution started; results require checks, review and validation│execution / none              │
+│                              │#8 [stdout] Validation verdict · complete: Verified result                  │iew / none                    │
+│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │/validation / none            │
+│                              │#7 [system] validation: codex/validation · new session                      │x/remediation / none          │
+│                              │#6 [stdout] Review verdict · complete: Verified result                      │· Active <t> · waited <t>     │
+│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │d 180 · cache read 120 · cache│
+│                              │#5 [system] review: codex/review · new session                              │30 · 210 new tokens           │
 │                              │#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │                              │
 │                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │                              │
 │                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
@@ -33,9 +33,9 @@
 │                              │Attempt inputs: revision 1 · session 1                                      │                              │
 │                              │Find output                                                                 │                              │
 │                              │▏                                                                           │                              │
-│                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
-│                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
-╰──────────────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────────────────────────╯
-#1 [C Copy to queue] [F8 More a│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│                              │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                              │
+│                              │[Overview] [Summary] [Reviews] [Results] [Transcripts] [Find] [Down] [Close]│                              │
+╰──────────────────────────────│[Copy]                                                                      │──────────────────────────────╯
+#1 [C Copy to queue] [F8 More a│                                                                            │
 Runs happen in a background sup╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

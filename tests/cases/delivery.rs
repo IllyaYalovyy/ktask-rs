@@ -615,7 +615,7 @@ fn interrupt_inherited_checkpoint(f: &Fixture, checkpoint: &str, marker: &str) -
     progress.phase = Phase::Complete;
     progress.verified_tree = f.git(&["rev-parse", "HEAD^{tree}"])?.trim().to_owned();
     service.save_progress(&run, &progress)?;
-    service.delivery_stage(&run, Stage::Checkpointing, Some(checkpoint), None, None)?;
+    service.delivery_stage(&run, Stage::Checkpointing, Some(checkpoint), None)?;
     let attempt = run.attempt;
     drop(service);
     let db = f.db()?;
@@ -2068,6 +2068,10 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
         } else {
             t.send("\r")?;
         }
+        t.screen("delivery details", |s| {
+            s.contains("Outcome: Verified AI success")
+        })?;
+        press(&mut t, mouse, "Output", "o")?;
         let details = t.screen("reverification in details", |s| {
             s.contains("Task details / attempts")
                 && s.contains("Commit hooks changed checkpoint")

@@ -7,20 +7,20 @@
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 3 / 3 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │  #3   Superseded Superseded original <date> 0 <t> -                        ││Done original                           │
-│  #2   Cancelled  Cancelled original <date> 0 <t> -                         ││#1 · Done · AI · finished <date>        │
-│› #1   Done       Done original <date> 0 <t> -                              ││                                        │
-│                                                                            ││Goal: Persist a real task               │
-│                    ╭ Copy to queue #1 Done original ────────────────────────────────────────────╮                    │
-│                    │Adds a new pending task with the same definition. The original stays in     │art                 │
-│                    │History unchanged.                                                          │                    │
+│  #2   Cancelled  Cancelled original <date> 0 <t> -                         ││#1 · Marked done · AI · finished <date> │
+│› #1   Done       Done original <date> 0 <t> -                              ││<date>                                  │
+│                                                                            ││                                        │
+│                    ╭ Copy to queue #1 Done original ────────────────────────────────────────────╮ task               │
+│                    │Adds a new pending task with the same definition. The original stays in     │                    │
+│                    │History unchanged.                                                          │art                 │
+│                    │                                                                            │                    │
 │                    │                                                                            │et                  │
-│                    │                                                                            │                    │
 │                    │Before task ID (blank = end of Queue)                                       │                    │
-│                    │▏                                                                           │red / none          │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ / none             │
-│                    │                                                                            │ured / none         │
-│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │gured / none        │
-│                    │                                                                            │                    │
+│                    │▏                                                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │red / none          │
+│                    │                                                                            │ / none             │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │ured / none         │
+│                    │                                                                            │gured / none        │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

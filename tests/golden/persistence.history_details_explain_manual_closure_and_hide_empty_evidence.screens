@@ -1,0 +1,232 @@
+@@ Superseded · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#4 Replaced task                                                    │
+│Outcome: Superseded                                                 │
+│Delivery: No attempt recorded                                       │
+│Reason: Superseded by #5: Requirements changed                      │
+│Resolved by: human: owner                                           │
+│                                                                    │
+│#4 v2 · Superseded · ai                                             │
+│Replaced task                                                       │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Replaced task                                  │
+│Approval: ready · human: owner · Category: code (built-in, checks   │
+│apply)                                                              │
+│Goal: Persist a real task                                           │
+│Acceptance: 1: Survives restart                                     │
+│PgUp/PgDn scroll · Esc close                                        │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Cancelled · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#3 Cancelled task                                                   │
+│Outcome: Cancelled                                                  │
+│Delivery: No attempt recorded                                       │
+│Reason: Request withdrawn                                           │
+│Resolved by: human: owner                                           │
+│                                                                    │
+│#3 v2 · Cancelled · ai                                              │
+│Cancelled task                                                      │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Cancelled task                                 │
+│Approval: ready · human: owner · Category: code (built-in, checks   │
+│apply)                                                              │
+│Goal: Persist a real task                                           │
+│Acceptance: 1: Survives restart                                     │
+│PgUp/PgDn scroll · Esc close                                        │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Owner completed · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Human task                                                       │
+│Outcome: Owner completed                                            │
+│Delivery: No attempt recorded                                       │
+│Reason: Owner delivered the work                                    │
+│Resolved by: human: owner                                           │
+│                                                                    │
+│#2 v2 · Done · human                                                │
+│Human task                                                          │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Human task                                     │
+│Approval: ready · human: owner                                      │
+│Goal: Persist a real task                                           │
+│Acceptance: 1: Survives restart                                     │
+│execution: unconfigured                                             │
+│PgUp/PgDn scroll · Esc close                                        │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Marked done · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 Failed current                                                   │
+│Outcome: Marked done                                                │
+│Intended destination: origin/main                                   │
+│Remote: https://github.com/owner/repo.git                           │
+│Not pushed                                                          │
+│Reason: Accepted manually after the failed check                    │
+│Resolved by: human: owner                                           │
+│Last attempt #1: failed · Failed check with review finding          │
+│                                                                    │
+│#1 v4 · Done · ai                                                   │
+│Failed current                                                      │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Failed current                                 │
+│Approval: ready · human: owner · Category: code (built-in, checks   │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close]    │
+│[Copy]                                                              │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Superseded · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #5 · Pending   |   Queue 1 · History 4
+ Queue · last task   ╭ Task details / attempts ───────────────────────────────────────────────────╮
+ History · 4 shown / │#4 Replaced task                                                            │
+[f Filter: All] [/ Se│Outcome: Superseded                                                         │
+╭ History · 1 / 4 · F│Delivery: No attempt recorded                                               │────────────────────╮
+│› #4   Superseded Re│Reason: Superseded by #5: Requirements changed                              │                    │
+│  #3   Cancelled  Ca│Resolved by: human: owner                                                   │ · finished <date>  │
+│  #2   Done       [H│                                                                            │                    │
+│  #1   Done       Fa│#4 v2 · Superseded · ai                                                     │                    │
+│                    │Replaced task                                                               │ task               │
+│                    │Actions: Copy to queue                                                      │                    │
+│                    │Current Revision 1 · Replaced task                                          │art                 │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Persist a real task                                                   │et                  │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: unconfigured                                                     │                    │
+│                    │review: unconfigured                                                        │red / none          │
+│                    │validation: unconfigured                                                    │ / none             │
+│                    │remediation: unconfigured                                                   │ured / none         │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │gured / none        │
+│                    │Task usage: none yet                                                        │                    │
+│                    │Resolution: human: owner · Superseded by #5: Requirements changed           │                    │
+│                    │Resolution: superseded · human: owner · Superseded by #5: Requirements      │                    │
+│                    │changed · <epoch>                                                           │                    │
+│                    │PgUp/PgDn scroll · Esc close                                                │                    │
+│                    │[Close] [Copy]                                                              │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+#4 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Cancelled · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #5 · Pending   |   Queue 1 · History 4
+ Queue · last task   ╭ Task details / attempts ───────────────────────────────────────────────────╮
+ History · 4 shown / │#3 Cancelled task                                                           │
+[f Filter: All] [/ Se│Outcome: Cancelled                                                          │
+╭ History · 2 / 4 · F│Delivery: No attempt recorded                                               │────────────────────╮
+│  #4   Superseded Re│Reason: Request withdrawn                                                   │                    │
+│› #3   Cancelled  Ca│Resolved by: human: owner                                                   │· finished <date>   │
+│  #2   Done       [H│                                                                            │                    │
+│  #1   Done       Fa│#3 v2 · Cancelled · ai                                                      │                    │
+│                    │Cancelled task                                                              │ task               │
+│                    │Actions: Copy to queue                                                      │                    │
+│                    │Current Revision 1 · Cancelled task                                         │art                 │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Persist a real task                                                   │et                  │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: unconfigured                                                     │                    │
+│                    │review: unconfigured                                                        │red / none          │
+│                    │validation: unconfigured                                                    │ / none             │
+│                    │remediation: unconfigured                                                   │ured / none         │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │gured / none        │
+│                    │Task usage: none yet                                                        │                    │
+│                    │Resolution: human: owner · Request withdrawn                                │                    │
+│                    │Resolution: cancelled · human: owner · Request withdrawn · <epoch>          │                    │
+│                    │PgUp/PgDn scroll · Esc close                                                │                    │
+│                    │[Close] [Copy]                                                              │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#3 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Owner completed · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #5 · Pending   |   Queue 1 · History 4
+ Queue · last task   ╭ Task details / attempts ───────────────────────────────────────────────────╮
+ History · 4 shown / │#2 Human task                                                               │
+[f Filter: All] [/ Se│Outcome: Owner completed                                                    │
+╭ History · 3 / 4 · F│Delivery: No attempt recorded                                               │────────────────────╮
+│  #4   Superseded Re│Reason: Owner delivered the work                                            │                    │
+│  #3   Cancelled  Ca│Resolved by: human: owner                                                   │ · Human · finished │
+│› #2   Done       [H│                                                                            │                    │
+│  #1   Done       Fa│#2 v2 · Done · human                                                        │                    │
+│                    │Human task                                                                  │ task               │
+│                    │Actions: Copy to queue                                                      │                    │
+│                    │Current Revision 1 · Human task                                             │art                 │
+│                    │Approval: ready · human: owner                                              │                    │
+│                    │Goal: Persist a real task                                                   │et                  │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: unconfigured                                                     │                    │
+│                    │review: unconfigured                                                        │red / none          │
+│                    │validation: unconfigured                                                    │ / none             │
+│                    │remediation: unconfigured                                                   │ured / none         │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │gured / none        │
+│                    │Task usage: none yet                                                        │                    │
+│                    │Resolution: human: owner · Owner delivered the work                         │                    │
+│                    │Resolution: succeeded · human: owner · Owner delivered the work ·           │                    │
+│                    │<epoch>                                                                     │                    │
+│                    │PgUp/PgDn scroll · Esc close                                                │                    │
+│                    │[Close] [Copy]                                                              │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+#2 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Marked done · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ Current #5 · Pending│#1 Failed current                                                           │
+ Queue · last task   │Outcome: Marked done                                                        │
+ History · 4 shown / │Intended destination: origin/main                                           │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
+╭ History · 4 / 4 · F│Not pushed                                                                  │────────────────────╮
+│  #4   Superseded Re│Reason: Accepted manually after the failed check                            │                    │
+│  #3   Cancelled  Ca│Resolved by: human: owner                                                   │I · finished <date> │
+│  #2   Done       [H│Last attempt #1: failed · Failed check with review finding                  │                    │
+│› #1   Done       Fa│                                                                            │                    │
+│                    │#1 v4 · Done · ai                                                           │ task               │
+│                    │Failed current                                                              │                    │
+│                    │Actions: Copy to queue                                                      │art                 │
+│                    │Current Revision 1 · Failed current                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │tokens              │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: codex/fixture-model / high                                       │ture-model / high   │
+│                    │review: codex/fixture-judge-1 / high                                        │e-judge-1 / high    │
+│                    │validation: codex/fixture-judge-2 / high                                    │xture-judge-2 / high│
+│                    │remediation: codex/fixture-judge-3 / high                                   │ixture-judge-3 /    │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
+│                    │Task usage: ? new tokens                                                    │ Active <t>         │
+│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │nknown · cache read │
+│                    │  Outcome: Failed check with review finding                                 │e unknown · output  │
+│                    │  Usage: 2 calls · uncached unknown · cache read unknown · cache write      │ns                  │
+│                    │unknown · output unknown · ? new tokens                                     │                    │
+│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close] [Copy]     │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

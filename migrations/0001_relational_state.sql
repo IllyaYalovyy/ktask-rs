@@ -495,6 +495,15 @@ CREATE TABLE attempt_delivery (
 CREATE UNIQUE INDEX ux_live_attempt_task ON attempts(task_id) WHERE state IN ('running', 'paused', 'waiting');
 CREATE UNIQUE INDEX ux_running_attempt_project ON attempts(project_id) WHERE state = 'running';
 
+-- The latest successful read of a PR, shared by attempts delivered to that exact URL.
+CREATE TABLE pull_request_observations (
+    project_id INTEGER NOT NULL REFERENCES projects(id),
+    url TEXT NOT NULL,
+    state TEXT NOT NULL CHECK (state IN ('OPEN', 'MERGED', 'CLOSED')),
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= 0),
+    PRIMARY KEY (project_id, url)
+) STRICT;
+
 -- Normal implementation/review/fix/validation progress survives supervisor restarts.
 CREATE TABLE attempt_progress (
     attempt_id INTEGER PRIMARY KEY REFERENCES attempts(id),

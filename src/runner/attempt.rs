@@ -437,7 +437,7 @@ fn checkpoint(service: &mut Service, run: &Run, ctx: &Context<'_>) -> Result<Che
             .attempt_base(run.task)?
             .ok_or_else(|| Error::Conflict("Attempt baseline missing".into()))?,
     );
-    service.delivery_stage(run, Stage::Checkpointing, Some(&expected_head), None, None)?;
+    service.delivery_stage(run, Stage::Checkpointing, Some(&expected_head), None)?;
     match ctx.workspace.checkpoint(
         run.task,
         run.attempt,
@@ -453,7 +453,7 @@ fn checkpoint(service: &mut Service, run: &Run, ctx: &Context<'_>) -> Result<Che
         ),
     ) {
         Ok(workspace::Checkpoint::Verified(head)) => {
-            service.delivery_stage(run, Stage::Checkpointed, Some(&head), None, None)?;
+            service.delivery_stage(run, Stage::Checkpointed, Some(&head), None)?;
             Ok(Checkpointed::Verified(head))
         }
         Ok(workspace::Checkpoint::Changed { head, paths }) => {
@@ -468,7 +468,7 @@ fn checkpoint(service: &mut Service, run: &Run, ctx: &Context<'_>) -> Result<Che
             Ok(Checkpointed::Reverify)
         }
         Ok(workspace::Checkpoint::Diverged { head, reason }) => {
-            service.delivery_stage(run, Stage::Checkpointed, Some(&head), None, None)?;
+            service.delivery_stage(run, Stage::Checkpointed, Some(&head), None)?;
             Ok(Checkpointed::Blocked(Outcome::DeliveryFailure(reason)))
         }
         Err(error) => Ok(Checkpointed::Blocked(Outcome::DeliveryFailure(

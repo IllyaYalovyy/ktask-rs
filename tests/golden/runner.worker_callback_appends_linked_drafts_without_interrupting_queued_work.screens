@@ -262,8 +262,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 2 / 2 · Finished Attempts Time Usage ──────────────────╮╭ Details ──────────────────────────╮
 │  #2   Done     Later task <date> 1 <t> 210 tkn                   ││Origin task                        │
-│› #1   Done     Origin task <date> 1 <t> 210 tkn                  ││#1 · Done · AI · finished <date>   │
-│                                                                  ││<date>                             │
+│› #1   Done     Origin task <date> 1 <t> 210 tkn                  ││#1 · Verified AI success · AI ·    │
+│                                                                  ││finished <date>                    │
 │                                                                  ││                                   │
 │                                                                  ││Goal: Create result.txt containing │
 │                                                                  ││verified                           │
@@ -287,31 +287,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP SOURCE DETAIL MOUSE · 105x30 · mouse
  project
  0 Projects  ╭ Task details / attempts ───────────────────────────────────────────────────╮
- Current #3 ·│remediation: codex/remediation / none                                       │
- Session: Que│Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │
- History · 2 │Task usage: 210 new tokens                                                  │
-[f Filter: Al│Follow-up #3: Discovered follow-up                                          │
-╭ History · 2│Follow-up #4: Second discovery                                              │─────────────╮
-│  #2   Done │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │             │
-│› #1   Done │  Outcome: Checks, independent review and validation passed after 0 repair  │hed <date>   │
-│            │rounds                                                                      │             │
+ Current #3 ·│review: codex/review / none                                                 │
+ Session: Que│validation: codex/validation / none                                         │
+ History · 2 │remediation: codex/remediation / none                                       │
+[f Filter: Al│Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │
+╭ History · 2│Task usage: 210 new tokens                                                  │─────────────╮
+│  #2   Done │Follow-up #3: Discovered follow-up                                          │             │
+│› #1   Done │Follow-up #4: Second discovery                                              │ss · AI ·    │
+│            │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │             │
+│            │  Outcome: Checks, independent review and validation passed after 0 repair  │             │
+│            │rounds                                                                      │t containing │
 │            │  Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output   │             │
-│            │30 · 210 new tokens                                                         │t containing │
-│            │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │             │
+│            │30 · 210 new tokens                                                         │             │
+│            │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │ains verified│
 │            │· cache write 0 · output 10 · 70 new tokens · provider time <t>             │             │
-│            │  review: codex/review / none · 1 calls · uncached 60 · cache read 40 ·     │ains verified│
-│            │cache write 0 · output 10 · 70 new tokens · provider time <t>               │             │
-│            │  validation: codex/validation / none · 1 calls · uncached 60 · cache read  │tokens       │
-│            │40 · cache write 0 · output 10 · 70 new tokens · provider time <t>          │ed follow-up │
-│            │Resolution: system: runner · Checks, independent review and validation      │iscovery     │
-│            │passed after 0 repair rounds                                                │             │
-│            │Resolution: succeeded · system: runner · Checks, independent review and     │             │
-│            │validation passed after 0 repair rounds · <epoch>                           │tion / none  │
-│            │Find output                                                                 │ none        │
-│            │▏                                                                           │dation / none│
-│            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │ediation /   │
-│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
-╰────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │─────────────╯
-#3 [p Pause] │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│            │  review: codex/review / none · 1 calls · uncached 60 · cache read 40 ·     │tokens       │
+│            │cache write 0 · output 10 · 70 new tokens · provider time <t>               │ed follow-up │
+│            │  validation: codex/validation / none · 1 calls · uncached 60 · cache read  │iscovery     │
+│            │40 · cache write 0 · output 10 · 70 new tokens · provider time <t>          │             │
+│            │Resolution: system: runner · Checks, independent review and validation      │             │
+│            │passed after 0 repair rounds                                                │tion / none  │
+│            │Resolution: succeeded · system: runner · Checks, independent review and     │ none        │
+│            │validation passed after 0 repair rounds · <epoch>                           │dation / none│
+│            │←/→ section · PgUp/PgDn scroll · Esc close                                  │ediation /   │
+│            │[Summary] [Reviews] [Results] [Output] [Transcripts] [Up] [Close] [Copy]    │             │
+╰────────────│                                                                            │─────────────╯
+#3 [p Pause] │                                                                            │
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

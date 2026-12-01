@@ -288,42 +288,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · keyboard
  project
  0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   |   Queue 0 │Attempt 1 / 2 · #1 · revision 1 · interrupted                               │
- Session: Queue · complete · no│Outcome: Stopped: Correct the effort                                        │
- History · 1 shown / 2 total · │Output page 1 / 1 · chunk 1 / 1 · 5 records · newest first · snapshot #5    │
-[f Filter: All] [/ Search: Stop│                                                                            │
-╭ History · 1 / 1 · Finished At│#5 [system] review: codex/review · new session                              │──────────────────────────────╮
-│› #1   Done     Stop invalid e│#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │rt                            │
-│                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │finished <date>               │
-│                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
-│                              │#2 [system] execution: codex/execution · new session                        │revised goal after Stop       │
-│                              │#1 [system] Execution started; results require checks, review and validation│                              │
-│                              │                                                                            │ contains verified            │
-│                              │Attempt inputs: revision 1 · session 1                                      │                              │
-│                              │Revision 1 · Stop invalid effort                                            │ new tokens + 1 call(s)       │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
-│                              │Goal: Create result.txt containing verified                                 │                              │
-│                              │Acceptance: 1: result.txt contains verified                                 │                              │
-│                              │execution: codex/execution / none                                           │execution / none              │
-│                              │review: codex/review / hight                                                │iew / none                    │
-│                              │validation: codex/validation / none                                         │/validation / none            │
-│                              │remediation: codex/remediation / none                                       │x/remediation / none          │
-│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │lled · Active <t> · waited <t>│
-│                              │Active <t> · waiting <t>                                                    │d 60 · cache read 40 · cache  │
-│                              │Usage: 2 calls · uncached 60 · cache read 40 · cache write 0 · output 10    │10 (+1 call(s) unreported) ·  │
-│                              │(+1 call(s) unreported) · 70 new tokens + 1 call(s) unreported              │ call(s) unreported           │
-│                              │execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 · │· Active <t>                  │
-│                              │cache write 0 · output 10 · 70 new tokens · provider time <t>               │d 180 · cache read 120 · cache│
-│                              │review: codex/review / none · 1 calls · uncached unknown · cache read       │30 · 210 new tokens           │
-│                              │unknown · cache write unknown · output unknown · ? new tokens · provider    │                              │
-│                              │time <t>                                                                    │                              │
+ No current task   |   Queue 0 │#1 Stop invalid effort                                                      │
+ Session: Queue · complete · no│Outcome: Verified AI success                                                │
+ History · 1 shown / 2 total · │Delivery: Local only                                                        │
+[f Filter: All] [/ Search: Stop│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │
+╭ History · 1 / 1 · Finished At│Last attempt #2: succeeded · Checks, independent review and validation      │──────────────────────────────╮
+│› #1   Done     Stop invalid e│passed after 0 repair rounds                                                │rt                            │
+│                              │Evidence: Attempt 1 / 2 · interrupted                                       │success · AI · finished <date>│
+│                              │Stopped: Correct the effort                                                 │                              │
 │                              │                                                                            │                              │
-│                              │Find output                                                                 │                              │
-│                              │▏                                                                           │                              │
-│                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
+│                              │#1 v8 · Done · ai                                                           │revised goal after Stop       │
+│                              │Stop invalid effort                                                         │                              │
+│                              │Actions: Copy to queue                                                      │ contains verified            │
+│                              │Current Revision 3 · Stop invalid effort                                    │                              │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ new tokens + 1 call(s)       │
+│                              │Goal: Verify the revised goal after Stop                                    │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / none                                           │                              │
+│                              │review: codex/review / none                                                 │execution / none              │
+│                              │validation: codex/validation / none                                         │iew / none                    │
+│                              │remediation: codex/remediation / none                                       │/validation / none            │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │x/remediation / none          │
+│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │lled · Active <t> · waited <t>│
+│                              │Earlier Revision 1 · Stop invalid effort                                    │d 60 · cache read 40 · cache  │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │10 (+1 call(s) unreported) ·  │
+│                              │Goal: Create result.txt containing verified                                 │ call(s) unreported           │
+│                              │Acceptance: 1: result.txt contains verified                                 │· Active <t>                  │
+│                              │execution: codex/execution / none                                           │d 180 · cache read 120 · cache│
+│                              │review: codex/review / hight                                                │30 · 210 new tokens           │
+│                              │validation: codex/validation / none                                         │                              │
+│                              │remediation: codex/remediation / none                                       │                              │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
+│                              │Earlier Revision 2 · Stop invalid effort                                    │                              │
+│                              │←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close                    │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
-╰──────────────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────────────────────────╯
-#1 [C Copy to queue] [F8 More a│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+╰──────────────────────────────│[Next attempt] [Down] [Close] [Copy]                                        │──────────────────────────────╯
+#1 [C Copy to queue] [F8 More a│                                                                            │
 Supervisor started · close TUI ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · mouse
@@ -452,41 +452,41 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · mouse
  project
  0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   |   Queue 0 │Attempt 1 / 2 · #1 · revision 1 · interrupted                               │
- Session: Queue · complete · no│Outcome: Stopped by owner                                                   │
- History · 1 shown / 2 total · │Output page 1 / 1 · chunk 1 / 1 · 5 records · newest first · snapshot #5    │
-[f Filter: All] [/ Search: Stop│                                                                            │
-╭ History · 1 / 1 · Finished At│#5 [system] review: codex/review · new session                              │──────────────────────────────╮
-│› #1   Done     Stop invalid e│#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │rt                            │
-│                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │finished <date>               │
-│                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
-│                              │#2 [system] execution: codex/execution · new session                        │revised goal after Stop       │
-│                              │#1 [system] Execution started; results require checks, review and validation│                              │
-│                              │                                                                            │ contains verified            │
-│                              │Attempt inputs: revision 1 · session 1                                      │                              │
-│                              │Revision 1 · Stop invalid effort                                            │ new tokens + 1 call(s)       │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
-│                              │Goal: Create result.txt containing verified                                 │                              │
-│                              │Acceptance: 1: result.txt contains verified                                 │                              │
-│                              │execution: codex/execution / none                                           │execution / none              │
-│                              │review: codex/review / hight                                                │iew / none                    │
-│                              │validation: codex/validation / none                                         │/validation / none            │
-│                              │remediation: codex/remediation / none                                       │x/remediation / none          │
-│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │lled · Active <t> · waited <t>│
-│                              │Active <t> · waiting <t>                                                    │d 60 · cache read 40 · cache  │
-│                              │Usage: 2 calls · uncached 60 · cache read 40 · cache write 0 · output 10    │10 (+1 call(s) unreported) ·  │
-│                              │(+1 call(s) unreported) · 70 new tokens + 1 call(s) unreported              │ call(s) unreported           │
-│                              │execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 · │· Active <t>                  │
-│                              │cache write 0 · output 10 · 70 new tokens · provider time <t>               │d 180 · cache read 120 · cache│
-│                              │review: codex/review / none · 1 calls · uncached unknown · cache read       │30 · 210 new tokens           │
-│                              │unknown · cache write unknown · output unknown · ? new tokens · provider    │                              │
-│                              │time <t>                                                                    │                              │
+ No current task   |   Queue 0 │#1 Stop invalid effort                                                      │
+ Session: Queue · complete · no│Outcome: Verified AI success                                                │
+ History · 1 shown / 2 total · │Delivery: Local only                                                        │
+[f Filter: All] [/ Search: Stop│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │
+╭ History · 1 / 1 · Finished At│Last attempt #2: succeeded · Checks, independent review and validation      │──────────────────────────────╮
+│› #1   Done     Stop invalid e│passed after 0 repair rounds                                                │rt                            │
+│                              │Evidence: Attempt 1 / 2 · interrupted                                       │success · AI · finished <date>│
+│                              │Stopped by owner                                                            │                              │
 │                              │                                                                            │                              │
-│                              │Find output                                                                 │                              │
-│                              │▏                                                                           │                              │
-│                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
+│                              │#1 v8 · Done · ai                                                           │revised goal after Stop       │
+│                              │Stop invalid effort                                                         │                              │
+│                              │Actions: Copy to queue                                                      │ contains verified            │
+│                              │Current Revision 3 · Stop invalid effort                                    │                              │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ new tokens + 1 call(s)       │
+│                              │Goal: Verify the revised goal after Stop                                    │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / none                                           │                              │
+│                              │review: codex/review / none                                                 │execution / none              │
+│                              │validation: codex/validation / none                                         │iew / none                    │
+│                              │remediation: codex/remediation / none                                       │/validation / none            │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │x/remediation / none          │
+│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │lled · Active <t> · waited <t>│
+│                              │Earlier Revision 1 · Stop invalid effort                                    │d 60 · cache read 40 · cache  │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │10 (+1 call(s) unreported) ·  │
+│                              │Goal: Create result.txt containing verified                                 │ call(s) unreported           │
+│                              │Acceptance: 1: result.txt contains verified                                 │· Active <t>                  │
+│                              │execution: codex/execution / none                                           │d 180 · cache read 120 · cache│
+│                              │review: codex/review / hight                                                │30 · 210 new tokens           │
+│                              │validation: codex/validation / none                                         │                              │
+│                              │remediation: codex/remediation / none                                       │                              │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
+│                              │Earlier Revision 2 · Stop invalid effort                                    │                              │
+│                              │←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close                    │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
-╰──────────────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────────────────────────╯
-#1 [C Copy to queue] [F8 More a│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+╰──────────────────────────────│[Next attempt] [Down] [Close] [Copy]                                        │──────────────────────────────╯
+#1 [C Copy to queue] [F8 More a│                                                                            │
 Supervisor started · close TUI ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -7,24 +7,24 @@
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     Show verified outcome <date> 1 <t> 210 tkn                  ││Show verified outcome                   │
-│                                                                            ││#1 · Done · AI · finished <date>        │
+│                                                                            ││#1 · Verified AI success · AI · finished│
+│                                                                            ││<date>                                  │
 │                                                                            ││                                        │
-│                                                                            ││Goal: Create result.txt containing      │
-│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮                    │
+│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮txt containing      │
 │                    │#1 Show verified outcome                                                    │                    │
-│                    │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │ntains verified     │
-│                    │Outcome: Checks, independent review and validation passed after 0 repair    │                    │
-│                    │rounds                                                                      │w tokens            │
-│                    │                                                                            │                    │
+│                    │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │                    │
+│                    │Outcome: Checks, independent review and validation passed after 0 repair    │ntains verified     │
+│                    │rounds                                                                      │                    │
+│                    │                                                                            │w tokens            │
 │                    │Recorded steps (select Reviews or Failures for findings)                    │                    │
-│                    │Step 1 · execution · succeeded · codex/execution                            │cution / none       │
-│                    │Worker claim (unverified): Verified result                                  │ / none             │
-│                    │Step 2 · check · succeeded                                                  │lidation / none     │
-│                    │Supervisor check build · succeeded: Check exited 0                          │emediation / none   │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │ctive <t>           │
-│                    │Step 3 · review · succeeded · codex/review                                  │80 · cache read 120 │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │tput 30 · 210 new   │
-│                    │Step 4 · validation · succeeded · codex/validation                          │                    │
+│                    │Step 1 · execution · succeeded · codex/execution                            │                    │
+│                    │Worker claim (unverified): Verified result                                  │cution / none       │
+│                    │Step 2 · check · succeeded                                                  │ / none             │
+│                    │Supervisor check build · succeeded: Check exited 0                          │lidation / none     │
+│                    │Suite results: {"suites":[],"errors":[]}                                    │emediation / none   │
+│                    │Step 3 · review · succeeded · codex/review                                  │ctive <t>           │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │80 · cache read 120 │
+│                    │Step 4 · validation · succeeded · codex/validation                          │tput 30 · 210 new   │
 │                    │validation verdict · succeeded (open Reviews or Results for findings)       │                    │
 │                    │Accepted: validation passed                                                 │                    │
 │                    │                                                                            │                    │
@@ -33,9 +33,9 @@
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
-│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-│                    │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                    │
+│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │[Overview] [Reviews] [Results] [Output] [Transcripts] [Close] [Copy]        │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                            ││                                        │

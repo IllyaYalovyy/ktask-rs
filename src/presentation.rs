@@ -262,15 +262,14 @@ impl Task {
             .unwrap_or_else(|| self.revisions.last().expect("task definition"))
     }
     pub fn status(&self) -> Status {
-        if let Some(status) = self.stored_status {
+        // A terminal demo resolution takes precedence over the Pending state from Stop.
+        if let Some(status) = self.resolution.or(self.stored_status) {
             return status;
         }
-        self.resolution.unwrap_or_else(|| {
-            if self.ready().is_none() || self.draft().is_some() {
-                return Status::NeedsApproval;
-            }
-            self.attempts.last().map_or(Status::Pending, |a| a.state)
-        })
+        if self.ready().is_none() || self.draft().is_some() {
+            return Status::NeedsApproval;
+        }
+        self.attempts.last().map_or(Status::Pending, |a| a.state)
     }
     /// Needs input with its question still open; once answered, the forward move resumes.
     pub fn awaits_answer(&self) -> bool {

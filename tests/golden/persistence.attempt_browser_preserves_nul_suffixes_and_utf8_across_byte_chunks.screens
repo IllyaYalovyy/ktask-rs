@@ -291,10 +291,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp│
 │Find output                                                         │
 │▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk +] [Find]│
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY KEYBOARD BROWSE AFTER NUL · 70x22 · keyboard
@@ -314,10 +314,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Down] [Close] [Copy]                              │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY KEYBOARD SELECT AFTER NUL · 70x22 · keyboard
@@ -337,10 +337,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Down] [Close] [Copy]                              │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MOUSE BROWSE AFTER NUL · 70x22 · mouse
@@ -360,10 +360,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Down] [Close] [Copy]                              │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MOUSE BROWSE SELECTION · 70x22 · mouse
@@ -383,10 +383,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Down] [Close] [Copy]                              │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY KEYBOARD SEARCH AFTER NUL · 70x22 · mouse
@@ -406,10 +406,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │AFTER_NUL_COPY▏                                                     │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY KEYBOARD SEARCH SELECTION · 70x22 · mouse
@@ -429,10 +429,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │AFTER_NUL_COPY▏                                                     │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MOUSE SEARCH AFTER NUL · 70x22 · mouse
@@ -452,10 +452,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │AFTER_NUL_COPY▏                                                     │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MOUSE SEARCH SELECTION · 70x22 · mouse
@@ -475,10 +475,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │AFTER_NUL_COPY▏                                                     │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY UTF8 MATCH LANDS IN CHUNK OWNING FIRST BYTE · 70x22 · mouse
@@ -498,10 +498,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp│
 │Find output                                                         │
 │éàAFTER_NUL_COPY▏                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk +] [Find]│
+│[Up] [Down] [Close] [Copy]                                          │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY UTF8 SEARCH ACROSS BYTE READ BOUNDARY · 70x22 · mouse
@@ -521,10 +521,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │界éSCAN_END▏                                                        │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
+│[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY NUL AND UTF8 SEARCH ACROSS INTERLEAVED RECORDS · 70x22 · mouse
@@ -544,9 +544,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp│
 │Find output                                                         │
 │é界CROSS_RECORD_AFTER▏                                              │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk +] [Find]│
+│[Up] [Down] [Close] [Copy]                                          │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -38,9 +38,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │<epoch>                                                             │
 │Find output                                                         │
 │▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Find] [Up] [Close] [Copy]                               │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

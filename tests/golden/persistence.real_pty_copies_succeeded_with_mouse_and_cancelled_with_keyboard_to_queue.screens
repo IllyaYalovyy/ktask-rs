@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     [Human] Succeeded before copy <date> 0 <t> -                ││Succeeded before copy                   │
-│                                                                            ││#1 · Done · Human · finished <date>     │
+│                                                                            ││#1 · Owner completed · Human · finished │
 │                                                                            ││<date>                                  │
 │                                                                            ││                                        │
 │                                                                            ││Goal: Persist a real task               │

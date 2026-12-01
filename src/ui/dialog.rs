@@ -7,6 +7,10 @@ use crate::{
     app::{Action, App},
     dialog::{Dialog, DialogKind, Field},
 };
+use crate::{
+    app::{EvidenceSection, View},
+    backend::EvidenceAt,
+};
 use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect},
@@ -107,7 +111,14 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     let all_field_rows: usize = visible.clone().map(field_height).sum();
     let lines = wrapped(&body_text, width);
     // Errors wrap in full: their end often names the file or value to fix.
-    let hint = wrapped(hint(&dialog, position.is_some()).trim_end(), width);
+    let history_inspect =
+        app.view == View::History && matches!(dialog.kind, DialogKind::Inspect { .. });
+    let help = if history_inspect && dialog.error.is_empty() {
+        history_hint(app, &dialog)
+    } else {
+        hint(&dialog, position.is_some()).to_owned()
+    };
+    let hint = wrapped(help.trim_end(), width);
     let overflow_rows = usize::from(matches!(dialog.kind, DialogKind::RevisionDecision { .. }));
     let hint_rows = if matches!(dialog.kind, DialogKind::Inspect { .. }) && dialog.error.is_empty()
     {
@@ -258,6 +269,8 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
             ("Down", Action::Scroll(8)),
             ("Copy", Action::Copy),
         ]
+    } else if history_inspect {
+        history_controls(app, &dialog)
     } else {
         controls(app, &dialog, position.is_some())
     };
@@ -400,6 +413,147 @@ fn controls(app: &App, dialog: &Dialog, has_position: bool) -> Vec<(&'static str
             ),
         );
     }
+    controls
+}
+
+fn history_hint(app: &App, dialog: &Dialog) -> String {
+    let DialogKind::Inspect {
+        id,
+        attempt,
+        section,
+        ..
+    } = dialog.kind
+    else {
+        return String::new();
+    };
+    let mut keys = Vec::new();
+    if EvidenceSection::HISTORY.into_iter().any(|candidate| {
+        candidate.index() != section && app.history_section_available(id, attempt, candidate)
+    }) {
+        keys.push("←/→ section");
+    }
+    if app.task(id).is_some_and(|task| task.attempts.len() > 1) {
+        keys.push("[ ] attempt");
+    }
+    if !dialog.fields.is_empty() {
+        keys.push("/ find");
+    }
+    if section == EvidenceSection::Overview.index() && app.backend.history_pr_available(id) {
+        keys.push("u check PR");
+    }
+    keys.extend(["PgUp/PgDn scroll", "Esc close"]);
+    keys.join(" · ")
+}
+
+fn history_controls(app: &App, dialog: &Dialog) -> Vec<(&'static str, Action)> {
+    let DialogKind::Inspect {
+        id,
+        attempt,
+        section,
+        page,
+        chunk,
+        artifact,
+        step,
+        watermark,
+        ..
+    } = dialog.kind
+    else {
+        return Vec::new();
+    };
+    let current = EvidenceSection::from_index(section);
+    let labels = [
+        "Overview",
+        "Summary",
+        "Reviews",
+        "Failures",
+        "Results",
+        "Output",
+        "Transcripts",
+    ];
+    let mut controls = labels
+        .into_iter()
+        .zip(EvidenceSection::HISTORY)
+        .filter(|&(_, candidate)| {
+            candidate != current && app.history_section_available(id, attempt, candidate)
+        })
+        .map(|(label, candidate)| (label, Action::EvidenceOpen(candidate.index())))
+        .collect::<Vec<_>>();
+    if current == EvidenceSection::Overview && app.backend.history_pr_available(id) {
+        controls.push(("Check PR", Action::CheckHistoryPr));
+    }
+    if let Some(task) = app.task(id)
+        && let Some(record) = task.attempts.get(attempt)
+    {
+        if attempt > 0 {
+            controls.push(("Prev attempt", Action::PreviousAttempt));
+        }
+        if attempt + 1 < task.attempts.len() {
+            controls.push(("Next attempt", Action::NextAttempt));
+        }
+        let at = EvidenceAt {
+            task: id,
+            index: attempt,
+            attempt: record.id.unwrap_or(attempt as i64),
+            watermark,
+        };
+        let backend = &app.backend;
+        let screen = &app.screen;
+        if matches!(
+            current,
+            EvidenceSection::Output | EvidenceSection::Transcripts
+        ) {
+            let count = backend
+                .page_count(screen, at, current, artifact)
+                .unwrap_or_default();
+            if page + 1 < count {
+                controls.push(("Older", Action::EvidencePage(1)));
+            }
+            if page > 0 {
+                controls.push(("Newer", Action::EvidencePage(-1)));
+            }
+        }
+        if current == EvidenceSection::Output {
+            if chunk > 0 {
+                controls.push(("Chunk -", Action::EvidenceChunk(-1)));
+            }
+            if chunk + 1 < backend.chunk_count(at, page).unwrap_or_default() {
+                controls.push(("Chunk +", Action::EvidenceChunk(1)));
+            }
+        }
+        if current == EvidenceSection::Transcripts {
+            if artifact > 0 {
+                controls.push(("Check -", Action::EvidenceArtifact(-1)));
+            }
+            if artifact + 1 < backend.artifact_count(at.attempt).unwrap_or_default() {
+                controls.push(("Check +", Action::EvidenceArtifact(1)));
+            }
+        }
+        if matches!(
+            current,
+            EvidenceSection::Reviews | EvidenceSection::Failures
+        ) {
+            if step > 0 {
+                controls.push(("Prev step", Action::EvidenceStep(-1)));
+            }
+            if step + 1
+                < backend
+                    .step_count(screen, at, current == EvidenceSection::Reviews)
+                    .unwrap_or_default()
+            {
+                controls.push(("Next step", Action::EvidenceStep(1)));
+            }
+        }
+    }
+    if !dialog.fields.is_empty() {
+        controls.push(("Find", Action::FindEvidence));
+    }
+    if dialog.scroll > 0 {
+        controls.push(("Up", Action::Scroll(-8)));
+    }
+    if dialog.scroll < dialog.max_scroll {
+        controls.push(("Down", Action::Scroll(8)));
+    }
+    controls.extend([("Close", Action::Cancel), ("Copy", Action::Copy)]);
     controls
 }
 

@@ -553,6 +553,7 @@ fn queue_search_filter_navigation_history_and_selection_are_independent() -> Res
     )?;
     let details = key(&mut t, "\r", "Task details / attempts")?;
     crate::support::record("HISTORY DETAILS", true, &details);
+    t.send("o")?;
     t.send("\x1b[F")?;
     t.screen("details scrolled to the end", |s| {
         s.contains("Review: approved") && !s.contains("Acceptance check:")
@@ -935,7 +936,14 @@ fn breakdown_review_edit_accept_cancel_and_history() -> Result {
         replaced.contains("Current #241 · Pending") && replaced.contains("› #241 "),
         "{replaced}"
     );
-    key(&mut t, "3/#1 \r\r", "Attempt 1 / 1")?;
+    let overview = key(&mut t, "3/#1 \r\r", "Outcome: Superseded (simulated)")?;
+    assert!(
+        overview.contains("Replaced by planner subtasks"),
+        "{overview}"
+    );
+    assert!(overview.contains("Attempt 1 / 1 · Failed"), "{overview}");
+    let output = key(&mut t, "o", "PASS  queue fixture 01")?;
+    assert!(output.contains("Attempt 1 / 1"), "{output}");
     key(&mut t, "\x1b[F", "Expected 240 tasks")?;
     quit(&mut t)
 }

@@ -2008,7 +2008,8 @@ fn attempt_browser_pages_old_output_and_links_results_and_transcripts() -> Resul
     let details = key(&mut history, "\r", "Task details / attempts")?;
     crate::support::record("HISTORY BROWSER", false, &details);
     assert!(details.contains("Attempt 2 / 2"));
-    let earlier = key(&mut history, "[", "Attempt 1 / 2")?;
+    key(&mut history, "[", "Attempt 1 / 2")?;
+    let earlier = key(&mut history, "o", "Output page")?;
     assert!(earlier.contains("Output page"));
     history.click("Transcripts")?;
     history.screen("first attempt transcript direct", |s| {
@@ -2028,7 +2029,10 @@ fn attempt_browser_pages_old_output_and_links_results_and_transcripts() -> Resul
     history.screen("Queue", on_queue)?;
     history.send("3")?;
     history.screen("History", on_history)?;
-    let restored_history = restore_transcript(&mut history, &history_body, |t| t.send("\r"))?;
+    let restored_history = restore_transcript(&mut history, &history_body, |t| {
+        key(t, "\r", "Outcome: Marked done")?;
+        t.send("t")
+    })?;
     crate::support::record(
         "HISTORY EARLIER ATTEMPT ARTIFACT AND SCROLL RESTORED AFTER SCREEN SWITCH",
         true,
@@ -2295,6 +2299,7 @@ fn attempt_browser_preserves_nul_suffixes_and_utf8_across_byte_chunks() -> Resul
     })?;
     open_history(&mut history, "3")?;
     key(&mut history, "\r", "Task details / attempts")?;
+    history.send("o")?;
     exercise_nul_browser(&mut history, "HISTORY")?;
     quit(&mut history)?;
     assert_eq!(evidence_contents(root)?, before_history);
@@ -3432,7 +3437,8 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     );
     keyboard.send("3")?;
     keyboard.screen("pruned History", on_history)?;
-    keyboard.send("\r")?;
+    key(&mut keyboard, "\r", "Task details / attempts")?;
+    keyboard.send("o")?;
     let pruned_history = keyboard.screen("pruned output in History", |s| {
         s.contains("PRUNED: stored output")
     })?;
@@ -3919,7 +3925,8 @@ fn populated_storage_backlog_returns_to_the_terminal_between_batches() -> Result
     );
     terminal.send("3")?;
     terminal.screen("keyboard History after partial pruning", on_history)?;
-    terminal.send("\r")?;
+    key(&mut terminal, "\r", "Task details / attempts")?;
+    terminal.send("o")?;
     let partial = terminal.screen("keyboard partially pruned History", |s| {
         s.contains("PARTIALLY PRUNED:")
     })?;
@@ -5720,7 +5727,15 @@ fn running_guards_and_real_failure_resolution_preserve_attempt_evidence() -> Res
     )?;
     key(&mut t, "D", "Mark done #1 Stored failure")?;
     key(&mut t, "Accepted evidence\r", "History 1")?;
-    key(&mut t, "3\r", "Original evidence retained")?;
+    let overview = key(&mut t, "3\r", "Outcome: Marked done")?;
+    assert!(overview.contains("Reason: Accepted evidence"), "{overview}");
+    assert!(
+        overview.contains(&format!(
+            "Last attempt #{attempt}: failed · Recorded fixture failure"
+        )),
+        "{overview}"
+    );
+    key(&mut t, "o", "Original evidence retained")?;
     crate::support::record(
         "STORED RESOLUTION",
         false,
@@ -6484,6 +6499,191 @@ fn mark_done_failed_current_and_pending_queue_task_by_keyboard_and_mouse() -> Re
             )
         );
         assert!(reader.task(pending)?.unwrap().attempts.is_empty());
+    }
+    Ok(())
+}
+
+#[test]
+fn history_details_explain_manual_closure_and_hide_empty_evidence() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let (failed, attempt) = failed_task(root)?;
+    // The runner had pinned and prepared the destination before the check failed.
+    Database::open_in(&root.join("state/ktask-dev"))?
+        .connection()
+        .execute(
+            "INSERT INTO attempt_delivery(attempt_id,mode,remote,destination_url,base_branch,stage)
+         VALUES (?1,'direct','origin','https://github.com/owner/repo.git','main','work')",
+            [attempt],
+        )?;
+    let mut writer = service(root)?;
+    let failed_target = target(&mut writer, failed)?;
+    writer.mark_done(failed_target, "Accepted manually after the failed check")?;
+    let mut human = definition("Human task");
+    human.kind = Kind::Human;
+    let ids = writer.create(
+        &[
+            human,
+            definition("Cancelled task"),
+            definition("Replaced task"),
+        ],
+        None,
+        true,
+    )?;
+    let human = target(&mut writer, ids[0])?;
+    writer.mark_done(human, "Owner delivered the work")?;
+    let cancelled = target(&mut writer, ids[1])?;
+    writer.cancel(cancelled, "Request withdrawn")?;
+    let replacement = writer.create(&[definition("Replacement work")], None, true)?[0];
+    let superseded = target(&mut writer, ids[2])?;
+    writer.supersede(superseded, &[replacement], "Requirements changed")?;
+    drop(writer);
+
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("started", |s| s.contains("3 History"))?;
+            tab(&mut t, mouse, "3 History")?;
+            t.screen("history", on_history)?;
+            for (id, outcome, reason) in [
+                (ids[2], "Superseded", "Requirements changed"),
+                (ids[1], "Cancelled", "Request withdrawn"),
+                (ids[0], "Owner completed", "Owner delivered the work"),
+                (
+                    failed,
+                    "Marked done",
+                    "Accepted manually after the failed check",
+                ),
+            ] {
+                let row = format!("#{id}");
+                if mouse {
+                    t.click(&format!("{row} "))?;
+                }
+                t.still("history selection", |s| s.contains(&format!("› {row} ")))?;
+                if mouse {
+                    t.click_action("Enter Details")?;
+                } else {
+                    t.send("\r")?;
+                }
+                let details = t.screen("history outcome and reason", |s| {
+                    s.contains(&format!("Outcome: {outcome}")) && s.contains(reason)
+                })?;
+                support::record(outcome, mouse, &details);
+                if id == failed {
+                    assert!(
+                        details.contains("Intended destination: origin/main"),
+                        "{details}"
+                    );
+                    assert!(details.contains("Not pushed"), "{details}");
+                    assert!(
+                        !details.contains("Push confirmation unavailable"),
+                        "{details}"
+                    );
+                    assert!(details.contains(&format!("Last attempt #{attempt}: failed")));
+                    assert!(details.contains("Failed check with review finding"));
+                    assert!(details.contains("[Failures]"));
+                } else {
+                    assert!(details.contains("Delivery: No attempt recorded"));
+                    for control in [
+                        "Summary",
+                        "Reviews",
+                        "Failures",
+                        "Results",
+                        "Output",
+                        "Transcripts",
+                        "Prev attempt",
+                        "Next attempt",
+                        "Older",
+                        "Newer",
+                        "Find",
+                    ] {
+                        assert!(!details.contains(&format!("[{control}]")), "{details}");
+                    }
+                    if !mouse {
+                        t.send("[]voft<>.,/")?;
+                        t.still("irrelevant shortcuts preserve the overview", |s| {
+                            s == details
+                        })?;
+                    }
+                }
+                if mouse {
+                    t.click_action("Close")?;
+                    t.screen("history again", |s| {
+                        on_history(s) && !s.contains("Task details / attempts")
+                    })?;
+                } else {
+                    close_details(&mut t, on_history)?;
+                    t.send("j")?;
+                }
+            }
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn history_distinguishes_an_interrupted_push_from_never_pushed() -> Result {
+    use ktask_rs_mk3::application::{configuration::DeliveryConfig, delivery::Stage};
+
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let mut writer = service(root)?;
+    let id = writer.create(&[runnable("Interrupted publication")], None, true)?[0];
+    let base = "1".repeat(40);
+    let head = "2".repeat(40);
+    let version = target(&mut writer, id)?;
+    let run = writer.begin_run(version, "fixture-pr-push", &base, false)?;
+    let config = DeliveryConfig {
+        mode: "pr".into(),
+        ..DeliveryConfig::default()
+    };
+    writer.ensure_attempt_delivery(
+        &run,
+        &config,
+        Some("ktask/topic"),
+        "https://github.com/owner/repo.git",
+    )?;
+    writer.finish_delivery_prepare(&run, &base)?;
+    writer.delivery_stage(&run, Stage::Checkpointed, Some(&head), Some(&base))?;
+    writer.delivery_push_intent(&run, &head, "")?;
+    writer.finish_run(
+        &run,
+        "interrupted",
+        Some("interrupted"),
+        "Interrupted before push acknowledgement",
+        None,
+    )?;
+    let version = target(&mut writer, id)?;
+    writer.mark_done(version, "Owner closed the task")?;
+    drop(writer);
+
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("started", |s| s.contains("3 History"))?;
+            tab(&mut t, mouse, "3 History")?;
+            t.screen("history", on_history)?;
+            if mouse {
+                t.click_action("Enter Details")?;
+            } else {
+                t.send("\r")?;
+            }
+            let details = t.screen("push intent without a confirmation", |s| {
+                s.contains("Outcome: Marked done") && s.contains("Push confirmation unavailable")
+            })?;
+            assert!(
+                details.contains("Intended destination: origin/ktask/topic → main"),
+                "{details}"
+            );
+            assert!(details.contains(&format!("Commit: {head}")), "{details}");
+            assert!(
+                !details.contains("Not pushed") && !details.contains("Push confirmed"),
+                "{details}"
+            );
+            support::record("PUSH ACKNOWLEDGEMENT MISSING", mouse, &details);
+            quit(&mut t)?;
+        }
     }
     Ok(())
 }

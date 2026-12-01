@@ -1128,6 +1128,28 @@ impl Backend for DemoWorkspace {
         };
         let selected = task.attempts.get(attempt);
         let section = EvidenceSection::from_index(section);
+        if section == EvidenceSection::Overview {
+            let evidence = selected.map_or_else(String::new, |record| {
+                format!(
+                    "\nAttempt {} / {} · {}\n{}",
+                    attempt + 1,
+                    task.attempts.len(),
+                    record.state.label(),
+                    record.outcome
+                )
+            });
+            return format!(
+                "#{} {} · demo\nOutcome: {} (simulated)\nDelivery: Simulated\n{}{}\n\nGoal: {}\nAcceptance check: {}\n\n{}",
+                task.id,
+                task.definition().title,
+                task.status().label(),
+                task.resolution_reason,
+                evidence,
+                task.definition().goal,
+                task.definition().check,
+                task.definition().summary()
+            );
+        }
         if matches!(
             section,
             EvidenceSection::Results
@@ -1189,6 +1211,31 @@ impl Backend for DemoWorkspace {
                     .filter(|line| step_line(line, reviews))
                     .count()
             }))
+    }
+
+    fn has_history_evidence(
+        &self,
+        screen: &Screen,
+        at: EvidenceAt,
+        section: EvidenceSection,
+    ) -> bool {
+        let Some(record) = screen
+            .task(at.task)
+            .and_then(|task| task.attempts.get(at.index))
+        else {
+            return false;
+        };
+        match section {
+            EvidenceSection::Overview => true,
+            EvidenceSection::Transcripts => false,
+            EvidenceSection::Summary | EvidenceSection::Results | EvidenceSection::Output => {
+                !record.logs.is_empty()
+            }
+            EvidenceSection::Reviews | EvidenceSection::Failures => record
+                .logs
+                .iter()
+                .any(|line| step_line(line, section == EvidenceSection::Reviews)),
+        }
     }
 
     fn information(&self, screen: &Screen) -> String {

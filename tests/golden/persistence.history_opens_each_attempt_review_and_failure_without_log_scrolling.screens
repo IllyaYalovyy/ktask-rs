@@ -38,10 +38,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │review detail                                                       │
 │review detail                                                       │
 │review detail                                                       │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
-│[Close] [Copy]                                                      │
+│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│[Overview] [Summary] [Failures] [Results] [Prev attempt] [Next step]│
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY ATTEMPT SUMMARY · 70x22 · mouse
@@ -60,9 +60,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Artifacts (open text in Transcripts; ,/. selects file)              │
 │No artifacts recorded.                                              │
 │                                                                    │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]            │
+│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│[Overview] [Reviews] [Failures] [Results] [Prev attempt] [Close]    │
+│[Copy]                                                              │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not…
@@ -84,10 +84,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │review detail                                                       │
 │review detail                                                       │
 │review detail                                                       │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
-│[Close] [Copy]                                                      │
+│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│[Overview] [Summary] [Failures] [Results] [Prev attempt] [Next step]│
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY SECOND REVIEW · 70x22 · mouse
@@ -104,10 +104,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Second review finding                                               │
 │                                                                    │
 │Other steps: 1 review failed · *2 review failed                     │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
+│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│[Overview] [Summary] [Failures] [Results] [Prev attempt] [Prev step]│
 │[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [C Copy to queue] [F8 More actions]
@@ -130,10 +130,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │review detail                                                       │
 │review detail                                                       │
 │review detail                                                       │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
-│[Close] [Copy]                                                      │
+│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│[Overview] [Summary] [Reviews] [Results] [Prev attempt] [Next step] │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY EARLIER REVIEW · 70x22 · mouse
@@ -151,10 +151,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Criterion 1 · needs_work: review criterion evidence                 │
 │                                                                    │
 │Other steps: *1 review failed                                       │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Prev step] [Next step] [Up] [Down]   │
+│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│[Overview] [Summary] [Failures] [Results] [Output] [Next attempt]   │
 │[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [C Copy to queue] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…

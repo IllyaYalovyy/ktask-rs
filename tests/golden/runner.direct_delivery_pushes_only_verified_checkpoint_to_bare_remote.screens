@@ -1,0 +1,58 @@
+@@ DIRECT DELIVERY · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 Deliver verified work                                            │
+│Outcome: Verified AI success                                        │
+│Delivery: origin/main                                               │
+│Remote: ../remote.git                                               │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Push confirmed                                                      │
+│Last attempt #1: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; published                  │
+│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main             │
+│                                                                    │
+│#1 v3 · Done · ai                                                   │
+│Deliver verified work                                               │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Deliver verified work                          │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] │
+│[Copy]                                                              │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DIRECT DELIVERY · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#1 Deliver verified work                                                    │
+ Session: Run one · c│Outcome: Verified AI success                                                │ter 0 repair rounds;…
+ History · 1 shown / │Delivery: origin/main                                                       │
+[f Filter: All] [/ Se│Remote: ../remote.git                                                       │
+╭ History · 1 / 1 · F│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │────────────────────╮
+│› #1   Done     Deli│Push confirmed                                                              │k                   │
+│                    │Last attempt #1: succeeded · Checks, independent review and validation      │cess · AI · finished│
+│                    │passed after 0 repair rounds; published                                     │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main                     │                    │
+│                    │                                                                            │txt containing      │
+│                    │#1 v3 · Done · ai                                                           │                    │
+│                    │Deliver verified work                                                       │                    │
+│                    │Actions: Copy to queue                                                      │ntains verified     │
+│                    │Current Revision 1 · Deliver verified work                                  │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │w tokens            │
+│                    │Goal: Create result.txt containing verified                                 │                    │
+│                    │Acceptance: 1: result.txt contains verified                                 │                    │
+│                    │execution: codex/execution / none                                           │cution / none       │
+│                    │review: codex/review / none                                                 │ / none             │
+│                    │validation: codex/validation / none                                         │lidation / none     │
+│                    │remediation: codex/remediation / none                                       │emediation / none   │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ctive <t>           │
+│                    │Task usage: 210 new tokens                                                  │80 · cache read 120 │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │tput 30 · 210 new   │
+│                    │  Outcome: Checks, independent review and validation passed after 0 repair  │                    │
+│                    │rounds; published xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main   │                    │
+│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [C Copy to queue] │                                                                            │
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -7,7 +7,8 @@
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     Checkpoint sparse worktree <date> 1 <t> 210 tkn             ││Checkpoint sparse worktree              │
-│                                                                            ││#1 · Done · AI · finished <date>        │
+│                                                                            ││#1 · Verified AI success · AI · finished│
+│                                                                            ││<date>                                  │
 │                                                                            ││                                        │
 │                                                                            ││Goal: Create result.txt containing      │
 │                                                                            ││verified                                │
@@ -25,7 +26,6 @@
 │                                                                            ││3 calls · uncached 180 · cache read 120 │
 │                                                                            ││· cache write 0 · output 30 · 210 new   │
 │                                                                            ││tokens                                  │
-│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

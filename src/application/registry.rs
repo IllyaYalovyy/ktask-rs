@@ -56,7 +56,7 @@ const BY_INVESTIGATION: [&str; 7] = [
     "investigation_references",
     "investigation_fix_steps",
 ];
-const BY_PROJECT: [&str; 30] = [
+const BY_PROJECT: [&str; 31] = [
     "resource_limit_settings",
     "resource_high_water",
     "investigations",
@@ -78,6 +78,7 @@ const BY_PROJECT: [&str; 30] = [
     "work_categories",
     "project_models",
     "project_delivery",
+    "pull_request_observations",
     // Retained, unused tables: rows written by earlier versions still name the project.
     "provision_consents",
     "provision_policy",
@@ -433,6 +434,10 @@ mod tests {
              SELECT project_id,?2,generation,900000,10,1048576,100000
              FROM execution_sessions WHERE project_id=?1",
             rusqlite::params![id, ids[0]],
+        )?;
+        service.db.connection().execute(
+            "INSERT INTO pull_request_observations VALUES (?1,'https://github.com/owner/repo/pull/1','OPEN',1)",
+            [id],
         )?;
         let evidence = f
             .paths

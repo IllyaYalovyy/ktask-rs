@@ -1,37 +1,37 @@
 @@ PULL REQUEST HISTORY · 140x36 · keyboard
  project
  0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   |   Queue 0 │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- Session: Run one · complete · │Outcome: Checks, independent review and validation passed after 0 repair    │ir rounds; pull request https:…
- History · 1 shown / 1 total · │rounds; pull request https://github.com/Owner/Repo/pull/1                   │
-[f Filter: All] [/ Search: type│Output page 1 / 1 · chunk 1 / 1 · 9 records · newest first · snapshot #9    │
-╭ History · 1 / 1 · Finished At│                                                                            │──────────────────────────────╮
-│› #1   Done     Publish useful│#9 [system] Git delivery retry: gh pr create: response lost                 │ description                  │
-│                              │#8 [stdout] Validation verdict · complete: Verified result                  │finished <date>               │
-│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │                              │
-│                              │#7 [system] validation: codex/validation · new session                      │lt.txt containing verified    │
-│                              │#6 [stdout] Review verdict · complete: Verified result                      │                              │
-│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │ contains verified            │
-│                              │#5 [system] review: codex/review · new session                              │                              │
-│                              │#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │ new tokens                   │
-│                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │                              │
-│                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
-│                              │#2 [system] execution: codex/execution · new session                        │execution / none              │
-│                              │#1 [system] Execution started; results require checks, review and validation│iew / none                    │
-│                              │                                                                            │/validation / none            │
-│                              │Attempt inputs: revision 1 · session 1                                      │x/remediation / none          │
-│                              │Revision 1 · Publish useful PR description                                  │· Active <t>                  │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │d 180 · cache read 120 · cache│
-│                              │Goal: Create result.txt containing verified                                 │30 · 210 new tokens           │
-│                              │Acceptance: 1: result.txt contains verified                                 │                              │
-│                              │execution: codex/execution / none                                           │                              │
-│                              │review: codex/review / none                                                 │                              │
-│                              │validation: codex/validation / none                                         │                              │
-│                              │Find output                                                                 │                              │
-│                              │▏                                                                           │                              │
-│                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
-│                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
-╰──────────────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────────────────────────╯
-#1 [C Copy to queue] [F8 More a│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+ No current task   |   Queue 0 │#1 Publish useful PR description                                            │
+ Session: Run one · complete · │Outcome: Verified AI success                                                │ir rounds; pull request https:…
+ History · 1 shown / 1 total · │Delivery: origin/ktask/project-1-<branch-id> → main                         │
+[f Filter: All] [/ Search: type│Remote: https://github.com/owner/repo.git                                   │
+╭ History · 1 / 1 · Finished At│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │──────────────────────────────╮
+│› #1   Done     Publish useful│Push confirmed                                                              │ description                  │
+│                              │PR: https://github.com/Owner/Repo/pull/1                                    │success · AI · finished <date>│
+│                              │PR status: Open (last observed <date>)                                      │                              │
+│                              │Last attempt #1: succeeded · Checks, independent review and validation      │                              │
+│                              │passed after 0 repair rounds; pull request                                  │lt.txt containing verified    │
+│                              │https://github.com/Owner/Repo/pull/1                                        │                              │
+│                              │                                                                            │ contains verified            │
+│                              │#1 v3 · Done · ai                                                           │                              │
+│                              │Publish useful PR description                                               │ new tokens                   │
+│                              │Actions: Copy to queue                                                      │                              │
+│                              │Current Revision 1 · Publish useful PR description                          │                              │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │execution / none              │
+│                              │Goal: Create result.txt containing verified                                 │iew / none                    │
+│                              │Acceptance: 1: result.txt contains verified                                 │/validation / none            │
+│                              │execution: codex/execution / none                                           │x/remediation / none          │
+│                              │review: codex/review / none                                                 │· Active <t>                  │
+│                              │validation: codex/validation / none                                         │d 180 · cache read 120 · cache│
+│                              │remediation: codex/remediation / none                                       │30 · 210 new tokens           │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
+│                              │Task usage: 210 new tokens                                                  │                              │
+│                              │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                              │
+│                              │  Outcome: Checks, independent review and validation passed after 0 repair  │                              │
+│                              │rounds; pull request https://github.com/Owner/Repo/pull/1                   │                              │
+│                              │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                              │
+│                              │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                              │
+╰──────────────────────────────│[Close] [Copy]                                                              │──────────────────────────────╯
+#1 [C Copy to queue] [F8 More a│                                                                            │
 Runs happen in a background sup╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

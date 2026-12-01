@@ -38,38 +38,38 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 120x36 · keyboard+mouse
  project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- Session: Run one · c│Outcome: Checks, independent review and validation passed after 0 repair    │ter 0 repair rounds
- History · 1 shown / │rounds                                                                      │
-[f Filter: All] [/ Se│Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │
-╭ History · 1 / 1 · F│Output page 1 / 1 · chunk 1 / 1 · 13 records · newest first · snapshot #13  │────────────────────╮
-│› #1   Done     Show│                                                                            │ut                  │
-│                    │#13 [stdout] Validation verdict · complete: Verified result                 │ished <date>        │
-│                    │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │                    │
-│                    │#12 [system] validation: codex/validation · new session                     │txt containing      │
-│                    │#11 [stdout] Review verdict · complete: Verified result                     │                    │
-│                    │Review criterion verdict #1 · claimed pass: Inspected result.txt            │                    │
-│                    │#10 [system] review: codex/review · new session                             │ntains verified     │
-│                    │#9 [system] Check build: if [ ! -f "$HOME/proof-created" ]; then touch      │                    │
-│                    │"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                    │w tokens + 1 call(s)│
-│                    │"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >       │                    │
-│                    │"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000 ms)   │2 of 5 files        │
-│                    │#8 [system] Execution started; results require checks, review and validation│es), 3 not archived │
-│                    │#7 [stdout] {"judgment":{"action":"escalate","reason":"The use is not       │                    │
-│                    │something a worker repair would change"}}                                   │                    │
-│                    │#6 [system] Diagnosing resource limit breach: codex/remediation · read-only │cution / none       │
-│                    │#5 [system] Evidence truncated: 2 of 5 files archived, 3 not archived. Not  │ / none             │
-│                    │archived from proof-3.txt: over artifact_attempt_files (2).                 │lidation / none     │
-│                    │#4 [system] Check build: if [ ! -f "$HOME/proof-created" ]; then touch      │emediation / none   │
-│                    │"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                    │ctive <t> · waited <t>│
-│                    │"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >       │80 · cache read 120 │
-│                    │"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000 ms)   │tput 30 (+1 call(s) │
-│                    │Find output                                                                 │w tokens + 1 call(s)│
-│                    │▏                                                                           │                    │
-│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
-#1 [C Copy to queue] │[Refresh] [Up] [Down] [Close] [Copy]                                        │
+ No current task   | │#1 Show what was left out                                                   │
+ Session: Run one · c│Outcome: Verified AI success                                                │ter 0 repair rounds
+ History · 1 shown / │Delivery: Local only                                                        │
+[f Filter: All] [/ Se│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │
+╭ History · 1 / 1 · F│Last attempt #1: succeeded · Checks, independent review and validation      │────────────────────╮
+│› #1   Done     Show│passed after 0 repair rounds                                                │ut                  │
+│                    │Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │cess · AI · finished│
+│                    │                                                                            │                    │
+│                    │#1 v5 · Done · ai                                                           │                    │
+│                    │Show what was left out                                                      │txt containing      │
+│                    │Actions: Copy to queue                                                      │                    │
+│                    │Current Revision 1 · Show what was left out                                 │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ntains verified     │
+│                    │Goal: Create result.txt containing verified                                 │                    │
+│                    │Acceptance: 1: result.txt contains verified                                 │w tokens + 1 call(s)│
+│                    │execution: codex/execution / none                                           │                    │
+│                    │review: codex/review / none                                                 │2 of 5 files        │
+│                    │validation: codex/validation / none                                         │es), 3 not archived │
+│                    │remediation: codex/remediation / none                                       │                    │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
+│                    │Task usage: 210 new tokens + 1 call(s) unreported                           │cution / none       │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │ / none             │
+│                    │  Outcome: Checks, independent review and validation passed after 0 repair  │lidation / none     │
+│                    │rounds                                                                      │emediation / none   │
+│                    │  Usage: 4 calls · uncached 180 · cache read 120 · cache write 0 · output   │ctive <t> · waited <t>│
+│                    │30 (+1 call(s) unreported) · 210 new tokens + 1 call(s) unreported          │80 · cache read 120 │
+│                    │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │tput 30 (+1 call(s) │
+│                    │· cache write 0 · output 10 · 70 new tokens · provider time <t>             │w tokens + 1 call(s)│
+│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#1 [C Copy to queue] │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-current · 80x24 · keyboard+mouse
@@ -100,25 +100,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 80x24 · keyboard+mouse
  project
  ╭ Task details / attempts ───────────────────────────────────────────────────╮
- │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- │Outcome: Checks, independent review and validation passed after 0 repair    │…
- │rounds                                                                      │
-[│Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │
-╭│Output page 1 / 1 · chunk 1 / 1 · 13 records · newest first · snapshot #13  │╮
+ │#1 Show what was left out                                                   │
+ │Outcome: Verified AI success                                                │…
+ │Delivery: Local only                                                        │
+[│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │
+╭│Last attempt #1: succeeded · Checks, independent review and validation      │╮
+││passed after 0 repair rounds                                                ││
+││Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    ││
 ││                                                                            ││
-││#13 [stdout] Validation verdict · complete: Verified result                 ││
-││Validation criterion verdict #1 · claimed pass: Inspected result.txt        ││
-││#12 [system] validation: codex/validation · new session                     ││
-││#11 [stdout] Review verdict · complete: Verified result                     ││
-││Review criterion verdict #1 · claimed pass: Inspected result.txt            ││
-││#10 [system] review: codex/review · new session                             ││
-││#9 [system] Check build: if [ ! -f "$HOME/proof-created" ]; then touch      ││
-││"$HOME/proof-created"; for n in 1 2 3 4 5; do printf p >                    ││
-││Find output                                                                 ││
-││▏                                                                           ││
-││[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  ││
-││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             ││
-╰│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │╯
-#│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+││#1 v5 · Done · ai                                                           ││
+││Show what was left out                                                      ││
+││Actions: Copy to queue                                                      ││
+││Current Revision 1 · Show what was left out                                 ││
+││Approval: ready · human: owner · Category: code (built-in, checks apply)    ││
+││Goal: Create result.txt containing verified                                 ││
+││Acceptance: 1: result.txt contains verified                                 ││
+││execution: codex/execution / none                                           ││
+││←/→ section · PgUp/PgDn scroll · Esc close                                  ││
+││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      ││
+╰│[Close] [Copy]                                                              │╯
+#│                                                                            │
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

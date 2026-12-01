@@ -54,9 +54,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │               │Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │Mouse: Enabled │Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│Planner approva│Allocated: 856064 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 851968 bytes                                │               │
-│Dependencies: m│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │erequisite is  │
+│Planner approva│Allocated: 864256 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│Delivery: direc│reusable SQLite: 0 · protected: 860160 bytes                                │               │
+│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │erequisite is  │
 │missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │               │referenced by reused checks · 19 bytes of open work                         │               │
 │Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -139,9 +139,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │Preferences: sa│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │               │Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│Mouse: Enabled │Allocated: 864256 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│Planner approva│reusable SQLite: 0 · protected: 860160 bytes                                │               │
-│Delivery: direc│SQLite: 815104 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│Mouse: Enabled │Allocated: 872448 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│Planner approva│reusable SQLite: 0 · protected: 868352 bytes                                │               │
+│Delivery: direc│SQLite: 823296 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │Dependencies: m│6                                                                           │erequisite is  │
 │missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │               │referenced by reused checks · 19 bytes of open work                         │               │
@@ -182,9 +182,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │Preferences: sa│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │               │Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│Mouse: Enabled │Allocated: 864256 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│Planner approva│reusable SQLite: 0 · protected: 860160 bytes                                │               │
-│Delivery: direc│SQLite: 815104 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│Mouse: Enabled │Allocated: 872448 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│Planner approva│reusable SQLite: 0 · protected: 868352 bytes                                │               │
+│Delivery: direc│SQLite: 823296 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │Dependencies: m│6                                                                           │erequisite is  │
 │missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │               │referenced by reused checks · 19 bytes of open work                         │               │
@@ -312,9 +312,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │               │Retained: 19 logical bytes · eligible: 0 bytes in 0 attempt(s)              │               │
 │Mouse: Enabled │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Planner approva│Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 847872 bytes                                │               │
-│Dependencies: m│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
+│Planner approva│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│Delivery: direc│reusable SQLite: 0 · protected: 856064 bytes                                │               │
+│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
 │missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │               │referenced by reused checks · 19 bytes of open work                         │               │
 │Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -355,9 +355,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │               │Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │Mouse: Enabled │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Planner approva│Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 847872 bytes                                │               │
-│Dependencies: m│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
+│Planner approva│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│Delivery: direc│reusable SQLite: 0 · protected: 856064 bytes                                │               │
+│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
 │missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │               │referenced by reused checks · 0 bytes of open work                          │               │
 │Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -398,9 +398,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │               │Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │Mouse: Enabled │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Planner approva│Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 847872 bytes                                │               │
-│Dependencies: m│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
+│Planner approva│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│Delivery: direc│reusable SQLite: 0 · protected: 856064 bytes                                │               │
+│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
 │missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │               │referenced by reused checks · 0 bytes of open work                          │               │
 │Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -523,7 +523,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] │PRUNED: stored output was removed by retention.                             │
 ╭ History · 1 / │                                                                            │───────────────╮
 │› #2   Done    │                                                                            │               │
-│  #1   Done    │Attempt inputs: revision 1 · session not recorded                           │shed <date>    │
+│  #1   Done    │Attempt inputs: revision 1 · session not recorded                           │ · finished <mon>│
 │               │Revision 1 · Unresolved failure                                             │               │
 │               │Approval: ready · human: owner · Category: code (built-in, checks apply)    │               │
 │               │Goal: Persist a real task                                                   │task           │
@@ -551,10 +551,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │remediation: codex/fixture-model / none                                     │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
-│               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
-│               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
-╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-#2 [C Copy to qu│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│               │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │               │
+│               │[Overview] [Find] [Down] [Close] [Copy]                                     │               │
+╰───────────────│                                                                            │───────────────╯
+#2 [C Copy to qu│                                                                            │
 Cleaned 1 attemp╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION POLICY EDIT SCREEN · 110x42 · mouse
@@ -570,9 +570,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │               │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │               │
 │Mouse: Enabled │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Planner approva│Allocated: 847872 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 847872 bytes                                │               │
-│Dependencies: m│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
+│Planner approva│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│Delivery: direc│reusable SQLite: 0 · protected: 856064 bytes                                │               │
+│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
 │missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │               │referenced by reused checks · 0 bytes of open work                          │               │
 │Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │

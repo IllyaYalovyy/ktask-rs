@@ -806,122 +806,121 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS FIRST · 70x22 · keyboard+mouse
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│Attempt 1 / 1 · #1 · revision 1 · failed                            │
-│Outcome: Failed check with review finding                           │
-│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first ·        │
-│snapshot #1                                                         │
+│#1 Failed current                                                   │
+│Outcome: Marked done                                                │
+│Delivery: No receipt recorded                                       │
+│Reason: Reviewed                                                    │
+│Resolved by: human: owner                                           │
+│Last attempt #1: failed · Failed check with review finding          │
 │                                                                    │
-│#1 [stderr] Check failed: transcript evidence                       │
-│                                                                    │
-│Attempt inputs: revision 1 · session not recorded                   │
-│Revision 1 · Failed current                                         │
+│#1 v4 · Done · ai                                                   │
+│Failed current                                                      │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
 │Goal: Persist a real task                                           │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close]    │
+│[Copy]                                                              │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 246,913,578,024 · 70x22 · keyboard
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│Revision 1 · Failed current                                         │
-│Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
-│Goal: Persist a real task                                           │
-│Acceptance: 1: Survives restart                                     │
-│execution: codex/fixture-model / high                               │
 │review: codex/fixture-judge-1 / high                                │
 │validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 246,913,578,024 · cache read              │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│Task usage: cost $0.000200                                          │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
+│197,530,864,218 · cache write 175,308,642,196 · output              │
+│153,086,421,974 · cost $0.000200                                    │
+│  review: codex/fixture-model / none · 1 calls · uncached           │
+│123,456,789,012 · cache read 98,765,432,109 · cache write           │
+│87,654,321,098 · output 76,543,210,987 · cost $0.000100 · provider  │
+│time <t>                                                            │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
+│[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 197,530,864,218 · 70x22 · keyboard
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
+│review: codex/fixture-judge-1 / high                                │
+│validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 246,913,578,024 · cache read              │
+│Task usage: cost $0.000200                                          │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
 │153,086,421,974 · cost $0.000200                                    │
-│review: codex/fixture-model / none · 1 calls · uncached             │
+│  review: codex/fixture-model / none · 1 calls · uncached           │
 │123,456,789,012 · cache read 98,765,432,109 · cache write           │
 │87,654,321,098 · output 76,543,210,987 · cost $0.000100 · provider  │
 │time <t>                                                            │
-│validation: codex/fixture-model / none · 1 calls · uncached         │
-│123,456,789,012 · cache read 98,765,432,109 · cache write           │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
+│[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 175,308,642,196 · 70x22 · keyboard
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
+│review: codex/fixture-judge-1 / high                                │
+│validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 246,913,578,024 · cache read              │
+│Task usage: cost $0.000200                                          │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
 │153,086,421,974 · cost $0.000200                                    │
-│review: codex/fixture-model / none · 1 calls · uncached             │
+│  review: codex/fixture-model / none · 1 calls · uncached           │
 │123,456,789,012 · cache read 98,765,432,109 · cache write           │
 │87,654,321,098 · output 76,543,210,987 · cost $0.000100 · provider  │
 │time <t>                                                            │
-│validation: codex/fixture-model / none · 1 calls · uncached         │
-│123,456,789,012 · cache read 98,765,432,109 · cache write           │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
+│[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 153,086,421,974 · 70x22 · keyboard
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
+│review: codex/fixture-judge-1 / high                                │
+│validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 246,913,578,024 · cache read              │
+│Task usage: cost $0.000200                                          │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
 │153,086,421,974 · cost $0.000200                                    │
-│review: codex/fixture-model / none · 1 calls · uncached             │
+│  review: codex/fixture-model / none · 1 calls · uncached           │
 │123,456,789,012 · cache read 98,765,432,109 · cache write           │
 │87,654,321,098 · output 76,543,210,987 · cost $0.000100 · provider  │
 │time <t>                                                            │
-│validation: codex/fixture-model / none · 1 calls · uncached         │
-│123,456,789,012 · cache read 98,765,432,109 · cache write           │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
+│[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 246,913,578,024 · 70x22 · mouse
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
@@ -930,21 +929,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 246,913,578,024 · cache read              │
+│Task usage: cost $0.000200                                          │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│153,086,421,974 · cost $0.000200                                    │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
+│[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 197,530,864,218 · 70x22 · mouse
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
@@ -953,21 +952,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 246,913,578,024 · cache read              │
+│Task usage: cost $0.000200                                          │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│153,086,421,974 · cost $0.000200                                    │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
+│[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 175,308,642,196 · 70x22 · mouse
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
@@ -976,38 +975,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 246,913,578,024 · cache read              │
+│Task usage: cost $0.000200                                          │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│153,086,421,974 · cost $0.000200                                    │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
+│[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 153,086,421,974 · 70x22 · mouse
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
+│apply)                                                              │
+│Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
 │review: codex/fixture-judge-1 / high                                │
 │validation: codex/fixture-judge-2 / high                            │
 │remediation: codex/fixture-judge-3 / high                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
-│Active <t> · waiting <t>                                            │
-│Usage: 2 calls · uncached 246,913,578,024 · cache read              │
+│Task usage: cost $0.000200                                          │
+│Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │
+│  Outcome: Failed check with review finding                         │
+│  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
 │153,086,421,974 · cost $0.000200                                    │
-│review: codex/fixture-model / none · 1 calls · uncached             │
-│123,456,789,012 · cache read 98,765,432,109 · cache write           │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
+│[Close] [Copy]                                                      │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY · 100x45 · keyboard+mouse
@@ -1019,7 +1019,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
 │› #1   Done     Failed current <date> 1 <t> $0.00              ││Failed current                   │
-│                                                               ││#1 · Done · AI · finished <date> │
+│                                                               ││#1 · Marked done · AI · finished │
 │                                                               ││<date>                           │
 │                                                               ││                                 │
 │                                                               ││Goal: Persist a real task        │
@@ -1058,231 +1058,231 @@ Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS FIRST · 100x45 · keyboard+mouse
  project
- 0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue · no│Outcome: Failed check with review finding                                   │
- History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
-[f Filter: │                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
-│› #1   Don│                                                                            │          │
-│          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
-│          │Revision 1 · Failed current                                                 │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│          │Goal: Persist a real task                                                   │sk        │
-│          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
-│          │validation: codex/fixture-judge-2 / high                                    │          │
-│          │remediation: codex/fixture-judge-3 / high                                   │          │
-│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Active <t> · waiting <t>                                                    │e-model / │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
-│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │udge-1 /  │
-│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │re-judge-2│
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
-│          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │ high     │
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │tive <t>  │
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 1
+ Queue · no╭ Task details / attempts ───────────────────────────────────────────────────╮
+ History · │#1 Failed current                                                           │
+[f Filter: │Outcome: Marked done                                                        │
+╭ History ·│Delivery: No receipt recorded                                               │──────────╮
+│› #1   Don│Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │ finished │
+│          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
-│          │#1 v4 · Done · ai                                                           │ read     │
-│          │Failed current                                                              │ write    │
-│          │Actions: Copy to queue                                                      │t         │
-│          │Current Revision 1 · Failed current                                         │$0.000200 │
+│          │#1 v4 · Done · ai                                                           │sk        │
+│          │Failed current                                                              │          │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
+│          │execution: codex/fixture-model / high                                       │e-model / │
 │          │review: codex/fixture-judge-1 / high                                        │          │
-│          │Find output                                                                 │          │
-│          │▏                                                                           │          │
-│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
-│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
-╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+│          │validation: codex/fixture-judge-2 / high                                    │udge-1 /  │
+│          │remediation: codex/fixture-judge-3 / high                                   │          │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │re-judge-2│
+│          │Task usage: cost $0.000200                                                  │          │
+│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
+│          │  Outcome: Failed check with review finding                                 │ high     │
+│          │  Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·  │tive <t>  │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │  review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 · │ read     │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │ write    │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │t         │
+│          │  validation: codex/fixture-model / none · 1 calls · uncached               │$0.000200 │
+│          │123,456,789,012 · cache read 98,765,432,109 · cache write 87,654,321,098 ·  │          │
+│          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
+│          │Resolution: human: owner · Reviewed                                         │          │
+│          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
+│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
+#1 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 246,913,578,024 · 100x45 · keyboard+mouse
  project
- 0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue · no│Outcome: Failed check with review finding                                   │
- History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
-[f Filter: │                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
-│› #1   Don│                                                                            │          │
-│          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
-│          │Revision 1 · Failed current                                                 │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│          │Goal: Persist a real task                                                   │sk        │
-│          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
-│          │validation: codex/fixture-judge-2 / high                                    │          │
-│          │remediation: codex/fixture-judge-3 / high                                   │          │
-│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Active <t> · waiting <t>                                                    │e-model / │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
-│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │udge-1 /  │
-│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │re-judge-2│
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
-│          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │ high     │
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │tive <t>  │
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 1
+ Queue · no╭ Task details / attempts ───────────────────────────────────────────────────╮
+ History · │#1 Failed current                                                           │
+[f Filter: │Outcome: Marked done                                                        │
+╭ History ·│Delivery: No receipt recorded                                               │──────────╮
+│› #1   Don│Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │ finished │
+│          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
-│          │#1 v4 · Done · ai                                                           │ read     │
-│          │Failed current                                                              │ write    │
-│          │Actions: Copy to queue                                                      │t         │
-│          │Current Revision 1 · Failed current                                         │$0.000200 │
+│          │#1 v4 · Done · ai                                                           │sk        │
+│          │Failed current                                                              │          │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
+│          │execution: codex/fixture-model / high                                       │e-model / │
 │          │review: codex/fixture-judge-1 / high                                        │          │
-│          │Find output                                                                 │          │
-│          │▏                                                                           │          │
-│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
-│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
-╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+│          │validation: codex/fixture-judge-2 / high                                    │udge-1 /  │
+│          │remediation: codex/fixture-judge-3 / high                                   │          │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │re-judge-2│
+│          │Task usage: cost $0.000200                                                  │          │
+│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
+│          │  Outcome: Failed check with review finding                                 │ high     │
+│          │  Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·  │tive <t>  │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │  review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 · │ read     │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │ write    │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │t         │
+│          │  validation: codex/fixture-model / none · 1 calls · uncached               │$0.000200 │
+│          │123,456,789,012 · cache read 98,765,432,109 · cache write 87,654,321,098 ·  │          │
+│          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
+│          │Resolution: human: owner · Reviewed                                         │          │
+│          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
+│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
+#1 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 197,530,864,218 · 100x45 · keyboard+mouse
  project
- 0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue · no│Outcome: Failed check with review finding                                   │
- History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
-[f Filter: │                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
-│› #1   Don│                                                                            │          │
-│          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
-│          │Revision 1 · Failed current                                                 │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│          │Goal: Persist a real task                                                   │sk        │
-│          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
-│          │validation: codex/fixture-judge-2 / high                                    │          │
-│          │remediation: codex/fixture-judge-3 / high                                   │          │
-│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Active <t> · waiting <t>                                                    │e-model / │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
-│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │udge-1 /  │
-│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │re-judge-2│
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
-│          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │ high     │
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │tive <t>  │
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 1
+ Queue · no╭ Task details / attempts ───────────────────────────────────────────────────╮
+ History · │#1 Failed current                                                           │
+[f Filter: │Outcome: Marked done                                                        │
+╭ History ·│Delivery: No receipt recorded                                               │──────────╮
+│› #1   Don│Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │ finished │
+│          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
-│          │#1 v4 · Done · ai                                                           │ read     │
-│          │Failed current                                                              │ write    │
-│          │Actions: Copy to queue                                                      │t         │
-│          │Current Revision 1 · Failed current                                         │$0.000200 │
+│          │#1 v4 · Done · ai                                                           │sk        │
+│          │Failed current                                                              │          │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
+│          │execution: codex/fixture-model / high                                       │e-model / │
 │          │review: codex/fixture-judge-1 / high                                        │          │
-│          │Find output                                                                 │          │
-│          │▏                                                                           │          │
-│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
-│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
-╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+│          │validation: codex/fixture-judge-2 / high                                    │udge-1 /  │
+│          │remediation: codex/fixture-judge-3 / high                                   │          │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │re-judge-2│
+│          │Task usage: cost $0.000200                                                  │          │
+│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
+│          │  Outcome: Failed check with review finding                                 │ high     │
+│          │  Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·  │tive <t>  │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │  review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 · │ read     │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │ write    │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │t         │
+│          │  validation: codex/fixture-model / none · 1 calls · uncached               │$0.000200 │
+│          │123,456,789,012 · cache read 98,765,432,109 · cache write 87,654,321,098 ·  │          │
+│          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
+│          │Resolution: human: owner · Reviewed                                         │          │
+│          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
+│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
+#1 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 175,308,642,196 · 100x45 · keyboard+mouse
  project
- 0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue · no│Outcome: Failed check with review finding                                   │
- History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
-[f Filter: │                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
-│› #1   Don│                                                                            │          │
-│          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
-│          │Revision 1 · Failed current                                                 │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│          │Goal: Persist a real task                                                   │sk        │
-│          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
-│          │validation: codex/fixture-judge-2 / high                                    │          │
-│          │remediation: codex/fixture-judge-3 / high                                   │          │
-│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Active <t> · waiting <t>                                                    │e-model / │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
-│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │udge-1 /  │
-│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │re-judge-2│
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
-│          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │ high     │
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │tive <t>  │
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 1
+ Queue · no╭ Task details / attempts ───────────────────────────────────────────────────╮
+ History · │#1 Failed current                                                           │
+[f Filter: │Outcome: Marked done                                                        │
+╭ History ·│Delivery: No receipt recorded                                               │──────────╮
+│› #1   Don│Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │ finished │
+│          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
-│          │#1 v4 · Done · ai                                                           │ read     │
-│          │Failed current                                                              │ write    │
-│          │Actions: Copy to queue                                                      │t         │
-│          │Current Revision 1 · Failed current                                         │$0.000200 │
+│          │#1 v4 · Done · ai                                                           │sk        │
+│          │Failed current                                                              │          │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
+│          │execution: codex/fixture-model / high                                       │e-model / │
 │          │review: codex/fixture-judge-1 / high                                        │          │
-│          │Find output                                                                 │          │
-│          │▏                                                                           │          │
-│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
-│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
-╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+│          │validation: codex/fixture-judge-2 / high                                    │udge-1 /  │
+│          │remediation: codex/fixture-judge-3 / high                                   │          │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │re-judge-2│
+│          │Task usage: cost $0.000200                                                  │          │
+│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
+│          │  Outcome: Failed check with review finding                                 │ high     │
+│          │  Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·  │tive <t>  │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │  review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 · │ read     │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │ write    │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │t         │
+│          │  validation: codex/fixture-model / none · 1 calls · uncached               │$0.000200 │
+│          │123,456,789,012 · cache read 98,765,432,109 · cache write 87,654,321,098 ·  │          │
+│          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
+│          │Resolution: human: owner · Reviewed                                         │          │
+│          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
+│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
+#1 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 153,086,421,974 · 100x45 · keyboard+mouse
  project
- 0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue · no│Outcome: Failed check with review finding                                   │
- History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
-[f Filter: │                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
-│› #1   Don│                                                                            │          │
-│          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
-│          │Revision 1 · Failed current                                                 │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│          │Goal: Persist a real task                                                   │sk        │
-│          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
-│          │validation: codex/fixture-judge-2 / high                                    │          │
-│          │remediation: codex/fixture-judge-3 / high                                   │          │
-│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Active <t> · waiting <t>                                                    │e-model / │
-│          │Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·    │          │
-│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │udge-1 /  │
-│          │review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 ·   │          │
-│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │re-judge-2│
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │          │
-│          │validation: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 │          │
-│          │· cache read 98,765,432,109 · cache write 87,654,321,098 · output           │ high     │
-│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │tive <t>  │
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 1
+ Queue · no╭ Task details / attempts ───────────────────────────────────────────────────╮
+ History · │#1 Failed current                                                           │
+[f Filter: │Outcome: Marked done                                                        │
+╭ History ·│Delivery: No receipt recorded                                               │──────────╮
+│› #1   Don│Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │ finished │
+│          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
-│          │#1 v4 · Done · ai                                                           │ read     │
-│          │Failed current                                                              │ write    │
-│          │Actions: Copy to queue                                                      │t         │
-│          │Current Revision 1 · Failed current                                         │$0.000200 │
+│          │#1 v4 · Done · ai                                                           │sk        │
+│          │Failed current                                                              │          │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │          │
 │          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │          │
+│          │execution: codex/fixture-model / high                                       │e-model / │
 │          │review: codex/fixture-judge-1 / high                                        │          │
-│          │Find output                                                                 │          │
-│          │▏                                                                           │          │
-│          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
-│          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
-╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [C Copy │[Refresh] [Up] [Down] [Close] [Copy]                                        │
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+│          │validation: codex/fixture-judge-2 / high                                    │udge-1 /  │
+│          │remediation: codex/fixture-judge-3 / high                                   │          │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │re-judge-2│
+│          │Task usage: cost $0.000200                                                  │          │
+│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
+│          │  Outcome: Failed check with review finding                                 │ high     │
+│          │  Usage: 2 calls · uncached 246,913,578,024 · cache read 197,530,864,218 ·  │tive <t>  │
+│          │cache write 175,308,642,196 · output 153,086,421,974 · cost $0.000200       │          │
+│          │  review: codex/fixture-model / none · 1 calls · uncached 123,456,789,012 · │ read     │
+│          │cache read 98,765,432,109 · cache write 87,654,321,098 · output             │ write    │
+│          │76,543,210,987 · cost $0.000100 · provider time <t>                         │t         │
+│          │  validation: codex/fixture-model / none · 1 calls · uncached               │$0.000200 │
+│          │123,456,789,012 · cache read 98,765,432,109 · cache write 87,654,321,098 ·  │          │
+│          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
+│          │Resolution: human: owner · Reviewed                                         │          │
+│          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
+│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
+#1 [C Copy to queue] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

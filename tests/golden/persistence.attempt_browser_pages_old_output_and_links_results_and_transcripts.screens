@@ -691,24 +691,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY BROWSER · 70x22 · keyboard
  project
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│Attempt 2 / 2 · #2 · revision 1 · failed                            │
-│Outcome: Second failure                                             │
-│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first ·        │
-│snapshot #1                                                         │
+│#1 Failed current                                                   │
+│Outcome: Marked done                                                │
+│Delivery: No receipt recorded                                       │
+│Reason: Reviewed                                                    │
+│Resolved by: human: owner                                           │
+│Last attempt #2: failed · Second failure                            │
+│Evidence: Attempt 2 / 2 · failed                                    │
 │                                                                    │
-│#1 [stdout] SECOND ATTEMPT ONLY                                     │
-│                                                                    │
-│Attempt inputs: revision 1 · session not recorded                   │
-│Revision 1 · Failed current                                         │
+│#1 v6 · Done · ai                                                   │
+│Failed current                                                      │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
-│Goal: Persist a real task                                           │
-│Find output                                                         │
-│▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
-│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│[Output] [Prev attempt] [Down] [Close] [Copy]                       │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY TRANSCRIPT MOUSE SCROLL EIGHT ROWS · 70x22 · mouse
@@ -728,10 +728,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │SECOND TRANSCRIPT LINE 000013 retained evidence                     │
 │Find transcript                                                     │
 │▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│←/→ section · [ ] attempt · / find · PgUp/PgDn scroll · Esc close   │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Output]        │
+│[Next attempt] [Older] [Newer] [Check -] [Check +] [Find] [Up]      │
+│[Down] [Close] [Copy]                                               │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY EARLIER ATTEMPT ARTIFACT AND SCROLL RESTORED AFTER SCREEN SWITCH · 70x22 · mouse
@@ -751,9 +751,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │SECOND TRANSCRIPT LINE 000013 retained evidence                     │
 │Find transcript                                                     │
 │▏                                                                   │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│←/→ section · [ ] attempt · / find · PgUp/PgDn scroll · Esc close   │
+│[Overview] [Summary] [Reviews] [Failures] [Results] [Output]        │
+│[Next attempt] [Older] [Newer] [Check -] [Check +] [Find] [Up]      │
+│[Down] [Close] [Copy]                                               │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

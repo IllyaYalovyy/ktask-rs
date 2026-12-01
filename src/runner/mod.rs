@@ -13,7 +13,7 @@ mod checks;
 mod context;
 pub mod control;
 mod cycle;
-mod delivery;
+pub(crate) mod delivery;
 mod dependency;
 mod diagnosis;
 pub(crate) mod evidence;

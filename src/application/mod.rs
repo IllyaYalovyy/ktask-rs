@@ -397,6 +397,29 @@ pub struct LifecycleEvent {
     pub occurred_at_ms: i64,
 }
 impl Task {
+    /// A historical outcome is more specific than the state machine's action status.
+    pub(crate) fn history_outcome(&self) -> Option<&'static str> {
+        match self.lifecycle.as_str() {
+            "succeeded_override" => Some("Marked done"),
+            "succeeded" if self.definition().definition.kind == Kind::Human => {
+                Some("Owner completed")
+            }
+            "succeeded"
+                if self
+                    .attempts
+                    .last()
+                    .is_some_and(|attempt| attempt.state == "succeeded") =>
+            {
+                Some("Verified AI success")
+            }
+            "succeeded" => Some("Completed"),
+            "cancelled" => Some("Cancelled"),
+            "superseded" => Some("Superseded"),
+            "failed_skipped" => Some("Failed and skipped"),
+            _ => None,
+        }
+    }
+
     /// The attempts that count toward this run's limits: those since the latest Run or Retry.
     pub fn counted_attempts(&self) -> &[Attempt] {
         let start = usize::try_from(self.counted_from).unwrap_or(0);

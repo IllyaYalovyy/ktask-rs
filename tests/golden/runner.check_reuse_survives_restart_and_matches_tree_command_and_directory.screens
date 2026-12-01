@@ -66,24 +66,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #2   Done     Reuse check <date> 1 <t> 210 tkn                            ││Reuse check                             │
-│  #1   Done     Firs╭ Attempt workflow ──────────────────────────────────────────────────────────╮ished <date>        │
+│  #1   Done     Firs╭ Attempt workflow ──────────────────────────────────────────────────────────╮cess · AI · finished│
 │                    │#2 Reuse check                                                              │                    │
-│                    │                                                                            │txt containing      │
-│                    │Attempt 1 · Done                                                            │                    │
-│                    │✓ Setup · passed · <t>                                                      │                    │
-│                    │✓ Baseline · passed · <t> · fresh · executed                                │ntains verified     │
-│                    │✓ Baseline · passed · reused from task #1 · verify                          │                    │
-│                    │✓ Implement · passed · <t>                                                  │w tokens            │
-│                    │✓ Verify · passed · <t> · fresh · executed                                  │                    │
-│                    │✓ Verify · passed · <t> · verify · executed                                 │                    │
-│                    │✓ Review · passed · <t>                                                     │cution / none       │
-│                    │✓ Validate · passed · <t>                                                   │ / none             │
-│                    │✓ Commit · passed · <t>                                                     │lidation / none     │
-│                    │                                                                            │emediation / none   │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │ctive <t>           │
-│                    │                                                                            │80 · cache read 120 │
-│                    │[Copy] [Close] [Up] [Down]                                                  │tput 30 · 210 new   │
 │                    │                                                                            │                    │
+│                    │Attempt 1 · Done                                                            │txt containing      │
+│                    │✓ Setup · passed · <t>                                                      │                    │
+│                    │✓ Baseline · passed · <t> · fresh · executed                                │                    │
+│                    │✓ Baseline · passed · reused from task #1 · verify                          │ntains verified     │
+│                    │✓ Implement · passed · <t>                                                  │                    │
+│                    │✓ Verify · passed · <t> · fresh · executed                                  │w tokens            │
+│                    │✓ Verify · passed · <t> · verify · executed                                 │                    │
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │cution / none       │
+│                    │✓ Commit · passed · <t>                                                     │ / none             │
+│                    │                                                                            │lidation / none     │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │emediation / none   │
+│                    │                                                                            │ctive <t>           │
+│                    │[Copy] [Close] [Up] [Down]                                                  │80 · cache read 120 │
+│                    │                                                                            │tput 30 · 210 new   │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
@@ -102,30 +102,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Se│rounds                                                                      │
 ╭ History · 1 / 2 · F│                                                                            │────────────────────╮
 │› #2   Done     Reus│Recorded steps (select Reviews or Failures for findings)                    │                    │
-│  #1   Done     Firs│Step 1 · check · succeeded                                                  │ished <date>        │
-│                    │Supervisor check fresh · succeeded: Check exited 0                          │                    │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │txt containing      │
-│                    │Step 2 · check · succeeded                                                  │                    │
-│                    │Supervisor check verify · reused step #3 (attempt #1)                       │                    │
-│                    │Step 3 · execution · succeeded · codex/execution                            │ntains verified     │
-│                    │Worker claim (unverified): Verified result                                  │                    │
-│                    │Step 4 · check · succeeded                                                  │w tokens            │
+│  #1   Done     Firs│Step 1 · check · succeeded                                                  │cess · AI · finished│
 │                    │Supervisor check fresh · succeeded: Check exited 0                          │                    │
 │                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
-│                    │Step 5 · check · succeeded                                                  │cution / none       │
-│                    │Supervisor check verify · succeeded: Check exited 0                         │ / none             │
-│                    │Suite results: {"suites":[{"name":"framework summary at line                │lidation / none     │
-│                    │1","status":"passed","passed":3,"failed":0,"skipped":0,"evidence":"transcrip│emediation / none   │
-│                    │t line 1"}],"errors":[]}                                                    │ctive <t>           │
-│                    │Step 6 · review · succeeded · codex/review                                  │80 · cache read 120 │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │tput 30 · 210 new   │
-│                    │Step 7 · validation · succeeded · codex/validation                          │                    │
+│                    │Step 2 · check · succeeded                                                  │txt containing      │
+│                    │Supervisor check verify · reused step #3 (attempt #1)                       │                    │
+│                    │Step 3 · execution · succeeded · codex/execution                            │                    │
+│                    │Worker claim (unverified): Verified result                                  │ntains verified     │
+│                    │Step 4 · check · succeeded                                                  │                    │
+│                    │Supervisor check fresh · succeeded: Check exited 0                          │w tokens            │
+│                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
+│                    │Step 5 · check · succeeded                                                  │                    │
+│                    │Supervisor check verify · succeeded: Check exited 0                         │cution / none       │
+│                    │Suite results: {"suites":[{"name":"framework summary at line                │ / none             │
+│                    │1","status":"passed","passed":3,"failed":0,"skipped":0,"evidence":"transcrip│lidation / none     │
+│                    │t line 1"}],"errors":[]}                                                    │emediation / none   │
+│                    │Step 6 · review · succeeded · codex/review                                  │ctive <t>           │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │80 · cache read 120 │
+│                    │Step 7 · validation · succeeded · codex/validation                          │tput 30 · 210 new   │
 │                    │validation verdict · succeeded (open Reviews or Results for findings)       │                    │
 │                    │Accepted: validation passed                                                 │                    │
 │                    │                                                                            │                    │
-│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-╰────────────────────│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │────────────────────╯
+│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy] │                    │
+╰────────────────────│                                                                            │────────────────────╯
 #2 [C Copy to queue] │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -169,9 +169,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Step 3 · execution · succeeded · codex/execution                    │
 │Worker claim (unverified): Verified result                          │
 │Step 4 · check · succeeded                                          │
-│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
-│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]            │
+│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close]│
+│[Copy]                                                              │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

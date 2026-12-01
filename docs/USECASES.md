@@ -107,7 +107,8 @@ A Docs task has the AI lifecycle with the checks removed: implement → review �
 - Mark done a current Human task → record completion and advance; until then, execution waits.
 - Answer current AI questions → submit valid answers → record them and continue automatically; incomplete answers leave the task needing input.
 - View project statistics → see task counts, completed work, failures, elapsed execution time, and cost.
-- Inspect History → find a task → open Reviews or Failures directly for the selected task, or open its attempt details and select Summary, Results, Output, or Transcripts. Read each recorded review and failure step without scrolling through output; switch attempts and steps with mouse or keyboard without altering execution.
+- Inspect History → select a task and open Details for its outcome, recorded commit and Git delivery. An owner override shows its reason and last attempt result. Check PR (u) reads the recorded pull request from its remote. History retains the dated observation if the remote is unavailable.
+- Open Reviews or Failures directly from History when they exist, or choose an available evidence section from Details. Use the arrow keys or click a section. Use brackets or the attempt buttons to switch attempts, and n/p or the step buttons to switch review and failure steps. Tasks that never ran have no attempt controls.
 - Copy to queue a done, cancelled or superseded task from History (C) → choose a position (default: end of Queue) → a new pending task with the same definition is selected in Queue, linked to the original; the original's revisions, attempts and evidence stay in History.
 - Export tasks → choose scope and destination → see success or an actionable error; confirm before overwriting a file.
 - Import tasks → preview and validate → choose insertion position (default: end of Queue) → confirm; cancel or invalid input leaves Queue unchanged.

@@ -11,9 +11,9 @@
 │                    ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │Mouse: Enabled      │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Planner approval: Au│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Delivery: direct via│Allocated: 876544 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│Dependencies: manual│reusable SQLite: 0 · protected: 876544 bytes                                │isite is missing.   │
-│CLI require declares│SQLite: 815104 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│Delivery: direct via│Allocated: 884736 bytes in 10 files/directories · eligible files: 0 ·       │                    │
+│Dependencies: manual│reusable SQLite: 0 · protected: 884736 bytes                                │isite is missing.   │
+│CLI require declares│SQLite: 823296 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
 │                    │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
 │Defaults apply to ne│referenced by reused checks · 0 bytes of open work                          │                    │
 │u User defaults: wha│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -54,9 +54,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │Mouse: Enabled      │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Planner approval: Au│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Delivery: direct via│Allocated: 876544 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│Dependencies: manual│reusable SQLite: 0 · protected: 876544 bytes                                │isite is missing.   │
-│CLI require declares│SQLite: 815104 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│Delivery: direct via│Allocated: 884736 bytes in 10 files/directories · eligible files: 0 ·       │                    │
+│Dependencies: manual│reusable SQLite: 0 · protected: 884736 bytes                                │isite is missing.   │
+│CLI require declares│SQLite: 823296 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
 │                    │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
 │Defaults apply to ne│referenced by reused checks · 0 bytes of open work                          │                    │
 │u User defaults: wha│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -97,9 +97,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │Mouse: Enabled      │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │Planner approval: Au│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│Delivery: direct via│Allocated: 884736 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│Dependencies: manual│reusable SQLite: 0 · protected: 884736 bytes                                │isite is missing.   │
-│CLI require declares│SQLite: 815104 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│Delivery: direct via│Allocated: 892928 bytes in 10 files/directories · eligible files: 0 ·       │                    │
+│Dependencies: manual│reusable SQLite: 0 · protected: 892928 bytes                                │isite is missing.   │
+│CLI require declares│SQLite: 823296 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
 │                    │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
 │Defaults apply to ne│referenced by reused checks · 0 bytes of open work                          │                    │
 │u User defaults: wha│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -168,9 +168,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Config      ╭ Storage retention ─────────────────────────────────────────────────────────╮
              │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
 ╭ Config ────│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│Storage: tas│Allocated: 892928 bytes in 10 files/directories · eligible files: 0 ·       │· R: resource│
-│limits.     │reusable SQLite: 0 · protected: 892928 bytes                                │             │
-│Preferences:│SQLite: 815104 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│Storage: tas│Allocated: 901120 bytes in 10 files/directories · eligible files: 0 ·       │· R: resource│
+│limits.     │reusable SQLite: 0 · protected: 901120 bytes                                │             │
+│Preferences:│SQLite: 823296 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
 │            │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │Mouse: Enabl│referenced by reused checks · 0 bytes of open work                          │             │
 │Planner appr│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
@@ -201,9 +201,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Config      ╭ Storage retention ─────────────────────────────────────────────────────────╮
              │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
 ╭ Config ────│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│Storage: tas│Allocated: 892928 bytes in 10 files/directories · eligible files: 0 ·       │· R: resource│
-│limits.     │reusable SQLite: 0 · protected: 892928 bytes                                │             │
-│Preferences:│SQLite: 815104 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│Storage: tas│Allocated: 901120 bytes in 10 files/directories · eligible files: 0 ·       │· R: resource│
+│limits.     │reusable SQLite: 0 · protected: 901120 bytes                                │             │
+│Preferences:│SQLite: 823296 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
 │            │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │Mouse: Enabl│referenced by reused checks · 0 bytes of open work                          │             │
 │Planner appr│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
@@ -233,10 +233,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · no q╭ Storage retention ─────────────────────────────────────────────────────────╮
  Config      │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
              │Artifacts: 0 logical bytes · 0 distinct bytes                               │
-╭ Config ────│Allocated: 5087232 bytes in 11 files/directories · eligible files: 0 ·      │─────────────╮
-│Storage: tas│reusable SQLite: 0 · protected: 5087232 bytes · WORK PAUSED AT CAPACITY     │· R: resource│
+╭ Config ────│Allocated: 5095424 bytes in 11 files/directories · eligible files: 0 ·      │─────────────╮
+│Storage: tas│reusable SQLite: 0 · protected: 5095424 bytes · WORK PAUSED AT CAPACITY     │· R: resource│
 │limits.     │RESERVE                                                                     │             │
-│Preferences:│SQLite: 815104 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
+│Preferences:│SQLite: 823296 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
 │            │directories: 4                                                              │             │
 │Mouse: Enabl│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │Planner appr│referenced by reused checks · 0 bytes of open work                          │             │

@@ -98,7 +98,11 @@ impl App {
                     && selected.is_some_and(|t| !t.attempts.is_empty())
             }
             Action::Insert | Action::Import => self.view == View::Queue,
-            Action::Inspect | Action::InspectSection(_) => selected.is_some(),
+            Action::Inspect => selected.is_some(),
+            Action::InspectSection(section) => selected.is_some_and(|task| {
+                self.history_evidence_attempt(task, EvidenceSection::from_index(section))
+                    .is_some()
+            }),
             Action::Clear if self.view == View::Current => {
                 self.output != crate::app::Output::Hidden
             }
@@ -329,6 +333,17 @@ impl App {
             Action::EvidenceOpen(section) => self.open_evidence_section(section),
             Action::FindEvidence => self.find_evidence(),
             Action::RefreshEvidence => self.refresh_evidence(),
+            Action::CheckHistoryPr => {
+                if self.view == View::History
+                    && let Some(Dialog {
+                        kind: DialogKind::Inspect { id, section: 6, .. },
+                        ..
+                    }) = &self.dialog
+                    && self.backend.history_pr_available(*id)
+                {
+                    self.backend.act(&mut self.screen, action);
+                }
+            }
             Action::Search => self.search_before = Some(self.catalog().clone()),
             Action::Clear => self.clear_view(),
             Action::Filter => {
@@ -351,18 +366,29 @@ impl App {
             }
             Action::Inspect | Action::InspectSection(_) => {
                 if let Some(task) = self.selected_task() {
-                    let index = self
-                        .inspected_attempts
-                        .get(&(self.view, task.id))
-                        .and_then(|remembered| {
-                            task.attempts.iter().position(|a| a.id == Some(*remembered))
-                        })
-                        .unwrap_or_else(|| task.attempts.len().saturating_sub(1));
+                    let remembered =
+                        self.inspected_attempts
+                            .get(&(self.view, task.id))
+                            .and_then(|remembered| {
+                                task.attempts.iter().enumerate().position(|(index, a)| {
+                                    a.id.unwrap_or(index as i64) == *remembered
+                                })
+                            });
+                    let (index, section) = match action {
+                        Action::InspectSection(section) => {
+                            let section = EvidenceSection::from_index(section);
+                            let Some(index) = self.history_evidence_attempt(task, section) else {
+                                return;
+                            };
+                            (index, Some(section))
+                        }
+                        _ => (
+                            remembered.unwrap_or_else(|| task.attempts.len().saturating_sub(1)),
+                            (self.view == View::History).then_some(EvidenceSection::Overview),
+                        ),
+                    };
                     let id = task.id;
-                    self.open_inspect(id, index);
-                    if let Action::InspectSection(section) = action {
-                        self.open_evidence_section(section);
-                    }
+                    self.open_inspect(id, index, section);
                 }
             }
             Action::Copy | Action::MoreActions => unreachable!("handled before dispatch"),
@@ -480,7 +506,7 @@ impl App {
         }
     }
 
-    fn open_inspect(&mut self, id: usize, attempt: usize) {
+    fn open_inspect(&mut self, id: usize, attempt: usize, section: Option<EvidenceSection>) {
         if self.task(id).is_none() {
             return;
         }
@@ -511,7 +537,14 @@ impl App {
                 },
             );
         }
-        let state = self.evidence_attempts[&key].clone();
+        let mut state = self.evidence_attempts[&key].clone();
+        if let Some(section) = section {
+            state.select_section(section);
+        }
+        if self.view == View::History && !self.history_section_available(id, attempt, state.section)
+        {
+            state.select_section(EvidenceSection::Overview);
+        }
         let source = self.evidence_source_key(key, state.section, state.artifact, state.step);
         let position = self
             .evidence_positions
@@ -611,6 +644,7 @@ impl App {
         else {
             return None;
         };
+        self.task(id)?.attempts.get(attempt)?;
         Some(EvidenceAt {
             task: id,
             index: attempt,
@@ -681,7 +715,7 @@ impl App {
         if let Some(state) = self.evidence_attempts.get_mut(&key) {
             change(state);
         }
-        self.open_inspect(at.task, at.index);
+        self.open_inspect(at.task, at.index, None);
     }
 
     fn change_attempt(&mut self, next: bool) {
@@ -691,31 +725,104 @@ impl App {
         let last = self
             .task(at.task)
             .map_or(0, |t| t.attempts.len().saturating_sub(1));
-        self.save_evidence_position();
-        self.open_inspect(
-            at.task,
-            if next {
-                (at.index + 1).min(last)
-            } else {
-                at.index.saturating_sub(1)
-            },
-        );
+        let index = if next {
+            (at.index + 1).min(last)
+        } else {
+            at.index.saturating_sub(1)
+        };
+        if index != at.index {
+            let section = self.dialog.as_ref().and_then(|dialog| match dialog.kind {
+                DialogKind::Inspect { section: 6, .. } => Some(EvidenceSection::Overview),
+                _ => None,
+            });
+            self.save_evidence_position();
+            self.open_inspect(at.task, index, section);
+        }
     }
 
     fn open_evidence_section(&mut self, section: usize) {
-        self.reopen_inspect(|state| state.select_section(EvidenceSection::from_index(section)));
+        let section = EvidenceSection::from_index(section);
+        if self.view != View::History {
+            self.reopen_inspect(|state| state.select_section(section));
+            return;
+        }
+        let Some(Dialog {
+            kind: DialogKind::Inspect { id, attempt, .. },
+            ..
+        }) = &self.dialog
+        else {
+            return;
+        };
+        let (id, attempt) = (*id, *attempt);
+        if self.history_section_available(id, attempt, section) {
+            self.save_evidence_position();
+            self.open_inspect(id, attempt, Some(section));
+        }
+    }
+
+    pub(crate) fn history_section_available(
+        &self,
+        id: usize,
+        index: usize,
+        section: EvidenceSection,
+    ) -> bool {
+        if section == EvidenceSection::Overview {
+            return true;
+        }
+        self.task(id)
+            .and_then(|task| task.attempts.get(index))
+            .is_some_and(|attempt| {
+                self.backend.has_history_evidence(
+                    &self.screen,
+                    EvidenceAt {
+                        task: id,
+                        index,
+                        attempt: attempt.id.unwrap_or(index as i64),
+                        watermark: 0,
+                    },
+                    section,
+                )
+            })
+    }
+
+    fn history_evidence_attempt(&self, task: &Task, section: EvidenceSection) -> Option<usize> {
+        (0..task.attempts.len())
+            .rev()
+            .find(|&index| self.history_section_available(task.id, index, section))
     }
 
     fn change_section(&mut self, delta: i32) {
         let Some(Dialog {
-            kind: DialogKind::Inspect { section, .. },
+            kind:
+                DialogKind::Inspect {
+                    id,
+                    attempt,
+                    section,
+                    ..
+                },
             ..
         }) = self.dialog
         else {
             return;
         };
-        let next = section.saturating_add_signed(delta as isize).min(5);
-        self.reopen_inspect(|state| state.select_section(EvidenceSection::from_index(next)));
+        if self.view == View::History {
+            let sections = EvidenceSection::HISTORY
+                .into_iter()
+                .filter(|&section| self.history_section_available(id, attempt, section))
+                .collect::<Vec<_>>();
+            if let Some(current) = sections
+                .iter()
+                .position(|candidate| candidate.index() == section)
+                && let Some(next) = current
+                    .checked_add_signed(delta as isize)
+                    .and_then(|index| sections.get(index))
+            {
+                self.open_evidence_section(next.index());
+            }
+        } else {
+            let next = section.saturating_add_signed(delta as isize).min(5);
+            self.open_evidence_section(next);
+        }
     }
 
     fn change_evidence_step(&mut self, delta: i32) {
@@ -749,6 +856,9 @@ impl App {
     }
 
     fn refresh_evidence(&mut self) {
+        if self.view == View::History {
+            return;
+        }
         let Some(at) = self.inspected() else {
             return;
         };
@@ -766,7 +876,7 @@ impl App {
         }
         let output = self.evidence_source_key(key, EvidenceSection::Output, 0, 0);
         self.evidence_positions.remove(&output);
-        self.open_inspect(at.task, at.index);
+        self.open_inspect(at.task, at.index, None);
     }
 
     fn find_evidence(&mut self) {

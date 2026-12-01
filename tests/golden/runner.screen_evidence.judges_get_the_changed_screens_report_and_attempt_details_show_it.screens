@@ -7,30 +7,30 @@
 [f Filter: All] [/ Se│Outcome: Checks, independent review and validation passed after 0 repair    │
 ╭ History · 1 / 1 · F│rounds                                                                      │────────────────────╮
 │› #1   Done     Chan│                                                                            │                    │
-│                    │Changed-screens report: artifact #1 (its text is in Transcripts)            │ished <date>        │
+│                    │Changed-screens report: artifact #1 (its text is in Transcripts)            │cess · AI · finished│
 │                    │Recorded steps (select Reviews or Failures for findings)                    │                    │
-│                    │Step 1 · execution · succeeded · codex/execution                            │txt containing      │
-│                    │Worker claim (unverified): Verified result                                  │                    │
+│                    │Step 1 · execution · succeeded · codex/execution                            │                    │
+│                    │Worker claim (unverified): Verified result                                  │txt containing      │
 │                    │Step 2 · check · succeeded                                                  │                    │
-│                    │Supervisor check build · succeeded: Check exited 0                          │ntains verified     │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
-│                    │Step 3 · review · succeeded · codex/review                                  │w tokens            │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │                    │
+│                    │Supervisor check build · succeeded: Check exited 0                          │                    │
+│                    │Suite results: {"suites":[],"errors":[]}                                    │ntains verified     │
+│                    │Step 3 · review · succeeded · codex/review                                  │                    │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │w tokens            │
 │                    │Step 4 · validation · succeeded · codex/validation                          │                    │
-│                    │validation verdict · succeeded (open Reviews or Results for findings)       │cution / none       │
-│                    │Accepted: validation passed                                                 │ / none             │
-│                    │                                                                            │lidation / none     │
-│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │emediation / none   │
-│                    │#1 changed-screens.txt · text/plain · 106 bytes                             │ctive <t>           │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │80 · cache read 120 │
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │tput 30 · 210 new   │
-│                    │#2 build · text/plain · 0 bytes                                             │                    │
+│                    │validation verdict · succeeded (open Reviews or Results for findings)       │                    │
+│                    │Accepted: validation passed                                                 │cution / none       │
+│                    │                                                                            │ / none             │
+│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │lidation / none     │
+│                    │#1 changed-screens.txt · text/plain · 106 bytes                             │emediation / none   │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │ctive <t>           │
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │80 · cache read 120 │
+│                    │#2 build · text/plain · 0 bytes                                             │tput 30 · 210 new   │
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
-│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-│                    │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                    │
+│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │[Overview] [Reviews] [Results] [Output] [Transcripts] [Close] [Copy]        │                    │
+│                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [C Copy to queue] ╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -44,32 +44,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Se│Supervisor check transcripts · 2 artifact(s)                                │
 ╭ History · 1 / 1 · F│Artifact 1 / 2 · changed-screens.txt · 106 bytes                            │────────────────────╮
 │› #1   Done     Chan│Chunk 1 / 1                                                                 │                    │
-│                    │Changed screens report.                                                     │ished <date>        │
+│                    │Changed screens report.                                                     │cess · AI · finished│
 │                    │=== NEW ui · opened · 80x24 · keyboard ===                                  │                    │
-│                    │+++ after                                                                   │txt containing      │
-│                    │hello from the new screen                                                   │                    │
+│                    │+++ after                                                                   │                    │
+│                    │hello from the new screen                                                   │txt containing      │
 │                    │                                                                            │                    │
-│                    │                                                                            │ntains verified     │
-│                    │Attempt inputs: revision 1 · session 1                                      │                    │
-│                    │Revision 1 · Change a screen                                                │w tokens            │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │                                                                            │                    │
+│                    │Attempt inputs: revision 1 · session 1                                      │ntains verified     │
+│                    │Revision 1 · Change a screen                                                │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │w tokens            │
 │                    │Goal: Create result.txt containing verified                                 │                    │
-│                    │Acceptance: 1: result.txt contains verified                                 │cution / none       │
-│                    │execution: codex/execution / none                                           │ / none             │
-│                    │review: codex/review / none                                                 │lidation / none     │
-│                    │validation: codex/validation / none                                         │emediation / none   │
-│                    │remediation: codex/remediation / none                                       │ctive <t>           │
-│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │80 · cache read 120 │
-│                    │Active <t> · waiting <t>                                                    │tput 30 · 210 new   │
-│                    │Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output 30  │                    │
+│                    │Acceptance: 1: result.txt contains verified                                 │                    │
+│                    │execution: codex/execution / none                                           │cution / none       │
+│                    │review: codex/review / none                                                 │ / none             │
+│                    │validation: codex/validation / none                                         │lidation / none     │
+│                    │remediation: codex/remediation / none                                       │emediation / none   │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ctive <t>           │
+│                    │Active <t> · waiting <t>                                                    │80 · cache read 120 │
+│                    │Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output 30  │tput 30 · 210 new   │
 │                    │· 210 new tokens                                                            │                    │
 │                    │execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 · │                    │
 │                    │Find transcript                                                             │                    │
 │                    │▏                                                                           │                    │
-│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-╰────────────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │────────────────────╯
-#1 [C Copy to queue] │[Up] [Down] [Close] [Copy]                                                  │
+│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │[Overview] [Summary] [Reviews] [Results] [Output] [Check +] [Find] [Down]   │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#1 [C Copy to queue] │                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report in attempt summary · 80x24 · keyboard+mouse
@@ -91,9 +91,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││review verdict · succeeded (open Reviews or Results for findings)           ││
 ││Step 4 · validation · succeeded · codex/validation                          ││
 ││validation verdict · succeeded (open Reviews or Results for findings)       ││
-││[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  ││
-││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             ││
-╰│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │╯
+││←/→ section · PgUp/PgDn scroll · Esc close                                  ││
+││[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy] ││
+╰│                                                                            │╯
 #│                                                                            │
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -116,9 +116,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││Revision 1 · Change a screen                                                ││
 ││Find transcript                                                             ││
 ││▏                                                                           ││
-││[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  ││
-││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             ││
-╰│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │╯
-#│[Up] [Down] [Close] [Copy]                                                  │
+││←/→ section · / find · PgUp/PgDn scroll · Esc close                         ││
+││[Overview] [Summary] [Reviews] [Results] [Output] [Check +] [Find] [Down]   ││
+╰│[Close] [Copy]                                                              │╯
+#│                                                                            │
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

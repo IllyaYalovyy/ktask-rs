@@ -148,24 +148,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Se│#1 Reconcile pushed checkpoint                                              │
 ╭ History · 1 / 1 · F│                                                                            │────────────────────╮
 │› #1   Done     Reco│Attempt 1 · Done                                                            │ckpoint             │
-│                    │✓ Setup · passed · <t>                                                      │ished <date>        │
+│                    │✓ Setup · passed · <t>                                                      │cess · AI · finished│
 │                    │✓ Implement · passed · <t>                                                  │                    │
-│                    │✓ Verify · passed · <t> · build · executed                                  │txt containing      │
-│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Verify · passed · <t> · build · executed                                  │                    │
+│                    │✓ Review · passed · <t>                                                     │txt containing      │
 │                    │✓ Validate · passed · <t>                                                   │                    │
-│                    │✓ Commit · passed · <t>                                                     │ntains verified     │
-│                    │✓ Push · passed · <t>                                                       │                    │
-│                    │× PR · interrupted · <t>                                                    │w tokens            │
-│                    │✓ Sync · passed · <t>                                                       │                    │
+│                    │✓ Commit · passed · <t>                                                     │                    │
+│                    │✓ Push · passed · <t>                                                       │ntains verified     │
+│                    │× PR · interrupted · <t>                                                    │                    │
+│                    │✓ Sync · passed · <t>                                                       │w tokens            │
 │                    │↶ Sync → Verify · Remote base advanced; rebased checkpoint requires new     │                    │
-│                    │checks and independent review                                               │cution / none       │
-│                    │✓ Verify · passed · <t> · build · executed                                  │ / none             │
-│                    │✓ Review · passed · <t>                                                     │lidation / none     │
-│                    │✓ Validate · passed · <t>                                                   │emediation / none   │
-│                    │✓ Commit · passed · <t>                                                     │ctive <t> · waited <t>│
-│                    │✓ Push · passed · <t>                                                       │80 · cache read 120 │
-│                    │✓ PR · passed · <t>                                                         │tput 30 · 210 new   │
-│                    │                                                                            │                    │
+│                    │checks and independent review                                               │                    │
+│                    │✓ Verify · passed · <t> · build · executed                                  │cution / none       │
+│                    │✓ Review · passed · <t>                                                     │ / none             │
+│                    │✓ Validate · passed · <t>                                                   │lidation / none     │
+│                    │✓ Commit · passed · <t>                                                     │emediation / none   │
+│                    │✓ Push · passed · <t>                                                       │ctive <t> · waited <t>│
+│                    │✓ PR · passed · <t>                                                         │80 · cache read 120 │
+│                    │                                                                            │tput 30 · 210 new   │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Close] [Up] [Down]                                                  │                    │

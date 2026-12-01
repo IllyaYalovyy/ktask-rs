@@ -10,10 +10,10 @@
 │Preferences: saved per pr╭ Storage retention ─────────────────────────────────────────────────────────╮                         │
 │                         │Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
 │Mouse: Enabled           │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
-│Planner approval: Automat│Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │                         │
-│Delivery: local via origi│reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │                         │
+│Planner approval: Automat│Allocated: 1904640 bytes in 21 files/directories · eligible files: 0 ·      │                         │
+│Delivery: local via origi│reusable SQLite: 0 · protected: 1904640 bytes · WORK PAUSED AT CAPACITY     │                         │
 │Dependencies: manual exte│RESERVE                                                                     │ is missing. CLI require │
-│declares prerequisites be│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
+│declares prerequisites be│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
 │                         │8                                                                           │                         │
 │Defaults apply to new tas│Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │                         │
 │u User defaults: what new│bytes referenced by reused checks · 0 bytes of open work                    │                         │
@@ -24,7 +24,7 @@
 │Checks: list, add, edit, │Action                                                                      │                         │
 │Keyboard remains availabl│< Save policy >   click / Space to change                                   │                         │
 │i Report limits: time and│Maximum allocated bytes                                                     │ts.                      │
-│E Export settings and o I│1961984                                                                     │                         │
+│E Export settings and o I│1970176                                                                     │                         │
 │                         │Maximum files and directories                                               │                         │
 │                         │100000                                                                      │                         │
 │                         │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                         │
@@ -50,10 +50,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
            ╭ Storage retention ─────────────────────────────────────────────────────────╮
 ╭ Config ──│Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │──────────╮
 │Storage: t│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │s · R:    │
-│resource l│Allocated: 1896448 bytes in 21 files/directories · eligible files: 0 ·      │          │
-│Preference│reusable SQLite: 0 · protected: 1896448 bytes · WORK PAUSED AT CAPACITY     │          │
+│resource l│Allocated: 1904640 bytes in 21 files/directories · eligible files: 0 ·      │          │
+│Preference│reusable SQLite: 0 · protected: 1904640 bytes · WORK PAUSED AT CAPACITY     │          │
 │          │RESERVE                                                                     │          │
-│Mouse: Ena│SQLite: 815104 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
+│Mouse: Ena│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
 │Planner ap│8                                                                           │          │
 │Delivery: │Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │          │
 │Dependenci│bytes referenced by reused checks · 0 bytes of open work                    │ a        │
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │f Profiles│Action                                                                      │          │
 │w Work cat│< Save policy >   click / Space to change                                   │ediate    │
 │code, docu│Maximum allocated bytes                                                     │          │
-│L Review l│1961984                                                                     │n) and the│
+│L Review l│1970176                                                                     │n) and the│
 │project's │Maximum files and directories                                               │          │
 │Checks: li│100000                                                                      │          │
 │Keyboard r│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │

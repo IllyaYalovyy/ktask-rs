@@ -93,7 +93,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] │PARTIALLY PRUNED: 174 stored output bytes were removed by retention;        │
 ╭ History · 1 / │remaining records are shown.                                                │───────────────╮
 │› #1   Done    │                                                                            │               │
-│               │#81 [stdout] row                                                            │shed <date>    │
+│               │#81 [stdout] row                                                            │ · finished <mon>│
 │               │#80 [stdout] row                                                            │               │
 │               │#79 [stdout] row                                                            │               │
 │               │#78 [stdout] row                                                            │task           │
@@ -121,9 +121,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │#56 [stdout] row                                                            │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
-│               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
-│               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
-╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-#1 [C Copy to qu│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+│               │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │               │
+│               │[Overview] [Summary] [Reviews] [Failures] [Results] [Transcripts] [Find]    │               │
+╰───────────────│[Down] [Close] [Copy]                                                       │───────────────╯
+#1 [C Copy to qu│                                                                            │
 Cleaned 1 attemp╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -46,6 +46,15 @@ pub(crate) trait Backend {
     // defaults describe a workspace without stored evidence pages.
 
     fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> String;
+    fn has_history_evidence(
+        &self,
+        screen: &Screen,
+        at: EvidenceAt,
+        section: EvidenceSection,
+    ) -> bool;
+    fn history_pr_available(&self, _task: usize) -> bool {
+        false
+    }
     /// The label of the search field a section offers, if any.
     fn find_label(&self, _section: EvidenceSection) -> Option<&'static str> {
         None

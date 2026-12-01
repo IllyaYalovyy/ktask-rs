@@ -123,8 +123,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 110 · Finished Attempts Time Usage ─────────────╮╭ Details ────────────────────────╮
 │› #110 Done     Dependency fixture 110 <date> 0 <t> -          ││Dependency fixture 110           │
-│  #109 Done     Dependency fixture 109 <date> 0 <t> -          ││#110 · Done · AI · finished <mon>│
-│  #108 Done     Dependency fixture 108 <date> 0 <t> -          ││<date>                           │
+│  #109 Done     Dependency fixture 109 <date> 0 <t> -          ││#110 · Marked done · AI ·        │
+│  #108 Done     Dependency fixture 108 <date> 0 <t> -          ││finished <date>                  │
 │  #107 Done     Dependency fixture 107 <date> 0 <t> -          ││                                 │
 │  #106 Done     Dependency fixture 106 <date> 0 <t> -          ││Goal: Persist a real task        │
 │  #105 Done     Dependency fixture 105 <date> 0 <t> -          ││                                 │

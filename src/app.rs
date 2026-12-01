@@ -110,6 +110,7 @@ pub enum Action {
     EvidenceOpen(usize),
     FindEvidence,
     RefreshEvidence,
+    CheckHistoryPr,
     Configure,
     ProjectModels,
     UserDefaults,
@@ -166,8 +167,19 @@ pub enum EvidenceSection {
     Summary,
     Reviews,
     Failures,
+    Overview,
 }
 impl EvidenceSection {
+    pub(crate) const HISTORY: [Self; 7] = [
+        Self::Overview,
+        Self::Summary,
+        Self::Reviews,
+        Self::Failures,
+        Self::Results,
+        Self::Output,
+        Self::Transcripts,
+    ];
+
     pub fn from_index(index: usize) -> Self {
         match index {
             0 => Self::Output,
@@ -175,6 +187,7 @@ impl EvidenceSection {
             2 => Self::Transcripts,
             3 => Self::Summary,
             4 => Self::Reviews,
+            6 => Self::Overview,
             _ => Self::Failures,
         }
     }
@@ -186,6 +199,7 @@ impl EvidenceSection {
             Self::Summary => 3,
             Self::Reviews => 4,
             Self::Failures => 5,
+            Self::Overview => 6,
         }
     }
 }
@@ -951,11 +965,13 @@ impl App {
             KeyCode::Char('o') => Some(Action::EvidenceOpen(0)),
             KeyCode::Char('t') => Some(Action::EvidenceOpen(2)),
             KeyCode::Char('r') => Some(Action::RefreshEvidence),
+            KeyCode::Char('h') if self.view == View::History => Some(Action::EvidenceOpen(6)),
+            KeyCode::Char('u') if self.view == View::History => Some(Action::CheckHistoryPr),
             KeyCode::Char('/') => {
-                if let Some(crate::dialog::Dialog {
-                    kind: crate::dialog::DialogKind::Inspect { search_active, .. },
-                    ..
-                }) = &mut self.dialog
+                if let Some(dialog) = &mut self.dialog
+                    && !dialog.fields.is_empty()
+                    && let crate::dialog::DialogKind::Inspect { search_active, .. } =
+                        &mut dialog.kind
                 {
                     *search_active = true;
                 }

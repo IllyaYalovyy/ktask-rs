@@ -135,6 +135,8 @@ the repair counter across applied remediator revisions and prerequisites. After 
 the runner compares Git state and remote refs with this intent before repeating a push or PR call. A
 published attempt still requires checks, read-only review and validation tied to its final
 tree; a rebase clears earlier proof and regenerates it. Delivery pauses retain the same attempt.
+History shares the last dated remote PR observation across a project's attempts with the same
+recorded PR URL. An unavailable remote leaves the stored observation intact.
 
 attempts.wait_reason distinguishes question, dependency, rate_limit, and provider_unavailable. A wait
 records waiting_since_ms and optional resume_at_ms (earliest UTC resume time). A rate limit
@@ -226,6 +228,7 @@ erDiagram
     projects ||--o{ review_lenses : "project_id"
     projects ||--o{ project_lens_defaults : "project_id"
     projects ||--o| project_delivery : "project_id"
+    projects ||--o{ pull_request_observations : "project_id"
     projects ||--o| project_retention : "project_id"
     projects ||--o| project_storage_limits : "project_id"
     projects ||--o{ evidence_pins : "project_id"
@@ -472,7 +475,7 @@ rebase completion. Terminal attempt handoffs are claimed once by an authorized s
 | `stage` | TEXT | no | preparing, work, checkpointing, checkpointed, integrating, verified, pushed, pr_ready. |
 | `checkpoint_head` | TEXT | yes | Expected checkpoint or pre-commit intent OID. |
 | `fetched_base` | TEXT | yes | Remote integration target OID. |
-| `pushed_head` | TEXT | yes | Acknowledged owned remote OID. |
+| `pushed_head` | TEXT | yes | Confirmed remote OID for direct or PR delivery. |
 | `pr_url` | TEXT | yes | Reconciled pull request URL. |
 | `pending_head` | TEXT | yes | Intended push OID, retained until remote acknowledgment. |
 | `pending_tip` | TEXT | yes | Expected remote tip for that push; empty means absent. |
@@ -1565,6 +1568,21 @@ Per-project byte and file limits for the shared instance allocation. The smalles
 | `max_files` | INTEGER | no | Maximum allocated files and directories, from 16 through 10,000,000. |
 
 - PK `(project_id)`.
+- FK `(project_id)` → `projects(id)`.
+
+### pull_request_observations
+
+The latest successful remote observation of a recorded PR. A later response cannot undo
+a merge or replace an observation from a newer request with an older non-merged state.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Owning project. |
+| `url` | TEXT | no | Recorded PR URL stored in lowercase so matching receipts share one observation. |
+| `state` | TEXT | no | OPEN, MERGED, or CLOSED. CLOSED means closed without merging. |
+| `observed_at_ms` | INTEGER | no | Observation request time in epoch milliseconds. |
+
+- PK `(project_id, url)`.
 - FK `(project_id)` → `projects(id)`.
 
 ### questions

@@ -124,6 +124,18 @@ impl Service {
         )?)
     }
 
+    /// A pruning receipt remains readable even when the last output row has gone.
+    pub(crate) fn has_output_evidence(&self, attempt: i64) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM attempt_output WHERE attempt_id=?1)
+                OR EXISTS(SELECT 1 FROM output_pruning WHERE attempt_id=?1)
+                OR EXISTS(SELECT 1 FROM output_pruning_progress
+                          WHERE attempt_id=?1 AND removed_records>0)",
+            [attempt],
+            |r| r.get(0),
+        )?)
+    }
+
     pub fn output_page_count_at(&self, attempt: i64, watermark: i64) -> Result<usize> {
         let count: i64 = self.db.connection().query_row(
             "SELECT count(*) FROM attempt_output WHERE attempt_id=?1 AND sequence<=?2",

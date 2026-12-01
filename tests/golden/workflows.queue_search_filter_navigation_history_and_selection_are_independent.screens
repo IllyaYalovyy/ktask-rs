@@ -1,31 +1,31 @@
 @@ HISTORY DETAILS · 120x30 · mouse
  demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- Current #1 · Failed │#240 Instance isolation · case 240                                          │
- Queue · Next #2: App│Done · AI                                                                   │
- History · 120 shown │                                                                            │
-[f Filter: All] [/ Se│Goal: Make the requested change.                                            │
-╭ History · 120 / 120│Acceptance check: Automated checks pass.                                    │────────────────────╮
-│  #222 Done     Inst│Total cost: $0.03 (simulated)                                               │ case 240           │
-│  #223 Done     Queu│Answer: None                                                                │                    │
-│  #224 Done     Keyb│                                                                            │                    │
-│  #225 Done     Sear│Attempt 1 / 1                                                               │sted change.        │
-│  #226 Done     Fail│Completed                                                                   │                    │
-│  #227 Done     Work│Executor: implemented the change                                            │cks pass.           │
-│  #228 Done     Inst│Checks: passed                                                              │                    │
-│  #229 Done     Queu│Review: approved; change recorded (mock)                                    │                    │
-│  #230 Done     Keyb│                                                                            │                    │
-│  #231 Done     Sear│Revision 1 · Human: owner                                                   │                    │
-│  #232 Done     Fail│Execution: economy / medium                                                 │ medium             │
-│  #233 Done     Work│Review: capable / high                                                      │gh                  │
-│  #234 Done     Inst│Validation: capable / high                                                  │/ high              │
-│  #235 Done     Queu│Remediation: capable / high                                                 │ / high             │
-│  #236 Done     Keyb│Attempt limit: 3 · task limit: Off · stage limit: Off                       │                    │
-│  #237 Done     Sear│Resolution:                                                                 │                    │
-│  #238 Done     Fail│Attempt inputs: revision 1 · session 240                                    │                    │
-│  #239 Done     Work│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│› #240 Done     Inst│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
-#240 [C Copy to queue│[Refresh] [Up] [Down] [Close] [Copy]                                        │
-#240: Edit is not ava╰────────────────────────────────────────────────────────────────────────────╯
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ History · 120 shown ╭ Task details / attempts ───────────────────────────────────────────────────╮
+[f Filter: All] [/ Se│#240 Instance isolation · case 240 · demo                                   │
+╭ History · 120 / 120│Outcome: Done (simulated)                                                   │────────────────────╮
+│  #222 Done     Inst│Delivery: Simulated                                                         │ case 240           │
+│  #223 Done     Queu│                                                                            │                    │
+│  #224 Done     Keyb│Attempt 1 / 1 · Done                                                        │                    │
+│  #225 Done     Sear│Completed                                                                   │sted change.        │
+│  #226 Done     Fail│                                                                            │                    │
+│  #227 Done     Work│Goal: Make the requested change.                                            │cks pass.           │
+│  #228 Done     Inst│Acceptance check: Automated checks pass.                                    │                    │
+│  #229 Done     Queu│                                                                            │                    │
+│  #230 Done     Keyb│Revision 1 · Human: owner                                                   │                    │
+│  #231 Done     Sear│Execution: economy / medium                                                 │                    │
+│  #232 Done     Fail│Review: capable / high                                                      │ medium             │
+│  #233 Done     Work│Validation: capable / high                                                  │gh                  │
+│  #234 Done     Inst│Remediation: capable / high                                                 │/ high              │
+│  #235 Done     Queu│Attempt limit: 3 · task limit: Off · stage limit: Off                       │ / high             │
+│  #236 Done     Keyb│←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│  #237 Done     Sear│[Summary] [Reviews] [Results] [Output] [Close] [Copy]                       │                    │
+│  #238 Done     Fail│                                                                            │                    │
+│  #239 Done     Work│                                                                            │                    │
+│› #240 Done     Inst╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#240 [C Copy to queue] [F8 More actions]
+#240: Edit is not available for a done task; it offers Copy to queue
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

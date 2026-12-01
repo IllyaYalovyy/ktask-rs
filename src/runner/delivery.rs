@@ -7,7 +7,7 @@ use super::{
 use crate::{
     application::{
         Service,
-        delivery::{DeliveryAttempt, Stage},
+        delivery::{DeliveryAttempt, PrObservation, PrState, Stage},
         execution::Run,
         progress::{Phase, REPAIR_ROUNDS},
     },
@@ -296,7 +296,7 @@ pub(super) fn reconcile_resume(service: &mut Service, run: &Run, ctx: &Context<'
                 )));
             }
             if tree == verified {
-                service.delivery_stage(run, Stage::Checkpointed, Some(&actual), None, None)?;
+                service.delivery_stage(run, Stage::Checkpointed, Some(&actual), None)?;
             } else {
                 // The clean worktree holds what commit hooks added, so it can be verified.
                 reset_verification(
@@ -503,7 +503,7 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
     if delivery.stage != Stage::Preparing {
         return Ok(true);
     }
-    service.delivery_stage(run, Stage::Preparing, None, None, None)?;
+    service.delivery_stage(run, Stage::Preparing, None, None)?;
     check_destination(&ctx.workspace.root, &delivery)?;
     if delivery.mode == "pr" {
         super::executable("gh")?;
@@ -595,7 +595,7 @@ pub(super) fn prepare(service: &mut Service, run: &Run, ctx: &Context<'_>) -> De
             && is_ancestor(&ctx.workspace.root, &head, &base)?
         {
             ctx.workspace.preserve_ignored_for(&base)?;
-            service.delivery_stage(run, Stage::Preparing, Some(&head), Some(&base), None)?;
+            service.delivery_stage(run, Stage::Preparing, Some(&head), Some(&base))?;
             if require_ok(
                 git_network(
                     service,
@@ -784,7 +784,7 @@ fn prepare_direct(
     }
     let head = ctx.workspace.head()?;
     if head != base {
-        service.delivery_stage(run, Stage::Preparing, None, Some(base), None)?;
+        service.delivery_stage(run, Stage::Preparing, None, Some(base))?;
         let (args, label) = if is_ancestor(&ctx.workspace.root, &head, base)? {
             (
                 vec!["merge", "--ff-only", "--no-overwrite-ignore", base],
@@ -1005,7 +1005,7 @@ pub(super) fn publish(
             .into());
         }
     }
-    service.delivery_stage(run, Stage::Checkpointed, Some(head), None, None)?;
+    service.delivery_stage(run, Stage::Checkpointed, Some(head), None)?;
     let refspec = fetch_refspec(&delivery.remote, &delivery.base_branch);
     let fetched = require_ok(
         git_network(
@@ -1078,7 +1078,7 @@ pub(super) fn publish(
             }
         }
     }
-    service.delivery_stage(run, Stage::Checkpointed, None, Some(&base), None)?;
+    service.delivery_stage(run, Stage::Checkpointed, None, Some(&base))?;
     let current = ctx.workspace.head()?;
     if current != head {
         return Err(Error::Conflict(
@@ -1145,7 +1145,7 @@ pub(super) fn publish(
     if delivery.mode == "pr" {
         service.record_delivery_tip(run, service.delivery_owned_tip()?.as_deref(), &current)?;
     } else {
-        service.delivery_stage(run, Stage::Pushed, None, None, None)?;
+        service.record_direct_push(run, &current)?;
     }
     if delivery.mode == "pr"
         && git(&ctx.workspace.root, &["rev-parse", "HEAD^{tree}"])?
@@ -1159,10 +1159,10 @@ pub(super) fn publish(
         )));
     }
     if delivery.mode == "pr" {
-        let Some(url) = ensure_pr(service, run, ctx, &delivery)? else {
+        let Some((url, observed_at)) = ensure_pr(service, run, ctx, &delivery)? else {
             return Ok(DeliveryOutcome::Paused);
         };
-        service.delivery_stage(run, Stage::PrReady, None, None, Some(&url))?;
+        service.record_open_pr(run, &url, observed_at)?;
         return Ok(DeliveryOutcome::Done(format!(
             "{summary}; pull request {url}"
         )));
@@ -1312,12 +1312,70 @@ fn matches_pr(url: &str, repo: &str) -> bool {
         && !number.is_empty()
         && number.bytes().all(|byte| byte.is_ascii_digit())
 }
+
+/// Read the recorded PR by URL, even when the Git branch is gone or settings have changed.
+pub(crate) fn observe_pr(
+    paths: &crate::instance::Paths,
+    destination: &str,
+    url: &str,
+    cancelled: &std::sync::atomic::AtomicBool,
+) -> Result<PrObservation> {
+    let unavailable = || Error::Conflict("PR status unavailable from the remote".into());
+    let repo = repository_identity(destination)?;
+    if !matches_pr(url, &repo) {
+        return Err(unavailable());
+    }
+    // This read owns no checkout and may run alongside another window or the runner.
+    let request = crate::scratch::Scratch::new(&paths.state.join("pr-checks"))?;
+    let mut command = Invocation::new(
+        super::executable("gh")?,
+        vec![
+            "pr".into(),
+            "view".into(),
+            url.into(),
+            format!("--repo={repo}"),
+            "--json".into(),
+            "url,state".into(),
+        ],
+        paths.state.clone(),
+        paths.cache.join("workers"),
+        request.path().join("worker.lock"),
+    );
+    command.env.push(("GH_PROMPT_DISABLED".into(), "1".into()));
+    let observed_at_ms = crate::application::now_ms();
+    let (code, output, _) = super::process::capture_readonly(
+        &paths.executable,
+        &command,
+        cancelled,
+        Duration::from_secs(8),
+    )
+    .map_err(|_| unavailable())?;
+    if code != 0 {
+        return Err(unavailable());
+    }
+    let result: serde_json::Value = serde_json::from_slice(&output).map_err(|_| unavailable())?;
+    if !result["url"]
+        .as_str()
+        .is_some_and(|actual| actual.eq_ignore_ascii_case(url))
+    {
+        return Err(unavailable());
+    }
+    let state = result["state"]
+        .as_str()
+        .and_then(PrState::parse)
+        .ok_or_else(unavailable)?;
+    Ok(PrObservation {
+        state,
+        observed_at_ms,
+    })
+}
+
 fn ensure_pr(
     service: &mut Service,
     run: &Run,
     ctx: &Context<'_>,
     delivery: &DeliveryAttempt,
-) -> DeliveryResult<Option<String>> {
+) -> DeliveryResult<Option<(String, i64)>> {
     check_destination(&ctx.workspace.root, delivery)?;
     let repo = repository_identity(&delivery.destination_url)?;
     let Some(identity) = require_ok(
@@ -1362,6 +1420,7 @@ fn ensure_pr(
     // Always query the exact repository and branch again after creation. This reconciles
     // successful requests whose response was lost, and verifies the returned head.
     for created in [false, true] {
+        let observed_at = crate::application::now_ms();
         let Some(listed) = require_ok(
             command(
                 service,
@@ -1425,7 +1484,7 @@ fn ensure_pr(
             {
                 return Ok(None);
             }
-            return Ok(Some(url.into()));
+            return Ok(Some((url.into(), observed_at)));
         }
         if created {
             return Err(DeliveryError::Retry(

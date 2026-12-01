@@ -12,6 +12,7 @@ use crate::{
     },
     readiness::Readiness,
 };
+use std::fmt::Write as _;
 use std::{collections::BTreeMap, path::Path};
 
 pub(crate) const APPROVAL: &str = "Approval";
@@ -388,6 +389,7 @@ pub(crate) struct EvidencePageAt<'a> {
 pub(crate) fn evidence(service: &Service, state: &Path, at: &EvidencePageAt<'_>) -> String {
     let record = at.attempt;
     match at.section {
+        EvidenceSection::Overview => unreachable!("the task overview has no evidence page"),
         EvidenceSection::Output => {
             service.browse_output_at(record, at.page, at.chunk, at.selected_match, at.watermark)
         }
@@ -500,6 +502,136 @@ pub(crate) fn inspect_overview(task: &domain::Task) -> String {
         "{}\nNo attempt evidence recorded.",
         task_text::task(task, Detail::Overview, str::to_owned).trim_end()
     )
+}
+
+pub(crate) fn history_details(
+    task: &domain::Task,
+    selected_attempt: usize,
+    delivery: crate::storage::Result<Option<domain::delivery::HistoryDelivery>>,
+) -> String {
+    use domain::delivery::PrState;
+
+    let mut text = format!(
+        "#{} {}\nOutcome: {}\n",
+        task.id,
+        task.definition().definition.title,
+        task.history_outcome().unwrap_or(task.state().label()),
+    );
+    match delivery {
+        Ok(Some(receipt)) => {
+            match receipt.mode.as_deref() {
+                Some("local") => text.push_str("Delivery: Local only\n"),
+                Some(mode) => {
+                    let label = if receipt.pushed.is_some() {
+                        "Delivery"
+                    } else {
+                        "Intended destination"
+                    };
+                    let remote = receipt.remote.as_deref().unwrap_or("unknown remote");
+                    let base = receipt.base.as_deref().unwrap_or("unknown branch");
+                    if mode == "pr" {
+                        let branch = receipt.branch.as_deref().unwrap_or("unknown branch");
+                        let _ = writeln!(text, "{label}: {remote}/{branch} → {base}");
+                    } else {
+                        let _ = writeln!(text, "{label}: {remote}/{base}");
+                    }
+                    if let Some(destination) = receipt.destination.as_deref() {
+                        let _ = writeln!(text, "Remote: {}", display_remote(destination));
+                    }
+                }
+                None => text.push_str("Delivery: No receipt recorded\n"),
+            }
+            if let Some(commit) = &receipt.commit {
+                let _ = writeln!(text, "Commit: {commit}");
+            }
+            if matches!(receipt.mode.as_deref(), Some("direct" | "pr")) {
+                match &receipt.pushed {
+                    Some(head) if Some(head) != receipt.commit.as_ref() => {
+                        let _ = writeln!(text, "Push confirmed for {head}");
+                    }
+                    Some(_) => text.push_str("Push confirmed\n"),
+                    None if receipt.push_pending => {
+                        text.push_str("Push confirmation unavailable\n")
+                    }
+                    None => text.push_str("Not pushed\n"),
+                }
+            }
+            if let Some(url) = receipt.pr_url {
+                let _ = writeln!(text, "PR: {url}");
+                if let Some(observation) = receipt.pr_observation {
+                    let status = match observation.state {
+                        PrState::Open => "Open",
+                        PrState::Merged => "Merged",
+                        PrState::Closed => "Closed unmerged",
+                    };
+                    let when =
+                        crate::clock::format_local(observation.observed_at_ms, domain::now_ms());
+                    let _ = writeln!(text, "PR status: {status} (last observed {when})");
+                } else {
+                    text.push_str("PR status: Unknown (no dated observation)\n");
+                }
+            }
+        }
+        Ok(None) => text.push_str("Delivery: No attempt recorded\n"),
+        Err(_) => text.push_str("Delivery: Receipt unavailable\n"),
+    }
+    if task.lifecycle != "succeeded" || task.definition().definition.kind == domain::Kind::Human {
+        if let Some(reason) = &task.resolution_reason {
+            let _ = writeln!(text, "Reason: {reason}");
+        }
+        if let Some(actor) = &task.resolved_by {
+            let _ = writeln!(text, "Resolved by: {actor}");
+        }
+    }
+    if let Some(last) = task.attempts.last() {
+        let _ = writeln!(
+            text,
+            "Last attempt #{}: {} · {}",
+            last.id,
+            last.state,
+            last.outcome.as_deref().unwrap_or("No outcome recorded")
+        );
+        if let Some(evidence) = &last.truncated_evidence {
+            let _ = writeln!(text, "{}", evidence.label());
+        }
+    }
+    if task.attempts.len() > 1
+        && let Some(selected) = task.attempts.get(selected_attempt)
+    {
+        let _ = writeln!(
+            text,
+            "Evidence: Attempt {} / {} · {}",
+            selected_attempt + 1,
+            task.attempts.len(),
+            selected.state,
+        );
+        if selected_attempt + 1 < task.attempts.len()
+            && let Some(outcome) = &selected.outcome
+        {
+            let _ = writeln!(text, "{outcome}");
+        }
+    }
+    let _ = write!(
+        text,
+        "\n{}",
+        task_text::task(task, Detail::Overview, str::to_owned).trim_end()
+    );
+    text
+}
+
+/// Git transport credentials can be included in a pinned remote URL.
+fn display_remote(destination: &str) -> String {
+    let Some((scheme, rest)) = destination.split_once("://") else {
+        return destination.to_owned();
+    };
+    let rest = rest.split(['?', '#']).next().unwrap_or_default();
+    let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
+    let host = host.rsplit('@').next().unwrap_or_default();
+    if rest.contains('/') {
+        format!("{scheme}://{host}/{path}")
+    } else {
+        format!("{scheme}://{host}")
+    }
 }
 
 /// The label of the search field a details section offers, if any.
