@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
  #1 Recover check guardian launch
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Step: Workflow · Check · repair round 0/10  │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││retained; Pause cancels                                                 │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
  #1 Recover check guardian launch
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Step: Workflow · Check · repair round 0/10  │╰────────────────────────────────────────────────────────────────────────╯
@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││retained; Pause cancels                                                 │
 │                                            ││Check build: test -f result.txt (timeout 3600000 ms)                    │
 ╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 2/2 after 2s · transcript │
-╭ Activity · #1 · l: all ────────────────────╮│retained; Pause cancels                                                 │
+╭ Activity · #1 ───────────────────[l Events]╮│retained; Pause cancels                                                 │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
@@ -81,7 +81,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃way.                                                                                                                  ┃
 ┃Next: Fix the cause above, then r Retry                                                                               ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 3                                   ││Proof: result.txt contains verified                                     │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
@@ -93,7 +93,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Remediation ✗ failed                        ││                                                                        │
 │Remediation ✗ failed                        ││Remediation · failed · codex/remediation verdict: storage: Permission   │
 ╰────────────────────────────────────────────╯│denied (os error 13)                                                    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Instance observer assessment unavailable: ││Remediation · failed · codex/remediation verdict: storage: Permission   │
 │  storage: Permission denied (os error 13)  ││denied (os error 13)                                                    │
 │• storage: Permission denied (os error 13)  ││                                                                        │
@@ -116,7 +116,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃way.                                                                                                                  ┃
 ┃Next: Fix the cause above, then r Retry                                                                               ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 3                                   ││Proof: result.txt contains verified                                     │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
@@ -128,7 +128,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Remediation ✗ failed                        ││                                                                        │
 │Remediation ✗ failed                        ││Remediation · failed · codex/remediation verdict: storage: Permission   │
 ╰────────────────────────────────────────────╯│denied (os error 13)                                                    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Instance observer assessment unavailable: ││Remediation · failed · codex/remediation verdict: storage: Permission   │
 │  storage: Permission denied (os error 13)  ││denied (os error 13)                                                    │
 │• storage: Permission denied (os error 13)  ││                                                                        │

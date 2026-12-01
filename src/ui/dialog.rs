@@ -54,11 +54,16 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     app.hits.clear();
     app.selection.begin_frame();
     let mut dialog = app.dialog.take().expect("dialog exists");
+    if let DialogKind::Move(proposal) = &mut dialog.kind {
+        super::queue_move::draw(frame, app, area, proposal, &dialog.error);
+        app.dialog = Some(dialog);
+        return;
+    }
     let position = dialog.position_field();
-    let body_text = if let Some((index, excluding)) = position {
+    let body_text = if let Some(index) = position {
         format!(
             "{}\n{}",
-            app.position_preview(dialog.fields[index].value.trim(), excluding),
+            app.position_preview(dialog.fields[index].value.trim(), None),
             dialog.body
         )
     } else {

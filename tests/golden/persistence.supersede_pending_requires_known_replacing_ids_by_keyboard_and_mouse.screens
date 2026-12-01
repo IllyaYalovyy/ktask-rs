@@ -5,7 +5,7 @@
  Queue · Next #2: Replacement one
  #1 Replaced work
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Persist a real task                                               │
 │No attempts yet                             ││Proof: Survives restart                                                 │
 │Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• #1 created: Replac╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Replacement one
  #1 Replaced work
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Persist a real task                                               │
 │No attempts yet                             ││Proof: Survives restart                                                 │
 │Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Name at least one replacing task                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• #1 created: Replac╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -75,7 +75,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Replacement one
  #1 Replaced work
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Persist a real task                                               │
 │No attempts yet                             ││Proof: Survives restart                                                 │
 │Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -90,7 +90,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │command conflict: Task #99 is not in this project                           │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• #1 created: Replac╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -109,8 +109,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pending   |   Queue 2 · History 1
  Queue · Next #3: Replacement two
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Superseded Replaced work <date> 0 <t> -                              ││Replaced work                           │
 │                                                                            ││#1 · Superseded · AI · finished <date>  │
 │                                                                            ││<date>                                  │

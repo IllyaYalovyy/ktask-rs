@@ -1,6 +1,6 @@
 //! Current Task: the first unfinished task, its status, activity, and output or report.
 use super::{
-    ACCENT, BAD, MUTED, OK, TEXT, WARN, content, panel, run_label, status_color,
+    ACCENT, BAD, MUTED, OK, TEXT, WARN, content, panel, panel_button, run_label, status_color,
     text::{clip, shortened, wrapped},
 };
 use crate::{
@@ -331,8 +331,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
     ])
     .areas(right);
     frame.render_widget(
-        Paragraph::new(brief(task, purpose.width))
-            .block(panel(" Task brief · Enter: full details ")),
+        Paragraph::new(brief(task, purpose.width)).block(panel(" Task brief ")),
         purpose,
     );
     let lines = status_lines(
@@ -344,13 +343,9 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
     // An open question is the one thing that needs the owner; it gets its own panel.
     let question = task.attempts.last().and_then(|a| a.question.clone());
     let activity_title = app.backend.activity_title(task.id);
-    app.hits.push((purpose, Action::Inspect));
+    panel_button(frame, app, purpose, "Enter Details", Action::Inspect);
     app.selection.zone(content(purpose));
-    frame.render_widget(
-        Paragraph::new(lines).block(panel(" Status · Enter: details ")),
-        summary,
-    );
-    app.hits.push((summary, Action::Inspect));
+    frame.render_widget(Paragraph::new(lines).block(panel(" Status ")), summary);
     app.selection.zone(content(summary));
     let activity = activity_lines(
         &app.task_events,
@@ -366,7 +361,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         .block(panel(activity_title)),
         events,
     );
-    app.hits.push((events, Action::Events));
+    panel_button(frame, app, events, "l Events", Action::Events);
     app.selection.zone(content(events));
     let output = if let Some(question) = question {
         let text = wrapped(&question, right.width.saturating_sub(2) as usize);
@@ -379,12 +374,10 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
                     .map(|l| Line::styled(l, Style::new().fg(TEXT)))
                     .collect::<Vec<_>>(),
             )
-            .block(
-                panel(" Question from the worker · r: answer ").border_style(Style::new().fg(WARN)),
-            ),
+            .block(panel(" Question from the worker ").border_style(Style::new().fg(WARN))),
             ask,
         );
-        app.hits.push((ask, Action::Answer));
+        panel_button(frame, app, ask, "w Answer", Action::Answer);
         app.selection.zone(content(ask));
         rest
     } else {

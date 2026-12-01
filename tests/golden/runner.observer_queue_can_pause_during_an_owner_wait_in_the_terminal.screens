@@ -5,11 +5,11 @@
  Session: Queue · waiting · Awaiting answer to current task
  #1 Pause before an owner answer
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verifi…│
 │Attempt 1                                   ││Proof: result.txt contains verified       │
 │Waiting for your answer · r Answer          │╰──────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker · r: answer ────╮
+│Model codex/remediation / none              │╭ Question from the worker ──────[w Answer]╮
 │Active <t> · waited <t>                     ││Which content?                            │
 │Tokens 60 new · 40 cached · 10 out          │╰──────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ─────────╮
@@ -17,7 +17,7 @@
 │Execution   ✓ succeeded                     ││                                          │
 │Repair      ✓ succeeded                     ││Worker claim (unverified):                │
 ╰────────────────────────────────────────────╯│Need direction                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                          │
+╭ Activity · #1 ───────────────────[l Events]╮│                                          │
 │• Supervisor yielded this attempt for resume││Remediation · waiting · codex/remediation │
 │• Which content?                            ││verdict: Owner action is required before  │
 │• Workflow · Implement · repair round 0/10  ││delivery can continue                     │
@@ -34,11 +34,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Pause before an owner answer
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verifi…│
 │Attempt 1                                   ││Proof: result.txt contains verified       │
 │Waiting for your answer · r Answer          │╰──────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker · r: answer ────╮
+│Model codex/remediation / none              │╭ Question from the worker ──────[w Answer]╮
 │Active <t> · waited <t>                     ││Which content?                            │
 │Tokens 60 new · 40 cached · 10 out          │╰──────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ─────────╮
@@ -46,7 +46,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ✓ succeeded                     ││                                          │
 │Repair      ✓ succeeded                     ││Worker claim (unverified):                │
 ╰────────────────────────────────────────────╯│Need direction                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                          │
+╭ Activity · #1 ───────────────────[l Events]╮│                                          │
 │• Pause requested; stopping worker          ││Remediation · waiting · codex/remediation │
 │• Supervisor yielded this attempt for resume││verdict: Owner action is required before  │
 │• Which content?                            ││delivery can continue                     │
@@ -63,7 +63,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Pause before an owner answer
  Answer saved · r Resume continues the attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verifi…│
 │Attempt 1                                   ││Proof: result.txt contains verified       │
 │Answered · r Resume continues               │╰──────────────────────────────────────────╯
@@ -75,7 +75,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Can run · u Readiness                       ││                                          │
 │Execution   ✓ succeeded                     ││Remediation · waiting · codex/remediation │
 ╰────────────────────────────────────────────╯│verdict: Owner action is required before  │
-╭ Activity · #1 · l: all ────────────────────╮│delivery can continue                     │
+╭ Activity · #1 ───────────────────[l Events]╮│delivery can continue                     │
 │• Answer saved; the task continues          ││                                          │
 │• Pause requested; stopping worker          ││Supervisor outcome: Which content?        │
 │• Supervisor yielded this attempt for resume││                                          │
@@ -92,11 +92,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Awaiting answer to current task
  #1 Pause before an owner answer
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Waiting for your answer · r Answer          │╰──────────────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker · r: answer ────────────────────────╮
+│Model codex/remediation / none              │╭ Question from the worker ──────────────────────────[w Answer]╮
 │Active <t> · waited <t>                     ││Which content?                                                │
 │Tokens 60 new · 40 cached · 10 out          │╰──────────────────────────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ✓ succeeded                     ││                                                              │
 │Repair      ✓ succeeded                     ││Worker claim (unverified):                                    │
 ╰────────────────────────────────────────────╯│Need direction                                                │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Supervisor yielded this attempt for resume││Remediation · waiting · codex/remediation verdict: Owner      │
 │• Which content?                            ││action is required before delivery can continue               │
 │• Workflow · Implement · repair round 0/10  ││                                                              │
@@ -125,11 +125,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Pause before an owner answer
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Waiting for your answer · r Answer          │╰──────────────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker · r: answer ────────────────────────╮
+│Model codex/remediation / none              │╭ Question from the worker ──────────────────────────[w Answer]╮
 │Active <t> · waited <t>                     ││Which content?                                                │
 │Tokens 60 new · 40 cached · 10 out          │╰──────────────────────────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ✓ succeeded                     ││                                                              │
 │Repair      ✓ succeeded                     ││Worker claim (unverified):                                    │
 ╰────────────────────────────────────────────╯│Need direction                                                │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Pause requested; stopping worker          ││Remediation · waiting · codex/remediation verdict: Owner      │
 │• Supervisor yielded this attempt for resume││action is required before delivery can continue               │
 │• Which content?                            ││                                                              │
@@ -158,7 +158,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Pause before an owner answer
  Answer saved · r Resume continues the attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Answered · r Resume continues               │╰──────────────────────────────────────────────────────────────╯
@@ -170,7 +170,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Can run · u Readiness                       ││                                                              │
 │Execution   ✓ succeeded                     ││Remediation · waiting · codex/remediation verdict: Owner      │
 ╰────────────────────────────────────────────╯│action is required before delivery can continue               │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Answer saved; the task continues          ││Supervisor outcome: Which content?                            │
 │• Pause requested; stopping worker          ││                                                              │
 │• Supervisor yielded this attempt for resume││                                                              │

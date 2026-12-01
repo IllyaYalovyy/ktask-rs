@@ -177,8 +177,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+│  #11  Pending  Workspace cleanup · case 11                         │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -200,8 +200,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+│  #11  Pending  Workspace cleanup · case 11                         │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -223,8 +223,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+│  #11  Pending  Workspace cleanup · case 11                         │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -246,8 +246,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+│  #11  Pending  Workspace cleanup · case 11                         │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -256,22 +256,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
- Queue · 120 shown / 120 total · execution order
-╭ Move pending task ─────────────────────────────────────────────────╮
-│Position: after #120 / before end                                   │
-│Choose a position in the full execution order.                      │
-│Blank means end of Queue.                                           │
-│                                                                    │
-│Before task ID                                                      │
-│▏                                                                   │
-│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                 │
-│                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]               │
-│                                                                    │
+╭ Move pending task · execution order ───────────────────────────────╮
+│Moving #2 Approve the queue interaction · position 2 / 120          │
+│After:  #1 Recover a failed check                                   │
+│Before: #3 Choose the export format                                 │
+│  #1 Recover a failed check                                         │
+│› #3 Choose the export format                                       │
+│  #4 Failure recovery · case 4                                      │
+│  #5 Workspace cleanup · case 5                                     │
+│  #6 Instance isolation · case 6                                    │
+│  #7 Queue pagination · case 7                                      │
+│  #8 Keyboard navigation · case 8                                   │
+│  #9 Search matching · case 9                                       │
+│  #10 Failure recovery · case 10                                    │
+│↑↓ or wheel moves the proposal · click a row to place before it     │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
-╰────────────────────────────────────────╯╰──────────────────────────╯
-#1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Insert task · 70x22 · mouse
@@ -315,8 +315,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+│  #11  Pending  Workspace cleanup · case 11                         │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -338,8 +338,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · cas…││Attempts: 0 · $0.00       │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+│  #11  Pending  Workspace cleanup · case 11                         │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -5,7 +5,7 @@
  Session: Run one · running · Workflow · Implement · repair round 0/10 · Run requested
  #1 Settle orphaned attempt
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Step: Execution                             │╰──────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │Execution   … running                       ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Workflow · Implement · repair round 0/10  ││                                                              │
 │• Current task attempt recorded             ││                                                              │
 │• #1 created: Settle orphaned attempt       ││                                                              │
@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  #1 Settle orphaned attempt
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ! interrupted                   ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• The supervisor stopped unexpectedly;      ││                                                              │
 │  Resume continues this attempt             ││                                                              │
 │• The supervisor stopped unexpectedly;      ││                                                              │
@@ -70,30 +70,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ─────────────────────────────────────────╮╭ Details · click for full ────────────────╮
-│› #1   Paused   Settle orphaned attempt          codex/execution││Settle orphaned attempt                   │
-│                                                                ││#1 · Supervisor missing · AI              │
-│                                                                ││                                          │
-│                                                                ││Goal: Create result.txt containing        │
-│                                                                ││verified                                  │
-│                                                                ││                                          │
-│                                                                ││Check: result.txt contains verified       │
-│                                                                ││                                          │
-│                                                                ││Attempts: 1 · ? new tokens                │
-│                                                                ││                                          │
-│                                                                ││Models:                                   │
-│                                                                ││Execution: codex/execution / none         │
-│                                                                ││Review: codex/review / none               │
-│                                                                ││Validation: codex/validation / none       │
-│                                                                ││Remediation: codex/remediation / none     │
-│                                                                ││Attempt 1 · Paused · Active <t> · waited <t>│
-│                                                                ││1 calls · uncached unknown · cache read   │
-│                                                                ││unknown · cache write unknown · output    │
-│                                                                ││unknown · ? new tokens                    │
-│                                                                ││                                          │
-│                                                                ││                                          │
-╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 1 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
+│› #1   Paused   Settle orphaned attempt                      codex/executi…││Settle orphaned attempt        │
+│                                                                           ││#1 · Supervisor missing · AI   │
+│                                                                           ││                               │
+│                                                                           ││Goal: Create result.txt        │
+│                                                                           ││containing verified            │
+│                                                                           ││                               │
+│                                                                           ││Check: result.txt contains     │
+│                                                                           ││verified                       │
+│                                                                           ││                               │
+│                                                                           ││Attempts: 1 · ? new tokens     │
+│                                                                           ││                               │
+│                                                                           ││Models:                        │
+│                                                                           ││Execution: codex/execution /   │
+│                                                                           ││none                           │
+│                                                                           ││Review: codex/review / none    │
+│                                                                           ││Validation: codex/validation / │
+│                                                                           ││none                           │
+│                                                                           ││Remediation: codex/remediation │
+│                                                                           ││/ none                         │
+│                                                                           ││Attempt 1 · Paused · Active <t>│
+│                                                                           ││· waited <t>                   │
+╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [r Resume] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -103,8 +103,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  History · 0 shown / 0 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 0 / 0 · Finished Attempts Time Usage ──────────────────────╮╭ Details · click for full ──────────╮
+[f Filter: All] [/ Search: type to find]
+╭ History · 0 / 0 · Finished Attempts Time Usage ──────────────────────╮╭ Details ───────────────────────────╮
 │No tasks here.                                                        ││Nothing selected.                   │
 │                                                                      ││                                    │
 │                                                                      ││                                    │

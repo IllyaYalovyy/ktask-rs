@@ -520,8 +520,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task│Attempt 1 / 1 · #2 · revision 1 · failed                                    │
  Queue · no queu│Outcome: Keep live evidence                                                 │
  History · 2 sho│Output page 1 / 1 · chunk 1 / 1 · 0 records · newest first · snapshot #0    │
- Filter: All  | │PRUNED: stored output was removed by retention.                             │
-╭ History · 1 / │                                                                            │full ──────────╮
+[f Filter: All] │PRUNED: stored output was removed by retention.                             │
+╭ History · 1 / │                                                                            │───────────────╮
 │› #2   Done    │                                                                            │               │
 │  #1   Done    │Attempt inputs: revision 1 · session not recorded                           │shed <date>    │
 │               │Revision 1 · Unresolved failure                                             │               │

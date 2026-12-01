@@ -5,7 +5,7 @@
  Session: Queue · running · Run requested
  #2 Do not start across pause
  Supervisor preparing the next task · p Pause stops the queue
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified         │
 │No attempts yet                             ││Proof: result.txt contains verified                 │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 · l: all ────────────────────╮│                                                    │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
 │• #2 created: Do not start across pause     ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Pause requested; no later task will start
  #2 Do not start across pause
  Queue paused before the next task
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified         │
 │No attempts yet                             ││Proof: result.txt contains verified                 │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────╯
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 · l: all ────────────────────╮│                                                    │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
 │• Pause requested; no later task will start ││                                                    │
 │• #2 created: Do not start across pause     ││                                                    │
 │                                            ││                                                    │

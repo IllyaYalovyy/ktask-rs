@@ -75,6 +75,7 @@ pub enum Action {
     Insert,
     Edit,
     Move,
+    MoveDestination(usize),
     Breakdown,
     Answer,
     Output,
@@ -138,7 +139,8 @@ pub enum Action {
     MoveProject,
     /// Offer to delete the selected project and everything stored for it.
     DeleteProject,
-    SelectProject(i64),
+    OpenProjectRow(i64),
+    BrowseProjects(KeyCode),
     Scroll(i32),
     Position(i32),
     Fields(i32),
@@ -779,6 +781,26 @@ impl App {
         }
     }
     fn dialog_key(&mut self, key: KeyEvent) {
+        if let Some(crate::dialog::DialogKind::Move(proposal)) =
+            self.dialog.as_ref().map(|dialog| &dialog.kind)
+        {
+            let action = match key.code {
+                KeyCode::Up => Action::Scroll(-1),
+                KeyCode::Down => Action::Scroll(1),
+                KeyCode::PageUp => Action::Scroll(-(proposal.page as i32)),
+                KeyCode::PageDown => Action::Scroll(proposal.page as i32),
+                KeyCode::Home => Action::MoveDestination(proposal.first),
+                KeyCode::End => Action::MoveDestination(proposal.tasks.len()),
+                KeyCode::Enter => Action::Submit,
+                KeyCode::Char('s') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                    Action::Submit
+                }
+                KeyCode::Esc => Action::Cancel,
+                _ => return,
+            };
+            self.act(action);
+            return;
+        }
         if self
             .dialog
             .as_ref()

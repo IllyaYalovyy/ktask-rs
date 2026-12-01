@@ -5,7 +5,7 @@
  Queue · last task
  #1 Honor explicit role models
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ─────╭ Execution readiness ───────────────────────────────────────────────────────╮──────────────────────────────╮
+╭ Status ──────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮───────────────[Enter Details]╮
 │Pending · AI                  │Can run · 0 blocker(s)                                                      │                              │
 │No attempts yet               │                                                                            │                              │
 │Can run · u Readiness         │OK · Execution state                                                        │──────────────────────────────╯
@@ -20,7 +20,7 @@
 │                              │OK · Codex CLI                                                              │                              │
 │                              │OK · Read-only sandbox                                                      │                              │
 ╰──────────────────────────────│OK · Commit identity: Project Author <project@example.com>                  │                              │
-╭ Activity · #1 · l: all ──────│OK · Supervisor ownership                                                   │                              │
+╭ Activity · #1 ───────────────│OK · Supervisor ownership                                                   │                              │
 │• #1 revision 2 saved         │OK · Worker ownership                                                       │                              │
 │• #1 created: Honor explicit r│OK · Workspace baseline                                                     │                              │
 │                              │                                                                            │                              │
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Honor explicit role models
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ─────╭ Execution readiness ───────────────────────────────────────────────────────╮──────────────────────────────╮
+╭ Status ──────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮───────────────[Enter Details]╮
 │Pending · AI                  │Can run · 0 blocker(s)                                                      │                              │
 │No attempts yet               │                                                                            │                              │
 │Can run · u Readiness         │OK · Execution state                                                        │──────────────────────────────╯
@@ -102,7 +102,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │OK · Codex CLI                                                              │                              │
 │                              │OK · Read-only sandbox                                                      │                              │
 ╰──────────────────────────────│OK · Commit identity: Project Author <project@example.com>                  │                              │
-╭ Activity · #1 · l: all ──────│OK · Supervisor ownership                                                   │                              │
+╭ Activity · #1 ───────────────│OK · Supervisor ownership                                                   │                              │
 │• #1 revision 2 saved         │OK · Worker ownership                                                       │                              │
 │• #1 created: Honor explicit r│OK · Workspace baseline                                                     │                              │
 │                              │                                                                            │                              │
@@ -169,7 +169,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Honor explicit role models
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ─────╭ Execution readiness ───────────────────────────────────────────────────────╮──────────────────────────────╮
+╭ Status ──────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮───────────────[Enter Details]╮
 │Pending · AI                  │Can run · 0 blocker(s)                                                      │                              │
 │No attempts yet               │                                                                            │                              │
 │Can run · u Readiness         │OK · Execution state                                                        │──────────────────────────────╯
@@ -184,7 +184,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │OK · Codex CLI                                                              │                              │
 │                              │OK · Read-only sandbox                                                      │                              │
 ╰──────────────────────────────│OK · Commit identity: Project Author <project@example.com>                  │                              │
-╭ Activity · #1 · l: all ──────│OK · Supervisor ownership                                                   │                              │
+╭ Activity · #1 ───────────────│OK · Supervisor ownership                                                   │                              │
 │• #1 revision 2 saved         │OK · Worker ownership                                                       │                              │
 │• #1 created: Honor explicit r│OK · Workspace baseline                                                     │                              │
 │                              │                                                                            │                              │

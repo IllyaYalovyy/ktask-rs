@@ -4,20 +4,20 @@
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later draft
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
-│  #1   Pending        Current needs an …││Later draft               │
-│› #2   Needs approval Later draft       ││#2 · Needs approval · AI  │
-│                                        ││                          │
-│                                        ││Goal: Finish later        │
-│                                        ││                          │
-│                                        ││Check: Later result exists│
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-│                                        ││Models:                   │
-│                                        ││Execution: codex/execution│
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮
+│  #1   Pending        Current needs an execution model              │
+│› #2   Needs approval Later draft                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -51,14 +51,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Later draft
  #1 Current needs an execution model
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
 │Can run · u Readiness       │╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Ready. r starts an attempt in the     │
 ╰────────────────────────────╯│background supervisor; this pane      │
-╭ Activity · #1 · l: all ────╮│follows its log.                      │
+╭ Activity · #1 ───[l Events]╮│follows its log.                      │
 │• #1 revision 3 saved       ││Defaults and checks live in Config; c │
 │• #1 revision 2 saved       ││pins models for this task.            │
 │• #1 created: Current needs ││                                      │
@@ -73,28 +73,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Later draft
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│  #1   Pending        Current needs an execution model unconfigured   ││Later draft                                   │
-│› #2   Needs approval Later draft                      codex/execution││#2 · Needs approval · AI                      │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Finish later                            │
-│                                                                      ││                                              │
-│                                                                      ││Check: Later result exists                    │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/execution / none             │
-│                                                                      ││Review: codex/review / none                   │
-│                                                                      ││Validation: codex/validation / none           │
-│                                                                      ││Remediation: codex/remediation / none         │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending        Current needs an execution model             unconfigured   ││Later draft                       │
+│› #2   Needs approval Later draft                                  codex/execution││#2 · Needs approval · AI          │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Finish later                │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Later result exists        │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││Review: codex/review / none       │
+│                                                                                  ││Validation: codex/validation /    │
+│                                                                                  ││none                              │
+│                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -105,7 +105,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Lat│                                                                            │
  #1 Current needs an │OK · Execution state                                                        │
  Run blocked · Missin│OK · Project checks                                                         │
-╭ Status · Enter: det│OK · Approval                                                               │────────────────────╮
+╭ Status ────────────│OK · Approval                                                               │─────[Enter Details]╮
 │Pending · AI        │OK · Task                                                                   │                    │
 │No attempts yet     │BLOCK · execution model: No model selected → m Models                       │                    │
 │Run blocked (1) · u │OK · review model                                                           │────────────────────╯
@@ -117,7 +117,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 ╰────────────────────│OK · Supervisor ownership                                                   │                    │
-╭ Activity · #1 · l: │OK · Worker ownership                                                       │                    │
+╭ Activity · #1 ─────│OK · Worker ownership                                                       │                    │
 │• #1 revision 2 save│OK · Workspace baseline                                                     │                    │
 │• #1 created: Curren│                                                                            │                    │
 │  model             │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
@@ -136,7 +136,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Later draft
  #1 Current needs an execution model
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -148,7 +148,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 revision 3 saved                       ││                                                                        │
 │• #1 revision 2 saved                       ││                                                                        │
 │• #1 created: Current needs an execution    ││                                                                        │

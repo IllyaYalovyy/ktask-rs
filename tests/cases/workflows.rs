@@ -12,7 +12,11 @@ fn key(t: &mut Terminal, keys: &str, text: &str) -> Result<String> {
     t.screen(text, |s| s.contains(text))
 }
 fn click(t: &mut Terminal, label: &str, text: &str) -> Result<String> {
-    t.click_action(label)?;
+    if matches!(label, "f Filter" | "/ Search") {
+        t.click(label)?;
+    } else {
+        t.click_action(label)?;
+    }
     t.screen(text, |s| s.contains(text))
 }
 /// Waits for `dialog` to close onto `text`, which the screen behind it may already show.
@@ -22,9 +26,7 @@ fn closed(t: &Terminal, dialog: &str, text: &str) -> Result<String> {
 /// Switches to Current; the header shows its `status` on every screen.
 fn current(t: &mut Terminal, keys: &str, status: &str) -> Result<String> {
     t.send(keys)?;
-    t.screen(status, |s| {
-        s.contains(status) && s.contains("Status · Enter: details")
-    })
+    t.screen(status, |s| s.contains(status) && s.contains("╭ Status "))
 }
 /// Clicks a form field's label, which moves the text cursor into the field below it.
 fn focus(t: &mut Terminal, label: &str) -> Result<String> {
@@ -125,21 +127,38 @@ fn text_selection_copy_and_native_fallback_in_real_terminals() -> Result {
         let mut t = Terminal::open(cols, rows)?;
         ready(&t)?;
         t.send("2")?;
+        let compact = cols < 100;
         let queue = t.screen("queue details", |s| {
-            s.contains("Queue · 120 shown") && s.contains("Goal:")
+            s.contains("Queue · 120 shown")
+                && s.contains(if compact { "[Enter Details]" } else { "Goal:" })
         })?;
-        let goal = location(&queue, "Goal:")?;
-        let end = (goal.0 + 8, goal.1 + 1);
-        let selected = select(&mut t, |t| drag(t, goal, end), |h| h.contains(&goal))?;
-        assert!(t.selected_at(goal.0, goal.1), "drag did not highlight goal");
+        let first_text = if compact {
+            "Choose the export"
+        } else {
+            "Goal:"
+        };
+        let other_text = if compact { "[Human]" } else { "Check:" };
+        let start = location(&queue, first_text)?;
+        let end = if compact {
+            (start.0 + 20, start.1)
+        } else {
+            (start.0 + 8, start.1 + 1)
+        };
+        let selected = select(&mut t, |t| drag(t, start, end), |h| h.contains(&start))?;
+        assert!(
+            t.selected_at(start.0, start.1),
+            "drag did not highlight the text"
+        );
         crate::support::record("SELECTED QUEUE", true, &selected);
         assert!(selected.contains("[Copy]"));
         let text = mouse_copy(&mut t)?;
-        assert!(text.contains("Goal:"), "copied {text:?}");
-        assert!(
-            text.contains('\n'),
-            "multi-line drag copied one line: {text:?}"
-        );
+        assert!(text.contains(first_text), "copied {text:?}");
+        if !compact {
+            assert!(
+                text.contains('\n'),
+                "multi-line drag copied one line: {text:?}"
+            );
+        }
         assert!(
             !text.contains(['│', '╭', '╮', '╰', '╯']),
             "decoration copied: {text:?}"
@@ -154,39 +173,38 @@ fn text_selection_copy_and_native_fallback_in_real_terminals() -> Result {
         crate::support::record("KEYBOARD AFTER MOUSE", true, &keyboard_after_mouse);
         let f6_copy = copy(&mut t)?;
         assert!(
-            f6_copy.contains("Recover a failed check") && !f6_copy.contains("Goal:"),
+            f6_copy.contains("Recover a failed check") && !f6_copy.contains(first_text),
             "F6 copied stale mouse text: {f6_copy:?}"
         );
-        select(&mut t, |t| drag(t, goal, end), |h| h.contains(&goal))?;
+        select(&mut t, |t| drag(t, start, end), |h| h.contains(&start))?;
         t.send("\x1b[12~\x1b[1;2F")?;
         let enter_copy = copy_key(&mut t, "\r")?;
         assert_eq!(enter_copy, f6_copy, "Enter copied stale mouse text");
         println!("KEYBOARD AFTER MOUSE COPIED {cols}x{rows}: {enter_copy:?}");
-        let check = location(&selected, "Check:")?;
+        let check = location(&selected, other_text)?;
         drag(&mut t, check, (check.0 + 10, check.1))?;
         let replaced = copy(&mut t)?;
         assert!(
-            replaced.starts_with("Check:"),
+            replaced.starts_with(other_text),
             "new drag reused the old anchor: {replaced:?}"
         );
-        assert!(!replaced.contains("Goal:"));
-        select(&mut t, |t| drag(t, end, goal), |h| h.contains(&goal))?;
+        assert!(!replaced.contains(first_text));
+        select(&mut t, |t| drag(t, end, start), |h| h.contains(&start))?;
         assert!(
-            copy(&mut t)?.contains("Goal:"),
-            "reverse drag lost cross-line text"
+            copy(&mut t)?.contains(first_text),
+            "reverse drag lost the selected text"
         );
         let row_two = location(&selected, "#2   Pending")?;
         let reverse = highlighted(&t);
         let no_action = select(
             &mut t,
-            |t| drag(t, goal, (row_two.0 + 2, row_two.1)),
-            |h| h != reverse && h.contains(&goal),
+            |t| drag(t, start, (row_two.0 + 2, row_two.1)),
+            |h| h != reverse && h.contains(&start),
         )?;
         assert!(
-            no_action.contains("#1 · Failed · AI"),
+            no_action.contains("› #1 "),
             "drag over row selected it:\n{no_action}"
         );
-        assert!(no_action.contains("Goal: Include every task"));
         t.send(&format!(
             "\x1b[<0;{};{}M\x1b[<0;{};{}m",
             row_two.0 + 3,
@@ -194,9 +212,7 @@ fn text_selection_copy_and_native_fallback_in_real_terminals() -> Result {
             row_two.0 + 3,
             row_two.1 + 1
         ))?;
-        t.screen("row click still selects", |s| {
-            s.contains("#2 · Pending · Human")
-        })?;
+        t.screen("row click still selects", |s| s.contains("› #2 "))?;
         // Esc has nothing to clear here; the keyboard selection after it proves it was handled.
         t.send("\x1b")?;
         let keyboard = select(
@@ -577,11 +593,8 @@ fn keyboard_crud_reorder_insert_validation_cancel_and_copy() -> Result {
     key(&mut t, "C", "Copy to queue #241 Renamed task")?;
     key(&mut t, "\r", "#241 copied to the queue as #242")?;
     key(&mut t, "2G", "› #242 Pending  Renamed task")?;
-    t.send("m1")?;
-    t.screen("move preview", |s| {
-        s.contains("Before task ID") && s.contains("after start / before #1")
-    })?;
-    let position = key(&mut t, "\x012", "after #1 / before #2")?;
+    key(&mut t, "m\x1b[H", "After:  Start of Queue")?;
+    let position = key(&mut t, "\x1b[B", "Before: #2 Approve the queue interaction")?;
     crate::support::record("POSITION PREVIEW", false, &position);
     key(&mut t, "\r", "#242 moved")?;
     key(&mut t, "g", "› #1 ")?;
@@ -598,6 +611,50 @@ fn keyboard_crud_reorder_insert_validation_cancel_and_copy() -> Result {
     key(&mut t, "jj", "› #243 ")?;
     key(&mut t, "3", "› #241 Cancelled Renamed task")?;
     quit(&mut t)
+}
+
+#[test]
+fn current_panels_are_selectable_and_only_buttons_open_actions() -> Result {
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        let mut t = Terminal::open(cols, rows)?;
+        ready(&t)?;
+        let current = t.screen("current has visible buttons", |s| {
+            s.contains("[Enter Details]") && s.contains("[l Events]")
+        })?;
+        support::record("CURRENT EXPLICIT CONTROLS", false, &current);
+        for text in [
+            "╭ Status",
+            "Failed · AI",
+            "╭ Task brief",
+            "Goal:",
+            "╭ Activity",
+        ] {
+            t.click(text)?;
+            let screen = fence(&mut t)?;
+            assert!(
+                screen.contains("╭ Task brief ") && !screen.contains("Task details / attempts"),
+                "{screen}"
+            );
+        }
+        let anchor = location(&current, "Goal:")?;
+        let selected = select(
+            &mut t,
+            |t| drag(t, anchor, (anchor.0 + 4, anchor.1)),
+            |cells| cells.contains(&anchor),
+        )?;
+        support::record("CURRENT BRIEF TEXT SELECTED", true, &selected);
+        assert_eq!(mouse_copy(&mut t)?, "Goal:");
+        let details = click(&mut t, "Enter Details", "Task details / attempts")?;
+        support::record("CURRENT DETAILS BUTTON", true, &details);
+        t.send("\x1b")?;
+        closed(&t, "Task details / attempts", "[l Events]")?;
+        let events = click(&mut t, "l Events", "Project events")?;
+        support::record("CURRENT EVENTS BUTTON", true, &events);
+        t.send("\x1b")?;
+        closed(&t, "Project events", "[l Events]")?;
+        quit(&mut t)?;
+    }
+    Ok(())
 }
 
 #[test]
@@ -624,8 +681,12 @@ fn mouse_crud_cancel_copy_and_modal_focus() -> Result {
         s.contains("#241 saved") && s.contains("Mouse changed") && !s.contains("Edit task")
     })?;
     click(&mut t, "m Move", "Move pending task")?;
-    key(&mut t, "2", "after #1 / before #2")?;
-    click(&mut t, "Apply", "#241 moved")?;
+    click(&mut t, "Top", "After:  Start of Queue")?;
+    t.click_after("Before:", "#2 Approve the queue interaction")?;
+    t.screen("before task 2", |s| {
+        s.contains("Before: #2 Approve the queue interaction")
+    })?;
+    click(&mut t, "Enter Apply move", "#241 moved")?;
     click(&mut t, "x Cancel", "Cancel #241 Mouse changed")?;
     t.click("Cancel")?;
     closed(&t, "Cancel #241 Mouse changed", "Mouse changed")?;
@@ -1002,9 +1063,8 @@ fn mouse_insertion_positions_paste_and_pending_breakdown() -> Result {
     let inserted = click(&mut t, "Apply", "#241 saved")?;
     assert!(inserted.contains("Current #1 · Failed"), "{inserted}");
     click(&mut t, "m Move", "Move pending task")?;
-    click(&mut t, "Earlier", "after #119 / before #120")?;
-    click(&mut t, "Earlier", "after #118 / before #119")?;
-    click(&mut t, "Apply", "#241 moved")?;
+    click(&mut t, "↑ Earlier", "Before: #119 ")?;
+    click(&mut t, "Enter Apply move", "#241 moved")?;
     key(&mut t, "g", "› #1 ")?;
     click(&mut t, "#2   Pending", "› #2 ")?;
     key(

@@ -5,7 +5,7 @@
  Queue · Next #2: Stays pending
  #1 Cancel from current
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Persist a real task                                               │
 │No attempts yet                             ││Proof: Survives restart                                                 │
 │Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• #1 created: Cancel╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -39,32 +39,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pending   |   Queue 1 · History 2
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #2   Pending  Stays pending                             unconfigured││Stays pending                                 │
-│                                                                      ││#2 · Missing check and role models · AI       │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Persist a real task                     │
-│                                                                      ││                                              │
-│                                                                      ││Check: Survives restart                       │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: unconfigured / none                │
-│                                                                      ││Review: unconfigured / none                   │
-│                                                                      ││Validation: unconfigured / none               │
-│                                                                      ││Remediation: unconfigured / none              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #2   Pending  Stays pending                                         unconfigured││Stays pending                     │
+│                                                                                  ││#2 · Missing check and role models│
+│                                                                                  ││· AI                              │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: unconfigured / none    │
+│                                                                                  ││Review: unconfigured / none       │
+│                                                                                  ││Validation: unconfigured / none   │
+│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,8 +74,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pending   |   Queue 1 · History 2
  Queue · last task
  History · 2 shown / 2 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #3   Cancelled Cancel from queue <date> 0 <t> -                           ││Cancel from queue                       │
 │  #1   Cancelled Cancel from current <date> 0 <t> -                         ││#3 · Cancelled · AI · finished <date>   │
 │                                                                            ││<date>                                  │

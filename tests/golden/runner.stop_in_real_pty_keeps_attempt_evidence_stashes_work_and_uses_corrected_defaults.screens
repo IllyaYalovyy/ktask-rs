@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Review · repair round 0/10 · Next #2 · Run requested
  #1 Stop invalid effort
  Workflow · Review · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Step: Review                                │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Workflow · Review · repair round 0/10     ││                                                                                            │
 │• Workflow · Check · repair round 0/10      ││                                                                                            │
 │• Workflow · Implement · repair round 0/10  ││                                                                                            │
@@ -46,7 +46,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
  #1 Stop invalid effort
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/review / hight                  │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Supervisor yielded this attempt for resume││                                                                                            │
 │• Paused; useful work and session retained  ││                                                                                            │
 │• Pause requested; stopping worker          ││                                                                                            │
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
  #1 Stop invalid effort
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/review / hight                  │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -102,7 +102,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │                                                                            │                              │
 │                              │Reason (optional)                                                           │                              │
 ╰──────────────────────────────│▏                                                                           │                              │
-╭ Activity · #1 · l: all ──────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+╭ Activity · #1 ───────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │• Supervisor yielded this atte│                                                                            │                              │
 │• Paused; useful work and sess│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │• Pause requested; stopping wo│                                                                            │                              │
@@ -128,7 +128,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Next #2 · Stopped: Correct the effort
  #1 Stop invalid effort
  Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultr
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/review / hight                  │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Check exited 0                                                                              │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│Review · interrupted · codex/review verdict: Paused; useful work and session retained       │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Back to Pending; the next Run starts fresh││Supervisor outcome: Stopped: Correct the effort                                             │
 │• Stopped: Correct the effort               ││                                                                                            │
 │• Uncommitted changes saved as git stash    ││                                                                                            │
@@ -169,7 +169,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
  #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
  Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
-╭ Status · Enter: details ─────│Execution: codex/execution / none                                           │──────────────────────────────╮
+╭ Status ──────────────────────│Execution: codex/execution / none                                           │───────────────[Enter Details]╮
 │Pending · AI                  │Review: codex/review / none                                                 │                              │
 │Attempt 1                     │Validation: codex/validation / none                                         │                              │
 │Model codex/review / hight    │Remediation: codex/remediation / none                                       │──────────────────────────────╯
@@ -184,7 +184,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│Execution provider/model                                                    │rk and session retained       │
-╭ Activity · #1 · l: all ──────│codex/execution▏                                                            │                              │
+╭ Activity · #1 ───────────────│codex/execution▏                                                            │                              │
 │• Back to Pending; the next Ru│Execution effort (blank = none)                                             │                              │
 │• Stopped: Correct the effort │                                                                            │                              │
 │• Uncommitted changes saved as│Review provider/model                                                       │                              │
@@ -210,7 +210,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
  #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
  Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
-╭ Status · Enter: details ─────│Execution: codex/execution / none                                           │──────────────────────────────╮
+╭ Status ──────────────────────│Execution: codex/execution / none                                           │───────────────[Enter Details]╮
 │Pending · AI                  │Review: codex/review / none                                                 │                              │
 │Attempt 1                     │Validation: codex/validation / none                                         │                              │
 │Model codex/review / hight    │Remediation: codex/remediation / none                                       │──────────────────────────────╯
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│Validation effort (blank = none)                                            │rk and session retained       │
-╭ Activity · #1 · l: all ──────│                                                                            │                              │
+╭ Activity · #1 ───────────────│                                                                            │                              │
 │• Back to Pending; the next Ru│Remediation provider/model                                                  │                              │
 │• Stopped: Correct the effort │codex/remediation                                                           │                              │
 │• Uncommitted changes saved as│Remediation effort (blank = none)                                           │                              │
@@ -291,8 +291,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 │Attempt 1 / 2 · #1 · revision 1 · interrupted                               │
  Session: Queue · complete · no│Outcome: Stopped: Correct the effort                                        │
  History · 1 shown / 2 total · │Output page 1 / 1 · chunk 1 / 1 · 5 records · newest first · snapshot #5    │
- Filter: All  |  Search: Stop i│                                                                            │
-╭ History · 1 / 1 · Finished At│#5 [system] review: codex/review · new session                              │for full ─────────────────────╮
+[f Filter: All] [/ Search: Stop│                                                                            │
+╭ History · 1 / 1 · Finished At│#5 [system] review: codex/review · new session                              │──────────────────────────────╮
 │› #1   Done     Stop invalid e│#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │rt                            │
 │                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │finished <date>               │
 │                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │
@@ -333,7 +333,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Next #2 · Stopped by owner
  #1 Stop invalid effort
  Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultr
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/review / hight                  │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -348,7 +348,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Check exited 0                                                                              │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│Review · interrupted · codex/review verdict: Paused; useful work and session retained       │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Back to Pending; the next Run starts fresh││Supervisor outcome: Stopped by owner                                                        │
 │• Stopped by owner                          ││                                                                                            │
 │• Uncommitted changes saved as git stash    ││                                                                                            │
@@ -374,7 +374,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
  #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
  Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
-╭ Status · Enter: details ─────│Execution: codex/execution / none                                           │──────────────────────────────╮
+╭ Status ──────────────────────│Execution: codex/execution / none                                           │───────────────[Enter Details]╮
 │Pending · AI                  │Review: codex/review / none                                                 │                              │
 │Attempt 1                     │Validation: codex/validation / none                                         │                              │
 │Model codex/review / hight    │Remediation: codex/remediation / none                                       │──────────────────────────────╯
@@ -389,7 +389,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│Execution provider/model                                                    │rk and session retained       │
-╭ Activity · #1 · l: all ──────│codex/execution▏                                                            │                              │
+╭ Activity · #1 ───────────────│codex/execution▏                                                            │                              │
 │• Back to Pending; the next Ru│Execution effort (blank = none)                                             │                              │
 │• Stopped by owner            │                                                                            │                              │
 │• Uncommitted changes saved as│Review provider/model                                                       │                              │
@@ -415,7 +415,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Nex│means unconfigured.                                                         │
  #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
  Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
-╭ Status · Enter: details ─────│Execution: codex/execution / none                                           │──────────────────────────────╮
+╭ Status ──────────────────────│Execution: codex/execution / none                                           │───────────────[Enter Details]╮
 │Pending · AI                  │Review: codex/review / none                                                 │                              │
 │Attempt 1                     │Validation: codex/validation / none                                         │                              │
 │Model codex/review / hight    │Remediation: codex/remediation / none                                       │──────────────────────────────╯
@@ -430,7 +430,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│Validation effort (blank = none)                                            │rk and session retained       │
-╭ Activity · #1 · l: all ──────│                                                                            │                              │
+╭ Activity · #1 ───────────────│                                                                            │                              │
 │• Back to Pending; the next Ru│Remediation provider/model                                                  │                              │
 │• Stopped by owner            │codex/remediation                                                           │                              │
 │• Uncommitted changes saved as│Remediation effort (blank = none)                                           │                              │
@@ -455,8 +455,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 │Attempt 1 / 2 · #1 · revision 1 · interrupted                               │
  Session: Queue · complete · no│Outcome: Stopped by owner                                                   │
  History · 1 shown / 2 total · │Output page 1 / 1 · chunk 1 / 1 · 5 records · newest first · snapshot #5    │
- Filter: All  |  Search: Stop i│                                                                            │
-╭ History · 1 / 1 · Finished At│#5 [system] review: codex/review · new session                              │for full ─────────────────────╮
+[f Filter: All] [/ Search: Stop│                                                                            │
+╭ History · 1 / 1 · Finished At│#5 [system] review: codex/review · new session                              │──────────────────────────────╮
 │› #1   Done     Stop invalid e│#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │rt                            │
 │                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │finished <date>               │
 │                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │

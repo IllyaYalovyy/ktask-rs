@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
  #1 Recover check guardian launch
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Step: Workflow · Check · repair round 0/10  │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││retained; Pause cancels                                                 │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
  #1 Recover check guardian launch
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││retained; Pause cancels                                                 │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Paused; useful work and session retained  ││                                                                        │
 │• Pause requested; stopping worker          ││                                                                        │
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
  #1 Recover check guardian launch
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Step: Workflow · Check · repair round 0/10  │╰────────────────────────────────────────────────────────────────────────╯
@@ -125,7 +125,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││retained; Pause cancels                                                 │
 │                                            ││Check build: test -f result.txt (timeout 3600000 ms)                    │
 ╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 2/2 after 2s · transcript │
-╭ Activity · #1 · l: all ────────────────────╮│retained; Pause cancels                                                 │
+╭ Activity · #1 ───────────────────[l Events]╮│retained; Pause cancels                                                 │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │
@@ -145,7 +145,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
  #1 Recover check guardian launch
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││retained; Pause cancels                                                 │
 │                                            ││Check build: test -f result.txt (timeout 3600000 ms)                    │
 ╰────────────────────────────────────────────╯│Check infrastructure failed · automatic retry 2/2 after 2s · transcript │
-╭ Activity · #1 · l: all ────────────────────╮│retained; Pause cancels                                                 │
+╭ Activity · #1 ───────────────────[l Events]╮│retained; Pause cancels                                                 │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Paused; useful work and session retained  ││                                                                        │
 │• Pause requested; stopping worker          ││                                                                        │

@@ -5,14 +5,14 @@
  Queue · Next #2: Approve the queue interaction
  #1 Review planned work
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Needs approval · AI         ││Goal: Include every task on the final…│
 │No attempts yet             ││Proof: All 240 tasks are reachable.   │
 │Budget 0 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following ─────────────────────╮
 │Cost <cost> (mock)          ││Needs approval. Review the task, then │
 ╰────────────────────────────╯│Approve or Reject.                    │
-╭ Activity · l: all ─────────╮│                                      │
+╭ Activity ────────[l Events]╮│                                      │
 │• Configuration applied ·   ││                                      │
 │  session only              ││                                      │
 │• Mock workspace reset      ││                                      │

@@ -4,20 +4,20 @@
  Current #121 · Pending   |   Queue 120 · History 120
  Queue · Next #122: Durable task 122
  Queue · 120 shown / 120 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 120 / 120 ─────────────────────╮╭ Details · click for full ╮
-│  #230 Pending  Durable task 230        ││Durable task 240          │
-│  #231 Pending  Durable task 231        ││#240 · Queued · AI        │
-│  #232 Pending  Durable task 232        ││                          │
-│  #233 Pending  Durable task 233        ││Goal: Persist a real task │
-│  #234 Pending  Durable task 234        ││                          │
-│  #235 Pending  Durable task 235        ││Check: Survives restart   │
-│  #236 Pending  Durable task 236        ││                          │
-│  #237 Pending  Durable task 237        ││Attempts: 0 · none yet    │
-│  #238 Pending  Durable task 238        ││                          │
-│  #239 Pending  Durable task 239        ││Models:                   │
-│› #240 Pending  Durable task 240        ││Execution: unconfigured / │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 120 / 120 · Queued ────────────────────────────────────────╮
+│  #230 Pending  Durable task 230                                    │
+│  #231 Pending  Durable task 231                                    │
+│  #232 Pending  Durable task 232                                    │
+│  #233 Pending  Durable task 233                                    │
+│  #234 Pending  Durable task 234                                    │
+│  #235 Pending  Durable task 235                                    │
+│  #236 Pending  Durable task 236                                    │
+│  #237 Pending  Durable task 237                                    │
+│  #238 Pending  Durable task 238                                    │
+│  #239 Pending  Durable task 239                                    │
+│› #240 Pending  Durable task 240                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #121 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -27,7 +27,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #121 · Pending   |   Queue 120 · History 120
  Queue · Next #122: Durable task 122
  History · 120 shown / 120 total · closed tasks
- Filter: All  |  Search: / to search
+[f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 120 · Finished Attempts Time Usage ──────────────────╮
 │› #120 Done     [Human] Durable task 120 <date> 0 <t> -             │
 │  #119 Done     [Human] Durable task 119 <date> 0 <t> -             │

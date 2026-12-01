@@ -5,7 +5,7 @@
  Session: Run one · supervisor absent · Workflow · Implement · repair round 0/10 · Supervisor absent; the nex…
  #1 Settle after guardian cleanup
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Step: Execution                             │╰──────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │Execution   … running                       ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Workflow · Implement · repair round 0/10  ││                                                              │
 │• Current task attempt recorded             ││                                                              │
 │• #1 created: Settle after guardian cleanup ││                                                              │
@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
  #1 Settle after guardian cleanup
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ! interrupted                   ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• The supervisor stopped unexpectedly;      ││                                                              │
 │  Resume continues this attempt             ││                                                              │
 │• The supervisor stopped unexpectedly;      ││                                                              │

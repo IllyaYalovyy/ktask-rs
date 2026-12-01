@@ -90,8 +90,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no queu│Outcome: Failed check with review finding                                   │
  History · 1 sho│Output page 1 / 1 · chunk 1 / 1 · 33 records · newest first · snapshot #81  │
- Filter: All  | │PARTIALLY PRUNED: 174 stored output bytes were removed by retention;        │
-╭ History · 1 / │remaining records are shown.                                                │full ──────────╮
+[f Filter: All] │PARTIALLY PRUNED: 174 stored output bytes were removed by retention;        │
+╭ History · 1 / │remaining records are shown.                                                │───────────────╮
 │› #1   Done    │                                                                            │               │
 │               │#81 [stdout] row                                                            │shed <date>    │
 │               │#80 [stdout] row                                                            │               │

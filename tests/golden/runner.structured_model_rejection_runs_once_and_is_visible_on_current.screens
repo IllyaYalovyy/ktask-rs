@@ -12,7 +12,7 @@
 ┃Not resolved automatically: The provider rejected a role's model or effort setting; automatic retry is stopped.       ┃
 ┃Next: c Models: correct the named role and setting, then r Retry                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
@@ -24,7 +24,7 @@
 │Execution   ✗ failed                        ││setting before retrying                                                 │
 │Remediation ✗ failed                        ││                                                                        │
 ╰────────────────────────────────────────────╯│Execution · failed · codex/execution verdict: execution model rejected  │
-╭ Activity · #1 · l: all ────────────────────╮│by Codex for codex/execution (exit 1):                                  │
+╭ Activity · #1 ───────────────────[l Events]╮│by Codex for codex/execution (exit 1):                                  │
 │• execution model rejected by Codex for     ││{"error":{"code":"model_not_found","message":"The model `execution`     │
 │  codex/execution (exit 1):…                ││does not exist or you do not have access to                             │
 │• Workflow · Implement · repair round 0/10  ││it","param":"model","status":404},"type":"turn.failed"}. Fix the model  │

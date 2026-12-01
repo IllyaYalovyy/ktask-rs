@@ -5,7 +5,7 @@
  Queue · Next #112: Projects fixture 112
  #111 Projects fixture 111
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Show this project among the others                      │
 │No attempts yet                             ││Proof: Listed on Projects                                     │
 │Run blocked (9) · u Readiness               │╰──────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #111 · l: all ──────────────────╮│                                                              │
+╭ Activity · #111 ─────────────────[l Events]╮│                                                              │
 │• #111 created: Projects fixture 111        ││                                                              │
 │                                            ││                                                              │
 │                                            ││                                                              │
@@ -35,8 +35,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
  Projects · 4 registered · 0 running · 2 need you
- Each project keeps its own queue and background runner
-╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
 │    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                           [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHANGE · 110x30 · keyboard+mouse
@@ -66,8 +66,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
  Projects · 4 registered · 0 running · 3 need you
- Each project keeps its own queue and background runner
-╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
 │    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                           [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE RUNNER · 110x30 · keyboard+mouse
@@ -97,8 +97,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
  Projects · 4 registered · 1 running · 2 need you
- Each project keeps its own queue and background runner
-╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project · click to open ─────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
 │    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                           [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPENED ANOTHER PROJECT · 110x30 · keyboard+mouse
@@ -129,7 +129,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #221 Approve the beta plan
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs approval · AI                         ││Goal: Show this project among the others                      │
 │No attempts yet                             ││Proof: Listed on Projects                                     │
 │Run blocked (11) · u Readiness              │╰──────────────────────────────────────────────────────────────╯
@@ -141,7 +141,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #221 · l: all ──────────────────╮│                                                              │
+╭ Activity · #221 ─────────────────[l Events]╮│                                                              │
 │• #221 created: Approve the beta plan       ││                                                              │
 │                                            ││                                                              │
 │                                            ││                                                              │
@@ -153,13 +153,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #221 [v Approve] [F8 More actions]
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ MISSING FOLDER · 110x30 · keyboard
+@@ MISSING FOLDER · 110x30 · keyboard+mouse
  beta-lib   Projects: 3 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #221 · Needs approval   |   Queue 1 · History 0
  Queue · last task
  Projects · 4 registered · 0 running · 3 need you
- Each project keeps its own queue and background runner
+ Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │    alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
 │  * beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
@@ -181,7 +181,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[m Move] [F8 More actions]
+[m Move] [F8 More actions]                                                               [↑ Select] [↓ Select]
 delta-gone: folder is missing · restore /tmp/ktask-screens-----------------------/ktask-test-scratch/run-0000…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETURNED TO THE FIRST PROJECT · 110x30 · keyboard+mouse
@@ -190,59 +190,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #111 · Pending   |   Queue 110 · History 110
  Queue · Next #112: Projects fixture 112
  Queue · 110 shown / 110 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 4 / 110 · Model ───────────────────────────────────────╮╭ Details · click for full ────────────────╮
-│  #111 Pending  Projects fixture 111                unconfigured││Projects fixture 114                      │
-│  #112 Pending  Projects fixture 112                unconfigured││#114 · Queued · AI                        │
-│  #113 Pending  Projects fixture 113                unconfigured││                                          │
-│› #114 Pending  Projects fixture 114                unconfigured││Goal: Show this project among the others  │
-│  #115 Pending  Projects fixture 115                unconfigured││                                          │
-│  #116 Pending  Projects fixture 116                unconfigured││Check: Listed on Projects                 │
-│  #117 Pending  Projects fixture 117                unconfigured││                                          │
-│  #118 Pending  Projects fixture 118                unconfigured││Attempts: 0 · none yet                    │
-│  #119 Pending  Projects fixture 119                unconfigured││                                          │
-│  #120 Pending  Projects fixture 120                unconfigured││Models:                                   │
-│  #121 Pending  Projects fixture 121                unconfigured││Execution: unconfigured / none            │
-│  #122 Pending  Projects fixture 122                unconfigured││Review: unconfigured / none               │
-│  #123 Pending  Projects fixture 123                unconfigured││Validation: unconfigured / none           │
-│  #124 Pending  Projects fixture 124                unconfigured││Remediation: unconfigured / none          │
-│  #125 Pending  Projects fixture 125                unconfigured││                                          │
-│  #126 Pending  Projects fixture 126                unconfigured││                                          │
-│  #127 Pending  Projects fixture 127                unconfigured││                                          │
-│  #128 Pending  Projects fixture 128                unconfigured││                                          │
-│  #129 Pending  Projects fixture 129                unconfigured││                                          │
-╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 4 / 110 · Model ──────────────────────────────────────────────────╮╭ Details ──────────────────────╮
+│  #111 Pending  Projects fixture 111                           unconfigured││Projects fixture 114           │
+│  #112 Pending  Projects fixture 112                           unconfigured││#114 · Queued · AI             │
+│  #113 Pending  Projects fixture 113                           unconfigured││                               │
+│› #114 Pending  Projects fixture 114                           unconfigured││Goal: Show this project among  │
+│  #115 Pending  Projects fixture 115                           unconfigured││the others                     │
+│  #116 Pending  Projects fixture 116                           unconfigured││                               │
+│  #117 Pending  Projects fixture 117                           unconfigured││Check: Listed on Projects      │
+│  #118 Pending  Projects fixture 118                           unconfigured││                               │
+│  #119 Pending  Projects fixture 119                           unconfigured││Attempts: 0 · none yet         │
+│  #120 Pending  Projects fixture 120                           unconfigured││                               │
+│  #121 Pending  Projects fixture 121                           unconfigured││Models:                        │
+│  #122 Pending  Projects fixture 122                           unconfigured││Execution: unconfigured / none │
+│  #123 Pending  Projects fixture 123                           unconfigured││Review: unconfigured / none    │
+│  #124 Pending  Projects fixture 124                           unconfigured││Validation: unconfigured / none│
+│  #125 Pending  Projects fixture 125                           unconfigured││Remediation: unconfigured /    │
+│  #126 Pending  Projects fixture 126                           unconfigured││none                           │
+│  #127 Pending  Projects fixture 127                           unconfigured││                               │
+│  #128 Pending  Projects fixture 128                           unconfigured││                               │
+│  #129 Pending  Projects fixture 129                           unconfigured││                               │
+╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #111 [u Readiness] [F8 More actions]
 Opened alpha-app · 0 Projects lists every project; runs continue in the background
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ MISSING FOLDER · 110x30 · mouse
- beta-lib   Projects: 3 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #221 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- Projects · 4 registered · 0 running · 3 need you
- Each project keeps its own queue and background runner
-╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
-│    alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
-│  * beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
-│›   delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/delta-gone  │
-│    gamma-docs Missing check and role models   1 queued · #222 …││                                          │
-│                                                                ││State: Missing folder                     │
-│                                                                ││Runner: not running                       │
-│                                                                ││Current: No unfinished task               │
-│                                                                ││Queue: 0 unfinished · History: 0 finished │
-│                                                                ││                                          │
-│                                                                ││Restore the folder to open this project;  │
-│                                                                ││its tasks and history are kept.           │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[m Move] [F8 More actions]
-Opened beta-lib · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

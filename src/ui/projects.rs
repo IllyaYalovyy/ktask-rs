@@ -118,7 +118,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
             " {} is not a project · n adds it",
             shortened(&folder.to_string_lossy(), 40)
         )),
-        (None, None) => Line::raw(" Each project keeps its own queue and background runner"),
+        (None, None) => Line::raw(" Click a project row to open it · ↑↓ select · Enter opens"),
     };
     frame.render_widget(
         Paragraph::new(vec![
@@ -212,7 +212,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         let y = list.y + 1 + line as u16;
         app.hits.push((
             Rect::new(list.x + 1, y, list.width - 2, 1),
-            Action::SelectProject(*id),
+            Action::OpenProjectRow(*id),
         ));
         app.selection
             .zone(Rect::new(list.x + 3, y, list.width.saturating_sub(4), 1));
@@ -221,20 +221,11 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         .hub
         .selected_row()
         .map_or("Nothing selected.".into(), |row| details(app, row));
-    let open = super::actions::offered(app, Action::OpenProject);
-    let title = if open {
-        " Project · click to open "
-    } else {
-        " Project "
-    };
     frame.render_widget(
         Paragraph::new(text)
             .wrap(Wrap { trim: false })
-            .block(panel(title)),
+            .block(panel(" Project ")),
         detail,
     );
-    if open {
-        app.hits.push((detail, Action::OpenProject));
-    }
     app.selection.zone(content(detail));
 }

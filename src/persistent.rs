@@ -842,10 +842,12 @@ impl StoredWorkspace {
                 self.save_task(screen, dialog, id, insert, target)?
             }
             DialogKind::Models(id) => self.save_models(dialog, id, target()?)?,
-            DialogKind::Move(_) => self
-                .service
-                .move_before(target()?, before_id(dialog.get(forms::BEFORE))?)
-                .map_err(|e| e.to_string())?,
+            DialogKind::Move(proposal) => {
+                let (after, before) = proposal.neighbors();
+                self.service
+                    .move_between(target()?, after.map(|id| id as i64), before.map(|id| id as i64))
+                    .map_err(|e| e.to_string())?;
+            }
             DialogKind::Reject(_) => self
                 .service
                 .decide(target()?, false, dialog.get(forms::REJECT_REASON))
@@ -1054,7 +1056,11 @@ impl Backend for StoredWorkspace {
                 "in this project",
             )),
             Action::Move => target.map(|task| {
-                project_view::with_version(forms::move_task(task.id), &self.stored, task.id)
+                project_view::with_version(
+                    forms::move_task(&screen.queue, task),
+                    &self.stored,
+                    task.id,
+                )
             }),
             Action::Reject => target.map(|task| {
                 project_view::with_version(forms::reject(task.id), &self.stored, task.id)
@@ -1094,6 +1100,10 @@ impl Backend for StoredWorkspace {
     }
 
     fn apply(&mut self, screen: &mut Screen, dialog: &mut Dialog) -> Result<bool, String> {
+        if matches!(&dialog.kind, DialogKind::Move(proposal) if proposal.position == proposal.original)
+        {
+            return Ok(true);
+        }
         if let DialogKind::BreakdownReview { proposal } = &dialog.kind {
             let proposal = proposal.clone();
             return self.apply_breakdown(screen, dialog, &proposal);

@@ -189,7 +189,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used  ╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮────────────────────╯
@@ -204,7 +204,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Instruction (when not a report)                                             │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│When verified                                                               │                    │
-╭ Activity · l: all ─│< Leave the runner paused >   click / Space to change                       │                    │
+╭ Activity ──────────│< Leave the runner paused >   click / Space to change                       │                    │
 │• Check failed · #1 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │• Execution stopped │                                                                            │                    │
 │• Stopped for a deci│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
@@ -226,7 +226,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used  ╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮────────────────────╯
@@ -241,7 +241,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Instruction (when not a report)                                             │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│When verified                                                               │                    │
-╭ Activity · l: all ─│< Leave the runner paused >   click / Space to change                       │                    │
+╭ Activity ──────────│< Leave the runner paused >   click / Space to change                       │                    │
 │• Check failed · #1 │Type an instruction, or choose a report                                     │                    │
 │• Execution stopped │                                                                            │                    │
 │• Stopped for a deci│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
@@ -263,7 +263,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
@@ -278,7 +278,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │privileges.                                                                 │                    │
 │                    │Never: delete or move projects, touch other projects, shut ktask down,      │                    │
 ╰────────────────────│approve drafts unless told, or write product code (it adds tasks).          │                    │
-╭ Activity · l: all ─│Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
+╭ Activity ──────────│Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
 │• Check failed · #1 │                                                                            │                    │
 │• Execution stopped │[Copy] [Start fix] [Cancel] [Up] [Down]                                     │                    │
 │• Stopped for a deci│                                                                            │                    │
@@ -300,7 +300,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: App╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮
  #1 Recover a failed │Agent fix #4 · Running                                                      │
  Failed · r Retry kee│                                                                            │
-╭ Status · Enter: det│From: Carry out report #1                                                   │────────────────────╮
+╭ Status ────────────│From: Carry out report #1                                                   │─────[Enter Details]╮
 │Failed · AI         │When verified: leave the runner paused                                      │                    │
 │Attempt 1 · step <n>/6│Requested by human: owner                                                   │                    │
 │Budget 1 of 3 used  │Model: codex/demo-operator                                                  │────────────────────╯
@@ -315,7 +315,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │No step yet.                                                                │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · l: all ─│Nothing recorded.                                                           │                    │
+╭ Activity ──────────│Nothing recorded.                                                           │                    │
 │• Check failed · #1 │                                                                            │                    │
 │• Execution stopped │WHAT REMAINS                                                                │                    │
 │• Stopped for a deci│Not known yet.                                                              │                    │
@@ -337,7 +337,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: App│                                                                            │
  #1 Recover a failed │From: Carry out report #1                                                   │
  Failed · r Retry kee│When verified: leave the runner paused                                      │
-╭ Status · Enter: det│Requested by human: owner                                                   │────────────────────╮
+╭ Status ────────────│Requested by human: owner                                                   │─────[Enter Details]╮
 │Failed · AI         │Model: codex/demo-operator                                                  │                    │
 │Attempt 1 · step <n>/6│Started <date> · running for <t>                                            │                    │
 │Budget 1 of 3 used  │Usage: tokens not reported                                                  │────────────────────╯
@@ -352,7 +352,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │CHANGED (files, settings, where work went)                                  │                    │
 ╰────────────────────│Nothing recorded.                                                           │                    │
-╭ Activity · l: all ─│                                                                            │                    │
+╭ Activity ──────────│                                                                            │                    │
 │• Check failed · #1 │WHAT REMAINS                                                                │                    │
 │• Execution stopped │Not known yet.                                                              │                    │
 │• Stopped for a deci│                                                                            │                    │
@@ -374,7 +374,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: App│The runner stays paused (ktask run continues).                              │
  #1 Recover a failed │                                                                            │
  Failed · r Retry kee│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│The simulated check command was corrected.                                  │────────────────────╮
+╭ Status ────────────│The simulated check command was corrected.                                  │─────[Enter Details]╮
 │Failed · AI         │                                                                            │                    │
 │Attempt 1 · step <n>/6│VERIFICATION                                                                │                    │
 │Budget 1 of 3 used  │Verified: check demo-check failed before and passes now                     │────────────────────╯
@@ -389,7 +389,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │- setting check demo-check: old -> demo                                     │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│WHAT REMAINS                                                                │                    │
-╭ Activity · l: all ─│Nothing.                                                                    │                    │
+╭ Activity ──────────│Nothing.                                                                    │                    │
 │• Check failed · #1 │                                                                            │                    │
 │• Execution stopped │From: Carry out report #1                                                   │                    │
 │• Stopped for a deci│When verified: leave the runner paused                                      │                    │
@@ -411,7 +411,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: App│The runner stays paused (ktask run continues).                              │
  #1 Recover a failed │                                                                            │
  Failed · r Retry kee│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│The simulated check command was corrected.                                  │────────────────────╮
+╭ Status ────────────│The simulated check command was corrected.                                  │─────[Enter Details]╮
 │Failed · AI         │                                                                            │                    │
 │Attempt 1 · step <n>/6│VERIFICATION                                                                │                    │
 │Budget 1 of 3 used  │Verified: check demo-check failed before and passes now                     │────────────────────╯
@@ -426,7 +426,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │- setting check demo-check: old -> demo                                     │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│WHAT REMAINS                                                                │                    │
-╭ Activity · l: all ─│Nothing.                                                                    │                    │
+╭ Activity ──────────│Nothing.                                                                    │                    │
 │• Check failed · #1 │                                                                            │                    │
 │• Execution stopped │From: Carry out report #1                                                   │                    │
 │• Stopped for a deci│When verified: leave the runner paused                                      │                    │
@@ -447,7 +447,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Projects · 0 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
+ Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │The simulator has one mock workspace.                                                                                 │
 │Start without --demo╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮                    │

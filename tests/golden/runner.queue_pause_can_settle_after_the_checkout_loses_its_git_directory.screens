@@ -5,7 +5,7 @@
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared capacity
  Queue paused before the next task
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
 │• Pause requested; no later task will start ││                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Que│                                                                            │
  #1 Wait for │OK · Execution state                                                        │
  Queue paused│OK · Project checks                                                         │
-╭ Status · En│OK · Approval                                                               │─────────────╮
+╭ Status ────│OK · Approval                                                               │nter Details]╮
 │Pending · AI│OK · Task                                                                   │             │
 │No attempts │OK · execution model                                                        │             │
 │Model codex/│OK · review model                                                           │─────────────╯
@@ -71,7 +71,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared capacity
  Queue paused before the next task
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Pause requested; no later task will start ││                                                                        │
 │• #1 created: Wait for shared capacity      ││                                                                        │
 │                                            ││                                                                        │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared c╭ Execution readiness ───────────────────────────────────────────────────────╮
  Queue paused before │Capacity limit                                                              │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │OK · Execution state                                                        │                    │
 │No attempts yet     │OK · Project checks                                                         │                    │
 │Model codex/executio│OK · Approval                                                               │────────────────────╯
@@ -129,7 +129,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │BLOCK · Git commit identity: Git user.name and user.email must be           │                    │
 │                    │configured for this project → git config user.name 'Your Name' && git       │                    │
 ╰────────────────────│config user.email 'you@example.com'                                         │                    │
-╭ Activity · #1 · l: │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │                    │
+╭ Activity · #1 ─────│BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │                    │
 │• Pause requested; n│inspect Git worktree                                                        │                    │
 │• #1 created: Wait f│BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │                    │
 │                    │Git worktree                                                                │                    │

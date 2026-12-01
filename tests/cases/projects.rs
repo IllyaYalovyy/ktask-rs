@@ -136,15 +136,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         if mouse {
             t.click("beta-lib")?;
         } else {
-            t.send("j")?;
-        }
-        t.screen("beta selected", |s| {
-            s.contains("Waiting for you · Enter opens it.")
-        })?;
-        if mouse {
-            t.click("Enter Open")?;
-        } else {
-            t.send("\r")?;
+            t.send("j\r")?;
         }
         let beta = t.screen("beta opened", |s| {
             s.starts_with(" beta-lib")
@@ -172,30 +164,63 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         assert!(!missing.contains("[Enter Open]"), "{missing}");
         if !mouse {
             t.send("\r")?;
-            missing = t.screen("the direct shortcut explains the missing folder", |s| {
-                s.contains("delta-gone: folder") && s.contains("is missing")
-            })?;
         }
+        missing = t.screen("opening explains the missing folder", |s| {
+            s.contains("delta-gone: folder") && s.contains("is missing")
+        })?;
         crate::support::record("MISSING FOLDER", mouse, &missing);
         assert!(missing.starts_with(" beta-lib"));
 
         if mouse {
-            t.click("alpha-app")?;
+            t.click_after("╭ Projects ·", "alpha-app")?;
         } else {
-            t.send("kk")?;
-        }
-        t.screen("alpha selected", |s| s.contains("Queue: 110 unfinished"))?;
-        if mouse {
-            // The details pane opens the selected project, as Queue's opens task details.
-            t.click("Queue: 110 unfinished")?;
-        } else {
-            t.send("\r")?;
+            t.send("kk\r")?;
         }
         let returned = t.screen("alpha reopens where it was left", |s| {
             s.starts_with(" alpha-app") && s.contains("Queue · 4 / 110")
         })?;
         crate::support::record("RETURNED TO THE FIRST PROJECT", mouse, &returned);
 
+        t.send("q")?;
+        t.finish()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn project_rows_open_but_preview_clicks_and_drags_stay_on_projects() -> Result {
+    for (cols, rows) in [(70, 22), (110, 30)] {
+        let sandbox = support::sandbox()?;
+        let root = sandbox.path();
+        project(root, "alpha-app")?;
+        project(root, "beta-lib")?;
+        let mut t = Terminal::open_project(DEV, root, &root.join("alpha-app"), cols, rows)?;
+        t.screen("alpha current", |s| {
+            s.starts_with(" alpha-app") && s.contains("╭ Ready")
+        })?;
+        t.send("0j")?;
+        let chosen = t.screen("keyboard selects beta on Projects", |s| {
+            s.contains("Projects · 2 / 2") && s.contains("State: Idle")
+        })?;
+        support::record("PROJECT PREVIEW", false, &chosen);
+        t.click("State: Idle")?;
+        t.click("╮")?;
+        let preview = support::location(&chosen, "State: Idle")?;
+        support::drag(&mut t, preview, (preview.0 + 10, preview.1))?;
+        let selected = t.still("project preview is selectable", |s| {
+            s.contains("Projects · 2 / 2") && t.selected_at(preview.0, preview.1)
+        })?;
+        support::record("PROJECT PREVIEW SELECTED", true, &selected);
+        assert_eq!(support::mouse_copy(&mut t)?, "State: Idle");
+        t.click_after("╭ Projects ·", "beta-lib  Idle")?;
+        let opened = t.screen("one click opens beta", |s| {
+            s.starts_with(" beta-lib") && s.contains("Opened beta-lib")
+        })?;
+        support::record("PROJECT ROW OPENED", true, &opened);
+        t.send("0k\r")?;
+        t.screen("keyboard opens alpha again", |s| {
+            s.starts_with(" alpha-app") && s.contains("╭ Ready")
+        })?;
         t.send("q")?;
         t.finish()?;
     }
@@ -569,7 +594,12 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
             s.contains("Projects · 4 registered") && s.contains("[F8 More actions]")
         })?;
 
-        t.send("jj")?;
+        if mouse {
+            t.click("↓ Select")?;
+            t.click("↓ Select")?;
+        } else {
+            t.send("jj")?;
+        }
         t.screen("the missing project is selected", |s| {
             s.contains("Projects · 3 / 4") && s.contains("Restore the folder")
         })?;

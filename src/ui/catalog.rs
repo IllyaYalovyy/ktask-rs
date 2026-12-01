@@ -1,6 +1,6 @@
 //! Queue and History: a filtered list of tasks beside the selected task's details.
 use super::{
-    ACCENT, content, panel, status_color,
+    ACCENT, buttons, content, panel, status_color,
     text::{shortened, width},
 };
 use crate::{
@@ -17,8 +17,10 @@ use ratatui::{
     widgets::{List, ListItem, Paragraph, Wrap},
 };
 
-/// Below this list width the Queue omits its Model column; details still list every role.
-const QUEUE_MODEL_MIN_WIDTH: u16 = 60;
+const QUEUE_SPLIT_MIN_WIDTH: u16 = 100;
+const QUEUE_TITLE_MIN_WIDTH: usize = 44;
+// Space for the toolbar's labels, brackets and gaps, including Details and Move.
+const TOOLBAR_CONTROL_WIDTH: usize = 56;
 
 const MODEL: &[Column] = &[Column {
     name: "Model",
@@ -113,6 +115,17 @@ fn tagged(task: &Task) -> String {
     }
 }
 
+fn queue_situation<'a>(app: &'a App, task: &Task) -> Option<&'a Situation> {
+    if app.view != View::Queue || app.supervisor_alive.is_none() {
+        return None;
+    }
+    if app.current().is_some_and(|current| current.id == task.id) {
+        app.current_situation.as_ref()
+    } else {
+        (task.status() == Status::Pending).then_some(&Situation::Queued)
+    }
+}
+
 fn details(app: &App, task: &Task) -> String {
     let links = format!(
         "{}{}",
@@ -130,27 +143,16 @@ fn details(app: &App, task: &Task) -> String {
         .last()
         .and_then(|attempt| attempt.truncated.as_ref())
         .map_or_else(String::new, |evidence| format!("\n{}", evidence.label()));
-    let status = if app.view == View::Queue && app.supervisor_alive.is_some() {
-        let situation = if app.current().is_some_and(|current| current.id == task.id) {
-            app.current_situation.as_ref()
-        } else if task.status() == Status::Pending {
-            Some(&Situation::Queued)
-        } else {
-            None
-        };
-        situation.map_or_else(
-            || task.status().label().into(),
-            |state| {
-                if let Some(detail) = state.detail() {
-                    format!("{} · {detail}", state.label())
-                } else {
-                    state.label().to_owned()
-                }
-            },
-        )
-    } else {
-        task.status().label().to_owned()
-    };
+    let status = queue_situation(app, task).map_or_else(
+        || task.status().label().to_owned(),
+        |state| {
+            if let Some(detail) = state.detail() {
+                format!("{} · {detail}", state.label())
+            } else {
+                state.label().to_owned()
+            }
+        },
+    );
     let marker = if task.stop_after_completion {
         "\nStop after completion"
     } else {
@@ -181,45 +183,63 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
     let visible = app.visible();
     let catalog = app.catalog();
     frame.render_widget(
-        Paragraph::new(vec![
-            Line::styled(
-                format!(
-                    " {} · {} shown / {} total · {}",
-                    app.view.label(),
-                    visible.len(),
-                    app.source().len(),
-                    if app.view == View::Queue {
-                        "execution order"
-                    } else {
-                        app.backend.history_scope()
-                    }
-                ),
-                Style::new().fg(ACCENT),
-            ),
-            Line::raw(format!(
-                " Filter: {}  |  Search: {}",
-                ["All", "AI", "Human", "Docs"][catalog.filter],
-                if catalog.query.is_empty() {
-                    "/ to search"
+        Paragraph::new(Line::styled(
+            format!(
+                " {} · {} shown / {} total · {}",
+                app.view.label(),
+                visible.len(),
+                app.source().len(),
+                if app.view == View::Queue {
+                    "execution order"
                 } else {
-                    &catalog.query
+                    app.backend.history_scope()
                 }
-            )),
-        ]),
+            ),
+            Style::new().fg(ACCENT),
+        )),
         toolbar,
     );
-    app.hits
-        .push((Rect::new(toolbar.x, toolbar.y + 1, 15, 1), Action::Filter));
-    app.hits.push((
-        Rect::new(toolbar.x + 15, toolbar.y + 1, toolbar.width - 15, 1),
-        Action::Search,
-    ));
-    // Narrow History gives every column (finish time included) the full width; Enter opens details.
-    let compact_history = app.view == View::History && area.width < 90;
-    let [list, detail] = if compact_history {
+    let filter = format!(
+        "f Filter: {}",
+        ["All", "AI", "Human", "Docs"][catalog.filter]
+    );
+    let query = if catalog.query.is_empty() {
+        "type to find"
+    } else {
+        &catalog.query
+    };
+    let search = format!(
+        "/ Search: {}",
+        shortened(
+            query,
+            usize::from(toolbar.width).saturating_sub(TOOLBAR_CONTROL_WIDTH)
+        )
+    );
+    let mut controls = vec![
+        (filter.as_str(), Action::Filter),
+        (search.as_str(), Action::Search),
+    ];
+    if app.enabled(Action::Inspect) {
+        controls.push(("Enter Details", Action::Inspect));
+    }
+    if app.enabled(Action::Move) {
+        controls.push(("m Move", Action::Move));
+    }
+    buttons(
+        frame,
+        app,
+        Rect::new(toolbar.x, toolbar.y + 1, toolbar.width, 1),
+        &controls,
+        false,
+    );
+    let compact = match app.view {
+        View::Queue => area.width < QUEUE_SPLIT_MIN_WIDTH,
+        _ => area.width < 90,
+    };
+    let [list, detail] = if compact {
         [area, Rect::default()]
     } else {
-        let list_share = if app.view == View::History { 65 } else { 60 };
+        let list_share = if app.view == View::History { 65 } else { 70 };
         Layout::horizontal([
             Constraint::Percentage(list_share),
             Constraint::Percentage(100 - list_share),
@@ -231,12 +251,35 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         .position(|id| Some(*id) == app.catalog().selected);
     app.page_size = list.height.saturating_sub(2) as usize;
     app.list_rect = list;
+    // Reserve title space before giving any cells to the model.
+    let row_width = usize::from(list.width.saturating_sub(4));
+    let id_width = visible
+        .iter()
+        .copied()
+        .max()
+        .map_or(3, |id| id.to_string().len().max(3));
+    let status_width = app
+        .source()
+        .iter()
+        .map(|task| task.status().label().len())
+        .max()
+        .unwrap_or(0)
+        .max(8);
+    let model_width = row_width
+        .saturating_sub(id_width + status_width + 3 + QUEUE_TITLE_MIN_WIDTH + 1)
+        .min(row_width / 4);
     let columns = match app.view {
         View::History => app.backend.history_columns(),
-        View::Queue if list.width >= QUEUE_MODEL_MIN_WIDTH => MODEL,
+        View::Queue if !compact && model_width >= 12 => MODEL,
         _ => &[],
     };
-    let headings = if columns.is_empty() {
+    let headings = if compact && app.view == View::Queue {
+        app.selected_task()
+            .and_then(|task| {
+                queue_situation(app, task).filter(|state| state.label() != task.status().label())
+            })
+            .map_or_else(String::new, |state| format!(" · {}", state.label()))
+    } else if columns.is_empty() {
         String::new()
     } else {
         let names: Vec<_> = columns.iter().map(|column| column.name).collect();
@@ -269,11 +312,14 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
                 cells: match app.view {
                     View::History => app.backend.history_cells(task),
                     _ if columns.is_empty() => Vec::new(),
-                    _ => vec![model_summary(&task.definition().settings)],
+                    _ => vec![shortened(
+                        &model_summary(&task.definition().settings),
+                        model_width,
+                    )],
                 },
             })
             .collect();
-        let items: Vec<_> = rows(&entries, columns, list.width.saturating_sub(4) as usize)
+        let items: Vec<_> = rows(&entries, columns, row_width)
             .into_iter()
             .zip(&entries)
             .map(|(row, entry)| {
@@ -307,7 +353,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
             ));
         }
     }
-    if compact_history {
+    if compact {
         return;
     }
     let text = app
@@ -316,10 +362,9 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
     frame.render_widget(
         Paragraph::new(text)
             .wrap(Wrap { trim: false })
-            .block(panel(" Details · click for full ")),
+            .block(panel(" Details ")),
         detail,
     );
-    app.hits.push((detail, Action::Inspect));
     app.selection.zone(content(detail));
 }
 

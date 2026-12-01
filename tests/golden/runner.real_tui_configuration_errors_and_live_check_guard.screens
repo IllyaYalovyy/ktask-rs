@@ -5,14 +5,14 @@
  Queue · last task
  #1 Configuration preflight
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
 │Run blocked (2) · u Readines│╰──────────────────────────────────────╯
 │Model unconfigured / none   │╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
 ╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 · l: all ────╮│Refresh after setup; Run retries from │
+╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
 │• command conflict:         ││Current.                              │
 │  Configure an enabled…     ││                                      │
 │• #1 revision 2 saved       ││                                      │
@@ -28,14 +28,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Configuration preflight
  Run blocked · Missing execution model · u Readiness
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
 │Run blocked (1) · u Readines│╰──────────────────────────────────────╯
 │Model unconfigured / none   │╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
 ╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 · l: all ────╮│Refresh after setup; Run retries from │
+╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
 │• command conflict:         ││Current.                              │
 │  Configure all four task…  ││                                      │
 │• command conflict:         ││                                      │

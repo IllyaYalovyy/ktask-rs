@@ -55,7 +55,7 @@ fn click(t: &mut Terminal, label: &str, text: &str) -> Result<String> {
 fn current(t: &mut Terminal, keys: &str, header: &str) -> Result<String> {
     t.send(keys)?;
     t.screen(header, |s| {
-        s.contains(header) && s.contains("Task brief · Enter: full details")
+        s.contains(header) && s.contains("╭ Task brief ")
     })
 }
 /// Applies demo configuration fields, checks Config shows `applied`, and returns to Current.

@@ -5,14 +5,14 @@
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Tokens · Enter: details     │╰──────────────────────────────────────╯
 │Model codex/fixture-judge-2…│╭ Report · attempt 1 · o: raw log ─────╮
 │Active <t>                  ││Outcome: Failed check with review     │
 ╰────────────────────────────╯│finding                               │
-╭ Activity · #1 · l: all ────╮│                                      │
+╭ Activity · #1 ───[l Events]╮│                                      │
 │• Failed check with review  ││Review · failed · codex/fixture-model │
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
@@ -327,7 +327,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Persist a real task                           │
 │Attempt 1                                   ││Proof: Survives restart                             │
 │Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
@@ -342,7 +342,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                    │
 │                                            ││Supervisor outcome: Failed check with review finding│
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• Failed check with review finding          ││                                                    │
 │• Current task attempt recorded             ││                                                    │
 │• #1 created: Failed current                ││                                                    │
@@ -373,7 +373,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
+╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
 │Failed · A│                                                                            │          │
 │Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
 │Model code│Revision 1 · Failed current                                                 │──────────╯
@@ -419,7 +419,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
+╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
 │Failed · A│                                                                            │          │
 │Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
 │Model code│Revision 1 · Failed current                                                 │──────────╯
@@ -465,7 +465,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
+╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
 │Failed · A│                                                                            │          │
 │Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
 │Model code│Revision 1 · Failed current                                                 │──────────╯
@@ -511,7 +511,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
+╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
 │Failed · A│                                                                            │          │
 │Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
 │Model code│Revision 1 · Failed current                                                 │──────────╯
@@ -557,7 +557,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · la│Outcome: Failed check with review finding                                   │
  #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
  Failed · r│                                                                            │
-╭ Status · │#1 [stderr] Check failed: transcript evidence                               │──────────╮
+╭ Status ──│#1 [stderr] Check failed: transcript evidence                               │r Details]╮
 │Failed · A│                                                                            │          │
 │Attempt 1 │Attempt inputs: revision 1 · session not recorded                           │          │
 │Model code│Revision 1 · Failed current                                                 │──────────╯
@@ -603,7 +603,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Persist a real task                           │
 │Attempt 1                                   ││Proof: Survives restart                             │
 │Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
@@ -649,7 +649,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Persist a real task                           │
 │Attempt 1                                   ││Proof: Survives restart                             │
 │Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
@@ -695,7 +695,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Persist a real task                           │
 │Attempt 1                                   ││Proof: Survives restart                             │
 │Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
@@ -741,7 +741,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Persist a real task                           │
 │Attempt 1                                   ││Proof: Survives restart                             │
 │Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────╯
@@ -786,7 +786,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Queue · no queued work
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
+[f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
 │› #1   Done     Failed current <date> 1 <t> $0.00                   │
 │                                                                    │
@@ -1016,8 +1016,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Queue · no queued work
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details · click for full ───────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
 │› #1   Done     Failed current <date> 1 <t> $0.00              ││Failed current                   │
 │                                                               ││#1 · Done · AI · finished <date> │
 │                                                               ││<date>                           │
@@ -1062,8 +1062,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
- Filter: Al│                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
+[f Filter: │                                                                            │
+╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
 │› #1   Don│                                                                            │          │
 │          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
 │          │Revision 1 · Failed current                                                 │          │
@@ -1108,8 +1108,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
- Filter: Al│                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
+[f Filter: │                                                                            │
+╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
 │› #1   Don│                                                                            │          │
 │          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
 │          │Revision 1 · Failed current                                                 │          │
@@ -1154,8 +1154,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
- Filter: Al│                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
+[f Filter: │                                                                            │
+╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
 │› #1   Don│                                                                            │          │
 │          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
 │          │Revision 1 · Failed current                                                 │          │
@@ -1200,8 +1200,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
- Filter: Al│                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
+[f Filter: │                                                                            │
+╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
 │› #1   Don│                                                                            │          │
 │          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
 │          │Revision 1 · Failed current                                                 │          │
@@ -1246,8 +1246,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
  Queue · no│Outcome: Failed check with review finding                                   │
  History · │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
- Filter: Al│                                                                            │
-╭ History ·│#1 [stderr] Check failed: transcript evidence                               │ll ───────╮
+[f Filter: │                                                                            │
+╭ History ·│#1 [stderr] Check failed: transcript evidence                               │──────────╮
 │› #1   Don│                                                                            │          │
 │          │Attempt inputs: revision 1 · session not recorded                           │ed <date> │
 │          │Revision 1 · Failed current                                                 │          │

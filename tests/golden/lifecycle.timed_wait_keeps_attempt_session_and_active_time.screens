@@ -5,14 +5,14 @@
  Queue · Next #2: Approve the queue interaction
  #1 Resume after provider rate limit
  Provider limit until <date> · resumes by itself · p Pause · s S
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Include every task on the final…│
 │Attempt 1 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 0 of 3 used          │╰──────────────────────────────────────╯
 │Resumes in <t>              │╭ Log · following · attempt 1 ─────────╮
 │Model economy / medium      ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Executor: inspected the task          │
+╭ Activity ────────[l Events]╮│Executor: inspected the task          │
 │• Provider rate limit ·     ││RATE LIMIT: wait 3 seconds; retain    │
 │  scheduled resume in 3…    ││attempt/session and active-time budget│
 │• Current running ·         ││                                      │

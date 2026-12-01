@@ -4,26 +4,26 @@
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Ne╭ Add task ──────────────────────────────────────────────────────────────────╮
  Queue · 12│Title, goal, and acceptance check are required.                             │
- Filter: Al│Blank execution fields use defaults; with a new model, blank effort means   │
+[f Filter: │Blank execution fields use defaults; with a new model, blank effort means   │
 ╭ Queue · 1│none.                                                                       │──────────╮
-│› #1   Fai│Title                                                                       │          │
+│› #1   Fai│Title                                                                       │heck      │
 │  #2   Pen│Copy this title▏                                                            │          │
 │  #3   Pen│Goal                                                                        │          │
-│  #4   Pen│                                                                            │the final │
-│  #5   Pen│Acceptance check                                                            │          │
+│  #4   Pen│                                                                            │y task on │
+│  #5   Pen│Acceptance check                                                            │ge.       │
 │  #6   Pen│                                                                            │          │
-│  #7   Pen│Kind                                                                        │chable.   │
+│  #7   Pen│Kind                                                                        │ks are    │
 │  #8   Pen│< AI >   click / Space to change                                            │          │
 │  #9   Pen│Execution provider/model (blank = default)                                  │          │
-│  #10  Pen│                                                                            │          │
+│  #10  Pen│                                                                            │8         │
 │  #11  Pen│Execution effort (optional)                                                 │          │
 │  #12  Pen│                                                                            │          │
-│  #13  Pen│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  #14  Pen│                                                                            │          │
-│  #15  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│  #16  Pen│                                                                            │          │
+│  #13  Pen│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ / medium │
+│  #14  Pen│                                                                            │high      │
+│  #15  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e / high  │
+│  #16  Pen│                                                                            │le / high │
 │  #17  Pen╰────────────────────────────────────────────────────────────────────────────╯          │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [r Retry] [F8 More actions] [Copy]
 Sent 9 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

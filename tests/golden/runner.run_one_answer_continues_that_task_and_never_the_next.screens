@@ -5,7 +5,7 @@
  Session: Run one · stopped · Run one completed the current task
  #2 Must wait for another Run
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
 │• #2 created: Must wait for another Run     ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │

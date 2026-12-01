@@ -5,7 +5,7 @@
  Queue · last task   │means unconfigured.                                                         │
  #1 Limit me         │Apply current project defaults replaces all four role settings on Save.     │
  Ready · r Run; check│Effective defaults preview:                                                 │
-╭ Status · Enter: det│Execution: codex/execution / none                                           │────────────────────╮
+╭ Status ────────────│Execution: codex/execution / none                                           │─────[Enter Details]╮
 │Pending · AI        │Review: codex/review / none                                                 │                    │
 │No attempts yet     │Validation: codex/validation / none                                         │                    │
 │Can run · u Readines│Remediation: codex/remediation / none                                       │────────────────────╯
@@ -20,7 +20,7 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│Validation provider/model                                                   │                    │
-╭ Activity · #1 · l: │codex/validation                                                            │                    │
+╭ Activity · #1 ─────│codex/validation                                                            │                    │
 │• #1 created: Limit │Validation effort (blank = none)                                            │                    │
 │                    │                                                                            │                    │
 │                    │Remediation provider/model                                                  │                    │

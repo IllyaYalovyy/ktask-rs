@@ -5,11 +5,11 @@
  Session: Run one · w╭ Execution readiness ───────────────────────────────────────────────────────╮
  #1 Answer then resum│Needs input · answer to continue                                            │
  The worker needs you│                                                                            │
-╭ Status · Enter: det│OK · Execution state                                                        │────────────────────╮
+╭ Status ────────────│OK · Execution state                                                        │─────[Enter Details]╮
 │Needs input · AI    │OK · Project checks                                                         │                    │
 │Attempt 1           │OK · Approval                                                               │                    │
 │Waiting for your ans│OK · Task                                                                   │────────────────────╯
-│Model codex/remediat│OK · execution model                                                        │────────────────────╮
+│Model codex/remediat│OK · execution model                                                        │──────────[w Answer]╮
 │Active <t> · waited 0│OK · review model                                                           │                    │
 │Tokens 60 new · 40 c│OK · validation model                                                       │────────────────────╯
 │70 new tokens + 1 ca│OK · remediation model                                                      │────────────────────╮
@@ -20,7 +20,7 @@
 │                    │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │wner action is      │
 ╰────────────────────│OK · Workspace baseline                                                     │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• Supervisor yielded│Queue: waiting · Waiting for answer: Which content?                         │                    │
 │• Which content?    │                                                                            │                    │
 │• Workflow · Impleme│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │

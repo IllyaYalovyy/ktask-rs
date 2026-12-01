@@ -5,7 +5,7 @@
  Queue · last task
  #1 Offline Claude             ╭ Execution readiness ───────────────────────────────────────────────────────╮
  Run blocked · Writable workers│Run blocked · 1 blocker(s)                                                  │laude Code cannot enforce Agent
-╭ Status · Enter: details ─────│                                                                            │──────────────────────────────╮
+╭ Status ──────────────────────│                                                                            │───────────────[Enter Details]╮
 │Pending · AI                  │OK · Execution state                                                        │                              │
 │No attempts yet               │OK · Project checks                                                         │                              │
 │Run blocked (1) · u Readiness │OK · Approval                                                               │──────────────────────────────╯
@@ -20,7 +20,7 @@
 │                              │and repair → Esc, 4 Config, e Preferences: Agent network On; or m Models:   │                              │
 │                              │Codex execution                                                             │                              │
 ╰──────────────────────────────│OK · Claude Code CLI                                                        │                              │
-╭ Activity · #1 · l: all ──────│OK · Read-only sandbox                                                      │                              │
+╭ Activity · #1 ───────────────│OK · Read-only sandbox                                                      │                              │
 │• #1 created: Offline Claude  │OK · Commit identity: Project Author <project@example.com>                  │                              │
 │                              │OK · Supervisor ownership                                                   │                              │
 │                              │OK · Worker ownership                                                       │                              │

@@ -11,7 +11,7 @@
 ┃the named check before retrying.                                                                                      ┃
 ┃Next: Configuration > Checks or check-set: adjust the named check, then r Retry                                       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
@@ -23,7 +23,7 @@
 │Execution   ✓ succeeded                     ││Verified result                                                         │
 │Checks      ✗ failed                        ││                                                                        │
 ╰────────────────────────────────────────────╯│Supervisor check build · failed                                         │
-╭ Activity · #1 · l: all ────────────────────╮│Check build: test counts unavailable                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│Check build: test counts unavailable                                    │
 │• Supervisor check timeout needs attention: ││Check build timed out after 400 ms.                                     │
 │  build (400 ms). The integration fixture…  ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││Remediation · succeeded · codex/remediation verdict: The integration    │

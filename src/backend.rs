@@ -160,7 +160,7 @@ pub(crate) trait Backend {
         "Ready. r starts an attempt in the background supervisor; this pane follows its log.\nDefaults and checks live in Config; c pins models for this task."
     }
     fn activity_title(&self, task: usize) -> String {
-        format!(" Activity · #{task} · l: all ")
+        format!(" Activity · #{task} ")
     }
     /// History's toolbar description.
     fn history_scope(&self) -> &'static str {

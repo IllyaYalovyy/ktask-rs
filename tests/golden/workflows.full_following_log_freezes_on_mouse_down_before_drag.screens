@@ -5,14 +5,14 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 1 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Executor: inspected the task          │
+╭ Activity ────────[l Events]╮│Executor: inspected the task          │
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││Review: checking the result           │
@@ -28,14 +28,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 1 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · scrolled · attempt 2 ──────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Executor: inspected the task          │
+╭ Activity ────────[l Events]╮│Executor: inspected the task          │
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││Review: checking the result           │
@@ -51,14 +51,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 2 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · scrolled · attempt 2 ──────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Executor: inspected the task          │
+╭ Activity ────────[l Events]╮│Executor: inspected the task          │
 │• Check failed · later      ││Executor: implementing                │
 │  tasks remain pending      ││Checks: running                       │
 │• Current running ·         ││Review: checking the result           │
@@ -74,14 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 2 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · scrolled · attempt 2 ──────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Executor: inspected the task          │
+╭ Activity ────────[l Events]╮│Executor: inspected the task          │
 │• Check failed · later      ││Executor: implementing                │
 │  tasks remain pending      ││Checks: running                       │
 │• Current running ·         ││Review: checking the result           │

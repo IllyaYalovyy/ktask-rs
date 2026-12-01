@@ -5,7 +5,7 @@
  Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
  #1 Inspect startup output pressure
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit output_bytes                          ││Proof: result.txt contains verified                                     │
 │Now 1 · needed 64                           │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Resource limit: attempt output exceeds 1  ││                                                                        │
 │  bytes or 100000 rows; captured output…    ││                                                                        │
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
  #1 Inspect startup output pressure
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit output_bytes                          ││Proof: result.txt contains verified                                     │
 │Now 1 · needed 64                           │╰────────────────────────────────────────────────────────────────────────╯
@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │▏                                                                           │                    │
 │                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · #1 · l: │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
+╭ Activity · #1 ─────│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
 │• command conflict: │                                                                            │                    │
 │  output_bytes is 1 ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Supervisor yielded this attempt for resume││                                                                        │
@@ -74,8 +74,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     Inspect startup output pressure <date> 1 <t> 210 tkn        ││Inspect startup output pressure         │
 │                                                                            ││#1 · Done · AI · finished <date>        │
 │                                                                            ││                                        │

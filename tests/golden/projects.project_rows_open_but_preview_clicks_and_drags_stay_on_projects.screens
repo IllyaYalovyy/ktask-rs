@@ -1,0 +1,162 @@
+@@ PROJECT PREVIEW · 70x22 · keyboard
+ alpha-app   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Projects · 2 registered · 0 running · 0 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 2 · * open ─────────────╮╭ Project ─────────────────╮
+│  * alpha-app Idle   0 queued · No unfi…││beta-lib                  │
+│›   beta-lib  Idle   0 queued · No unfi…││/tmp/ktask-screens--------│
+│                                        ││---------------/ktask-test│
+│                                        ││-scratch/run-000000/beta-l│
+│                                        ││ib                        │
+│                                        ││                          │
+│                                        ││State: Idle               │
+│                                        ││Runner: not running       │
+│                                        ││Current: No unfinished    │
+│                                        ││task                      │
+│                                        ││Queue: 0 unfinished ·     │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECT PREVIEW SELECTED · 70x22 · mouse
+ alpha-app   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Projects · 2 registered · 0 running · 0 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 2 · * open ─────────────╮╭ Project ─────────────────╮
+│  * alpha-app Idle   0 queued · No unfi…││beta-lib                  │
+│›   beta-lib  Idle   0 queued · No unfi…││/tmp/ktask-screens--------│
+│                                        ││---------------/ktask-test│
+│                                        ││-scratch/run-000000/beta-l│
+│                                        ││ib                        │
+│                                        ││                          │
+│                                        ││State: Idle               │
+│                                        ││Runner: not running       │
+│                                        ││Current: No unfinished    │
+│                                        ││task                      │
+│                                        ││Queue: 0 unfinished ·     │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Enter Open] [F8 More actions] [Copy]            [↑ Select] [↓ Select]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECT ROW OPENED · 70x22 · mouse
+ beta-lib   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Current Task
+
+╭ Ready ─────────────────────────────────────────────────────────────╮
+│No current task.                                                    │
+│Set up this project first: u Readiness lists what is missing.       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[u Readiness] [F8 More actions]
+Opened beta-lib · 0 Projects lists every project; runs continue in th…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECT PREVIEW · 110x30 · keyboard
+ alpha-app   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Projects · 2 registered · 0 running · 0 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 2 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
+│  * alpha-app Idle   0 queued · No unfinished task              ││beta-lib                                  │
+│›   beta-lib  Idle   0 queued · No unfinished task              ││/tmp/ktask-screens-----------------------/│
+│                                                                ││ktask-test-scratch/run-000000/beta-lib    │
+│                                                                ││                                          │
+│                                                                ││State: Idle                               │
+│                                                                ││Runner: not running                       │
+│                                                                ││Current: No unfinished task               │
+│                                                                ││Queue: 0 unfinished · History: 0 finished │
+│                                                                ││                                          │
+│                                                                ││Enter opens it.                           │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[Enter Open] [F8 More actions]                                                           [↑ Select] [↓ Select]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECT PREVIEW SELECTED · 110x30 · mouse
+ alpha-app   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Projects · 2 registered · 0 running · 0 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 2 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
+│  * alpha-app Idle   0 queued · No unfinished task              ││beta-lib                                  │
+│›   beta-lib  Idle   0 queued · No unfinished task              ││/tmp/ktask-screens-----------------------/│
+│                                                                ││ktask-test-scratch/run-000000/beta-lib    │
+│                                                                ││                                          │
+│                                                                ││State: Idle                               │
+│                                                                ││Runner: not running                       │
+│                                                                ││Current: No unfinished task               │
+│                                                                ││Queue: 0 unfinished · History: 0 finished │
+│                                                                ││                                          │
+│                                                                ││Enter opens it.                           │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[Enter Open] [F8 More actions] [Copy]                                                    [↑ Select] [↓ Select]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECT ROW OPENED · 110x30 · mouse
+ beta-lib   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ Current Task
+
+╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│No current task.                                                                                            │
+│Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[u Readiness] [F8 More actions]
+Opened beta-lib · 0 Projects lists every project; runs continue in the background
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

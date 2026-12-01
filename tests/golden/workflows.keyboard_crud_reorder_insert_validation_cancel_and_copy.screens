@@ -4,26 +4,26 @@
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Ne╭ Add task ──────────────────────────────────────────────────────────────────╮
  Queue · 12│Title, goal, and acceptance check are required.                             │
- Filter: Al│Blank execution fields use defaults; with a new model, blank effort means   │
+[f Filter: │Blank execution fields use defaults; with a new model, blank effort means   │
 ╭ Queue · 1│none.                                                                       │──────────╮
-│› #1   Fai│Title                                                                       │          │
+│› #1   Fai│Title                                                                       │heck      │
 │  #2   Pen│▏                                                                           │          │
 │  #3   Pen│Goal                                                                        │          │
-│  #4   Pen│                                                                            │the final │
-│  #5   Pen│Acceptance check                                                            │          │
+│  #4   Pen│                                                                            │y task on │
+│  #5   Pen│Acceptance check                                                            │ge.       │
 │  #6   Pen│                                                                            │          │
-│  #7   Pen│Kind                                                                        │chable.   │
+│  #7   Pen│Kind                                                                        │ks are    │
 │  #8   Pen│< AI >   click / Space to change                                            │          │
 │  #9   Pen│Execution provider/model (blank = default)                                  │          │
-│  #10  Pen│                                                                            │          │
+│  #10  Pen│                                                                            │8         │
 │  #11  Pen│Execution effort (optional)                                                 │          │
 │  #12  Pen│                                                                            │          │
-│  #13  Pen│Title, goal, and acceptance check are required                              │          │
-│  #14  Pen│                                                                            │          │
-│  #15  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│  #16  Pen│                                                                            │          │
+│  #13  Pen│Title, goal, and acceptance check are required                              │ / medium │
+│  #14  Pen│                                                                            │high      │
+│  #15  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e / high  │
+│  #16  Pen│                                                                            │le / high │
 │  #17  Pen╰────────────────────────────────────────────────────────────────────────────╯          │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -32,27 +32,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 121 · History 121
  Queue · Next #2: Approve the queue interaction
- Queue · 121 shown / 121 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 121 / 121 · Model ───────────────────────────────╮╭ Details · click for full ────────────╮
-│  #105 Pending  Search matching · case 105  economy medium││Renamed task                          │
-│  #106 Pen╭ Move pending task ─────────────────────────────────────────────────────────╮          │
-│  #107 Pen│Position: after #1 / before #2                                              │          │
-│  #108 Pen│Choose a position in the full execution order.                              │          │
-│  #109 Pen│Blank means end of Queue.                                                   │          │
-│  #110 Pen│                                                                            │          │
-│  #111 Pen│Before task ID                                                              │          │
-│  #112 Pen│2▏                                                                          │          │
-│  #113 Pen│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │          │
-│  #114 Pen│                                                                            │          │
-│  #115 Pen│[Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]                       │          │
-│  #116 Pen│                                                                            │          │
-│  #117 Pen╰────────────────────────────────────────────────────────────────────────────╯          │
-│  #118 Pending  Failure recovery · case 118 economy medium││Remediation: capable / high           │
-│  #119 Pending  Workspace cleanup · case 1… economy medium││                                      │
-│  #120 Pending  Instance isolation · case … economy medium││                                      │
-│› #242 Pending  Renamed task                economy medium││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+╭ Move pending task · execution order ─────────────────────────────────────────────────────────────╮
+│Moving #242 Renamed task · position 2 / 121                                                       │
+│After:  #1 Recover a failed check                                                                 │
+│Before: #2 Approve the queue interaction                                                          │
+│  #1 Recover a failed check                                                                       │
+│› #2 Approve the queue interaction                                                                │
+│  #3 Choose the export format                                                                     │
+│  #4 Failure recovery · case 4                                                                    │
+│  #5 Workspace cleanup · case 5                                                                   │
+│  #6 Instance isolation · case 6                                                                  │
+│  #7 Queue pagination · case 7                                                                    │
+│  #8 Keyboard navigation · case 8                                                                 │
+│  #9 Search matching · case 9                                                                     │
+│  #10 Failure recovery · case 10                                                                  │
+│  #11 Workspace cleanup · case 11                                                                 │
+│  #12 Instance isolation · case 12                                                                │
+│  #13 Queue pagination · case 13                                                                  │
+│  #14 Keyboard navigation · case 14                                                               │
+│  #15 Search matching · case 15                                                                   │
+│↑↓ or wheel moves the proposal · click a row to place before it                                   │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 #241 copied to the queue as #242
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

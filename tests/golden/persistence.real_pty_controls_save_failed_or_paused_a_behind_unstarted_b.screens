@@ -4,32 +4,32 @@
  Current #2 · Pending   |   Queue 2 · History 0
  Queue · Next #1: Failed current
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│  #2   Pending  Unstarted prerequisite        codex/fixture-model     ││Failed current                                │
-│› #1   Pending  Failed current                codex/fixture-model high││#1 · Queued · AI                              │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Persist a real task                     │
-│                                                                      ││                                              │
-│                                                                      ││Check: Survives restart                       │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 1 · ? new tokens                    │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/fixture-model / high         │
-│                                                                      ││Review: codex/fixture-judge-1 / high          │
-│                                                                      ││Validation: codex/fixture-judge-2 / high      │
-│                                                                      ││Remediation: codex/fixture-judge-3 / high     │
-│                                                                      ││Attempt 1 · Failed · Active <t>               │
-│                                                                      ││2 calls · uncached unknown · cache read       │
-│                                                                      ││unknown · cache write unknown · output unknown│
-│                                                                      ││· ? new tokens                                │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #2   Pending  Unstarted prerequisite                        codex/fixture-model ││Failed current                    │
+│› #1   Pending  Failed current                                codex/fixture-model…││#1 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 1 · ? new tokens        │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/fixture-model /  │
+│                                                                                  ││high                              │
+│                                                                                  ││Review: codex/fixture-judge-1 /   │
+│                                                                                  ││high                              │
+│                                                                                  ││Validation: codex/fixture-judge-2 │
+│                                                                                  ││/ high                            │
+│                                                                                  ││Remediation: codex/fixture-judge-3│
+│                                                                                  ││/ high                            │
+│                                                                                  ││Attempt 1 · Failed · Active <t>   │
+│                                                                                  ││2 calls · uncached unknown · cache│
+│                                                                                  ││read unknown · cache write unknown│
+│                                                                                  ││· output unknown · ? new tokens   │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -39,32 +39,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #2   Pending  Unstarted prerequisite             codex/fixture-model││Unstarted prerequisite                        │
-│                                                                      ││#2 · Missing project check · AI               │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Persist a real task                     │
-│                                                                      ││                                              │
-│                                                                      ││Check: Survives restart                       │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/fixture-model / none         │
-│                                                                      ││Review: codex/fixture-judge-1 / none          │
-│                                                                      ││Validation: codex/fixture-judge-2 / none      │
-│                                                                      ││Remediation: codex/fixture-judge-3 / none     │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #2   Pending  Unstarted prerequisite                         codex/fixture-model││Unstarted prerequisite            │
+│                                                                                  ││#2 · Missing project check · AI   │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/fixture-model /  │
+│                                                                                  ││none                              │
+│                                                                                  ││Review: codex/fixture-judge-1 /   │
+│                                                                                  ││none                              │
+│                                                                                  ││Validation: codex/fixture-judge-2 │
+│                                                                                  ││/ none                            │
+│                                                                                  ││Remediation: codex/fixture-judge-3│
+│                                                                                  ││/ none                            │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 #1 marked done · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,32 +74,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pending   |   Queue 2 · History 0
  Queue · Next #1: Failed current
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│  #2   Pending  Unstarted prerequisite        codex/fixture-model     ││Failed current                                │
-│› #1   Pending  Failed current                codex/fixture-model high││#1 · Queued · AI                              │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Persist a real task                     │
-│                                                                      ││                                              │
-│                                                                      ││Check: Survives restart                       │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 1 · ? new tokens                    │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/fixture-model / high         │
-│                                                                      ││Review: codex/fixture-judge-1 / high          │
-│                                                                      ││Validation: codex/fixture-judge-2 / high      │
-│                                                                      ││Remediation: codex/fixture-judge-3 / high     │
-│                                                                      ││Attempt 1 · Cancelled · Active <t>            │
-│                                                                      ││2 calls · uncached unknown · cache read       │
-│                                                                      ││unknown · cache write unknown · output unknown│
-│                                                                      ││· ? new tokens                                │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #2   Pending  Unstarted prerequisite                        codex/fixture-model ││Failed current                    │
+│› #1   Pending  Failed current                                codex/fixture-model…││#1 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 1 · ? new tokens        │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/fixture-model /  │
+│                                                                                  ││high                              │
+│                                                                                  ││Review: codex/fixture-judge-1 /   │
+│                                                                                  ││high                              │
+│                                                                                  ││Validation: codex/fixture-judge-2 │
+│                                                                                  ││/ high                            │
+│                                                                                  ││Remediation: codex/fixture-judge-3│
+│                                                                                  ││/ high                            │
+│                                                                                  ││Attempt 1 · Cancelled · Active <t>│
+│                                                                                  ││2 calls · uncached unknown · cache│
+│                                                                                  ││read unknown · cache write unknown│
+│                                                                                  ││· output unknown · ? new tokens   │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -109,32 +109,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #2   Pending  Unstarted prerequisite             codex/fixture-model││Unstarted prerequisite                        │
-│                                                                      ││#2 · Missing project check · AI               │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Persist a real task                     │
-│                                                                      ││                                              │
-│                                                                      ││Check: Survives restart                       │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/fixture-model / none         │
-│                                                                      ││Review: codex/fixture-judge-1 / none          │
-│                                                                      ││Validation: codex/fixture-judge-2 / none      │
-│                                                                      ││Remediation: codex/fixture-judge-3 / none     │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #2   Pending  Unstarted prerequisite                         codex/fixture-model││Unstarted prerequisite            │
+│                                                                                  ││#2 · Missing project check · AI   │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/fixture-model /  │
+│                                                                                  ││none                              │
+│                                                                                  ││Review: codex/fixture-judge-1 /   │
+│                                                                                  ││none                              │
+│                                                                                  ││Validation: codex/fixture-judge-2 │
+│                                                                                  ││/ none                            │
+│                                                                                  ││Remediation: codex/fixture-judge-3│
+│                                                                                  ││/ none                            │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 #1 marked done · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

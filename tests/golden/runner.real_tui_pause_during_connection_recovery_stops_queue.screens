@@ -5,14 +5,14 @@
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
  #1 Pause connection recovery
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Create result.txt containing ve…│
 │Attempt 1                   ││Proof: result.txt contains verified   │
 │Step: Workflow · Implement …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 · o: repo╮
 │Model codex/execution / none││execution: codex/execution · new      │
 ╰────────────────────────────╯│session                               │
-╭ Activity · #1 · l: all ────╮│{"error":{"message":"transport        │
+╭ Activity · #1 ───[l Events]╮│{"error":{"message":"transport        │
 │• Workflow · Implement ·    ││lost"},"type":"turn.failed"}          │
 │  repair round 0/10         ││Provider turn failed · automatic      │
 │• Supervisor started        ││retry 1/2 after 1s · same attempt,    │
@@ -28,14 +28,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Next #2 · Paused; worker stopped, Resume c…
  #1 Pause connection recovery
  Paused · r Resume continues this attempt · s Stop returns it to Pendi
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Paused · AI                 ││Goal: Create result.txt containing ve…│
 │Attempt 1                   ││Proof: result.txt contains verified   │
 │Tokens none reported yet    │╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following · attempt 1 · o: repo╮
 │Active <t> · waited <t>     ││execution: codex/execution · new      │
 ╰────────────────────────────╯│session                               │
-╭ Activity · #1 · l: all ────╮│{"error":{"message":"transport        │
+╭ Activity · #1 ───[l Events]╮│{"error":{"message":"transport        │
 │• Supervisor yielded this   ││lost"},"type":"turn.failed"}          │
 │  attempt for resume        ││Provider turn failed · automatic      │
 │• Paused; useful work and   ││retry 1/2 after 1s · same attempt,    │

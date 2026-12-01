@@ -5,7 +5,7 @@
  Queue · last task
  #1 Approval readines╭ Execution readiness ───────────────────────────────────────────────────────╮
  Pending revision 1 ·│Run blocked · 2 blocker(s)                                                  │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Needs approval · AI │BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
 │No attempts yet     │Answer / r Run                                                              │                    │
 │Run blocked (2) · u │OK · Project checks                                                         │────────────────────╯
@@ -20,7 +20,7 @@
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 ╰────────────────────│OK · Supervisor ownership                                                   │                    │
-╭ Activity · #1 · l: │OK · Worker ownership                                                       │                    │
+╭ Activity · #1 ─────│OK · Worker ownership                                                       │                    │
 │• #1 created: Approv│OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Approval readiness
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt                                                 │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 revision 1 approved by human: owner    ││                                                                        │
 │• #1 created: Approval readiness            ││                                                                        │
 │                                            ││                                                                        │

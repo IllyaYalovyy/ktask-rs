@@ -5,7 +5,7 @@
  Session: Queue · waiting · Next #3 · Human task #2 needs Mark done
  #2 Owner gate
  Human task · D Mark done when it is done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · Human                             ││Goal: Confirm direction                             │
 │No attempts yet                             ││Proof: Direction confirmed                          │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 · l: all ────────────────────╮│                                                    │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
 │• #2 created: Owner gate                    ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
@@ -67,7 +67,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Next #3 · Stopped: task #2 needs approval
  #2 Owner gate
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Needs approval · AI                         ││Goal: Confirm direction                             │
 │No attempts yet                             ││Proof: Direction confirmed                          │
 │Run blocked (2) · u Readiness               │╰────────────────────────────────────────────────────╯
@@ -79,7 +79,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 · l: all ────────────────────╮│                                                    │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
 │• #2 created: Owner gate                    ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
@@ -129,7 +129,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Stopped after task #1 completed
  #2 Owner gate
  Human task · D Mark done when it is done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · Human                             ││Goal: Confirm direction                             │
 │No attempts yet                             ││Proof: Direction confirmed                          │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────╯
@@ -141,7 +141,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 · l: all ────────────────────╮│                                                    │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
 │• #2 created: Owner gate                    ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Stopped after task #1 completed
  #3 Work after gate
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified         │
 │No attempts yet                             ││Proof: result.txt contains verified                 │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────╯
@@ -172,7 +172,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #3 · l: all ────────────────────╮│                                                    │
+╭ Activity · #3 ───────────────────[l Events]╮│                                                    │
 │• #3 created: Work after gate               ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
@@ -191,7 +191,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Stopped after task #1 completed
  #2 Owner gate
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Needs approval · AI                         ││Goal: Confirm direction                             │
 │No attempts yet                             ││Proof: Direction confirmed                          │
 │Run blocked (2) · u Readiness               │╰────────────────────────────────────────────────────╯
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 · l: all ────────────────────╮│                                                    │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
 │• #2 created: Owner gate                    ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
@@ -222,7 +222,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Stopped after task #1 completed
  #2 Owner gate
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Confirm direction                             │
 │No attempts yet                             ││Proof: Direction confirmed                          │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────╯
@@ -234,7 +234,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #2 · l: all ────────────────────╮│                                                    │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                    │
 │• #2 revision 1 approved by human: owner    ││                                                    │
 │• #2 created: Owner gate                    ││                                                    │
 │                                            ││                                                    │

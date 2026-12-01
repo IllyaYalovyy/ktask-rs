@@ -5,14 +5,14 @@
  Queue · last task
  #1 Added through CLI
  Run blocked · Missing project check · u Readiness
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Goal                            │
 │No attempts yet             ││Proof: Check                          │
 │Run blocked (6) · u Readines│╰──────────────────────────────────────╯
 │Model claude/sonnet / high  │╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
 ╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 · l: all ────╮│Refresh after setup; Run retries from │
+╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
 │• #1 created: Added through ││Current.                              │
 │  CLI                       ││                                      │
 │                            ││                                      │

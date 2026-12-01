@@ -5,7 +5,7 @@
  Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guar…
  #1 Show what was left out
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit scratch_bytes                         ││Proof: result.txt contains verified                                     │
 │Now 1048576 · needed 3022848                │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │Execution   ✓ succeeded                     ││"$KTASK_ARTIFACT_DIR/proof-$n.txt"; done; head -c 3000000 /dev/zero >   │
 │Checks      ! interrupted                   ││"$TMPDIR/flood.bin"; sleep 1; fi; test -f result.txt (timeout 3600000   │
 ╰────────────────────────────────────────────╯│ms)                                                                     │
-╭ Activity · #1 · l: all ────────────────────╮│Evidence truncated: 2 of 5 files archived, 3 not archived. Not archived │
+╭ Activity · #1 ───────────────────[l Events]╮│Evidence truncated: 2 of 5 files archived, 3 not archived. Not archived │
 │• Supervisor yielded this attempt for resume││from proof-3.txt: over artifact_attempt_files (2).                      │
 │• Resource limit: managed scratch exceeded  ││Diagnosing resource limit breach: codex/remediation · read-only         │
 │  1048576 bytes or 200000 entries; the…     ││{"judgment":{"action":"escalate","reason":"The use is not something a   │
@@ -41,8 +41,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Run one · c│Outcome: Checks, independent review and validation passed after 0 repair    │ter 0 repair rounds
  History · 1 shown / │rounds                                                                      │
- Filter: All  |  Sear│Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │
-╭ History · 1 / 1 · F│Output page 1 / 1 · chunk 1 / 1 · 13 records · newest first · snapshot #13  │ full ──────────────╮
+[f Filter: All] [/ Se│Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │
+╭ History · 1 / 1 · F│Output page 1 / 1 · chunk 1 / 1 · 13 records · newest first · snapshot #13  │────────────────────╮
 │› #1   Done     Show│                                                                            │ut                  │
 │                    │#13 [stdout] Validation verdict · complete: Verified result                 │ished <date>        │
 │                    │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │                    │
@@ -79,7 +79,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1…
  #1 Show what was left out
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ──────────────╮
+╭ Status ────────────────────╮╭ Task brief ─────────────────────[Enter Details]╮
 │Paused · AI                 ││Goal: Create result.txt containing verified     │
 │Limit scratch_bytes         ││Proof: result.txt contains verified             │
 │Now 1048576 · needed 3022848│╰────────────────────────────────────────────────╯
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │resume                      ││3600000 ms)                                     │
 │Truncated evidence 2/5      ││Evidence truncated: 2 of 5 files archived, 3    │
 ╰────────────────────────────╯│not archived. Not archived from proof-3.txt:    │
-╭ Activity · #1 · l: all ────╮│over artifact_attempt_files (2).                │
+╭ Activity · #1 ───[l Events]╮│over artifact_attempt_files (2).                │
 │• Supervisor yielded this   ││Diagnosing resource limit breach:               │
 │  attempt for resume        ││codex/remediation · read-only                   │
 │• Resource limit: managed   ││{"judgment":{"action":"escalate","reason":"The  │
@@ -103,7 +103,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  │Outcome: Checks, independent review and validation passed after 0 repair    │…
  │rounds                                                                      │
- │Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │
+[│Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │
 ╭│Output page 1 / 1 · chunk 1 / 1 · 13 records · newest first · snapshot #13  │╮
 ││                                                                            ││
 ││#13 [stdout] Validation verdict · complete: Verified result                 ││

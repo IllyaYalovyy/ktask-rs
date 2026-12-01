@@ -4,8 +4,8 @@
  No current task   |   Queue 0 │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Run one · complete · │Outcome: Checks, independent review and validation passed after 0 repair    │ir rounds
  History · 1 shown / 1 total · │rounds                                                                      │
- Filter: All  |  Search: / to s│Output page 1 / 1 · chunk 1 / 1 · 15 records · newest first · snapshot #15  │
-╭ History · 1 / 1 · Finished At│                                                                            │for full ─────────────────────╮
+[f Filter: All] [/ Search: type│Output page 1 / 1 · chunk 1 / 1 · 15 records · newest first · snapshot #15  │
+╭ History · 1 / 1 · Finished At│                                                                            │──────────────────────────────╮
 │› #1   Done     Recover a hook│#15 [stdout] Validation verdict · complete: Verified result                 │anged checkpoint              │
 │                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │finished <date>               │
 │                              │#14 [system] validation: codex/validation · resume session                  │                              │

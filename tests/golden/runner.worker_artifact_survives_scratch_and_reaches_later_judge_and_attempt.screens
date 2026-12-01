@@ -11,7 +11,7 @@
 ┃fail the sam│                                                                            │             ┃
 ┃Next: Fix th│                                                                            │             ┃
 ┗━━━━━━━━━━━━│Attempt inputs: revision 2 · session 1                                      │━━━━━━━━━━━━━┛
-╭ Status · En│Revision 2 · Archive worker evidence                                        │─────────────╮
+╭ Status ────│Revision 2 · Archive worker evidence                                        │nter Details]╮
 │Failed · AI │Approval: ready · human: owner · Category: code (built-in, checks apply)    │             │
 │Attempt 3   │Goal: Create result.txt containing verified                                 │             │
 │Model codex/│Acceptance: 1: result.txt contains verified                                 │─────────────╯
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃fail the sam│Recorded steps (select Reviews or Failures for findings)                    │             ┃
 ┃Next: Fix th│Step 1 · remediation · succeeded · codex/remediation                        │             ┃
 ┗━━━━━━━━━━━━│Step 2 · execution · failed · codex/execution                               │━━━━━━━━━━━━━┛
-╭ Status · En│Step 3 · execution · failed · codex/execution                               │─────────────╮
+╭ Status ────│Step 3 · execution · failed · codex/execution                               │nter Details]╮
 │Failed · AI │Step 4 · execution · failed · codex/execution                               │             │
 │Attempt 3   │Step 5 · remediation · succeeded · codex/remediation                        │             │
 │Model codex/│                                                                            │─────────────╯
@@ -72,7 +72,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatic│CAPTURE FROM FIRST TURN                                                     │uld fail the same way. ┃
 ┃Next: Fix the cause ab│                                                                            │                       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━│                                                                            │━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: detai│Attempt inputs: revision 2 · session 1                                      │───────────────────────╮
+╭ Status ──────────────│Attempt inputs: revision 2 · session 1                                      │────────[Enter Details]╮
 │Failed · AI           │Revision 2 · Archive worker evidence                                        │                       │
 │Attempt 3             │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                       │
 │Model codex/remediatio│Goal: Create result.txt containing verified                                 │───────────────────────╯
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Repair      ✗ failed  │call(s) unreported) · 0 new tokens + 4 call(s) unreported                   │                       │
 │Remediation ✓ succeede│remediation: codex/remediation / none · 2 calls · uncached 0 · cache read 0 │flict: Invalid agent   │
 ╰──────────────────────│· cache write 0 · output 0 (+1 call(s) unreported) · 0 new tokens + 1       │ 0                     │
-╭ Activity · #1 · l: al│call(s) unreported · provider time <t>                                      │                       │
+╭ Activity · #1 ───────│call(s) unreported · provider time <t>                                      │                       │
 │• command conflict: In│execution: codex/execution / none · 3 calls · uncached unknown · cache read │flict: Invalid agent   │
 │  assessment: EOF whil│unknown · cache write 0 · output unknown · ? new tokens · provider time <t> │ 0                     │
 │• Workflow · Fix · rep│                                                                            │                       │
@@ -115,7 +115,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The provider or environment failed 3 attempts in a row; another retry would fail the same way. ┃
 ┃Next: Fix the cause ab╭ Task details / attempts ───────────────────────────────────────────────────╮                       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━│#1 Archive worker evidence                                                  │━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: detai│Attempt 3 / 3 · #3 · revision 2 · failed                                    │───────────────────────╮
+╭ Status ──────────────│Attempt 3 / 3 · #3 · revision 2 · failed                                    │────────[Enter Details]╮
 │Failed · AI           │Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │                       │
 │Attempt 3             │value at line 1 column 0                                                    │                       │
 │Model codex/remediatio│                                                                            │───────────────────────╯
@@ -130,7 +130,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Repair      ✗ failed  │#3 capture.txt · text/plain · 24 bytes                                      │                       │
 │Remediation ✓ succeede│  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │flict: Invalid agent   │
 ╰──────────────────────│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │ 0                     │
-╭ Activity · #1 · l: al│                                                                            │                       │
+╭ Activity · #1 ───────│                                                                            │                       │
 │• command conflict: In│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │flict: Invalid agent   │
 │  assessment: EOF whil│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ 0                     │
 │• Workflow · Fix · rep│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                       │

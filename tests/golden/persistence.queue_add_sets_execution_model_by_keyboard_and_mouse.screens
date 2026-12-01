@@ -35,28 +35,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #1   Pending  Keyboard model task      codex/worker high││Keyboard model task                   │
-│                                                          ││#1 · Missing project check · AI       │
-│                                                          ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/worker / high        │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Pending  Keyboard model task                                 ││Keyboard model task         │
+│                                                                    ││#1 · Missing project check ·│
+│                                                                    ││AI                          │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/worker /   │
+│                                                                    ││high                        │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -66,25 +66,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1│Save creates a task in this project. Blank execution fields use project     │
  Queue · la│defaults; with a new model, blank effort means none.                        │
  Queue · 1 │Title                                                                       │
- Filter: Al│▏                                                                           │
+[f Filter: │▏                                                                           │
 ╭ Queue · 1│Goal                                                                        │──────────╮
-│› #1   Pen│                                                                            │          │
-│          │Acceptance check                                                            │ AI       │
+│› #1   Pen│                                                                            │k         │
+│          │Acceptance check                                                            │ct check ·│
 │          │                                                                            │          │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
 │          │Execution provider/model (blank = default)                                  │          │
 │          │                                                                            │          │
 │          │Execution effort (optional)                                                 │          │
-│          │                                                                            │          │
+│          │                                                                            │ yet      │
 │          │Approval                                                                    │          │
-│          │< Ready >   click / Space to change                                         │gh        │
-│          │Work category                                                               │          │
-│          │< Default >   click / Space to change                                       │high      │
-│          │Review lens 1                                                               │high      │
-│          │< Project default >   click / Space to change                               │          │
+│          │< Ready >   click / Space to change                                         │          │
+│          │Work category                                                               │orker /   │
+│          │< Default >   click / Space to change                                       │          │
+│          │Review lens 1                                                               │s / high  │
+│          │< Project default >   click / Space to change                               │/sonnet / │
 │          │Review lens 2                                                               │          │
-│          │< - >   click / Space to change                                             │          │
+│          │< - >   click / Space to change                                             │e/fable / │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
@@ -97,28 +97,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Mouse model task
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│  #1   Pending  Keyboard model task      codex/worker high││Mouse model task                      │
-│› #2   Pending  Mouse model task         codex/mouse low  ││#2 · Queued · AI                      │
-│                                                          ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/mouse / low          │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Pending  Keyboard model task                                 ││Mouse model task            │
+│› #2   Pending  Mouse model task                                    ││#2 · Queued · AI            │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/mouse / low│
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -128,28 +128,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Pending   |   Queue 3 · History 0
  Queue · Next #1: Keyboard model task
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 3 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #3   Pending  Inserted model task      codex/insert max ││Inserted model task                   │
-│  #1   Pending  Keyboard model task      codex/worker high││#3 · Missing project check · AI       │
-│  #2   Pending  Mouse model task         codex/mouse low  ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/insert / max         │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #3   Pending  Inserted model task                                 ││Inserted model task         │
+│  #1   Pending  Keyboard model task                                 ││#3 · Missing project check ·│
+│  #2   Pending  Mouse model task                                    ││AI                          │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/insert /   │
+│                                                                    ││max                         │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #3 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -159,25 +159,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3│Position: after #2 / before end                                             │
  Queue · Ne│Save creates a task in this project. Blank execution fields use project     │
  Queue · 3 │Title                                                                       │
- Filter: Al│▏                                                                           │
+[f Filter: │▏                                                                           │
 ╭ Queue · 1│Goal                                                                        │──────────╮
-│› #3   Pen│                                                                            │          │
-│  #1   Pen│Acceptance check                                                            │ AI       │
+│› #3   Pen│                                                                            │k         │
+│  #1   Pen│Acceptance check                                                            │ct check ·│
 │  #2   Pen│                                                                            │          │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
 │          │Before task ID                                                              │          │
 │          │                                                                            │          │
 │          │Execution provider/model (blank = default)                                  │          │
-│          │                                                                            │          │
+│          │                                                                            │ yet      │
 │          │Execution effort (optional)                                                 │          │
-│          │                                                                            │x         │
-│          │Approval                                                                    │          │
-│          │< Ready >   click / Space to change                                         │high      │
-│          │Work category                                                               │high      │
-│          │< Default >   click / Space to change                                       │          │
+│          │                                                                            │          │
+│          │Approval                                                                    │nsert /   │
+│          │< Ready >   click / Space to change                                         │          │
+│          │Work category                                                               │s / high  │
+│          │< Default >   click / Space to change                                       │/sonnet / │
 │          │Review lens 1                                                               │          │
-│          │< Project default >   click / Space to change                               │          │
+│          │< Project default >   click / Space to change                               │e/fable / │
 │          │Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] [Later] │──────────╯
@@ -190,28 +190,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Pending   |   Queue 4 · History 0
  Queue · Next #1: Keyboard model task
  Queue · 4 shown / 4 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 3 / 4 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│  #3   Pending  Inserted model … codex/insert max         ││Mouse inserted task                   │
-│  #1   Pending  Keyboard model … codex/worker high        ││#4 · Queued · AI                      │
-│› #4   Pending  Mouse inserted … codex/mouse-insert medium││                                      │
-│  #2   Pending  Mouse model task codex/mouse low          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/mouse-insert / medium│
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 4 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #3   Pending  Inserted model task                                 ││Mouse inserted task         │
+│  #1   Pending  Keyboard model task                                 ││#4 · Queued · AI            │
+│› #4   Pending  Mouse inserted task                                 ││                            │
+│  #2   Pending  Mouse model task                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/mouse-insert / medium │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #3 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

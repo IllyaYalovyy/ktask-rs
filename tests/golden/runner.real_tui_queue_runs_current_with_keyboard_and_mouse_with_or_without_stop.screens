@@ -5,14 +5,14 @@
  Queue · Next #2: Selected later task
  #1 First configured task
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
 │Can run · u Readiness       │╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Ready. r starts an attempt in the     │
 ╰────────────────────────────╯│background supervisor; this pane      │
-╭ Activity · #1 · l: all ────╮│follows its log.                      │
+╭ Activity · #1 ───[l Events]╮│follows its log.                      │
 │• #1 created: First         ││Defaults and checks live in Config; c │
 │  configured task           ││pins models for this task.            │
 │                            ││                                      │
@@ -27,20 +27,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
-│  #1   Pending  First configured task   ││Selected later task       │
-│› #2   Pending  Selected later task     ││#2 · Queued · AI          │
-│  #3   Pending  Task after the marker   ││                          │
-│                                        ││Goal: Create result.txt   │
-│                                        ││containing verified       │
-│                                        ││                          │
-│                                        ││Check: result.txt contains│
-│                                        ││verified                  │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
+│  #1   Pending  First configured task                               │
+│› #2   Pending  Selected later task                                 │
+│  #3   Pending  Task after the marker                               │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -50,20 +50,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 3
  Session: Queue · complete · no queued work
  Queue · 0 shown / 0 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 0 / 0 ─────────────────────────╮╭ Details · click for full ╮
-│No tasks here.                          ││Nothing selected.         │
-│                                        ││                          │
-│                                        ││                          │
-│                                        ││                          │
-│                                        ││                          │
-│                                        ││                          │
-│                                        ││                          │
-│                                        ││                          │
-│                                        ││                          │
-│                                        ││                          │
-│                                        ││                          │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find]
+╭ Queue · 0 / 0 ─────────────────────────────────────────────────────╮
+│No tasks here.                                                      │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 [a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,14 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Selected later task
  #1 First configured task
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
 │Can run · u Readiness       │╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Ready. r starts an attempt in the     │
 ╰────────────────────────────╯│background supervisor; this pane      │
-╭ Activity · #1 · l: all ────╮│follows its log.                      │
+╭ Activity · #1 ───[l Events]╮│follows its log.                      │
 │• #1 created: First         ││Defaults and checks live in Config; c │
 │  configured task           ││pins models for this task.            │
 │                            ││                                      │
@@ -96,20 +96,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
-│  #1   Pending  First configured task   ││Selected later task       │
-│› #2   Pending  [Stop after] Selected l…││Stop after completion     │
-│  #3   Pending  Task after the marker   ││#2 · Queued · AI          │
-│                                        ││                          │
-│                                        ││Goal: Create result.txt   │
-│                                        ││containing verified       │
-│                                        ││                          │
-│                                        ││Check: result.txt contains│
-│                                        ││verified                  │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
+│  #1   Pending  First configured task                               │
+│› #2   Pending  [Stop after] Selected later task                    │
+│  #3   Pending  Task after the marker                               │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -119,20 +119,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Pending   |   Queue 1 · History 2
  Stopped after task #2 completed
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 ─────────────────────────╮╭ Details · click for full ╮
-│› #3   Pending  Task after the marker   ││Task after the marker     │
-│                                        ││#3 · Ready · AI           │
-│                                        ││                          │
-│                                        ││Goal: Create result.txt   │
-│                                        ││containing verified       │
-│                                        ││                          │
-│                                        ││Check: result.txt contains│
-│                                        ││verified                  │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Ready ─────────────────────────────────────────────╮
+│› #3   Pending  Task after the marker                               │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #3 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Selected later task
  #1 First configured task
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -155,7 +155,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 created: First configured task         ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -173,28 +173,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 3 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│  #1   Pending  First configured task                  codex/execution││Selected later task                           │
-│› #2   Pending  Selected later task                    codex/execution││#2 · Queued · AI                              │
-│  #3   Pending  Task after the marker                  codex/execution││                                              │
-│                                                                      ││Goal: Create result.txt containing verified   │
-│                                                                      ││                                              │
-│                                                                      ││Check: result.txt contains verified           │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/execution / none             │
-│                                                                      ││Review: codex/review / none                   │
-│                                                                      ││Validation: codex/validation / none           │
-│                                                                      ││Remediation: codex/remediation / none         │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending  First configured task                              codex/execution││Selected later task               │
+│› #2   Pending  Selected later task                                codex/execution││#2 · Queued · AI                  │
+│  #3   Pending  Task after the marker                              codex/execution││                                  │
+│                                                                                  ││Goal: Create result.txt containing│
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: result.txt contains        │
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││Review: codex/review / none       │
+│                                                                                  ││Validation: codex/validation /    │
+│                                                                                  ││none                              │
+│                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -204,28 +204,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 3
  Session: Queue · complete · no queued work
  Queue · 0 shown / 0 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 0 / 0 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│No tasks here.                                                        ││Nothing selected.                             │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find]
+╭ Queue · 0 / 0 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│No tasks here.                                                                    ││Nothing selected.                 │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 [a Add] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -236,7 +236,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Selected later task
  #1 First configured task
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 created: First configured task         ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -266,28 +266,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Selected later task
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 3 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│  #1   Pending  First configured task                  codex/execution││Selected later task                           │
-│› #2   Pending  [Stop after] Selected later task       codex/execution││Stop after completion                         │
-│  #3   Pending  Task after the marker                  codex/execution││#2 · Queued · AI                              │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Create result.txt containing verified   │
-│                                                                      ││                                              │
-│                                                                      ││Check: result.txt contains verified           │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/execution / none             │
-│                                                                      ││Review: codex/review / none                   │
-│                                                                      ││Validation: codex/validation / none           │
-│                                                                      ││Remediation: codex/remediation / none         │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending  First configured task                              codex/execution││Selected later task               │
+│› #2   Pending  [Stop after] Selected later task                   codex/execution││Stop after completion             │
+│  #3   Pending  Task after the marker                              codex/execution││#2 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Create result.txt containing│
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: result.txt contains        │
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││Review: codex/review / none       │
+│                                                                                  ││Validation: codex/validation /    │
+│                                                                                  ││none                              │
+│                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -297,28 +297,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Pending   |   Queue 1 · History 2
  Stopped after task #2 completed
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #3   Pending  Task after the marker                  codex/execution││Task after the marker                         │
-│                                                                      ││#3 · Ready · AI                               │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Create result.txt containing verified   │
-│                                                                      ││                                              │
-│                                                                      ││Check: result.txt contains verified           │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/execution / none             │
-│                                                                      ││Review: codex/review / none                   │
-│                                                                      ││Validation: codex/validation / none           │
-│                                                                      ││Remediation: codex/remediation / none         │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #3   Pending  Task after the marker                              codex/execution││Task after the marker             │
+│                                                                                  ││#3 · Ready · AI                   │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Create result.txt containing│
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: result.txt contains        │
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││Review: codex/review / none       │
+│                                                                                  ││Validation: codex/validation /    │
+│                                                                                  ││none                              │
+│                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #3 [r Run] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

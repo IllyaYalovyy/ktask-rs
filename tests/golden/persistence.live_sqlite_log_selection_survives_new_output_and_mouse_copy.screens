@@ -5,14 +5,14 @@
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
 │Model codex/fixture-model /…││Persistent line 12                    │
 ╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 · l: all ────╮│Persistent line 14                    │
+╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
 │• Current task attempt      ││Persistent line 15                    │
 │  recorded                  ││Persistent line 16                    │
 │• #1 created: Live log      ││Persistent line 17                    │
@@ -28,14 +28,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · scrolled · attempt 1 ──────────╮
 │Model codex/fixture-model /…││Persistent line 12                    │
 ╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 · l: all ────╮│Persistent line 14                    │
+╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
 │• Current task attempt      ││Persistent line 15                    │
 │  recorded                  ││Persistent line 16                    │
 │• #1 created: Live log      ││Persistent line 17                    │
@@ -51,14 +51,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · scrolled · attempt 1 ──────────╮
 │Model codex/fixture-model /…││Persistent line 12                    │
 ╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 · l: all ────╮│Persistent line 14                    │
+╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
 │• Current task attempt      ││Persistent line 15                    │
 │  recorded                  ││Persistent line 16                    │
 │• #1 created: Live log      ││Persistent line 17                    │
@@ -74,14 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
 │Model codex/fixture-model /…││NEW SQLITE OUTPUT 01                  │
 ╰────────────────────────────╯│NEW SQLITE OUTPUT 02                  │
-╭ Activity · #1 · l: all ────╮│NEW SQLITE OUTPUT 03                  │
+╭ Activity · #1 ───[l Events]╮│NEW SQLITE OUTPUT 03                  │
 │• Current task attempt      ││NEW SQLITE OUTPUT 04                  │
 │  recorded                  ││NEW SQLITE OUTPUT 05                  │
 │• #1 created: Live log      ││NEW SQLITE OUTPUT 06                  │
@@ -97,7 +97,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -109,7 +109,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Persistent line 08                                                      │
 │                                            ││Persistent line 09                                                      │
 ╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 · l: all ────────────────────╮│Persistent line 11                                                      │
+╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
 │• Current task attempt recorded             ││Persistent line 12                                                      │
 │• #1 created: Live log selection            ││Persistent line 13                                                      │
 │                                            ││Persistent line 14                                                      │
@@ -128,7 +128,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -140,7 +140,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Persistent line 08                                                      │
 │                                            ││Persistent line 09                                                      │
 ╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 · l: all ────────────────────╮│Persistent line 11                                                      │
+╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
 │• Current task attempt recorded             ││Persistent line 12                                                      │
 │• #1 created: Live log selection            ││Persistent line 13                                                      │
 │                                            ││Persistent line 14                                                      │
@@ -159,7 +159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -171,7 +171,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Persistent line 08                                                      │
 │                                            ││Persistent line 09                                                      │
 ╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 · l: all ────────────────────╮│Persistent line 11                                                      │
+╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
 │• Current task attempt recorded             ││Persistent line 12                                                      │
 │• #1 created: Live log selection            ││Persistent line 13                                                      │
 │                                            ││Persistent line 14                                                      │
@@ -190,7 +190,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Persistent line 16                                                      │
 │                                            ││Persistent line 17                                                      │
 ╰────────────────────────────────────────────╯│ANCHOR fixed text for mouse copy                                        │
-╭ Activity · #1 · l: all ────────────────────╮│NEW SQLITE OUTPUT 00                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│NEW SQLITE OUTPUT 00                                                    │
 │• Current task attempt recorded             ││NEW SQLITE OUTPUT 01                                                    │
 │• #1 created: Live log selection            ││NEW SQLITE OUTPUT 02                                                    │
 │                                            ││NEW SQLITE OUTPUT 03                                                    │
@@ -221,14 +221,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
 │Model codex/fixture-model /…││Persistent line 12                    │
 ╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 · l: all ────╮│Persistent line 14                    │
+╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
 │• Current task attempt      ││Persistent line 15                    │
 │  recorded                  ││Persistent line 16                    │
 │• #1 created: Live log      ││Persistent line 17                    │
@@ -244,14 +244,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · scrolled · attempt 1 ──────────╮
 │Model codex/fixture-model /…││Persistent line 12                    │
 ╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 · l: all ────╮│Persistent line 14                    │
+╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
 │• Current task attempt      ││Persistent line 15                    │
 │  recorded                  ││Persistent line 16                    │
 │• #1 created: Live log      ││Persistent line 17                    │
@@ -267,14 +267,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · scrolled · attempt 1 ──────────╮
 │Model codex/fixture-model /…││Persistent line 12                    │
 ╰────────────────────────────╯│Persistent line 13                    │
-╭ Activity · #1 · l: all ────╮│Persistent line 14                    │
+╭ Activity · #1 ───[l Events]╮│Persistent line 14                    │
 │• Current task attempt      ││Persistent line 15                    │
 │  recorded                  ││Persistent line 16                    │
 │• #1 created: Live log      ││Persistent line 17                    │
@@ -290,14 +290,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
 │Model codex/fixture-model /…││NEW SQLITE OUTPUT 01                  │
 ╰────────────────────────────╯│NEW SQLITE OUTPUT 02                  │
-╭ Activity · #1 · l: all ────╮│NEW SQLITE OUTPUT 03                  │
+╭ Activity · #1 ───[l Events]╮│NEW SQLITE OUTPUT 03                  │
 │• Current task attempt      ││NEW SQLITE OUTPUT 04                  │
 │  recorded                  ││NEW SQLITE OUTPUT 05                  │
 │• #1 created: Live log      ││NEW SQLITE OUTPUT 06                  │
@@ -313,7 +313,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -325,7 +325,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Persistent line 08                                                      │
 │                                            ││Persistent line 09                                                      │
 ╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 · l: all ────────────────────╮│Persistent line 11                                                      │
+╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
 │• Current task attempt recorded             ││Persistent line 12                                                      │
 │• #1 created: Live log selection            ││Persistent line 13                                                      │
 │                                            ││Persistent line 14                                                      │
@@ -344,7 +344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -356,7 +356,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Persistent line 08                                                      │
 │                                            ││Persistent line 09                                                      │
 ╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 · l: all ────────────────────╮│Persistent line 11                                                      │
+╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
 │• Current task attempt recorded             ││Persistent line 12                                                      │
 │• #1 created: Live log selection            ││Persistent line 13                                                      │
 │                                            ││Persistent line 14                                                      │
@@ -375,7 +375,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -387,7 +387,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Persistent line 08                                                      │
 │                                            ││Persistent line 09                                                      │
 ╰────────────────────────────────────────────╯│Persistent line 10                                                      │
-╭ Activity · #1 · l: all ────────────────────╮│Persistent line 11                                                      │
+╭ Activity · #1 ───────────────────[l Events]╮│Persistent line 11                                                      │
 │• Current task attempt recorded             ││Persistent line 12                                                      │
 │• #1 created: Live log selection            ││Persistent line 13                                                      │
 │                                            ││Persistent line 14                                                      │
@@ -406,7 +406,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Live log selection
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -418,7 +418,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Persistent line 16                                                      │
 │                                            ││Persistent line 17                                                      │
 ╰────────────────────────────────────────────╯│ANCHOR fixed text for mouse copy                                        │
-╭ Activity · #1 · l: all ────────────────────╮│NEW SQLITE OUTPUT 00                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│NEW SQLITE OUTPUT 00                                                    │
 │• Current task attempt recorded             ││NEW SQLITE OUTPUT 01                                                    │
 │• #1 created: Live log selection            ││NEW SQLITE OUTPUT 02                                                    │
 │                                            ││NEW SQLITE OUTPUT 03                                                    │

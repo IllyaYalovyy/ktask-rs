@@ -106,6 +106,9 @@ impl App {
             Action::OpenProject | Action::MoveProject | Action::DeleteProject => {
                 self.view == View::Projects && self.hub.selected.is_some()
             }
+            Action::OpenProjectRow(id) => {
+                self.view == View::Projects && self.hub.rows.iter().any(|row| row.project.id == id)
+            }
             Action::RegisterProject => {
                 self.view == View::Projects && self.hub.unregistered.is_some()
             }
@@ -269,16 +272,35 @@ impl App {
             }
             Action::Scroll(delta) => {
                 if let Some(dialog) = &mut self.dialog {
-                    dialog.scroll = dialog
-                        .scroll
-                        .saturating_add_signed(delta as isize)
-                        .min(dialog.max_scroll);
+                    if let DialogKind::Move(proposal) = &mut dialog.kind {
+                        if proposal.select(proposal.position.saturating_add_signed(delta as isize))
+                        {
+                            dialog.error.clear();
+                        }
+                    } else {
+                        dialog.scroll = dialog
+                            .scroll
+                            .saturating_add_signed(delta as isize)
+                            .min(dialog.max_scroll);
+                    }
+                }
+            }
+            Action::MoveDestination(position) => {
+                if let Some(dialog) = &mut self.dialog
+                    && let DialogKind::Move(proposal) = &mut dialog.kind
+                    && proposal.select(position)
+                {
+                    dialog.error.clear();
                 }
             }
             Action::Select(id) => {
                 self.catalog_mut().selected = Some(id);
             }
-            Action::SelectProject(id) => self.hub.selected = Some(id),
+            Action::OpenProjectRow(id) => {
+                self.hub.selected = Some(id);
+                self.open_project();
+            }
+            Action::BrowseProjects(key) => self.navigate_projects(key),
             Action::OpenProject => self.open_project(),
             Action::RegisterProject => self.register_form(),
             Action::MoveProject => self.move_form(),
@@ -397,16 +419,12 @@ impl App {
         let Some(dialog) = &self.dialog else {
             return;
         };
-        let Some((field, excluding)) = dialog.position_field() else {
+        let Some(field) = dialog.position_field() else {
             return;
         };
-        let tasks: Vec<_> = self
-            .queue
-            .iter()
-            .filter(|t| Some(t.id) != excluding)
-            .collect();
+        let tasks = &self.queue;
         let current = self
-            .insertion_position(dialog.fields[field].value.trim(), excluding)
+            .insertion_position(dialog.fields[field].value.trim(), None)
             .unwrap_or(tasks.len());
         let min = usize::from(tasks.first().is_some_and(|t| t.status() == Status::Running));
         let next = current

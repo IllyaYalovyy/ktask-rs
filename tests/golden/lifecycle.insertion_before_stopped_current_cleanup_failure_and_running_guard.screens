@@ -5,14 +5,14 @@
  Queue · Next #1: Recover a failed check
  #241 Repair first
  Ready · r Run starts a simulated attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Goal                            │
 │No attempts yet             ││Proof: Check                          │
 │Budget 0 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following ─────────────────────╮
 │Cost <cost> (mock)          ││Ready. Run current to begin a         │
 ╰────────────────────────────╯│simulated attempt.                    │
-╭ Activity · l: all ─────────╮│                                      │
+╭ Activity ────────[l Events]╮│                                      │
 │• Cleanup blocked (mock) ·  ││                                      │
 │  work preserved · retry…   ││                                      │
 │• Workspace #241: useful    ││                                      │

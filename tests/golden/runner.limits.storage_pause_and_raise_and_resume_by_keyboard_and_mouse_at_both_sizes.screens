@@ -5,7 +5,7 @@
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
  #1 Raise the storage budget
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit storage_max_bytes                     ││Proof: result.txt contains verified                                     │
 │Now 1048576 · needed 0000000                │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │Checks      ! interrupted                   ││KTASK_WORKER_CALLBACK                                                   │
 │                                            ││'<checkout>                                          retention 30       │
 ╰────────────────────────────────────────────╯│--max-bytes 1048576 >/dev/null 2>&1; printf 'live output'; fi; test -f  │
-╭ Activity · #1 · l: all ────────────────────╮│result.txt (timeout 3600000 ms)                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│result.txt (timeout 3600000 ms)                                         │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Resource limit: shared storage capacity   ││                                                                        │
 │  reserve reached (projected 0000000 /…     ││                                                                        │
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
  #1 Raise the storage budget
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit storage_max_bytes                     ││Proof: result.txt contains verified                                     │
 │Now 1048576 · needed 0000000                │╰────────────────────────────────────────────────────────────────────────╯
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks      ! interr│New value                                                                   │                    │
 │                    │0000000▏                                                                    │ retention 30       │
 ╰────────────────────│Enter / Ctrl-S: raise and resume · Esc: cancel                              │tput'; fi; test -f  │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• command conflict: │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
 │  storage_max_bytes │                                                                            │                    │
 │• Supervisor yielded╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -79,7 +79,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected 0000000 / 1048576…
  #1 Raise the storage budget
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Limit storage_max_bytes                     ││Proof: result.txt contains verified                                     │
 │Now 1048576 · needed 0000000                │╰────────────────────────────────────────────────────────────────────────╯
@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks      ! interr│0000000▏                                                                    │                    │
 │                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │ retention 30       │
 ╰────────────────────│                                                                            │tput'; fi; test -f  │
-╭ Activity · #1 · l: │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
+╭ Activity · #1 ─────│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
 │• command conflict: │                                                                            │                    │
 │  storage_max_bytes ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Supervisor yielded this attempt for resume││                                                                        │
@@ -153,7 +153,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused: Resource limit: shared storage capacity rese…
  #1 Raise the storage budget
  Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ──────────────╮
+╭ Status ────────────────────╮╭ Task brief ─────────────────────[Enter Details]╮
 │Paused · AI                 ││Goal: Create result.txt containing verified     │
 │Limit storage_max_bytes     ││Proof: result.txt contains verified             │
 │Now 1048576 · needed 0000000│╰────────────────────────────────────────────────╯
@@ -161,7 +161,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │resume                      ││claimed pass: Inspected result.txt              │
 │Attempt 1                   ││Check build: printf x >> "$HOME/check-runs"; if │
 ╰────────────────────────────╯│[ ! -f "$HOME/storage-flooded" ]; then touch    │
-╭ Activity · #1 · l: all ────╮│"$HOME/storage-flooded"; env -u                 │
+╭ Activity · #1 ───[l Events]╮│"$HOME/storage-flooded"; env -u                 │
 │• Supervisor yielded this   ││KTASK_WORKER_CALLBACK                           │
 │  attempt for resume        ││'<checkout>                                     │
 │• Resource limit: shared    ││dev' retention 30 --max-bytes 1048576           │

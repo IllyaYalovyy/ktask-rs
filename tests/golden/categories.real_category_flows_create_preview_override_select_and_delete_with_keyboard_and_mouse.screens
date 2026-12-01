@@ -5,7 +5,7 @@
  Queue · last task
  #1 Existing
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Goal with {{context}} kept literally          │
 │No attempts yet                             ││Proof: First; Second                                │
 │Run blocked (9) · u Readiness               │╰────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• #1 created: Existing                      ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
@@ -1353,27 +1353,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #1   Pending  Existing                      unconfigured││Existing                              │
-│                                                          ││#1 · Missing check and role models ·  │
-│                                                          ││AI                                    │
-│                                                          ││                                      │
-│                                                          ││Goal: Goal with {{context}} kept      │
-│                                                          ││literally                             │
-│                                                          ││                                      │
-│                                                          ││Check: First                          │
-│                                                          ││Second                                │
-│                                                          ││                                      │
-│          ╭ Add task ──────────────────────────────────────────────────────────────────╮          │
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Pending  Existing                                            ││Existing                    │
+│                                                                    ││#1 · Missing check and role │
+│                                                                    ││models · AI                 │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal with {{context}} │
+│                                                                    ││kept literally              │
+│                                                                    ││                            │
+│                                                                    ││Check: First                │
+│                                                                    ││Second                      │
+│                                                                    ││                            │
+│          ╭ Add task ──────────────────────────────────────────────────────────────────╮ yet      │
 │          │Save creates a task in this project. Blank execution fields use project     │          │
 │          │defaults; with a new model, blank effort means none.                        │          │
-│          │Needs review creates a draft.                                               │ne        │
+│          │Needs review creates a draft.                                               │gured /   │
 │          │Title                                                                       │          │
-│          │▏                                                                           │one       │
-│          │Goal                                                                        │none      │
+│          │▏                                                                           │ed / none │
+│          │Goal                                                                        │igured /  │
 │          │                                                                            │          │
-│          │Acceptance check                                                            │          │
+│          │Acceptance check                                                            │figured / │
 │          │                                                                            │          │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
@@ -1400,21 +1400,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

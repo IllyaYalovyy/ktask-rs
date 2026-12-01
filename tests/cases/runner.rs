@@ -9235,7 +9235,7 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
         "FOLLOW-UP QUEUE KEYBOARD",
         false,
         &t.screen("linked queue", |s| {
-            s.contains("Follow-up from task #1, attempt")
+            s.contains("Follow-up from task #1,") && s.contains("attempt #1")
         })?,
     );
     t.send("\r")?;
@@ -11433,7 +11433,13 @@ fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mous
         assert!(waiting.contains("[r Answer]"));
         if mouse {
             t.click("Which content?")?;
-            t.screen("click opens answer", |s| s.contains("Answer AI question"))?;
+            t.still("question remains on Current", |s| {
+                s.contains("Which content?") && !s.contains("Answer AI question")
+            })?;
+            t.click("w Answer")?;
+            t.screen("answer button opens the form", |s| {
+                s.contains("Answer AI question")
+            })?;
             t.send("\x1b")?;
             t.screen("closed", |s| !s.contains("Answer AI question"))?;
             t.click_action("D Mark done")?;
@@ -11742,9 +11748,7 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
             })?;
             crate::support::record("PROJECT SUPERVISOR MISSING", true, &projects);
             t.click("1 Current")?;
-            t.screen("return to the paused attempt", |s| {
-                s.contains("Status · Enter: details")
-            })?;
+            t.screen("return to the paused attempt", |s| s.contains("╭ Status "))?;
         }
         let after = f.ok(&["show", "1"])?;
         assert_eq!(after["state"], "paused");
@@ -15690,8 +15694,7 @@ fn quota_wait_views(t: &mut Terminal, mouse: bool) -> Result {
         t.send("1")?;
     }
     let current = t.screen("quota timing fits the minimum Current view", |s| {
-        s.contains("Status · Enter: details")
-            && s.contains("Until Oct 26 2099 23:33 · continues automatically")
+        s.contains("╭ Status ") && s.contains("Until Oct 26 2099 23:33 · continues automatically")
     })?;
     crate::support::record("USAGE LIMIT CURRENT", mouse, &current);
     t.resize(120, 36)?;
@@ -17443,7 +17446,8 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         let queue = t.screen("deferred draft in Queue", |s| {
             s.contains("Queue · 1 shown / 1 total")
                 && s.contains("#2   Needs approval")
-                && s.contains("Deferred by the final judge while")
+                && s.contains("Deferred by the final judge")
+                && s.contains("while working on task #1")
         })?;
         crate::support::record("DEFERRED DRAFT IN QUEUE", mouse, &queue);
         let draft = f.ok(&["show", "2"])?;

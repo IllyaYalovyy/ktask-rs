@@ -4,28 +4,28 @@
  Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
  Session: Run one · waiting · Awaiting answer to current task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #1   Needs input Question while browsing codex/execution││Question while browsing               │
-│                                                          ││#1 · Needs input · AI                 │
-│                                                          ││                                      │
-│                                                          ││Goal: Create result.txt containing    │
-│                                                          ││verified                              │
-│                                                          ││                                      │
-│                                                          ││Check: result.txt contains verified   │
-│                                                          ││                                      │
-│                                                          ││Attempts: 1 · 70 new tokens + 1       │
-│                                                          ││call(s) unreported                    │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/execution / none     │
-│                                                          ││Review: codex/review / none           │
-│                                                          ││Validation: codex/validation / none   │
-│                                                          ││Remediation: codex/remediation / none │
-│                                                          ││Attempt 1 · Needs input · Active <t> ·│
-│                                                          ││waited <t>                            │
-│                                                          ││3 calls · uncached 60 · cache read 40 │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Needs input Question while browsing                          ││Question while browsing     │
+│                                                                    ││#1 · Needs input · AI       │
+│                                                                    ││                            │
+│                                                                    ││Goal: Create result.txt     │
+│                                                                    ││containing verified         │
+│                                                                    ││                            │
+│                                                                    ││Check: result.txt contains  │
+│                                                                    ││verified                    │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 1 · 70 new tokens │
+│                                                                    ││+ 1 call(s) unreported      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/execution /│
+│                                                                    ││none                        │
+│                                                                    ││Review: codex/review / none │
+│                                                                    ││Validation: codex/validation│
+│                                                                    ││/ none                      │
+│                                                                    ││Remediation:                │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [r Answer] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

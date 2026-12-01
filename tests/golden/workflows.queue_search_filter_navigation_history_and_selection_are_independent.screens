@@ -4,8 +4,8 @@
  Current #1 · Failed │#240 Instance isolation · case 240                                          │
  Queue · Next #2: App│Done · AI                                                                   │
  History · 120 shown │                                                                            │
- Filter: All  |  Sear│Goal: Make the requested change.                                            │
-╭ History · 120 / 120│Acceptance check: Automated checks pass.                                    │ full ──────────────╮
+[f Filter: All] [/ Se│Goal: Make the requested change.                                            │
+╭ History · 120 / 120│Acceptance check: Automated checks pass.                                    │────────────────────╮
 │  #222 Done     Inst│Total cost: $0.03 (simulated)                                               │ case 240           │
 │  #223 Done     Queu│Answer: None                                                                │                    │
 │  #224 Done     Keyb│                                                                            │                    │

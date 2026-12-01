@@ -4,8 +4,8 @@
  Current #221 · Needs approval   |   Queue 1 · History 0
  Queue · last task
  Projects · 5 registered · 0 running · 2 need you
- Each project keeps its own queue and background runner
-╭ Projects · 3 / 5 · * open ─────────────╮╭ Project · click to open ─╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 3 / 5 · * open ─────────────╮╭ Project ─────────────────╮
 │    a-project-with-a-na… Idle           ││beta-lib · open           │
 │    alpha-app            Missing check… ││/tmp/ktask-screens--------│
 │› * beta-lib             Needs approval ││---------------/ktask-test│
@@ -18,7 +18,7 @@
 │                                        ││beta plan · Needs approval│
 │                                        ││Queue: 1 unfinished ·     │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS IN THE SIMULATOR · 70x22 · mouse
@@ -27,7 +27,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Projects · 0 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
+ Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects ──────────────────────────────────────────────────────────╮
 │The simulator has one mock workspace.                               │
 │Start without --demo to list your projects.                         │

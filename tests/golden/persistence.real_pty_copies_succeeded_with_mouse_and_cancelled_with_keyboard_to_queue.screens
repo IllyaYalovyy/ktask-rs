@@ -4,32 +4,32 @@
  Current #3 · Pending   |   Queue 2 · History 1
  Queue · Next #2: Later pending
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #3   Pending  [Human] Succeeded before copy             unconfigured││Succeeded before copy                         │
-│  #2   Pending  Later pending                             unconfigured││#3 · Your task · Human                        │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Persist a real task                     │
-│                                                                      ││                                              │
-│                                                                      ││Check: Survives restart                       │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: unconfigured / none                │
-│                                                                      ││Review: unconfigured / none                   │
-│                                                                      ││Validation: unconfigured / none               │
-│                                                                      ││Remediation: unconfigured / none              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #3   Pending  [Human] Succeeded before copy                         unconfigured││Succeeded before copy             │
+│  #2   Pending  Later pending                                         unconfigured││#3 · Your task · Human            │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: unconfigured / none    │
+│                                                                                  ││Review: unconfigured / none       │
+│                                                                                  ││Validation: unconfigured / none   │
+│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #3 [D Mark done] [F8 More actions]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -39,8 +39,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Pending   |   Queue 2 · History 1
  Queue · Next #2: Later pending
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     [Human] Succeeded before copy <date> 0 <t> -                ││Succeeded before copy                   │
 │                                                                            ││#1 · Done · Human · finished <date>     │
 │                                                                            ││<date>                                  │
@@ -74,32 +74,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Needs approval   |   Queue 2 · History 1
  Queue · Next #3: Cancelled before run
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│  #2   Needs approval Later pending                       unconfigured││Cancelled before run                          │
-│› #3   Pending        [Human] Cancelled before run        unconfigured││#3 · Queued · Human                           │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Persist a real task                     │
-│                                                                      ││                                              │
-│                                                                      ││Check: Survives restart                       │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: unconfigured / none                │
-│                                                                      ││Review: unconfigured / none                   │
-│                                                                      ││Validation: unconfigured / none               │
-│                                                                      ││Remediation: unconfigured / none              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #2   Needs approval Later pending                                   unconfigured││Cancelled before run              │
+│› #3   Pending        [Human] Cancelled before run                    unconfigured││#3 · Queued · Human               │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: unconfigured / none    │
+│                                                                                  ││Review: unconfigured / none       │
+│                                                                                  ││Validation: unconfigured / none   │
+│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #3 [D Mark done] [F8 More actions]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -109,8 +109,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Needs approval   |   Queue 2 · History 1
  Queue · Next #3: Cancelled before run
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Cancelled [Human] Cancelled before run <date> 0 <t> -                ││Cancelled before run                    │
 │                                                                            ││#1 · Cancelled · Human · finished <date>│
 │                                                                            ││<date>                                  │

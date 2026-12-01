@@ -5,7 +5,7 @@
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Finish a progressing verification
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││Check build timed out after 1000 ms.                                    │
 │                                            ││Command: if test -f result.txt; then exit 0; fi; /usr/bin/printf 'suite │
 ╰────────────────────────────────────────────╯│started\nstage 1 complete\n'; sleep 1.3; printf 'suite completed\n'     │
-╭ Activity · #1 · l: all ────────────────────╮│Partial output:                                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│Partial output:                                                         │
 │• Supervisor yielded this attempt for resume││suite started                                                           │
 │• Paused; useful work and session retained  ││stage 1 complete                                                        │
 │• Pause requested; stopping worker          ││Full log:                                                               │
@@ -75,7 +75,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Finish a progressing verification
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
@@ -90,7 +90,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││stage 1 complete                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│Check build timed out after 1000 ms.                                    │
-╭ Activity · #1 · l: all ────────────────────╮│Command: /usr/bin/printf 'suite started\nstage 1 complete\n'; sleep     │
+╭ Activity · #1 ───────────────────[l Events]╮│Command: /usr/bin/printf 'suite started\nstage 1 complete\n'; sleep     │
 │• Supervisor yielded this attempt for resume││1.3; printf 'suite completed\n'                                         │
 │• Paused; useful work and session retained  ││Partial output:                                                         │
 │• Pause requested; stopping worker          ││suite started                                                           │

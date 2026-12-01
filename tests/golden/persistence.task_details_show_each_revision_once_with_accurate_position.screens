@@ -5,7 +5,7 @@
  Queue · last task             ╭ Task details / attempts ───────────────────────────────────────────────────╮
  #1 Current ready revision     │#1 v3 · Needs approval · ai                                                 │
  Pending revision 3 · needs app│Current ready revision                                                      │
-╭ Status · Enter: details ─────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │──────────────────────────────╮
+╭ Status ──────────────────────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │───────────────[Enter Details]╮
 │Needs approval · AI           │completion                                                                  │                              │
 │No attempts yet               │Current Revision 2 · Current ready revision                                 │                              │
 │Run blocked (10) · u Readiness│Approval: ready · human: owner · Category: code (built-in, checks apply)    │──────────────────────────────╯
@@ -20,7 +20,7 @@
 │                              │Earlier Revision 1 · Original revision                                      │                              │
 │                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
 ╰──────────────────────────────│Goal: Persist a real task                                                   │                              │
-╭ Activity · #1 · l: all ──────│Acceptance: 1: Survives restart                                             │                              │
+╭ Activity · #1 ───────────────│Acceptance: 1: Survives restart                                             │                              │
 │• #1 revision 3 saved         │execution: unconfigured                                                     │                              │
 │• #1 revision 2 saved         │review: unconfigured                                                        │                              │
 │• #1 created: Original revisio│validation: unconfigured                                                    │                              │

@@ -4,6 +4,7 @@ mod catalog;
 mod current;
 mod dialog;
 mod projects;
+mod queue_move;
 mod text;
 
 pub(crate) use text::OutputCache;
@@ -360,6 +361,13 @@ fn buttons(frame: &mut Frame, app: &mut App, area: Rect, controls: &[(&str, Acti
         );
         app.hits.push((rect, action));
     }
+}
+
+/// Put a button on the panel's title row and leave the rest of the panel selectable.
+fn panel_button(frame: &mut Frame, app: &mut App, area: Rect, label: &str, action: Action) {
+    let width = text::width(label) as u16 + 2;
+    let rect = Rect::new(area.right() - width - 1, area.y, width, 1);
+    buttons(frame, app, rect, &[(label, action)], false);
 }
 
 fn draw_information(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) {

@@ -5,7 +5,7 @@
  Until <date> · continues automatically
  #1 Rate limited
  Waiting for provider reset · Until <date> · continues automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Waiting for provider reset · AI             ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Resumes in <t>                              │╰────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │Execution   ! waiting                       ││reached"},"type":"turn.failed"}                     │
 │                                            ││Automatic rate-limit backoff; Pause stops the       │
 ╰────────────────────────────────────────────╯│scheduler without discarding the wait or session    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• Provider rate limited; retrying <date>    ││                                                    │
 │ <date> with the same attempt and session   ││                                                    │
 │• Workflow · Implement · repair round 0/10  ││                                                    │
@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Rate limited
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────╯
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ! interrupted                   ││reached"},"type":"turn.failed"}                     │
 │                                            ││Automatic rate-limit backoff; Pause stops the       │
 ╰────────────────────────────────────────────╯│scheduler without discarding the wait or session    │
-╭ Activity · #1 · l: all ────────────────────╮│Automatic continuation stopped; resume eligibility  │
+╭ Activity · #1 ───────────────────[l Events]╮│Automatic continuation stopped; resume eligibility  │
 │• Supervisor yielded this attempt for resume││is retained                                         │
 │• Paused during a provider limit wait;      ││                                                    │
 │  Resume tries again now                    ││                                                    │

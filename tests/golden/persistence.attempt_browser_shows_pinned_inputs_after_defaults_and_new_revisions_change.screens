@@ -5,7 +5,7 @@
  Queue · last ta│Outcome: Historical failed outcome                                          │
  #1 New ready in│Output page 1 / 1 · chunk 1 / 1 · 0 records · newest first · snapshot #0    │
  Pending revisio│No output records on this page.                                             │
-╭ Status · Enter│                                                                            │───────────────╮
+╭ Status ───────│                                                                            │[Enter Details]╮
 │Needs approval │                                                                            │               │
 │Attempt 1      │Attempt inputs: revision 1 · session 1                                      │               │
 │Model codex/old│Revision 1 · Historical intent                                              │───────────────╯
@@ -44,7 +44,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last ta│Goal: Original pinned goal                                                  │
  #1 New ready in│Acceptance: 1: Original pinned criterion                                    │
  Pending revisio│execution: codex/old-role-0 / high                                          │
-╭ Status · Enter│review: codex/old-role-1 / low                                              │───────────────╮
+╭ Status ───────│review: codex/old-role-1 / low                                              │[Enter Details]╮
 │Needs approval │validation: codex/old-role-2 / none                                         │               │
 │Attempt 1      │remediation: codex/old-role-3 / medium                                      │               │
 │Model codex/old│Attempt limit: 7 · Task limit: 2 min 3 s · Stage limit: Off                 │───────────────╯
@@ -83,7 +83,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last ta│Usage: 1 calls · uncached unknown · cache read unknown · cache write        │
  #1 New ready in│unknown · output unknown · ? new tokens                                     │
  Pending revisio│execution: codex/old-role-0 / high · 1 calls · uncached unknown · cache     │
-╭ Status · Enter│read unknown · cache write unknown · output unknown · ? new tokens ·        │───────────────╮
+╭ Status ───────│read unknown · cache write unknown · output unknown · ? new tokens ·        │[Enter Details]╮
 │Needs approval │provider time <t>                                                           │               │
 │Attempt 1      │                                                                            │               │
 │Model codex/old│#1 v6 · Needs approval · ai                                                 │───────────────╯
@@ -122,7 +122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last ta│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │
  #1 New ready in│completion                                                                  │
  Pending revisio│Current Revision 2 · New ready intent                                       │
-╭ Status · Enter│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │───────────────╮
+╭ Status ───────│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │[Enter Details]╮
 │Needs approval │Goal: New ready goal                                                        │               │
 │Attempt 1      │Acceptance: 1: Survives restart                                             │               │
 │Model codex/old│execution: codex/new-default-1 / xhigh                                      │───────────────╯

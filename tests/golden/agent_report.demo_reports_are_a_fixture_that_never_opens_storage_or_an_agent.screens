@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used  ╭ Agent reports · demo workspace ────────────────────────────────────────────╮────────────────────╯
@@ -158,7 +158,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Question (blank: explain the current state)                                 │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│Task ID (blank: current task)                                               │                    │
-╭ Activity · l: all ─│                                                                            │                    │
+╭ Activity ──────────│                                                                            │                    │
 │• Check failed · #1 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │• Execution stopped │                                                                            │                    │
 │• Stopped for a deci│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used  ╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮────────────────────╯
@@ -195,7 +195,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │PROGRESS (no report yet)                                                    │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · l: all ─│s stop · [ ] older/newer · b reports · Esc: close, it keeps running         │                    │
+╭ Activity ──────────│s stop · [ ] older/newer · b reports · Esc: close, it keeps running         │                    │
 │• Check failed · #1 │                                                                            │                    │
 │• Execution stopped │[Copy] [s Stop] [Older] [Newer] [b Reports] [Up] [Down] [Close]             │                    │
 │• Stopped for a deci│                                                                            │                    │
@@ -217,7 +217,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 1 · step <n>/6╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮                    │
 │Budget 1 of 3 used  │Agent report #3 · Running                                                   │────────────────────╯
@@ -232,7 +232,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │PROGRESS (no report yet)                                                    │                    │
 │                    │» Reading the demo task's attempts and events                               │                    │
 ╰────────────────────│» The demo check failed on its last run                                     │                    │
-╭ Activity · l: all ─│» The demo workspace has disk space to spare                                │                    │
+╭ Activity ──────────│» The demo workspace has disk space to spare                                │                    │
 │• Check failed · #1 │                                                                            │                    │
 │• Execution stopped │s stop · [ ] older/newer · b reports · Esc: close, it keeps running         │                    │
 │• Stopped for a deci│                                                                            │                    │
@@ -254,7 +254,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: App│                                                                            │
  #1 Recover a failed │WHAT HAPPENED                                                               │
  Failed · r Retry kee│The demo check failed and the demo task stopped.                            │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Failed · AI         │CAUSE                                                                       │                    │
 │Attempt 1 · step <n>/6│A simulated assertion no longer matches the simulated output.               │                    │
 │Budget 1 of 3 used  │                                                                            │────────────────────╯
@@ -269,7 +269,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
 ╰────────────────────│Model: codex/demo-operator                                                  │                    │
-╭ Activity · l: all ─│Started <date> · took <t>                                                   │                    │
+╭ Activity ──────────│Started <date> · took <t>                                                   │                    │
 │• Check failed · #1 │Usage: tokens not reported                                                  │                    │
 │• Execution stopped │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 │• Stopped for a deci│                                                                            │                    │
@@ -291,7 +291,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 1 · step <n>/6╭ Agent report #2 · Stopped · demo workspace ────────────────────────────────╮                    │
 │Budget 1 of 3 used  │Agent report #2 · Stopped                                                   │────────────────────╯
@@ -306,7 +306,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│WHAT IT HAD FOUND                                                           │                    │
-╭ Activity · l: all ─│» Reading the demo task's attempts and events                               │                    │
+╭ Activity ──────────│» Reading the demo task's attempts and events                               │                    │
 │• Check failed · #1 │                                                                            │                    │
 │• Execution stopped │[ ] older/newer · b reports · Wheel / PgUp / PgDn: scroll · Esc: close      │                    │
 │• Stopped for a deci│                                                                            │                    │
@@ -327,7 +327,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Projects · 0 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
+ Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │The simulator has one mock workspace.                                                                                 │
 │Start without --demo╭ Agent reports · demo workspace ────────────────────────────────────────────╮                    │

@@ -10,7 +10,7 @@
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -22,7 +22,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
 │• #2 revision 2 saved                       ││                                                                        │
 │• #2 created: Second task needs review model││                                                                        │
 │                                            ││                                                                        │
@@ -47,7 +47,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automat│OK · Approval                                                               │                    ┃
 ┃Next: Fix the cause,│OK · Task                                                                   │                    ┃
 ┗━━━━━━━━━━━━━━━━━━━━│OK · execution model                                                        │━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: det│BLOCK · review model: No model selected → m Models                          │────────────────────╮
+╭ Status ────────────│BLOCK · review model: No model selected → m Models                          │─────[Enter Details]╮
 │Pending · AI        │OK · validation model                                                       │                    │
 │No attempts yet     │OK · remediation model                                                      │                    │
 │Run blocked (1) · u │OK · Writable workers (execution and repair) · Agent network Off · Codex    │────────────────────╯
@@ -59,7 +59,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│Queue: stopped · command conflict: Configure all four task roles in Models  │                    │
-╭ Activity · #2 · l: │(codex, claude or opencode); defaults only apply to new tasks               │                    │
+╭ Activity · #2 ─────│(codex, claude or opencode); defaults only apply to new tasks               │                    │
 │• #2 revision 2 save│                                                                            │                    │
 │• #2 created: Second│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
@@ -84,7 +84,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -96,7 +96,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
 │• #2 revision 3 saved                       ││                                                                        │
 │• #2 revision 2 saved                       ││                                                                        │
 │• #2 created: Second task needs review model││                                                                        │

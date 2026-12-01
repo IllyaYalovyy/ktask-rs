@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
  #1 Origin task
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified              │
 │Attempt 1                                   ││Proof: result.txt contains verified                      │
 │Step: Execution                             ││Follow-ups: #3, #4 · Queue for details                   │
@@ -17,7 +17,7 @@
 │Execution   … running                       ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
 │• Workflow · Implement · repair round 0/10  ││                                                         │
 │• Current task attempt recorded             ││                                                         │
 │• #1 created: Origin task                   ││                                                         │
@@ -35,28 +35,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · supervisor alive · <t> |   Queue 4 · History 0
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
  Queue · 4 shown / 4 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 4 · Model ──────────────────────────────────────╮╭ Details · click for full ──────────────╮
-│› #1   Running        Origin task             codex/execution││Origin task                             │
-│  #2   Pending        Later task              codex/execution││#1 · Running · AI                       │
-│  #3   Needs approval Discovered follow-up    codex/execution││                                        │
-│  #4   Needs approval Second discovery        codex/execution││Goal: Create result.txt containing      │
-│                                                             ││verified                                │
-│                                                             ││                                        │
-│                                                             ││Check: result.txt contains verified     │
-│                                                             ││                                        │
-│                                                             ││Attempts: 1 · ? new tokens              │
-│                                                             ││Follow-up #3: Discovered follow-up      │
-│                                                             ││Follow-up #4: Second discovery          │
-│                                                             ││                                        │
-│                                                             ││Models:                                 │
-│                                                             ││Execution: codex/execution / none       │
-│                                                             ││Review: codex/review / none             │
-│                                                             ││Validation: codex/validation / none     │
-│                                                             ││Remediation: codex/remediation / none   │
-│                                                             ││Attempt 1 · Running · Active <t>        │
-│                                                             ││1 calls · uncached unknown · cache read │
-╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 4 ─────────────────────────────────────────────────────────╮╭ Details ────────────────────╮
+│› #1   Running        Origin task                                       ││Origin task                  │
+│  #2   Pending        Later task                                        ││#1 · Running · AI            │
+│  #3   Needs approval Discovered follow-up                              ││                             │
+│  #4   Needs approval Second discovery                                  ││Goal: Create result.txt      │
+│                                                                        ││containing verified          │
+│                                                                        ││                             │
+│                                                                        ││Check: result.txt contains   │
+│                                                                        ││verified                     │
+│                                                                        ││                             │
+│                                                                        ││Attempts: 1 · ? new tokens   │
+│                                                                        ││Follow-up #3: Discovered     │
+│                                                                        ││follow-up                    │
+│                                                                        ││Follow-up #4: Second         │
+│                                                                        ││discovery                    │
+│                                                                        ││                             │
+│                                                                        ││Models:                      │
+│                                                                        ││Execution: codex/execution / │
+│                                                                        ││none                         │
+│                                                                        ││Review: codex/review / none  │
+╰────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -67,7 +67,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Que│Current Revision 1 · Origin task                                            │ted
  #1 Origin ta│Approval: ready · human: owner · Category: code (built-in, checks apply)    │
  Workflow · I│Goal: Create result.txt containing verified                                 │
-╭ Status · En│Acceptance: 1: result.txt contains verified                                 │─────────────╮
+╭ Status ────│Acceptance: 1: result.txt contains verified                                 │nter Details]╮
 │Running · AI│execution: codex/execution / none                                           │             │
 │Attempt 1   │review: codex/review / none                                                 │             │
 │Step: Execut│validation: codex/validation / none                                         │             │
@@ -98,14 +98,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
  #1 Origin task
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Create result.txt containing ve…│
 │Attempt 1                   ││Proof: result.txt contains verified   │
 │Step: Execution             ││Follow-ups: #3, #4 · Queue for details│
 │Tokens none reported yet    │╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following · attempt 1 · o: repo╮
 ╰────────────────────────────╯│Execution started; results require    │
-╭ Activity · #1 · l: all ────╮│checks, review and validation         │
+╭ Activity · #1 ───[l Events]╮│checks, review and validation         │
 │• Workflow · Implement ·    ││execution: codex/execution · new      │
 │  repair round 0/10         ││session                               │
 │• Current task attempt      ││                                      │
@@ -120,20 +120,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · supervisor alive · <t> |   Queue 4 · History
  Session: Queue · running · Workflow · Implement · repair round 0/10 …
  Queue · 4 shown / 4 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 4 ─────────────────────────╮╭ Details · click for full ╮
-│› #1   Running        Origin task       ││Origin task               │
-│  #2   Pending        Later task        ││#1 · Running · AI         │
-│  #3   Needs approval Discovered follow…││                          │
-│  #4   Needs approval Second discovery  ││Goal: Create result.txt   │
-│                                        ││containing verified       │
-│                                        ││                          │
-│                                        ││Check: result.txt contains│
-│                                        ││verified                  │
-│                                        ││                          │
-│                                        ││Attempts: 1 · ? new tokens│
-│                                        ││Follow-up #3: Discovered  │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 4 ─────────────────────────────────────────────────────╮
+│› #1   Running        Origin task                                   │
+│  #2   Pending        Later task                                    │
+│  #3   Needs approval Discovered follow-up                          │
+│  #4   Needs approval Second discovery                              │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -167,7 +167,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
  #3 Discovered follow-up
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Needs approval · AI                         ││Goal: Investigate discovered work                        │
 │No attempts yet                             ││Proof: Review the discovery                              │
 │Run blocked (2) · u Readiness               │╰─────────────────────────────────────────────────────────╯
@@ -179,7 +179,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #3 · l: all ────────────────────╮│                                                         │
+╭ Activity · #3 ───────────────────[l Events]╮│                                                         │
 │• #3 follow-up draft from task #1, attempt  ││                                                         │
 │  #1: Discovered follow-up                  ││                                                         │
 │                                            ││                                                         │
@@ -197,28 +197,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Needs approval   |   Queue 2 · History 2
  Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 2 · Model ──────────────────────────────────────╮╭ Details · click for full ──────────────╮
-│› #3   Needs approval Discovered follow-up    codex/execution││Discovered follow-up                    │
-│  #4   Needs approval Second discovery        codex/execution││#3 · Needs approval · AI                │
-│                                                             ││                                        │
-│                                                             ││Goal: Investigate discovered work       │
-│                                                             ││                                        │
-│                                                             ││Check: Review the discovery             │
-│                                                             ││                                        │
-│                                                             ││Attempts: 0 · none yet                  │
-│                                                             ││Follow-up from task #1, attempt #1      │
-│                                                             ││                                        │
-│                                                             ││Models:                                 │
-│                                                             ││Execution: codex/execution / none       │
-│                                                             ││Review: codex/review / none             │
-│                                                             ││Validation: codex/validation / none     │
-│                                                             ││Remediation: codex/remediation / none   │
-│                                                             ││                                        │
-│                                                             ││                                        │
-│                                                             ││                                        │
-│                                                             ││                                        │
-╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 ─────────────────────────────────────────────────────────╮╭ Details ────────────────────╮
+│› #3   Needs approval Discovered follow-up                              ││Discovered follow-up         │
+│  #4   Needs approval Second discovery                                  ││#3 · Needs approval · AI     │
+│                                                                        ││                             │
+│                                                                        ││Goal: Investigate discovered │
+│                                                                        ││work                         │
+│                                                                        ││                             │
+│                                                                        ││Check: Review the discovery  │
+│                                                                        ││                             │
+│                                                                        ││Attempts: 0 · none yet       │
+│                                                                        ││Follow-up from task #1,      │
+│                                                                        ││attempt #1                   │
+│                                                                        ││                             │
+│                                                                        ││Models:                      │
+│                                                                        ││Execution: codex/execution / │
+│                                                                        ││none                         │
+│                                                                        ││Review: codex/review / none  │
+│                                                                        ││Validation: codex/validation │
+│                                                                        ││/ none                       │
+│                                                                        ││Remediation:                 │
+╰────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #3 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -228,25 +228,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 ·╭ Task details / attempts ───────────────────────────────────────────────────╮
  Session: Que│#3 v1 · Needs approval · ai                                                 │
  Queue · 2 sh│Discovered follow-up                                                        │
- Filter: All │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │
+[f Filter: Al│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │
 ╭ Queue · 1 /│completion                                                                  │─────────────╮
-│› #3   Needs│Current Revision 1 · Discovered follow-up                                   │             │
-│  #4   Needs│Approval: draft · ai: worker attempt #1 · Category: code (built-in, checks  │             │
+│› #3   Needs│Current Revision 1 · Discovered follow-up                                   │w-up         │
+│  #4   Needs│Approval: draft · ai: worker attempt #1 · Category: code (built-in, checks  │val · AI     │
 │            │apply)                                                                      │             │
-│            │Goal: Investigate discovered work                                           │d work       │
+│            │Goal: Investigate discovered work                                           │e discovered │
 │            │Acceptance: 1: Review the discovery                                         │             │
 │            │execution: codex/execution / none                                           │             │
-│            │review: codex/review / none                                                 │             │
+│            │review: codex/review / none                                                 │e discovery  │
 │            │validation: codex/validation / none                                         │             │
-│            │remediation: codex/remediation / none                                       │empt #1      │
-│            │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │             │
+│            │remediation: codex/remediation / none                                       │ne yet       │
+│            │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ask #1,      │
 │            │Task usage: none yet                                                        │             │
-│            │Follow-up from task #1, attempt #1                                          │/ none       │
+│            │Follow-up from task #1, attempt #1                                          │             │
 │            │No attempt evidence recorded.                                               │             │
-│            │Find output                                                                 │n / none     │
-│            │▏                                                                           │ion / none   │
-│            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
-│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
+│            │Find output                                                                 │/execution / │
+│            │▏                                                                           │             │
+│            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │view / none  │
+│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │x/validation │
 │            │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │             │
 │            │[Refresh] [Up] [Down] [Close] [Copy]                                        │             │
 ╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
@@ -259,8 +259,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Needs approval   |   Queue 2 · History 2
  Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
  History · 2 shown / 2 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 2 / 2 · Finished Attempts Time Usage ──────────────────╮╭ Details · click for full ─────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 2 / 2 · Finished Attempts Time Usage ──────────────────╮╭ Details ──────────────────────────╮
 │  #2   Done     Later task <date> 1 <t> 210 tkn                   ││Origin task                        │
 │› #1   Done     Origin task <date> 1 <t> 210 tkn                  ││#1 · Done · AI · finished <date>   │
 │                                                                  ││<date>                             │
@@ -290,8 +290,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 ·│remediation: codex/remediation / none                                       │
  Session: Que│Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │
  History · 2 │Task usage: 210 new tokens                                                  │
- Filter: All │Follow-up #3: Discovered follow-up                                          │
-╭ History · 2│Follow-up #4: Second discovery                                              │ull ─────────╮
+[f Filter: Al│Follow-up #3: Discovered follow-up                                          │
+╭ History · 2│Follow-up #4: Second discovery                                              │─────────────╮
 │  #2   Done │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │             │
 │› #1   Done │  Outcome: Checks, independent review and validation passed after 0 repair  │hed <date>   │
 │            │rounds                                                                      │             │

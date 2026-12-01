@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Check · repair round 0/10 · Next #2 · Run requested
  #1 Recover check guardian launch
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Step: Workflow · Check · repair round 0/10  │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││retained; Pause cancels                                                 │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
 │• Supervisor started                        ││                                                                        │

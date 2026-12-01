@@ -5,14 +5,14 @@
  Queue · last task
  #1 Activity visibility
  Run blocked · Missing project check · u Readiness
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Persist a real task             │
 │No attempts yet             ││Proof: Survives restart               │
 │Run blocked (6) · u Readines│╰──────────────────────────────────────╯
 │Model codex/activity-fixtur…│╭ Log · following ─────────────────────╮
 │Budget 0 of 1 used          ││Run is blocked. Press u Readiness for │
 ╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #1 · l: all ────╮│Refresh after setup; Run retries from │
+╭ Activity · #1 ───[l Events]╮│Refresh after setup; Run retries from │
 │• Latest event detailed     ││Current.                              │
 │  context continues here    ││                                      │
 │• Event 8                   ││                                      │
@@ -28,7 +28,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Activity visibility
  Run blocked · Missing project check · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Persist a real task                           │
 │No attempts yet                             ││Proof: Survives restart                             │
 │Run blocked (6) · u Readiness               │╰────────────────────────────────────────────────────╯
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• Latest event detailed context continues   ││                                                    │
 │  here                                      ││                                                    │
 │• Event 8                                   ││                                                    │
@@ -64,12 +64,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: All 1 coding attempts are used.         ┃
 ┃Next: r Retry restarts the attempt count; c Models raises the limit ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Tokens none reported yet    │╰──────────────────────────────────────╯
 ╰────────────────────────────╯╭ Report · attempt 1 · o: raw log ─────╮
-╭ Activity · #1 · l: all ────╮│Outcome: Recorded failure             │
+╭ Activity · #1 ───[l Events]╮│Outcome: Recorded failure             │
 │• Stop event visible        ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]

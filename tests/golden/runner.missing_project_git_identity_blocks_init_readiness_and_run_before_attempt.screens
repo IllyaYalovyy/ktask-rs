@@ -5,7 +5,7 @@
  Queue · last task
  #1 Needs a commit identity              ╭ Execution readiness ───────────────────────────────────────────────────────╮
  Run blocked · Git commit identity: Git u│Run blocked · 1 blocker(s)                                                  │
-╭ Status · Enter: details ───────────────│                                                                            │────────────────────────────────────────╮
+╭ Status ────────────────────────────────│                                                                            │─────────────────────────[Enter Details]╮
 │Pending · AI                            │OK · Execution state                                                        │                                        │
 │No attempts yet                         │OK · Project checks                                                         │                                        │
 │Run blocked (1) · u Readiness           │OK · Approval                                                               │────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                        │BLOCK · Git commit identity: Git user.name and user.email must be           │                                        │
 │                                        │configured for this project → git config user.name 'Your Name' && git       │                                        │
 ╰────────────────────────────────────────│config user.email 'you@example.com'                                         │                                        │
-╭ Activity · #1 · l: all ────────────────│OK · Supervisor ownership                                                   │                                        │
+╭ Activity · #1 ───────────────────[l Eve│OK · Supervisor ownership                                                   │                                        │
 │• #1 created: Needs a commit identity   │OK · Worker ownership                                                       │                                        │
 │                                        │OK · Workspace baseline                                                     │                                        │
 │                                        │                                                                            │                                        │
@@ -44,7 +44,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Needs a commit identity
  Ready · r Run; checks and repair run aut╭ Execution readiness ───────────────────────────────────────────────────────╮
-╭ Status · Enter: details ───────────────│Can run · 0 blocker(s)                                                      │────────────────────────────────────────╮
+╭ Status ────────────────────────────────│Can run · 0 blocker(s)                                                      │─────────────────────────[Enter Details]╮
 │Pending · AI                            │                                                                            │                                        │
 │No attempts yet                         │OK · Execution state                                                        │                                        │
 │Can run · u Readiness                   │OK · Project checks                                                         │────────────────────────────────────────╯
@@ -59,7 +59,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        │OK · Read-only sandbox                                                      │                                        │
 │                                        │OK · Commit identity: Project Author <project@example.com>                  │                                        │
 ╰────────────────────────────────────────│OK · Supervisor ownership                                                   │                                        │
-╭ Activity · #1 · l: all ────────────────│OK · Worker ownership                                                       │                                        │
+╭ Activity · #1 ───────────────────[l Eve│OK · Worker ownership                                                       │                                        │
 │• #1 created: Needs a commit identity   │OK · Workspace baseline                                                     │                                        │
 │                                        │                                                                            │                                        │
 │                                        │After fixing setup, Refresh here or press r on Current. Inspection creates  │                                        │

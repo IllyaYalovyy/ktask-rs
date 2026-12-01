@@ -11,7 +11,7 @@
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -23,7 +23,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: execution effort        ││                                                                        │
 │  "hight" is invalid…                       ││                                                                        │
 │• #1 created: Invalid stored model          ││                                                                        │
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: review effort "hight"   ││                                                                        │
 │  is invalid…                               ││                                                                        │
 │• #1 created: Invalid stored model          ││                                                                        │
@@ -85,7 +85,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -97,7 +97,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: validation effort       ││                                                                        │
 │  "hight" is invalid…                       ││                                                                        │
 │• #1 created: Invalid stored model          ││                                                                        │
@@ -122,7 +122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -134,7 +134,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: remediation effort      ││                                                                        │
 │  "hight" is invalid…                       ││                                                                        │
 │• #1 created: Invalid stored model          ││                                                                        │
@@ -159,7 +159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/typo-model / hight              │╰────────────────────────────────────────────────────────────────────────╯
@@ -171,7 +171,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: execution effort        ││                                                                        │
 │  "hight" is invalid…                       ││                                                                        │
 │• Fixture handoff                           ││                                                                        │
@@ -196,7 +196,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -208,7 +208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: review effort "hight"   ││                                                                        │
 │  is invalid…                               ││                                                                        │
 │• Fixture handoff                           ││                                                                        │
@@ -233,7 +233,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -245,7 +245,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: validation effort       ││                                                                        │
 │  "hight" is invalid…                       ││                                                                        │
 │• Fixture handoff                           ││                                                                        │
@@ -270,7 +270,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The supervisor could not start or continue this task.                                     ┃
 ┃Next: Fix the cause, then r Run (u Readiness lists each blocker)                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -282,7 +282,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: remediation effort      ││                                                                        │
 │  "hight" is invalid…                       ││                                                                        │
 │• Fixture handoff                           ││                                                                        │

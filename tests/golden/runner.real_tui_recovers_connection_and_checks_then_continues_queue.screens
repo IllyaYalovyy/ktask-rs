@@ -5,7 +5,7 @@
  Queue · Next #2: Continue without another Run
  #1 Recover connection and failed check
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified         │
 │No attempts yet                             ││Proof: result.txt contains verified                 │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• #1 created: Recover connection and failed ││                                                    │
 │  check                                     ││                                                    │
 │                                            ││                                                    │
@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
  #1 Recover connection and failed check
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Step: Workflow · Implement · repair round 0…│╰────────────────────────────────────────────────────╯
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ✗ failed                        ││reset"},"type":"turn.failed"}                       │
 │                                            ││Provider turn failed · automatic retry 1/2 after 1s │
 ╰────────────────────────────────────────────╯│· same attempt, work retained; Pause cancels        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• Workflow · Implement · repair round 0/10  ││                                                    │
 │• Supervisor started                        ││                                                    │
 │• Current task attempt recorded             ││                                                    │

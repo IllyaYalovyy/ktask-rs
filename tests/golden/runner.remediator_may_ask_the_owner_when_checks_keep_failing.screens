@@ -5,11 +5,11 @@
  Session: Queue · waiting · Awaiting answer to current task
  #1 Checks keep failing
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Waiting for your answer · r Answer          │╰────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker · r: answer ──────────────╮
+│Model codex/remediation / none              │╭ Question from the worker ────────────────[w Answer]╮
 │Active <t> · waited <t>                     ││Keep or drop the legacy export?                     │
 │Tokens 120 new · 80 cached · 20 out         │╰────────────────────────────────────────────────────╯
 │140 new tokens                              │╭ Report · attempt 1 · o: raw log ───────────────────╮
@@ -17,7 +17,7 @@
 │Repair      ✓ succeeded                     ││                                                    │
 │Checks      ✗ failed                        ││Worker claim (unverified):                          │
 ╰────────────────────────────────────────────╯│Verified result                                     │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• Supervisor yielded this attempt for resume││Supervisor check build · failed                     │
 │• Keep or drop the legacy export?           ││Check build: test counts unavailable                │
 │• Workflow · Remediate · repair round 2/10  ││Check build failed (exit 1)                         │
@@ -36,11 +36,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Awaiting answer to current task
  #1 Checks keep failing
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Waiting fo╭ Answer AI question ────────────────────────────────────────────────────────╮──────────╯
-│Model code│Keep or drop the legacy export?                                             │──────────╮
+│Model code│Keep or drop the legacy export?                                             │[w Answer]╮
 │Active <t>│                                                                            │          │
 │Tokens 120│                                                                            │──────────╯
 │140 new to│                                                                            │──────────╮

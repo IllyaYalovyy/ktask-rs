@@ -626,7 +626,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Repair me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
 │Can run · u Readines╭ Agent fixes · project ─────────────────────────────────────────────────────╮────────────────────╯
@@ -641,7 +641,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │When verified                                                               │                    │
 ╰────────────────────│< Leave the runner paused >   click / Space to change                       │                    │
-╭ Activity · #1 · l: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+╭ Activity · #1 ─────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │• #1 created: Repair│                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -663,7 +663,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Repair me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
 │Can run · u Readines╭ Agent fixes · project ─────────────────────────────────────────────────────╮────────────────────╯
@@ -678,7 +678,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │When verified                                                               │                    │
 ╰────────────────────│< Leave the runner paused >   click / Space to change                       │                    │
-╭ Activity · #1 · l: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+╭ Activity · #1 ─────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │• #1 created: Repair│                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -700,7 +700,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Repair me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -715,7 +715,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │privileges.                                                                 │                    │
 │                    │Never: delete or move projects, touch other projects, shut ktask down,      │                    │
 ╰────────────────────│approve drafts unless told, or write product code (it adds tasks).          │                    │
-╭ Activity · #1 · l: │Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
+╭ Activity · #1 ─────│Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
 │• #1 created: Repair│                                                                            │                    │
 │                    │[Copy] [Start fix] [Cancel] [Up] [Down]                                     │                    │
 │                    │                                                                            │                    │
@@ -737,7 +737,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Repair me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -752,7 +752,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │privileges.                                                                 │                    │
 │                    │Never: delete or move projects, touch other projects, shut ktask down,      │                    │
 ╰────────────────────│approve drafts unless told, or write product code (it adds tasks).          │                    │
-╭ Activity · #1 · l: │Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
+╭ Activity · #1 ─────│Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
 │• #1 created: Repair│                                                                            │                    │
 │                    │[Copy] [Start fix] [Cancel] [Up] [Down]                                     │                    │
 │                    │                                                                            │                    │
@@ -774,7 +774,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Repair me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -789,7 +789,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │privileges.                                                                 │                    │
 │                    │Never: delete or move projects, touch other projects, shut ktask down,      │                    │
 ╰────────────────────│approve drafts unless told, or write product code (it adds tasks).          │                    │
-╭ Activity · #1 · l: │Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
+╭ Activity · #1 ─────│Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
 │• #1 created: Repair│                                                                            │                    │
 │                    │[Copy] [Start fix] [Cancel] [Up] [Down]                                     │                    │
 │                    │                                                                            │                    │
@@ -811,7 +811,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Repair me        │VERIFICATION                                                                │
  Ready · r Run; check│Not verified yet.                                                           │
-╭ Status · Enter: det│- check build: before failed · after not run (before: exit 1)               │────────────────────╮
+╭ Status ────────────│- check build: before failed · after not run (before: exit 1)               │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │STEPS                                                                       │                    │
 │Can run · u Readines│1. [applied] supervisor: Pause the project runner — no runner was running;  │────────────────────╯
@@ -826,7 +826,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │PROGRESS                                                                    │                    │
 │                    │· Fixing from the owner's instruction · codex/operator · time limit 30m 00s │                    │
 ╰────────────────────│· cost limit $5.00                                                          │                    │
-╭ Activity · #1 · l: │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
+╭ Activity · #1 ─────│· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │• #1 created: Repair│limit bounds it                                                             │                    │
 │                    │· Running check build: test -f no-such-file                                 │                    │
 │                    │· Codex is repairing the project                                            │                    │
@@ -848,7 +848,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Repair me        │VERIFICATION                                                                │
  Ready · r Run; check│Not verified yet.                                                           │
-╭ Status · Enter: det│- check build: before failed · after not run (before: exit 1)               │────────────────────╮
+╭ Status ────────────│- check build: before failed · after not run (before: exit 1)               │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │STEPS                                                                       │                    │
 │Can run · u Readines│1. [applied] supervisor: Pause the project runner — no runner was running;  │────────────────────╯
@@ -863,7 +863,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │PROGRESS                                                                    │                    │
 │                    │· Fixing from the owner's instruction · codex/operator · time limit 30m 00s │                    │
 ╰────────────────────│· cost limit $5.00                                                          │                    │
-╭ Activity · #1 · l: │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
+╭ Activity · #1 ─────│· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │• #1 created: Repair│limit bounds it                                                             │                    │
 │                    │· Running check build: test -f no-such-file                                 │                    │
 │                    │· Codex is repairing the project                                            │                    │
@@ -885,7 +885,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
  Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
+╭ Status ────────────│Fixture fix summary.                                                        │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
 │Can run · u Readines│Verified: check build failed before and passes now                          │────────────────────╯
@@ -900,7 +900,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+╭ Activity · #1 ─────│- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
 │• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
@@ -922,7 +922,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
  Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
+╭ Status ────────────│Fixture fix summary.                                                        │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
 │Can run · u Readines│Verified: check build failed before and passes now                          │────────────────────╯
@@ -937,7 +937,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+╭ Activity · #1 ─────│- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
 │• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
@@ -959,7 +959,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
  Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
+╭ Status ────────────│Fixture fix summary.                                                        │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
 │Can run · u Readines│Verified: check build failed before and passes now                          │────────────────────╯
@@ -974,7 +974,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+╭ Activity · #1 ─────│- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
 │• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
@@ -996,7 +996,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
  Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
+╭ Status ────────────│Fixture fix summary.                                                        │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
 │Can run · u Readines│Verified: check build failed before and passes now                          │────────────────────╯
@@ -1011,7 +1011,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+╭ Activity · #1 ─────│- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
 │• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
@@ -1033,7 +1033,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
  Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
+╭ Status ────────────│Fixture fix summary.                                                        │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
 │Can run · u Readines│Verified: check build failed before and passes now                          │────────────────────╯
@@ -1048,7 +1048,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+╭ Activity · #1 ─────│- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
 │• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
@@ -1070,7 +1070,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
  Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
+╭ Status ────────────│Fixture fix summary.                                                        │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
 │Can run · u Readines│Verified: check build failed before and passes now                          │────────────────────╯
@@ -1085,7 +1085,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+╭ Activity · #1 ─────│- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
 │• #1 created: Repair│README.md (timeout 3600000 ms)                                              │                    │
 │                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
@@ -1107,7 +1107,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Repair me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
 │Can run · u Readines╭ Agent reports · project ───────────────────────────────────────────────────╮────────────────────╯
@@ -1122,7 +1122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Task ID (blank: current task)                                               │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · #1 · l: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+╭ Activity · #1 ─────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │• agent fix #2: ktas│                                                                            │                    │
 │  --command 'test -f│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │• #1 created: Repair│                                                                            │                    │
@@ -1144,7 +1144,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Repair me        │WHAT HAPPENED                                                               │
  Ready · r Run; check│The check command is wrong.                                                 │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │It names a missing file.                                                    │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -1159,7 +1159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
 ╰────────────────────│Model: codex/operator                                                       │                    │
-╭ Activity · #1 · l: │Started <date> · took <t>                                                   │                    │
+╭ Activity · #1 ─────│Started <date> · took <t>                                                   │                    │
 │• agent fix #2: ktas│Usage: tokens in 100 · cache read 20 · cache write 0 · out 30               │                    │
 │  --command 'test -f│Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 │• #1 created: Repair│                                                                            │                    │
@@ -1181,7 +1181,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Repair me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
 │Can run · u Readines╭ Agent fixes · project ─────────────────────────────────────────────────────╮────────────────────╯
@@ -1196,7 +1196,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Instruction (when not a report)                                             │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│When verified                                                               │                    │
-╭ Activity · #1 · l: │< Leave the runner paused >   click / Space to change                       │                    │
+╭ Activity · #1 ─────│< Leave the runner paused >   click / Space to change                       │                    │
 │• agent fix #2: ktas│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  --command 'test -f│                                                                            │                    │
 │• #1 created: Repair│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
@@ -1218,7 +1218,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Repair me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Repair me                                                         │
 │No attempts yet                             ││Proof: Delivered                                                        │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -1233,7 +1233,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │privileges.                                                                 │                    │
 │                    │Never: delete or move projects, touch other projects, shut ktask down,      │                    │
 ╰────────────────────│approve drafts unless told, or write product code (it adds tasks).          │                    │
-╭ Activity · #1 · l: │Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
+╭ Activity · #1 ─────│Enter / Ctrl-S: start the fix · Esc: cancel                                 │                    │
 │• agent fix #2: ktas│                                                                            │                    │
 │  --command 'test -f│[Copy] [Start fix] [Cancel] [Up] [Down]                                     │                    │
 │• #1 created: Repair│                                                                            │                    │
@@ -1255,7 +1255,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │- check build: before passed · after not run (before: exit 0)               │
  #1 Repair me        │                                                                            │
  Ready · r Run; check│STEPS                                                                       │
-╭ Status · Enter: det│1. [applied] supervisor: Pause the project runner — no runner was running;  │────────────────────╮
+╭ Status ────────────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
 │Pending · AI        │none starts while the fix works                                             │                    │
 │No attempts yet     │2. [left for the owner] supervisor: Decide whether to keep the check — the  │                    │
 │Can run · u Readines│report marks this step as the owner's                                       │────────────────────╯
@@ -1270,7 +1270,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │PROGRESS                                                                    │                    │
 │                    │· Fixing from report #1 · codex/operator · time limit 30m 00s · cost limit  │                    │
 ╰────────────────────│$5.00                                                                       │                    │
-╭ Activity · #1 · l: │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
+╭ Activity · #1 ─────│· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │• agent fix #2: ktas│limit bounds it                                                             │                    │
 │  --command 'test -f│· Running check build: test -f README.md                                    │                    │
 │• #1 created: Repair│· Codex is repairing the project                                            │                    │
@@ -1292,7 +1292,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │NOT DONE: Stopped by owner                                                  │
  #1 Repair me        │The runner stays paused.                                                    │
  Ready · r Run; check│                                                                            │
-╭ Status · Enter: det│VERIFICATION                                                                │────────────────────╮
+╭ Status ────────────│VERIFICATION                                                                │─────[Enter Details]╮
 │Pending · AI        │Not verified: the fix ended before its verification                         │                    │
 │No attempts yet     │- check build: before passed · after not run (before: exit 0)               │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -1307,7 +1307,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │CHANGED (files, settings, where work went)                                  │                    │
 │                    │Nothing recorded.                                                           │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · #1 · l: │WHAT REMAINS                                                                │                    │
+╭ Activity · #1 ─────│WHAT REMAINS                                                                │                    │
 │• agent fix #2: ktas│- left for the owner: Decide whether to keep the check — the report marks   │                    │
 │  --command 'test -f│this step as the owner's                                                    │                    │
 │• #1 created: Repair│- left for the owner: Continue the queue — the runner stays paused: the fix │                    │
@@ -1329,7 +1329,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │The runner stays paused (ktask run continues).                              │
  #1 Repair me        │                                                                            │
  Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Status · Enter: det│Fixture fix summary.                                                        │────────────────────╮
+╭ Status ────────────│Fixture fix summary.                                                        │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │VERIFICATION                                                                │                    │
 │Can run · u Readines│Verified: check build failed before and passes now                          │────────────────────╯
@@ -1344,7 +1344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│CHANGED (files, settings, where work went)                                  │                    │
-╭ Activity · #1 · l: │- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
+╭ Activity · #1 ─────│- setting check build: test -f no-such-file (timeout 3600000 ms) -> test -f │                    │
 │• agent fix #2: ktas│README.md (timeout 3600000 ms)                                              │                    │
 │  --command 'test -f│                                                                            │                    │
 │• #1 created: Repair│WHAT REMAINS                                                                │                    │
@@ -1366,7 +1366,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │NOT DONE: Stopped by owner                                                  │
  #1 Repair me        │The runner stays paused.                                                    │
  Ready · r Run; check│                                                                            │
-╭ Status · Enter: det│VERIFICATION                                                                │────────────────────╮
+╭ Status ────────────│VERIFICATION                                                                │─────[Enter Details]╮
 │Pending · AI        │Not verified: the fix ended before its verification                         │                    │
 │No attempts yet     │- check build: before passed · after not run (before: exit 0)               │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -1381,7 +1381,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │CHANGED (files, settings, where work went)                                  │                    │
 │                    │Nothing recorded.                                                           │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · #1 · l: │WHAT REMAINS                                                                │                    │
+╭ Activity · #1 ─────│WHAT REMAINS                                                                │                    │
 │• agent fix #2: ktas│- left for the owner: Decide whether to keep the check — the report marks   │                    │
 │  --command 'test -f│this step as the owner's                                                    │                    │
 │• #1 created: Repair│- left for the owner: Continue the queue — the runner stays paused: the fix │                    │
@@ -1402,8 +1402,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 1 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
-╭ Projects · 1 / 1 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 1 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
 │› * project Ready   1 queued · #1 Repair me                           ││project · open                                │
 │                    ╭ Agent fixes · project ─────────────────────────────────────────────────────╮---------------/ktas│
 │                    │An agent repairs this project on this host, records every change and        │project             │
@@ -1439,7 +1439,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending│Agent fix #3 · Stopped                                                      │
  Queue · last task   │NOT DONE: Stopped by owner                                                  │
  Projects · 1 registe│The runner stays paused.                                                    │
- Each project keeps i│                                                                            │
+ Click a project row │                                                                            │
 ╭ Projects · 1 / 1 · │VERIFICATION                                                                │────────────────────╮
 │› * project Ready   │Not verified: the fix ended before its verification                         │                    │
 │                    │- check build: before passed · after not run (before: exit 0)               │---------------/ktas│

@@ -184,9 +184,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Queue · 0 shown / 0 ╭ Add task ──────────────────────────────────────────────────────────────────╮
- Filter: All  |  Sear│Save creates a task in this project. Blank execution fields use project     │
+[f Filter: All] [/ Se│Save creates a task in this project. Blank execution fields use project     │
 ╭ Queue · 0 / 0 · Mod│defaults; with a new model, blank effort means none.                        │────────────────────╮
-│No tasks here.      │Needs review creates a draft.                                               │                    │
+│No tasks here.      │Needs review creates a draft.                                               │ed.                 │
 │                    │Title                                                                       │                    │
 │                    │▏                                                                           │                    │
 │                    │Goal                                                                        │                    │
@@ -218,8 +218,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 [u Readiness] [F8 More actions]
 Default review lenses: security, simplicity; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -229,9 +229,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Queue · 0 shown / 0 ╭ Add task ──────────────────────────────────────────────────────────────────╮
- Filter: All  |  Sear│Save creates a task in this project. Blank execution fields use project     │
+[f Filter: All] [/ Se│Save creates a task in this project. Blank execution fields use project     │
 ╭ Queue · 0 / 0 · Mod│defaults; with a new model, blank effort means none.                        │────────────────────╮
-│No tasks here.      │Needs review creates a draft.                                               │                    │
+│No tasks here.      │Needs review creates a draft.                                               │ed.                 │
 │                    │Title                                                                       │                    │
 │                    │Chosen lenses                                                               │                    │
 │                    │Goal                                                                        │                    │
@@ -263,8 +263,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 [u Readiness] [F8 More actions]
 Default review lenses: security, simplicity; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -274,25 +274,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #1   Pending  Chosen lenses                          codex/execution││Chosen lenses                                 │
-│                                                                      ││#1 · Ready · AI                               │
-│                                                                      ││                                              │
-│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮ntaining verified   │
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Pending  Chosen lenses                                      codex/execution││Chosen lenses                     │
+│                                                                                  ││#1 · Ready · AI                   │
+│                                                                                  ││                                  │
+│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮esult.txt containing│
 │                    │#1 v1 · Pending · ai                                                        │                    │
-│                    │Chosen lenses                                                               │ verified           │
-│                    │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │                    │
+│                    │Chosen lenses                                                               │                    │
+│                    │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │txt contains        │
 │                    │after completion                                                            │                    │
 │                    │Current Revision 1 · Chosen lenses                                          │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │                    │
-│                    │Review lenses: concurrency, security                                        │ / none             │
-│                    │Goal: Create result.txt containing verified                                 │e                   │
-│                    │Acceptance: 1: result.txt contains verified                                 │on / none           │
-│                    │execution: codex/execution / none                                           │tion / none         │
-│                    │review: codex/review / none                                                 │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │none yet            │
+│                    │Review lenses: concurrency, security                                        │                    │
+│                    │Goal: Create result.txt containing verified                                 │                    │
+│                    │Acceptance: 1: result.txt contains verified                                 │ex/execution / none │
+│                    │execution: codex/execution / none                                           │review / none       │
+│                    │review: codex/review / none                                                 │dex/validation /    │
 │                    │validation: codex/validation / none                                         │                    │
-│                    │remediation: codex/remediation / none                                       │                    │
+│                    │remediation: codex/remediation / none                                       │odex/remediation /  │
 │                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │No attempt evidence recorded.                                               │                    │
@@ -303,13 +303,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                    │
 │                    │[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

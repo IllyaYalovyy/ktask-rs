@@ -951,7 +951,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     // Start from Projects, for the project selected there.
     press(&mut t, mouse, "0 Projects", "0")?;
     t.screen("projects", |s| s.contains("Projects · 2 registered"))?;
-    press(&mut t, mouse, "another", "k")?;
+    press(&mut t, mouse, "↑ Select", "k")?;
     shows(&mut t, mouse, "other project selected", &["›   another"])?;
     press(&mut t, mouse, "i Investigate", "i")?;
     shows(&mut t, mouse, "projects form", &["Agent reports · another"])?;
@@ -980,7 +980,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     close(&mut t, mouse, "Projects · 2 registered")?;
 
     // Read the open project's past report from Projects.
-    press(&mut t, mouse, "* project", "j")?;
+    press(&mut t, mouse, "↓ Select", "j")?;
     shows(&mut t, mouse, "own project selected", &["› * project"])?;
     press(&mut t, mouse, "i Investigate", "i")?;
     shows(

@@ -49,42 +49,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  Queue · 0 shown / 0 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 0 / 0 · Model ─────────────────────────────────────────╮╭ Details · click for full ────────────────╮
-│No tasks here.                                                  ││Nothing selected.                         │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find]
+╭ Queue · 0 / 0 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
+│No tasks here.                                                             ││Nothing selected.              │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 [u Readiness] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

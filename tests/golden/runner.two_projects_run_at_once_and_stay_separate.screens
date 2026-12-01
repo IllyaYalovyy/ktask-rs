@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
  #1 Alpha task
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Step: Execution                             │╰──────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │Execution   … running                       ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Workflow · Implement · repair round 0/10  ││                                                              │
 │• Supervisor started                        ││                                                              │
 │• Current task attempt recorded             ││                                                              │
@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
  #2 Beta task
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Step: Execution                             │╰──────────────────────────────────────────────────────────────╯
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   … running                       ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #2 · l: all ────────────────────╮│                                                              │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                              │
 │• Workflow · Implement · repair round 0/10  ││                                                              │
 │• Supervisor started                        ││                                                              │
 │• Current task attempt recorded             ││                                                              │
@@ -71,7 +71,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #2 Beta task
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
@@ -83,7 +83,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ! interrupted                   ││                                                              │
 │                                            ││                                                              │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #2 · l: all ────────────────────╮│                                                              │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                              │
 │• Supervisor yielded this attempt for resume││                                                              │
 │• Paused; useful work and session retained  ││                                                              │
 │• Pause requested; stopping worker          ││                                                              │

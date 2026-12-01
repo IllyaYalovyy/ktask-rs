@@ -5,14 +5,14 @@
  Queue · Next #2: Next task
  #1 Normal review and fix cycle
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
 │Can run · u Readiness       │╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following ─────────────────────╮
 │Budget 0 of 1 used          ││Ready. r starts an attempt in the     │
 ╰────────────────────────────╯│background supervisor; this pane      │
-╭ Activity · #1 · l: all ────╮│follows its log.                      │
+╭ Activity · #1 ───[l Events]╮│follows its log.                      │
 │• #1 revision 2 saved       ││Defaults and checks live in Config; c │
 │• #1 created: Normal review ││pins models for this task.            │
 │  and fix cycle             ││                                      │
@@ -51,14 +51,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Next task
  #1 Normal review and fix cycle
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Create result.txt containing ve…│
 │No attempts yet             ││Proof: result.txt contains verified   │
 │Can run · u Readiness       │╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following ─────────────────────╮
 │Budget 0 of 1 used          ││Ready. r starts an attempt in the     │
 ╰────────────────────────────╯│background supervisor; this pane      │
-╭ Activity · #1 · l: all ────╮│follows its log.                      │
+╭ Activity · #1 ───[l Events]╮│follows its log.                      │
 │• #1 revision 2 saved       ││Defaults and checks live in Config; c │
 │• #1 created: Normal review ││pins models for this task.            │
 │  and fix cycle             ││                                      │
@@ -80,11 +80,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The worker's rounds and the remediator's┃
 ┃turns are used up; what to accept or change is your decision.       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Create result.txt containing ve…│
 │Attempt 1                   ││Proof: result.txt contains verified   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
+╭ Activity · #1 ───[l Events]╮╭ Report · attempt 1 · o: raw log ─────╮
 │• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
@@ -97,7 +97,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Next task
  #1 Normal review and fix cycle
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -109,7 +109,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 revision 2 saved                       ││                                                                        │
 │• #1 created: Normal review and fix cycle   ││                                                                        │
 │                                            ││                                                                        │
@@ -159,7 +159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Next task
  #1 Normal review and fix cycle
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -171,7 +171,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 revision 2 saved                       ││                                                                        │
 │• #1 created: Normal review and fix cycle   ││                                                                        │
 │                                            ││                                                                        │
@@ -196,7 +196,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃your decision.                                                                                                        ┃
 ┃Next: Read the latest findings, then e Edit the task or c Models and r Retry, or D Mark done                          ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/validation / none               │╰────────────────────────────────────────────────────────────────────────╯
@@ -204,7 +204,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Tokens 240 new · 160 cached · 40 out        ││Outcome: Remediation did not finish the task after 3 remediator turns.  │
 │280 new tokens                              ││Work and evidence are retained.                                         │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│Worker claim (unverified):                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│Worker claim (unverified):                                              │
 │• Remediation did not finish the task after ││Verified result                                                         │
 │  3 remediator turns. Work and evidence are…││                                                                        │
 │• Workflow · Remediate · repair round 10/10 ││Review · fixes requested · codex/review verdict: Review findings to     │

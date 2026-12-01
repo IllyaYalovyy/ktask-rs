@@ -5,14 +5,14 @@
  Queue · Next #2: AI work waiting behind the owner
  #1 Owner decision
  Human task · D Mark done when it is done
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · Human             ││Goal: Decide                          │
 │No attempts yet             ││Proof: Decision recorded              │
 │Run blocked (1) · u Readines│╰──────────────────────────────────────╯
 │Model codex/execution / none│╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Human task: do the work, then D Mark  │
 ╰────────────────────────────╯│done.                                 │
-╭ Activity · #1 · l: all ────╮│                                      │
+╭ Activity · #1 ───[l Events]╮│                                      │
 │• #1 created: Owner decision││                                      │
 │                            ││                                      │
 │                            ││                                      │
@@ -27,20 +27,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: AI work waiting behind the owner
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
-│  #1   Pending  [Human] Owner decision  ││AI work waiting behind the│
-│› #2   Pending  AI work waiting behind …││owner                     │
-│                                        ││#2 · Queued · AI          │
-│                                        ││                          │
-│                                        ││Goal: Create result.txt   │
-│                                        ││containing verified       │
-│                                        ││                          │
-│                                        ││Check: result.txt contains│
-│                                        ││verified                  │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ────────────────────────────────────────────╮
+│  #1   Pending  [Human] Owner decision                              │
+│› #2   Pending  AI work waiting behind the owner                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: AI work waiting behind the owner
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ──────────────────────────────────────────────────────╮
 │› #2 [D Mark done]                                                  │
 │  [a Add]                                                           │
@@ -74,7 +74,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: AI work waiting behind the owner
  #1 Owner decision
  Human task · D Mark done when it is done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · Human                             ││Goal: Decide                                                            │
 │No attempts yet                             ││Proof: Decision recorded                                                │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 created: Owner decision                ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -104,28 +104,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: AI work waiting behind the owner
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│  #1   Pending  [Human] Owner decision                 codex/execution││AI work waiting behind the owner              │
-│› #2   Pending  AI work waiting behind the owner       codex/execution││#2 · Queued · AI                              │
-│                                                                      ││                                              │
-│                                                                      ││Goal: Create result.txt containing verified   │
-│                                                                      ││                                              │
-│                                                                      ││Check: result.txt contains verified           │
-│                                                                      ││                                              │
-│                                                                      ││Attempts: 0 · none yet                        │
-│                                                                      ││                                              │
-│                                                                      ││Models:                                       │
-│                                                                      ││Execution: codex/execution / none             │
-│                                                                      ││Review: codex/review / none                   │
-│                                                                      ││Validation: codex/validation / none           │
-│                                                                      ││Remediation: codex/remediation / none         │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-│                                                                      ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending  [Human] Owner decision                             codex/execution││AI work waiting behind the owner  │
+│› #2   Pending  AI work waiting behind the owner                   codex/execution││#2 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Create result.txt containing│
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: result.txt contains        │
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││Review: codex/review / none       │
+│                                                                                  ││Validation: codex/validation /    │
+│                                                                                  ││none                              │
+│                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [Enter Details] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -135,7 +135,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: AI work waiting behind the owner
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› #2 [D Mark done]                                                                                                    │
 │  [a Add]                                                                                                             │

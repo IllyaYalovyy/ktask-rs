@@ -4,8 +4,8 @@
  No current task   | ╭ Task details / attempts ───────────────────────────────────────────────────╮
  Session: Run one · c│#1 Change a screen                                                          │ter 0 repair rounds
  History · 1 shown / │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- Filter: All  |  Sear│Outcome: Checks, independent review and validation passed after 0 repair    │
-╭ History · 1 / 1 · F│rounds                                                                      │ full ──────────────╮
+[f Filter: All] [/ Se│Outcome: Checks, independent review and validation passed after 0 repair    │
+╭ History · 1 / 1 · F│rounds                                                                      │────────────────────╮
 │› #1   Done     Chan│                                                                            │                    │
 │                    │Changed-screens report: artifact #1 (its text is in Transcripts)            │ished <date>        │
 │                    │Recorded steps (select Reviews or Failures for findings)                    │                    │
@@ -41,8 +41,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Run one · c│Outcome: Checks, independent review and validation passed after 0 repair    │ter 0 repair rounds
  History · 1 shown / │rounds                                                                      │
- Filter: All  |  Sear│Supervisor check transcripts · 2 artifact(s)                                │
-╭ History · 1 / 1 · F│Artifact 1 / 2 · changed-screens.txt · 106 bytes                            │ full ──────────────╮
+[f Filter: All] [/ Se│Supervisor check transcripts · 2 artifact(s)                                │
+╭ History · 1 / 1 · F│Artifact 1 / 2 · changed-screens.txt · 106 bytes                            │────────────────────╮
 │› #1   Done     Chan│Chunk 1 / 1                                                                 │                    │
 │                    │Changed screens report.                                                     │ished <date>        │
 │                    │=== NEW ui · opened · 80x24 · keyboard ===                                  │                    │
@@ -78,7 +78,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  │#1 Change a screen                                                          │
  │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │…
  │Outcome: Checks, independent review and validation passed after 0 repair    │
- │rounds                                                                      │
+[│rounds                                                                      │
 ╭│                                                                            │╮
 ││Changed-screens report: artifact #1 (its text is in Transcripts)            ││
 ││Recorded steps (select Reviews or Failures for findings)                    ││
@@ -103,7 +103,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  │Outcome: Checks, independent review and validation passed after 0 repair    │…
  │rounds                                                                      │
- │Supervisor check transcripts · 2 artifact(s)                                │
+[│Supervisor check transcripts · 2 artifact(s)                                │
 ╭│Artifact 1 / 2 · changed-screens.txt · 106 bytes                            │╮
 ││Chunk 1 / 1                                                                 ││
 ││Changed screens report.                                                     ││

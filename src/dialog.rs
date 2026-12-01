@@ -1,5 +1,67 @@
-use crate::presentation::Task;
-use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+use crate::presentation::{Status, Task};
+use ratatui::{
+    crossterm::event::{KeyCode, KeyEvent, KeyModifiers},
+    widgets::ListState,
+};
+
+#[derive(Clone)]
+pub struct QueueMove {
+    pub task: (usize, String),
+    /// Snapshot of the full execution order with the moving task removed.
+    pub tasks: Vec<(usize, String)>,
+    pub first: usize,
+    pub original: usize,
+    pub position: usize,
+    pub list: ListState,
+    pub page: usize,
+}
+
+impl QueueMove {
+    pub fn new(queue: &[Task], task: &Task) -> Self {
+        let row = |task: &Task| (task.id, task.definition().title.clone());
+        let original = queue
+            .iter()
+            .position(|entry| entry.id == task.id)
+            .expect("queue task");
+        let first = usize::from(
+            queue
+                .first()
+                .is_some_and(|current| current.status() == Status::Running),
+        );
+        Self {
+            task: row(task),
+            tasks: queue
+                .iter()
+                .filter(|entry| entry.id != task.id)
+                .map(row)
+                .collect(),
+            first,
+            original,
+            position: original,
+            list: ListState::default(),
+            page: 1,
+        }
+    }
+
+    pub fn select(&mut self, position: usize) -> bool {
+        let position = position.clamp(self.first, self.tasks.len());
+        let changed = self.position != position;
+        self.position = position;
+        if position == self.first {
+            *self.list.offset_mut() = 0;
+        }
+        changed
+    }
+
+    pub fn neighbors(&self) -> (Option<usize>, Option<usize>) {
+        let after = self
+            .position
+            .checked_sub(1)
+            .map(|index| self.tasks[index].0);
+        let before = self.tasks.get(self.position).map(|task| task.0);
+        (after, before)
+    }
+}
 
 #[derive(Clone)]
 pub enum DialogKind {
@@ -7,7 +69,7 @@ pub enum DialogKind {
         id: Option<usize>,
         insert: bool,
     },
-    Move(usize),
+    Move(QueueMove),
     Stop(usize),
     Restart(usize),
     MarkDone(usize),
@@ -329,19 +391,11 @@ impl Dialog {
         )
     }
 
-    /// The index of the position field and the task it moves, if the form places a task.
-    pub fn position_field(&self) -> Option<(usize, Option<usize>)> {
-        let index = self
-            .fields
+    /// The field that sets where to insert a task.
+    pub fn position_field(&self) -> Option<usize> {
+        self.fields
             .iter()
-            .position(|field| field.label == crate::forms::BEFORE)?;
-        Some((
-            index,
-            match self.kind {
-                DialogKind::Move(id) => Some(id),
-                _ => None,
-            },
-        ))
+            .position(|field| field.label == crate::forms::BEFORE)
     }
 
     pub fn paste(&mut self, text: &str) {

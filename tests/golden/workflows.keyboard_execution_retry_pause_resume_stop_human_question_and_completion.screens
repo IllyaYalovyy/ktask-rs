@@ -5,7 +5,7 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 3 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 2 of 3 used  ╭ Stop #1 Recover a failed check ────────────────────────────────────────────╮────────────────────╯
@@ -17,7 +17,7 @@
 │                    │▏                                                                           │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · l: all ─│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+╭ Activity ──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │• Current paused · l│                                                                            │                    │
 │  start             ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Current running · simulation only         ││                                                                        │
@@ -36,11 +36,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #3 Choose the export format
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Make the requested change.                                        │
 │Attempt 1 · step <n>/6                      ││Proof: Automated checks pass.                                           │
 │Budget 0 of 3 used  ╭ Answer AI question ────────────────────────────────────────────────────────╮────────────────────╯
-│Waiting for your ans│Which export format should be used?                                         │────────────────────╮
+│Waiting for your ans│Which export format should be used?                                         │──────────[w Answer]╮
 │Model economy / medi│The answer is saved and the task continues.                                 │                    │
 │Cost <cost> (mock)  │                                                                            │────────────────────╯
 │                    │                                                                            │────────────────────╮
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │▏                                                                           │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · l: all ─│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+╭ Activity ──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │• Current task needs│                                                                            │                    │
 │• Current running · ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Workspace #3: owned scratch cleaned (mock)││                                                                        │

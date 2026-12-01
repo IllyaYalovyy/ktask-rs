@@ -11,7 +11,7 @@
 ┃your decision.                                                                                                        ┃
 ┃Next: Read the latest findings, then e Edit the task or c Models and r Retry, or D Mark done                          ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -26,7 +26,7 @@
 │Repair      ✓ succeeded                     ││failed on a missing file                                                │
 │Checks      ✗ failed                        ││Repair plan:                                                            │
 ╰────────────────────────────────────────────╯│Rerun the check after writing result.txt                                │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Remediation did not finish the task after ││Remediation · succeeded · codex/remediation verdict: Repair: The check  │
 │  3 remediator turns. Work and evidence are…││failed on a missing file                                                │
 │• Workflow · Remediate · repair round 8/10  ││Repair plan:                                                            │
@@ -52,7 +52,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃your decision.                                                                                                        ┃
 ┃Next: Read the latest findings, then e Edit the task or c Models and r Retry, or D Mark done                          ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -67,7 +67,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Repair      ✓ succeeded                     ││Check build failed (exit 1) · worker fixing, round 7/10                 │
 │Checks      ✗ failed                        ││repair: codex/execution · resume session                                │
 ╰────────────────────────────────────────────╯│Worker claim (unverified) · complete: all checks pass                   │
-╭ Activity · #1 · l: all ────────────────────╮│Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
+╭ Activity · #1 ───────────────────[l Events]╮│Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
 │• Remediation did not finish the task after ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
 │  3 remediator turns. Work and evidence are…││Check build failed (exit 1) · worker fixing, round 8/10                 │
 │• Workflow · Remediate · repair round 8/10  ││repair: codex/execution · resume session                                │
@@ -93,7 +93,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃your decision.      │takes over                                                                  │                    ┃
 ┃Next: Read the lates│#57 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    ┃
 ┗━━━━━━━━━━━━━━━━━━━━│#56 [stdout] Worker claim (unverified) · complete: all checks pass          │━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: det│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │────────────────────╮
+╭ Status ────────────│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │─────[Enter Details]╮
 │Failed · AI         │#55 [system] repair: codex/execution · resume session                       │                    │
 │Attempt 1           │#54 [system] Check build failed (exit 1) · worker fixing, round 8/10        │                    │
 │Model codex/executio│#53 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │────────────────────╯
@@ -108,7 +108,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Repair      ✓ succee│#46 [system] Remediator: back to the worker · The check failed on a missing │/10                 │
 │Checks      ✗ failed│file                                                                        │                    │
 ╰────────────────────│#45 [stdout] {"judgment":{"action":"repair","plan":"Rerun the check after   │s                   │
-╭ Activity · #1 · l: │writing result.txt","reason":"The check failed on a missing file"}}         │s: worker says so   │
+╭ Activity · #1 ─────│writing result.txt","reason":"The check failed on a missing file"}}         │s: worker says so   │
 │• Remediation did no│#44 [system] Remediation: codex/remediation                                 │)                   │
 │  3 remediator turns│#43 [system] Checks still fail after 3 attempts in a row · the remediator   │/10                 │
 │• Workflow · Remedia│takes over                                                                  │                    │
@@ -134,7 +134,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃your decision.      │Criterion 1 · passed: worker says so                                        │                    ┃
 ┃Next: Read the lates│                                                                            │                    ┃
 ┗━━━━━━━━━━━━━━━━━━━━│Step 2 · check · build · failed                                             │━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: det│Supervisor check result: Check build failed (exit 1)                        │────────────────────╮
+╭ Status ────────────│Supervisor check result: Check build failed (exit 1)                        │─────[Enter Details]╮
 │Failed · AI         │                                                                            │                    │
 │Attempt 1           │Suite results: {"suites":[],"errors":[]}                                    │                    │
 │Model codex/executio│Command: test ! -f wrong.txt                                                │────────────────────╯
@@ -149,7 +149,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Repair      ✓ succee│                                                                            │/10                 │
 │Checks      ✗ failed│Suite results: {"suites":[],"errors":[]}                                    │                    │
 ╰────────────────────│Command: test ! -f wrong.txt                                                │s                   │
-╭ Activity · #1 · l: │Exit code: 1                                                                │s: worker says so   │
+╭ Activity · #1 ─────│Exit code: 1                                                                │s: worker says so   │
 │• Remediation did no│                                                                            │)                   │
 │  3 remediator turns│Step 5 · execution · codex/execution · succeeded                            │/10                 │
 │• Workflow · Remedia│Worker claim (unverified): all checks pass                                  │                    │
@@ -168,8 +168,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   | │#1 Show claim separately                                                    │
  Session: Run one · c│Attempt 1 / 1 · #1 · revision 2 · failed                                    │
  History · 1 shown / │Outcome: Remediation did not finish the task after 3 remediator turns. Work │
- Filter: All  |  Sear│and evidence are retained.                                                  │
-╭ History · 1 / 1 · F│                                                                            │ full ──────────────╮
+[f Filter: All] [/ Se│and evidence are retained.                                                  │
+╭ History · 1 / 1 · F│                                                                            │────────────────────╮
 │› #1   Done     Show│Recorded steps (select Reviews or Failures for findings)                    │y                   │
 │                    │Step 1 · execution · succeeded · codex/execution                            │ished <date>        │
 │                    │Worker claim (unverified): all checks pass                                  │                    │

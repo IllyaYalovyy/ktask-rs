@@ -5,7 +5,7 @@
  Session: Queue · waiting · Human task #2 needs Mark done
  #2 Final owner gate
  Human task · D Mark done when it is done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · Human                             ││Goal: Acknowledge completion                        │
 │No attempts yet                             ││Proof: Owner acknowledged                           │
 │Run blocke╭ Mark done #2 Final owner gate ─────────────────────────────────────────────╮──────────╯

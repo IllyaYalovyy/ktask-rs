@@ -4,34 +4,34 @@
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Sol everywhere
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details · click for full ────────────────────────────╮
-│› #1   Pending  Mixed models                                  codex/execution     ││Mixed models                                          │
-│  #2   Pending  Sol everywhere                                codex/gpt-6-sol high││#1 · Ready · AI                                       │
-│                                                                                  ││                                                      │
-│                                                                                  ││Goal: Create result.txt containing verified           │
-│                                                                                  ││                                                      │
-│                                                                                  ││Check: result.txt contains verified                   │
-│                                                                                  ││                                                      │
-│                                                                                  ││Attempts: 0 · none yet                                │
-│                                                                                  ││                                                      │
-│                                                                                  ││Models:                                               │
-│                                                                                  ││Execution: codex/execution / none                     │
-│                                                                                  ││Review: codex/review / none                           │
-│                                                                                  ││Validation: codex/validation / none                   │
-│                                                                                  ││Remediation: codex/remediation / none                 │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-│                                                                                  ││                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Mixed models                                                codex/execution     ││Mixed models                            │
+│  #2   Pending  Sol everywhere                                              codex/gpt-6-sol high││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                                                                                                ││verified                                │
+│                                                                                                ││                                        │
+│                                                                                                ││Check: result.txt contains verified     │
+│                                                                                                ││                                        │
+│                                                                                                ││Attempts: 0 · none yet                  │
+│                                                                                                ││                                        │
+│                                                                                                ││Models:                                 │
+│                                                                                                ││Execution: codex/execution / none       │
+│                                                                                                ││Review: codex/review / none             │
+│                                                                                                ││Validation: codex/validation / none     │
+│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #1 [r Run] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

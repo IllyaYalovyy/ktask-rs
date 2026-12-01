@@ -5,14 +5,14 @@
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Tokens none reported yet    │╰──────────────────────────────────────╯
 │Model codex/fixture-judge-2…│╭ Report · attempt 1 · o: raw log ─────╮
 │Active <t>                  ││Outcome: Failed check with review     │
 ╰────────────────────────────╯│finding                               │
-╭ Activity · #1 · l: all ────╮│                                      │
+╭ Activity · #1 ───[l Events]╮│                                      │
 │• Failed check with review  ││Review · failed · codex/fixture-model │
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
@@ -28,14 +28,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Tokens none reported yet    │╰──────────────────────────────────────╯
 │Model codex/fixture-judge-2…│╭ Report · attempt 1 · o: raw log ─────╮
 │Active <t>                  ││Outcome: Failed check with review     │
 ╰────────────────────────────╯│finding                               │
-╭ Activity · #1 · l: all ────╮│                                      │
+╭ Activity · #1 ───[l Events]╮│                                      │
 │• Failed check with review  ││Review · failed · codex/fixture-model │
 │  finding                   ││verdict: review structured finding    │
 │• Current task attempt      ││                                      │
@@ -51,14 +51,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Tokens none reported yet    │╰──────────────────────────────────────╯
 │Model codex/fixture-judge-2…│╭ Log · following · attempt 1 · o: repo╮
 │Active <t>                  ││Check failed: transcript evidence     │
 ╰────────────────────────────╯│                                      │
-╭ Activity · #1 · l: all ────╮│                                      │
+╭ Activity · #1 ───[l Events]╮│                                      │
 │• Failed check with review  ││                                      │
 │  finding                   ││                                      │
 │• Current task attempt      ││                                      │

@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
  #1 Running stop
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Step: Execution                             │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Workflow · Implement · repair round 0/10  ││                                                                                            │
 │• Supervisor started                        ││                                                                                            │
 │• Current task attempt recorded             ││                                                                                            │
@@ -46,7 +46,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
  #1 Running stop
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Step: Execution                             │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │                                                                            │                              │
 │                              │Reason (optional)                                                           │                              │
 ╰──────────────────────────────│▏                                                                           │                              │
-╭ Activity · #1 · l: all ──────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+╭ Activity · #1 ───────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │• Workflow · Implement · repai│                                                                            │                              │
 │• Supervisor started          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │• Current task attempt recorde│                                                                            │                              │
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Wrong approach
  #1 Running stop
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -102,7 +102,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Back to Pending; the next Run starts fresh││                                                                                            │
 │• Stopped: Wrong approach                   ││                                                                                            │
 │• Uncommitted changes saved as git stash    ││                                                                                            │
@@ -128,7 +128,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped by owner
  #1 Running stop
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Back to Pending; the next Run starts fresh││                                                                                            │
 │• Stopped by owner                          ││                                                                                            │
 │• Uncommitted changes saved as git stash    ││                                                                                            │

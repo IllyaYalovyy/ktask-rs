@@ -5,7 +5,7 @@
  Session: Queue · stopped · Stopped: Paused resumed A verdict
  #1 Original A
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Back to Pending; the next Run starts fresh││                                                                                            │
 │• Stopped: Paused resumed A verdict         ││                                                                                            │
 │• Uncommitted changes saved as git stash    ││                                                                                            │
@@ -46,7 +46,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Paused resumed A verdict
  #1 Original A
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Back to Pending; the next Run starts fresh││                                                                                            │
 │• Stopped: Paused resumed A verdict         ││                                                                                            │
 │• Uncommitted changes saved as git stash    ││                                                                                            │

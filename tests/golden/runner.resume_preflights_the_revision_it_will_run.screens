@@ -11,7 +11,7 @@
 ┃Not resolved automat│OK · Task                                                                   │                    ┃
 ┃Next: Fix the cause,│OK · execution model                                                        │                    ┃
 ┗━━━━━━━━━━━━━━━━━━━━│BLOCK · review model: command conflict: review effort "hight" is invalid    │━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: det│accepted values: minimal, low, medium, high, xhigh, max, ultra              │────────────────────╮
+╭ Status ────────────│accepted values: minimal, low, medium, high, xhigh, max, ultra              │─────[Enter Details]╮
 │Paused · AI         │Model codex/review → m Models                                               │                    │
 │Attempt 1           │OK · validation model                                                       │                    │
 │Model codex/executio│OK · remediation model                                                      │────────────────────╯
@@ -26,7 +26,7 @@
 │                    │Queue: stopped · command conflict: review effort "hight" is invalid         │                    │
 │                    │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
 ╰────────────────────│Model codex/review                                                          │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• Current task attem│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │• #1 created: Pinned│no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
@@ -52,7 +52,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automat│OK · Approval                                                               │                    ┃
 ┃Next: Fix the cause,│OK · Task                                                                   │                    ┃
 ┗━━━━━━━━━━━━━━━━━━━━│OK · execution model                                                        │━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: det│OK · review model                                                           │────────────────────╮
+╭ Status ────────────│OK · review model                                                           │─────[Enter Details]╮
 │Paused · AI         │OK · validation model                                                       │                    │
 │Attempt 1           │OK · remediation model                                                      │                    │
 │Model codex/executio│OK · Writable workers (execution and repair) · Agent network Off · Codex    │────────────────────╯
@@ -67,7 +67,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
 │                    │Model codex/review                                                          │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · #1 · l: │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+╭ Activity · #1 ─────│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │• Current task attem│no attempt.                                                                 │                    │
 │• #1 created: Pinned│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │

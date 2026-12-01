@@ -5,7 +5,7 @@
  Session: Queue · running · Instance observer is continuing the queue
  #1 Wait for shared capacity
  Supervisor preparing the next task · p Pause stops the queue
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Instance observer could not continue: command conflict: Git commit identity …
  #1 Wait for shared capacity
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · running · Instance observer is continuing the queue
  #1 Wait for shared capacity
  Supervisor preparing the next task · p Pause stops the queue
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 created: Wait for shared capacity      ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -147,7 +147,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Instance observer could not continue: command conflict: Git commit identity is not configur…
  #1 Wait for shared capacity
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -162,7 +162,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 created: Wait for shared capacity      ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -233,7 +233,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared capacity
  Queue paused before the next task
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
@@ -245,7 +245,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
 │• Pause requested; no later task will start ││                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
@@ -266,7 +266,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; no later task started
  #1 Wait for shared capacity
  Queue paused before the next task
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -281,7 +281,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Pause requested; no later task will start ││                                                                        │
 │• #1 created: Wait for shared capacity      ││                                                                        │
 │                                            ││                                                                        │

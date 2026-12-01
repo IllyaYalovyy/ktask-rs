@@ -35,28 +35,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #1   Pending  Default whitespace t… codex/default medium││Default whitespace task               │
-│                                                          ││#1 · Missing project check · AI       │
-│                                                          ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/default / medium     │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Pending  Default whitespace task                             ││Default whitespace task     │
+│                                                                    ││#1 · Missing project check ·│
+│                                                                    ││AI                          │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/default /  │
+│                                                                    ││medium                      │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -66,25 +66,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
  Queue · la│means unconfigured.                                                         │
  Queue · 1 │Apply current project defaults replaces all four role settings on Save.     │
- Filter: Al│Effective defaults preview:                                                 │
+[f Filter: │Effective defaults preview:                                                 │
 ╭ Queue · 1│Execution: codex/default / medium                                           │──────────╮
-│› #1   Pen│Review: claude/opus / high                                                  │          │
-│          │Validation: claude/sonnet / high                                            │ AI       │
+│› #1   Pen│Review: claude/opus / high                                                  │ task     │
+│          │Validation: claude/sonnet / high                                            │ct check ·│
 │          │Remediation: claude/fable / high                                            │          │
 │          │Execution provider/model                                                    │          │
 │          │codex/default▏                                                              │          │
 │          │Execution effort (blank = none)                                             │          │
 │          │medium                                                                      │          │
 │          │Review provider/model                                                       │          │
-│          │claude/opus                                                                 │          │
+│          │claude/opus                                                                 │ yet      │
 │          │Review effort (blank = none)                                                │          │
-│          │high                                                                        │edium     │
-│          │Validation provider/model                                                   │          │
-│          │claude/sonnet                                                               │high      │
-│          │Validation effort (blank = none)                                            │high      │
 │          │high                                                                        │          │
+│          │Validation provider/model                                                   │efault /  │
+│          │claude/sonnet                                                               │          │
+│          │Validation effort (blank = none)                                            │s / high  │
+│          │high                                                                        │/sonnet / │
 │          │Remediation provider/model                                                  │          │
-│          │claude/fable                                                                │          │
+│          │claude/fable                                                                │e/fable / │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
@@ -97,25 +97,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1│Save creates a task in this project. Blank execution fields use project     │
  Queue · la│defaults; with a new model, blank effort means none.                        │
  Queue · 1 │Title                                                                       │
- Filter: Al│▏                                                                           │
+[f Filter: │▏                                                                           │
 ╭ Queue · 1│Goal                                                                        │──────────╮
-│› #1   Pen│                                                                            │          │
-│          │Acceptance check                                                            │ AI       │
+│› #1   Pen│                                                                            │ task     │
+│          │Acceptance check                                                            │ct check ·│
 │          │                                                                            │          │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
 │          │Execution provider/model (blank = default)                                  │          │
 │          │                                                                            │          │
 │          │Execution effort (optional)                                                 │          │
-│          │                                                                            │          │
+│          │                                                                            │ yet      │
 │          │Approval                                                                    │          │
-│          │< Ready >   click / Space to change                                         │edium     │
-│          │Work category                                                               │          │
-│          │< Default >   click / Space to change                                       │high      │
-│          │Review lens 1                                                               │high      │
-│          │< Project default >   click / Space to change                               │          │
+│          │< Ready >   click / Space to change                                         │          │
+│          │Work category                                                               │efault /  │
+│          │< Default >   click / Space to change                                       │          │
+│          │Review lens 1                                                               │s / high  │
+│          │< Project default >   click / Space to change                               │/sonnet / │
 │          │Review lens 2                                                               │          │
-│          │< - >   click / Space to change                                             │          │
+│          │< - >   click / Space to change                                             │e/fable / │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
@@ -128,28 +128,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Trimmed effort task
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│  #1   Pending  Default whitespace t… codex/default medium││Trimmed effort task                   │
-│› #2   Pending  Trimmed effort task   codex/default high  ││#2 · Queued · AI                      │
-│                                                          ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/default / high       │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Pending  Default whitespace task                             ││Trimmed effort task         │
+│› #2   Pending  Trimmed effort task                                 ││#2 · Queued · AI            │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/default /  │
+│                                                                    ││high                        │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

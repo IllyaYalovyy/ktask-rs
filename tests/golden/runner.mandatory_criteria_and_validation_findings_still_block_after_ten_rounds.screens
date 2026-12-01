@@ -11,11 +11,11 @@
 ┃Not resolved automatically: The worker's rounds and the remediator's┃
 ┃turns are used up; what to accept or change is your decision.       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Create result.txt containing ve…│
 │Attempt 1                   ││Proof: result.txt contains verified   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
+╭ Activity · #1 ───[l Events]╮╭ Report · attempt 1 · o: raw log ─────╮
 │• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
@@ -57,11 +57,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The worker's rounds and the remediator's┃
 ┃turns are used up; what to accept or change is your decision.       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Create result.txt containing ve…│
 │Attempt 1                   ││Proof: result.txt contains verified   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-╭ Activity · #1 · l: all ────╮╭ Report · attempt 1 · o: raw log ─────╮
+╭ Activity · #1 ───[l Events]╮╭ Report · attempt 1 · o: raw log ─────╮
 │• Remediation did not       ││Outcome: Remediation did not finish   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]

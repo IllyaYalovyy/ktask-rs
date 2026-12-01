@@ -11,7 +11,7 @@
 ┃way.                │OK · execution model                                                        │                    ┃
 ┃Next: Fix the cause │OK · review model                                                           │                    ┃
 ┗━━━━━━━━━━━━━━━━━━━━│OK · validation model                                                       │━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: det│OK · remediation model                                                      │────────────────────╮
+╭ Status ────────────│OK · remediation model                                                      │─────[Enter Details]╮
 │Failed · AI         │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │Attempt 3           │OK · Codex CLI                                                              │                    │
 │Model codex/remediat│OK · Read-only sandbox                                                      │────────────────────╯
@@ -23,7 +23,7 @@
 │Remediation ✓ succee│Queue: stopped · command conflict: Task #1 stopped (protocol): command      │                    │
 │Repair      ✗ failed│conflict: Invalid agent assessment: EOF while parsing a value at line 1     │                    │
 ╰────────────────────│column 0 The provider or environment failed 3 attempts in a row; another    │                    │
-╭ Activity · #1 · l: │retry would fail the same way.                                              │                    │
+╭ Activity · #1 ─────│retry would fail the same way.                                              │                    │
 │• command conflict: │                                                                            │onflict: Invalid    │
 │  assessment: EOF wh│After fixing setup, Refresh here or press r on Current. Inspection creates  │1 column 0          │
 │• Workflow · Fix · r│no attempt.                                                                 │                    │

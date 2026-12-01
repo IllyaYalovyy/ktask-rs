@@ -5,11 +5,11 @@
  Session: Run one · waiting · Awaiting answer to current task
  #1 Unanswered question
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Waiting for your answer · r Answer          │╰──────────────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker · r: answer ────────────────────────╮
+│Model codex/remediation / none              │╭ Question from the worker ──────────────────────────[w Answer]╮
 │Active <t> · waited <t>                     ││Which content?                                                │
 │Tokens 60 new · 40 cached · 10 out          │╰──────────────────────────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ─────────────────────────────╮
@@ -17,7 +17,7 @@
 │Execution   ✓ succeeded                     ││                                                              │
 │Repair      ✓ succeeded                     ││Worker claim (unverified):                                    │
 ╰────────────────────────────────────────────╯│Need direction                                                │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Which content?                            ││Remediation · waiting · codex/remediation verdict: Owner      │
 │• Workflow · Implement · repair round 0/10  ││action is required before delivery can continue               │
 │• Current task attempt recorded             ││                                                              │
@@ -38,11 +38,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · waiting · Awaiting answer to current task
  #1 Unanswered question
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Waiting for your answer · r Answer          │╰──────────────────────────────────────────────────────────────╯
-│Model codex/rem╭ Stop #1 Unanswered question ───────────────────────────────────────────────╮───────────────╮
+│Model codex/rem╭ Stop #1 Unanswered question ───────────────────────────────────────────────╮─────[w Answer]╮
 │Active <t> · wai│The worker stops and this attempt ends. Its uncommitted changes are saved   │               │
 │Tokens 60 new ·│as a git stash (git stash pop restores them).                               │───────────────╯
 │70 new tokens +│The task returns to Pending; Run starts it fresh with full limits.          │───────────────╮
@@ -71,11 +71,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · waiting · Awaiting answer to current task
  #1 Unanswered question
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Waiting for your answer · r Answer          │╰──────────────────────────────────────────────────────────────╯
-│Model codex/rem╭ Stop #1 Unanswered question ───────────────────────────────────────────────╮───────────────╮
+│Model codex/rem╭ Stop #1 Unanswered question ───────────────────────────────────────────────╮─────[w Answer]╮
 │Active <t> · wai│The worker stops and this attempt ends. Its uncommitted changes are saved   │               │
 │Tokens 60 new ·│as a git stash (git stash pop restores them).                               │───────────────╯
 │70 new tokens +│The task returns to Pending; Run starts it fresh with full limits.          │───────────────╮
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · stopped · Stopped by owner
  #1 Unanswered question
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────╯
@@ -116,7 +116,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ✓ succeeded                     ││                                                              │
 │Repair      ✓ succeeded                     ││Remediation · succeeded · codex/remediation verdict: Owner    │
 ╰────────────────────────────────────────────╯│action is required before delivery can continue               │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Back to Pending; the next Run starts fresh││Supervisor outcome: Stopped by owner                          │
 │• Stopped by owner                          ││                                                              │
 │• Answer saved; the task continues          ││                                                              │

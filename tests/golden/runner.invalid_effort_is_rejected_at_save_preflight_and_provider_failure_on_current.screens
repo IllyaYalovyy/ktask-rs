@@ -13,14 +13,14 @@
 ┃automatic retry is stopped.                                                             ┃
 ┃Next: c Models: correct the named role and setting, then r Retry                        ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verifi…│
 │Attempt 1                                   ││Proof: result.txt contains verified       │
 │Tokens none reported yet                    │╰──────────────────────────────────────────╯
 │Model codex/remediation / none              │╭ Report · attempt 1 · o: raw log ─────────╮
 │Active <t>                                  ││Outcome: execution effort rejected by     │
 ╰────────────────────────────────────────────╯│Codex for codex/execution (exit 2):       │
-╭ Activity · #1 · l: all ────────────────────╮│{"error":{"message":"HTTP 400 invalid     │
+╭ Activity · #1 ───────────────────[l Events]╮│{"error":{"message":"HTTP 400 invalid     │
 │• execution effort rejected by Codex for    ││parameter: effort                         │
 │  codex/execution (exit 2):…                ││hight"},"type":"turn.failed"}. Fix the    │
 ╰────────────────────────────────────────────╯╰──────────────────────────────────────────╯

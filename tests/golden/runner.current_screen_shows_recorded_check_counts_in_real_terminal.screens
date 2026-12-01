@@ -5,7 +5,7 @@
  Session: Run one · running · Workflow · Review · repair round 0/10 · Run requested
  #1 Visible check counts
  Workflow · Review · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Step: Review                                │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered  │
 │                                            ││out                                                                     │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│Check build: 3 passed, 0 failed, 1 ignored                              │
+╭ Activity · #1 ───────────────────[l Events]╮│Check build: 3 passed, 0 failed, 1 ignored                              │
 │• Workflow · Review · repair round 0/10     ││review: codex/review · new session                                      │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Visible check counts
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/review / none                   │╰────────────────────────────────────────────────────────────────────────╯
@@ -56,7 +56,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Check exited 0                                                          │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│Review · interrupted · codex/review verdict: Paused; useful work and    │
-╭ Activity · #1 · l: all ────────────────────╮│session retained                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│session retained                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Paused; useful work and session retained  ││Supervisor outcome: Paused; useful work and session retained            │
 │• Pause requested; stopping worker          ││                                                                        │
@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Visible check counts
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/review / none                   │╰────────────────────────────────────────────────────────────────────────╯
@@ -92,7 +92,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Check exited 0                                                          │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│Review · interrupted · codex/review verdict: Paused; useful work and    │
-╭ Activity · #1 · l: all ────────────────────╮│session retained                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│session retained                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Paused; useful work and session retained  ││Supervisor outcome: Paused; useful work and session retained            │
 │• Pause requested; stopping worker          ││                                                                        │

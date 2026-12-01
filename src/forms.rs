@@ -100,12 +100,12 @@ pub fn limit_fields(settings: &Settings) -> Vec<Field> {
     fields
 }
 
-pub fn move_task(id: usize) -> Dialog {
+pub fn move_task(queue: &[Task], task: &Task) -> Dialog {
     Dialog::new(
-        DialogKind::Move(id),
+        DialogKind::Move(crate::dialog::QueueMove::new(queue, task)),
         "Move pending task",
-        "Choose a position in the full execution order.\nBlank means end of Queue.",
-        vec![Field::text(BEFORE, "")],
+        "",
+        vec![],
     )
 }
 
@@ -258,7 +258,7 @@ mod tests {
     #[test]
     fn new_task_forms_take_position_and_model_but_edits_do_not() {
         let insert = task(Action::Insert, None, "");
-        assert_eq!(insert.position_field(), Some((4, None)));
+        assert_eq!(insert.position_field(), Some(4));
         assert_eq!(insert.get(MODEL), "");
         let existing = Task::pending(5, "Existing");
         let edit = task(Action::Edit, Some(&existing), "");

@@ -5,7 +5,7 @@
  Queue · last task
  #1 Readiness recovery
  Run blocked · Codex CLI: command conflict: codex executable not found on PATH · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 created: Readiness recovery            ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Readiness recover╭ Execution readiness ───────────────────────────────────────────────────────╮
  Run blocked · Codex │Run blocked · 1 blocker(s)                                                  │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │OK · Execution state                                                        │                    │
 │No attempts yet     │OK · Project checks                                                         │                    │
 │Run blocked (1) · u │OK · Approval                                                               │────────────────────╯
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 ╰────────────────────│OK · Supervisor ownership                                                   │                    │
-╭ Activity · #1 · l: │OK · Worker ownership                                                       │                    │
+╭ Activity · #1 ─────│OK · Worker ownership                                                       │                    │
 │• #1 created: Readin│OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
@@ -79,7 +79,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Readiness recovery
  Run blocked · Codex CLI: command conflict: codex executable not found on PATH · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Run blocked (1) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• command conflict: codex executable not    ││                                                                        │
 │  found on PATH                             ││                                                                        │
 │• #1 created: Readiness recovery            ││                                                                        │
@@ -116,7 +116,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
  #1 Readiness recover│Run blocked · 1 blocker(s)                                                  │
  Run blocked · Codex │                                                                            │
-╭ Status · Enter: det│OK · Execution state                                                        │────────────────────╮
+╭ Status ────────────│OK · Execution state                                                        │─────[Enter Details]╮
 │Pending · AI        │OK · Project checks                                                         │                    │
 │No attempts yet     │OK · Approval                                                               │                    │
 │Run blocked (1) · u │OK · Task                                                                   │────────────────────╯
@@ -131,7 +131,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
 ╰────────────────────│OK · Worker ownership                                                       │                    │
-╭ Activity · #1 · l: │OK · Workspace baseline                                                     │                    │
+╭ Activity · #1 ─────│OK · Workspace baseline                                                     │                    │
 │• command conflict: │                                                                            │                    │
 │  found on PATH     │Last launch failure: command conflict: codex executable not found on PATH   │                    │
 │• #1 created: Readin│                                                                            │                    │
@@ -153,7 +153,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
  #1 Readiness recover│Can run · 0 blocker(s)                                                      │
  Ready · r Run; check│                                                                            │
-╭ Status · Enter: det│OK · Execution state                                                        │────────────────────╮
+╭ Status ────────────│OK · Execution state                                                        │─────[Enter Details]╮
 │Pending · AI        │OK · Project checks                                                         │                    │
 │No attempts yet     │OK · Approval                                                               │                    │
 │Can run · u Readines│OK · Task                                                                   │────────────────────╯
@@ -168,7 +168,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │                    │
 ╰────────────────────│OK · Workspace baseline                                                     │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• command conflict: │Last launch failure: command conflict: codex executable not found on PATH   │                    │
 │  found on PATH     │                                                                            │                    │
 │• #1 created: Readin│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │

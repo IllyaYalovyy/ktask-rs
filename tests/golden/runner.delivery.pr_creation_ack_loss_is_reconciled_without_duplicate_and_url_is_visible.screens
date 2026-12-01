@@ -4,8 +4,8 @@
  No current task   |   Queue 0 │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Run one · complete · │Outcome: Checks, independent review and validation passed after 0 repair    │ir rounds; pull request https:…
  History · 1 shown / 1 total · │rounds; pull request https://github.com/Owner/Repo/pull/1                   │
- Filter: All  |  Search: / to s│Output page 1 / 1 · chunk 1 / 1 · 9 records · newest first · snapshot #9    │
-╭ History · 1 / 1 · Finished At│                                                                            │for full ─────────────────────╮
+[f Filter: All] [/ Search: type│Output page 1 / 1 · chunk 1 / 1 · 9 records · newest first · snapshot #9    │
+╭ History · 1 / 1 · Finished At│                                                                            │──────────────────────────────╮
 │› #1   Done     Publish useful│#9 [system] Git delivery retry: gh pr create: response lost                 │ description                  │
 │                              │#8 [stdout] Validation verdict · complete: Verified result                  │finished <date>               │
 │                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │                              │

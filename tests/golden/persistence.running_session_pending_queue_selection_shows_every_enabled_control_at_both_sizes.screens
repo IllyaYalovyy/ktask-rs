@@ -4,28 +4,28 @@
  Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
  Queue · Next #2: Pending second
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 3 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│  #1   Running  Running first          codex/fixture-model││Pending second                        │
-│› #2   Pending  Pending second         codex/fixture-model││#2 · Queued · AI                      │
-│  #3   Pending  Pending third          codex/fixture-model││                                      │
-│                                                          ││Goal: Persist a real task             │
-│                                                          ││                                      │
-│                                                          ││Check: Survives restart               │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/fixture-model / none │
-│                                                          ││Review: codex/fixture-judge-1 / none  │
-│                                                          ││Validation: codex/fixture-judge-2 /   │
-│                                                          ││none                                  │
-│                                                          ││Remediation: codex/fixture-judge-3 /  │
-│                                                          ││none                                  │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Running  Running first                                       ││Pending second              │
+│› #2   Pending  Pending second                                      ││#2 · Queued · AI            │
+│  #3   Pending  Pending third                                       ││                            │
+│                                                                    ││Goal: Persist a real task   │
+│                                                                    ││                            │
+│                                                                    ││Check: Survives restart     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/fixture-model / none  │
+│                                                                    ││Review:                     │
+│                                                                    ││codex/fixture-judge-1 / none│
+│                                                                    ││Validation:                 │
+│                                                                    ││codex/fixture-judge-2 / none│
+│                                                                    ││Remediation:                │
+│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -35,7 +35,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
  Queue · Next #2: Pending second
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ────────────────────────────────────────────────────────────────────────────────────╮
 │› #2 [Enter Details]                                                                              │
 │  #2 [D Mark done]                                                                                │
@@ -66,28 +66,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 2 · History 1
  Queue · Next #3: Pending third
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #1   Running  Running first          codex/fixture-model││Running first                         │
-│  #3   Pending  Pending third          codex/fixture-model││#1 · Supervisor missing · AI          │
-│                                                          ││                                      │
-│                                                          ││Goal: Persist a real task             │
-│                                                          ││                                      │
-│                                                          ││Check: Survives restart               │
-│                                                          ││                                      │
-│                                                          ││Attempts: 1 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/fixture-model / none │
-│                                                          ││Review: codex/fixture-judge-1 / none  │
-│                                                          ││Validation: codex/fixture-judge-2 /   │
-│                                                          ││none                                  │
-│                                                          ││Remediation: codex/fixture-judge-3 /  │
-│                                                          ││none                                  │
-│                                                          ││Attempt 1 · Running · Active <t>      │
-│                                                          ││0 calls · uncached unknown · cache    │
-│                                                          ││read unknown · cache write unknown ·  │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Running  Running first                                       ││Running first               │
+│  #3   Pending  Pending third                                       ││#1 · Supervisor missing · AI│
+│                                                                    ││                            │
+│                                                                    ││Goal: Persist a real task   │
+│                                                                    ││                            │
+│                                                                    ││Check: Survives restart     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 1 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/fixture-model / none  │
+│                                                                    ││Review:                     │
+│                                                                    ││codex/fixture-judge-1 / none│
+│                                                                    ││Validation:                 │
+│                                                                    ││codex/fixture-judge-2 / none│
+│                                                                    ││Remediation:                │
+│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││Attempt 1 · Running · Active│
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -97,20 +97,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
  Queue · Next #2: Pending second
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
-│  #1   Running  Running first           ││Pending second            │
-│› #2   Pending  Pending second          ││#2 · Queued · AI          │
-│  #3   Pending  Pending third           ││                          │
-│                                        ││Goal: Persist a real task │
-│                                        ││                          │
-│                                        ││Check: Survives restart   │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-│                                        ││Models:                   │
-│                                        ││Execution:                │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
+│  #1   Running  Running first                                       │
+│› #2   Pending  Pending second                                      │
+│  #3   Pending  Pending third                                       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -120,7 +120,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
  Queue · Next #2: Pending second
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ──────────────────────────────────────────────────────╮
 │› #2 [Enter Details]                                                │
 │  #2 [D Mark done]                                                  │
@@ -143,20 +143,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 2 · History 1
  Queue · Next #3: Pending third
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
-│› #1   Running  Running first           ││Running first             │
-│  #3   Pending  Pending third           ││#1 · Supervisor missing · │
-│                                        ││AI                        │
-│                                        ││                          │
-│                                        ││Goal: Persist a real task │
-│                                        ││                          │
-│                                        ││Check: Survives restart   │
-│                                        ││                          │
-│                                        ││Attempts: 1 · none yet    │
-│                                        ││                          │
-│                                        ││Models:                   │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 2 · Supervisor missing ────────────────────────────────╮
+│› #1   Running  Running first                                       │
+│  #3   Pending  Pending third                                       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

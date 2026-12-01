@@ -5,7 +5,7 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.   │
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                 │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────╯
@@ -13,7 +13,7 @@
 │Cost <cost> (mock)                          ││PASS  queue fixture 57                              │
 │                                            ││PASS  queue fixture 58                              │
 ╰────────────────────────────────────────────╯│PASS  queue fixture 59                              │
-╭ Activity · l: all ─────────────────────────╮│PASS  queue fixture 60                              │
+╭ Activity ────────────────────────[l Events]╮│PASS  queue fixture 60                              │
 │• Check failed · #1                         ││PASS  queue fixture 61                              │
 │• Execution stopped                         ││PASS  queue fixture 62                              │
 │• Stopped for a decision                    ││PASS  queue fixture 63                              │
@@ -32,7 +32,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.   │
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                 │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────╯
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask)
 │Cost <cost> (mock)                          ││PASS  queue fixture 57                              │
 │                                            ││PASS  queue fixture 58                              │
 ╰────────────────────────────────────────────╯│PASS  queue fixture 59                              │
-╭ Activity · l: all ─────────────────────────╮│PASS  queue fixture 60                              │
+╭ Activity ────────────────────────[l Events]╮│PASS  queue fixture 60                              │
 │• Check failed · #1                         ││PASS  queue fixture 61                              │
 │• Execution stopped                         ││PASS  queue fixture 62                              │
 │• Stopped for a decision                    ││PASS  queue fixture 63                              │

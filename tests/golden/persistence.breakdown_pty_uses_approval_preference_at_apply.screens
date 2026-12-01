@@ -27,20 +27,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pending   |   Queue 2 · History 1
  Queue · Next #3: Verify the result
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
-│› #2   Pending  Plan the implementation ││Plan the implementation   │
-│  #3   Pending  Verify the result       ││#2 · Missing project check│
-│                                        ││· AI                      │
-│                                        ││                          │
-│                                        ││Goal: Implement the first │
-│                                        ││part                      │
-│                                        ││                          │
-│                                        ││Check: First part works   │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Missing project check ─────────────────────────────╮
+│› #2   Pending  Plan the implementation                             │
+│  #3   Pending  Verify the result                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #2 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -73,20 +73,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Needs approval   |   Queue 2 · History 1
  Queue · Next #3: Verify the result
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 2 ─────────────────────────╮╭ Details · click for full ╮
-│› #2   Needs approval Plan the implemen…││Plan the implementation   │
-│  #3   Needs approval Verify the result ││#2 · Needs approval · AI  │
-│                                        ││                          │
-│                                        ││Goal: Implement the first │
-│                                        ││part                      │
-│                                        ││                          │
-│                                        ││Check: First part works   │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-│                                        ││Models:                   │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮
+│› #2   Needs approval Plan the implementation                       │
+│  #3   Needs approval Verify the result                             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #2 [v Approve] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

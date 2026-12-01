@@ -5,7 +5,7 @@
  Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: co…
  #1 Use a worker-denied tool
  Dependency setup needed · r Recheck after setup · u Readiness · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs dependency · AI                       ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │Execution   ! interrupted                   ││                                                              │
 │Remediation ! waiting                       ││Remediation · waiting · codex/remediation verdict: The        │
 ╰────────────────────────────────────────────╯│fixture acceptance procedure requires the named runtime and   │
-╭ Activity · #1 · l: all ────────────────────╮│version.                                                      │
+╭ Activity · #1 ───────────────────[l Events]╮│version.                                                      │
 │• Prerequisite probe did not pass:          ││                                                              │
 │  executable missing-runtime-tool:…         ││Supervisor outcome: Prerequisite probe did not pass:          │
 │• Supervisor yielded this attempt for resume││executable missing-runtime-tool: PROVIDER_DENIED|Worker       │
@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: co…
  #1 Use a worker-denied tool
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────╯
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ! interrupted                   ││Remediation decision: {"required":true,"reason":"The fixture  │
 │Remediation ✓ succeeded                     ││acceptance procedure requires the named runtime and version."}│
 ╰────────────────────────────────────────────╯│Dependency confirmed: executable missing-runtime-tool:        │
-╭ Activity · #1 · l: all ────────────────────╮│Requested version 1.2.3. The fixture acceptance procedure     │
+╭ Activity · #1 ───────────────────[l Events]╮│Requested version 1.2.3. The fixture acceptance procedure     │
 │• All prerequisites verified; Run resumes   ││requires the named runtime and version.                       │
 │  the task                                  ││                                                              │
 │• Prerequisite probe did not pass:          ││                                                              │

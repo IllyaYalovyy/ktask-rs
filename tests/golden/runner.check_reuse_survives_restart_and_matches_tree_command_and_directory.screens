@@ -4,8 +4,8 @@
  No current task   | │#2 Reuse check                                                              │
  Session: Run one · c│Attempt 1 / 1 · #2 · revision 1 · succeeded                                 │ter 0 repair rounds
  History · 2 shown / │Outcome: Checks, independent review and validation passed after 0 repair    │
- Filter: All  |  Sear│rounds                                                                      │
-╭ History · 1 / 2 · F│                                                                            │ full ──────────────╮
+[f Filter: All] [/ Se│rounds                                                                      │
+╭ History · 1 / 2 · F│                                                                            │────────────────────╮
 │› #2   Done     Reus│Recorded steps (select Reviews or Failures for findings)                    │                    │
 │  #1   Done     Firs│Step 1 · check · succeeded                                                  │ished <date>        │
 │                    │Supervisor check verify · reused step #3 (attempt #1)                       │                    │

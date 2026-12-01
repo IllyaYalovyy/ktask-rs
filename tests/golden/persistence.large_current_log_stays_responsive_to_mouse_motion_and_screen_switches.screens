@@ -5,14 +5,14 @@
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
 │Model codex/fixture-model /…││without rewrapping on every pointer   │
 ╰────────────────────────────╯│move.                                 │
-╭ Activity · #1 · l: all ────╮│Large task output: retain every line  │
+╭ Activity · #1 ───[l Events]╮│Large task output: retain every line  │
 │• Current task attempt      ││without rewrapping on every pointer   │
 │  recorded                  ││move.                                 │
 │• #1 created: Large current ││                                      │
@@ -27,20 +27,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History
  Queue · Next #2: Pending 0
  Queue · 201 shown / 201 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 201 ───────────────────────╮╭ Details · click for full ╮
-│› #1   Running  Large current log       ││Large current log         │
-│  #2   Pending  Pending 0               ││#1 · Supervisor missing · │
-│  #3   Pending  Pending 1               ││AI                        │
-│  #4   Pending  Pending 2               ││                          │
-│  #5   Pending  Pending 3               ││Goal: Persist a real task │
-│  #6   Pending  Pending 4               ││                          │
-│  #7   Pending  Pending 5               ││Check: Survives restart   │
-│  #8   Pending  Pending 6               ││                          │
-│  #9   Pending  Pending 7               ││Attempts: 1 · none yet    │
-│  #10  Pending  Pending 8               ││                          │
-│  #11  Pending  Pending 9               ││Models:                   │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 201 · Supervisor missing ──────────────────────────────╮
+│› #1   Running  Large current log                                   │
+│  #2   Pending  Pending 0                                           │
+│  #3   Pending  Pending 1                                           │
+│  #4   Pending  Pending 2                                           │
+│  #5   Pending  Pending 3                                           │
+│  #6   Pending  Pending 4                                           │
+│  #7   Pending  Pending 5                                           │
+│  #8   Pending  Pending 6                                           │
+│  #9   Pending  Pending 7                                           │
+│  #10  Pending  Pending 8                                           │
+│  #11  Pending  Pending 9                                           │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -50,20 +50,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History
  Queue · Next #2: Pending 0
  Queue · 201 shown / 201 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 201 ───────────────────────╮╭ Details · click for full ╮
-│› #1   Running  Large current log       ││Large current log         │
-│  #2   Pending  Pending 0               ││#1 · Supervisor missing · │
-│  #3   Pending  Pending 1               ││AI                        │
-│  #4   Pending  Pending 2               ││                          │
-│  #5   Pending  Pending 3               ││Goal: Persist a real task │
-│  #6   Pending  Pending 4               ││                          │
-│  #7   Pending  Pending 5               ││Check: Survives restart   │
-│  #8   Pending  Pending 6               ││                          │
-│  #9   Pending  Pending 7               ││Attempts: 1 · none yet    │
-│  #10  Pending  Pending 8               ││                          │
-│  #11  Pending  Pending 9               ││Models:                   │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 201 · Supervisor missing ──────────────────────────────╮
+│› #1   Running  Large current log                                   │
+│  #2   Pending  Pending 0                                           │
+│  #3   Pending  Pending 1                                           │
+│  #4   Pending  Pending 2                                           │
+│  #5   Pending  Pending 3                                           │
+│  #6   Pending  Pending 4                                           │
+│  #7   Pending  Pending 5                                           │
+│  #8   Pending  Pending 6                                           │
+│  #9   Pending  Pending 7                                           │
+│  #10  Pending  Pending 8                                           │
+│  #11  Pending  Pending 9                                           │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -74,14 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
 │Model codex/fixture-model /…││move.                                 │
 ╰────────────────────────────╯│Large task output: retain every line  │
-╭ Activity · #1 · l: all ────╮│without rewrapping on every pointer   │
+╭ Activity · #1 ───[l Events]╮│without rewrapping on every pointer   │
 │• Current task attempt      ││move.                                 │
 │  recorded                  ││                                      │
 │• #1 created: Large current ││LAST LOG MARKER                       │
@@ -97,14 +97,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Supervisor preparing …│╰──────────────────────────────────────╯
 │Tokens none reported yet    │╭ Log · following · attempt 1 ─────────╮
 │Model codex/fixture-model /…││Large task output: retain every line  │
 ╰────────────────────────────╯│without rewrapping on every pointer   │
-╭ Activity · #1 · l: all ────╮│move.                                 │
+╭ Activity · #1 ───[l Events]╮│move.                                 │
 │• Current task attempt      ││                                      │
 │  recorded                  ││LAST LOG MARKER                       │
 │• #1 created: Large current ││NEW OUTPUT INVALIDATES CACHE          │
@@ -120,7 +120,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -132,7 +132,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││pointer move.                                                           │
 │                                            ││Large task output: retain every line without rewrapping on every        │
 ╰────────────────────────────────────────────╯│pointer move.                                                           │
-╭ Activity · #1 · l: all ────────────────────╮│Large task output: retain every line without rewrapping on every        │
+╭ Activity · #1 ───────────────────[l Events]╮│Large task output: retain every line without rewrapping on every        │
 │• Current task attempt recorded             ││pointer move.                                                           │
 │• #1 created: Large current log             ││Large task output: retain every line without rewrapping on every        │
 │                                            ││pointer move.                                                           │
@@ -150,28 +150,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
  Queue · Next #2: Pending 0
  Queue · 201 shown / 201 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #1   Running  Large current log                  codex/fixture-model││Large current log                             │
-│  #2   Pending  Pending 0                          unconfigured       ││#1 · Supervisor missing · AI                  │
-│  #3   Pending  Pending 1                          unconfigured       ││                                              │
-│  #4   Pending  Pending 2                          unconfigured       ││Goal: Persist a real task                     │
-│  #5   Pending  Pending 3                          unconfigured       ││                                              │
-│  #6   Pending  Pending 4                          unconfigured       ││Check: Survives restart                       │
-│  #7   Pending  Pending 5                          unconfigured       ││                                              │
-│  #8   Pending  Pending 6                          unconfigured       ││Attempts: 1 · none yet                        │
-│  #9   Pending  Pending 7                          unconfigured       ││                                              │
-│  #10  Pending  Pending 8                          unconfigured       ││Models:                                       │
-│  #11  Pending  Pending 9                          unconfigured       ││Execution: codex/fixture-model / none         │
-│  #12  Pending  Pending 10                         unconfigured       ││Review: codex/fixture-judge-1 / none          │
-│  #13  Pending  Pending 11                         unconfigured       ││Validation: codex/fixture-judge-2 / none      │
-│  #14  Pending  Pending 12                         unconfigured       ││Remediation: codex/fixture-judge-3 / none     │
-│  #15  Pending  Pending 13                         unconfigured       ││Attempt 1 · Running · Active <t>              │
-│  #16  Pending  Pending 14                         unconfigured       ││0 calls · uncached unknown · cache read       │
-│  #17  Pending  Pending 15                         unconfigured       ││unknown · cache write unknown · output unknown│
-│  #18  Pending  Pending 16                         unconfigured       ││· none yet                                    │
-│  #19  Pending  Pending 17                         unconfigured       ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Running  Large current log                              codex/fixture-model││Large current log                 │
+│  #2   Pending  Pending 0                                      unconfigured       ││#1 · Supervisor missing · AI      │
+│  #3   Pending  Pending 1                                      unconfigured       ││                                  │
+│  #4   Pending  Pending 2                                      unconfigured       ││Goal: Persist a real task         │
+│  #5   Pending  Pending 3                                      unconfigured       ││                                  │
+│  #6   Pending  Pending 4                                      unconfigured       ││Check: Survives restart           │
+│  #7   Pending  Pending 5                                      unconfigured       ││                                  │
+│  #8   Pending  Pending 6                                      unconfigured       ││Attempts: 1 · none yet            │
+│  #9   Pending  Pending 7                                      unconfigured       ││                                  │
+│  #10  Pending  Pending 8                                      unconfigured       ││Models:                           │
+│  #11  Pending  Pending 9                                      unconfigured       ││Execution: codex/fixture-model /  │
+│  #12  Pending  Pending 10                                     unconfigured       ││none                              │
+│  #13  Pending  Pending 11                                     unconfigured       ││Review: codex/fixture-judge-1 /   │
+│  #14  Pending  Pending 12                                     unconfigured       ││none                              │
+│  #15  Pending  Pending 13                                     unconfigured       ││Validation: codex/fixture-judge-2 │
+│  #16  Pending  Pending 14                                     unconfigured       ││/ none                            │
+│  #17  Pending  Pending 15                                     unconfigured       ││Remediation: codex/fixture-judge-3│
+│  #18  Pending  Pending 16                                     unconfigured       ││/ none                            │
+│  #19  Pending  Pending 17                                     unconfigured       ││Attempt 1 · Running · Active <t>  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -181,28 +181,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
  Queue · Next #2: Pending 0
  Queue · 201 shown / 201 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #1   Running  Large current log                  codex/fixture-model││Large current log                             │
-│  #2   Pending  Pending 0                          unconfigured       ││#1 · Supervisor missing · AI                  │
-│  #3   Pending  Pending 1                          unconfigured       ││                                              │
-│  #4   Pending  Pending 2                          unconfigured       ││Goal: Persist a real task                     │
-│  #5   Pending  Pending 3                          unconfigured       ││                                              │
-│  #6   Pending  Pending 4                          unconfigured       ││Check: Survives restart                       │
-│  #7   Pending  Pending 5                          unconfigured       ││                                              │
-│  #8   Pending  Pending 6                          unconfigured       ││Attempts: 1 · none yet                        │
-│  #9   Pending  Pending 7                          unconfigured       ││                                              │
-│  #10  Pending  Pending 8                          unconfigured       ││Models:                                       │
-│  #11  Pending  Pending 9                          unconfigured       ││Execution: codex/fixture-model / none         │
-│  #12  Pending  Pending 10                         unconfigured       ││Review: codex/fixture-judge-1 / none          │
-│  #13  Pending  Pending 11                         unconfigured       ││Validation: codex/fixture-judge-2 / none      │
-│  #14  Pending  Pending 12                         unconfigured       ││Remediation: codex/fixture-judge-3 / none     │
-│  #15  Pending  Pending 13                         unconfigured       ││Attempt 1 · Running · Active <t>              │
-│  #16  Pending  Pending 14                         unconfigured       ││0 calls · uncached unknown · cache read       │
-│  #17  Pending  Pending 15                         unconfigured       ││unknown · cache write unknown · output unknown│
-│  #18  Pending  Pending 16                         unconfigured       ││· none yet                                    │
-│  #19  Pending  Pending 17                         unconfigured       ││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Running  Large current log                              codex/fixture-model││Large current log                 │
+│  #2   Pending  Pending 0                                      unconfigured       ││#1 · Supervisor missing · AI      │
+│  #3   Pending  Pending 1                                      unconfigured       ││                                  │
+│  #4   Pending  Pending 2                                      unconfigured       ││Goal: Persist a real task         │
+│  #5   Pending  Pending 3                                      unconfigured       ││                                  │
+│  #6   Pending  Pending 4                                      unconfigured       ││Check: Survives restart           │
+│  #7   Pending  Pending 5                                      unconfigured       ││                                  │
+│  #8   Pending  Pending 6                                      unconfigured       ││Attempts: 1 · none yet            │
+│  #9   Pending  Pending 7                                      unconfigured       ││                                  │
+│  #10  Pending  Pending 8                                      unconfigured       ││Models:                           │
+│  #11  Pending  Pending 9                                      unconfigured       ││Execution: codex/fixture-model /  │
+│  #12  Pending  Pending 10                                     unconfigured       ││none                              │
+│  #13  Pending  Pending 11                                     unconfigured       ││Review: codex/fixture-judge-1 /   │
+│  #14  Pending  Pending 12                                     unconfigured       ││none                              │
+│  #15  Pending  Pending 13                                     unconfigured       ││Validation: codex/fixture-judge-2 │
+│  #16  Pending  Pending 14                                     unconfigured       ││/ none                            │
+│  #17  Pending  Pending 15                                     unconfigured       ││Remediation: codex/fixture-judge-3│
+│  #18  Pending  Pending 16                                     unconfigured       ││/ none                            │
+│  #19  Pending  Pending 17                                     unconfigured       ││Attempt 1 · Running · Active <t>  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -213,7 +213,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Large task output: retain every line without rewrapping on every        │
 │                                            ││pointer move.                                                           │
 ╰────────────────────────────────────────────╯│Large task output: retain every line without rewrapping on every        │
-╭ Activity · #1 · l: all ────────────────────╮│pointer move.                                                           │
+╭ Activity · #1 ───────────────────[l Events]╮│pointer move.                                                           │
 │• Current task attempt recorded             ││Large task output: retain every line without rewrapping on every        │
 │• #1 created: Large current log             ││pointer move.                                                           │
 │                                            ││Large task output: retain every line without rewrapping on every        │
@@ -244,7 +244,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending 0
  #1 Large current log
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Step: Supervisor preparing the next step    │╰────────────────────────────────────────────────────────────────────────╯
@@ -256,7 +256,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││pointer move.                                                           │
 │                                            ││Large task output: retain every line without rewrapping on every        │
 ╰────────────────────────────────────────────╯│pointer move.                                                           │
-╭ Activity · #1 · l: all ────────────────────╮│Large task output: retain every line without rewrapping on every        │
+╭ Activity · #1 ───────────────────[l Events]╮│Large task output: retain every line without rewrapping on every        │
 │• Current task attempt recorded             ││pointer move.                                                           │
 │• #1 created: Large current log             ││Large task output: retain every line without rewrapping on every        │
 │                                            ││pointer move.                                                           │

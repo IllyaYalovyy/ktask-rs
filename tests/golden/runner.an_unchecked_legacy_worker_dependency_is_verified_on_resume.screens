@@ -5,7 +5,7 @@
  Queue · last task
  #1 Verify a local text file without Android
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• Unverified worker dependency request.     ││                                                    │
 │  Resume to verify it against the task      ││                                                    │
 │• Unverified worker dependency request.     ││                                                    │
@@ -63,7 +63,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Verify a local text file without Android
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -78,7 +78,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Unverified worker dependency request.     ││                                                                                            │
 │  Resume to verify it against the task      ││                                                                                            │
 │• Unverified worker dependency request.     ││                                                                                            │

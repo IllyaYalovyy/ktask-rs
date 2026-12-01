@@ -5,7 +5,7 @@
  Queue · Next #2: Pending done
  #1 Failed current
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Persist a real task                                               │
 │Attempt 1                                   ││Proof: Survives restart                                                 │
 │Model codex/fixture-judge-2 / high          │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• Failed check with ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Current task attempt recorded             ││                                                                        │
 │• #1 created: Failed current                ││                                                                        │
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #2 Pending done
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Persist a real task                                               │
 │No attempts yet                             ││Proof: Survives restart                                                 │
 │Run blocked (5) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
 │• #2 created: Pending done                  ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -74,8 +74,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 2
  Queue · no queued work
  History · 2 shown / 2 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details · click for full ──────────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #2   Done     Pending done <date> 0 <t> -                                 ││Pending done                            │
 │  #1   Done     Failed current <date> 1 <t> ? tkn                           ││#2 · Done · AI · finished <date>        │
 │                                                                            ││                                        │

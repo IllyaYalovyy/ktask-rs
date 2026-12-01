@@ -4,20 +4,20 @@
  Current #1 · Failed   |   Queue 2 · History 0
  Queue · Next #2: Pending after failure
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 ─────────────────────────╮╭ Details · click for full ╮
-│  #1   Failed   Failed current          ││Pending after failure     │
-│› #2   Pending  Pending after failure   ││#2 · Queued · AI          │
-│                                        ││                          │
-│                                        ││Goal: Persist a real task │
-│                                        ││                          │
-│                                        ││Check: Survives restart   │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-│                                        ││Models:                   │
-│                                        ││Execution: unconfigured / │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ────────────────────────────────────────────╮
+│  #1   Failed   Failed current                                      │
+│› #2   Pending  Pending after failure                               │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -50,20 +50,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 3 · History 1
  Queue · Next #3: Plan the implementation
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 3 ─────────────────────────╮╭ Details · click for full ╮
-│  #1   Failed   Failed current          ││Plan the implementation   │
-│› #3   Pending  Plan the implementation ││#3 · Queued · AI          │
-│  #4   Pending  Verify the result       ││                          │
-│                                        ││Goal: Implement the first │
-│                                        ││part                      │
-│                                        ││                          │
-│                                        ││Check: First part works   │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-│                                        ││Models:                   │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
+│  #1   Failed   Failed current                                      │
+│› #3   Pending  Plan the implementation                             │
+│  #4   Pending  Verify the result                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

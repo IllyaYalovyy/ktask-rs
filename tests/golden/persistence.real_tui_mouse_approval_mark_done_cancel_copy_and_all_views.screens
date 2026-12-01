@@ -5,14 +5,14 @@
  Queue · last task
  #3 Cancel and copy
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · AI                ││Goal: Persist a real task             │
 │No attempts yet             ││Proof: Survives restart               │
 │Run blocked (9) · u Readines│╰──────────────────────────────────────╯
 │Model unconfigured / none   │╭ Log · following ─────────────────────╮
 │Budget 0 of 3 used          ││Run is blocked. Press u Readiness for │
 ╰────────────────────────────╯│each cause and a direct action.       │
-╭ Activity · #3 · l: all ────╮│Refresh after setup; Run retries from │
+╭ Activity · #3 ───[l Events]╮│Refresh after setup; Run retries from │
 │• #3 created: Cancel and    ││Current.                              │
 │  copy                      ││                                      │
 │                            ││                                      │
@@ -27,20 +27,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 ─────────────────────────╮╭ Details · click for full ╮
-│› #3   Pending  Cancel and copy         ││Cancel and copy           │
-│                                        ││#3 · Missing check and    │
-│                                        ││role models · AI          │
-│                                        ││                          │
-│                                        ││Goal: Persist a real task │
-│                                        ││                          │
-│                                        ││Check: Survives restart   │
-│                                        ││                          │
-│                                        ││Attempts: 0 · none yet    │
-│                                        ││                          │
-│                                        ││Models:                   │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Missing check and role models ─────────────────────╮
+│› #3   Pending  Cancel and copy                                     │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
 #3 [u Readiness] [F8 More actions]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Pending   |   Queue 1 · History 2
  Queue · last task
  History · 2 shown / 2 total · closed tasks
- Filter: All  |  Search: / to search
+[f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────╮
 │› #2   Cancelled Cancel and copy <date> 0 <t> -                     │
 │  #1   Done      [Human] Human approval <date> 0 <t> -              │

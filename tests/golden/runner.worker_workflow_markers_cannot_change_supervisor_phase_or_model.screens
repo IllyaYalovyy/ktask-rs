@@ -5,7 +5,7 @@
  Session: Run one · running · Workflow · Check · repair round 0/10 · Run requested
  #1 Ignore worker status claims
  Workflow · Check · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Step: Checks                                │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││Worker criterion claim (unverified) #1 · claimed pass: all checks pass  │
 │                                            ││Worker criterion claim (unverified) #1 · claimed pass: Workflow ·       │
 ╰────────────────────────────────────────────╯│Validate                                                                │
-╭ Activity · #1 · l: all ────────────────────╮│Check build: touch "$HOME/check-started"; while [ ! -f                  │
+╭ Activity · #1 ───────────────────[l Events]╮│Check build: touch "$HOME/check-started"; while [ ! -f                  │
 │• Workflow · Check · repair round 0/10      ││"$HOME/release-check" ]; do sleep 0.05; done; test -f result.txt        │
 │• Workflow · Implement · repair round 0/10  ││(timeout 3600000 ms)                                                    │
 │• Current task attempt recorded             ││                                                                        │

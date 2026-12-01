@@ -1,0 +1,216 @@
+@@ CURRENT EXPLICIT CONTROLS · 70x22 · keyboard
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ #1 Recover a failed check
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
+│Failed · AI                 ││Goal: Include every task on the final…│
+│Attempt 1 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
+│Budget 1 of 3 used          │╰──────────────────────────────────────╯
+│Model economy / medium      │╭ Log · following · attempt 1 ─────────╮
+│Cost <cost> (mock)          ││PASS  queue fixture 62                │
+╰────────────────────────────╯│PASS  queue fixture 63                │
+╭ Activity ────────[l Events]╮│PASS  queue fixture 64                │
+│• Check failed · #1         ││FAIL  final_page_includes_last_row    │
+│• Execution stopped         ││Expected 240 tasks; received 239.     │
+│• Stopped for a decision    ││Execution stopped after a failing     │
+│                            ││check.                                │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT BRIEF TEXT SELECTED · 70x22 · mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ #1 Recover a failed check
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
+│Failed · AI                 ││Goal: Include every task on the final…│
+│Attempt 1 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
+│Budget 1 of 3 used          │╰──────────────────────────────────────╯
+│Model economy / medium      │╭ Log · following · attempt 1 ─────────╮
+│Cost <cost> (mock)          ││PASS  queue fixture 62                │
+╰────────────────────────────╯│PASS  queue fixture 63                │
+╭ Activity ────────[l Events]╮│PASS  queue fixture 64                │
+│• Check failed · #1         ││FAIL  final_page_includes_last_row    │
+│• Execution stopped         ││Expected 240 tasks; received 239.     │
+│• Stopped for a decision    ││Execution stopped after a failing     │
+│                            ││check.                                │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Retry] [F8 More actions] [Copy]
+Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT DETAILS BUTTON · 70x22 · mouse
+ demo workspace   DEMO · MOCK DATA
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 Recover a failed check                                           │
+│Failed · AI                                                         │
+│                                                                    │
+│Goal: Include every task on the final queue page.                   │
+│Acceptance check: All 240 tasks are reachable.                      │
+│Total cost: $0.08 (simulated)                                       │
+│Answer: None                                                        │
+│                                                                    │
+│Attempt 1 / 1                                                       │
+│Failed: final row omitted                                           │
+│PASS  queue fixture 01                                              │
+│PASS  queue fixture 02                                              │
+│PASS  queue fixture 03                                              │
+│PASS  queue fixture 04                                              │
+│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
+│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
+│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT EVENTS BUTTON · 70x22 · mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ #1 Recover a failed check
+╭ Project events ────────────────────────────────────────────────────╮
+│Check failed · #1                                                   │
+│Execution stopped                                                   │
+│Stopped for a decision                                              │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+│                            ││check.                                │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Sent 5 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT EXPLICIT CONTROLS · 120x30 · keyboard
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ #1 Recover a failed check
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
+│Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
+│Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
+│Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
+│Model economy / medium                      │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
+│Cost <cost> (mock)                          ││PASS  queue fixture 53                                                  │
+│                                            ││PASS  queue fixture 54                                                  │
+│                                            ││PASS  queue fixture 55                                                  │
+│                                            ││PASS  queue fixture 56                                                  │
+│                                            ││PASS  queue fixture 57                                                  │
+│                                            ││PASS  queue fixture 58                                                  │
+╰────────────────────────────────────────────╯│PASS  queue fixture 59                                                  │
+╭ Activity ────────────────────────[l Events]╮│PASS  queue fixture 60                                                  │
+│• Check failed · #1                         ││PASS  queue fixture 61                                                  │
+│• Execution stopped                         ││PASS  queue fixture 62                                                  │
+│• Stopped for a decision                    ││PASS  queue fixture 63                                                  │
+│                                            ││PASS  queue fixture 64                                                  │
+│                                            ││FAIL  final_page_includes_last_row                                      │
+│                                            ││Expected 240 tasks; received 239.                                       │
+│                                            ││Execution stopped after a failing check.                                │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT BRIEF TEXT SELECTED · 120x30 · mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ #1 Recover a failed check
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
+│Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
+│Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
+│Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
+│Model economy / medium                      │╭ Log · following · attempt 1 ───────────────────────────────────────────╮
+│Cost <cost> (mock)                          ││PASS  queue fixture 53                                                  │
+│                                            ││PASS  queue fixture 54                                                  │
+│                                            ││PASS  queue fixture 55                                                  │
+│                                            ││PASS  queue fixture 56                                                  │
+│                                            ││PASS  queue fixture 57                                                  │
+│                                            ││PASS  queue fixture 58                                                  │
+╰────────────────────────────────────────────╯│PASS  queue fixture 59                                                  │
+╭ Activity ────────────────────────[l Events]╮│PASS  queue fixture 60                                                  │
+│• Check failed · #1                         ││PASS  queue fixture 61                                                  │
+│• Execution stopped                         ││PASS  queue fixture 62                                                  │
+│• Stopped for a decision                    ││PASS  queue fixture 63                                                  │
+│                                            ││PASS  queue fixture 64                                                  │
+│                                            ││FAIL  final_page_includes_last_row                                      │
+│                                            ││Expected 240 tasks; received 239.                                       │
+│                                            ││Execution stopped after a failing check.                                │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions] [Copy]
+Mock workspace · changes last only for this session
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT DETAILS BUTTON · 120x30 · mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ Current #1 · Failed │#1 Recover a failed check                                                   │
+ Queue · Next #2: App│Failed · AI                                                                 │
+ #1 Recover a failed │                                                                            │
+ Failed · r Retry kee│Goal: Include every task on the final queue page.                           │
+╭ Status ────────────│Acceptance check: All 240 tasks are reachable.                              │─────[Enter Details]╮
+│Failed · AI         │Total cost: $0.08 (simulated)                                               │                    │
+│Attempt 1 · step <n>/6│Answer: None                                                                │                    │
+│Budget 1 of 3 used  │                                                                            │────────────────────╯
+│Model economy / medi│Attempt 1 / 1                                                               │────────────────────╮
+│Cost <cost> (mock)  │Failed: final row omitted                                                   │                    │
+│                    │PASS  queue fixture 01                                                      │                    │
+│                    │PASS  queue fixture 02                                                      │                    │
+│                    │PASS  queue fixture 03                                                      │                    │
+│                    │PASS  queue fixture 04                                                      │                    │
+│                    │PASS  queue fixture 05                                                      │                    │
+╰────────────────────│PASS  queue fixture 06                                                      │                    │
+╭ Activity ──────────│PASS  queue fixture 07                                                      │                    │
+│• Check failed · #1 │PASS  queue fixture 08                                                      │                    │
+│• Execution stopped │PASS  queue fixture 09                                                      │                    │
+│• Stopped for a deci│PASS  queue fixture 10                                                      │                    │
+│                    │PASS  queue fixture 11                                                      │                    │
+│                    │PASS  queue fixture 12                                                      │                    │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
+#1 [r Retry] [F8 More│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+Sent 5 characters via╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT EVENTS BUTTON · 120x30 · mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ #1 Recover a failed check
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
+│Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
+│Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
+│Budget 1 of 3 used  ╭ Project events ────────────────────────────────────────────────────────────╮────────────────────╯
+│Model economy / medi│Check failed · #1                                                           │────────────────────╮
+│Cost <cost> (mock)  │Execution stopped                                                           │                    │
+│                    │Stopped for a decision                                                      │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+╰────────────────────│                                                                            │                    │
+╭ Activity ──────────│[Copy] [Close] [Up] [Down]                                                  │                    │
+│• Check failed · #1 │                                                                            │                    │
+│• Execution stopped ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│• Stopped for a decision                    ││PASS  queue fixture 63                                                  │
+│                                            ││PASS  queue fixture 64                                                  │
+│                                            ││FAIL  final_page_includes_last_row                                      │
+│                                            ││Expected 240 tasks; received 239.                                       │
+│                                            ││Execution stopped after a failing check.                                │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Sent 5 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

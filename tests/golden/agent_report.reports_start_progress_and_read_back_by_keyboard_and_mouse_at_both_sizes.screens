@@ -119,8 +119,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
-╭ Projects · 1 / 2 · * open ─────────────╮╭ Project · click to open ─╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 2 · * open ─────────────╮╭ Project ─────────────────╮
 │›   another Idle    0 queued · No unfin…││another                   │
 │  * project Ready   1 queued · #1 Expla…││/tmp/ktask-screens--------│
 │                                        ││---------------/ktask-test│
@@ -133,7 +133,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││task                      │
 │                                        ││Queue: 0 unfinished ·     │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 70x22 · keyboard+mouse
@@ -156,7 +156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS LIVE PROGRESS · 70x22 · keyboard+mouse
@@ -211,8 +211,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
-╭ Projects · 2 / 2 · * open ─────────────╮╭ Project · click to open ─╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 2 · * open ─────────────╮╭ Project ─────────────────╮
 │    another Idle    0 queued · No unfin…││project · open            │
 │› * project Ready   1 queued · #1 Expla…││/tmp/ktask-screens--------│
 │                                        ││---------------/ktask-test│
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││Pending                   │
 │                                        ││Queue: 1 unfinished ·     │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORTS · 70x22 · keyboard
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORT · 70x22 · keyboard+mouse
@@ -409,7 +409,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT FORM · 120x36 · keyboard+mouse
@@ -419,7 +419,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Explain me
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Be investigated                                                   │
 │No attempts yet                             ││Proof: Reported                                                         │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -434,7 +434,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Task ID (blank: current task)                                               │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · #1 · l: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+╭ Activity · #1 ─────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │• #1 created: Explai│                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -456,7 +456,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Explain me
  Ready · r Run; check╭ Agent report #1 · Running · project ───────────────────────────────────────╮
-╭ Status · Enter: det│Agent report #1 · Running                                                   │────────────────────╮
+╭ Status ────────────│Agent report #1 · Running                                                   │─────[Enter Details]╮
 │Pending · AI        │Question: Why is it waiting?                                                │                    │
 │No attempts yet     │Task: the current task                                                      │                    │
 │Can run · u Readines│Requested by human: owner                                                   │────────────────────╯
@@ -471,7 +471,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │                    │limit bounds it                                                             │                    │
 ╰────────────────────│· Codex is investigating · read-only                                        │                    │
-╭ Activity · #1 · l: │» Fixture agent read the ktask records                                      │                    │
+╭ Activity · #1 ─────│» Fixture agent read the ktask records                                      │                    │
 │• #1 created: Explai│  $ df -h .                                                                 │                    │
 │                    │fixture disk                                                                │                    │
 │                    │exit 0                                                                      │                    │
@@ -493,7 +493,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -508,7 +508,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
 ╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 · l: │5. [owner only] Decide the content                                          │                    │
+╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
 │• #1 created: Explai│                                                                            │                    │
 │                    │Question: Why is it waiting?                                                │                    │
 │                    │Task: the current task                                                      │                    │
@@ -530,7 +530,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -545,7 +545,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
 ╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 · l: │5. [owner only] Decide the content                                          │                    │
+╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
 │• #1 created: Explai│                                                                            │                    │
 │                    │Question: Why is it waiting?                                                │                    │
 │                    │Task: the current task                                                      │                    │
@@ -567,7 +567,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -582,7 +582,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
 ╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 · l: │5. [owner only] Decide the content                                          │                    │
+╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
 │• #1 created: Explai│                                                                            │                    │
 │                    │Question: Why is it waiting?                                                │                    │
 │                    │Task: the current task                                                      │                    │
@@ -603,8 +603,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
-╭ Projects · 1 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 2 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
 │›   another Idle    0 queued · No unfinished task                     ││another                                       │
 │  * project Ready   1 queued · #1 Explain me                          ││/tmp/ktask-screens-----------------------/ktas│
 │                                                                      ││k-test-scratch/run-000000/another             │
@@ -631,7 +631,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 120x36 · keyboard+mouse
@@ -640,8 +640,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
-╭ Projects · 1 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 2 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
 │›   another Idle    0 queued · No unfinished task                     ││another                                       │
 │  * project Ready   1 queued · #1 Explain me                          ││/tmp/ktask-screens-----------------------/ktas│
 │                                                                      ││k-test-scratch/run-000000/another             │
@@ -668,7 +668,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS LIVE PROGRESS · 120x36 · keyboard+mouse
@@ -677,7 +677,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registered · 0 running · 0 need you
- Each project keeps i╭ Agent report #2 · Running · another ───────────────────────────────────────╮
+ Click a project row ╭ Agent report #2 · Running · another ───────────────────────────────────────╮
 ╭ Projects · 1 / 2 · │Agent report #2 · Running                                                   │────────────────────╮
 │›   another Idle    │Question: Explain the current state                                         │                    │
 │  * project Ready   │Task: the current task                                                      │---------------/ktas│
@@ -705,7 +705,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
 Agent report #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED REPORT · 120x36 · keyboard+mouse
@@ -714,7 +714,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registe╭ Agent report #2 · Stopped · another ───────────────────────────────────────╮
- Each project keeps i│Agent report #2 · Stopped                                                   │
+ Click a project row │Agent report #2 · Stopped                                                   │
 ╭ Projects · 1 / 2 · │NOT A FINISHED REPORT: Stopped by owner                                     │────────────────────╮
 │›   another Idle    │                                                                            │                    │
 │  * project Ready   │Question: Explain the current state                                         │---------------/ktas│
@@ -742,7 +742,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWN PROJECT SELECTED · 120x36 · keyboard+mouse
@@ -751,8 +751,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
-╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
 │    another Idle    0 queued · No unfinished task                     ││project · open                                │
 │› * project Ready   1 queued · #1 Explain me                          ││/tmp/ktask-screens-----------------------/ktas│
 │                                                                      ││k-test-scratch/run-000000/project             │
@@ -779,7 +779,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORTS · 120x36 · keyboard
@@ -788,8 +788,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
-╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
 │    another Idle    0 queued · No unfinished task                     ││project · open                                │
 │› * project Ready   1 queued · #1 Explain me                          ││/tmp/ktask-screens-----------------------/ktas│
 │                    ╭ Agent reports · project ───────────────────────────────────────────────────╮project             │
@@ -816,7 +816,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORT · 120x36 · keyboard
@@ -825,7 +825,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending│Agent report #1 · Finished                                                  │
  Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
- Each project keeps i│Fixture account of what happened.                                           │
+ Click a project row │Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
 │    another Idle    │CAUSE                                                                       │                    │
 │› * project Ready   │Fixture cause from the records.                                             │---------------/ktas│
@@ -853,7 +853,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │
+[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
 Agent report #2: stop╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND REPORT · 120x36 · keyboard+mouse
@@ -862,7 +862,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending│Agent report #3 · Finished                                                  │
  Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
- Each project keeps i│Fixture account of what happened.                                           │
+ Click a project row │Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
 │    another Idle    │CAUSE                                                                       │                    │
 │› * project Ready   │Fixture cause from the records.                                             │---------------/ktas│
@@ -890,7 +890,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │
+[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER REPORT · 120x36 · keyboard
@@ -899,7 +899,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending│Agent report #1 · Finished                                                  │
  Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
- Each project keeps i│Fixture account of what happened.                                           │
+ Click a project row │Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
 │    another Idle    │CAUSE                                                                       │                    │
 │› * project Ready   │Fixture cause from the records.                                             │---------------/ktas│
@@ -927,7 +927,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │
+[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER REPORT · 120x36 · keyboard+mouse
@@ -936,7 +936,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending│Agent report #3 · Finished                                                  │
  Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
- Each project keeps i│Fixture account of what happened.                                           │
+ Click a project row │Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
 │    another Idle    │CAUSE                                                                       │                    │
 │› * project Ready   │Fixture cause from the records.                                             │---------------/ktas│
@@ -964,7 +964,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │
+[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIMITS FORM · 120x36 · keyboard+mouse
@@ -1011,7 +1011,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Explain me
  Ready · r Run; check╭ Agent report #1 · Running · project ───────────────────────────────────────╮
-╭ Status · Enter: det│Agent report #1 · Running                                                   │────────────────────╮
+╭ Status ────────────│Agent report #1 · Running                                                   │─────[Enter Details]╮
 │Pending · AI        │Question: Explain the current state                                         │                    │
 │No attempts yet     │Task: the current task                                                      │                    │
 │Can run · u Readines│Requested by human: owner                                                   │────────────────────╯
@@ -1026,7 +1026,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │· Codex reports no cost, so the cost limit cannot end this run; the time    │                    │
 │                    │limit bounds it                                                             │                    │
 ╰────────────────────│· Codex is investigating · read-only                                        │                    │
-╭ Activity · #1 · l: │» Fixture agent read the ktask records                                      │                    │
+╭ Activity · #1 ─────│» Fixture agent read the ktask records                                      │                    │
 │• #1 created: Explai│  $ df -h .                                                                 │                    │
 │                    │fixture disk                                                                │                    │
 │                    │exit 0                                                                      │                    │
@@ -1048,7 +1048,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -1063,7 +1063,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
 ╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 · l: │5. [owner only] Decide the content                                          │                    │
+╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
 │• #1 created: Explai│                                                                            │                    │
 │                    │Question: Explain the current state                                         │                    │
 │                    │Task: the current task                                                      │                    │
@@ -1085,7 +1085,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -1100,7 +1100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
 ╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 · l: │5. [owner only] Decide the content                                          │                    │
+╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
 │• #1 created: Explai│                                                                            │                    │
 │                    │Question: Explain the current state                                         │                    │
 │                    │Task: the current task                                                      │                    │
@@ -1122,7 +1122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task   │                                                                            │
  #1 Explain me       │WHAT HAPPENED                                                               │
  Ready · r Run; check│Fixture account of what happened.                                           │
-╭ Status · Enter: det│                                                                            │────────────────────╮
+╭ Status ────────────│                                                                            │─────[Enter Details]╮
 │Pending · AI        │CAUSE                                                                       │                    │
 │No attempts yet     │Fixture cause from the records.                                             │                    │
 │Can run · u Readines│                                                                            │────────────────────╯
@@ -1137,7 +1137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │2. [repository change] Correct the check                                    │                    │
 │                    │3. [configuration change] Raise the check timeout                           │                    │
 ╰────────────────────│4. [host change] Free disk space                                            │                    │
-╭ Activity · #1 · l: │5. [owner only] Decide the content                                          │                    │
+╭ Activity · #1 ─────│5. [owner only] Decide the content                                          │                    │
 │• #1 created: Explai│                                                                            │                    │
 │                    │Question: Explain the current state                                         │                    │
 │                    │Task: the current task                                                      │                    │
@@ -1158,8 +1158,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
  Projects · 2 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
-╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project · click to open ─────────────────────╮
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 2 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
 │    another Idle    0 queued · No unfinished task                     ││project · open                                │
 │› * project Ready   1 queued · #1 Explain me                          ││/tmp/ktask-screens-----------------------/ktas│
 │                    ╭ Agent reports · project ───────────────────────────────────────────────────╮project             │
@@ -1186,7 +1186,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORT · 120x36 · mouse
@@ -1195,7 +1195,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending│Agent report #1 · Finished                                                  │
  Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
- Each project keeps i│Fixture account of what happened.                                           │
+ Click a project row │Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
 │    another Idle    │CAUSE                                                                       │                    │
 │› * project Ready   │Fixture cause from the records.                                             │---------------/ktas│
@@ -1223,7 +1223,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │
+[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
 Agent report #2: stop╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER REPORT · 120x36 · mouse
@@ -1232,7 +1232,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending│Agent report #1 · Finished                                                  │
  Queue · last task   │                                                                            │
  Projects · 2 registe│WHAT HAPPENED                                                               │
- Each project keeps i│Fixture account of what happened.                                           │
+ Click a project row │Fixture account of what happened.                                           │
 ╭ Projects · 2 / 2 · │                                                                            │────────────────────╮
 │    another Idle    │CAUSE                                                                       │                    │
 │› * project Ready   │Fixture cause from the records.                                             │---------------/ktas│
@@ -1260,6 +1260,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │
+[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

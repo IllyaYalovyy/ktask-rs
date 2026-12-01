@@ -12,7 +12,7 @@
 ┃Not resolved automatically: The provider rejected a role's model or effort setting; automatic retry is stopped.       ┃
 ┃Next: c Models: correct the named role and setting, then r Retry                                                      ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────────────────────────╯
@@ -24,7 +24,7 @@
 │Execution   ✗ failed                        ││d"}. Fix the request settings setting before retrying                   │
 │Remediation ✗ failed                        ││                                                                        │
 ╰────────────────────────────────────────────╯│Execution · failed · codex/execution verdict: execution request         │
-╭ Activity · #1 · l: all ────────────────────╮│settings rejected by Codex for codex/execution (exit 1):                │
+╭ Activity · #1 ───────────────────[l Events]╮│settings rejected by Codex for codex/execution (exit 1):                │
 │• execution request settings rejected by    ││{"error":{"message":"max_tokens must be a positive                      │
 │  Codex for codex/execution (exit 1):…      ││integer","status":400,"type":"invalid_request_error"},"type":"turn.faile│
 │• Workflow · Implement · repair round 0/10  ││d"}. Fix the request settings setting before retrying                   │

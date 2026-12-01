@@ -1,0 +1,594 @@
+@@ QUEUE TITLES AT FULL LENGTH · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History
+ Queue · Next #2: Hidden human review
+ Queue · 240 shown / 240 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 240 · Supervisor missing ──────────────────────────────╮
+│› #1   Running  Running first                                       │
+│  #2   Pending  [Human] Hidden human review                         │
+│  #3   Pending  Prepare the next release for Linux alpha            │
+│  #4   Pending  Prepare the next release for Linux beta             │
+│  #5   Pending  Durable task 5                                      │
+│  #6   Pending  Durable task 6                                      │
+│  #7   Pending  Durable task 7                                      │
+│  #8   Pending  Durable task 8                                      │
+│  #9   Pending  Durable task 9                                      │
+│  #10  Pending  Durable task 10                                     │
+│  #11  Pending  Durable task 11                                     │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FILTERED QUEUE · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History
+ Queue · Next #2: Hidden human review
+ Queue · 239 shown / 240 total · execution order
+[f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 239 · Queued ──────────────────────────────────────────╮
+│  #1   Running  Running first                                       │
+│  #3   Pending  Prepare the next release for Linux alpha            │
+│› #4   Pending  Prepare the next release for Linux beta             │
+│  #5   Pending  Durable task 5                                      │
+│  #6   Pending  Durable task 6                                      │
+│  #7   Pending  Durable task 7                                      │
+│  #8   Pending  Durable task 8                                      │
+│  #9   Pending  Durable task 9                                      │
+│  #10  Pending  Durable task 10                                     │
+│  #11  Pending  Durable task 11                                     │
+│  #12  Pending  Durable task 12                                     │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ EXPLICIT QUEUE DETAILS · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#4 v1 · Pending · ai                                                │
+│Prepare the next release for Linux beta                             │
+│Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or      │
+│clear stop after completion                                         │
+│Current Revision 1 · Prepare the next release for Linux beta        │
+│Approval: ready · human: owner · Category: code (built-in, checks   │
+│apply)                                                              │
+│Goal: Persist a real task                                           │
+│Acceptance: 1: Survives restart                                     │
+│execution:                                                          │
+│codex/fixture-model-with-a-long-name-that-must-yield-to-titles /    │
+│none                                                                │
+│Find output                                                         │
+│▏                                                                   │
+│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
+│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
+│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ENTER MOVE MODE · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ───────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 4 / 240│
+│After:  #3 Prepare the next release for Linux alpha                 │
+│Before: #5 Durable task 5                                           │
+│  #1 Running · Running first                                        │
+│  #2 Hidden human review                                            │
+│  #3 Prepare the next release for Linux alpha                       │
+│› #5 Durable task 5                                                 │
+│  #6 Durable task 6                                                 │
+│  #7 Durable task 7                                                 │
+│  #8 Durable task 8                                                 │
+│  #9 Durable task 9                                                 │
+│  #10 Durable task 10                                               │
+│↑↓ or wheel moves the proposal · click a row to place before it     │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MOVE DESTINATION AT END · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ───────────────────────────────╮
+│Moving #4 Prepare the next release for Linux b… · position 240 / 240│
+│After:  #240 Durable task 240                                       │
+│Before: End of Queue                                                │
+│  #233 Durable task 233                                             │
+│  #234 Durable task 234                                             │
+│  #235 Durable task 235                                             │
+│  #236 Durable task 236                                             │
+│  #237 Durable task 237                                             │
+│  #238 Durable task 238                                             │
+│  #239 Durable task 239                                             │
+│  #240 Durable task 240                                             │
+│› End of Queue                                                      │
+│↑↓ or wheel moves the proposal · click a row to place before it     │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PREVIEW MOVE ACROSS FILTERED TASK · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ───────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 3 / 240│
+│After:  #2 Hidden human review                                      │
+│Before: #3 Prepare the next release for Linux alpha                 │
+│  #1 Running · Running first                                        │
+│  #2 Hidden human review                                            │
+│› #3 Prepare the next release for Linux alpha                       │
+│  #5 Durable task 5                                                 │
+│  #6 Durable task 6                                                 │
+│  #7 Durable task 7                                                 │
+│  #8 Durable task 8                                                 │
+│  #9 Durable task 9                                                 │
+│  #10 Durable task 10                                               │
+│↑↓ or wheel moves the proposal · click a row to place before it     │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CANNOT PROPOSE BEFORE RUNNING · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ───────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 2 / 240│
+│After:  #1 Running first                                            │
+│Before: #2 Hidden human review                                      │
+│  #1 Running · Running first                                        │
+│› #2 Hidden human review                                            │
+│  #3 Prepare the next release for Linux alpha                       │
+│  #5 Durable task 5                                                 │
+│  #6 Durable task 6                                                 │
+│  #7 Durable task 7                                                 │
+│  #8 Durable task 8                                                 │
+│  #9 Durable task 9                                                 │
+│  #10 Durable task 10                                               │
+│↑↓ or wheel moves the proposal · click a row to place before it     │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MOVE CANCELLED · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History
+ Queue · Next #2: Hidden human review
+ Queue · 239 shown / 240 total · execution order
+[f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 239 · Queued ──────────────────────────────────────────╮
+│  #1   Running  Running first                                       │
+│  #3   Pending  Prepare the next release for Linux alpha            │
+│› #4   Pending  Prepare the next release for Linux beta             │
+│  #5   Pending  Durable task 5                                      │
+│  #6   Pending  Durable task 6                                      │
+│  #7   Pending  Durable task 7                                      │
+│  #8   Pending  Durable task 8                                      │
+│  #9   Pending  Durable task 9                                      │
+│  #10  Pending  Durable task 10                                     │
+│  #11  Pending  Durable task 11                                     │
+│  #12  Pending  Durable task 12                                     │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DESTINATION CHANGED ELSEWHERE · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ───────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 3 / 240│
+│After:  #2 Hidden human review                                      │
+│Before: #3 Prepare the next release for Linux alpha                 │
+│  #1 Running · Running first                                        │
+│  #2 Hidden human review                                            │
+│› #3 Prepare the next release for Linux alpha                       │
+│  #5 Durable task 5                                                 │
+│  #6 Durable task 6                                                 │
+│  #7 Durable task 7                                                 │
+│  #8 Durable task 8                                                 │
+│  #9 Durable task 9                                                 │
+│  #10 Durable task 10                                               │
+│command conflict: Queue position changed elsewhere; cancel and reop…│
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RETRY PREVIEWS NEW NEIGHBORS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 241 · History
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ───────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 4 / 241│
+│After:  #241 Concurrent neighbor                                    │
+│Before: #3 Prepare the next release for Linux alpha                 │
+│  #1 Running · Running first                                        │
+│  #2 Hidden human review                                            │
+│  #241 Concurrent neighbor                                          │
+│› #3 Prepare the next release for Linux alpha                       │
+│  #5 Durable task 5                                                 │
+│  #6 Durable task 6                                                 │
+│  #7 Durable task 7                                                 │
+│  #8 Durable task 8                                                 │
+│  #9 Durable task 9                                                 │
+│↑↓ or wheel moves the proposal · click a row to place before it     │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MOVE APPLIED AND SELECTED · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 241 · History
+ Queue · Next #2: Hidden human review
+ Queue · 240 shown / 241 total · execution order
+[f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 240 · Queued ──────────────────────────────────────────╮
+│  #1   Running  Running first                                       │
+│  #241 Pending  Concurrent neighbor                                 │
+│› #4   Pending  Prepare the next release for Linux beta             │
+│  #3   Pending  Prepare the next release for Linux alpha            │
+│  #5   Pending  Durable task 5                                      │
+│  #6   Pending  Durable task 6                                      │
+│  #7   Pending  Durable task 7                                      │
+│  #8   Pending  Durable task 8                                      │
+│  #9   Pending  Durable task 9                                      │
+│  #10  Pending  Durable task 10                                     │
+│  #11  Pending  Durable task 11                                     │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE TITLES AT FULL LENGTH · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hidden human review
+ Queue · 240 shown / 240 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 240 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Running  Running first                                 codex/fixture-model ││Running first                     │
+│  #2   Pending  [Human] Hidden human review                   unconfigured        ││#1 · Supervisor missing · AI      │
+│  #3   Pending  Prepare the next release for Linux alpha      codex/fixture-model…││                                  │
+│  #4   Pending  Prepare the next release for Linux beta       codex/fixture-model…││Goal: Persist a real task         │
+│  #5   Pending  Durable task 5                                unconfigured        ││                                  │
+│  #6   Pending  Durable task 6                                unconfigured        ││Check: Survives restart           │
+│  #7   Pending  Durable task 7                                unconfigured        ││                                  │
+│  #8   Pending  Durable task 8                                unconfigured        ││Attempts: 1 · none yet            │
+│  #9   Pending  Durable task 9                                unconfigured        ││                                  │
+│  #10  Pending  Durable task 10                               unconfigured        ││Models:                           │
+│  #11  Pending  Durable task 11                               unconfigured        ││Execution: codex/fixture-model /  │
+│  #12  Pending  Durable task 12                               unconfigured        ││none                              │
+│  #13  Pending  Durable task 13                               unconfigured        ││Review: codex/fixture-judge-1 /   │
+│  #14  Pending  Durable task 14                               unconfigured        ││none                              │
+│  #15  Pending  Durable task 15                               unconfigured        ││Validation: codex/fixture-judge-2 │
+│  #16  Pending  Durable task 16                               unconfigured        ││/ none                            │
+│  #17  Pending  Durable task 17                               unconfigured        ││Remediation: codex/fixture-judge-3│
+│  #18  Pending  Durable task 18                               unconfigured        ││/ none                            │
+│  #19  Pending  Durable task 19                               unconfigured        ││Attempt 1 · Running · Active <t>  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FILTERED QUEUE · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hidden human review
+ Queue · 239 shown / 240 total · execution order
+[f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 239 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Running  Running first                                 codex/fixture-model ││Prepare the next release for Linux│
+│  #3   Pending  Prepare the next release for Linux alpha      codex/fixture-model…││beta                              │
+│› #4   Pending  Prepare the next release for Linux beta       codex/fixture-model…││#4 · Queued · AI                  │
+│  #5   Pending  Durable task 5                                unconfigured        ││                                  │
+│  #6   Pending  Durable task 6                                unconfigured        ││Goal: Persist a real task         │
+│  #7   Pending  Durable task 7                                unconfigured        ││                                  │
+│  #8   Pending  Durable task 8                                unconfigured        ││Check: Survives restart           │
+│  #9   Pending  Durable task 9                                unconfigured        ││                                  │
+│  #10  Pending  Durable task 10                               unconfigured        ││Attempts: 0 · none yet            │
+│  #11  Pending  Durable task 11                               unconfigured        ││                                  │
+│  #12  Pending  Durable task 12                               unconfigured        ││Models:                           │
+│  #13  Pending  Durable task 13                               unconfigured        ││Execution:                        │
+│  #14  Pending  Durable task 14                               unconfigured        ││codex/fixture-model-with-a-long-na│
+│  #15  Pending  Durable task 15                               unconfigured        ││me-that-must-yield-to-titles /    │
+│  #16  Pending  Durable task 16                               unconfigured        ││none                              │
+│  #17  Pending  Durable task 17                               unconfigured        ││Review: codex/fixture-judge-1 /   │
+│  #18  Pending  Durable task 18                               unconfigured        ││none                              │
+│  #19  Pending  Durable task 19                               unconfigured        ││Validation: codex/fixture-judge-2 │
+│  #20  Pending  Durable task 20                               unconfigured        ││/ none                            │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ EXPLICIT QUEUE DETAILS · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hid╭ Task details / attempts ───────────────────────────────────────────────────╮
+ Queue · 239 shown / │#4 v1 · Pending · ai                                                        │
+[f Filter: AI] [/ Sea│Prepare the next release for Linux beta                                     │
+╭ Queue · 3 / 239 · M│Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │────────────────────╮
+│  #1   Running  Runn│after completion                                                            │xt release for Linux│
+│  #3   Pending  Prep│Current Revision 1 · Prepare the next release for Linux beta                │                    │
+│› #4   Pending  Prep│Approval: ready · human: owner · Category: code (built-in, checks apply)    │AI                  │
+│  #5   Pending  Dura│Goal: Persist a real task                                                   │                    │
+│  #6   Pending  Dura│Acceptance: 1: Survives restart                                             │a real task         │
+│  #7   Pending  Dura│execution: codex/fixture-model-with-a-long-name-that-must-yield-to-titles / │                    │
+│  #8   Pending  Dura│none                                                                        │s restart           │
+│  #9   Pending  Dura│review: codex/fixture-judge-1 / none                                        │                    │
+│  #10  Pending  Dura│validation: codex/fixture-judge-2 / none                                    │none yet            │
+│  #11  Pending  Dura│remediation: codex/fixture-judge-3 / none                                   │                    │
+│  #12  Pending  Dura│Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
+│  #13  Pending  Dura│Task usage: none yet                                                        │                    │
+│  #14  Pending  Dura│No attempt evidence recorded.                                               │model-with-a-long-na│
+│  #15  Pending  Dura│Find output                                                                 │ield-to-titles /    │
+│  #16  Pending  Dura│▏                                                                           │                    │
+│  #17  Pending  Dura│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │fixture-judge-1 /   │
+│  #18  Pending  Dura│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+│  #19  Pending  Dura│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │dex/fixture-judge-2 │
+│  #20  Pending  Dura│[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ENTER MOVE MODE · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ─────────────────────────────────────────────────────────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 4 / 240                                                  │
+│After:  #3 Prepare the next release for Linux alpha                                                                   │
+│Before: #5 Durable task 5                                                                                             │
+│  #1 Running · Running first                                                                                          │
+│  #2 Hidden human review                                                                                              │
+│  #3 Prepare the next release for Linux alpha                                                                         │
+│› #5 Durable task 5                                                                                                   │
+│  #6 Durable task 6                                                                                                   │
+│  #7 Durable task 7                                                                                                   │
+│  #8 Durable task 8                                                                                                   │
+│  #9 Durable task 9                                                                                                   │
+│  #10 Durable task 10                                                                                                 │
+│  #11 Durable task 11                                                                                                 │
+│  #12 Durable task 12                                                                                                 │
+│  #13 Durable task 13                                                                                                 │
+│  #14 Durable task 14                                                                                                 │
+│  #15 Durable task 15                                                                                                 │
+│  #16 Durable task 16                                                                                                 │
+│  #17 Durable task 17                                                                                                 │
+│  #18 Durable task 18                                                                                                 │
+│↑↓ or wheel moves the proposal · click a row to place before it                                                       │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MOVE DESTINATION AT END · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ─────────────────────────────────────────────────────────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 240 / 240                                                │
+│After:  #240 Durable task 240                                                                                         │
+│Before: End of Queue                                                                                                  │
+│  #225 Durable task 225                                                                                               │
+│  #226 Durable task 226                                                                                               │
+│  #227 Durable task 227                                                                                               │
+│  #228 Durable task 228                                                                                               │
+│  #229 Durable task 229                                                                                               │
+│  #230 Durable task 230                                                                                               │
+│  #231 Durable task 231                                                                                               │
+│  #232 Durable task 232                                                                                               │
+│  #233 Durable task 233                                                                                               │
+│  #234 Durable task 234                                                                                               │
+│  #235 Durable task 235                                                                                               │
+│  #236 Durable task 236                                                                                               │
+│  #237 Durable task 237                                                                                               │
+│  #238 Durable task 238                                                                                               │
+│  #239 Durable task 239                                                                                               │
+│  #240 Durable task 240                                                                                               │
+│› End of Queue                                                                                                        │
+│↑↓ or wheel moves the proposal · click a row to place before it                                                       │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PREVIEW MOVE ACROSS FILTERED TASK · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ─────────────────────────────────────────────────────────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 3 / 240                                                  │
+│After:  #2 Hidden human review                                                                                        │
+│Before: #3 Prepare the next release for Linux alpha                                                                   │
+│  #1 Running · Running first                                                                                          │
+│  #2 Hidden human review                                                                                              │
+│› #3 Prepare the next release for Linux alpha                                                                         │
+│  #5 Durable task 5                                                                                                   │
+│  #6 Durable task 6                                                                                                   │
+│  #7 Durable task 7                                                                                                   │
+│  #8 Durable task 8                                                                                                   │
+│  #9 Durable task 9                                                                                                   │
+│  #10 Durable task 10                                                                                                 │
+│  #11 Durable task 11                                                                                                 │
+│  #12 Durable task 12                                                                                                 │
+│  #13 Durable task 13                                                                                                 │
+│  #14 Durable task 14                                                                                                 │
+│  #15 Durable task 15                                                                                                 │
+│  #16 Durable task 16                                                                                                 │
+│  #17 Durable task 17                                                                                                 │
+│  #18 Durable task 18                                                                                                 │
+│↑↓ or wheel moves the proposal · click a row to place before it                                                       │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CANNOT PROPOSE BEFORE RUNNING · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ─────────────────────────────────────────────────────────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 2 / 240                                                  │
+│After:  #1 Running first                                                                                              │
+│Before: #2 Hidden human review                                                                                        │
+│  #1 Running · Running first                                                                                          │
+│› #2 Hidden human review                                                                                              │
+│  #3 Prepare the next release for Linux alpha                                                                         │
+│  #5 Durable task 5                                                                                                   │
+│  #6 Durable task 6                                                                                                   │
+│  #7 Durable task 7                                                                                                   │
+│  #8 Durable task 8                                                                                                   │
+│  #9 Durable task 9                                                                                                   │
+│  #10 Durable task 10                                                                                                 │
+│  #11 Durable task 11                                                                                                 │
+│  #12 Durable task 12                                                                                                 │
+│  #13 Durable task 13                                                                                                 │
+│  #14 Durable task 14                                                                                                 │
+│  #15 Durable task 15                                                                                                 │
+│  #16 Durable task 16                                                                                                 │
+│  #17 Durable task 17                                                                                                 │
+│  #18 Durable task 18                                                                                                 │
+│↑↓ or wheel moves the proposal · click a row to place before it                                                       │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MOVE CANCELLED · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hidden human review
+ Queue · 239 shown / 240 total · execution order
+[f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 239 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Running  Running first                                 codex/fixture-model ││Prepare the next release for Linux│
+│  #3   Pending  Prepare the next release for Linux alpha      codex/fixture-model…││beta                              │
+│› #4   Pending  Prepare the next release for Linux beta       codex/fixture-model…││#4 · Queued · AI                  │
+│  #5   Pending  Durable task 5                                unconfigured        ││                                  │
+│  #6   Pending  Durable task 6                                unconfigured        ││Goal: Persist a real task         │
+│  #7   Pending  Durable task 7                                unconfigured        ││                                  │
+│  #8   Pending  Durable task 8                                unconfigured        ││Check: Survives restart           │
+│  #9   Pending  Durable task 9                                unconfigured        ││                                  │
+│  #10  Pending  Durable task 10                               unconfigured        ││Attempts: 0 · none yet            │
+│  #11  Pending  Durable task 11                               unconfigured        ││                                  │
+│  #12  Pending  Durable task 12                               unconfigured        ││Models:                           │
+│  #13  Pending  Durable task 13                               unconfigured        ││Execution:                        │
+│  #14  Pending  Durable task 14                               unconfigured        ││codex/fixture-model-with-a-long-na│
+│  #15  Pending  Durable task 15                               unconfigured        ││me-that-must-yield-to-titles /    │
+│  #16  Pending  Durable task 16                               unconfigured        ││none                              │
+│  #17  Pending  Durable task 17                               unconfigured        ││Review: codex/fixture-judge-1 /   │
+│  #18  Pending  Durable task 18                               unconfigured        ││none                              │
+│  #19  Pending  Durable task 19                               unconfigured        ││Validation: codex/fixture-judge-2 │
+│  #20  Pending  Durable task 20                               unconfigured        ││/ none                            │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DESTINATION CHANGED ELSEWHERE · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 240 · History 0
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ─────────────────────────────────────────────────────────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 3 / 240                                                  │
+│After:  #2 Hidden human review                                                                                        │
+│Before: #3 Prepare the next release for Linux alpha                                                                   │
+│  #1 Running · Running first                                                                                          │
+│  #2 Hidden human review                                                                                              │
+│› #3 Prepare the next release for Linux alpha                                                                         │
+│  #5 Durable task 5                                                                                                   │
+│  #6 Durable task 6                                                                                                   │
+│  #7 Durable task 7                                                                                                   │
+│  #8 Durable task 8                                                                                                   │
+│  #9 Durable task 9                                                                                                   │
+│  #10 Durable task 10                                                                                                 │
+│  #11 Durable task 11                                                                                                 │
+│  #12 Durable task 12                                                                                                 │
+│  #13 Durable task 13                                                                                                 │
+│  #14 Durable task 14                                                                                                 │
+│  #15 Durable task 15                                                                                                 │
+│  #16 Durable task 16                                                                                                 │
+│  #17 Durable task 17                                                                                                 │
+│  #18 Durable task 18                                                                                                 │
+│command conflict: Queue position changed elsewhere; cancel and reopen Move mode                                       │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RETRY PREVIEWS NEW NEIGHBORS · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 241 · History 0
+ Queue · Next #2: Hidden human review
+╭ Move pending task · execution order ─────────────────────────────────────────────────────────────────────────────────╮
+│Moving #4 Prepare the next release for Linux beta · position 4 / 241                                                  │
+│After:  #241 Concurrent neighbor                                                                                      │
+│Before: #3 Prepare the next release for Linux alpha                                                                   │
+│  #1 Running · Running first                                                                                          │
+│  #2 Hidden human review                                                                                              │
+│  #241 Concurrent neighbor                                                                                            │
+│› #3 Prepare the next release for Linux alpha                                                                         │
+│  #5 Durable task 5                                                                                                   │
+│  #6 Durable task 6                                                                                                   │
+│  #7 Durable task 7                                                                                                   │
+│  #8 Durable task 8                                                                                                   │
+│  #9 Durable task 9                                                                                                   │
+│  #10 Durable task 10                                                                                                 │
+│  #11 Durable task 11                                                                                                 │
+│  #12 Durable task 12                                                                                                 │
+│  #13 Durable task 13                                                                                                 │
+│  #14 Durable task 14                                                                                                 │
+│  #15 Durable task 15                                                                                                 │
+│  #16 Durable task 16                                                                                                 │
+│  #17 Durable task 17                                                                                                 │
+│↑↓ or wheel moves the proposal · click a row to place before it                                                       │
+│[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MOVE APPLIED AND SELECTED · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 241 · History 0
+ Queue · Next #2: Hidden human review
+ Queue · 240 shown / 241 total · execution order
+[f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 240 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Running  Running first                                 codex/fixture-model ││Prepare the next release for Linux│
+│  #241 Pending  Concurrent neighbor                           unconfigured        ││beta                              │
+│› #4   Pending  Prepare the next release for Linux beta       codex/fixture-model…││#4 · Queued · AI                  │
+│  #3   Pending  Prepare the next release for Linux alpha      codex/fixture-model…││                                  │
+│  #5   Pending  Durable task 5                                unconfigured        ││Goal: Persist a real task         │
+│  #6   Pending  Durable task 6                                unconfigured        ││                                  │
+│  #7   Pending  Durable task 7                                unconfigured        ││Check: Survives restart           │
+│  #8   Pending  Durable task 8                                unconfigured        ││                                  │
+│  #9   Pending  Durable task 9                                unconfigured        ││Attempts: 0 · none yet            │
+│  #10  Pending  Durable task 10                               unconfigured        ││                                  │
+│  #11  Pending  Durable task 11                               unconfigured        ││Models:                           │
+│  #12  Pending  Durable task 12                               unconfigured        ││Execution:                        │
+│  #13  Pending  Durable task 13                               unconfigured        ││codex/fixture-model-with-a-long-na│
+│  #14  Pending  Durable task 14                               unconfigured        ││me-that-must-yield-to-titles /    │
+│  #15  Pending  Durable task 15                               unconfigured        ││none                              │
+│  #16  Pending  Durable task 16                               unconfigured        ││Review: codex/fixture-judge-1 /   │
+│  #17  Pending  Durable task 17                               unconfigured        ││none                              │
+│  #18  Pending  Durable task 18                               unconfigured        ││Validation: codex/fixture-judge-2 │
+│  #19  Pending  Durable task 19                               unconfigured        ││/ none                            │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [p Pause] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

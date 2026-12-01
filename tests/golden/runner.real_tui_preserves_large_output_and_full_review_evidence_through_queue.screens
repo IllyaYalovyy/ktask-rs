@@ -5,7 +5,7 @@
  Queue · Next #2: Following task
  #1 Large output and independent evidence
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified         │
 │No attempts yet                             ││Proof: result.txt contains verified                 │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                    │
 │                                            ││                                                    │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• #1 created: Large output and independent  ││                                                    │
 │  evidence                                  ││                                                    │
 │                                            ││                                                    │

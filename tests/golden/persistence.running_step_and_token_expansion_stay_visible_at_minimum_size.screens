@@ -5,14 +5,14 @@
  Queue · last task
  #1 Running usage
  Supervisor missing · Resume continues the attempt
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Persist a real task             │
 │Attempt 1                   ││Proof: Survives restart               │
 │Step: Execution             │╰──────────────────────────────────────╯
 │in 123G, cache 186G, out 76G│╭ Log · following · attempt 1 ─────────╮
 │Model codex/fixture-model /…││                                      │
 ╰────────────────────────────╯│                                      │
-╭ Activity · #1 · l: all ────╮│                                      │
+╭ Activity · #1 ───[l Events]╮│                                      │
 │• Current task attempt      ││                                      │
 │  recorded                  ││                                      │
 │• #1 created: Running usage ││                                      │

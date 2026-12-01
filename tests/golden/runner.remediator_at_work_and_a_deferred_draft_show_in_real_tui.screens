@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Remediate · repair round 2/10 · Run requested
  #1 Remediated task
  Workflow · Remediate · repair round 2/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Step: Remediation                           │╰────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │70 new tokens + 1 call(s) unreported        ││t-scratch/run-000000/check-runs' 2>/dev/null ||     │
 │Budget 0 of 3 used                          ││echo 0); n=$((n + 1)); echo $n >                    │
 ╰────────────────────────────────────────────╯│'/tmp/ktask-screens-----------------------/ktask-tes│
-╭ Activity · #1 · l: all ────────────────────╮│t-scratch/run-000000/check-runs'; [ $n -gt 3 ] || { │
+╭ Activity · #1 ───────────────────[l Events]╮│t-scratch/run-000000/check-runs'; [ $n -gt 3 ] || { │
 │• Workflow · Remediate · repair round 2/10  ││echo "check fails on run $n"; exit 7; } (timeout    │
 │  Why: Checks still fail after 3 attempts…  ││3600000 ms)                                         │
 │• Workflow · Check · repair round 2/10      ││check fails on run 3                                │
@@ -35,28 +35,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Needs approval   |   Queue 1 · History 1
  Session: Queue · waiting · Stopped: task #2 needs approval
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #2   Needs approval Legacy export ignor… codex/execution││Legacy export ignores the boundary    │
-│                                                          ││case                                  │
-│                                                          ││#2 · Needs approval · AI              │
-│                                                          ││                                      │
-│                                                          ││Goal: Legacy export ignores the       │
-│                                                          ││boundary case. It predates this task; │
-│                                                          ││handle the boundary in export.txt and │
-│                                                          ││prove it with a test.                 │
-│                                                          ││                                      │
-│                                                          ││Deferred by the final judge while     │
-│                                                          ││working on task #1 (Remediated task): │
-│                                                          ││out of scope there.                   │
-│                                                          ││                                      │
-│                                                          ││Check: The finding is resolved, or    │
-│                                                          ││shown with evidence not to apply.     │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││Follow-up from task #1, attempt #1    │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #2   Needs approval Legacy export ignores the boundary case       ││Legacy export ignores the   │
+│                                                                    ││boundary case               │
+│                                                                    ││#2 · Needs approval · AI    │
+│                                                                    ││                            │
+│                                                                    ││Goal: Legacy export ignores │
+│                                                                    ││the boundary case. It       │
+│                                                                    ││predates this task; handle  │
+│                                                                    ││the boundary in export.txt  │
+│                                                                    ││and prove it with a test.   │
+│                                                                    ││                            │
+│                                                                    ││Deferred by the final judge │
+│                                                                    ││while working on task #1    │
+│                                                                    ││(Remediated task): out of   │
+│                                                                    ││scope there.                │
+│                                                                    ││                            │
+│                                                                    ││Check: The finding is       │
+│                                                                    ││resolved, or shown with     │
+│                                                                    ││evidence not to apply.      │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #2 [p Pause] [F8 More actions]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -636,6 +636,25 @@ impl Service {
     }
 
     pub fn move_before(&mut self, target: VersionedTask, before: Option<i64>) -> Result<()> {
+        self.move_task(target, before, None)
+    }
+
+    /// Commit the same gap the owner previewed, even when other clients edit the queue.
+    pub fn move_between(
+        &mut self,
+        target: VersionedTask,
+        after: Option<i64>,
+        before: Option<i64>,
+    ) -> Result<()> {
+        self.move_task(target, before, Some(after))
+    }
+
+    fn move_task(
+        &mut self,
+        target: VersionedTask,
+        before: Option<i64>,
+        expected_after: Option<Option<i64>>,
+    ) -> Result<()> {
         require(
             before != Some(target.id),
             "Cannot move a task before itself",
@@ -646,6 +665,22 @@ impl Service {
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         allowed(&tx, self.project_id, target, Action::Move)?;
         let key = ordering::keys_before(&tx, self.project_id, before, 1)?.remove(0);
+        if let Some(expected) = expected_after {
+            // The allocation key is in the requested gap. Historical tasks contribute
+            // allocation keys but are not execution neighbors.
+            let after = tx
+                .query_row(
+                    "SELECT id FROM tasks WHERE project_id = ?1 AND id <> ?2
+                 AND closed_at_ms IS NULL AND order_key < ?3 ORDER BY order_key DESC LIMIT 1",
+                    params![self.project_id, target.id, key],
+                    |r| r.get(0),
+                )
+                .optional()?;
+            require(
+                after == expected,
+                "Queue position changed elsewhere; cancel and reopen Move mode",
+            )?;
+        }
         tx.execute(
             "UPDATE tasks SET order_key = ?2 WHERE id = ?1",
             params![target.id, key],

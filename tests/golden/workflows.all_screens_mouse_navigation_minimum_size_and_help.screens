@@ -5,7 +5,7 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Include every task on the final queue page.                       │
 │Attempt 1 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││PASS  queue fixture 57                                                  │
 │                                            ││PASS  queue fixture 58                                                  │
 ╰────────────────────────────────────────────╯│PASS  queue fixture 59                                                  │
-╭ Activity · l: all ─────────────────────────╮│PASS  queue fixture 60                                                  │
+╭ Activity ────────────────────────[l Events]╮│PASS  queue fixture 60                                                  │
 │• Check failed · #1                         ││PASS  queue fixture 61                                                  │
 │• Execution stopped                         ││PASS  queue fixture 62                                                  │
 │• Stopped for a decision                    ││PASS  queue fixture 63                                                  │
@@ -35,28 +35,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 120 · Model ─────────────────────────────────────────────╮╭ Details · click for full ────────────────────╮
-│› #1   Failed   Recover a failed check                  economy medium││Recover a failed check                        │
-│  #2   Pending  [Human] Approve the queue interaction   economy medium││#1 · Failed · AI                              │
-│  #3   Pending  Choose the export format                economy medium││                                              │
-│  #4   Pending  Failure recovery · case 4               economy medium││Goal: Include every task on the final queue   │
-│  #5   Pending  Workspace cleanup · case 5              economy medium││page.                                         │
-│  #6   Pending  Instance isolation · case 6             economy medium││                                              │
-│  #7   Pending  Queue pagination · case 7               economy medium││Check: All 240 tasks are reachable.           │
-│  #8   Pending  Keyboard navigation · case 8            economy medium││                                              │
-│  #9   Pending  Search matching · case 9                economy medium││Attempts: 1 · $0.08                           │
-│  #10  Pending  Failure recovery · case 10              economy medium││                                              │
-│  #11  Pending  Workspace cleanup · case 11             economy medium││Models:                                       │
-│  #12  Pending  Instance isolation · case 12            economy medium││Execution: economy / medium                   │
-│  #13  Pending  Queue pagination · case 13              economy medium││Review: capable / high                        │
-│  #14  Pending  Keyboard navigation · case 14           economy medium││Validation: capable / high                    │
-│  #15  Pending  Search matching · case 15               economy medium││Remediation: capable / high                   │
-│  #16  Pending  Failure recovery · case 16              economy medium││                                              │
-│  #17  Pending  Workspace cleanup · case 17             economy medium││                                              │
-│  #18  Pending  Instance isolation · case 18            economy medium││                                              │
-│  #19  Pending  Queue pagination · case 19              economy medium││                                              │
-╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 120 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Failed   Recover a failed check                              economy medium││Recover a failed check            │
+│  #2   Pending  [Human] Approve the queue interaction               economy medium││#1 · Failed · AI                  │
+│  #3   Pending  Choose the export format                            economy medium││                                  │
+│  #4   Pending  Failure recovery · case 4                           economy medium││Goal: Include every task on the   │
+│  #5   Pending  Workspace cleanup · case 5                          economy medium││final queue page.                 │
+│  #6   Pending  Instance isolation · case 6                         economy medium││                                  │
+│  #7   Pending  Queue pagination · case 7                           economy medium││Check: All 240 tasks are          │
+│  #8   Pending  Keyboard navigation · case 8                        economy medium││reachable.                        │
+│  #9   Pending  Search matching · case 9                            economy medium││                                  │
+│  #10  Pending  Failure recovery · case 10                          economy medium││Attempts: 1 · $0.08               │
+│  #11  Pending  Workspace cleanup · case 11                         economy medium││                                  │
+│  #12  Pending  Instance isolation · case 12                        economy medium││Models:                           │
+│  #13  Pending  Queue pagination · case 13                          economy medium││Execution: economy / medium       │
+│  #14  Pending  Keyboard navigation · case 14                       economy medium││Review: capable / high            │
+│  #15  Pending  Search matching · case 15                           economy medium││Validation: capable / high        │
+│  #16  Pending  Failure recovery · case 16                          economy medium││Remediation: capable / high       │
+│  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
+│  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
+│  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -66,8 +66,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
- Filter: All  |  Search: / to search
-╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────────────╮╭ Details · click for full ──────────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #121 Done     Queue pagination · case 121                       1 <t> $0.03││Queue pagination · case 121             │
 │  #122 Done     Keyboard navigation · case 122                    1 <t> $0.03││#121 · Done · AI                        │
 │  #123 Done     Search matching · case 123                        1 <t> $0.03││                                        │
@@ -159,7 +159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Projects · 0 registered · 0 running · 0 need you
- Each project keeps its own queue and background runner
+ Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects ──────────────────────────────────────────────────────────╮
 │The simulator has one mock workspace.                               │
 │Start without --demo to list your projects.                         │
@@ -183,14 +183,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Failed · r Retry keeps the code and restarts the limits · s Stop · D
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Failed · AI                 ││Goal: Include every task on the final…│
 │Attempt 1 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 1 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following · attempt 1 ─────────╮
 │Cost <cost> (mock)          ││PASS  queue fixture 62                │
 ╰────────────────────────────╯│PASS  queue fixture 63                │
-╭ Activity · l: all ─────────╮│PASS  queue fixture 64                │
+╭ Activity ────────[l Events]╮│PASS  queue fixture 64                │
 │• Check failed · #1         ││FAIL  final_page_includes_last_row    │
 │• Execution stopped         ││Expected 240 tasks; received 239.     │
 │• Stopped for a decision    ││Execution stopped after a failing     │
@@ -205,20 +205,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 120 ───────────────────────╮╭ Details · click for full ╮
-│› #1   Failed   Recover a failed check  ││Recover a failed check    │
-│  #2   Pending  [Human] Approve the que…││#1 · Failed · AI          │
-│  #3   Pending  Choose the export format││                          │
-│  #4   Pending  Failure recovery · case…││Goal: Include every task  │
-│  #5   Pending  Workspace cleanup · cas…││on the final queue page.  │
-│  #6   Pending  Instance isolation · ca…││                          │
-│  #7   Pending  Queue pagination · case…││Check: All 240 tasks are  │
-│  #8   Pending  Keyboard navigation · c…││reachable.                │
-│  #9   Pending  Search matching · case 9││                          │
-│  #10  Pending  Failure recovery · case…││Attempts: 1 · $0.08       │
-│  #11  Pending  Workspace cleanup · cas…││                          │
-╰────────────────────────────────────────╯╰──────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 120 ───────────────────────────────────────────────────╮
+│› #1   Failed   Recover a failed check                              │
+│  #2   Pending  [Human] Approve the queue interaction               │
+│  #3   Pending  Choose the export format                            │
+│  #4   Pending  Failure recovery · case 4                           │
+│  #5   Pending  Workspace cleanup · case 5                          │
+│  #6   Pending  Instance isolation · case 6                         │
+│  #7   Pending  Queue pagination · case 7                           │
+│  #8   Pending  Keyboard navigation · case 8                        │
+│  #9   Pending  Search matching · case 9                            │
+│  #10  Pending  Failure recovery · case 10                          │
+│  #11  Pending  Workspace cleanup · case 11                         │
+╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -228,7 +228,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  History · 120 shown / 120 total · read-only
- Filter: All  |  Search: / to search
+[f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────╮
 │› #121 Done     Queue pagination · case 121               1 <t> $0.03│
 │  #122 Done     Keyboard navigation · case 122            1 <t> $0.03│

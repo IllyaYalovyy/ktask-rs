@@ -5,7 +5,7 @@
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• #1 created: Wait for shared capacity      ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directori…
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -63,7 +63,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Raise storage_max_bytes from 1048576 bytes to 11845634 bytes                │                    │
 ╰────────────────────│                                                                            │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• #1 created: Wait f│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
@@ -134,7 +134,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯
@@ -146,7 +146,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
@@ -167,7 +167,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 …
  #1 Wait for shared capacity
  Capacity limit · u Readiness · r Run after reclaiming space
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Model codex/execution / none                │╰─────────────────────────────────────────────────────────╯

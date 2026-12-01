@@ -5,7 +5,7 @@
  Queue · last task
  #1 Blocked setup
  Run blocked · Missin╭ Execution readiness ───────────────────────────────────────────────────────╮
-╭ Status · Enter: det│Run blocked · 3 blocker(s)                                                  │────────────────────╮
+╭ Status ────────────│Run blocked · 3 blocker(s)                                                  │─────[Enter Details]╮
 │Pending · AI        │                                                                            │                    │
 │No attempts yet     │OK · Execution state                                                        │                    │
 │Run blocked (3) · u │BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
@@ -20,7 +20,7 @@
 │                    │install/sign in to Codex, then Refresh                                      │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 ╰────────────────────│OK · Commit identity: Project Author <project@example.com>                  │                    │
-╭ Activity · #1 · l: │OK · Supervisor ownership                                                   │                    │
+╭ Activity · #1 ─────│OK · Supervisor ownership                                                   │                    │
 │• #1 revision 2 save│OK · Worker ownership                                                       │                    │
 │• #1 created: Blocke│OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
@@ -44,7 +44,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Blocked setup
  Run blocked · Missing check and role models · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Run blocked (3) · u Readiness               │╰────────────────────────────────────────────────────────────────────────╯
@@ -59,7 +59,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Check to open                                                               │                    │
 │                    │< Add new check >   click / Space to change                                 │                    │
 ╰────────────────────│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• #1 revision 2 save│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │• #1 created: Blocke│                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │

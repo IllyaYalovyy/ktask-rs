@@ -4,28 +4,28 @@
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Key docs
  Queue · 2 shown / 2 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 2 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│  #1   Pending  Plain AI task            unconfigured     ││Key docs                              │
-│› #2   Pending  [Docs] Key docs          codex/worker high││#2 · Queued · Docs                    │
-│                                                          ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/worker / high        │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Pending  Plain AI task                                       ││Key docs                    │
+│› #2   Pending  [Docs] Key docs                                     ││#2 · Queued · Docs          │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/worker /   │
+│                                                                    ││high                        │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -35,28 +35,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Key docs
  Queue · 3 shown / 3 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 3 / 3 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│  #1   Pending  Plain AI task            unconfigured     ││Mouse docs                            │
-│  #2   Pending  [Docs] Key docs          codex/worker high││#3 · Queued · Docs                    │
-│› #3   Pending  [Docs] Mouse docs        codex/mouse      ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/mouse / none         │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Pending  Plain AI task                                       ││Mouse docs                  │
+│  #2   Pending  [Docs] Key docs                                     ││#3 · Queued · Docs          │
+│› #3   Pending  [Docs] Mouse docs                                   ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/mouse /    │
+│                                                                    ││none                        │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -66,28 +66,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Key docs
  Queue · 2 shown / 3 total · execution order
- Filter: Docs  |  Search: / to search
-╭ Queue · 1 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #2   Pending  [Docs] Key docs          codex/worker high││Key docs                              │
-│  #3   Pending  [Docs] Mouse docs        codex/mouse      ││#2 · Queued · Docs                    │
-│                                                          ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/worker / high        │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: Docs] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #2   Pending  [Docs] Key docs                                     ││Key docs                    │
+│  #3   Pending  [Docs] Mouse docs                                   ││#2 · Queued · Docs          │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/worker /   │
+│                                                                    ││high                        │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -97,28 +97,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Pending   |   Queue 3 · History 0
  Queue · Next #2: Key docs
  Queue · 2 shown / 3 total · execution order
- Filter: Docs  |  Search: / to search
-╭ Queue · 1 / 2 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #2   Pending  [Docs] Key docs          codex/worker high││Key docs                              │
-│  #3   Pending  [Docs] Mouse docs        codex/mouse      ││#2 · Queued · Docs                    │
-│                                                          ││                                      │
-│                                                          ││Goal: Goal                            │
-│                                                          ││                                      │
-│                                                          ││Check: Criterion                      │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: codex/worker / high        │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: Docs] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #2   Pending  [Docs] Key docs                                     ││Key docs                    │
+│  #3   Pending  [Docs] Mouse docs                                   ││#2 · Queued · Docs          │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal                  │
+│                                                                    ││                            │
+│                                                                    ││Check: Criterion            │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/worker /   │
+│                                                                    ││high                        │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+│                                                                    ││high                        │
+│                                                                    ││Remediation: claude/fable / │
+│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [u Readiness] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

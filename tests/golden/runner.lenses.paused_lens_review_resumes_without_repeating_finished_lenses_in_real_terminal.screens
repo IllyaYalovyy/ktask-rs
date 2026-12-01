@@ -5,7 +5,7 @@
  Session: Queue · running · Workflow · Review · repair round 0/10 · Run requested
  #1 Pause between lenses
  Workflow · Review · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Step: Review                                │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │Review      … running                       ││Review verdict · complete: concurrency has only a polish note           │
 │                                            ││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
 ╰────────────────────────────────────────────╯│review (security lens): codex/review · new session                      │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Workflow · Review · repair round 0/10     ││                                                                        │
 │• Workflow · Check · repair round 0/10      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
  #1 Pause between lenses
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/review / none                   │╰────────────────────────────────────────────────────────────────────────╯
@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Review      ! interrupted                   ││Review verdict · complete: concurrency has only a polish note           │
 │                                            ││Review criterion verdict #1 · claimed pass: Inspected result.txt        │
 ╰────────────────────────────────────────────╯│review (security lens): codex/review · new session                      │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Supervisor yielded this attempt for resume││                                                                        │
 │• Paused; useful work and session retained  ││                                                                        │
 │• Pause requested; stopping worker          ││                                                                        │
@@ -74,8 +74,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  Session: Queue · com│Outcome: Checks, independent review and validation passed after 0 repair    │
  History · 1 shown / │rounds                                                                      │
- Filter: All  |  Sear│Role steps, findings and acceptance results                                 │
-╭ History · 1 / 1 · F│                                                                            │ full ──────────────╮
+[f Filter: All] [/ Se│Role steps, findings and acceptance results                                 │
+╭ History · 1 / 1 · F│                                                                            │────────────────────╮
 │› #1   Done     Paus│Step 1 · execution · codex/execution · succeeded                            │                    │
 │                    │Worker claim (unverified): Verified result                                  │ished <date>        │
 │                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
@@ -109,8 +109,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   | │#1 Pause between lenses                                                     │
  Session: Queue · com│Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
  History · 1 shown / │Outcome: Checks, independent review and validation passed after 0 repair    │
- Filter: All  |  Sear│rounds                                                                      │
-╭ History · 1 / 1 · F│                                                                            │ full ──────────────╮
+[f Filter: All] [/ Se│rounds                                                                      │
+╭ History · 1 / 1 · F│                                                                            │────────────────────╮
 │› #1   Done     Paus│Recorded steps (select Reviews or Failures for findings)                    │                    │
 │                    │Step 1 · execution · succeeded · codex/execution                            │ished <date>        │
 │                    │Worker claim (unverified): Verified result                                  │                    │

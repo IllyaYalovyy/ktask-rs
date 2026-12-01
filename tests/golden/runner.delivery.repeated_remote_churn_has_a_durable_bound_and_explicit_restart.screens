@@ -5,7 +5,7 @@
  Session: Run one · paused · Paused: command conflict: Remote advanced beyond six synchronization cycles. Work and proof are reta…
  #1 Bound remote synchronization
  Paused · r Resume continues this attempt · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────────────────────────[Enter Details]╮
 │Paused · AI                                 ││Goal: Create result.txt containing verified                                       │
 │Attempt 1                                   ││Proof: result.txt contains verified                                               │
 │Model codex/remediation / none              │╰──────────────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │Remediation ✓ succeeded                     ││{"judgment":{"action":"escalate","reason":"Owner action is required before        │
 │Remediation ✓ succeeded                     ││delivery can continue"}}                                                          │
 ╰────────────────────────────────────────────╯│Remediator cannot resolve this issue: Owner action is required before delivery    │
-╭ Activity · #1 · l: all ────────────────────╮│can continue                                                                      │
+╭ Activity · #1 ───────────────────[l Events]╮│can continue                                                                      │
 │• Supervisor yielded this attempt for resume││Execution started; results require checks, review and validation                  │
 │• command conflict: Remote advanced beyond  ││Supervisor needs remediation: command conflict: Remote advanced beyond six        │
 │  six synchronization cycles. Work and…     ││synchronization cycles. Work and proof are retained; Resume preserves this bound. │

@@ -47,7 +47,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃Not resolved automatically: The task time limit (200 ms) is used up; the supervisor never extends it by itself.       ┃
 ┃Next: r Retry restarts the time limit; c Models raises or switches it off                                             ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Failed · AI                                 ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -59,7 +59,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ✗ failed                        ││(configured task-wide limit); work and evidence retained. Retry         │
 │                                            ││restarts the limit                                                      │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│Supervisor outcome: Active time limit reached (configured task-wide     │
+╭ Activity · #1 ───────────────────[l Events]╮│Supervisor outcome: Active time limit reached (configured task-wide     │
 │• Active time limit reached (configured     ││limit); work and evidence retained. Retry restarts the limit            │
 │  task-wide limit); work and evidence…      ││                                                                        │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │

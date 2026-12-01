@@ -738,7 +738,7 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
         t.screen("current after keyboard events", |screen| {
             !screen.contains("Project events") && screen.contains("Activity · #1")
         })?;
-        t.click("Activity · #1")?;
+        t.click("l Events")?;
         t.screen("mouse opens all events", |screen| {
             screen.contains("Project events") && screen.contains("Event 1")
         })?;
@@ -779,7 +779,7 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
             && screen.contains("Activity · #1")
             && screen.contains("Stop event visible")
     })?;
-    t.click("Activity · #1")?;
+    t.click("l Events")?;
     t.screen("stopped mouse opens all events", |screen| {
         screen.contains("Project events") && screen.contains("Event 1")
     })?;
@@ -951,7 +951,7 @@ fn codex_only_usage_reaches_current_history_stats_and_cli() -> Result {
         })?;
         crate::support::record("CODEX CURRENT", mouse, &current);
         if mouse {
-            t.click("Status")?;
+            t.click("Enter Details")?;
         } else {
             t.send("\r")?;
         }
@@ -1185,7 +1185,7 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
             })?;
             crate::support::record("LARGE USAGE CURRENT", mouse, &current);
             if mouse {
-                t.click("Status")?;
+                t.click("Enter Details")?;
             } else {
                 t.send("\r")?;
             }
@@ -1413,7 +1413,7 @@ fn running_step_and_token_expansion_stay_visible_at_minimum_size() -> Result {
         })?;
         crate::support::record("RUNNING USAGE MINIMUM", mouse, &screen);
         if mouse {
-            t.click("Status")?;
+            t.click("Enter Details")?;
         } else {
             t.send("\r")?;
         }
@@ -2578,7 +2578,7 @@ fn quit(t: &mut Terminal) -> Result {
 // Every screen shows the tab labels and the global status line ("Current #1 · Failed |
 // Queue 2 · History 0"), so waits for a view use what only that view draws.
 fn on_current(s: &str) -> bool {
-    s.contains("Task brief · Enter") || s.contains("╭ Ready")
+    s.contains("╭ Task brief ") || s.contains("╭ Ready")
 }
 fn on_queue(s: &str) -> bool {
     s.contains(" total · execution order")
@@ -5314,8 +5314,13 @@ fn real_forms_save_drafts_all_model_roles_limits_and_reject_without_blocking() -
         "╭ Insert task",
         "Earlier task",
     )?;
-    key(&mut t, "m", "Move pending task")?;
-    submit(&mut t, "1\r", "Move pending task", "Saved")?;
+    key(&mut t, "m\x1b[B", "After:  #1 Keep ready")?;
+    submit(&mut t, "\r", "Move pending task", "Saved")?;
+    key(&mut t, "m\x1b[A", "Before: #1 Keep ready")?;
+    t.send("\r")?;
+    t.screen("order restored", |s| {
+        on_queue(s) && s.contains("Current #2") && !s.contains("Move pending task")
+    })?;
     t.send("1")?;
     t.screen("Current", |s| on_current(s) && s.contains("Current #2"))?;
     quit(&mut t)?;
@@ -5397,6 +5402,195 @@ fn sqlite_queue_and_history_handle_240_tasks_in_execution_order() -> Result {
     t.screen("Current", |s| on_current(s) && s.contains("Current #121"))?;
     quit(&mut t)?;
     assert_eq!(s.snapshot()?.queue.len(), 120);
+    Ok(())
+}
+
+#[test]
+fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> Result {
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            let (mut writer, _) = running_fixture(root, "Running first")?;
+            let alpha = "Prepare the next release for Linux alpha";
+            let beta = "Prepare the next release for Linux beta";
+            let definitions: Vec<_> = (2..=240)
+                .map(|id| {
+                    let mut task = match id {
+                        2 => definition("Hidden human review"),
+                        3 => runnable(alpha),
+                        4 => runnable(beta),
+                        _ => definition(&format!("Durable task {id}")),
+                    };
+                    if id == 2 {
+                        task.kind = Kind::Human;
+                    }
+                    if matches!(id, 3 | 4) {
+                        task.models[0].as_mut().unwrap().model =
+                            "fixture-model-with-a-long-name-that-must-yield-to-titles".into();
+                    }
+                    task
+                })
+                .collect();
+            writer.create(&definitions, None, true)?;
+            let order = |writer: &mut Service| -> Result<Vec<i64>> {
+                Ok(writer
+                    .snapshot()?
+                    .queue
+                    .into_iter()
+                    .map(|task| task.id)
+                    .collect())
+            };
+            let original = order(&mut writer)?;
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("first task is running", |s| {
+                s.contains("Current #1 · Running")
+            })?;
+            tab(&mut t, mouse, "2 Queue")?;
+            let queue = t.screen("both distinct titles fit", |s| {
+                on_queue(s) && s.contains(alpha) && s.contains(beta)
+            })?;
+            assert_eq!(queue.contains("╮╭ Details "), cols >= 100, "{queue}");
+            support::record("QUEUE TITLES AT FULL LENGTH", mouse, &queue);
+            if mouse {
+                t.click("f Filter")?;
+                t.screen("AI filter applied", |s| s.contains("239 shown / 240 total"))?;
+                t.click(beta)?;
+            } else {
+                t.send("fjj")?;
+            }
+            let selected = t.screen("filtered selected row", |s| {
+                s.contains("Filter: AI")
+                    && s.contains("› #4 ")
+                    && !s.contains("[Human] Hidden human review")
+            })?;
+            support::record("FILTERED QUEUE", mouse, &selected);
+            if mouse && cols >= 100 {
+                t.click("Goal:")?;
+                t.click("╮")?;
+            }
+            let enter = |t: &mut Terminal, label| if mouse { t.click(label) } else { t.send("\r") };
+            enter(&mut t, "Enter Details")?;
+            let details = t.screen("explicit details opens the selected task", |s| {
+                s.contains("Task details / attempts") && s.contains(beta)
+            })?;
+            support::record("EXPLICIT QUEUE DETAILS", mouse, &details);
+            close_details(&mut t, |s| s.contains("› #4 "))?;
+
+            control(&mut t, mouse, "m Move")?;
+            let start = t.screen("proposal starts at the selected task's position", |s| {
+                s.contains("Move pending task")
+                    && s.contains("position 4 / 240")
+                    && s.contains("Before: #5 Durable task 5")
+            })?;
+            support::record("ENTER MOVE MODE", mouse, &start);
+            if mouse {
+                t.click("End")?;
+            } else {
+                t.send("\x1b[F")?;
+            }
+            let end = t.screen("move preview reaches the last page", |s| {
+                s.contains("position 240 / 240") && s.contains("After:  #240 Durable task 240")
+            })?;
+            support::record("MOVE DESTINATION AT END", mouse, &end);
+            if mouse {
+                t.wheel(false, 10, 10)?;
+            } else {
+                t.send("\x1b[5~")?;
+            }
+            t.screen("move mode scrolls up from the end", |s| {
+                s.contains("Move pending task") && !s.contains("position 240 / 240")
+            })?;
+            if mouse {
+                t.click("Top")?;
+                t.screen("move mode returns to the first legal position", |s| {
+                    s.contains("position 2 / 240")
+                })?;
+                t.click_after("Before:", &format!("#3 {alpha}"))?;
+            } else {
+                t.send("\x1b[H\x1b[B")?;
+            }
+            let proposed = t.screen("proposal shows hidden actual neighbor", |s| {
+                s.contains("position 3 / 240")
+                    && s.contains("After:  #2 Hidden human review")
+                    && s.contains(&format!("Before: #3 {alpha}"))
+            })?;
+            support::record("PREVIEW MOVE ACROSS FILTERED TASK", mouse, &proposed);
+            if mouse {
+                t.click("#1 Running · Running first")?;
+                t.click("Top")?;
+            } else {
+                t.send("\x1b[A\x1b[A")?;
+            }
+            let guarded = t.screen("earliest destination is behind running work", |s| {
+                s.contains("position 2 / 240")
+                    && s.contains("After:  #1 Running first")
+                    && s.contains("Before: #2 Hidden human review")
+            })?;
+            support::record("CANNOT PROPOSE BEFORE RUNNING", mouse, &guarded);
+            if mouse {
+                t.click("Esc Cancel")?;
+            } else {
+                t.send("\x1b")?;
+            }
+            let canceled = t.screen("cancel preserves the task and filter", |s| {
+                on_queue(s) && s.contains("› #4 ") && s.contains("Filter: AI")
+            })?;
+            support::record("MOVE CANCELLED", mouse, &canceled);
+            assert_eq!(order(&mut writer)?, original);
+
+            let propose = |t: &mut Terminal| -> Result {
+                control(t, mouse, "m Move")?;
+                t.screen("move reopened", |s| {
+                    s.contains("Move pending task") && s.contains("After:  #3")
+                })?;
+                if mouse {
+                    t.click_after("Before:", &format!("#3 {alpha}"))?;
+                } else {
+                    t.send("\x1b[A")?;
+                }
+                Ok(())
+            };
+            propose(&mut t)?;
+            t.screen("gap ready before concurrent edit", |s| {
+                s.contains("After:  #2 Hidden human review")
+            })?;
+            let inserted = writer.create(&[definition("Concurrent neighbor")], Some(3), true)?[0];
+            let edited = order(&mut writer)?;
+            enter(&mut t, "Enter Apply move")?;
+            let conflict = t.screen("changing the destination gap prevents a stale move", |s| {
+                s.contains("Queue position changed elsewhere") && s.contains("Move pending task")
+            })?;
+            support::record("DESTINATION CHANGED ELSEWHERE", mouse, &conflict);
+            assert_eq!(order(&mut writer)?, edited);
+            if mouse {
+                t.click("Esc Cancel")?;
+            } else {
+                t.send("\x1b")?;
+            }
+            t.screen("queue refreshed with inserted task", |s| {
+                s.contains("240 shown / 241 total") && s.contains("› #4 ")
+            })?;
+            propose(&mut t)?;
+            let retried = t.screen("reopened move previews the new neighbor", |s| {
+                s.contains(&format!("After:  #{inserted} Concurrent neighbor"))
+                    && s.contains(&format!("Before: #3 {alpha}"))
+            })?;
+            support::record("RETRY PREVIEWS NEW NEIGHBORS", mouse, &retried);
+            enter(&mut t, "Enter Apply move")?;
+            let moved = t.screen("applied move preserves filter and selection", |s| {
+                on_queue(s)
+                    && s.contains("Saved")
+                    && s.contains("› #4 ")
+                    && s.contains("Filter: AI")
+            })?;
+            support::record("MOVE APPLIED AND SELECTED", mouse, &moved);
+            quit(&mut t)?;
+            let mut expected = edited;
+            expected.swap(3, 4);
+            assert_eq!(order(&mut service(root)?)?, expected);
+        }
+    }
     Ok(())
 }
 

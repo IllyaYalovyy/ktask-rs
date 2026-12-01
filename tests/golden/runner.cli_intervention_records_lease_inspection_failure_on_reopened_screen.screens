@@ -5,7 +5,7 @@
  Session: Queue · supervisor absent · Continuation could not be confirmed: storage: Permission denied (os error 13)
  #3 Work after gate
  Supervisor preparing the next task · p Pause stops the queue
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Model codex/execution / none                │╰────────────────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #3 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #3 ───────────────────[l Events]╮│                                                                        │
 │• #3 created: Work after gate               ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │

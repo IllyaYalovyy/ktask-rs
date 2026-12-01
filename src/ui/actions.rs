@@ -1,5 +1,8 @@
 //! The main action bar and its overflow menu share the same eligible commands.
-use super::{ACCENT, BG, MUTED, PANEL, TEXT, current, panel, run_label, stop_after_label};
+use super::{
+    ACCENT, BG, MUTED, PANEL, TEXT, button_layout, buttons, current, panel, run_label,
+    stop_after_label,
+};
 use crate::{
     app::{Action, App, View as ScreenView},
     application::situation::Situation,
@@ -194,8 +197,29 @@ pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
             Paragraph::new(label).style(Style::new().fg(ACCENT).bg(PANEL)),
             rect,
         );
-        app.hits.push((rect, control.action));
+        let button_width = super::text::width(control.label) as u16 + 2;
+        app.hits.push((
+            Rect::new(rect.right() - button_width, rect.y, button_width, 1),
+            control.action,
+        ));
         x = rect.right() + 1;
+    }
+    if app.view == ScreenView::Projects && app.hub.rows.len() > 1 {
+        let controls = [
+            ("↑ Select", Action::BrowseProjects(KeyCode::Up)),
+            ("↓ Select", Action::BrowseProjects(KeyCode::Down)),
+        ];
+        let (rects, _) = button_layout(&controls, area.width);
+        let width = rects[1].right();
+        let start = area.right() - width;
+        debug_assert!(start >= x);
+        buttons(
+            frame,
+            app,
+            Rect::new(start, area.y, width, 1),
+            &controls,
+            false,
+        );
     }
 }
 

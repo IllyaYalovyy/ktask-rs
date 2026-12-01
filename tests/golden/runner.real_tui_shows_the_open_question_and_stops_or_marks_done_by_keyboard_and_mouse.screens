@@ -5,11 +5,11 @@
  Session: Queue · waiting · Awaiting answer to current task
  #1 Ask owner
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Waiting for your answer · r Answer          │╰────────────────────────────────────────────────────╯
-│Model codex/remediation / none              │╭ Question from the worker · r: answer ──────────────╮
+│Model codex/remediation / none              │╭ Question from the worker ────────────────[w Answer]╮
 │Active <t> · waited <t>                     ││Which content?                                      │
 │Tokens 60 new · 40 cached · 10 out          │╰────────────────────────────────────────────────────╯
 │70 new tokens + 1 call(s) unreported        │╭ Report · attempt 1 · o: raw log ───────────────────╮
@@ -17,7 +17,7 @@
 │Execution   ✓ succeeded                     ││                                                    │
 │Repair      ✓ succeeded                     ││Worker claim (unverified):                          │
 ╰────────────────────────────────────────────╯│Need direction                                      │
-╭ Activity · #1 · l: all ────────────────────╮│                                                    │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                    │
 │• Supervisor yielded this attempt for resume││Remediation · waiting · codex/remediation verdict:  │
 │• Which content?                            ││Owner action is required before delivery can        │
 │• Workflow · Implement · repair round 0/10  ││continue                                            │
@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Not worth answering
  #1 Ask owner
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Model codex/remediation / none              │╰────────────────────────────────────────────────────╯
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ✓ succeeded                     ││                                                    │
 │Repair      ✓ succeeded                     ││Remediation · succeeded · codex/remediation         │
 ╰────────────────────────────────────────────╯│verdict: Owner action is required before delivery   │
-╭ Activity · #1 · l: all ────────────────────╮│can continue                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│can continue                                        │
 │• Back to Pending; the next Run starts fresh││                                                    │
 │• Stopped: Not worth answering              ││Supervisor outcome: Stopped: Not worth answering    │
 │• Supervisor yielded this attempt for resume││                                                    │
@@ -67,11 +67,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · waiting · Awaiting answer to current task
  #1 Ask owner
  The worker needs your answer · r Answer · s Stop returns it to Pending
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Needs input · AI                            ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │
 │Waiting fo╭ Mark done #1 Ask owner ────────────────────────────────────────────────────╮──────────╯
-│Model code│Records the task as done by your decision and moves it to History.          │──────────╮
+│Model code│Records the task as done by your decision and moves it to History.          │[w Answer]╮
 │Active <t>│A live attempt stops first and its uncommitted changes are stashed; commit  │          │
 │Tokens 60 │them first to keep them in the tree.                                        │──────────╯
 │70 new tok│                                                                            │──────────╮
@@ -128,8 +128,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details · click for full ───────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
 │› #1   Done     Ask owner <date> 1 <t> 70 tkn +1 ?             ││Ask owner                        │
 │                                                               ││#1 · Done · AI · finished <date> │
 │                                                               ││<date>                           │

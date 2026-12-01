@@ -819,7 +819,7 @@ impl Backend for DemoWorkspace {
                 target.filter(|_| action == Action::Edit),
                 "Title, goal, and acceptance check are required.\nBlank execution fields use defaults; with a new model, blank effort means none.",
             )),
-            Action::Move => target.map(|task| forms::move_task(task.id)),
+            Action::Move => target.map(|task| forms::move_task(&screen.queue, task)),
             Action::Reject => target.map(|task| forms::reject(task.id)),
             Action::Models => target.map(Self::models_form),
             Action::Stop
@@ -893,16 +893,21 @@ impl Backend for DemoWorkspace {
                     self.start_current(screen);
                 }
             }
-            DialogKind::Move(id) => {
-                let position = screen.insertion_position(dialog.get(forms::BEFORE), Some(id))?;
+            DialogKind::Move(proposal) => {
+                if proposal.position == proposal.original {
+                    return Ok(true);
+                }
+                let id = proposal.task.0;
+                let (_, before) = proposal.neighbors();
+                let value = before.map_or_else(String::new, |id| id.to_string());
+                let position = screen.insertion_position(&value, Some(id))?;
                 let old = screen
                     .queue
                     .iter()
-                    .position(|t| t.id == id && t.status() == Status::Pending)
-                    .ok_or("Only pending work can move")?;
+                    .position(|t| t.id == id && t.status().allows(TaskAction::Move))
+                    .ok_or("Task is no longer movable")?;
                 let task = screen.queue.remove(old);
                 screen.queue.insert(position, task);
-                screen.reveal(id);
                 screen.record(format!("#{id} moved · execution order updated"));
             }
             DialogKind::Models(id) => Self::save_models(screen, dialog, id)?,
@@ -1196,7 +1201,7 @@ impl Backend for DemoWorkspace {
     }
 
     fn activity_title(&self, _task: usize) -> String {
-        " Activity · l: all ".into()
+        " Activity ".into()
     }
 
     fn history_scope(&self) -> &'static str {

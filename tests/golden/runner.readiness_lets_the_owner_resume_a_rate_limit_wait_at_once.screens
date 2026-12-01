@@ -5,7 +5,7 @@
  Until <date> · continues automatically
  #1 Readiness rate wait
  Waiting for provider reset · Until <date> · continues automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Waiting for provider reset · AI             ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
 │Resumes in <t>                              │╰────────────────────────────────────────────────────────────────────────╯
@@ -20,7 +20,7 @@
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[c Checks] [p Pause] [u Refresh] [Close]                                    │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• Provider rate limi│                                                                            │                    │
 │ <date> with the sam╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Workflow · Implement · repair round 0/10  ││                                                                        │
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · p╭ Execution readiness ───────────────────────────────────────────────────────╮
  #1 Readiness rate wa│Can run · 0 blocker(s)                                                      │
  Paused · r Resume co│                                                                            │
-╭ Status · Enter: det│OK · Execution state                                                        │────────────────────╮
+╭ Status ────────────│OK · Execution state                                                        │─────[Enter Details]╮
 │Paused · AI         │OK · Project checks                                                         │                    │
 │Attempt 1           │OK · Approval                                                               │                    │
 │Model codex/executio│OK · Task                                                                   │────────────────────╯
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │                    │
 ╰────────────────────│OK · Workspace baseline                                                     │                    │
-╭ Activity · #1 · l: │                                                                            │                    │
+╭ Activity · #1 ─────│                                                                            │                    │
 │• Supervisor yielded│Queue: paused · Paused; worker stopped, Resume continues the same attempt   │                    │
 │• Paused during a pr│                                                                            │                    │
 │  Resume tries again│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │

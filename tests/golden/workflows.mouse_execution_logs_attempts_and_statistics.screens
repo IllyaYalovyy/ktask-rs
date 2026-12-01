@@ -5,14 +5,14 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 1 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│                                      │
+╭ Activity ────────[l Events]╮│                                      │
 │• Current running ·         ││                                      │
 │  simulation only           ││                                      │
 │• Workspace #1: retained    ││                                      │
@@ -28,14 +28,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Paused · r Resume continues this attempt · s Stop returns it to Pendi
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Paused · AI                 ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 1 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Paused by user; progress retained     │
+╭ Activity ────────[l Events]╮│Paused by user; progress retained     │
 │• Current paused · later    ││                                      │
 │  tasks will not start      ││                                      │
 │• Current running ·         ││                                      │
@@ -51,14 +51,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #3: Choose the export format
  #2 Approve the queue interaction
  Human task · D Mark done when it is done
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Pending · Human             ││Goal: Inspect the queue and mark the …│
 │No attempts yet             ││Proof: A person confirms the interact…│
 │Budget 0 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following ─────────────────────╮
 │Cost <cost> (mock)          ││Human task: do the work, then D Mark  │
 ╰────────────────────────────╯│done.                                 │
-╭ Activity · l: all ─────────╮│                                      │
+╭ Activity ────────[l Events]╮│                                      │
 │• #1 done · Marked done by  ││                                      │
 │  owner                     ││                                      │
 │• Check failed · later      ││                                      │
@@ -74,14 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #3 Choose the export format
  The worker needs your answer · r Answer · s Stop returns it to Pendin
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Needs input · AI            ││Goal: Make the requested change.      │
 │Attempt 1 · step <n>/6      ││Proof: Automated checks pass.         │
 │Budget 0 of 3 used          │╰──────────────────────────────────────╯
-│Waiting for your answer · r │╭ Question from the worker · r: answer ╮
+│Waiting for your answer · r │╭ Question from the worker ──[w Answer]╮
 │Model economy / medium      ││Which export format should be used?   │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-╭ Activity · l: all ─────────╮╭ Log · following · attempt 1 ─────────╮
+╭ Activity ────────[l Events]╮╭ Log · following · attempt 1 ─────────╮
 │• Current task needs your   ││1 · session 3 (mock)                  │
 │  answer                    ││Executor: inspected the task          │
 │• Current running ·         ││QUESTION: Which export format should  │

@@ -5,7 +5,7 @@
  Queue · last task
  #3 Draft from MCP
  Pending revision 1 · needs approval · v Approve / n Reject
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Needs approval · AI                         ││Goal: Preserve read position                        │
 │No attempts yet                             ││Proof: The last row remains visible                 │
 │Run blocked (4) · u Readiness               │╰────────────────────────────────────────────────────╯
@@ -13,7 +13,7 @@
 │Budget 0 of 3 used                          ││Needs approval. Review the task, then Approve or    │
 │                                            ││Reject.                                             │
 ╰────────────────────────────────────────────╯│                                                    │
-╭ Activity · #3 · l: all ────────────────────╮│                                                    │
+╭ Activity · #3 ───────────────────[l Events]╮│                                                    │
 │• #3 created: Draft from MCP                ││                                                    │
 │                                            ││                                                    │
 │                                            ││                                                    │
@@ -31,24 +31,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #3 · Needs approval   |   Queue 1 · History 1
  Queue · last task
  Queue · 1 shown / 1 total · execution order
- Filter: All  |  Search: / to search
-╭ Queue · 1 / 1 · Model ───────────────────────────────────╮╭ Details · click for full ────────────╮
-│› #3   Needs approval Draft from MCP    claude/sonnet high││Draft from MCP                        │
-│                                                          ││#3 · Needs approval · AI              │
-│                                                          ││                                      │
-│                                                          ││Goal: Preserve read position          │
-│                                                          ││                                      │
-│                                                          ││Check: The last row remains visible   │
-│                                                          ││                                      │
-│                                                          ││Attempts: 0 · none yet                │
-│                                                          ││                                      │
-│                                                          ││Models:                               │
-│                                                          ││Execution: claude/sonnet / high       │
-│                                                          ││Review: claude/opus / high            │
-│                                                          ││Validation: claude/sonnet / high      │
-│                                                          ││Remediation: claude/fable / high      │
-│                                                          ││                                      │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #3   Needs approval Draft from MCP                                ││Draft from MCP              │
+│                                                                    ││#3 · Needs approval · AI    │
+│                                                                    ││                            │
+│                                                                    ││Goal: Preserve read position│
+│                                                                    ││                            │
+│                                                                    ││Check: The last row remains │
+│                                                                    ││visible                     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: claude/sonnet /  │
+│                                                                    ││high                        │
+│                                                                    ││Review: claude/opus / high  │
+│                                                                    ││Validation: claude/sonnet / │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #3 [v Approve] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -59,7 +59,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #3 Draft from MCP
  Run blocked · Missing project check · u Readiness
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Preserve read position                        │
 │No attempts yet                             ││Proof: The last row remains visible                 │
 │Run blocked (2) · u Readiness               │╰────────────────────────────────────────────────────╯
@@ -67,7 +67,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                          ││Run is blocked. Press u Readiness for each cause    │
 │                                            ││and a direct action. Refresh after setup; Run       │
 ╰────────────────────────────────────────────╯│retries from Current.                               │
-╭ Activity · #3 · l: all ────────────────────╮│                                                    │
+╭ Activity · #3 ───────────────────[l Events]╮│                                                    │
 │• #3 revision 1 approved by human: owner    ││                                                    │
 │• #3 created: Draft from MCP                ││                                                    │
 │                                            ││                                                    │

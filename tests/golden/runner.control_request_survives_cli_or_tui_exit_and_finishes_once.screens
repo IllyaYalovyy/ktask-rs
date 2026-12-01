@@ -5,7 +5,7 @@
  Session: Queue · stopped · Stopped: Owner verdict
  #1 Durable control
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │Execution   ! interrupted                   ││                                                              │
 │                                            ││Supervisor outcome: Stopped: Owner verdict                    │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Back to Pending; the next Run starts fresh││                                                              │
 │• Stopped: Owner verdict                    ││                                                              │
 │• Uncommitted changes saved as git stash    ││                                                              │
@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Workflow · Implement · repair round 0/10 · Pause requested; stopping worker
  #1 Durable control
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Step: Execution                             │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -51,7 +51,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Pause requested; stopping worker          ││                                                                                            │
 │• Workflow · Implement · repair round 0/10  ││                                                                                            │
 │• Supervisor started                        ││                                                                                            │
@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Owner verdict
  #1 Durable control
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
@@ -89,7 +89,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ! interrupted                   ││                                                              │
 │                                            ││Supervisor outcome: Stopped: Owner verdict                    │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Back to Pending; the next Run starts fresh││                                                              │
 │• Stopped: Owner verdict                    ││                                                              │
 │• Uncommitted changes saved as git stash    ││                                                              │
@@ -108,7 +108,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Workflow · Implement · repair round 0/10 · Pause requested; stopping worker
  #1 Durable control
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Step: Execution                             │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Pause requested; stopping worker          ││                                                                                            │
 │• Workflow · Implement · repair round 0/10  ││                                                                                            │
 │• Supervisor started                        ││                                                                                            │
@@ -149,7 +149,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · stopped · Stopped: Owner verdict
  #1 Durable control
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │
 │Model codex/execution / none                │╰──────────────────────────────────────────────────────────────╯
@@ -161,7 +161,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution   ! interrupted                   ││                                                              │
 │                                            ││Supervisor outcome: Stopped: Owner verdict                    │
 ╰────────────────────────────────────────────╯│                                                              │
-╭ Activity · #1 · l: all ────────────────────╮│                                                              │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                              │
 │• Back to Pending; the next Run starts fresh││                                                              │
 │• Stopped: Owner verdict                    ││                                                              │
 │• Uncommitted changes saved as git stash    ││                                                              │
@@ -210,8 +210,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work · Owner verdict
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ──────────────────────╮╭ Details · click for full ──────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ──────────────────────╮╭ Details ───────────────────────────╮
 │› #1   Done     Durable control <date> 1 <t> ? tkn                    ││Durable control                     │
 │                                                                      ││#1 · Done · AI · finished <date>    │
 │                                                                      ││<date>                              │
@@ -242,7 +242,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Workflow · Implement · repair round 0/10 · Pause requested; stopping worker
  #1 Durable control
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Step: Execution                             │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -257,7 +257,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Pause requested; stopping worker          ││                                                                                            │
 │• Workflow · Implement · repair round 0/10  ││                                                                                            │
 │• Supervisor started                        ││                                                                                            │
@@ -313,8 +313,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work · Owner verdict
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ──────────────────────╮╭ Details · click for full ──────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ──────────────────────╮╭ Details ───────────────────────────╮
 │› #1   Done     Durable control <date> 1 <t> ? tkn                    ││Durable control                     │
 │                                                                      ││#1 · Done · AI · finished <date>    │
 │                                                                      ││<date>                              │
@@ -345,7 +345,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Queue · paused · Workflow · Implement · repair round 0/10 · Pause requested; stopping worker
  #1 Durable control
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Create result.txt containing verified                                                 │
 │Attempt 1                                   ││Proof: result.txt contains verified                                                         │
 │Step: Execution                             │╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -360,7 +360,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                                            │
 │                                            ││                                                                                            │
 ╰────────────────────────────────────────────╯│                                                                                            │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                                            │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                                            │
 │• Pause requested; stopping worker          ││                                                                                            │
 │• Workflow · Implement · repair round 0/10  ││                                                                                            │
 │• Supervisor started                        ││                                                                                            │
@@ -416,8 +416,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 1
  Session: Queue · complete · no queued work · Owner verdict
  History · 1 shown / 1 total · closed tasks
- Filter: All  |  Search: / to search
-╭ History · 1 / 1 · Finished Attempts Time Usage ──────────────────────╮╭ Details · click for full ──────────╮
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ──────────────────────╮╭ Details ───────────────────────────╮
 │› #1   Done     Durable control <date> 1 <t> ? tkn                    ││Durable control                     │
 │                                                                      ││#1 · Done · AI · finished <date>    │
 │                                                                      ││<date>                              │

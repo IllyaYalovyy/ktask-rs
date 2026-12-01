@@ -5,14 +5,14 @@
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 1 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Executor: inspected the task          │
+╭ Activity ────────[l Events]╮│Executor: inspected the task          │
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││                                      │
@@ -28,14 +28,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 1 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Executor: inspected the task          │
+╭ Activity ────────[l Events]╮│Executor: inspected the task          │
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││                                      │
@@ -51,14 +51,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───╮╭ Task brief · Enter: full details ────╮
+╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Running · AI                ││Goal: Include every task on the final…│
 │Attempt 2 · step <n>/6      ││Proof: All 240 tasks are reachable.   │
 │Budget 1 of 3 used          │╰──────────────────────────────────────╯
 │Model economy / medium      │╭ Log · following · attempt 2 ─────────╮
 │Cost <cost> (mock)          ││Executor: economy / medium · revision │
 ╰────────────────────────────╯│1 · session 1 (mock)                  │
-╭ Activity · l: all ─────────╮│Executor: inspected the task          │
+╭ Activity ────────[l Events]╮│Executor: inspected the task          │
 │• Current running ·         ││Executor: implementing                │
 │  simulation only           ││Checks: running                       │
 │• Workspace #1: retained    ││Review: checking the result           │
@@ -74,7 +74,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Include every task on the final queue page.                       │
 │Attempt 2 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · l: all ─────────────────────────╮│                                                                        │
+╭ Activity ────────────────────────[l Events]╮│                                                                        │
 │• Current running · simulation only         ││                                                                        │
 │• Workspace #1: retained for same-task      ││                                                                        │
 │  retry/resume (mock)                       ││                                                                        │
@@ -105,7 +105,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Include every task on the final queue page.                       │
 │Attempt 2 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
@@ -117,7 +117,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · l: all ─────────────────────────╮│                                                                        │
+╭ Activity ────────────────────────[l Events]╮│                                                                        │
 │• Current running · simulation only         ││                                                                        │
 │• Workspace #1: retained for same-task      ││                                                                        │
 │  retry/resume (mock)                       ││                                                                        │
@@ -136,7 +136,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Approve the queue interaction
  #1 Recover a failed check
  Running (simulated) · p Pause · s Stop
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Running · AI                                ││Goal: Include every task on the final queue page.                       │
 │Attempt 2 · step <n>/6                      ││Proof: All 240 tasks are reachable.                                     │
 │Budget 1 of 3 used                          │╰────────────────────────────────────────────────────────────────────────╯
@@ -148,7 +148,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││Review: checking the result                                             │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · l: all ─────────────────────────╮│                                                                        │
+╭ Activity ────────────────────────[l Events]╮│                                                                        │
 │• Current running · simulation only         ││                                                                        │
 │• Workspace #1: retained for same-task      ││                                                                        │
 │  retry/resume (mock)                       ││                                                                        │

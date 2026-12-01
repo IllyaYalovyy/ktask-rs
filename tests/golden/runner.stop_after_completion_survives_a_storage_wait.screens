@@ -9,7 +9,7 @@
 ┃Storage reserve wait: 2961408 of 1048576 bytes and 10 of 100000 files/directories projected at the pause.             ┃
 ┃Storage has room again. Run to continue.                                                                              ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Stop after completion                                                   │
 │No attempts yet                             ││Goal: Create result.txt containing verified                             │
 │Model codex/execution / none                ││Proof: result.txt contains verified                                     │
@@ -24,7 +24,7 @@
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #1 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                                        │
 │• Stop after completion set                 ││                                                                        │
 │• #1 created: Wait for shared capacity      ││                                                                        │
 │                                            ││                                                                        │
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Stopped after task #1 completed
  #2 Successor stays ready
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ──────────────────────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified                             │
 │No attempts yet                             ││Proof: result.txt contains verified                                     │
 │Can run · u Readiness                       │╰────────────────────────────────────────────────────────────────────────╯
@@ -63,7 +63,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                                        │
 │                                            ││                                                                        │
 ╰────────────────────────────────────────────╯│                                                                        │
-╭ Activity · #2 · l: all ────────────────────╮│                                                                        │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                                        │
 │• #2 created: Successor stays ready         ││                                                                        │
 │                                            ││                                                                        │
 │                                            ││                                                                        │
@@ -96,7 +96,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ┃pause.                                                                                                 ┃
 ┃Storage has room again. Run to continue.                                                               ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Stop after completion                                    │
 │No attempts yet                             ││Goal: Create result.txt containing verified              │
 │Model codex/execution / none                ││Proof: result.txt contains verified                      │
@@ -108,7 +108,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #1 · l: all ────────────────────╮│                                                         │
+╭ Activity · #1 ───────────────────[l Events]╮│                                                         │
 │• Stop after completion set                 ││                                                         │
 │• #1 created: Wait for shared capacity      ││                                                         │
 │                                            ││                                                         │
@@ -124,7 +124,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Stopped after task #1 completed
  #2 Successor stays ready
  Ready · r Run; checks and repair run automatically
-╭ Status · Enter: details ───────────────────╮╭ Task brief · Enter: full details ───────────────────────╮
+╭ Status ────────────────────────────────────╮╭ Task brief ──────────────────────────────[Enter Details]╮
 │Pending · AI                                ││Goal: Create result.txt containing verified              │
 │No attempts yet                             ││Proof: result.txt contains verified                      │
 │Can run · u Readiness                       │╰─────────────────────────────────────────────────────────╯
@@ -136,7 +136,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                            ││                                                         │
 │                                            ││                                                         │
 ╰────────────────────────────────────────────╯│                                                         │
-╭ Activity · #2 · l: all ────────────────────╮│                                                         │
+╭ Activity · #2 ───────────────────[l Events]╮│                                                         │
 │• #2 created: Successor stays ready         ││                                                         │
 │                                            ││                                                         │
 │                                            ││                                                         │
