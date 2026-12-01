@@ -393,7 +393,11 @@ pub(super) fn put(db: &Connection, project: Option<i64>, category: &Category) ->
 impl Service {
     /// Every category this project can choose, by name, each from the layer that wins.
     pub fn categories(&self) -> Result<Vec<Entry>> {
-        TABLE.list(self.db.connection(), self.project_id)
+        TABLE.list(self.db.connection(), Some(self.project_id))
+    }
+
+    pub(crate) fn shared_categories(&self) -> Result<Vec<Entry>> {
+        TABLE.list(self.db.connection(), None)
     }
 
     /// The category `name` resolves to for this project.

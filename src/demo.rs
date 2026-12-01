@@ -1045,7 +1045,7 @@ impl Backend for DemoWorkspace {
             | DialogKind::Profile { .. }
             | DialogKind::Categories(_)
             | DialogKind::Category { .. }
-            | DialogKind::Lenses(_)
+            | DialogKind::Lenses { .. }
             | DialogKind::Lens { .. }
             | DialogKind::LensDefaults(_)
             | DialogKind::ProjectChecks(_)

@@ -72,22 +72,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and     │
-│cleanup · b: build caches · R: resource limits.                     │
-│Preferences: saved per project and instance.                        │
-│                                                                    │
-│Mouse: Enabled                                                      │
-│Planner approval: Automatic                                         │
-│Delivery: direct via /                                              │
-│Dependencies: manual external setup; Current Task and Configuration │
-│offer r Recheck when a prerequisite is missing. CLI require declares│
-│prerequisites before a task starts.                                 │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Enabled                                            │
+│  Baseline checks: Enabled                                          │
+│  Delivery: direct                                                  │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 70x22 · keyboard
@@ -141,22 +141,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and     │
-│cleanup · b: build caches · R: resource limits.                     │
-│Preferences: saved per project and instance.                        │
-│                                                                    │
-│Mouse: Enabled                                                      │
-│Planner approval: Automatic                                         │
-│Delivery: direct via /                                              │
-│Dependencies: manual external setup; Current Task and Configuration │
-│offer r Recheck when a prerequisite is missing. CLI require declares│
-│prerequisites before a task starts.                                 │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Enabled                                            │
+│  Baseline checks: Enabled                                          │
+│  Delivery: direct                                                  │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 1 enabled of 1                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences · 70x22 · keyboard
@@ -210,21 +210,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and     │
-│cleanup · b: build caches · R: resource limits.                     │
-│Preferences: saved per project and instance.                        │
-│                                                                    │
-│Mouse: Enabled                                                      │
-│Planner approval: Automatic                                         │
-│Delivery: direct via /                                              │
-│Dependencies: manual external setup; Current Task and Configuration │
-│offer r Recheck when a prerequisite is missing. CLI require declares│
-│prerequisites before a task starts.                                 │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Enabled                                            │
+│  Baseline checks: Enabled                                          │
+│  Delivery: direct                                                  │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 1 enabled of 1                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

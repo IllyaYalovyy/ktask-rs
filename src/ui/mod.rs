@@ -1,6 +1,7 @@
 //! Frame chrome: header, tabs, run status, toolbar, buttons and footer around each screen.
 pub(crate) mod actions;
 mod catalog;
+mod configuration;
 pub(crate) mod current;
 mod dialog;
 mod projects;
@@ -154,7 +155,8 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     match app.view {
         View::Current => current::draw(frame, app, toolbar, body),
         View::Queue | View::History => catalog::draw(frame, app, toolbar, body),
-        View::Config | View::About => draw_information(frame, app, toolbar, body),
+        View::Config => configuration::draw(frame, app, toolbar, body),
+        View::About => draw_information(frame, app, toolbar, body),
         View::Projects => projects::draw(frame, app, toolbar, body),
     }
     actions::draw_bar(frame, app, actions);

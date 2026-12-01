@@ -39,34 +39,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · Stopped: Change delivery settings
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: local via origin/main                                                                                       │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
-│CLI require declares prerequisites before a task starts.                                                              │
-│                                                                                                                      │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                          │
-│u User defaults: what new projects start with; preview and apply them here.                                           │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art;│
-│override per project.                                                                                                 │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default  │
-│selection.                                                                                                            │
-│Checks: list, add, edit, enable or disable.                                                                           │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Disabled                                                                                             │
+│  Baseline checks: Disabled                                                                                           │
+│  Delivery: local via origin/main                                                                                     │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: claude/opus / high [user defaults]                                                                  │
+│  Execution model: codex/execution [project override]                                                                 │
+│  Review model: codex/review [project override]                                                                       │
+│  Validation model: codex/validation [project override]                                                               │
+│  Remediation model: codex/remediation [project override]                                                             │
+│  Operator model: codex/remediation [remediation model]                                                               │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

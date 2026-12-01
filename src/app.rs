@@ -64,6 +64,16 @@ pub enum Action {
     RaiseResume,
     /// Configuration's resource limits.
     ResourceLimits,
+    EditResourceLimit(
+        crate::resource::Limit,
+        crate::application::resource_limits::LimitScope,
+    ),
+    ConfigScope(usize),
+    ConfigSelect(usize),
+    ConfigOpen,
+    ProjectLensDefaults,
+    SharedCategories,
+    SharedLenses,
     /// Cancel a pending task (Action::Cancel closes a dialog).
     CancelTask,
     Supersede,
@@ -283,6 +293,7 @@ pub struct Screen {
     pub(crate) current_explanation: Option<crate::application::explanation::Explanation>,
     pub hits: Vec<(Rect, Action)>,
     pub list_rect: Rect,
+    pub(crate) configuration: crate::config_browser::Browser,
     pub log_rect: Rect,
     pub selection: crate::selection::Selection,
     pub output_cache: crate::ui::OutputCache,
@@ -409,6 +420,7 @@ impl Screen {
             current_explanation: None,
             hits: Vec::new(),
             list_rect: Rect::default(),
+            configuration: Default::default(),
             log_rect: Rect::default(),
             selection: crate::selection::Selection::default(),
             output_cache: crate::ui::OutputCache::default(),
@@ -770,6 +782,16 @@ impl App {
                 }
             },
             View::Config => {
+                if !self.configuration.rows.is_empty() {
+                    let scope = self.configuration.scope;
+                    let last = crate::config_browser::SCOPES.len() - 1;
+                    match code {
+                        KeyCode::Left => return Some(Action::ConfigScope(scope.saturating_sub(1))),
+                        KeyCode::Right => return Some(Action::ConfigScope((scope + 1).min(last))),
+                        KeyCode::Enter => return Some(Action::ConfigOpen),
+                        _ => self.navigate(code, false),
+                    }
+                }
                 let action = match code {
                     KeyCode::Char('r') => Action::Run,
                     KeyCode::Char('m') => Action::ProjectModels,
@@ -1023,9 +1045,10 @@ impl App {
         }
     }
     fn navigate(&mut self, code: KeyCode, logs: bool) {
-        if self.view == View::Projects {
-            self.navigate_projects(code);
-            return;
+        match self.view {
+            View::Projects => return self.navigate_projects(code),
+            View::Config => return self.configuration.navigate(code),
+            _ => {}
         }
         let ids = self.visible();
         let pos = if logs {

@@ -28,24 +28,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b:  │
-│build caches · R: resource limits.                                            │
-│Preferences: saved per project and instance.                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                              │
+│  Planner approval: Automatic                                                 │
+│  Agent network: Disabled                                                     │
+│  Baseline checks: Enabled                                                    │
+│  Delivery: local                                                             │
+│  Storage: task output · 30 days retention                                    │
+│  Project checks: 0 enabled of 0                                              │
+│  Project profile: None                                                       │
+│  Default review lenses: None                                                 │
+│  Planning model: unconfigured [unset]                                        │
+│Mouse                                                                         │
+│Enabled                                                                       │
 │                                                                              │
-│Mouse: Enabled                                                                │
-│Planner approval: Automatic                                                   │
-│Delivery: local via /                                                         │
-│Dependencies: manual external setup; Current Task and Configuration offer r   │
-│Recheck when a prerequisite is missing. CLI require declares prerequisites    │
-│before a task starts.                                                         │
-│                                                                              │
-│Defaults apply to new tasks; existing revisions stay pinned.                  │
-│u User defaults: what new projects start with; preview and apply them here.   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GIT DELIVERY FORM · 80x24 · keyboard+mouse
@@ -54,7 +54,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  No current task   |   Queue 0 · History 0
  Queue · no queued work
  ╭ Git delivery ──────────────────────────────────────────────────────────────╮
- │Local commits only. Direct pushes verified commits to the base branch. Pull │
+←│Local commits only. Direct pushes verified commits to the base branch. Pull │]
 ╭│request uses a project branch and updates one PR. Registration detects the  │╮
 ││remote and base branch from this repository.                                ││
 ││Mode                                                                        ││
@@ -68,9 +68,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││[Copy] [Apply] [Cancel] [Up] [Down]                                         ││
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
-│u User defaults: what new projects start with; preview and apply them here.   │
+│                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Delivery: direct via upstream/trunk · 80x24 · keyboard+mouse
@@ -78,24 +78,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b:  │
-│build caches · R: resource limits.                                            │
-│Preferences: saved per project and instance.                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                              │
+│  Planner approval: Automatic                                                 │
+│  Agent network: Disabled                                                     │
+│  Baseline checks: Enabled                                                    │
+│  Delivery: direct via upstream/trunk                                         │
+│  Storage: task output · 30 days retention                                    │
+│  Project checks: 0 enabled of 0                                              │
+│  Project profile: None                                                       │
+│  Default review lenses: None                                                 │
+│  Planning model: unconfigured [unset]                                        │
+│Mouse                                                                         │
+│Enabled                                                                       │
 │                                                                              │
-│Mouse: Enabled                                                                │
-│Planner approval: Automatic                                                   │
-│Delivery: direct via upstream/trunk                                           │
-│Dependencies: manual external setup; Current Task and Configuration offer r   │
-│Recheck when a prerequisite is missing. CLI require declares prerequisites    │
-│before a task starts.                                                         │
-│                                                                              │
-│Defaults apply to new tasks; existing revisions stay pinned.                  │
-│u User defaults: what new projects start with; preview and apply them here.   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GIT DELIVERY CONFIG · 80x24 · keyboard+mouse
@@ -103,23 +103,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b:  │
-│build caches · R: resource limits.                                            │
-│Preferences: saved per project and instance.                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                              │
+│  Planner approval: Automatic                                                 │
+│  Agent network: Disabled                                                     │
+│  Baseline checks: Enabled                                                    │
+│  Delivery: direct via upstream/trunk                                         │
+│  Storage: task output · 30 days retention                                    │
+│  Project checks: 0 enabled of 0                                              │
+│  Project profile: None                                                       │
+│  Default review lenses: None                                                 │
+│  Planning model: unconfigured [unset]                                        │
+│Mouse                                                                         │
+│Enabled                                                                       │
 │                                                                              │
-│Mouse: Enabled                                                                │
-│Planner approval: Automatic                                                   │
-│Delivery: direct via upstream/trunk                                           │
-│Dependencies: manual external setup; Current Task and Configuration offer r   │
-│Recheck when a prerequisite is missing. CLI require declares prerequisites    │
-│before a task starts.                                                         │
-│                                                                              │
-│Defaults apply to new tasks; existing revisions stay pinned.                  │
-│u User defaults: what new projects start with; preview and apply them here.   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

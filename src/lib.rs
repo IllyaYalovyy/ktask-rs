@@ -17,6 +17,7 @@ mod cache_ui;
 mod category_ui;
 mod cli;
 pub(crate) mod clock;
+mod config_browser;
 mod configuration_ui;
 mod demo;
 mod dialog;

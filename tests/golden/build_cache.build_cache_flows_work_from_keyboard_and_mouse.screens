@@ -36,32 +36,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct via origin/master                                                              │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/sonnet / high [user defaults]                                           │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/sonnet / high [user defaults]                                          │
+│  Remediation model: claude/fable / high [user defaults]                                          │
+│  Operator model: claude/fable / high [remediation model]                                         │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via origin/master                                                                │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off · 100x32 · keyboard+mouse
@@ -69,32 +69,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preference╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│          │Project project                                                             │          │
-│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Planner ap│ect                                                                         │          │
-│Delivery: │Maintenance: Off                                                            │          │
-│Dependenci│The command runs from this folder before fresh tasks. The project owns its  │ a        │
-│prerequisi│cache and coordinates with other builds.                                    │          │
-│          │Project command (blank turns it off)                                        │          │
-│Defaults a│▏                                                                           │          │
-│u User def│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│f Profiles│                                                                            │          │
-│w Work cat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ediate    │
-│code, docu│                                                                            │          │
-│L Review l╰────────────────────────────────────────────────────────────────────────────╯n) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent ne╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Baseline│Project project                                                             │          │
+│  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Storage:│ect                                                                         │          │
+│  Project │Maintenance: Off                                                            │          │
+│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Default │cache and coordinates with other builds.                                    │          │
+│  Planning│Project command (blank turns it off)                                        │          │
+│  Executio│▏                                                                           │          │
+│  Review m│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Validati│                                                                            │          │
+│  Remediat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Operator│                                                                            │          │
+│  Work cat╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enable build cache maintenance? · 100x32 · keyboard+mouse
@@ -102,32 +102,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│          ╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
-│Mouse: Ena│Project project                                                             │          │
-│Planner ap│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Delivery: │ect                                                                         │          │
-│Dependenci│Run before fresh tasks from this folder                                     │ a        │
-│prerequisi│                                                                            │          │
-│          │make cache-maintenance                                                      │          │
-│Defaults a│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│u User def│                                                                            │          │
-│f Profiles│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│w Work cat│                                                                            │ediate    │
-│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Run before fresh tasks from this folder                                     │          │
+│  Default │                                                                            │          │
+│  Planning│make cache-maintenance                                                      │          │
+│  Executio│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│  Review m│                                                                            │          │
+│  Validati│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Remediat│                                                                            │          │
+│  Operator╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance enabled · 100x32 · keyboard+mouse
@@ -135,32 +135,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct via origin/master                                                              │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/sonnet / high [user defaults]                                           │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/sonnet / high [user defaults]                                          │
+│  Remediation model: claude/fable / high [user defaults]                                          │
+│  Operator model: claude/fable / high [remediation model]                                         │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: make cache-maintenance                                                             │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via origin/master                                                                │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On · 100x32 · keyboard+mouse
@@ -168,32 +168,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preference╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│          │Project project                                                             │          │
-│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Planner ap│ect                                                                         │          │
-│Delivery: │Maintenance: On                                                             │          │
-│Dependenci│The command runs from this folder before fresh tasks. The project owns its  │ a        │
-│prerequisi│cache and coordinates with other builds.                                    │          │
-│          │Project command (blank turns it off)                                        │          │
-│Defaults a│make cache-maintenance▏                                                     │          │
-│u User def│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│f Profiles│                                                                            │          │
-│w Work cat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ediate    │
-│code, docu│                                                                            │          │
-│L Review l╰────────────────────────────────────────────────────────────────────────────╯n) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent ne╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Baseline│Project project                                                             │          │
+│  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Storage:│ect                                                                         │          │
+│  Project │Maintenance: On                                                             │          │
+│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Default │cache and coordinates with other builds.                                    │          │
+│  Planning│Project command (blank turns it off)                                        │          │
+│  Executio│make cache-maintenance▏                                                     │          │
+│  Review m│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Validati│                                                                            │          │
+│  Remediat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Operator│                                                                            │          │
+│  Work cat╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: make cache-maintenance                                                             │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? · 100x32 · keyboard+mouse
@@ -201,32 +201,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│          ╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
-│Mouse: Ena│Project project                                                             │          │
-│Planner ap│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Delivery: │ect                                                                         │          │
-│Dependenci│Stop running this command                                                   │ a        │
-│prerequisi│                                                                            │          │
-│          │make cache-maintenance                                                      │          │
-│Defaults a│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│u User def│                                                                            │          │
-│f Profiles│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│w Work cat│                                                                            │ediate    │
-│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Stop running this command                                                   │          │
+│  Default │                                                                            │          │
+│  Planning│make cache-maintenance                                                      │          │
+│  Executio│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│  Review m│                                                                            │          │
+│  Validati│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Remediat│                                                                            │          │
+│  Operator╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: make cache-maintenance                                                             │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable cancelled · 100x32 · keyboard+mouse
@@ -234,32 +234,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct via origin/master                                                              │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/sonnet / high [user defaults]                                           │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/sonnet / high [user defaults]                                          │
+│  Remediation model: claude/fable / high [user defaults]                                          │
+│  Operator model: claude/fable / high [remediation model]                                         │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: make cache-maintenance                                                             │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via origin/master                                                                │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On #2 · 100x32 · keyboard+mouse
@@ -267,32 +267,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preference╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│          │Project project                                                             │          │
-│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Planner ap│ect                                                                         │          │
-│Delivery: │Maintenance: On                                                             │          │
-│Dependenci│The command runs from this folder before fresh tasks. The project owns its  │ a        │
-│prerequisi│cache and coordinates with other builds.                                    │          │
-│          │Project command (blank turns it off)                                        │          │
-│Defaults a│make cache-maintenance▏                                                     │          │
-│u User def│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│f Profiles│                                                                            │          │
-│w Work cat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ediate    │
-│code, docu│                                                                            │          │
-│L Review l╰────────────────────────────────────────────────────────────────────────────╯n) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent ne╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Baseline│Project project                                                             │          │
+│  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Storage:│ect                                                                         │          │
+│  Project │Maintenance: On                                                             │          │
+│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Default │cache and coordinates with other builds.                                    │          │
+│  Planning│Project command (blank turns it off)                                        │          │
+│  Executio│make cache-maintenance▏                                                     │          │
+│  Review m│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Validati│                                                                            │          │
+│  Remediat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Operator│                                                                            │          │
+│  Work cat╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: make cache-maintenance                                                             │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? #2 · 100x32 · keyboard+mouse
@@ -300,32 +300,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│          ╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
-│Mouse: Ena│Project project                                                             │          │
-│Planner ap│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Delivery: │ect                                                                         │          │
-│Dependenci│Stop running this command                                                   │ a        │
-│prerequisi│                                                                            │          │
-│          │make cache-maintenance                                                      │          │
-│Defaults a│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│u User def│                                                                            │          │
-│f Profiles│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│w Work cat│                                                                            │ediate    │
-│code, docu╰────────────────────────────────────────────────────────────────────────────╯          │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Stop running this command                                                   │          │
+│  Default │                                                                            │          │
+│  Planning│make cache-maintenance                                                      │          │
+│  Executio│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│  Review m│                                                                            │          │
+│  Validati│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Remediat│                                                                            │          │
+│  Operator╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: make cache-maintenance                                                             │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance disabled · 100x32 · keyboard+mouse
@@ -333,32 +333,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct via origin/master                                                              │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/sonnet / high [user defaults]                                           │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/sonnet / high [user defaults]                                          │
+│  Remediation model: claude/fable / high [user defaults]                                          │
+│  Operator model: claude/fable / high [remediation model]                                         │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via origin/master                                                                │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off #2 · 100x32 · keyboard+mouse
@@ -366,32 +366,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preference╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│          │Project project                                                             │          │
-│Mouse: Ena│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│Planner ap│ect                                                                         │          │
-│Delivery: │Maintenance: Off                                                            │          │
-│Dependenci│The command runs from this folder before fresh tasks. The project owns its  │ a        │
-│prerequisi│cache and coordinates with other builds.                                    │          │
-│          │Project command (blank turns it off)                                        │          │
-│Defaults a│▏                                                                           │          │
-│u User def│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│f Profiles│                                                                            │          │
-│w Work cat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ediate    │
-│code, docu│                                                                            │          │
-│L Review l╰────────────────────────────────────────────────────────────────────────────╯n) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent ne╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Baseline│Project project                                                             │          │
+│  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Storage:│ect                                                                         │          │
+│  Project │Maintenance: Off                                                            │          │
+│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Default │cache and coordinates with other builds.                                    │          │
+│  Planning│Project command (blank turns it off)                                        │          │
+│  Executio│▏                                                                           │          │
+│  Review m│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Validati│                                                                            │          │
+│  Remediat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Operator│                                                                            │          │
+│  Work cat╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No current task · 140x45 · keyboard+mouse
@@ -445,45 +445,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                                                                                                                                          │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                                              │
-│u User defaults: what new projects start with; preview and apply them here.                                                               │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                                    │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per       │
-│project.                                                                                                                                  │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.           │
-│Checks: list, add, edit, enable or disable.                                                                                               │
-│Keyboard remains available with mouse disabled.                                                                                           │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.                                │
-│E Export settings and o Import settings move this project's settings to another computer.                                                 │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus / high [user defaults]                                                                                      │
+│  Execution model: claude/sonnet / high [user defaults]                                                                                   │
+│  Review model: claude/opus / high [user defaults]                                                                                        │
+│  Validation model: claude/sonnet / high [user defaults]                                                                                  │
+│  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Operator model: claude/fable / high [remediation model]                                                                                 │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                                        │
+│  Build cache: Off                                                                                                                        │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                                       │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                                      │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                                             │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off · 140x45 · keyboard+mouse
@@ -491,45 +491,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                              ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│Defaults apply to new tasks; e│Project project                                                             │                              │
-│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│f Profiles: named role models │ect                                                                         │                              │
-│w Work categories: templates t│Maintenance: Off                                                            │ts or art; override per       │
-│project.                      │The command runs from this folder before fresh tasks. The project owns its  │                              │
-│L Review lenses: opt-in specia│cache and coordinates with other builds.                                    │ default selection.           │
-│Checks: list, add, edit, enabl│Project command (blank turns it off)                                        │                              │
-│Keyboard remains available wit│▏                                                                           │                              │
-│i Report limits: time and cost│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│E Export settings and o Import│                                                                            │                              │
-│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Planning model: claude/opus │Project project                                                             │                              │
+│  Execution model: claude/sonn│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Review model: claude/opus / │ect                                                                         │                              │
+│  Validation model: claude/son│Maintenance: Off                                                            │                              │
+│  Remediation model: claude/fa│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Operator model: claude/fable│cache and coordinates with other builds.                                    │                              │
+│  Work categories: 0 project o│Project command (blank turns it off)                                        │                              │
+│  Review lens overrides: 0 pro│▏                                                                           │                              │
+│  Build cache: Off            │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  Report and fix limits: Repor│                                                                            │                              │
+│  scratch_bytes: 4294967296 / │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enable build cache maintenance? · 140x45 · keyboard+mouse
@@ -537,45 +537,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                                                                                                                                          │
-│Defaults apply to new tasks; e╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
-│u User defaults: what new proj│Project project                                                             │                              │
-│f Profiles: named role models │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│w Work categories: templates t│ect                                                                         │ts or art; override per       │
-│project.                      │Run before fresh tasks from this folder                                     │                              │
-│L Review lenses: opt-in specia│                                                                            │ default selection.           │
-│Checks: list, add, edit, enabl│make cache-maintenance                                                      │                              │
-│Keyboard remains available wit│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Run before fresh tasks from this folder                                     │                              │
+│  Operator model: claude/fable│                                                                            │                              │
+│  Work categories: 0 project o│make cache-maintenance                                                      │                              │
+│  Review lens overrides: 0 pro│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│  Build cache: Off            │                                                                            │                              │
+│  Report and fix limits: Repor│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  scratch_bytes: 4294967296 / │                                                                            │                              │
+│  scratch_entries: 200000 / 80╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance enabled · 140x45 · keyboard+mouse
@@ -583,45 +583,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                                                                                                                                          │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                                              │
-│u User defaults: what new projects start with; preview and apply them here.                                                               │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                                    │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per       │
-│project.                                                                                                                                  │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.           │
-│Checks: list, add, edit, enable or disable.                                                                                               │
-│Keyboard remains available with mouse disabled.                                                                                           │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.                                │
-│E Export settings and o Import settings move this project's settings to another computer.                                                 │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus / high [user defaults]                                                                                      │
+│  Execution model: claude/sonnet / high [user defaults]                                                                                   │
+│  Review model: claude/opus / high [user defaults]                                                                                        │
+│  Validation model: claude/sonnet / high [user defaults]                                                                                  │
+│  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Operator model: claude/fable / high [remediation model]                                                                                 │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                                        │
+│  Build cache: make cache-maintenance                                                                                                     │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                                       │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                                      │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                                             │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On · 140x45 · keyboard+mouse
@@ -629,45 +629,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                              ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│Defaults apply to new tasks; e│Project project                                                             │                              │
-│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│f Profiles: named role models │ect                                                                         │                              │
-│w Work categories: templates t│Maintenance: On                                                             │ts or art; override per       │
-│project.                      │The command runs from this folder before fresh tasks. The project owns its  │                              │
-│L Review lenses: opt-in specia│cache and coordinates with other builds.                                    │ default selection.           │
-│Checks: list, add, edit, enabl│Project command (blank turns it off)                                        │                              │
-│Keyboard remains available wit│make cache-maintenance▏                                                     │                              │
-│i Report limits: time and cost│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│E Export settings and o Import│                                                                            │                              │
-│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Planning model: claude/opus │Project project                                                             │                              │
+│  Execution model: claude/sonn│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Review model: claude/opus / │ect                                                                         │                              │
+│  Validation model: claude/son│Maintenance: On                                                             │                              │
+│  Remediation model: claude/fa│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Operator model: claude/fable│cache and coordinates with other builds.                                    │                              │
+│  Work categories: 0 project o│Project command (blank turns it off)                                        │                              │
+│  Review lens overrides: 0 pro│make cache-maintenance▏                                                     │                              │
+│  Build cache: make cache-main│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  Report and fix limits: Repor│                                                                            │                              │
+│  scratch_bytes: 4294967296 / │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? · 140x45 · keyboard+mouse
@@ -675,45 +675,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                                                                                                                                          │
-│Defaults apply to new tasks; e╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
-│u User defaults: what new proj│Project project                                                             │                              │
-│f Profiles: named role models │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│w Work categories: templates t│ect                                                                         │ts or art; override per       │
-│project.                      │Stop running this command                                                   │                              │
-│L Review lenses: opt-in specia│                                                                            │ default selection.           │
-│Checks: list, add, edit, enabl│make cache-maintenance                                                      │                              │
-│Keyboard remains available wit│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Stop running this command                                                   │                              │
+│  Operator model: claude/fable│                                                                            │                              │
+│  Work categories: 0 project o│make cache-maintenance                                                      │                              │
+│  Review lens overrides: 0 pro│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│  Build cache: make cache-main│                                                                            │                              │
+│  Report and fix limits: Repor│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  scratch_bytes: 4294967296 / │                                                                            │                              │
+│  scratch_entries: 200000 / 80╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable cancelled · 140x45 · keyboard+mouse
@@ -721,45 +721,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                                                                                                                                          │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                                              │
-│u User defaults: what new projects start with; preview and apply them here.                                                               │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                                    │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per       │
-│project.                                                                                                                                  │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.           │
-│Checks: list, add, edit, enable or disable.                                                                                               │
-│Keyboard remains available with mouse disabled.                                                                                           │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.                                │
-│E Export settings and o Import settings move this project's settings to another computer.                                                 │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus / high [user defaults]                                                                                      │
+│  Execution model: claude/sonnet / high [user defaults]                                                                                   │
+│  Review model: claude/opus / high [user defaults]                                                                                        │
+│  Validation model: claude/sonnet / high [user defaults]                                                                                  │
+│  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Operator model: claude/fable / high [remediation model]                                                                                 │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                                        │
+│  Build cache: make cache-maintenance                                                                                                     │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                                       │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                                      │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                                             │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On #2 · 140x45 · keyboard+mouse
@@ -767,45 +767,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                              ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│Defaults apply to new tasks; e│Project project                                                             │                              │
-│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│f Profiles: named role models │ect                                                                         │                              │
-│w Work categories: templates t│Maintenance: On                                                             │ts or art; override per       │
-│project.                      │The command runs from this folder before fresh tasks. The project owns its  │                              │
-│L Review lenses: opt-in specia│cache and coordinates with other builds.                                    │ default selection.           │
-│Checks: list, add, edit, enabl│Project command (blank turns it off)                                        │                              │
-│Keyboard remains available wit│make cache-maintenance▏                                                     │                              │
-│i Report limits: time and cost│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│E Export settings and o Import│                                                                            │                              │
-│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Planning model: claude/opus │Project project                                                             │                              │
+│  Execution model: claude/sonn│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Review model: claude/opus / │ect                                                                         │                              │
+│  Validation model: claude/son│Maintenance: On                                                             │                              │
+│  Remediation model: claude/fa│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Operator model: claude/fable│cache and coordinates with other builds.                                    │                              │
+│  Work categories: 0 project o│Project command (blank turns it off)                                        │                              │
+│  Review lens overrides: 0 pro│make cache-maintenance▏                                                     │                              │
+│  Build cache: make cache-main│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  Report and fix limits: Repor│                                                                            │                              │
+│  scratch_bytes: 4294967296 / │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? #2 · 140x45 · keyboard+mouse
@@ -813,45 +813,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                                                                                                                                          │
-│Defaults apply to new tasks; e╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
-│u User defaults: what new proj│Project project                                                             │                              │
-│f Profiles: named role models │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│w Work categories: templates t│ect                                                                         │ts or art; override per       │
-│project.                      │Stop running this command                                                   │                              │
-│L Review lenses: opt-in specia│                                                                            │ default selection.           │
-│Checks: list, add, edit, enabl│make cache-maintenance                                                      │                              │
-│Keyboard remains available wit│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│i Report limits: time and cost│                                                                            │                              │
-│E Export settings and o Import│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Stop running this command                                                   │                              │
+│  Operator model: claude/fable│                                                                            │                              │
+│  Work categories: 0 project o│make cache-maintenance                                                      │                              │
+│  Review lens overrides: 0 pro│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│  Build cache: make cache-main│                                                                            │                              │
+│  Report and fix limits: Repor│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  scratch_bytes: 4294967296 / │                                                                            │                              │
+│  scratch_entries: 200000 / 80╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance disabled · 140x45 · keyboard+mouse
@@ -859,45 +859,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                                                                                                                                          │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                                              │
-│u User defaults: what new projects start with; preview and apply them here.                                                               │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                                    │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per       │
-│project.                                                                                                                                  │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.           │
-│Checks: list, add, edit, enable or disable.                                                                                               │
-│Keyboard remains available with mouse disabled.                                                                                           │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.                                │
-│E Export settings and o Import settings move this project's settings to another computer.                                                 │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus / high [user defaults]                                                                                      │
+│  Execution model: claude/sonnet / high [user defaults]                                                                                   │
+│  Review model: claude/opus / high [user defaults]                                                                                        │
+│  Validation model: claude/sonnet / high [user defaults]                                                                                  │
+│  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Operator model: claude/fable / high [remediation model]                                                                                 │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                                        │
+│  Build cache: Off                                                                                                                        │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                                       │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                                      │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                                             │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off #2 · 140x45 · keyboard+mouse
@@ -905,44 +905,44 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.                           │
-│Preferences: saved per project and instance.                                                                                              │
-│                                                                                                                                          │
-│Mouse: Enabled                                                                                                                            │
-│Planner approval: Automatic                                                                                                               │
-│Delivery: direct via origin/master                                                                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares  │
-│prerequisites before a task starts.                                                                                                       │
-│                              ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│Defaults apply to new tasks; e│Project project                                                             │                              │
-│u User defaults: what new proj│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│f Profiles: named role models │ect                                                                         │                              │
-│w Work categories: templates t│Maintenance: Off                                                            │ts or art; override per       │
-│project.                      │The command runs from this folder before fresh tasks. The project owns its  │                              │
-│L Review lenses: opt-in specia│cache and coordinates with other builds.                                    │ default selection.           │
-│Checks: list, add, edit, enabl│Project command (blank turns it off)                                        │                              │
-│Keyboard remains available wit│▏                                                                           │                              │
-│i Report limits: time and cost│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│E Export settings and o Import│                                                                            │                              │
-│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                                          │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Enabled                                                                                                                  │
+│  Baseline checks: Enabled                                                                                                                │
+│  Delivery: direct via origin/master                                                                                                      │
+│  Storage: task output · 30 days retention                                                                                                │
+│  Project checks: 0 enabled of 0                                                                                                          │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Planning model: claude/opus │Project project                                                             │                              │
+│  Execution model: claude/sonn│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Review model: claude/opus / │ect                                                                         │                              │
+│  Validation model: claude/son│Maintenance: Off                                                            │                              │
+│  Remediation model: claude/fa│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Operator model: claude/fable│cache and coordinates with other builds.                                    │                              │
+│  Work categories: 0 project o│Project command (blank turns it off)                                        │                              │
+│  Review lens overrides: 0 pro│▏                                                                           │                              │
+│  Build cache: Off            │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  Report and fix limits: Repor│                                                                            │                              │
+│  scratch_bytes: 4294967296 / │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
+│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│Mouse                                                                                                                                     │
+│Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

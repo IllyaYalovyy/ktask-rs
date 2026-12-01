@@ -158,30 +158,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct                                                                                          │
+│  Storage: task output · 30 days retention                                                                  │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via /                                                                                      │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 5 About · 110x30 · keyboard+mouse
@@ -428,22 +428,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Pending   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and     │
-│cleanup · b: build caches · R: resource limits.                     │
-│Preferences: saved per project and instance.                        │
-│                                                                    │
-│Mouse: Enabled                                                      │
-│Planner approval: Automatic                                         │
-│Delivery: direct via /                                              │
-│Dependencies: manual external setup; Current Task and Configuration │
-│offer r Recheck when a prerequisite is missing. CLI require declares│
-│prerequisites before a task starts.                                 │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Enabled                                            │
+│  Baseline checks: Enabled                                          │
+│  Delivery: direct                                                  │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 5 About · 70x22 · keyboard+mouse

@@ -133,7 +133,10 @@ pub enum DialogKind {
     Category {
         expected: Option<Box<crate::application::categories::Entry>>,
     },
-    Lenses(Vec<crate::application::lenses::Entry>),
+    Lenses {
+        entries: Vec<crate::application::lenses::Entry>,
+        shared: bool,
+    },
     Lens {
         expected: Option<Box<crate::application::lenses::Entry>>,
     },

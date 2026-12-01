@@ -26,9 +26,6 @@ const INSTRUCTIONS: &str = "Instructions";
 const SAVE: &str = "Save";
 const PREVIEW: &str = "Preview prompt";
 const DELETE: &str = "Delete (inherit again)";
-/// Entries before the numbered lenses in the list's choice field.
-const FIXED: usize = 2;
-
 /// The first slot's choices that mean no explicit lens.
 pub(crate) const PROJECT_DEFAULT: &str = "Project default";
 pub(crate) const NO_LENS: &str = "None (ordinary review)";
@@ -120,10 +117,24 @@ fn defaults_text(defaults: &[String]) -> String {
 }
 
 impl StoredWorkspace {
-    pub(crate) fn open_lenses(&mut self) -> Result<Dialog, String> {
-        let entries = self.service.lenses().map_err(|e| e.to_string())?;
-        let defaults = self.service.lens_defaults().map_err(|e| e.to_string())?;
-        let mut choices = vec![NEW.to_owned(), DEFAULTS.to_owned()];
+    pub(crate) fn open_lenses(&mut self, shared: bool) -> Result<Dialog, String> {
+        let entries = if shared {
+            self.service.shared_lenses()
+        } else {
+            self.service.lenses()
+        }
+        .map_err(|e| e.to_string())?;
+        let mut choices = vec![NEW.to_owned()];
+        let scope = if shared {
+            "Shared templates are available to every project. A project override takes precedence for that project.".into()
+        } else {
+            choices.push(DEFAULTS.to_owned());
+            let defaults = self.service.lens_defaults().map_err(|e| e.to_string())?;
+            format!(
+                "Default lenses of this project: {}",
+                defaults_text(&defaults)
+            )
+        };
         choices.extend(entries.iter().enumerate().map(|(index, e)| {
             format!("{}. {} ({})", index + 1, e.lens.name, e.lens.scope.label())
         }));
@@ -139,18 +150,25 @@ impl StoredWorkspace {
             })
             .collect();
         let body = format!(
-            "A review lens is a specialist review, such as concurrency, security or simplicity. A task that selects lenses is reviewed once per lens, each in its own read-only session, instead of by the single ordinary review; one repair is requested only after every lens has finished. Specialist reviews are opt-in: choose lenses on a task's form or as the project's defaults.\n\nDefault lenses of this project: {}\n\nLenses:\n{}\nChanges reach only tasks defined afterwards; a task revision keeps the instructions it was defined with.\nSelect a lens and choose Apply to edit, preview, override or delete it.\n{}",
-            defaults_text(&defaults),
+            "A review lens is a specialist review, such as concurrency, security or simplicity. A task that selects lenses is reviewed once per lens, each in its own read-only session, instead of by the single ordinary review; one repair is requested only after every lens has finished. Specialist reviews are opt-in: choose lenses on a task's form or as the project's defaults.\n\n{scope}\n\nLenses:\n{}\nChanges reach only tasks defined afterwards; a task revision keeps the instructions it was defined with.\nSelect a lens and choose Apply to edit, preview, override or delete it.\n{}",
             listing.trim_end(),
             help_text()
         );
         let refs: Vec<&str> = choices.iter().map(String::as_str).collect();
         Ok(Dialog::new(
-            DialogKind::Lenses(entries),
-            "Review lenses",
+            DialogKind::Lenses { entries, shared },
+            if shared {
+                "Shared review lenses"
+            } else {
+                "Review lenses"
+            },
             &body,
             vec![Field::choice(OPEN, &refs, NEW)],
         ))
+    }
+
+    pub(crate) fn project_lens_defaults(&self) -> Result<Dialog, String> {
+        self.defaults_form(self.service.lenses().map_err(|error| error.to_string())?)
     }
 
     fn defaults_form(&self, entries: Vec<Entry>) -> Result<Dialog, String> {
@@ -244,7 +262,7 @@ impl StoredWorkspace {
         dialog: &mut Dialog,
     ) -> Result<bool, String> {
         match &dialog.kind {
-            DialogKind::Lenses(entries) => {
+            DialogKind::Lenses { entries, shared } => {
                 let position = chosen_position(dialog, OPEN, "Select a lens")?;
                 let note = preview_task(screen).3;
                 let entries = entries.clone();
@@ -258,10 +276,10 @@ impl StoredWorkspace {
                         true,
                         &note,
                     ),
-                    1 => self.defaults_form(entries)?,
+                    1 if !shared => self.defaults_form(entries)?,
                     _ => {
                         let entry = entries
-                            .get(position - FIXED)
+                            .get(position - if *shared { 1 } else { 2 })
                             .ok_or("Lens is no longer listed; reopen the list")?
                             .clone();
                         lens_form(Some(entry.clone()), &entry.lens, false, &note)

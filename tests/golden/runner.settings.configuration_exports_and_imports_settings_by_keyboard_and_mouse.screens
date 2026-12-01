@@ -3,22 +3,22 @@
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and     │
-│cleanup · b: build caches · R: resource limits.                     │
-│Preferences: saved per project and instance.                        │
-│                                                                    │
-│Mouse: Enabled                                                      │
-│Planner approval: Automatic                                         │
-│Delivery: direct via origin/master                                  │
-│Dependencies: manual external setup; Current Task and Configuration │
-│offer r Recheck when a prerequisite is missing. CLI require declares│
-│prerequisites before a task starts.                                 │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Enabled                                            │
+│  Baseline checks: Enabled                                          │
+│  Delivery: direct via origin/master                                │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 1 enabled of 1                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT FORM · 70x22 · keyboard+mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORTED · 70x22 · keyboard+mouse
@@ -49,22 +49,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and     │
-│cleanup · b: build caches · R: resource limits.                     │
-│Preferences: saved per project and instance.                        │
-│                                                                    │
-│Mouse: Enabled                                                      │
-│Planner approval: Automatic                                         │
-│Delivery: direct via origin/master                                  │
-│Dependencies: manual external setup; Current Task and Configuration │
-│offer r Recheck when a prerequisite is missing. CLI require declares│
-│prerequisites before a task starts.                                 │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Enabled                                            │
+│  Baseline checks: Enabled                                          │
+│  Delivery: direct via origin/master                                │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 1 enabled of 1                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT AGAIN · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRM OVERWRITE · 70x22 · keyboard+mouse
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
+ This project   Defaults for new projects   Shared instance
 ╭ Overwrite file? ───────────────────────────────────────────────────╮
 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000│
 │000/home/gina/app-ktask-settings.json                               │
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORT FORM · 70x22 · keyboard+mouse
@@ -118,7 +118,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
+ This project   Defaults for new projects   Shared instance
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
 │setting before anything changes.                                    │
@@ -133,7 +133,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW · 70x22 · keyboard+mouse
@@ -187,22 +187,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and     │
-│cleanup · b: build caches · R: resource limits.                     │
-│Preferences: saved per project and instance.                        │
-│                                                                    │
-│Mouse: Enabled                                                      │
-│Planner approval: Automatic                                         │
-│Delivery: direct via origin/master                                  │
-│Dependencies: manual external setup; Current Task and Configuration │
-│offer r Recheck when a prerequisite is missing. CLI require declares│
-│prerequisites before a task starts.                                 │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Enabled                                            │
+│  Baseline checks: Enabled                                          │
+│  Delivery: direct via origin/master                                │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 1 enabled of 1                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PATH newer.json · 70x22 · keyboard+mouse
@@ -210,7 +210,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
+ This project   Defaults for new projects   Shared instance
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
 │setting before anything changes.                                    │
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FILE · 70x22 · keyboard+mouse
@@ -233,7 +233,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
+ This project   Defaults for new projects   Shared instance
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
 │setting before anything changes.                                    │
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG · 120x36 · keyboard+mouse
@@ -256,36 +256,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via origin/master                                                                                    │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
-│CLI require declares prerequisites before a task starts.                                                              │
-│                                                                                                                      │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                          │
-│u User defaults: what new projects start with; preview and apply them here.                                           │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art;│
-│override per project.                                                                                                 │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default  │
-│selection.                                                                                                            │
-│Checks: list, add, edit, enable or disable.                                                                           │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: claude/opus / high [user defaults]                                                                  │
+│  Execution model: claude/sonnet / high [user defaults]                                                               │
+│  Review model: claude/opus / high [user defaults]                                                                    │
+│  Validation model: claude/sonnet / high [user defaults]                                                              │
+│  Remediation model: claude/fable / high [user defaults]                                                              │
+│  Operator model: claude/fable / high [remediation model]                                                             │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT FORM · 120x36 · keyboard+mouse
@@ -293,36 +293,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
-│Dependencies: manual│Writes every setting of this project, and the shared settings it uses, to   │isite is missing.   │
-│CLI require declares│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
-│                    │are written relative to it; credentials stay here.                          │                    │
-│Defaults apply to ne│Keep the file outside the project: an untracked file stops the next run.    │                    │
-│u User defaults: wha│Destination                                                                 │                    │
-│f Profiles: named ro│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task outp╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
+│  Project checks: 1 │Writes every setting of this project, and the shared settings it uses, to   │                    │
+│  Project profile: N│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
+│  Default review len│are written relative to it; credentials stay here.                          │                    │
+│  Planning model: cl│Keep the file outside the project: an untracked file stops the next run.    │                    │
+│  Execution model: c│Destination                                                                 │                    │
+│  Review model: clau│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Remediation model:│                                                                            │                    │
+│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORTED · 120x36 · keyboard+mouse
@@ -330,36 +330,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via origin/master                                                                                    │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
-│CLI require declares prerequisites before a task starts.                                                              │
-│                                                                                                                      │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                          │
-│u User defaults: what new projects start with; preview and apply them here.                                           │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art;│
-│override per project.                                                                                                 │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default  │
-│selection.                                                                                                            │
-│Checks: list, add, edit, enable or disable.                                                                           │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: claude/opus / high [user defaults]                                                                  │
+│  Execution model: claude/sonnet / high [user defaults]                                                               │
+│  Review model: claude/opus / high [user defaults]                                                                    │
+│  Validation model: claude/sonnet / high [user defaults]                                                              │
+│  Remediation model: claude/fable / high [user defaults]                                                              │
+│  Operator model: claude/fable / high [remediation model]                                                             │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT AGAIN · 120x36 · keyboard+mouse
@@ -367,36 +367,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
-│Dependencies: manual│Writes every setting of this project, and the shared settings it uses, to   │isite is missing.   │
-│CLI require declares│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
-│                    │are written relative to it; credentials stay here.                          │                    │
-│Defaults apply to ne│Keep the file outside the project: an untracked file stops the next run.    │                    │
-│u User defaults: wha│Destination                                                                 │                    │
-│f Profiles: named ro│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task outp╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
+│  Project checks: 1 │Writes every setting of this project, and the shared settings it uses, to   │                    │
+│  Project profile: N│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
+│  Default review len│are written relative to it; credentials stay here.                          │                    │
+│  Planning model: cl│Keep the file outside the project: an untracked file stops the next run.    │                    │
+│  Execution model: c│Destination                                                                 │                    │
+│  Review model: clau│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Remediation model:│                                                                            │                    │
+│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRM OVERWRITE · 120x36 · keyboard+mouse
@@ -404,36 +404,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via╭ Overwrite file? ───────────────────────────────────────────────────────────╮                    │
-│Dependencies: manual│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│isite is missing.   │
-│CLI require declares│/gina/app-ktask-settings.json                                               │                    │
-│                    │Confirm replaces this file. Cancel keeps its contents.                      │                    │
-│Defaults apply to ne│                                                                            │                    │
-│u User defaults: wha│                                                                            │                    │
-│f Profiles: named ro│                                                                            │                    │
-│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task outp╭ Overwrite file? ───────────────────────────────────────────────────────────╮                    │
+│  Project checks: 1 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│                    │
+│  Project profile: N│/gina/app-ktask-settings.json                                               │                    │
+│  Default review len│Confirm replaces this file. Cancel keeps its contents.                      │                    │
+│  Planning model: cl│                                                                            │                    │
+│  Execution model: c│                                                                            │                    │
+│  Review model: clau│                                                                            │                    │
+│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Remediation model:│                                                                            │                    │
+│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORT FORM · 120x36 · keyboard+mouse
@@ -441,36 +441,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│Dependencies: manual│Reads a file written by Export settings. A preview shows every setting      │isite is missing.   │
-│CLI require declares│before anything changes.                                                    │                    │
-│                    │Import replaces the settings the file names and keeps the rest; tasks and   │                    │
-│Defaults apply to ne│history stay.                                                               │                    │
-│u User defaults: wha│Source                                                                      │                    │
-│f Profiles: named ro│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task outp╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│  Project checks: 1 │Reads a file written by Export settings. A preview shows every setting      │                    │
+│  Project profile: N│before anything changes.                                                    │                    │
+│  Default review len│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│  Planning model: cl│history stay.                                                               │                    │
+│  Execution model: c│Source                                                                      │                    │
+│  Review model: clau│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Remediation model:│                                                                            │                    │
+│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW · 120x36 · keyboard+mouse
@@ -478,36 +478,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Curre╭ Import settings preview ───────────────────────────────────────────────────╮
  No current task   | │Preview, nothing applied yet: 0 to add, 2 to change, 27 left as they are    │
  Queue · no queued wo│Folder:                                                                     │
- Config              │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│
-                     │/gina/app                                                                   │
-╭ Config ────────────│Project: app                                                                │────────────────────╮
-│Storage: task output│Settings (shared ones apply to every project of this instance):             │ource limits.       │
-│Preferences: saved p│- change check build:                                                       │                    │
-│                    │{"command":"false","directory":".","enabled":true,"name":"build","quick":fal│                    │
-│Mouse: Enabled      │se,"timeout_ms":3600000} -> {"command":"test -d                             │                    │
-│Planner approval: Au│.","directory":".","enabled":true,"name":"build","quick":false,"timeout_ms":│                    │
-│Delivery: direct via│3600000}                                                                    │                    │
-│Dependencies: manual│- change resource limit output_rows:                                        │isite is missing.   │
-│CLI require declares│{"ceiling":4000,"extended":null,"value":2000} ->                            │                    │
-│                    │{"ceiling":3000,"extended":null,"value":1000}                               │                    │
-│Defaults apply to ne│- unchanged shared model execution:                                         │                    │
-│u User defaults: wha│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
-│f Profiles: named ro│- unchanged shared model planning:                                          │                    │
-│w Work categories: t│{"effort":"high","model":"opus","provider":"claude"}                        │e, documents or art;│
-│override per project│- unchanged shared model remediation:                                       │                    │
-│L Review lenses: opt│{"effort":"high","model":"fable","provider":"claude"}                       │ project's default  │
-│selection.          │- unchanged shared model review:                                            │                    │
-│Checks: list, add, e│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
-│Keyboard remains ava│- unchanged shared model validation:                                        │                    │
-│i Report limits: tim│{"effort":"high","model":"sonnet","provider":"claude"}                      │efaults.            │
-│E Export settings an│- unchanged shared user default agent_network: true                         │                    │
-│                    │- unchanged shared user default check_before_task: true                     │                    │
-│                    │- unchanged shared user default check_timeout_ms: 3600000                   │                    │
-│                    │- unchanged shared user default default_profile: none                       │                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+ This project   Defau│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│
+← → Scope · ↑ ↓ Setti│/gina/app                                                                   │         [Enter Edit]
+╭ Config · This proje│Project: app                                                                │────────────────────╮
+│› Mouse: Enabled    │Settings (shared ones apply to every project of this instance):             │                    │
+│  Planner approval: │- change check build:                                                       │                    │
+│  Agent network: Ena│{"command":"false","directory":".","enabled":true,"name":"build","quick":fal│                    │
+│  Baseline checks: E│se,"timeout_ms":3600000} -> {"command":"test -d                             │                    │
+│  Delivery: direct v│.","directory":".","enabled":true,"name":"build","quick":false,"timeout_ms":│                    │
+│  Storage: task outp│3600000}                                                                    │                    │
+│  Project checks: 1 │- change resource limit output_rows:                                        │                    │
+│  Project profile: N│{"ceiling":4000,"extended":null,"value":2000} ->                            │                    │
+│  Default review len│{"ceiling":3000,"extended":null,"value":1000}                               │                    │
+│  Planning model: cl│- unchanged shared model execution:                                         │                    │
+│  Execution model: c│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│  Review model: clau│- unchanged shared model planning:                                          │                    │
+│  Validation model: │{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│  Remediation model:│- unchanged shared model remediation:                                       │                    │
+│  Operator model: cl│{"effort":"high","model":"fable","provider":"claude"}                       │                    │
+│  Work categories: 0│- unchanged shared model review:                                            │                    │
+│  Review lens overri│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│  Build cache: Off  │- unchanged shared model validation:                                        │                    │
+│  Report and fix lim│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│  scratch_bytes: 429│- unchanged shared user default agent_network: true                         │                    │
+│  scratch_entries: 2│- unchanged shared user default check_before_task: true                     │                    │
+│  artifact_file_byte│- unchanged shared user default check_timeout_ms: 3600000                   │                    │
+│Mouse               │- unchanged shared user default default_profile: none                       │                    │
+│Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
-[e Preferences] [F8 M│                                                                            │
+[Esc Back] [F8 More a│                                                                            │
 Exported 29 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW END · 120x36 · keyboard+mouse
@@ -515,36 +515,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Curre╭ Import settings preview ───────────────────────────────────────────────────╮
  No current task   | │- unchanged shared model remediation:                                       │
  Queue · no queued wo│{"effort":"high","model":"fable","provider":"claude"}                       │
- Config              │- unchanged shared model review:                                            │
-                     │{"effort":"high","model":"opus","provider":"claude"}                        │
-╭ Config ────────────│- unchanged shared model validation:                                        │────────────────────╮
-│Storage: task output│{"effort":"high","model":"sonnet","provider":"claude"}                      │ource limits.       │
-│Preferences: saved p│- unchanged shared user default agent_network: true                         │                    │
-│                    │- unchanged shared user default check_before_task: true                     │                    │
-│Mouse: Enabled      │- unchanged shared user default check_timeout_ms: 3600000                   │                    │
-│Planner approval: Au│- unchanged shared user default default_profile: none                       │                    │
-│Delivery: direct via│- unchanged shared user default delivery_mode: direct                       │                    │
-│Dependencies: manual│- unchanged shared user default planner_approval: automatic                 │isite is missing.   │
-│CLI require declares│- unchanged selected profile: none                                          │                    │
-│                    │- unchanged agent network: true                                             │                    │
-│Defaults apply to ne│- unchanged check before task: true                                         │                    │
-│u User defaults: wha│- unchanged preferences mouse: true                                         │                    │
-│f Profiles: named ro│- unchanged preferences planner_approval: automatic                         │                    │
-│w Work categories: t│- unchanged default lenses: []                                              │e, documents or art;│
-│override per project│- unchanged delivery base_branch: master                                    │                    │
-│L Review lenses: opt│- unchanged delivery mode: direct                                           │ project's default  │
-│selection.          │- unchanged delivery remote: origin                                         │                    │
-│Checks: list, add, e│- unchanged retention days: 30                                              │                    │
-│Keyboard remains ava│- unchanged retention max_bytes: 8589934592                                 │                    │
-│i Report limits: tim│- unchanged retention max_files: 100000                                     │efaults.            │
-│E Export settings an│- unchanged report limits cost_limit_microusd: 2000000                      │                    │
-│                    │- unchanged report limits time_limit_ms: 900000                             │                    │
-│                    │- unchanged fix limits cost_limit_microusd: 5000000                         │                    │
-│                    │- unchanged fix limits time_limit_ms: 1800000                               │                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+ This project   Defau│- unchanged shared model review:                                            │
+← → Scope · ↑ ↓ Setti│{"effort":"high","model":"opus","provider":"claude"}                        │         [Enter Edit]
+╭ Config · This proje│- unchanged shared model validation:                                        │────────────────────╮
+│› Mouse: Enabled    │{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│  Planner approval: │- unchanged shared user default agent_network: true                         │                    │
+│  Agent network: Ena│- unchanged shared user default check_before_task: true                     │                    │
+│  Baseline checks: E│- unchanged shared user default check_timeout_ms: 3600000                   │                    │
+│  Delivery: direct v│- unchanged shared user default default_profile: none                       │                    │
+│  Storage: task outp│- unchanged shared user default delivery_mode: direct                       │                    │
+│  Project checks: 1 │- unchanged shared user default planner_approval: automatic                 │                    │
+│  Project profile: N│- unchanged selected profile: none                                          │                    │
+│  Default review len│- unchanged agent network: true                                             │                    │
+│  Planning model: cl│- unchanged check before task: true                                         │                    │
+│  Execution model: c│- unchanged preferences mouse: true                                         │                    │
+│  Review model: clau│- unchanged preferences planner_approval: automatic                         │                    │
+│  Validation model: │- unchanged default lenses: []                                              │                    │
+│  Remediation model:│- unchanged delivery base_branch: master                                    │                    │
+│  Operator model: cl│- unchanged delivery mode: direct                                           │                    │
+│  Work categories: 0│- unchanged delivery remote: origin                                         │                    │
+│  Review lens overri│- unchanged retention days: 30                                              │                    │
+│  Build cache: Off  │- unchanged retention max_bytes: 8589934592                                 │                    │
+│  Report and fix lim│- unchanged retention max_files: 100000                                     │                    │
+│  scratch_bytes: 429│- unchanged report limits cost_limit_microusd: 2000000                      │                    │
+│  scratch_entries: 2│- unchanged report limits time_limit_ms: 900000                             │                    │
+│  artifact_file_byte│- unchanged fix limits cost_limit_microusd: 5000000                         │                    │
+│Mouse               │- unchanged fix limits time_limit_ms: 1800000                               │                    │
+│Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
-[e Preferences] [F8 M│                                                                            │
+[Esc Back] [F8 More a│                                                                            │
 Exported 29 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORTED · 120x36 · keyboard+mouse
@@ -552,36 +552,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via origin/master                                                                                    │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
-│CLI require declares prerequisites before a task starts.                                                              │
-│                                                                                                                      │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                          │
-│u User defaults: what new projects start with; preview and apply them here.                                           │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art;│
-│override per project.                                                                                                 │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default  │
-│selection.                                                                                                            │
-│Checks: list, add, edit, enable or disable.                                                                           │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: claude/opus / high [user defaults]                                                                  │
+│  Execution model: claude/sonnet / high [user defaults]                                                               │
+│  Review model: claude/opus / high [user defaults]                                                                    │
+│  Validation model: claude/sonnet / high [user defaults]                                                              │
+│  Remediation model: claude/fable / high [user defaults]                                                              │
+│  Operator model: claude/fable / high [remediation model]                                                             │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PATH newer.json · 120x36 · keyboard+mouse
@@ -589,36 +589,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│Dependencies: manual│Reads a file written by Export settings. A preview shows every setting      │isite is missing.   │
-│CLI require declares│before anything changes.                                                    │                    │
-│                    │Import replaces the settings the file names and keeps the rest; tasks and   │                    │
-│Defaults apply to ne│history stay.                                                               │                    │
-│u User defaults: wha│Source                                                                      │                    │
-│f Profiles: named ro│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
-│w Work categories: t│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e, documents or art;│
-│override per project│                                                                            │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task outp╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│  Project checks: 1 │Reads a file written by Export settings. A preview shows every setting      │                    │
+│  Project profile: N│before anything changes.                                                    │                    │
+│  Default review len│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│  Planning model: cl│history stay.                                                               │                    │
+│  Execution model: c│Source                                                                      │                    │
+│  Review model: clau│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
+│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Remediation model:│                                                                            │                    │
+│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FILE · 120x36 · keyboard+mouse
@@ -626,35 +626,35 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: direct via╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│Dependencies: manual│Reads a file written by Export settings. A preview shows every setting      │isite is missing.   │
-│CLI require declares│before anything changes.                                                    │                    │
-│                    │Import replaces the settings the file names and keeps the rest; tasks and   │                    │
-│Defaults apply to ne│history stay.                                                               │                    │
-│u User defaults: wha│Source                                                                      │                    │
-│f Profiles: named ro│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
-│w Work categories: t│command conflict: Settings file format 2 is newer than this ktask reads     │e, documents or art;│
-│override per project│(1); upgrade ktask to import it                                             │                    │
-│L Review lenses: opt│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Enabled                                                                                              │
+│  Baseline checks: Enabled                                                                                            │
+│  Delivery: direct via origin/master                                                                                  │
+│  Storage: task outp╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│  Project checks: 1 │Reads a file written by Export settings. A preview shows every setting      │                    │
+│  Project profile: N│before anything changes.                                                    │                    │
+│  Default review len│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│  Planning model: cl│history stay.                                                               │                    │
+│  Execution model: c│Source                                                                      │                    │
+│  Review model: clau│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
+│  Validation model: │command conflict: Settings file format 2 is newer than this ktask reads     │                    │
+│  Remediation model:│(1); upgrade ktask to import it                                             │                    │
+│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -959,7 +959,7 @@ impl StoredWorkspace {
             | DialogKind::Profile { .. }
             | DialogKind::Categories(_)
             | DialogKind::Category { .. }
-            | DialogKind::Lenses(_)
+            | DialogKind::Lenses { .. }
             | DialogKind::Lens { .. }
             | DialogKind::LensDefaults(_)
             | DialogKind::ProjectChecks(_)
@@ -1158,6 +1158,10 @@ impl Backend for StoredWorkspace {
             | Action::Storage
             | Action::BuildCache => Some(self.open_project_config(screen, action)?),
             Action::ResourceLimits => Some(self.limits_dialog()?),
+            Action::EditResourceLimit(limit, scope) => Some(self.limit_editor(limit, scope)?),
+            Action::ProjectLensDefaults => Some(self.project_lens_defaults()?),
+            Action::SharedCategories => Some(self.open_categories(true)?),
+            Action::SharedLenses => Some(self.open_lenses(true)?),
             Action::RaiseResume => target
                 .map(|task| {
                     match screen
@@ -1241,7 +1245,7 @@ impl Backend for StoredWorkspace {
                 | DialogKind::Profile { .. }
                 | DialogKind::Categories(_)
                 | DialogKind::Category { .. }
-                | DialogKind::Lenses(_)
+                | DialogKind::Lenses { .. }
                 | DialogKind::Lens { .. }
                 | DialogKind::LensDefaults(_)
                 | DialogKind::ProjectChecks(_)
@@ -1509,37 +1513,19 @@ impl Backend for StoredWorkspace {
         self.stored.get(&id)
     }
 
-    fn information(&self, screen: &Screen) -> String {
-        if screen.view != View::Config {
-            return format!(
-                "{}\nA visual workspace for supervising AI coding tasks.\n\nCodex, Claude Code or OpenCode can execute, review and validate tasks.\n\nProduction and development use separate data roots.\n--demo uses simulated tasks. --paths shows data locations.",
-                crate::PRODUCT
-            );
-        }
-        let delivery = self.service.delivery_config().unwrap_or_default();
-        let warnings: String = self
-            .service
-            .limit_warnings()
-            .unwrap_or_default()
-            .iter()
-            .map(|warning| format!("Limit warning: {warning}.\n"))
-            .collect();
+    fn information(&self, _screen: &Screen) -> String {
         format!(
-            "{warnings}Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.\nPreferences: saved per project and instance.\n\nMouse: {}\nPlanner approval: {}\nDelivery: {} via {}/{}\nDependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing. CLI require declares prerequisites before a task starts.\n\nDefaults apply to new tasks; existing revisions stay pinned.\nu User defaults: what new projects start with; preview and apply them here.\nf Profiles: named role models to reuse; select one here or as the new-project default.\nw Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art; override per project.\nL Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default selection.\nChecks: list, add, edit, enable or disable.\nKeyboard remains available with mouse disabled.\ni Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.\nE Export settings and o Import settings move this project's settings to another computer.",
-            if screen.mouse_enabled {
-                "Enabled"
-            } else {
-                "Disabled"
-            },
-            if self.review_required {
-                "Review required"
-            } else {
-                "Automatic"
-            },
-            delivery.mode,
-            delivery.remote,
-            delivery.base_branch
+            "{}\nA visual workspace for supervising AI coding tasks.\n\nCodex, Claude Code or OpenCode can execute, review and validate tasks.\n\nProduction and development use separate data roots.\n--demo uses simulated tasks. --paths shows data locations.",
+            crate::PRODUCT
         )
+    }
+
+    fn settings(
+        &self,
+        screen: &Screen,
+        scope: usize,
+    ) -> Option<Vec<crate::config_browser::Setting>> {
+        Some(StoredWorkspace::settings(self, screen, scope))
     }
 
     fn config_controls(&self) -> Vec<(&'static str, Action)> {

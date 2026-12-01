@@ -71,10 +71,10 @@ impl<E: Layered + 'static> Table<E> {
         Ok((self.built_in)(name))
     }
 
-    /// Every definition `project` can choose, by name, each from the layer that wins.
-    pub fn list(&self, db: &Connection, project: i64) -> Result<Vec<E>> {
+    /// Definitions by name, each from the layer that wins in the given scope.
+    pub fn list(&self, db: &Connection, project: Option<i64>) -> Result<Vec<E>> {
         let mut all = (self.built_ins)();
-        for layer in [None, Some(project)] {
+        for layer in [None].into_iter().chain(project.map(Some)) {
             for entry in self.stored_all(db, layer)? {
                 match all
                     .iter_mut()

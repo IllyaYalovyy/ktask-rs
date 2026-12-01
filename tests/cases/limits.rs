@@ -378,8 +378,11 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
     )?;
     f.add("Measure the evidence a task needs")?;
     f.ok(&["run", "--one"])?;
+    let second_limit = "artifact_attempt_bytes";
+    let used = setting(&f, second_limit)?["high_water"].as_u64().unwrap();
+    f.ok(&["limits", second_limit, "--value", &used.to_string()])?;
     let mut expected = 6;
-    for (cols, rows) in SIZES {
+    for (cols, rows) in SIZES.into_iter().chain([(70, 22)]) {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             t.screen("started", |s| s.contains("Queue complete"))?;
@@ -413,7 +416,7 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
                 }
                 t.screen("next limit chosen", |s| {
                     s.split_once("Limit to edit")
-                        .is_some_and(|(_, field)| field.contains(pair[1]))
+                        .is_some_and(|(_, field)| field.contains(&format!("< {} >", pair[1])))
                 })?;
             }
             if mouse {
@@ -443,10 +446,28 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
             // The task needed four files (three proofs and its transcript).
             let saved = t.screen("saved with a warning", |s| {
                 s.contains(&format!("Saved artifact_attempt_files: {expected}"))
-                    && s.contains("Limit warning: artifact_attempt_files")
+                    && s.contains("Limit warnings: 2")
             })?;
             crate::support::record("limits-saved", mouse, &saved);
             assert_eq!(setting(&f, "artifact_attempt_files")?["value"], expected);
+            if cols == 70 {
+                for name in [second_limit, "artifact_attempt_files"] {
+                    let selected = crate::configuration::select_setting(&mut t, mouse, name)?;
+                    assert!(selected.contains(&format!("› {name}: ! ")), "{selected}");
+                    let details = selected
+                        .lines()
+                        .map(|line| line.trim_matches('│').trim())
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    let json = setting(&f, name)?;
+                    let warning = json["warning"].as_str().unwrap();
+                    assert!(
+                        details.contains(&format!("Limit warning: {warning}")),
+                        "{selected}"
+                    );
+                    crate::support::record(name, mouse, &selected);
+                }
+            }
             t.send("q")?;
             t.finish()?;
             // Still under twice the four files used, so the warning stays.

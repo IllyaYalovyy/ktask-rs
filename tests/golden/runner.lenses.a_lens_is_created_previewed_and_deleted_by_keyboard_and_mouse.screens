@@ -3,44 +3,44 @@
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved p╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
-│                    │A new lens starts as a copy of the security lens; change what differs.      │                    │
-│Mouse: Enabled      │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│Planner approval: Au│Task fields and context are always delivered; a placeholder only chooses    │                    │
-│Delivery: local via │where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│Dependencies: manual│In the instructions line, \n is a line break; write \{{ for a literal {{.   │isite is missing.   │
-│CLI require declares│The supervisor's rules, evidence handling and response schema are added     │                    │
-│                    │around every lens and cannot be edited here.                                │                    │
-│Defaults apply to ne│Save in the project scope to override a user or built-in lens of the same   │                    │
-│u User defaults: wha│name for this project only. Preview shows the effective prompt for an       │                    │
-│f Profiles: named ro│example task (select a task first to preview its content), with             │                    │
-│w Work categories: t│runtime-only parts labelled; nothing is saved until Save.                   │e, documents or art;│
-│override per project│Lens name                                                                   │                    │
-│L Review lenses: opt│▏                                                                           │ project's default  │
-│selection.          │Action                                                                      │                    │
-│Checks: list, add, e│< Save >   click / Space to change                                          │                    │
-│Keyboard remains ava│Save in                                                                     │                    │
-│i Report limits: tim│< User scope >   click / Space to change                                    │efaults.            │
-│E Export settings an│Description                                                                 │                    │
-│                    │                                                                            │                    │
-│                    │Instructions                                                                │                    │
-│                    │Specialist review through the security lens: trust boundaries. Look at where│                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│                    │                                                                            │                    │
-│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│                    │                                                                            │                    │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: ╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
+│  Agent network: Dis│A new lens starts as a copy of the security lens; change what differs.      │                    │
+│  Baseline checks: D│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  Delivery: local vi│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Storage: task outp│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  Project checks: 1 │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  Project profile: N│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  Default review len│around every lens and cannot be edited here.                                │                    │
+│  Planning model: cl│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  Execution model: c│name for this project only. Preview shows the effective prompt for an       │                    │
+│  Review model: code│example task (select a task first to preview its content), with             │                    │
+│  Validation model: │runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Remediation model:│Lens name                                                                   │                    │
+│  Operator model: co│▏                                                                           │                    │
+│  Work categories: 0│Action                                                                      │                    │
+│  Review lens overri│< Save >   click / Space to change                                          │                    │
+│  Build cache: Off  │Save in                                                                     │                    │
+│  Report and fix lim│< User scope >   click / Space to change                                    │                    │
+│  scratch_bytes: 429│Description                                                                 │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte│Instructions                                                                │                    │
+│  artifact_attempt_b│Specialist review through the security lens: trust boundaries. Look at where│                    │
+│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  output_bytes: 6710│                                                                            │                    │
+│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  runner_log_bytes: │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
 │                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS INVALID PLACEHOLDER · 120x44 · keyboard+mouse
@@ -48,44 +48,44 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved p╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
-│                    │A new lens starts as a copy of the security lens; change what differs.      │                    │
-│Mouse: Enabled      │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│Planner approval: Au│Task fields and context are always delivered; a placeholder only chooses    │                    │
-│Delivery: local via │where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│Dependencies: manual│In the instructions line, \n is a line break; write \{{ for a literal {{.   │isite is missing.   │
-│CLI require declares│The supervisor's rules, evidence handling and response schema are added     │                    │
-│                    │around every lens and cannot be edited here.                                │                    │
-│Defaults apply to ne│Save in the project scope to override a user or built-in lens of the same   │                    │
-│u User defaults: wha│name for this project only. Preview shows the effective prompt for an       │                    │
-│f Profiles: named ro│example task (select a task first to preview its content), with             │                    │
-│w Work categories: t│runtime-only parts labelled; nothing is saved until Save.                   │e, documents or art;│
-│override per project│Lens name                                                                   │                    │
-│L Review lenses: opt│Lock misuse                                                                 │ project's default  │
-│selection.          │Action                                                                      │                    │
-│Checks: list, add, e│< Save >   click / Space to change                                          │                    │
-│Keyboard remains ava│Save in                                                                     │                    │
-│i Report limits: tim│< User scope >   click / Space to change                                    │efaults.            │
-│E Export settings an│Description                                                                 │                    │
-│                    │                                                                            │                    │
-│                    │Instructions                                                                │                    │
-│                    │Check {{nope}}▏                                                             │                    │
-│                    │command conflict: The lens instructions: Unknown placeholder {{nope}};      │                    │
-│                    │valid placeholders are {{title}}, {{goal}}, {{criteria}}, {{category}},     │                    │
-│                    │{{context}}                                                                 │                    │
-│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: ╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
+│  Agent network: Dis│A new lens starts as a copy of the security lens; change what differs.      │                    │
+│  Baseline checks: D│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  Delivery: local vi│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Storage: task outp│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  Project checks: 1 │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  Project profile: N│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  Default review len│around every lens and cannot be edited here.                                │                    │
+│  Planning model: cl│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  Execution model: c│name for this project only. Preview shows the effective prompt for an       │                    │
+│  Review model: code│example task (select a task first to preview its content), with             │                    │
+│  Validation model: │runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Remediation model:│Lens name                                                                   │                    │
+│  Operator model: co│Lock misuse                                                                 │                    │
+│  Work categories: 0│Action                                                                      │                    │
+│  Review lens overri│< Save >   click / Space to change                                          │                    │
+│  Build cache: Off  │Save in                                                                     │                    │
+│  Report and fix lim│< User scope >   click / Space to change                                    │                    │
+│  scratch_bytes: 429│Description                                                                 │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte│Instructions                                                                │                    │
+│  artifact_attempt_b│Check {{nope}}▏                                                             │                    │
+│  artifact_attempt_f│command conflict: The lens instructions: Unknown placeholder {{nope}};      │                    │
+│  output_bytes: 6710│valid placeholders are {{title}}, {{goal}}, {{criteria}}, {{category}},     │                    │
+│  output_rows: 10000│{{context}}                                                                 │                    │
+│  runner_log_bytes: │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS PREVIEW · 120x44 · keyboard+mouse
@@ -93,44 +93,44 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Curre╭ New lens ──────────────────────────────────────────────────────────────────╮
  No current task   | │Preview of the Lock misuse lens prompt for an example task (select a task   │
  Queue · no queued wo│first to preview its content). Nothing is saved.                            │
- Config              │                                                                            │
-                     │== Review lens Lock misuse (user scope) for work category code; example     │
-╭ Config ────────────│task content filled in; the model reads the supervisor rules first ==       │────────────────────╮
-│Storage: task output│Look for lock misuse in Example task.                                       │ource limits.       │
-│Preferences: saved p│Goal: Example goal: the outcome wanted.                                     │                    │
-│                    │Criteria:                                                                   │                    │
-│Mouse: Enabled      │1. First example criterion                                                  │                    │
-│Planner approval: Au│2. Second example criterion                                                 │                    │
-│Delivery: local via │Context:                                                                    │                    │
-│Dependencies: manual│[runtime-only context: the supervisor fills this in when the turn starts:   │isite is missing.   │
-│CLI require declares│review scope, check results, evidence paths, earlier findings, the repair   │                    │
-│                    │plan and answered questions]                                                │                    │
-│Defaults apply to ne│                                                                            │                    │
-│u User defaults: wha│                                                                            │                    │
-│f Profiles: named ro│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
-│w Work categories: t│Your sandbox is read-only by design: you cannot build, run tests, or edit   │e, documents or art;│
-│override per project│files, and you must not ask to; nobody will change it or grant permission.  │                    │
-│L Review lenses: opt│Evidence packets and artifact paths in Context are read-only. Read the      │ project's default  │
-│selection.          │criterion map and latest result/finding records before deciding, then       │                    │
-│Checks: list, add, e│inspect their exact sources on demand. Never accept an executor claim,      │                    │
-│Keyboard remains ava│stale evidence or a summary alone as proof. Search and page with the        │                    │
-│i Report limits: tim│evidence command instead of dumping whole files. A visual criterion         │efaults.            │
-│E Export settings an│requires inspecting the actual rendering: images opened at useful           │                    │
-│                    │resolution, or recorded terminal screens read as text. The supervisor check │                    │
-│                    │Lens name                                                                   │                    │
-│                    │Lock misuse                                                                 │                    │
-│                    │Action                                                                      │                    │
-│                    │< Preview prompt >   click / Space to change                                │                    │
-│                    │Save in                                                                     │                    │
-│                    │< User scope >   click / Space to change                                    │                    │
+ This project   Defau│                                                                            │
+← → Scope · ↑ ↓ Setti│== Review lens Lock misuse (user scope) for work category code; example     │         [Enter Edit]
+╭ Config · This proje│task content filled in; the model reads the supervisor rules first ==       │────────────────────╮
+│› Mouse: Enabled    │Look for lock misuse in Example task.                                       │                    │
+│  Planner approval: │Goal: Example goal: the outcome wanted.                                     │                    │
+│  Agent network: Dis│Criteria:                                                                   │                    │
+│  Baseline checks: D│1. First example criterion                                                  │                    │
+│  Delivery: local vi│2. Second example criterion                                                 │                    │
+│  Storage: task outp│Context:                                                                    │                    │
+│  Project checks: 1 │[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
+│  Project profile: N│review scope, check results, evidence paths, earlier findings, the repair   │                    │
+│  Default review len│plan and answered questions]                                                │                    │
+│  Planning model: cl│                                                                            │                    │
+│  Execution model: c│                                                                            │                    │
+│  Review model: code│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
+│  Validation model: │Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
+│  Remediation model:│files, and you must not ask to; nobody will change it or grant permission.  │                    │
+│  Operator model: co│Evidence packets and artifact paths in Context are read-only. Read the      │                    │
+│  Work categories: 0│criterion map and latest result/finding records before deciding, then       │                    │
+│  Review lens overri│inspect their exact sources on demand. Never accept an executor claim,      │                    │
+│  Build cache: Off  │stale evidence or a summary alone as proof. Search and page with the        │                    │
+│  Report and fix lim│evidence command instead of dumping whole files. A visual criterion         │                    │
+│  scratch_bytes: 429│requires inspecting the actual rendering: images opened at useful           │                    │
+│  scratch_entries: 2│resolution, or recorded terminal screens read as text. The supervisor check │                    │
+│  artifact_file_byte│Lens name                                                                   │                    │
+│  artifact_attempt_b│Lock misuse                                                                 │                    │
+│  artifact_attempt_f│Action                                                                      │                    │
+│  output_bytes: 6710│< Preview prompt >   click / Space to change                                │                    │
+│  output_rows: 10000│Save in                                                                     │                    │
+│  runner_log_bytes: │< User scope >   click / Space to change                                    │                    │
 │                    │Description                                                                 │                    │
 │                    │                                                                            │                    │
 │                    │Instructions                                                                │                    │
-│                    │Look for lock misuse in {{title}}.\nGoal: {{goal}}                          │                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│Mouse               │Look for lock misuse in {{title}}.\nGoal: {{goal}}                          │                    │
+│Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
-[e Preferences] [F8 M│                                                                            │
+[Esc Back] [F8 More a│                                                                            │
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DELETED · 120x44 · keyboard+mouse
@@ -138,43 +138,43 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: local via origin/main                                                                                       │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
-│CLI require declares prerequisites before a task starts.                                                              │
-│                                                                                                                      │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                          │
-│u User defaults: what new projects start with; preview and apply them here.                                           │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art;│
-│override per project.                                                                                                 │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default  │
-│selection.                                                                                                            │
-│Checks: list, add, edit, enable or disable.                                                                           │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Disabled                                                                                             │
+│  Baseline checks: Disabled                                                                                           │
+│  Delivery: local via origin/main                                                                                     │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: claude/opus / high [user defaults]                                                                  │
+│  Execution model: codex/execution [project override]                                                                 │
+│  Review model: codex/review [project override]                                                                       │
+│  Validation model: codex/validation [project override]                                                               │
+│  Remediation model: codex/remediation [project override]                                                             │
+│  Operator model: codex/remediation [remediation model]                                                               │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                          │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                     │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                       │
+│  output_rows: 100000 / 400000 [built-in]                                                                             │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Deleted user lens Lock misuse; it inherits again
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

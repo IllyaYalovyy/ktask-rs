@@ -3,42 +3,42 @@
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Cleaned 1 attempt(s), 33 bytes · batch limit reached; reopen Storage for more
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESERVATION RELEASE KEYBOARD CONTINUATION · 110x42 · mouse
@@ -46,42 +46,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Cleaned 0 attempt(s), 0 bytes · batch limit reached; reopen Storage for more
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESERVATION RELEASE KEYBOARD COMPLETION · 110x42 · mouse
@@ -89,41 +89,41 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Cleaned 1 attempt(s), 0 bytes
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -75,6 +75,12 @@ fn available(app: &App) -> (Control, Vec<Control>) {
         ],
         ScreenView::Config => {
             let mut commands = app.backend.config_controls();
+            if !app.configuration.rows.is_empty() {
+                commands.retain(|&(_, action)| action != Back);
+                let after_recheck =
+                    usize::from(commands.first().is_some_and(|&(_, action)| action == Run));
+                commands.insert(after_recheck, ("Esc Back", Back));
+            }
             commands.insert(0, ("p Pause", Pause));
             commands
         }

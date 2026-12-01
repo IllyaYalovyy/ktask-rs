@@ -3,42 +3,42 @@
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION PREVIEW SCREEN · 110x42 · mouse
@@ -46,42 +46,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
-│               │Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
-│Mouse: Enabled │Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│Planner approva│Allocated: 864256 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 860160 bytes                                │               │
-│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │erequisite is  │
-│missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│               │referenced by reused checks · 19 bytes of open work                         │               │
-│Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│u User defaults│Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
-│f Profiles: nam│                                                                            │               │
-│w Work categori│Retain completed attempts (days)                                            │e code,        │
-│documents or ar│0▏                                                                          │               │
-│L Review lenses│Action                                                                      │d the project's│
-│default selecti│< Save policy >   click / Space to change                                   │               │
-│Checks: list, a│Maximum allocated bytes                                                     │               │
-│Keyboard remain│8589934592                                                                  │               │
-│i Report limits│Maximum files and directories                                               │n m Defaults.  │
-│E Export settin│100000                                                                      │               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│               │                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
+│  Baseline chec│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
+│  Delivery: dir│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
+│  Storage: task│Allocated: 864256 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│  Project check│reusable SQLite: 0 · protected: 860160 bytes                                │               │
+│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │               │
+│  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│  Planning mode│referenced by reused checks · 19 bytes of open work                         │               │
+│  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│  Review model:│Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
+│  Validation mo│                                                                            │               │
+│  Remediation m│Retain completed attempts (days)                                            │               │
+│  Operator mode│0▏                                                                          │               │
+│  Work categori│Action                                                                      │               │
+│  Review lens o│< Save policy >   click / Space to change                                   │               │
+│  Build cache: │Maximum allocated bytes                                                     │               │
+│  Report and fi│8589934592                                                                  │               │
+│  scratch_bytes│Maximum files and directories                                               │               │
+│  scratch_entri│100000                                                                      │               │
+│  artifact_file│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│  artifact_atte│                                                                            │               │
+│  artifact_atte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  output_bytes:│                                                                            │               │
+│  output_rows: ╰────────────────────────────────────────────────────────────────────────────╯               │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION MOUSE POLICY SAVED SCREEN · 110x42 · mouse
@@ -89,42 +89,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION MOUSE CLEANUP PREVIEW SCREEN · 110x42 · mouse
@@ -132,42 +132,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
-│Preferences: sa│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
-│               │Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│Mouse: Enabled │Allocated: 872448 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│Planner approva│reusable SQLite: 0 · protected: 868352 bytes                                │               │
-│Delivery: direc│SQLite: 823296 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
-│Dependencies: m│6                                                                           │erequisite is  │
-│missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│               │referenced by reused checks · 19 bytes of open work                         │               │
-│Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│u User defaults│Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
-│f Profiles: nam│                                                                            │               │
-│w Work categori│Retain completed attempts (days)                                            │e code,        │
-│documents or ar│0▏                                                                          │               │
-│L Review lenses│Action                                                                      │d the project's│
-│default selecti│< Save policy >   click / Space to change                                   │               │
-│Checks: list, a│Maximum allocated bytes                                                     │               │
-│Keyboard remain│8589934592                                                                  │               │
-│i Report limits│Maximum files and directories                                               │n m Defaults.  │
-│E Export settin│100000                                                                      │               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│               │                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner appro╭ Storage retention ─────────────────────────────────────────────────────────╮               │
+│  Agent network│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
+│  Baseline chec│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
+│  Delivery: dir│Allocated: 872448 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│  Storage: task│reusable SQLite: 0 · protected: 868352 bytes                                │               │
+│  Project check│SQLite: 823296 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│  Project profi│6                                                                           │               │
+│  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│  Planning mode│referenced by reused checks · 19 bytes of open work                         │               │
+│  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│  Review model:│Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
+│  Validation mo│                                                                            │               │
+│  Remediation m│Retain completed attempts (days)                                            │               │
+│  Operator mode│0▏                                                                          │               │
+│  Work categori│Action                                                                      │               │
+│  Review lens o│< Save policy >   click / Space to change                                   │               │
+│  Build cache: │Maximum allocated bytes                                                     │               │
+│  Report and fi│8589934592                                                                  │               │
+│  scratch_bytes│Maximum files and directories                                               │               │
+│  scratch_entri│100000                                                                      │               │
+│  artifact_file│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│  artifact_atte│                                                                            │               │
+│  artifact_atte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  output_bytes:│                                                                            │               │
+│  output_rows: ╰────────────────────────────────────────────────────────────────────────────╯               │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION MOUSE CHOICE SCREEN · 110x42 · mouse
@@ -175,42 +175,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.        ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
-│Preferences: sa│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
-│               │Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│Mouse: Enabled │Allocated: 872448 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│Planner approva│reusable SQLite: 0 · protected: 868352 bytes                                │               │
-│Delivery: direc│SQLite: 823296 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
-│Dependencies: m│6                                                                           │erequisite is  │
-│missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│               │referenced by reused checks · 19 bytes of open work                         │               │
-│Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│u User defaults│Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
-│f Profiles: nam│                                                                            │               │
-│w Work categori│Retain completed attempts (days)                                            │e code,        │
-│documents or ar│0                                                                           │               │
-│L Review lenses│Action                                                                      │d the project's│
-│default selecti│< Apply preview >   click / Space to change                                 │               │
-│Checks: list, a│Maximum allocated bytes                                                     │               │
-│Keyboard remain│8589934592                                                                  │               │
-│i Report limits│Maximum files and directories                                               │n m Defaults.  │
-│E Export settin│100000                                                                      │               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│               │                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner appro╭ Storage retention ─────────────────────────────────────────────────────────╮               │
+│  Agent network│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
+│  Baseline chec│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
+│  Delivery: dir│Allocated: 872448 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│  Storage: task│reusable SQLite: 0 · protected: 868352 bytes                                │               │
+│  Project check│SQLite: 823296 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│  Project profi│6                                                                           │               │
+│  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│  Planning mode│referenced by reused checks · 19 bytes of open work                         │               │
+│  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│  Review model:│Task #1 attempt #1: 33 output + 45 artifact bytes (2 files; 0 pending)      │               │
+│  Validation mo│                                                                            │               │
+│  Remediation m│Retain completed attempts (days)                                            │               │
+│  Operator mode│0                                                                           │               │
+│  Work categori│Action                                                                      │               │
+│  Review lens o│< Apply preview >   click / Space to change                                 │               │
+│  Build cache: │Maximum allocated bytes                                                     │               │
+│  Report and fi│8589934592                                                                  │               │
+│  scratch_bytes│Maximum files and directories                                               │               │
+│  scratch_entri│100000                                                                      │               │
+│  artifact_file│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│  artifact_atte│                                                                            │               │
+│  artifact_atte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  output_bytes:│                                                                            │               │
+│  output_rows: ╰────────────────────────────────────────────────────────────────────────────╯               │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION MOUSE CONFIRMATION SCREEN · 110x42 · mouse
@@ -218,42 +218,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default revie╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
+│  Planning mode│Delete 78 bytes of output and transcripts from 1 completed attempt(s)?      │               │
+│  Execution mod│This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
+│  Review model:│                                                                            │               │
+│  Validation mo│Task #1 attempt #1: 33 output + 45 artifact bytes                           │               │
+│  Remediation m│                                                                            │               │
+│  Operator mode│                                                                            │               │
+│  Work categori│Enter / Ctrl-S: delete evidence · Esc: cancel                               │               │
+│  Review lens o│                                                                            │               │
+│  Build cache: │[Copy] [Delete evidence] [Cancel] [Up] [Down]                               │               │
+│  Report and fi│                                                                            │               │
+│  scratch_bytes╰────────────────────────────────────────────────────────────────────────────╯               │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI re╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
-│               │Delete 78 bytes of output and transcripts from 1 completed attempt(s)?      │               │
-│Defaults apply │This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
-│u User defaults│                                                                            │               │
-│f Profiles: nam│Task #1 attempt #1: 33 output + 45 artifact bytes                           │               │
-│w Work categori│                                                                            │e code,        │
-│documents or ar│                                                                            │               │
-│L Review lenses│Enter / Ctrl-S: delete evidence · Esc: cancel                               │d the project's│
-│default selecti│                                                                            │               │
-│Checks: list, a│[Copy] [Delete evidence] [Cancel] [Up] [Down]                               │               │
-│Keyboard remain│                                                                            │               │
-│i Report limits╰────────────────────────────────────────────────────────────────────────────╯n m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION APPLIED SCREEN · 110x42 · mouse
@@ -261,42 +261,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Cleaned 1 attempt(s), 78 bytes
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION REPEAT SCREEN · 110x42 · mouse
@@ -304,42 +304,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #2 · Failed   |   Queue 1 · History 1
  Queue · last task
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
-│               │Retained: 19 logical bytes · eligible: 0 bytes in 0 attempt(s)              │               │
-│Mouse: Enabled │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Planner approva│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 856064 bytes                                │               │
-│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
-│missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│               │referenced by reused checks · 19 bytes of open work                         │               │
-│Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│u User defaults│                                                                            │               │
-│f Profiles: nam│Retain completed attempts (days)                                            │               │
-│w Work categori│0▏                                                                          │e code,        │
-│documents or ar│Action                                                                      │               │
-│L Review lenses│< Save policy >   click / Space to change                                   │d the project's│
-│default selecti│Maximum allocated bytes                                                     │               │
-│Checks: list, a│8589934592                                                                  │               │
-│Keyboard remain│Maximum files and directories                                               │               │
-│i Report limits│100000                                                                      │n m Defaults.  │
-│E Export settin│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│               │                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
+│  Baseline chec│Retained: 19 logical bytes · eligible: 0 bytes in 0 attempt(s)              │               │
+│  Delivery: dir│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
+│  Storage: task│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Project check│reusable SQLite: 0 · protected: 856064 bytes                                │               │
+│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│  Planning mode│referenced by reused checks · 19 bytes of open work                         │               │
+│  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│  Review model:│                                                                            │               │
+│  Validation mo│Retain completed attempts (days)                                            │               │
+│  Remediation m│0▏                                                                          │               │
+│  Operator mode│Action                                                                      │               │
+│  Work categori│< Save policy >   click / Space to change                                   │               │
+│  Review lens o│Maximum allocated bytes                                                     │               │
+│  Build cache: │8589934592                                                                  │               │
+│  Report and fi│Maximum files and directories                                               │               │
+│  scratch_bytes│100000                                                                      │               │
+│  scratch_entri│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│  artifact_file│                                                                            │               │
+│  artifact_atte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  artifact_atte│                                                                            │               │
+│  output_bytes:╰────────────────────────────────────────────────────────────────────────────╯               │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Cleaned 1 attempt(s), 78 bytes
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION KEYBOARD PREVIEW SCREEN · 110x42 · keyboard
@@ -347,42 +347,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
-│               │Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
-│Mouse: Enabled │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Planner approva│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 856064 bytes                                │               │
-│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
-│missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│               │referenced by reused checks · 0 bytes of open work                          │               │
-│Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│u User defaults│Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
-│f Profiles: nam│                                                                            │               │
-│w Work categori│Retain completed attempts (days)                                            │e code,        │
-│documents or ar│0▏                                                                          │               │
-│L Review lenses│Action                                                                      │d the project's│
-│default selecti│< Save policy >   click / Space to change                                   │               │
-│Checks: list, a│Maximum allocated bytes                                                     │               │
-│Keyboard remain│8589934592                                                                  │               │
-│i Report limits│Maximum files and directories                                               │n m Defaults.  │
-│E Export settin│100000                                                                      │               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│               │                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
+│  Baseline chec│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
+│  Delivery: dir│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
+│  Storage: task│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Project check│reusable SQLite: 0 · protected: 856064 bytes                                │               │
+│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│  Planning mode│referenced by reused checks · 0 bytes of open work                          │               │
+│  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│  Review model:│Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
+│  Validation mo│                                                                            │               │
+│  Remediation m│Retain completed attempts (days)                                            │               │
+│  Operator mode│0▏                                                                          │               │
+│  Work categori│Action                                                                      │               │
+│  Review lens o│< Save policy >   click / Space to change                                   │               │
+│  Build cache: │Maximum allocated bytes                                                     │               │
+│  Report and fi│8589934592                                                                  │               │
+│  scratch_bytes│Maximum files and directories                                               │               │
+│  scratch_entri│100000                                                                      │               │
+│  artifact_file│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│  artifact_atte│                                                                            │               │
+│  artifact_atte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  output_bytes:│                                                                            │               │
+│  output_rows: ╰────────────────────────────────────────────────────────────────────────────╯               │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION KEYBOARD CHOICE SCREEN · 110x42 · keyboard
@@ -390,42 +390,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
-│               │Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
-│Mouse: Enabled │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Planner approva│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 856064 bytes                                │               │
-│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
-│missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│               │referenced by reused checks · 0 bytes of open work                          │               │
-│Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│u User defaults│Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
-│f Profiles: nam│                                                                            │               │
-│w Work categori│Retain completed attempts (days)                                            │e code,        │
-│documents or ar│0                                                                           │               │
-│L Review lenses│Action                                                                      │d the project's│
-│default selecti│< Apply preview >   click / Space to change                                 │               │
-│Checks: list, a│Maximum allocated bytes                                                     │               │
-│Keyboard remain│8589934592                                                                  │               │
-│i Report limits│Maximum files and directories                                               │n m Defaults.  │
-│E Export settin│100000                                                                      │               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│               │                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
+│  Baseline chec│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
+│  Delivery: dir│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
+│  Storage: task│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Project check│reusable SQLite: 0 · protected: 856064 bytes                                │               │
+│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│  Planning mode│referenced by reused checks · 0 bytes of open work                          │               │
+│  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│  Review model:│Task #2 attempt #2: 19 output + 0 artifact bytes (0 files; 0 pending)       │               │
+│  Validation mo│                                                                            │               │
+│  Remediation m│Retain completed attempts (days)                                            │               │
+│  Operator mode│0                                                                           │               │
+│  Work categori│Action                                                                      │               │
+│  Review lens o│< Apply preview >   click / Space to change                                 │               │
+│  Build cache: │Maximum allocated bytes                                                     │               │
+│  Report and fi│8589934592                                                                  │               │
+│  scratch_bytes│Maximum files and directories                                               │               │
+│  scratch_entri│100000                                                                      │               │
+│  artifact_file│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│  artifact_atte│                                                                            │               │
+│  artifact_atte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  output_bytes:│                                                                            │               │
+│  output_rows: ╰────────────────────────────────────────────────────────────────────────────╯               │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION KEYBOARD CONFIRMATION SCREEN · 110x42 · keyboard
@@ -433,42 +433,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default revie╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
+│  Planning mode│Delete 19 bytes of output and transcripts from 1 completed attempt(s)?      │               │
+│  Execution mod│This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
+│  Review model:│                                                                            │               │
+│  Validation mo│Task #2 attempt #2: 19 output + 0 artifact bytes                            │               │
+│  Remediation m│                                                                            │               │
+│  Operator mode│                                                                            │               │
+│  Work categori│Enter / Ctrl-S: delete evidence · Esc: cancel                               │               │
+│  Review lens o│                                                                            │               │
+│  Build cache: │[Copy] [Delete evidence] [Cancel] [Up] [Down]                               │               │
+│  Report and fi│                                                                            │               │
+│  scratch_bytes╰────────────────────────────────────────────────────────────────────────────╯               │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI re╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
-│               │Delete 19 bytes of output and transcripts from 1 completed attempt(s)?      │               │
-│Defaults apply │This cannot be undone. Task history stays. Cancel keeps the evidence.       │               │
-│u User defaults│                                                                            │               │
-│f Profiles: nam│Task #2 attempt #2: 19 output + 0 artifact bytes                            │               │
-│w Work categori│                                                                            │e code,        │
-│documents or ar│                                                                            │               │
-│L Review lenses│Enter / Ctrl-S: delete evidence · Esc: cancel                               │d the project's│
-│default selecti│                                                                            │               │
-│Checks: list, a│[Copy] [Delete evidence] [Cancel] [Up] [Down]                               │               │
-│Keyboard remain│                                                                            │               │
-│i Report limits╰────────────────────────────────────────────────────────────────────────────╯n m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION KEYBOARD APPLIED SCREEN · 110x42 · keyboard
@@ -476,42 +476,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 0 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Cleaned 1 attempt(s), 19 bytes
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION PRUNED HISTORY SCREEN · 110x42 · keyboard
@@ -562,42 +562,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: sa╭ Storage retention ─────────────────────────────────────────────────────────╮               │
-│               │Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │               │
-│Mouse: Enabled │Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│Planner approva│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│Delivery: direc│reusable SQLite: 0 · protected: 856064 bytes                                │               │
-│Dependencies: m│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │erequisite is  │
-│missing. CLI re│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
-│               │referenced by reused checks · 0 bytes of open work                          │               │
-│Defaults apply │Other links retain 0 allocated bytes after eligible paths are removed.      │               │
-│u User defaults│                                                                            │               │
-│f Profiles: nam│Retain completed attempts (days)                                            │               │
-│w Work categori│5▏                                                                          │e code,        │
-│documents or ar│Action                                                                      │               │
-│L Review lenses│< Save policy >   click / Space to change                                   │d the project's│
-│default selecti│Maximum allocated bytes                                                     │               │
-│Checks: list, a│8589934592                                                                  │               │
-│Keyboard remain│Maximum files and directories                                               │               │
-│i Report limits│100000                                                                      │n m Defaults.  │
-│E Export settin│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│               │                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
+│  Baseline chec│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │               │
+│  Delivery: dir│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
+│  Storage: task│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Project check│reusable SQLite: 0 · protected: 856064 bytes                                │               │
+│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
+│  Planning mode│referenced by reused checks · 0 bytes of open work                          │               │
+│  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
+│  Review model:│                                                                            │               │
+│  Validation mo│Retain completed attempts (days)                                            │               │
+│  Remediation m│5▏                                                                          │               │
+│  Operator mode│Action                                                                      │               │
+│  Work categori│< Save policy >   click / Space to change                                   │               │
+│  Review lens o│Maximum allocated bytes                                                     │               │
+│  Build cache: │8589934592                                                                  │               │
+│  Report and fi│Maximum files and directories                                               │               │
+│  scratch_bytes│100000                                                                      │               │
+│  scratch_entri│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│  artifact_file│                                                                            │               │
+│  artifact_atte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  artifact_atte│                                                                            │               │
+│  output_bytes:╰────────────────────────────────────────────────────────────────────────────╯               │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Cleaned 1 attempt(s), 19 bytes
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION POLICY SAVED SCREEN · 110x42 · mouse
@@ -605,41 +605,41 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 2
  Queue · no queued work
- Config
-
-╭ Config ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource     │
-│limits.                                                                                                     │
-│Preferences: saved per project and instance.                                                                │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Enabled                                                                                    │
+│  Baseline checks: Enabled                                                                                  │
+│  Delivery: direct via origin/master                                                                        │
+│  Storage: task output · 5 days retention                                                                   │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: None                                                                               │
+│  Planning model: claude/opus / high [user defaults]                                                        │
+│  Execution model: claude/sonnet / high [user defaults]                                                     │
+│  Review model: claude/opus / high [user defaults]                                                          │
+│  Validation model: claude/sonnet / high [user defaults]                                                    │
+│  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Operator model: claude/fable / high [remediation model]                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
+│  scratch_entries: 200000 / 800000 [built-in]                                                               │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
+│  output_rows: 100000 / 400000 [built-in]                                                                   │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
 │                                                                                                            │
-│Mouse: Enabled                                                                                              │
-│Planner approval: Automatic                                                                                 │
-│Delivery: direct via origin/master                                                                          │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is  │
-│missing. CLI require declares prerequisites before a task starts.                                           │
-│                                                                                                            │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                │
-│u User defaults: what new projects start with; preview and apply them here.                                 │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                      │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code,        │
-│documents or art; override per project.                                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's│
-│default selection.                                                                                          │
-│Checks: list, add, edit, enable or disable.                                                                 │
-│Keyboard remains available with mouse disabled.                                                             │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.  │
-│E Export settings and o Import settings move this project's settings to another computer.                   │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

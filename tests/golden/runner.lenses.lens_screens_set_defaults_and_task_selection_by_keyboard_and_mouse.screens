@@ -3,44 +3,44 @@
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: local via origin/main                                                                                       │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
-│CLI require declares prerequisites before a task starts.                                                              │
-│                                                                                                                      │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                          │
-│u User defaults: what new projects start with; preview and apply them here.                                           │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art;│
-│override per project.                                                                                                 │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default  │
-│selection.                                                                                                            │
-│Checks: list, add, edit, enable or disable.                                                                           │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Disabled                                                                                             │
+│  Baseline checks: Disabled                                                                                           │
+│  Delivery: local via origin/main                                                                                     │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: claude/opus / high [user defaults]                                                                  │
+│  Execution model: codex/execution [project override]                                                                 │
+│  Review model: codex/review [project override]                                                                       │
+│  Validation model: codex/validation [project override]                                                               │
+│  Remediation model: codex/remediation [project override]                                                             │
+│  Operator model: codex/remediation [remediation model]                                                               │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                          │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                     │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                       │
+│  output_rows: 100000 / 400000 [built-in]                                                                             │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS LIST · 120x44 · keyboard+mouse
@@ -48,44 +48,44 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ────────────╭ Review lenses ─────────────────────────────────────────────────────────────╮────────────────────╮
-│Storage: task output│A review lens is a specialist review, such as concurrency, security or      │ource limits.       │
-│Preferences: saved p│simplicity. A task that selects lenses is reviewed once per lens, each in   │                    │
-│                    │its own read-only session, instead of by the single ordinary review; one    │                    │
-│Mouse: Enabled      │repair is requested only after every lens has finished. Specialist reviews  │                    │
-│Planner approval: Au│are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
-│Delivery: local via │                                                                            │                    │
-│Dependencies: manual│Default lenses of this project: none (ordinary single review)               │isite is missing.   │
-│CLI require declares│                                                                            │                    │
-│                    │Lenses:                                                                     │                    │
-│Defaults apply to ne│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
-│u User defaults: wha│cleanup, each with a concrete interleaving.                                 │                    │
-│f Profiles: named ro│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
-│w Work categories: t│secrets, each with a reachable abuse.                                       │e, documents or art;│
-│override per project│simplicity · built-in scope · Duplication, speculative generality and       │                    │
-│L Review lenses: opt│needless complexity, each with its maintenance cost.                        │ project's default  │
-│selection.          │Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
-│Checks: list, add, e│instructions it was defined with.                                           │                    │
-│Keyboard remains ava│Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
-│i Report limits: tim│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │efaults.            │
-│E Export settings an│Task fields and context are always delivered; a placeholder only chooses    │                    │
-│                    │where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│                    │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
-│                    │The supervisor's rules, evidence handling and response schema are added     │                    │
-│                    │around every lens and cannot be edited here.                                │                    │
-│                    │Lens                                                                        │                    │
-│                    │< New lens >   click / Space to change                                      │                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This proje╭ Review lenses ─────────────────────────────────────────────────────────────╮────────────────────╮
+│› Mouse: Enabled    │A review lens is a specialist review, such as concurrency, security or      │                    │
+│  Planner approval: │simplicity. A task that selects lenses is reviewed once per lens, each in   │                    │
+│  Agent network: Dis│its own read-only session, instead of by the single ordinary review; one    │                    │
+│  Baseline checks: D│repair is requested only after every lens has finished. Specialist reviews  │                    │
+│  Delivery: local vi│are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
+│  Storage: task outp│                                                                            │                    │
+│  Project checks: 1 │Default lenses of this project: none (ordinary single review)               │                    │
+│  Project profile: N│                                                                            │                    │
+│  Default review len│Lenses:                                                                     │                    │
+│  Planning model: cl│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
+│  Execution model: c│cleanup, each with a concrete interleaving.                                 │                    │
+│  Review model: code│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
+│  Validation model: │secrets, each with a reachable abuse.                                       │                    │
+│  Remediation model:│simplicity · built-in scope · Duplication, speculative generality and       │                    │
+│  Operator model: co│needless complexity, each with its maintenance cost.                        │                    │
+│  Work categories: 0│Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
+│  Review lens overri│instructions it was defined with.                                           │                    │
+│  Build cache: Off  │Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
+│  Report and fix lim│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  scratch_bytes: 429│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  scratch_entries: 2│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  artifact_file_byte│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  artifact_attempt_b│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  artifact_attempt_f│around every lens and cannot be edited here.                                │                    │
+│  output_bytes: 6710│Lens                                                                        │                    │
+│  output_rows: 10000│< New lens >   click / Space to change                                      │                    │
+│  runner_log_bytes: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                                                      │
+│Mouse               ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DEFAULTS FORM · 120x44 · keyboard+mouse
@@ -93,44 +93,44 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: local via ╭ Project default lenses ────────────────────────────────────────────────────╮                    │
-│Dependencies: manual│The lenses new tasks of this project select, in review order. Choose None   │isite is missing.   │
-│CLI require declares│to keep the ordinary single review for new tasks. A task can always choose  │                    │
-│                    │its own; existing tasks keep the lenses their revisions pinned.             │                    │
-│Defaults apply to ne│Review lens 1                                                               │                    │
-│u User defaults: wha│< None (ordinary review) >   click / Space to change                        │                    │
-│f Profiles: named ro│Review lens 2                                                               │                    │
-│w Work categories: t│< - >   click / Space to change                                             │e, documents or art;│
-│override per project│Review lens 3                                                               │                    │
-│L Review lenses: opt│< - >   click / Space to change                                             │ project's default  │
-│selection.          │Review lens 4                                                               │                    │
-│Checks: list, add, e│< - >   click / Space to change                                             │                    │
-│Keyboard remains ava│Review lens 5                                                               │                    │
-│i Report limits: tim│< - >   click / Space to change                                             │efaults.            │
-│E Export settings an│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│                    │                                                                            │                    │
-│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Disabled                                                                                             │
+│  Baseline checks: Disabled                                                                                           │
+│  Delivery: local via origin/main                                                                                     │
+│  Storage: task outp╭ Project default lenses ────────────────────────────────────────────────────╮                    │
+│  Project checks: 1 │The lenses new tasks of this project select, in review order. Choose None   │                    │
+│  Project profile: N│to keep the ordinary single review for new tasks. A task can always choose  │                    │
+│  Default review len│its own; existing tasks keep the lenses their revisions pinned.             │                    │
+│  Planning model: cl│Review lens 1                                                               │                    │
+│  Execution model: c│< None (ordinary review) >   click / Space to change                        │                    │
+│  Review model: code│Review lens 2                                                               │                    │
+│  Validation model: │< - >   click / Space to change                                             │                    │
+│  Remediation model:│Review lens 3                                                               │                    │
+│  Operator model: co│< - >   click / Space to change                                             │                    │
+│  Work categories: 0│Review lens 4                                                               │                    │
+│  Review lens overri│< - >   click / Space to change                                             │                    │
+│  Build cache: Off  │Review lens 5                                                               │                    │
+│  Report and fix lim│< - >   click / Space to change                                             │                    │
+│  scratch_bytes: 429│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  artifact_attempt_b│                                                                            │                    │
+│  artifact_attempt_f╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                       │
+│  output_rows: 100000 / 400000 [built-in]                                                                             │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DEFAULTS SAVED · 120x44 · keyboard+mouse
@@ -138,44 +138,44 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                                                                                                                      │
-│Mouse: Enabled                                                                                                        │
-│Planner approval: Automatic                                                                                           │
-│Delivery: local via origin/main                                                                                       │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a prerequisite is missing.   │
-│CLI require declares prerequisites before a task starts.                                                              │
-│                                                                                                                      │
-│Defaults apply to new tasks; existing revisions stay pinned.                                                          │
-│u User defaults: what new projects start with; preview and apply them here.                                           │
-│f Profiles: named role models to reuse; select one here or as the new-project default.                                │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate code, documents or art;│
-│override per project.                                                                                                 │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the project's default  │
-│selection.                                                                                                            │
-│Checks: list, add, edit, enable or disable.                                                                           │
-│Keyboard remains available with mouse disabled.                                                                       │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m Defaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Disabled                                                                                             │
+│  Baseline checks: Disabled                                                                                           │
+│  Delivery: local via origin/main                                                                                     │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: security, simplicity                                                                         │
+│  Planning model: claude/opus / high [user defaults]                                                                  │
+│  Execution model: codex/execution [project override]                                                                 │
+│  Review model: codex/review [project override]                                                                       │
+│  Validation model: codex/validation [project override]                                                               │
+│  Remediation model: codex/remediation [project override]                                                             │
+│  Operator model: codex/remediation [remediation model]                                                               │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                          │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                     │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                                       │
+│  output_rows: 100000 / 400000 [built-in]                                                                             │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Default review lenses: security, simplicity; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK FORM · 120x44 · keyboard+mouse

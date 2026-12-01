@@ -74,38 +74,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediation model: claude/opus / high [project override]                                        │
+│  Operator model: claude/opus / high [project override]                                           │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -135,9 +133,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns · 100x70 · keyboard+mouse
@@ -145,36 +145,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work cat╭ Work categories ───────────────────────────────────────────────────────────╮ediate    │
-│code, docu│A work category tells AI turns how to execute, review, validate and         │          │
-│L Review l│remediate a kind of work. A project's own category overrides the user scope │n) and the│
-│project's │and the built-in code, documents and art categories of the same name;       │          │
-│Checks: li│choose one on a task's form.                                                │          │
-│Keyboard r│                                                                            │          │
-│i Report l│Categories:                                                                 │ole in m  │
-│Defaults. │code · built-in scope · project checks apply · Source code: project checks  │          │
-│E Export s│gate it and the diff is held to the Clean Code bar.                         │.         │
-│          │documents · built-in scope · project checks do not apply · Documents, plans │          │
-│          │and other non-code files: no project checks.                                │          │
-│          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
-│          │and other assets: no project checks; judged on the deliverables.            │          │
-│          │Changes reach only tasks defined afterwards; a task revision keeps the      │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediat╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Operator│A work category tells AI turns how to execute, review, validate and         │          │
+│  Work cat│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Review l│and the built-in code, documents and art categories of the same name;       │          │
+│  Build ca│choose one on a task's form.                                                │          │
+│  Report a│                                                                            │          │
+│  scratch_│Categories:                                                                 │          │
+│  scratch_│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  artifact│gate it and the diff is held to the Clean Code bar.                         │          │
+│  artifact│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  artifact│and other non-code files: no project checks.                                │          │
+│  output_b│art · built-in scope · project checks do not apply · Images, icons, sound   │          │
+│  output_r│and other assets: no project checks; judged on the deliverables.            │          │
+│  runner_l│Changes reach only tasks defined afterwards; a task revision keeps the      │          │
 │          │templates it was defined with.                                              │          │
 │          │Select a category and choose Apply to edit, preview, override or delete it. │          │
 │          │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
@@ -204,11 +204,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A new category starts as a copy · 100x70 · keyboard+mouse
@@ -216,36 +216,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults a╭ New category ──────────────────────────────────────────────────────────────╮          │
-│u User def│A new category starts as a copy of the code category; change what differs.  │          │
-│f Profiles│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│w Work cat│Task fields and context are always delivered; a placeholder only chooses    │ediate    │
-│code, docu│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│L Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │n) and the│
-│project's │The supervisor's rules, evidence handling and response schema are added     │          │
-│Checks: li│around every template and cannot be edited here.                            │          │
-│Keyboard r│Save in the project scope to override a user or built-in category of the    │          │
-│i Report l│same name for this project only. Choose Project checks Do not apply for     │ole in m  │
-│Defaults. │documents or art-only work.                                                 │          │
-│E Export s│Preview shows the effective prompt for task #1, with runtime-only parts     │.         │
-│          │labelled; nothing is saved until Save.                                      │          │
-│          │Category name                                                               │          │
-│          │▏                                                                           │          │
-│          │Action                                                                      │          │
-│          │< Save >   click / Space to change                                          │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Executio╭ New category ──────────────────────────────────────────────────────────────╮          │
+│  Review m│A new category starts as a copy of the code category; change what differs.  │          │
+│  Validati│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Remediat│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Operator│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Work cat│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Review l│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Build ca│around every template and cannot be edited here.                            │          │
+│  Report a│Save in the project scope to override a user or built-in category of the    │          │
+│  scratch_│same name for this project only. Choose Project checks Do not apply for     │          │
+│  scratch_│documents or art-only work.                                                 │          │
+│  artifact│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  artifact│labelled; nothing is saved until Save.                                      │          │
+│  artifact│Category name                                                               │          │
+│  output_b│▏                                                                           │          │
+│  output_r│Action                                                                      │          │
+│  runner_l│< Save >   click / Space to change                                          │          │
 │          │Save in                                                                     │          │
 │          │< User scope >   click / Space to change                                    │          │
 │          │Project checks                                                              │          │
@@ -275,11 +275,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID PLACEHOLDER · 100x70 · keyboard+mouse
@@ -287,36 +287,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│          ╭ New category ──────────────────────────────────────────────────────────────╮          │
-│Defaults a│A new category starts as a copy of the code category; change what differs.  │          │
-│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
-│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
-│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
-│project's │around every template and cannot be edited here.                            │          │
-│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
-│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
-│i Report l│documents or art-only work.                                                 │ole in m  │
-│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│E Export s│labelled; nothing is saved until Save.                                      │.         │
-│          │Category name                                                               │          │
-│          │Poster art                                                                  │          │
-│          │Action                                                                      │          │
-│          │< Save >   click / Space to change                                          │          │
-│          │Save in                                                                     │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning╭ New category ──────────────────────────────────────────────────────────────╮          │
+│  Executio│A new category starts as a copy of the code category; change what differs.  │          │
+│  Review m│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Validati│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Remediat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Operator│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Work cat│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Review l│around every template and cannot be edited here.                            │          │
+│  Build ca│Save in the project scope to override a user or built-in category of the    │          │
+│  Report a│same name for this project only. Choose Project checks Do not apply for     │          │
+│  scratch_│documents or art-only work.                                                 │          │
+│  scratch_│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  artifact│labelled; nothing is saved until Save.                                      │          │
+│  artifact│Category name                                                               │          │
+│  artifact│Poster art                                                                  │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│Save in                                                                     │          │
 │          │< User scope >   click / Space to change                                    │          │
 │          │Project checks                                                              │          │
 │          │< Apply >   click / Space to change                                         │          │
@@ -346,11 +346,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Preview of the review prompt for task #1. Nothing is saved. · 100x70 · keyboard+mouse
@@ -358,36 +358,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects╭ New category ──────────────────────────────────────────────────────────────╮
  Current #1│Preview of the review prompt for task #1. Nothing is saved.                 │
  Queue · la│                                                                            │
- Config    │== Work category Poster art (user scope), review template; task content     │
-           │filled in; the model reads the supervisor rules first ==                    │
-╭ Config ──│Independently review the change as a senior engineer holding the Clean Code │──────────╮
-│Storage: t│bar: intention-revealing names; small functions that do one thing at one    │s · R:    │
-│resource l│level of abstraction; no duplication of logic the project already has; no   │          │
-│Preference│dead or commented-out code; comments only where the code cannot say it,     │          │
-│          │never narration or noise; error handling that does not obscure the logic;   │          │
-│Mouse: Ena│no magic values; consistency with the project's existing structure and      │          │
-│Planner ap│conventions; tests that are fast, independent, repeatable and readable,     │          │
-│Delivery: │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
-│Dependenci│change must leave the code at least as clean as it found it. Before         │ a        │
-│prerequisi│answering, review your own findings: for each one, state its concrete       │          │
-│          │impact. Mark a finding critical only when it harms correctness, behavior,   │          │
-│Defaults a│safety or data, performance, or long-term maintenance, for example a test   │          │
-│u User def│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│f Profiles│instead of reused, structure that makes the next change harder, or a        │          │
-│w Work cat│criterion without proof. Each critical finding must identify file:line, a   │ediate    │
-│code, docu│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
-│L Review l│focused correction. Review the full diff once and report all substantiated  │n) and the│
-│project's │blockers together. Diagnostic changes that a repair plan authorizes are     │          │
-│Checks: li│judged on their merits, not rejected merely for touching another file.      │          │
-│Keyboard r│Task: Existing                                                              │          │
-│i Report l│Goal: Goal with {{context}} kept literally                                  │ole in m  │
-│Defaults. │Criteria:                                                                   │          │
-│E Export s│1. First                                                                    │.         │
-│          │2. Second                                                                   │          │
-│          │Context:                                                                    │          │
-│          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
-│          │review scope, check results, evidence paths, earlier findings, the repair   │          │
-│          │plan and answered questions]                                                │          │
+ This proje│== Work category Poster art (user scope), review template; task content     │
+← → Scope ·│filled in; the model reads the supervisor rules first ==                    │Enter Edit]
+╭ Config · │Independently review the change as a senior engineer holding the Clean Code │──────────╮
+│› Mouse: E│bar: intention-revealing names; small functions that do one thing at one    │          │
+│  Planner │level of abstraction; no duplication of logic the project already has; no   │          │
+│  Agent ne│dead or commented-out code; comments only where the code cannot say it,     │          │
+│  Baseline│never narration or noise; error handling that does not obscure the logic;   │          │
+│  Delivery│no magic values; consistency with the project's existing structure and      │          │
+│  Storage:│conventions; tests that are fast, independent, repeatable and readable,     │          │
+│  Project │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
+│  Project │change must leave the code at least as clean as it found it. Before         │          │
+│  Default │answering, review your own findings: for each one, state its concrete       │          │
+│  Planning│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
+│  Executio│safety or data, performance, or long-term maintenance, for example a test   │          │
+│  Review m│that cannot fail or does not exercise what it claims, logic duplicated      │          │
+│  Validati│instead of reused, structure that makes the next change harder, or a        │          │
+│  Remediat│criterion without proof. Each critical finding must identify file:line, a   │          │
+│  Operator│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│  Work cat│focused correction. Review the full diff once and report all substantiated  │          │
+│  Review l│blockers together. Diagnostic changes that a repair plan authorizes are     │          │
+│  Build ca│judged on their merits, not rejected merely for touching another file.      │          │
+│  Report a│Task: Existing                                                              │          │
+│  scratch_│Goal: Goal with {{context}} kept literally                                  │          │
+│  scratch_│Criteria:                                                                   │          │
+│  artifact│1. First                                                                    │          │
+│  artifact│2. Second                                                                   │          │
+│  artifact│Context:                                                                    │          │
+│  output_b│[runtime-only context: the supervisor fills this in when the turn starts:   │          │
+│  output_r│review scope, check results, evidence paths, earlier findings, the repair   │          │
+│  runner_l│plan and answered questions]                                                │          │
 │          │                                                                            │          │
 │          │== Supervisor rules: fixed, not editable by the category ==                 │          │
 │          │Your sandbox is read-only by design: you cannot build, run tests, or edit   │          │
@@ -417,11 +417,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Validation template                                                         │          │
 │          │Independently validate that the objective was achieved as written, not a nar│          │
 │          │Remediation template                                                        │          │
-│          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Mouse     │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
+│Enabled   │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[e Preferen│                                                                            │
+[Esc Back] │                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW Goal: Goal with {{context}} kept literally · 100x70 · keyboard+mouse
@@ -429,36 +429,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects╭ New category ──────────────────────────────────────────────────────────────╮
  Current #1│Preview of the review prompt for task #1. Nothing is saved.                 │
  Queue · la│                                                                            │
- Config    │== Work category Poster art (user scope), review template; task content     │
-           │filled in; the model reads the supervisor rules first ==                    │
-╭ Config ──│Independently review the change as a senior engineer holding the Clean Code │──────────╮
-│Storage: t│bar: intention-revealing names; small functions that do one thing at one    │s · R:    │
-│resource l│level of abstraction; no duplication of logic the project already has; no   │          │
-│Preference│dead or commented-out code; comments only where the code cannot say it,     │          │
-│          │never narration or noise; error handling that does not obscure the logic;   │          │
-│Mouse: Ena│no magic values; consistency with the project's existing structure and      │          │
-│Planner ap│conventions; tests that are fast, independent, repeatable and readable,     │          │
-│Delivery: │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
-│Dependenci│change must leave the code at least as clean as it found it. Before         │ a        │
-│prerequisi│answering, review your own findings: for each one, state its concrete       │          │
-│          │impact. Mark a finding critical only when it harms correctness, behavior,   │          │
-│Defaults a│safety or data, performance, or long-term maintenance, for example a test   │          │
-│u User def│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│f Profiles│instead of reused, structure that makes the next change harder, or a        │          │
-│w Work cat│criterion without proof. Each critical finding must identify file:line, a   │ediate    │
-│code, docu│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
-│L Review l│focused correction. Review the full diff once and report all substantiated  │n) and the│
-│project's │blockers together. Diagnostic changes that a repair plan authorizes are     │          │
-│Checks: li│judged on their merits, not rejected merely for touching another file.      │          │
-│Keyboard r│Task: Existing                                                              │          │
-│i Report l│Goal: Goal with {{context}} kept literally                                  │ole in m  │
-│Defaults. │Criteria:                                                                   │          │
-│E Export s│1. First                                                                    │.         │
-│          │2. Second                                                                   │          │
-│          │Context:                                                                    │          │
-│          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
-│          │review scope, check results, evidence paths, earlier findings, the repair   │          │
-│          │plan and answered questions]                                                │          │
+ This proje│== Work category Poster art (user scope), review template; task content     │
+← → Scope ·│filled in; the model reads the supervisor rules first ==                    │Enter Edit]
+╭ Config · │Independently review the change as a senior engineer holding the Clean Code │──────────╮
+│› Mouse: E│bar: intention-revealing names; small functions that do one thing at one    │          │
+│  Planner │level of abstraction; no duplication of logic the project already has; no   │          │
+│  Agent ne│dead or commented-out code; comments only where the code cannot say it,     │          │
+│  Baseline│never narration or noise; error handling that does not obscure the logic;   │          │
+│  Delivery│no magic values; consistency with the project's existing structure and      │          │
+│  Storage:│conventions; tests that are fast, independent, repeatable and readable,     │          │
+│  Project │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
+│  Project │change must leave the code at least as clean as it found it. Before         │          │
+│  Default │answering, review your own findings: for each one, state its concrete       │          │
+│  Planning│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
+│  Executio│safety or data, performance, or long-term maintenance, for example a test   │          │
+│  Review m│that cannot fail or does not exercise what it claims, logic duplicated      │          │
+│  Validati│instead of reused, structure that makes the next change harder, or a        │          │
+│  Remediat│criterion without proof. Each critical finding must identify file:line, a   │          │
+│  Operator│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│  Work cat│focused correction. Review the full diff once and report all substantiated  │          │
+│  Review l│blockers together. Diagnostic changes that a repair plan authorizes are     │          │
+│  Build ca│judged on their merits, not rejected merely for touching another file.      │          │
+│  Report a│Task: Existing                                                              │          │
+│  scratch_│Goal: Goal with {{context}} kept literally                                  │          │
+│  scratch_│Criteria:                                                                   │          │
+│  artifact│1. First                                                                    │          │
+│  artifact│2. Second                                                                   │          │
+│  artifact│Context:                                                                    │          │
+│  output_b│[runtime-only context: the supervisor fills this in when the turn starts:   │          │
+│  output_r│review scope, check results, evidence paths, earlier findings, the repair   │          │
+│  runner_l│plan and answered questions]                                                │          │
 │          │                                                                            │          │
 │          │== Supervisor rules: fixed, not editable by the category ==                 │          │
 │          │Your sandbox is read-only by design: you cannot build, run tests, or edit   │          │
@@ -488,11 +488,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Validation template                                                         │          │
 │          │Independently validate that the objective was achieved as written, not a nar│          │
 │          │Remediation template                                                        │          │
-│          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Mouse     │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
+│Enabled   │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[e Preferen│                                                                            │
+[Esc Back] │                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW [runtime-only context: · 100x70 · keyboard+mouse
@@ -500,36 +500,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects╭ New category ──────────────────────────────────────────────────────────────╮
  Current #1│Preview of the review prompt for task #1. Nothing is saved.                 │
  Queue · la│                                                                            │
- Config    │== Work category Poster art (user scope), review template; task content     │
-           │filled in; the model reads the supervisor rules first ==                    │
-╭ Config ──│Independently review the change as a senior engineer holding the Clean Code │──────────╮
-│Storage: t│bar: intention-revealing names; small functions that do one thing at one    │s · R:    │
-│resource l│level of abstraction; no duplication of logic the project already has; no   │          │
-│Preference│dead or commented-out code; comments only where the code cannot say it,     │          │
-│          │never narration or noise; error handling that does not obscure the logic;   │          │
-│Mouse: Ena│no magic values; consistency with the project's existing structure and      │          │
-│Planner ap│conventions; tests that are fast, independent, repeatable and readable,     │          │
-│Delivery: │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
-│Dependenci│change must leave the code at least as clean as it found it. Before         │ a        │
-│prerequisi│answering, review your own findings: for each one, state its concrete       │          │
-│          │impact. Mark a finding critical only when it harms correctness, behavior,   │          │
-│Defaults a│safety or data, performance, or long-term maintenance, for example a test   │          │
-│u User def│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│f Profiles│instead of reused, structure that makes the next change harder, or a        │          │
-│w Work cat│criterion without proof. Each critical finding must identify file:line, a   │ediate    │
-│code, docu│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
-│L Review l│focused correction. Review the full diff once and report all substantiated  │n) and the│
-│project's │blockers together. Diagnostic changes that a repair plan authorizes are     │          │
-│Checks: li│judged on their merits, not rejected merely for touching another file.      │          │
-│Keyboard r│Task: Existing                                                              │          │
-│i Report l│Goal: Goal with {{context}} kept literally                                  │ole in m  │
-│Defaults. │Criteria:                                                                   │          │
-│E Export s│1. First                                                                    │.         │
-│          │2. Second                                                                   │          │
-│          │Context:                                                                    │          │
-│          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
-│          │review scope, check results, evidence paths, earlier findings, the repair   │          │
-│          │plan and answered questions]                                                │          │
+ This proje│== Work category Poster art (user scope), review template; task content     │
+← → Scope ·│filled in; the model reads the supervisor rules first ==                    │Enter Edit]
+╭ Config · │Independently review the change as a senior engineer holding the Clean Code │──────────╮
+│› Mouse: E│bar: intention-revealing names; small functions that do one thing at one    │          │
+│  Planner │level of abstraction; no duplication of logic the project already has; no   │          │
+│  Agent ne│dead or commented-out code; comments only where the code cannot say it,     │          │
+│  Baseline│never narration or noise; error handling that does not obscure the logic;   │          │
+│  Delivery│no magic values; consistency with the project's existing structure and      │          │
+│  Storage:│conventions; tests that are fast, independent, repeatable and readable,     │          │
+│  Project │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
+│  Project │change must leave the code at least as clean as it found it. Before         │          │
+│  Default │answering, review your own findings: for each one, state its concrete       │          │
+│  Planning│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
+│  Executio│safety or data, performance, or long-term maintenance, for example a test   │          │
+│  Review m│that cannot fail or does not exercise what it claims, logic duplicated      │          │
+│  Validati│instead of reused, structure that makes the next change harder, or a        │          │
+│  Remediat│criterion without proof. Each critical finding must identify file:line, a   │          │
+│  Operator│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│  Work cat│focused correction. Review the full diff once and report all substantiated  │          │
+│  Review l│blockers together. Diagnostic changes that a repair plan authorizes are     │          │
+│  Build ca│judged on their merits, not rejected merely for touching another file.      │          │
+│  Report a│Task: Existing                                                              │          │
+│  scratch_│Goal: Goal with {{context}} kept literally                                  │          │
+│  scratch_│Criteria:                                                                   │          │
+│  artifact│1. First                                                                    │          │
+│  artifact│2. Second                                                                   │          │
+│  artifact│Context:                                                                    │          │
+│  output_b│[runtime-only context: the supervisor fills this in when the turn starts:   │          │
+│  output_r│review scope, check results, evidence paths, earlier findings, the repair   │          │
+│  runner_l│plan and answered questions]                                                │          │
 │          │                                                                            │          │
 │          │== Supervisor rules: fixed, not editable by the category ==                 │          │
 │          │Your sandbox is read-only by design: you cannot build, run tests, or edit   │          │
@@ -559,11 +559,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Validation template                                                         │          │
 │          │Independently validate that the objective was achieved as written, not a nar│          │
 │          │Remediation template                                                        │          │
-│          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Mouse     │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
+│Enabled   │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[e Preferen│                                                                            │
+[Esc Back] │                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW RULES · 100x70 · keyboard+mouse
@@ -571,36 +571,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects╭ New category ──────────────────────────────────────────────────────────────╮
  Current #1│Preview of the review prompt for task #1. Nothing is saved.                 │
  Queue · la│                                                                            │
- Config    │== Work category Poster art (user scope), review template; task content     │
-           │filled in; the model reads the supervisor rules first ==                    │
-╭ Config ──│Independently review the change as a senior engineer holding the Clean Code │──────────╮
-│Storage: t│bar: intention-revealing names; small functions that do one thing at one    │s · R:    │
-│resource l│level of abstraction; no duplication of logic the project already has; no   │          │
-│Preference│dead or commented-out code; comments only where the code cannot say it,     │          │
-│          │never narration or noise; error handling that does not obscure the logic;   │          │
-│Mouse: Ena│no magic values; consistency with the project's existing structure and      │          │
-│Planner ap│conventions; tests that are fast, independent, repeatable and readable,     │          │
-│Delivery: │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
-│Dependenci│change must leave the code at least as clean as it found it. Before         │ a        │
-│prerequisi│answering, review your own findings: for each one, state its concrete       │          │
-│          │impact. Mark a finding critical only when it harms correctness, behavior,   │          │
-│Defaults a│safety or data, performance, or long-term maintenance, for example a test   │          │
-│u User def│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│f Profiles│instead of reused, structure that makes the next change harder, or a        │          │
-│w Work cat│criterion without proof. Each critical finding must identify file:line, a   │ediate    │
-│code, docu│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
-│L Review l│focused correction. Review the full diff once and report all substantiated  │n) and the│
-│project's │blockers together. Diagnostic changes that a repair plan authorizes are     │          │
-│Checks: li│judged on their merits, not rejected merely for touching another file.      │          │
-│Keyboard r│Task: Existing                                                              │          │
-│i Report l│Goal: Goal with {{context}} kept literally                                  │ole in m  │
-│Defaults. │Criteria:                                                                   │          │
-│E Export s│1. First                                                                    │.         │
-│          │2. Second                                                                   │          │
-│          │Context:                                                                    │          │
-│          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
-│          │review scope, check results, evidence paths, earlier findings, the repair   │          │
-│          │plan and answered questions]                                                │          │
+ This proje│== Work category Poster art (user scope), review template; task content     │
+← → Scope ·│filled in; the model reads the supervisor rules first ==                    │Enter Edit]
+╭ Config · │Independently review the change as a senior engineer holding the Clean Code │──────────╮
+│› Mouse: E│bar: intention-revealing names; small functions that do one thing at one    │          │
+│  Planner │level of abstraction; no duplication of logic the project already has; no   │          │
+│  Agent ne│dead or commented-out code; comments only where the code cannot say it,     │          │
+│  Baseline│never narration or noise; error handling that does not obscure the logic;   │          │
+│  Delivery│no magic values; consistency with the project's existing structure and      │          │
+│  Storage:│conventions; tests that are fast, independent, repeatable and readable,     │          │
+│  Project │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
+│  Project │change must leave the code at least as clean as it found it. Before         │          │
+│  Default │answering, review your own findings: for each one, state its concrete       │          │
+│  Planning│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
+│  Executio│safety or data, performance, or long-term maintenance, for example a test   │          │
+│  Review m│that cannot fail or does not exercise what it claims, logic duplicated      │          │
+│  Validati│instead of reused, structure that makes the next change harder, or a        │          │
+│  Remediat│criterion without proof. Each critical finding must identify file:line, a   │          │
+│  Operator│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│  Work cat│focused correction. Review the full diff once and report all substantiated  │          │
+│  Review l│blockers together. Diagnostic changes that a repair plan authorizes are     │          │
+│  Build ca│judged on their merits, not rejected merely for touching another file.      │          │
+│  Report a│Task: Existing                                                              │          │
+│  scratch_│Goal: Goal with {{context}} kept literally                                  │          │
+│  scratch_│Criteria:                                                                   │          │
+│  artifact│1. First                                                                    │          │
+│  artifact│2. Second                                                                   │          │
+│  artifact│Context:                                                                    │          │
+│  output_b│[runtime-only context: the supervisor fills this in when the turn starts:   │          │
+│  output_r│review scope, check results, evidence paths, earlier findings, the repair   │          │
+│  runner_l│plan and answered questions]                                                │          │
 │          │                                                                            │          │
 │          │== Supervisor rules: fixed, not editable by the category ==                 │          │
 │          │Your sandbox is read-only by design: you cannot build, run tests, or edit   │          │
@@ -630,11 +630,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Validation template                                                         │          │
 │          │Independently validate that the objective was achieved as written, not a nar│          │
 │          │Remediation template                                                        │          │
-│          │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Mouse     │Remediate the reported problems of this code task. Hold the Clean Code bar. │          │
+│Enabled   │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[e Preferen│                                                                            │
+[Esc Back] │                                                                            │
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved user category Poster art · 100x70 · keyboard+mouse
@@ -642,38 +642,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediation model: claude/opus / high [project override]                                        │
+│  Operator model: claude/opus / high [project override]                                           │
+│  Work categories: 0 project overrides · 1 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -703,9 +701,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #2 · 100x70 · keyboard+mouse
@@ -713,36 +713,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│w Work cat│A work category tells AI turns how to execute, review, validate and         │ediate    │
-│code, docu│remediate a kind of work. A project's own category overrides the user scope │          │
-│L Review l│and the built-in code, documents and art categories of the same name;       │n) and the│
-│project's │choose one on a task's form.                                                │          │
-│Checks: li│                                                                            │          │
-│Keyboard r│Categories:                                                                 │          │
-│i Report l│code · built-in scope · project checks apply · Source code: project checks  │ole in m  │
-│Defaults. │gate it and the diff is held to the Clean Code bar.                         │          │
-│E Export s│documents · built-in scope · project checks do not apply · Documents, plans │.         │
-│          │and other non-code files: no project checks.                                │          │
-│          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
-│          │and other assets: no project checks; judged on the deliverables.            │          │
-│          │Banner · user scope · project checks do not apply · Test category           │          │
-│          │Poster art · user scope · project checks do not apply · Print posters       │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validati╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Remediat│A work category tells AI turns how to execute, review, validate and         │          │
+│  Operator│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Work cat│and the built-in code, documents and art categories of the same name;       │          │
+│  Review l│choose one on a task's form.                                                │          │
+│  Build ca│                                                                            │          │
+│  Report a│Categories:                                                                 │          │
+│  scratch_│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  scratch_│gate it and the diff is held to the Clean Code bar.                         │          │
+│  artifact│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  artifact│and other non-code files: no project checks.                                │          │
+│  artifact│art · built-in scope · project checks do not apply · Images, icons, sound   │          │
+│  output_b│and other assets: no project checks; judged on the deliverables.            │          │
+│  output_r│Banner · user scope · project checks do not apply · Test category           │          │
+│  runner_l│Poster art · user scope · project checks do not apply · Print posters       │          │
 │          │Changes reach only tasks defined afterwards; a task revision keeps the      │          │
 │          │templates it was defined with.                                              │          │
 │          │Select a category and choose Apply to edit, preview, override or delete it. │          │
@@ -772,11 +772,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (user) · 100x70 · keyboard+mouse
@@ -784,36 +784,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults a╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
-│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
-│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
-│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
-│project's │around every template and cannot be edited here.                            │          │
-│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
-│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
-│i Report l│documents or art-only work.                                                 │ole in m  │
-│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│E Export s│labelled; nothing is saved until Save.                                      │.         │
-│          │Category name                                                               │          │
-│          │Poster art▏                                                                 │          │
-│          │Action                                                                      │          │
-│          │< Save >   click / Space to change                                          │          │
-│          │Save in                                                                     │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Executio╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
+│  Review m│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Validati│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Remediat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Operator│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Work cat│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Review l│around every template and cannot be edited here.                            │          │
+│  Build ca│Save in the project scope to override a user or built-in category of the    │          │
+│  Report a│same name for this project only. Choose Project checks Do not apply for     │          │
+│  scratch_│documents or art-only work.                                                 │          │
+│  scratch_│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  artifact│labelled; nothing is saved until Save.                                      │          │
+│  artifact│Category name                                                               │          │
+│  artifact│Poster art▏                                                                 │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│Save in                                                                     │          │
 │          │< User scope >   click / Space to change                                    │          │
 │          │Project checks                                                              │          │
 │          │< Do not apply >   click / Space to change                                  │          │
@@ -843,11 +843,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RENAME REFUSED · 100x70 · keyboard+mouse
@@ -855,36 +855,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults a╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
-│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
-│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
-│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
-│project's │around every template and cannot be edited here.                            │          │
-│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
-│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
-│i Report l│documents or art-only work.                                                 │ole in m  │
-│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│E Export s│labelled; nothing is saved until Save.                                      │.         │
-│          │Category name                                                               │          │
-│          │Banner▏                                                                     │          │
-│          │Action                                                                      │          │
-│          │< Save >   click / Space to change                                          │          │
-│          │Save in                                                                     │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Executio╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
+│  Review m│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Validati│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Remediat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Operator│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Work cat│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Review l│around every template and cannot be edited here.                            │          │
+│  Build ca│Save in the project scope to override a user or built-in category of the    │          │
+│  Report a│same name for this project only. Choose Project checks Do not apply for     │          │
+│  scratch_│documents or art-only work.                                                 │          │
+│  scratch_│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  artifact│labelled; nothing is saved until Save.                                      │          │
+│  artifact│Category name                                                               │          │
+│  artifact│Banner▏                                                                     │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│Save in                                                                     │          │
 │          │< User scope >   click / Space to change                                    │          │
 │          │Project checks                                                              │          │
 │          │< Do not apply >   click / Space to change                                  │          │
@@ -914,11 +914,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #3 · 100x70 · keyboard+mouse
@@ -926,36 +926,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work cat╭ Work categories ───────────────────────────────────────────────────────────╮ediate    │
-│code, docu│A work category tells AI turns how to execute, review, validate and         │          │
-│L Review l│remediate a kind of work. A project's own category overrides the user scope │n) and the│
-│project's │and the built-in code, documents and art categories of the same name;       │          │
-│Checks: li│choose one on a task's form.                                                │          │
-│Keyboard r│                                                                            │          │
-│i Report l│Categories:                                                                 │ole in m  │
-│Defaults. │code · built-in scope · project checks apply · Source code: project checks  │          │
-│E Export s│gate it and the diff is held to the Clean Code bar.                         │.         │
-│          │documents · built-in scope · project checks do not apply · Documents, plans │          │
-│          │and other non-code files: no project checks.                                │          │
-│          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
-│          │and other assets: no project checks; judged on the deliverables.            │          │
-│          │Poster art · user scope · project checks do not apply · Print posters       │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediat╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Operator│A work category tells AI turns how to execute, review, validate and         │          │
+│  Work cat│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Review l│and the built-in code, documents and art categories of the same name;       │          │
+│  Build ca│choose one on a task's form.                                                │          │
+│  Report a│                                                                            │          │
+│  scratch_│Categories:                                                                 │          │
+│  scratch_│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  artifact│gate it and the diff is held to the Clean Code bar.                         │          │
+│  artifact│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  artifact│and other non-code files: no project checks.                                │          │
+│  output_b│art · built-in scope · project checks do not apply · Images, icons, sound   │          │
+│  output_r│and other assets: no project checks; judged on the deliverables.            │          │
+│  runner_l│Poster art · user scope · project checks do not apply · Print posters       │          │
 │          │Changes reach only tasks defined afterwards; a task revision keeps the      │          │
 │          │templates it was defined with.                                              │          │
 │          │Select a category and choose Apply to edit, preview, override or delete it. │          │
@@ -985,11 +985,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (user) #2 · 100x70 · keyboard+mouse
@@ -997,36 +997,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults a╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
-│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
-│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
-│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
-│project's │around every template and cannot be edited here.                            │          │
-│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
-│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
-│i Report l│documents or art-only work.                                                 │ole in m  │
-│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│E Export s│labelled; nothing is saved until Save.                                      │.         │
-│          │Category name                                                               │          │
-│          │Poster art▏                                                                 │          │
-│          │Action                                                                      │          │
-│          │< Save >   click / Space to change                                          │          │
-│          │Save in                                                                     │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Executio╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
+│  Review m│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Validati│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Remediat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Operator│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Work cat│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Review l│around every template and cannot be edited here.                            │          │
+│  Build ca│Save in the project scope to override a user or built-in category of the    │          │
+│  Report a│same name for this project only. Choose Project checks Do not apply for     │          │
+│  scratch_│documents or art-only work.                                                 │          │
+│  scratch_│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  artifact│labelled; nothing is saved until Save.                                      │          │
+│  artifact│Category name                                                               │          │
+│  artifact│Poster art▏                                                                 │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│Save in                                                                     │          │
 │          │< User scope >   click / Space to change                                    │          │
 │          │Project checks                                                              │          │
 │          │< Do not apply >   click / Space to change                                  │          │
@@ -1056,11 +1056,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved project category Poster art · 100x70 · keyboard+mouse
@@ -1068,38 +1068,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediation model: claude/opus / high [project override]                                        │
+│  Operator model: claude/opus / high [project override]                                           │
+│  Work categories: 1 project override · 0 user · 3 built-in                                       │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1129,9 +1127,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #4 · 100x70 · keyboard+mouse
@@ -1139,36 +1139,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work cat╭ Work categories ───────────────────────────────────────────────────────────╮ediate    │
-│code, docu│A work category tells AI turns how to execute, review, validate and         │          │
-│L Review l│remediate a kind of work. A project's own category overrides the user scope │n) and the│
-│project's │and the built-in code, documents and art categories of the same name;       │          │
-│Checks: li│choose one on a task's form.                                                │          │
-│Keyboard r│                                                                            │          │
-│i Report l│Categories:                                                                 │ole in m  │
-│Defaults. │code · built-in scope · project checks apply · Source code: project checks  │          │
-│E Export s│gate it and the diff is held to the Clean Code bar.                         │.         │
-│          │documents · built-in scope · project checks do not apply · Documents, plans │          │
-│          │and other non-code files: no project checks.                                │          │
-│          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
-│          │and other assets: no project checks; judged on the deliverables.            │          │
-│          │Poster art · project scope · project checks apply · Print posters           │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediat╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Operator│A work category tells AI turns how to execute, review, validate and         │          │
+│  Work cat│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Review l│and the built-in code, documents and art categories of the same name;       │          │
+│  Build ca│choose one on a task's form.                                                │          │
+│  Report a│                                                                            │          │
+│  scratch_│Categories:                                                                 │          │
+│  scratch_│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  artifact│gate it and the diff is held to the Clean Code bar.                         │          │
+│  artifact│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  artifact│and other non-code files: no project checks.                                │          │
+│  output_b│art · built-in scope · project checks do not apply · Images, icons, sound   │          │
+│  output_r│and other assets: no project checks; judged on the deliverables.            │          │
+│  runner_l│Poster art · project scope · project checks apply · Print posters           │          │
 │          │Changes reach only tasks defined afterwards; a task revision keeps the      │          │
 │          │templates it was defined with.                                              │          │
 │          │Select a category and choose Apply to edit, preview, override or delete it. │          │
@@ -1198,11 +1198,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (project) · 100x70 · keyboard+mouse
@@ -1210,36 +1210,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults a╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
-│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
-│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
-│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
-│project's │around every template and cannot be edited here.                            │          │
-│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
-│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
-│i Report l│documents or art-only work.                                                 │ole in m  │
-│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│E Export s│labelled; nothing is saved until Save.                                      │.         │
-│          │Category name                                                               │          │
-│          │Poster art▏                                                                 │          │
-│          │Action                                                                      │          │
-│          │< Save >   click / Space to change                                          │          │
-│          │Save in                                                                     │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Executio╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
+│  Review m│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Validati│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Remediat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Operator│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Work cat│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Review l│around every template and cannot be edited here.                            │          │
+│  Build ca│Save in the project scope to override a user or built-in category of the    │          │
+│  Report a│same name for this project only. Choose Project checks Do not apply for     │          │
+│  scratch_│documents or art-only work.                                                 │          │
+│  scratch_│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  artifact│labelled; nothing is saved until Save.                                      │          │
+│  artifact│Category name                                                               │          │
+│  artifact│Poster art▏                                                                 │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│Save in                                                                     │          │
 │          │< Project scope >   click / Space to change                                 │          │
 │          │Project checks                                                              │          │
 │          │< Apply >   click / Space to change                                         │          │
@@ -1269,11 +1269,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCOPE SWITCH REFUSED · 100x70 · keyboard+mouse
@@ -1281,36 +1281,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults a╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
-│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
-│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
-│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
-│project's │around every template and cannot be edited here.                            │          │
-│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
-│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
-│i Report l│documents or art-only work.                                                 │ole in m  │
-│Defaults. │Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│E Export s│labelled; nothing is saved until Save.                                      │.         │
-│          │Category name                                                               │          │
-│          │Poster art                                                                  │          │
-│          │Action                                                                      │          │
-│          │< Save >   click / Space to change                                          │          │
-│          │Save in                                                                     │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Executio╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
+│  Review m│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Validati│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Remediat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Operator│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Work cat│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Review l│around every template and cannot be edited here.                            │          │
+│  Build ca│Save in the project scope to override a user or built-in category of the    │          │
+│  Report a│same name for this project only. Choose Project checks Do not apply for     │          │
+│  scratch_│documents or art-only work.                                                 │          │
+│  scratch_│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  artifact│labelled; nothing is saved until Save.                                      │          │
+│  artifact│Category name                                                               │          │
+│  artifact│Poster art                                                                  │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│Save in                                                                     │          │
 │          │< User scope >   click / Space to change                                    │          │
 │          │Project checks                                                              │          │
 │          │< Apply >   click / Space to change                                         │          │
@@ -1340,11 +1340,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ╭ Add task · 100x70 · keyboard+mouse
@@ -1494,38 +1494,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Poster task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediation model: claude/opus / high [project override]                                        │
+│  Operator model: claude/opus / high [project override]                                           │
+│  Work categories: 1 project override · 0 user · 3 built-in                                       │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1555,9 +1553,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #5 · 100x70 · keyboard+mouse
@@ -1565,36 +1565,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Poster task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work cat╭ Work categories ───────────────────────────────────────────────────────────╮ediate    │
-│code, docu│A work category tells AI turns how to execute, review, validate and         │          │
-│L Review l│remediate a kind of work. A project's own category overrides the user scope │n) and the│
-│project's │and the built-in code, documents and art categories of the same name;       │          │
-│Checks: li│choose one on a task's form.                                                │          │
-│Keyboard r│                                                                            │          │
-│i Report l│Categories:                                                                 │ole in m  │
-│Defaults. │code · built-in scope · project checks apply · Source code: project checks  │          │
-│E Export s│gate it and the diff is held to the Clean Code bar.                         │.         │
-│          │documents · built-in scope · project checks do not apply · Documents, plans │          │
-│          │and other non-code files: no project checks.                                │          │
-│          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
-│          │and other assets: no project checks; judged on the deliverables.            │          │
-│          │Poster art · project scope · project checks apply · Print posters           │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediat╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Operator│A work category tells AI turns how to execute, review, validate and         │          │
+│  Work cat│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Review l│and the built-in code, documents and art categories of the same name;       │          │
+│  Build ca│choose one on a task's form.                                                │          │
+│  Report a│                                                                            │          │
+│  scratch_│Categories:                                                                 │          │
+│  scratch_│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  artifact│gate it and the diff is held to the Clean Code bar.                         │          │
+│  artifact│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  artifact│and other non-code files: no project checks.                                │          │
+│  output_b│art · built-in scope · project checks do not apply · Images, icons, sound   │          │
+│  output_r│and other assets: no project checks; judged on the deliverables.            │          │
+│  runner_l│Poster art · project scope · project checks apply · Print posters           │          │
 │          │Changes reach only tasks defined afterwards; a task revision keeps the      │          │
 │          │templates it was defined with.                                              │          │
 │          │Select a category and choose Apply to edit, preview, override or delete it. │          │
@@ -1624,11 +1624,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (project) #2 · 100x70 · keyboard+mouse
@@ -1636,36 +1636,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Poster task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults a╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
-│u User def│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│f Profiles│Task fields and context are always delivered; a placeholder only chooses    │          │
-│w Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │ediate    │
-│code, docu│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│L Review l│The supervisor's rules, evidence handling and response schema are added     │n) and the│
-│project's │around every template and cannot be edited here.                            │          │
-│Checks: li│Save in the project scope to override a user or built-in category of the    │          │
-│Keyboard r│same name for this project only. Choose Project checks Do not apply for     │          │
-│i Report l│documents or art-only work.                                                 │ole in m  │
-│Defaults. │Preview shows the effective prompt for task #2, with runtime-only parts     │          │
-│E Export s│labelled; nothing is saved until Save.                                      │.         │
-│          │Category name                                                               │          │
-│          │Poster art▏                                                                 │          │
-│          │Action                                                                      │          │
-│          │< Save >   click / Space to change                                          │          │
-│          │Save in                                                                     │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Executio╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
+│  Review m│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Validati│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Remediat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Operator│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Work cat│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Review l│around every template and cannot be edited here.                            │          │
+│  Build ca│Save in the project scope to override a user or built-in category of the    │          │
+│  Report a│same name for this project only. Choose Project checks Do not apply for     │          │
+│  scratch_│documents or art-only work.                                                 │          │
+│  scratch_│Preview shows the effective prompt for task #2, with runtime-only parts     │          │
+│  artifact│labelled; nothing is saved until Save.                                      │          │
+│  artifact│Category name                                                               │          │
+│  artifact│Poster art▏                                                                 │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│Save in                                                                     │          │
 │          │< Project scope >   click / Space to change                                 │          │
 │          │Project checks                                                              │          │
 │          │< Apply >   click / Space to change                                         │          │
@@ -1695,11 +1695,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Deleted project category Poster art · 100x70 · keyboard+mouse
@@ -1707,38 +1707,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 2 · History 0
  Queue · Next #2: Poster task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review model: claude/opus / high [project override]                                             │
+│  Validation model: claude/opus / high [project override]                                         │
+│  Remediation model: claude/opus / high [project override]                                        │
+│  Operator model: claude/opus / high [project override]                                           │
+│  Work categories: 0 project overrides · 1 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1768,8 +1766,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Deleted project category Poster art; it inherits again
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

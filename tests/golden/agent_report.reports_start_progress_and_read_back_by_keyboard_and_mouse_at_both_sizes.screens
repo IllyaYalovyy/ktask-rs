@@ -972,36 +972,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
  Queue · last task
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R: resource limits.       │
-│Preferences: saved per project and instance.                                                                          │
-│                    ╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
-│Mouse: Enabled      │What one report or fix of this project may use; running ones keep theirs.   │                    │
-│Planner approval: Au│Codex reports no cost, so only the time limit bounds it.                    │                    │
-│Delivery: local via │The model is the operator role in m Defaults; unset, the remediation model. │                    │
-│Dependencies: manual│Time limit per report (minutes)                                             │isite is missing.   │
-│CLI require declares│15▏                                                                         │                    │
-│                    │Cost limit per report (USD)                                                 │                    │
-│Defaults apply to ne│2.00                                                                        │                    │
-│u User defaults: wha│Time limit per fix (minutes)                                                │                    │
-│f Profiles: named ro│30                                                                          │                    │
-│w Work categories: t│Cost limit per fix (USD)                                                    │e, documents or art;│
-│override per project│5.00                                                                        │                    │
-│L Review lenses: opt│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ project's default  │
-│selection.          │                                                                            │                    │
-│Checks: list, add, e│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│Keyboard remains ava│                                                                            │                    │
-│i Report limits: tim╰────────────────────────────────────────────────────────────────────────────╯efaults.            │
-│E Export settings and o Import settings move this project's settings to another computer.                             │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Ena╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
+│  Baseline checks: E│What one report or fix of this project may use; running ones keep theirs.   │                    │
+│  Delivery: local vi│Codex reports no cost, so only the time limit bounds it.                    │                    │
+│  Storage: task outp│The model is the operator role in m Defaults; unset, the remediation model. │                    │
+│  Project checks: 1 │Time limit per report (minutes)                                             │                    │
+│  Project profile: N│15▏                                                                         │                    │
+│  Default review len│Cost limit per report (USD)                                                 │                    │
+│  Planning model: cl│2.00                                                                        │                    │
+│  Execution model: c│Time limit per fix (minutes)                                                │                    │
+│  Review model: code│30                                                                          │                    │
+│  Validation model: │Cost limit per fix (USD)                                                    │                    │
+│  Remediation model:│5.00                                                                        │                    │
+│  Operator model: co│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
+│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE PROGRESS · 120x36 · mouse

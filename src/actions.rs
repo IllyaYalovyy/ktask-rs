@@ -265,6 +265,20 @@ impl App {
         }
         match action {
             Action::View(view) => self.switch(view),
+            Action::ConfigScope(scope) => self.configuration.scope = scope,
+            Action::ConfigSelect(index) => self.configuration.select(index),
+            Action::ConfigOpen => {
+                if let Some(row) = self.configuration.selected() {
+                    let (action, field) = (row.action, row.field.clone());
+                    self.act(action);
+                    if let (Some(label), Some(dialog)) = (field, &mut self.dialog)
+                        && let Some(index) =
+                            dialog.fields.iter().position(|field| field.label == label)
+                    {
+                        dialog.focus = index;
+                    }
+                }
+            }
             Action::Back => {
                 let previous = self.previous;
                 self.switch(previous)
@@ -432,6 +446,10 @@ impl App {
             | Action::Delivery
             | Action::Storage
             | Action::ResourceLimits
+            | Action::EditResourceLimit(..)
+            | Action::ProjectLensDefaults
+            | Action::SharedCategories
+            | Action::SharedLenses
             | Action::RaiseResume
             | Action::BuildCache
             | Action::Import

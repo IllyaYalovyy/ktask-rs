@@ -188,7 +188,13 @@ fn offline_setup(root: &Path) -> Result {
     Ok(())
 }
 fn screen(t: &Terminal, mouse: bool, label: &str) -> Result<String> {
-    let rendered = t.screen(label, |s| s.contains(label))?;
+    let rendered = t.screen(label, |s| {
+        if label == "Project checks" {
+            s.contains("╭ Project checks ")
+        } else {
+            s.contains(label)
+        }
+    })?;
     crate::support::record(label, mouse, &rendered);
     Ok(rendered)
 }
@@ -1342,6 +1348,269 @@ fn real_stale_user_defaults_form_keeps_a_newer_model_with_keyboard_and_mouse() -
         assert_eq!(other.user_defaults()?.version, saved.version + 1);
         assert_eq!(other.new_project_defaults()?[2], newer);
         quit(&mut t)?;
+    }
+    Ok(())
+}
+
+pub(super) fn select_setting(t: &mut Terminal, mouse: bool, name: &str) -> Result<String> {
+    let label = format!("{name}:");
+    let selected = format!("› {label}");
+    for _ in 0..32 {
+        let screen = t.current_screen();
+        if screen.contains(&selected) {
+            return t.screen(name, |s| s.contains(&selected));
+        }
+        if mouse && screen.contains(&format!("│  {label}")) {
+            t.click(&label)?;
+            return t.screen(name, |s| s.contains(&selected));
+        }
+        let previous = screen.lines().find(|line| line.starts_with("│› "));
+        if mouse {
+            let (_, row) = support::location(&screen, "│› ")?;
+            t.wheel(true, 5, row as u16)?;
+        } else {
+            t.send("\x1b[B")?;
+        }
+        t.screen("setting selection advances", |s| {
+            s.lines().find(|line| line.starts_with("│› ")) != previous
+        })?;
+    }
+    Err(format!("could not reach {name}").into())
+}
+
+#[test]
+fn configuration_scope_browser_edits_effective_settings() -> Result {
+    use ktask_rs_mk3::application::ModelConfig;
+
+    for (cols, rows) in [(70, 22), (120, 36)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            offline_setup(root)?;
+            let model = |name: &str| {
+                Some(ModelConfig {
+                    provider: "codex".into(),
+                    model: name.into(),
+                    effort: None,
+                })
+            };
+            let mut saved = service(root)?;
+            let mut defaults = saved.new_project_defaults()?;
+            defaults[1] = model("inherited");
+            saved.save_new_project_defaults(&defaults)?;
+            let initial_timeout = saved.user_defaults()?.check_timeout_ms;
+            use ktask_rs_mk3::application::categories::Scope;
+            let mut code = saved.category("code")?.unwrap().category;
+            code.scope = Scope::Project;
+            saved.save_category(Scope::Project, None, &code)?;
+            let mut security = saved.lens("security")?.unwrap().lens;
+            security.scope = Scope::Project;
+            saved.save_lens(Scope::Project, None, &security)?;
+            let mut simplicity = saved.lens("simplicity")?.unwrap().lens;
+            simplicity.scope = Scope::User;
+            saved.save_lens(Scope::User, None, &simplicity)?;
+
+            let open = |t: &mut Terminal| activate(t, mouse, "\r", "Enter Edit");
+            let mut t = Terminal::open_real(BIN, root, cols, rows)?;
+            t.screen("project open", |s| s.contains("No current task"))?;
+            activate(&mut t, mouse, "4", "4 Config")?;
+            t.screen("scope tabs", |s| {
+                s.contains("This project")
+                    && s.contains("Defaults for new projects")
+                    && s.contains("Shared instance")
+                    && s.contains("› Mouse:")
+            })?;
+            let inherited = select_setting(&mut t, mouse, "Execution model")?;
+            assert!(
+                inherited.contains("codex/inherited [user defaults]"),
+                "{inherited}"
+            );
+            support::record("Project inherited model", mouse, &inherited);
+            open(&mut t)?;
+            let editor = t.screen("execution override focused", |s| {
+                s.contains("╭ Project model defaults")
+                    && field(s, "execution provider/model").contains('▏')
+            })?;
+            support::record("Project override editor", mouse, &editor);
+            t.send("codex/own-model")?;
+            t.screen("project override typed", |s| {
+                field(s, "execution provider/model").contains("codex/own-model")
+            })?;
+            activate(&mut t, mouse, "\x13", "Apply")?;
+            let project = t.screen("effective project override", |s| {
+                s.contains("› Execution model: codex/own-model [project override]")
+            })?;
+            support::record("Project override saved", mouse, &project);
+            assert_eq!(saved.project_overrides()?[1], model("own-model"));
+            assert_eq!(saved.new_project_defaults()?[1], model("inherited"));
+
+            activate(&mut t, mouse, "\x1b[C", "Defaults for new projects")?;
+            t.screen("new project defaults scope", |s| {
+                s.contains("› Agent network:")
+            })?;
+            let defaults = select_setting(&mut t, mouse, "Check timeout")?;
+            support::record("Default check timeout setting", mouse, &defaults);
+            open(&mut t)?;
+            let editor = t.screen("default timeout focused", |s| {
+                s.contains("╭ User defaults for new projects")
+                    && field(s, "Timeout (ms)").contains('▏')
+            })?;
+            support::record("New project default editor", mouse, &editor);
+            t.send("\x0145000")?;
+            t.screen("default timeout typed", |s| {
+                field(s, "Timeout (ms)").contains("45000")
+            })?;
+            activate(&mut t, mouse, "\x13", "Apply")?;
+            let defaults = t.screen("new default saved", |s| {
+                s.contains("› Check timeout: 45000 ms")
+            })?;
+            support::record("New project default saved", mouse, &defaults);
+
+            activate(&mut t, mouse, "\x1b[C", "Shared instance")?;
+            t.screen("shared scope", |s| s.contains("› Model profiles:"))?;
+            for (name, title) in [
+                ("Work category templates", "Shared work categories"),
+                ("Review lens templates", "Shared review lenses"),
+            ] {
+                select_setting(&mut t, mouse, name)?;
+                open(&mut t)?;
+                let heading = format!("╭ {title}");
+                let editor = t.screen(title, |s| s.contains(&heading))?;
+                support::record(title, mouse, &editor);
+                activate(&mut t, mouse, "\x1b", "Cancel")?;
+                t.screen("back in shared settings", |s| {
+                    s.contains("╭ Config · Shared instance") && !s.contains(&heading)
+                })?;
+            }
+            let original = select_setting(&mut t, mouse, "output_rows")?;
+            support::record("Shared output limit setting", mouse, &original);
+            open(&mut t)?;
+            let editor = t.screen("shared output limit editor", |s| {
+                s.contains("╭ Resource limit · output_rows")
+                    && s.contains("Instance default value")
+                    && !s.contains("Project value (blank")
+            })?;
+            support::record("Shared output limit editor", mouse, &editor);
+            t.send("\x0112346")?;
+            t.screen("edited but not applied", |s| {
+                field(s, "Instance default value").contains("12346")
+            })?;
+            activate(&mut t, mouse, "\x1b", "Cancel")?;
+            t.screen("edit cancelled", |s| {
+                s.contains("› output_rows:") && !s.contains("Instance default value")
+            })?;
+            assert_eq!(
+                saved
+                    .resource_limits()?
+                    .into_iter()
+                    .find(|s| s.limit.name() == "output_rows")
+                    .unwrap()
+                    .instance
+                    .value,
+                None
+            );
+            open(&mut t)?;
+            t.screen("shared editor reopened", |s| {
+                s.contains("Instance default value")
+            })?;
+            t.send("\x0112345")?;
+            t.screen("shared limit typed", |s| {
+                field(s, "Instance default value").contains("12345")
+            })?;
+            activate(&mut t, mouse, "\x13", "Apply")?;
+            let shared = t.screen("shared value saved", |s| {
+                s.contains("› output_rows: 12345 / 49380 [instance default]")
+            })?;
+            support::record("Shared output limit saved", mouse, &shared);
+
+            activate(&mut t, mouse, "\x1b[D", "Defaults for new projects")?;
+            t.screen("default selection preserved", |s| {
+                s.contains("› Check timeout: 45000 ms")
+            })?;
+            let inherited_default = select_setting(&mut t, mouse, "Execution model")?;
+            assert!(
+                inherited_default
+                    .contains("Also affects existing projects that inherit user default models.")
+            );
+            support::record(
+                "Inherited model setting explains its reach",
+                mouse,
+                &inherited_default,
+            );
+            open(&mut t)?;
+            let model_editor = t.screen("default model editor explains its reach", |s| {
+                s.contains("╭ User defaults for new projects")
+                    && s.contains("Model changes also affect existing projects that inherit those")
+                    && field(s, "execution provider/model").contains('▏')
+            })?;
+            support::record(
+                "Inherited model editor explains its reach",
+                mouse,
+                &model_editor,
+            );
+            activate(&mut t, mouse, "\x1b", "Cancel")?;
+            t.screen("return to selected model", |s| {
+                s.contains("╭ Config · Defaults for new projects")
+                    && s.contains("› Execution model:")
+            })?;
+            activate(&mut t, mouse, "\x1b[D", "This project")?;
+            t.screen("project selection preserved", |s| {
+                s.contains("› Execution model: codex/own-model [project override]")
+            })?;
+            for (name, expected) in [
+                (
+                    "Work categories",
+                    "1 project override · 0 user · 2 built-in",
+                ),
+                (
+                    "Review lens overrides",
+                    "1 project override · 1 user · 1 built-in",
+                ),
+            ] {
+                let templates = select_setting(&mut t, mouse, name)?;
+                assert!(
+                    templates
+                        .lines()
+                        .any(|line| line.starts_with(&format!("│{expected}"))),
+                    "{templates}"
+                );
+                support::record(name, mouse, &templates);
+            }
+            let project_limit = select_setting(&mut t, mouse, "output_rows")?;
+            assert!(
+                project_limit.contains("12345 / 49380 [instance default]"),
+                "{project_limit}"
+            );
+            support::record(
+                "Project inherits shared output limit",
+                mouse,
+                &project_limit,
+            );
+            quit(&mut t)?;
+
+            let next_root = root.join("other-project");
+            std::fs::create_dir(&next_root)?;
+            std::fs::write(next_root.join("Makefile"), "check:\n\ttrue\n")?;
+            let next = Service::open(
+                Database::open_in(&root.join("state/ktask-dev"))?,
+                &next_root,
+                None,
+            )?;
+            assert_ne!(initial_timeout, 45_000);
+            assert_eq!(next.project_checks()?[0].timeout_ms, 45_000);
+            assert_eq!(next.project_defaults()?[1], model("inherited"));
+            for workspace in [&saved, &next] {
+                let settings = workspace.resource_limits()?;
+                let output = settings
+                    .iter()
+                    .find(|s| s.limit.name() == "output_rows")
+                    .unwrap();
+                assert_eq!(
+                    (output.value, output.source, output.project.value),
+                    (12_345, "instance", None)
+                );
+            }
+        }
     }
     Ok(())
 }

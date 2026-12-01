@@ -1238,7 +1238,7 @@ fn real_category_flows_create_preview_override_select_and_delete_with_keyboard_a
             t.send("4")?;
         }
         let config = screen(&t, mouse, "Storage: task output")?;
-        assert!(config.contains("w Work categories"), "{config}");
+        assert!(config.contains("Shared instance"), "{config}");
         let mut flow = Flow { t, mouse, service };
         flow.create_poster_art()?;
         flow.refuse_rename_onto_existing()?;

@@ -23,15 +23,15 @@ const NAME: &str = "Name";
 const COMMAND: &str = "Command";
 const DIRECTORY: &str = "Working directory (relative)";
 const CHECK_CLASS: &str = "Check class";
-const TIMEOUT: &str = "Timeout (ms)";
+pub(crate) const TIMEOUT: &str = "Timeout (ms)";
 const STATE: &str = "State";
-const MODE: &str = "Mode";
+pub(crate) const MODE: &str = "Mode";
 const REMOTE: &str = "Git remote";
 const BASE: &str = "Base branch";
-const NETWORK: &str = "Agent network";
-const CHECK_FIRST: &str = "Check before task";
-const BASELINE: &str = "Baseline checks";
-const PLANNER: &str = "Planner approval";
+pub(crate) const NETWORK: &str = "Agent network";
+pub(crate) const CHECK_FIRST: &str = "Check before task";
+pub(crate) const BASELINE: &str = "Baseline checks";
+pub(crate) const PLANNER: &str = "Planner approval";
 const AFTER_SAVE: &str = "After saving";
 const SAVE_ONLY: &str = "Only save";
 const SAVE_PREVIEW: &str = "Preview applying to this project";
@@ -39,7 +39,7 @@ const PROJECT_SETTINGS: &str = "Project settings";
 const KEEP_SETTINGS: &str = "Keep project settings";
 const APPLY_SETTINGS: &str = "Apply user defaults";
 
-fn model_label(role: &str) -> String {
+pub(crate) fn model_label(role: &str) -> String {
     format!("{role} provider/model")
 }
 fn effort_label(role: &str) -> String {
@@ -202,13 +202,13 @@ impl StoredWorkspace {
                 Dialog::new(
                     DialogKind::UserDefaults(saved),
                     "User defaults for new projects",
-                    "Saved once for this user and instance. A project registered later starts with them and selects the default profile; existing projects, tasks and attempts keep their own settings.\nBlank model clears a role. A profile or project override takes precedence over these models. Never inherited: the check command, directories, remote and base branch.\nChoose \"Preview applying to this project\" to see this project's values beside these before anything changes.",
+                    "Model changes also affect existing projects that inherit those models. Other settings are copied at project registration. Existing task revisions and attempts keep their pinned values.\nBlank model clears a role. A profile or project override takes precedence over these models. Never inherited: the check command, directories, remote and base branch.\nChoose \"Preview applying to this project\" to see this project's values beside these before anything changes.",
                     fields,
                 )
             }
             Action::Profiles => self.open_profiles()?,
-            Action::Categories => self.open_categories()?,
-            Action::Lenses => self.open_lenses()?,
+            Action::Categories => self.open_categories(false)?,
+            Action::Lenses => self.open_lenses(false)?,
             Action::ProjectChecks => {
                 let checks = self.service.project_checks().map_err(|e| e.to_string())?;
                 let mut field = Field::choice(CHECK_TO_OPEN, &["Add new check"], "Add new check");
@@ -291,7 +291,7 @@ impl StoredWorkspace {
             DialogKind::Categories(_) | DialogKind::Category { .. } => {
                 return self.save_category_form(screen, dialog);
             }
-            DialogKind::Lenses(_) | DialogKind::Lens { .. } | DialogKind::LensDefaults(_) => {
+            DialogKind::Lenses { .. } | DialogKind::Lens { .. } | DialogKind::LensDefaults(_) => {
                 return self.save_lens_form(screen, dialog);
             }
             DialogKind::Storage(preview) => {

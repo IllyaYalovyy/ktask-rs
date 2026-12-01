@@ -77,7 +77,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             t.send("4")?;
         }
         let configuration = t.screen("dependency configuration", |s| {
-            s.contains("r Recheck") && s.contains("Dependencies: manual external setup")
+            s.contains("r Recheck") && s.contains("Dependency setup required")
         })?;
         crate::support::record("dependency config", mouse, &configuration);
         if mouse {
@@ -3569,7 +3569,7 @@ fn storage_budget_fields_persist_and_validate_by_mouse_and_keyboard_in_real_pty(
     );
     keyboard.send("k")?;
     let reopened = keyboard.screen("keyboard saved budgets reopened", |s| {
-        s.contains("3145728") && s.contains("600")
+        s.contains("╭ Storage retention") && s.contains("3145728") && s.contains("600")
     })?;
     crate::support::record("KEYBOARD REOPENED BUDGETS", false, &reopened);
     keyboard.send("\t\t\t\x01bad\x13")?;

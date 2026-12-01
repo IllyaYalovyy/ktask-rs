@@ -74,38 +74,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: local via /                                                                             │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Disabled                                                                         │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: local                                                                                 │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: unconfigured [unset]                                                            │
+│  Execution model: unconfigured [unset]                                                           │
+│  Review model: unconfigured [unset]                                                              │
+│  Validation model: unconfigured [unset]                                                          │
+│  Remediation model: unconfigured [unset]                                                         │
+│  Operator model: unconfigured [unset]                                                            │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -135,9 +133,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects · 100x70 · keyboard+mouse
@@ -145,36 +145,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│          │Saved once for this user and instance. A project registered later starts    │          │
-│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
-│Planner ap│attempts keep their own settings.                                           │          │
-│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
-│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
-│prerequisi│and base branch.                                                            │          │
-│          │Choose "Preview applying to this project" to see this project's values      │          │
-│Defaults a│beside these before anything changes.                                       │          │
-│u User def│planning provider/model                                                     │          │
-│f Profiles│▏                                                                           │          │
-│w Work cat│planning effort (optional)                                                  │ediate    │
-│code, docu│                                                                            │          │
-│L Review l│execution provider/model                                                    │n) and the│
-│project's │                                                                            │          │
-│Checks: li│execution effort (optional)                                                 │          │
-│Keyboard r│                                                                            │          │
-│i Report l│review provider/model                                                       │ole in m  │
-│Defaults. │                                                                            │          │
-│E Export s│review effort (optional)                                                    │.         │
-│          │                                                                            │          │
-│          │validation provider/model                                                   │          │
-│          │                                                                            │          │
-│          │validation effort (optional)                                                │          │
-│          │                                                                            │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Baseline│Model changes also affect existing projects that inherit those models.      │          │
+│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
+│  Storage:│and attempts keep their pinned values.                                      │          │
+│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Project │over these models. Never inherited: the check command, directories, remote  │          │
+│  Default │and base branch.                                                            │          │
+│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
+│  Executio│beside these before anything changes.                                       │          │
+│  Review m│planning provider/model                                                     │          │
+│  Validati│▏                                                                           │          │
+│  Remediat│planning effort (optional)                                                  │          │
+│  Operator│                                                                            │          │
+│  Work cat│execution provider/model                                                    │          │
+│  Review l│                                                                            │          │
+│  Build ca│execution effort (optional)                                                 │          │
+│  Report a│                                                                            │          │
+│  scratch_│review provider/model                                                       │          │
+│  scratch_│                                                                            │          │
+│  artifact│review effort (optional)                                                    │          │
+│  artifact│                                                                            │          │
+│  artifact│validation provider/model                                                   │          │
+│  output_b│                                                                            │          │
+│  output_r│validation effort (optional)                                                │          │
+│  runner_l│                                                                            │          │
 │          │remediation provider/model                                                  │          │
 │          │                                                                            │          │
 │          │remediation effort (optional)                                               │          │
@@ -204,11 +204,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS FORM · 100x70 · keyboard+mouse
@@ -216,36 +216,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│          │Saved once for this user and instance. A project registered later starts    │          │
-│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
-│Planner ap│attempts keep their own settings.                                           │          │
-│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
-│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
-│prerequisi│and base branch.                                                            │          │
-│          │Choose "Preview applying to this project" to see this project's values      │          │
-│Defaults a│beside these before anything changes.                                       │          │
-│u User def│planning provider/model                                                     │          │
-│f Profiles│claude/opus                                                                 │          │
-│w Work cat│planning effort (optional)                                                  │ediate    │
-│code, docu│high                                                                        │          │
-│L Review l│execution provider/model                                                    │n) and the│
-│project's │claude/opus                                                                 │          │
-│Checks: li│execution effort (optional)                                                 │          │
-│Keyboard r│high                                                                        │          │
-│i Report l│review provider/model                                                       │ole in m  │
-│Defaults. │claude/opus                                                                 │          │
-│E Export s│review effort (optional)                                                    │.         │
-│          │high                                                                        │          │
-│          │validation provider/model                                                   │          │
-│          │claude/opus                                                                 │          │
-│          │validation effort (optional)                                                │          │
-│          │high                                                                        │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Baseline│Model changes also affect existing projects that inherit those models.      │          │
+│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
+│  Storage:│and attempts keep their pinned values.                                      │          │
+│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Project │over these models. Never inherited: the check command, directories, remote  │          │
+│  Default │and base branch.                                                            │          │
+│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
+│  Executio│beside these before anything changes.                                       │          │
+│  Review m│planning provider/model                                                     │          │
+│  Validati│claude/opus                                                                 │          │
+│  Remediat│planning effort (optional)                                                  │          │
+│  Operator│high                                                                        │          │
+│  Work cat│execution provider/model                                                    │          │
+│  Review l│claude/opus                                                                 │          │
+│  Build ca│execution effort (optional)                                                 │          │
+│  Report a│high                                                                        │          │
+│  scratch_│review provider/model                                                       │          │
+│  scratch_│claude/opus                                                                 │          │
+│  artifact│review effort (optional)                                                    │          │
+│  artifact│high                                                                        │          │
+│  artifact│validation provider/model                                                   │          │
+│  output_b│claude/opus                                                                 │          │
+│  output_r│validation effort (optional)                                                │          │
+│  runner_l│high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -275,11 +275,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Apply user defaults to this project? · 100x70 · keyboard+mouse
@@ -287,36 +287,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: local via /                                                                             │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review l╭ Apply user defaults to this project? ──────────────────────────────────────╮n) and the│
-│project's │Defaults saved for new projects. This project keeps its settings unless you │          │
-│Checks: li│apply them.                                                                 │          │
-│Keyboard r│Applying keeps check commands, remote and base branch, and changes no       │          │
-│i Report l│existing task or attempt.                                                   │ole in m  │
-│Defaults. │                                                                            │          │
-│E Export s│profile: none (unchanged)                                                   │.         │
-│          │planning model: claude/opus / high (unchanged)                              │          │
-│          │execution model: claude/opus / high (unchanged)                             │          │
-│          │review model: claude/opus / high (unchanged)                                │          │
-│          │validation model: claude/opus / high (unchanged)                            │          │
-│          │remediation model: claude/opus / high (unchanged)                           │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Disabled                                                                         │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: local                                                                                 │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work cat╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
+│  Review l│Defaults saved for new projects. This project keeps its settings unless you │          │
+│  Build ca│apply them.                                                                 │          │
+│  Report a│Applying keeps check commands, remote and base branch, and changes no       │          │
+│  scratch_│existing task or attempt.                                                   │          │
+│  scratch_│                                                                            │          │
+│  artifact│profile: none (unchanged)                                                   │          │
+│  artifact│planning model: claude/opus / high (unchanged)                              │          │
+│  artifact│execution model: claude/opus / high (unchanged)                             │          │
+│  output_b│review model: claude/opus / high (unchanged)                                │          │
+│  output_r│validation model: claude/opus / high (unchanged)                            │          │
+│  runner_l│remediation model: claude/opus / high (unchanged)                           │          │
 │          │operator model: claude/opus / high (unchanged)                              │          │
 │          │agent network: off -> on                                                    │          │
 │          │baseline checks: on -> off                                                  │          │
@@ -346,11 +346,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS PREVIEW · 100x70 · keyboard+mouse
@@ -358,36 +358,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Automatic                                                                       │
-│Delivery: local via /                                                                             │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review l╭ Apply user defaults to this project? ──────────────────────────────────────╮n) and the│
-│project's │Defaults saved for new projects. This project keeps its settings unless you │          │
-│Checks: li│apply them.                                                                 │          │
-│Keyboard r│Applying keeps check commands, remote and base branch, and changes no       │          │
-│i Report l│existing task or attempt.                                                   │ole in m  │
-│Defaults. │                                                                            │          │
-│E Export s│profile: none (unchanged)                                                   │.         │
-│          │planning model: claude/opus / high (unchanged)                              │          │
-│          │execution model: claude/opus / high (unchanged)                             │          │
-│          │review model: claude/opus / high (unchanged)                                │          │
-│          │validation model: claude/opus / high (unchanged)                            │          │
-│          │remediation model: claude/opus / high (unchanged)                           │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Disabled                                                                         │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: local                                                                                 │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work cat╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
+│  Review l│Defaults saved for new projects. This project keeps its settings unless you │          │
+│  Build ca│apply them.                                                                 │          │
+│  Report a│Applying keeps check commands, remote and base branch, and changes no       │          │
+│  scratch_│existing task or attempt.                                                   │          │
+│  scratch_│                                                                            │          │
+│  artifact│profile: none (unchanged)                                                   │          │
+│  artifact│planning model: claude/opus / high (unchanged)                              │          │
+│  artifact│execution model: claude/opus / high (unchanged)                             │          │
+│  output_b│review model: claude/opus / high (unchanged)                                │          │
+│  output_r│validation model: claude/opus / high (unchanged)                            │          │
+│  runner_l│remediation model: claude/opus / high (unchanged)                           │          │
 │          │operator model: claude/opus / high (unchanged)                              │          │
 │          │agent network: off -> on                                                    │          │
 │          │baseline checks: on -> off                                                  │          │
@@ -417,11 +417,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults applied to this project · 100x70 · keyboard+mouse
@@ -429,38 +429,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -490,9 +488,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Planner approval: Review required · 100x70 · keyboard+mouse
@@ -500,38 +500,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -561,9 +559,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
@@ -571,36 +571,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preference╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│          │Saved once for this user and instance. A project registered later starts    │          │
-│Mouse: Ena│with them and selects the default profile; existing projects, tasks and     │          │
-│Planner ap│attempts keep their own settings.                                           │          │
-│Delivery: │Blank model clears a role. A profile or project override takes precedence   │          │
-│Dependenci│over these models. Never inherited: the check command, directories, remote  │ a        │
-│prerequisi│and base branch.                                                            │          │
-│          │Choose "Preview applying to this project" to see this project's values      │          │
-│Defaults a│beside these before anything changes.                                       │          │
-│u User def│planning provider/model                                                     │          │
-│f Profiles│claude/opus▏                                                                │          │
-│w Work cat│planning effort (optional)                                                  │ediate    │
-│code, docu│high                                                                        │          │
-│L Review l│execution provider/model                                                    │n) and the│
-│project's │claude/opus                                                                 │          │
-│Checks: li│execution effort (optional)                                                 │          │
-│Keyboard r│high                                                                        │          │
-│i Report l│review provider/model                                                       │ole in m  │
-│Defaults. │claude/opus                                                                 │          │
-│E Export s│review effort (optional)                                                    │.         │
-│          │high                                                                        │          │
-│          │validation provider/model                                                   │          │
-│          │claude/opus                                                                 │          │
-│          │validation effort (optional)                                                │          │
-│          │high                                                                        │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Baseline│Model changes also affect existing projects that inherit those models.      │          │
+│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
+│  Storage:│and attempts keep their pinned values.                                      │          │
+│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Project │over these models. Never inherited: the check command, directories, remote  │          │
+│  Default │and base branch.                                                            │          │
+│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
+│  Executio│beside these before anything changes.                                       │          │
+│  Review m│planning provider/model                                                     │          │
+│  Validati│claude/opus▏                                                                │          │
+│  Remediat│planning effort (optional)                                                  │          │
+│  Operator│high                                                                        │          │
+│  Work cat│execution provider/model                                                    │          │
+│  Review l│claude/opus                                                                 │          │
+│  Build ca│execution effort (optional)                                                 │          │
+│  Report a│high                                                                        │          │
+│  scratch_│review provider/model                                                       │          │
+│  scratch_│claude/opus                                                                 │          │
+│  artifact│review effort (optional)                                                    │          │
+│  artifact│high                                                                        │          │
+│  artifact│validation provider/model                                                   │          │
+│  output_b│claude/opus                                                                 │          │
+│  output_r│validation effort (optional)                                                │          │
+│  runner_l│high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -630,11 +630,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 100x70 · keyboard+mouse
@@ -642,36 +642,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│          ╭ Project checks ────────────────────────────────────────────────────────────╮          │
-│          │Select a check, then Apply to edit or enable/disable.                       │          │
-│          │No checks configured.                                                       │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact╭ Project checks ────────────────────────────────────────────────────────────╮          │
+│  artifact│Select a check, then Apply to edit or enable/disable.                       │          │
+│  output_b│No checks configured.                                                       │          │
+│  output_r│                                                                            │          │
+│  runner_l│                                                                            │          │
 │          │Check to open                                                               │          │
 │          │< Add new check >   click / Space to change                                 │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
@@ -701,11 +701,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 100x70 · keyboard+mouse
@@ -713,36 +713,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard r╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│i Report l│Leave the timeout blank to use the selected class default.                  │ole in m  │
-│Defaults. │Checks cannot change during running, paused or waiting attempts.            │          │
-│E Export s│Name                                                                        │.         │
-│          │▏                                                                           │          │
-│          │Command                                                                     │          │
-│          │                                                                            │          │
-│          │Working directory (relative)                                                │          │
-│          │.                                                                           │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report a╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
+│  artifact│Name                                                                        │          │
+│  artifact│▏                                                                           │          │
+│  artifact│Command                                                                     │          │
+│  output_b│                                                                            │          │
+│  output_r│Working directory (relative)                                                │          │
+│  runner_l│.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
@@ -772,11 +772,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST CHECK FORM · 100x70 · keyboard+mouse
@@ -784,36 +784,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard r╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│i Report l│Leave the timeout blank to use the selected class default.                  │ole in m  │
-│Defaults. │Checks cannot change during running, paused or waiting attempts.            │          │
-│E Export s│Name                                                                        │.         │
-│          │▏                                                                           │          │
-│          │Command                                                                     │          │
-│          │                                                                            │          │
-│          │Working directory (relative)                                                │          │
-│          │.                                                                           │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report a╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
+│  artifact│Name                                                                        │          │
+│  artifact│▏                                                                           │          │
+│  artifact│Command                                                                     │          │
+│  output_b│                                                                            │          │
+│  output_r│Working directory (relative)                                                │          │
+│  runner_l│.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
@@ -843,11 +843,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 100x70 · keyboard+mouse
@@ -855,38 +855,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 1 enabled of 1                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
+│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
+│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
+│  output_rows: 100000 / 400000 [built-in]                                                         │
+│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -916,9 +914,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project checks · 100x70 · keyboard+mouse
@@ -926,36 +926,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard remains available with mouse disabled.                                                   │
-│i Report limits: time and cost of agent reports and fixes; their model is the operator role in m  │
-│Defaults.                                                                                         │
-│E Export settings and o Import settings move this project's settings to another computer.         │
-│          ╭ Project checks ────────────────────────────────────────────────────────────╮          │
-│          │Select a check, then Apply to edit or enable/disable.                       │          │
-│          │check [enabled]: true                                                       │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 1 enabled of 1                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
+│  scratch_entries: 200000 / 800000 [built-in]                                                     │
+│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  artifact╭ Project checks ────────────────────────────────────────────────────────────╮          │
+│  artifact│Select a check, then Apply to edit or enable/disable.                       │          │
+│  output_b│check [enabled]: true                                                       │          │
+│  output_r│                                                                            │          │
+│  runner_l│                                                                            │          │
 │          │Check to open                                                               │          │
 │          │< Add new check >   click / Space to change                                 │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
@@ -985,11 +985,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #2 · 100x70 · keyboard+mouse
@@ -997,36 +997,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard r╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│i Report l│Leave the timeout blank to use the selected class default.                  │ole in m  │
-│Defaults. │Checks cannot change during running, paused or waiting attempts.            │          │
-│E Export s│Name                                                                        │.         │
-│          │▏                                                                           │          │
-│          │Command                                                                     │          │
-│          │                                                                            │          │
-│          │Working directory (relative)                                                │          │
-│          │.                                                                           │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 1 enabled of 1                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report a╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
+│  artifact│Name                                                                        │          │
+│  artifact│▏                                                                           │          │
+│  artifact│Command                                                                     │          │
+│  output_b│                                                                            │          │
+│  output_r│Working directory (relative)                                                │          │
+│  runner_l│.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
@@ -1056,11 +1056,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 100x70 · keyboard+mouse
@@ -1068,36 +1068,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b: build caches · R:    │
-│resource limits.                                                                                  │
-│Preferences: saved per project and instance.                                                      │
-│                                                                                                  │
-│Mouse: Enabled                                                                                    │
-│Planner approval: Review required                                                                 │
-│Delivery: direct via /                                                                            │
-│Dependencies: manual external setup; Current Task and Configuration offer r Recheck when a        │
-│prerequisite is missing. CLI require declares prerequisites before a task starts.                 │
-│                                                                                                  │
-│Defaults apply to new tasks; existing revisions stay pinned.                                      │
-│u User defaults: what new projects start with; preview and apply them here.                       │
-│f Profiles: named role models to reuse; select one here or as the new-project default.            │
-│w Work categories: templates that tell AI turns how to execute, review, validate and remediate    │
-│code, documents or art; override per project.                                                     │
-│L Review lenses: opt-in specialist reviews (concurrency, security, simplicity or your own) and the│
-│project's default selection.                                                                      │
-│Checks: list, add, edit, enable or disable.                                                       │
-│Keyboard r╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│i Report l│Leave the timeout blank to use the selected class default.                  │ole in m  │
-│Defaults. │Checks cannot change during running, paused or waiting attempts.            │          │
-│E Export s│Name                                                                        │.         │
-│          │version-bump                                                                │          │
-│          │Command                                                                     │          │
-│          │true                                                                        │          │
-│          │Working directory (relative)                                                │          │
-│          │.                                                                           │          │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Review required                                                               │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Disabled                                                                       │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 1 enabled of 1                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/opus / high [user defaults]                                             │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/opus / high [user defaults]                                            │
+│  Remediation model: claude/opus / high [user defaults]                                           │
+│  Operator model: claude/opus / high [user defaults]                                              │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build cache: Off                                                                                │
+│  Report a╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
+│  artifact│Name                                                                        │          │
+│  artifact│version-bump                                                                │          │
+│  artifact│Command                                                                     │          │
+│  output_b│true                                                                        │          │
+│  output_r│Working directory (relative)                                                │          │
+│  runner_l│.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
@@ -1127,11 +1127,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 80x24 · keyboard+mouse
@@ -1140,7 +1140,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  ╭ Edit project check ────────────────────────────────────────────────────────╮
  │Leave the timeout blank to use the selected class default.                  │
  │Checks cannot change during running, paused or waiting attempts.            │
- │Name                                                                        │
+←│Name                                                                        │]
 ╭│version-bump                                                                │╮
 ││Command                                                                     ││
 ││true                                                                        ││
@@ -1164,23 +1164,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
  Queue · no queued work
- Config
-
-╭ Config ──────────────────────────────────────────────────────────────────────╮
-│Storage: task output and instance check artifacts. k: usage and cleanup · b:  │
-│build caches · R: resource limits.                                            │
-│Preferences: saved per project and instance.                                  │
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                              │
+│  Planner approval: Review required                                           │
+│  Agent network: Enabled                                                      │
+│  Baseline checks: Disabled                                                   │
+│  Delivery: direct                                                            │
+│  Storage: task output · 30 days retention                                    │
+│  Project checks: 2 enabled of 2                                              │
+│  Project profile: None                                                       │
+│  Default review lenses: None                                                 │
+│  Planning model: claude/opus / high [user defaults]                          │
+│Mouse                                                                         │
+│Enabled                                                                       │
 │                                                                              │
-│Mouse: Enabled                                                                │
-│Planner approval: Review required                                             │
-│Delivery: direct via /                                                        │
-│Dependencies: manual external setup; Current Task and Configuration offer r   │
-│Recheck when a prerequisite is missing. CLI require declares prerequisites    │
-│before a task starts.                                                         │
-│                                                                              │
-│Defaults apply to new tasks; existing revisions stay pinned.                  │
-│u User defaults: what new projects start with; preview and apply them here.   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[e Preferences] [F8 More actions]
+[Esc Back] [F8 More actions]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

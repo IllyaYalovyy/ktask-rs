@@ -114,6 +114,9 @@ fn change(
     (value, ceiling): (&str, &str),
     saved: Stored,
 ) -> Result<Option<LimitChange>, String> {
+    if !dialog.fields.iter().any(|field| field.label == value) {
+        return Ok(None);
+    }
     let (value, ceiling) = (number(dialog, value)?, number(dialog, ceiling)?);
     let change = LimitChange {
         value: (value != saved.value).then_some(value),
@@ -142,6 +145,22 @@ fn raise_body(task: usize, pause: &ResourcePause, refusal: Option<&str>) -> Stri
 }
 
 impl StoredWorkspace {
+    pub(crate) fn limit_editor(&self, limit: Limit, scope: LimitScope) -> Result<Dialog, String> {
+        let setting = self
+            .service
+            .resource_limit(limit)
+            .map_err(|error| error.to_string())?;
+        let mut dialog = edit_form(setting);
+        let labels = match scope {
+            LimitScope::Project => [PROJECT_VALUE, PROJECT_CEILING],
+            LimitScope::Instance => [INSTANCE_VALUE, INSTANCE_CEILING],
+        };
+        dialog
+            .fields
+            .retain(|field| labels.contains(&field.label.as_str()));
+        Ok(dialog)
+    }
+
     pub(crate) fn limits_dialog(&mut self) -> Result<Dialog, String> {
         let settings = self.service.resource_limits().map_err(|e| e.to_string())?;
         let names: Vec<_> = Limit::SETTINGS.iter().map(|limit| limit.name()).collect();

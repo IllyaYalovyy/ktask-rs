@@ -369,7 +369,11 @@ pub(super) fn defaults_of(db: &Connection, project: i64) -> Result<Vec<String>> 
 impl Service {
     /// Every lens this project can choose, by name, each from the layer that wins.
     pub fn lenses(&self) -> Result<Vec<Entry>> {
-        TABLE.list(self.db.connection(), self.project_id)
+        TABLE.list(self.db.connection(), Some(self.project_id))
+    }
+
+    pub(crate) fn shared_lenses(&self) -> Result<Vec<Entry>> {
+        TABLE.list(self.db.connection(), None)
     }
 
     /// The lens `name` resolves to for this project.

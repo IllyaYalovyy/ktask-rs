@@ -129,8 +129,13 @@ fn help_text() -> String {
 }
 
 impl StoredWorkspace {
-    pub(crate) fn open_categories(&mut self) -> Result<Dialog, String> {
-        let entries = self.service.categories().map_err(|e| e.to_string())?;
+    pub(crate) fn open_categories(&mut self, shared: bool) -> Result<Dialog, String> {
+        let entries = if shared {
+            self.service.shared_categories()
+        } else {
+            self.service.categories()
+        }
+        .map_err(|e| e.to_string())?;
         let labels: Vec<String> = entries
             .iter()
             .enumerate()
@@ -169,7 +174,11 @@ impl StoredWorkspace {
         );
         Ok(Dialog::new(
             DialogKind::Categories(entries),
-            "Work categories",
+            if shared {
+                "Shared work categories"
+            } else {
+                "Work categories"
+            },
             &body,
             vec![Field::choice(OPEN, &choices, NEW)],
         ))

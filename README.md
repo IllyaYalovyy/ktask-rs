@@ -167,7 +167,10 @@ not the TUI. Concurrent stale edits fail without overwriting data; other windows
 New AI tasks pin the project's effective models. **Models** accepts `provider/model`, optional
 effort, and limits: `codex/gpt-6-sol`, `claude/sonnet` (or just `claude`, which means Sonnet),
 `opencode/anthropic/claude-sonnet-5-5` (OpenCode keeps its own `vendor/model`). Saving makes a new approved revision; previous attempts keep their inputs.
-Configuration provides project model defaults, check management, Git delivery, and saved preferences.
+In **Configuration**, use Left and Right or click a tab to choose **This project**,
+**Defaults for new projects**, or **Shared instance**. Browse with Up and Down, Page Up and
+Page Down, or the mouse wheel. Select a setting and press Enter or click **Enter Edit**.
+Model, resource limit, and template rows identify the sources of their effective values.
 Git delivery defaults to **Direct push**. ktask discovers the remote and base branch from the
 repository at registration. It fetches the configured target, prepares that branch in the
 registered checkout, and pushes the verified checkpoint by object ID. **Pull request** creates one project branch from the base,
