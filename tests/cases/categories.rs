@@ -1146,11 +1146,11 @@ impl Flow {
             s.contains("Existing") && !s.contains("A work category")
         })?;
         self.press("a", "a Add")?;
-        screen(&self.t, self.mouse, "Work category")?;
+        screen(&self.t, self.mouse, "╭ Add task")?;
         for (label, text) in [
             ("Title", "Poster task"),
             ("Goal", "Print it"),
-            ("Acceptance check", "A poster exists"),
+            ("Acceptance criteria", "A poster exists"),
         ] {
             // The queue behind the form has its own Title and Goal; click the form's.
             if self.mouse {
@@ -1160,14 +1160,16 @@ impl Flow {
             }
             self.t.send(text)?;
         }
+        self.press("\x14", "Task settings")?;
+        screen(&self.t, self.mouse, "Work category")?;
         if !self.mouse {
-            self.t.send("\t\t\t\t\t")?;
+            self.t.send("\t\t")?;
         }
         let names = ["Default", "code", "documents", "art", "Poster art"];
         cycle(&mut self.t, self.mouse, "Work category", &names, 0, 4)?;
         self.apply()?;
         self.t.screen("task saved", |s| {
-            s.contains("Poster task") && !s.contains("Work category")
+            s.contains("Poster task") && !s.contains("╭ Task settings")
         })?;
         let id = self.service.snapshot_brief()?.queue.last().unwrap().id;
         let task = self.service.task(id)?.unwrap();

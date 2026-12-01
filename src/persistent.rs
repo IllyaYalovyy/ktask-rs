@@ -680,28 +680,27 @@ impl StoredWorkspace {
             }
         };
         definition.title = dialog.get(forms::TITLE).into();
-        definition.goal = dialog.get(forms::GOAL).into();
-        let criteria = dialog.get(forms::CHECK);
-        if definition.criteria.join("\n") != criteria {
-            definition.criteria = criteria.lines().map(str::to_owned).collect();
-        }
+        definition.goal = dialog.field(forms::GOAL).value.clone();
+        definition.criteria = dialog.field(forms::CHECK).criterion_lines();
         let previous = (definition.kind, definition.category.clone());
         definition.kind = project_view::kind(dialog.get(forms::KIND));
         definition.category =
             chosen_category(dialog.get(forms::CATEGORY), &previous, definition.kind)?;
         definition.lenses = lens_ui::selection(dialog)?;
         let ready = dialog.get(APPROVAL) == "Ready";
+        let model = dialog.get(forms::MODEL);
+        let effort = dialog.get(forms::EFFORT);
+        if id.is_some() && model.is_empty() {
+            let [execution, ..] = self.service.defaults().map_err(|e| e.to_string())?;
+            definition.models[0] = execution;
+        }
+        set_task_execution_model(&mut definition, model, effort)?;
         let selected = if let Some(id) = id {
             self.service
                 .revise(target()?, &definition, ready)
                 .map_err(|e| e.to_string())?;
             id
         } else {
-            set_new_task_execution_model(
-                &mut definition,
-                dialog.get(forms::MODEL),
-                dialog.get(forms::EFFORT),
-            )?;
             let before = if insert {
                 before_id(dialog.get(forms::BEFORE))?
             } else {
@@ -1076,7 +1075,7 @@ impl Backend for StoredWorkspace {
                 action,
                 &self.stored,
                 &FormChoices::read(&self.service),
-                "in this project",
+                self.service.defaults().map_err(|e| e.to_string())?[0].as_ref(),
             )),
             Action::Move => target.map(|task| {
                 project_view::with_version(
@@ -1454,7 +1453,7 @@ fn defaults_preview(defaults: &[Option<ModelConfig>; 4]) -> String {
         .join("\n")
 }
 
-fn set_new_task_execution_model(
+fn set_task_execution_model(
     definition: &mut Definition,
     identifier: &str,
     effort: &str,
@@ -1462,7 +1461,13 @@ fn set_new_task_execution_model(
     let identifier = identifier.trim();
     let effort = effort.trim();
     if !identifier.is_empty() {
-        definition.models[0] = ModelConfig::from_fields(identifier, effort)?;
+        let unchanged = definition.models[0].as_ref().is_some_and(|model| {
+            model.identifier().trim() == identifier
+                && model.effort.as_deref().unwrap_or_default() == effort
+        });
+        if !unchanged {
+            definition.models[0] = ModelConfig::from_fields(identifier, effort)?;
+        }
     } else if !effort.is_empty() {
         let model = definition.models[0]
             .as_mut()
@@ -1540,7 +1545,7 @@ mod tests {
             timeout_ms: None,
             stage_timeout_ms: None,
         };
-        set_new_task_execution_model(&mut definition, "dummy/worker", "high").unwrap();
+        set_task_execution_model(&mut definition, "dummy/worker", "high").unwrap();
         assert_eq!(
             definition.models[0],
             Some(ModelConfig {
@@ -1553,7 +1558,7 @@ mod tests {
             definition.models[1..],
             [default.clone(), default.clone(), default]
         );
-        assert!(set_new_task_execution_model(&mut definition, "worker", "high").is_err());
+        assert!(set_task_execution_model(&mut definition, "worker", "high").is_err());
     }
 
     #[test]
@@ -1575,9 +1580,9 @@ mod tests {
             timeout_ms: None,
             stage_timeout_ms: None,
         };
-        set_new_task_execution_model(&mut definition, "  \t ", " \t ").unwrap();
+        set_task_execution_model(&mut definition, "  \t ", " \t ").unwrap();
         assert_eq!(definition.models[0], default);
-        set_new_task_execution_model(&mut definition, " \t ", "  high \t").unwrap();
+        set_task_execution_model(&mut definition, " \t ", "  high \t").unwrap();
         assert_eq!(
             definition.models[0].as_ref().unwrap().effort.as_deref(),
             Some("high")

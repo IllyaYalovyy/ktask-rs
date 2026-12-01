@@ -48,20 +48,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Edit task ─────────────────────────────────────────────────────────╮
-│Title, goal, and acceptance check are required.                     │
-│Blank execution fields use defaults; with a new model, blank effort │
-│means none.                                                         │
+│Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
 │Recover a failed check▏                                             │
 │Goal                                                                │
 │Include every task on the final queue page.                         │
-│Acceptance check                                                    │
+│                                                                    │
+│Acceptance criteria (one per line)                                  │
 │All 240 tasks are reachable.                                        │
+│                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
-│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
@@ -69,26 +69,26 @@ Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Add task · 70x22 · mouse
  demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Add task ──────────────────────────────────────────────────────────╮
-│Title, goal, and acceptance check are required.                     │
-│Blank execution fields use defaults; with a new model, blank effort │
+│Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
 │▏                                                                   │
 │Goal                                                                │
 │                                                                    │
-│Acceptance check                                                    │
+│                                                                    │
+│Acceptance criteria (one per line)                                  │
+│                                                                    │
 │                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
-│Execution provider/model (blank = default)                          │
+│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
 │                                                                    │
-│Execution effort (optional)                                         │
-│                                                                    │
-│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
-│                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Project statistics · 70x22 · mouse
  demo workspace   DEMO · MOCK DATA
@@ -278,22 +278,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace   DEMO · MOCK DATA
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
-│Title, goal, and acceptance check are required.                     │
+│Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
 │▏                                                                   │
 │Goal                                                                │
 │                                                                    │
-│Acceptance check                                                    │
+│                                                                    │
+│Acceptance criteria (one per line)                                  │
+│                                                                    │
 │                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
 │Before task ID                                                      │
 │                                                                    │
-│Execution provider/model (blank = default)                          │
-│                                                                    │
-│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                 │
-│                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] │
+│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
+│Alt-Up/Down: position · Esc: cancel                                 │
+│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier]       │
 │[Later]                                                             │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

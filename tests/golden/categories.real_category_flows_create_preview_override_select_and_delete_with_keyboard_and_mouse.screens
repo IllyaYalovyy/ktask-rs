@@ -1347,6 +1347,77 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [e Preferences] [F8 More actions]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ╭ Add task · 100x70 · keyboard+mouse
+ run-000000
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Pending  Existing                                            ││Existing                    │
+│                                                                    ││#1 · Missing check and role │
+│                                                                    ││models · AI                 │
+│                                                                    ││                            │
+│                                                                    ││Goal: Goal with {{context}} │
+│                                                                    ││kept literally              │
+│                                                                    ││                            │
+│                                                                    ││Check: First                │
+│                                                                    ││Second                      │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: unconfigured /   │
+│                                                                    ││none                        │
+│                                                                    ││Review: unconfigured / none │
+│                                                                    ││Validation: unconfigured /  │
+│          ╭ Add task ──────────────────────────────────────────────────────────────────╮          │
+│          │Needs review saves a draft.                                                 │figured / │
+│          │Title                                                                       │          │
+│          │▏                                                                           │          │
+│          │Goal                                                                        │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Acceptance criteria (one per line)                                          │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Kind                                                                        │          │
+│          │< AI >   click / Space to change                                            │          │
+│          │Approval                                                                    │          │
+│          │< Ready >   click / Space to change                                         │          │
+│          │Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │          │
+│          │                                                                            │          │
+│          │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#1 [u Readiness] [F8 More actions]
+Saved project category Poster art; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work category · 100x70 · keyboard+mouse
  run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
@@ -1365,24 +1436,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││Check: First                │
 │                                                                    ││Second                      │
 │                                                                    ││                            │
-│          ╭ Add task ──────────────────────────────────────────────────────────────────╮ yet      │
-│          │Save creates a task in this project. Blank execution fields use project     │          │
-│          │defaults; with a new model, blank effort means none.                        │          │
-│          │Needs review creates a draft.                                               │gured /   │
-│          │Title                                                                       │          │
-│          │▏                                                                           │ed / none │
-│          │Goal                                                                        │igured /  │
-│          │                                                                            │          │
-│          │Acceptance check                                                            │figured / │
-│          │                                                                            │          │
-│          │Kind                                                                        │          │
-│          │< AI >   click / Space to change                                            │          │
-│          │Execution provider/model (blank = default)                                  │          │
-│          │                                                                            │          │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution: unconfigured /   │
+│                                                                    ││none                        │
+│          ╭ Task settings ─────────────────────────────────────────────────────────────╮ed / none │
+│          │Default execution: claude/opus / high                                       │igured /  │
+│          │Blank model uses default; a custom model uses the entered effort.           │          │
+│          │Default category: AI → code, Docs → documents, Human → none                 │figured / │
+│          │Default review lenses: none (ordinary review)                               │          │
+│          │Execution provider/model                                                    │          │
+│          │▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │
 │          │                                                                            │          │
-│          │Approval                                                                    │          │
-│          │< Ready >   click / Space to change                                         │          │
 │          │Work category                                                               │          │
 │          │< Default >   click / Space to change                                       │          │
 │          │Review lens 1                                                               │          │
@@ -1395,11 +1462,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │< - >   click / Space to change                                             │          │
 │          │Review lens 5                                                               │          │
 │          │< - >   click / Space to change                                             │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│          │                                                                            │          │
-│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │          │
+│          │Tab: field · Space: choice                                                  │          │
+│          │[Back] [Copy] [Apply] [Up] [Down]                                           │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │

@@ -8,15 +8,17 @@ use crate::{
 
 pub const TITLE: &str = "Title";
 pub const GOAL: &str = "Goal";
-pub const CHECK: &str = "Acceptance check";
+pub const CHECK: &str = "Acceptance criteria (one per line)";
 pub const KIND: &str = "Kind";
 pub const CATEGORY: &str = "Work category";
 /// The category choice that follows the task kind: code for AI, documents for Docs.
 pub const DEFAULT_CATEGORY: &str = "Default";
 /// The position field; dialogs that have it preview where the task lands.
 pub const BEFORE: &str = "Before task ID";
-pub const MODEL: &str = "Execution provider/model (blank = default)";
+pub const MODEL: &str = "Execution provider/model";
 pub const EFFORT: &str = "Execution effort (optional)";
+pub const EXECUTION_DEFAULT_HINT: &str =
+    "Blank model uses default; a custom model uses the entered effort.";
 pub const REASON: &str = "Reason (optional)";
 pub const REPLACED_BY: &str = "Replaced by task IDs (comma separated)";
 pub const COPY_BEFORE: &str = "Before task ID (blank = end of Queue)";
@@ -31,16 +33,15 @@ pub const SCOPE: &str = "Scope";
 pub const MOUSE: &str = "Mouse";
 pub const PLANNER_APPROVAL: &str = "Planner approval";
 
-/// Add, Insert or Edit: title, goal, criteria and kind; new tasks also take a position
-/// (Insert) and an execution model.
-pub fn task(action: Action, task: Option<&Task>, body: &str) -> Dialog {
+/// Add, Insert or Edit: task text, kind and (for Insert) a position.
+pub fn task(action: Action, task: Option<&Task>, body: &str, criteria: Field) -> Dialog {
     let edit = action == Action::Edit;
     let insert = action == Action::Insert;
     let definition = task.map(Task::definition);
     let mut fields = vec![
         Field::text(TITLE, definition.map_or("", |d| d.title.as_str())),
-        Field::text(GOAL, definition.map_or("", |d| d.goal.as_str())),
-        Field::text(CHECK, definition.map_or("", |d| d.check.as_str())),
+        Field::multiline(GOAL, definition.map_or("", |d| d.goal.as_str())),
+        criteria,
         Field::choice(
             KIND,
             &Kind::LABELS,
@@ -49,10 +50,6 @@ pub fn task(action: Action, task: Option<&Task>, body: &str) -> Dialog {
     ];
     if insert {
         fields.push(Field::text(BEFORE, ""));
-    }
-    if !edit {
-        fields.push(Field::text(MODEL, ""));
-        fields.push(Field::text(EFFORT, ""));
     }
     Dialog::new(
         DialogKind::Task {
@@ -69,6 +66,10 @@ pub fn task(action: Action, task: Option<&Task>, body: &str) -> Dialog {
         body,
         fields,
     )
+}
+
+pub fn execution_fields(model: &str, effort: &str) -> Vec<Field> {
+    vec![Field::text(MODEL, model), Field::text(EFFORT, effort)]
 }
 
 /// The attempt, task and stage limit fields of a Models form.
@@ -256,14 +257,13 @@ mod tests {
     }
 
     #[test]
-    fn new_task_forms_take_position_and_model_but_edits_do_not() {
-        let insert = task(Action::Insert, None, "");
+    fn only_insert_takes_a_position() {
+        let criteria = || Field::multiline(CHECK, "");
+        let insert = task(Action::Insert, None, "", criteria());
         assert_eq!(insert.position_field(), Some(4));
-        assert_eq!(insert.get(MODEL), "");
         let existing = Task::pending(5, "Existing");
-        let edit = task(Action::Edit, Some(&existing), "");
+        let edit = task(Action::Edit, Some(&existing), "", criteria());
         assert_eq!(edit.get(TITLE), "Existing");
         assert_eq!(edit.position_field(), None);
-        assert!(edit.fields.iter().all(|f| f.label != MODEL));
     }
 }

@@ -14,7 +14,8 @@
 //! - **durations**: elapsed, active, waiting and countdown times read as `<t>`.
 //!   Configured values, such as a time limit or a retry delay, are compared. A duration so
 //!   long that it wrapped onto its own line, which a dialog may hide, is put back where a
-//!   short one fits.
+//!   short one fits. What a dialog leaves of a Workflow rail time reads as the same columns
+//!   of ` 0s`.
 //! - **measured storage**: on a `storage_max_bytes` pause, the bytes it measured as needed
 //!   and the budget proposed from them read as zeros. The live byte and file counts in
 //!   a capacity stop vary as SQLite and the observer run. A live capacity pause's projected
@@ -277,6 +278,10 @@ fn rule(pattern: &str, with: &'static str) -> Rule {
 /// What introduces a runtime duration.
 const RUNTIME: &str = "(?i:\\b(?:active|ctive|tive|waiting|waited|provider time|took|running for|resumes in|resets in|elapsed|elapsed execution:|active time:|waiting time:))";
 
+/// A stage on the Workflow rail that has run, with its marks for a failed or repeated pass.
+const RAIL_STAGE: &str =
+    r"[▶✓✗‖×] (?:Setup|Baseline|Implement|Repair|Sync|Verify|Review|Validate|Commit|Push|PR)";
+
 const DURATION: &str =
     r"(?:\d+d \d+h|\d+h \d\dm(?: \d\ds)?|\d+m \d\ds|\d+(?:\.\d+)?(?:ms|s|m|h|d))";
 const MONTH: &str = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
@@ -299,12 +304,12 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         // Workflow rail times occupy three columns. Keep their footprint and leave unknown,
         // reused, and skipped stages intact.
         rule(
-            r"[▶✓✗‖×] (?:Setup|Baseline|Implement|Repair|Sync|Verify|Review|Validate|Commit|Push|PR)[!×\d]* (?P<v>[ \d]\d[smh]|99h\+)",
+            &format!(r"{RAIL_STAGE}[!×\d]* (?P<v>[ \d]\d[smh]|99h\+)"),
             "<t>",
         ),
         rule(
             &format!(
-                r"[▶✓✗‖×] (?:Setup|Baseline|Implement|Repair|Sync|Verify|Review|Validate|Commit|Push|PR) · (?:active|passed|failed|waiting|interrupted) · (?P<v>{DURATION})\b"
+                r"{RAIL_STAGE} · (?:active|passed|failed|waiting|interrupted) · (?P<v>{DURATION})\b"
             ),
             "<t>",
         ),
@@ -355,6 +360,13 @@ static CUT_DURATION: LazyLock<Regex> = LazyLock::new(|| {
         r"{RUNTIME} +(?P<v>\d+(?:[dhm] ?\d*)?)(?P<end>[│╭╮╰╯])"
     ))
     .expect("cut durations")
+});
+/// A Workflow rail time a dialog cuts off: one or two of its three columns are left.
+static CUT_RAIL_TIME: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"(?P<stage>{RAIL_STAGE}[!×\d]* )(?P<v>[ \d]\d?)(?P<end>[│╭╮╰╯])"
+    ))
+    .expect("cut rail times")
 });
 /// What a storage budget pause needed and proposes: it grows with the bytes the run wrote,
 /// timings included. Seven digits or more, or the digits left where the line is cut.
@@ -595,6 +607,13 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
         }
         line = CUT_DURATION
             .replace_all(&line, |found: &Captures<'_>| zeroed(found, "v"))
+            .into_owned();
+        line = CUT_RAIL_TIME
+            .replace_all(&line, |found: &Captures<'_>| {
+                // A rail time is right-aligned in three columns, so a zero time shows as this.
+                let shown = &" 0"[..found["v"].len()];
+                format!("{}{shown}{}", &found["stage"], &found["end"])
+            })
             .into_owned();
         if screen.contains("storage_max_bytes") {
             line = MEASURED_STORAGE

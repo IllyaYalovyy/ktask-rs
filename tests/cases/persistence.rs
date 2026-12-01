@@ -4703,7 +4703,7 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
         false,
         &submit(
             &mut t,
-            "Real durable task\tGoal\tCheck\r",
+            "Real durable task\tGoal\tCheck\x13",
             "╭ Add task",
             "Real durable task",
         )?,
@@ -4775,8 +4775,8 @@ fn docs_kind_is_chosen_filtered_and_shown_by_keyboard_and_mouse() -> Result {
     key(&mut t, "  ", "< Docs >")?;
     let saved = submit(
         &mut t,
-        "\tcodex/worker\thigh\x13",
-        "╭ Add task",
+        "\x14codex/worker\thigh\x13",
+        "╭ Task settings",
         "[Docs] Key docs",
     )?;
     crate::support::record("KEYBOARD DOCS TASK SAVED", false, &saved);
@@ -4784,22 +4784,24 @@ fn docs_kind_is_chosen_filtered_and_shown_by_keyboard_and_mouse() -> Result {
 
     // Mouse: each click on Kind advances the choice.
     t.click_action("a Add")?;
-    t.screen("mouse form", |s| s.contains("Execution provider/model"))?;
+    t.screen("mouse form", |s| s.contains("╭ Add task"))?;
     t.click("Title")?;
     type_field(&mut t, "Mouse docs")?;
     t.click("Goal")?;
     type_field(&mut t, "Goal")?;
-    t.click("Acceptance check")?;
+    t.click("Acceptance criteria")?;
     type_field(&mut t, "Criterion")?;
     t.click("Kind")?;
     t.screen("human", |s| s.contains("< Human >"))?;
     t.click("Kind")?;
     t.screen("docs", |s| s.contains("< Docs >"))?;
+    t.click("[Task settings]")?;
+    t.screen("settings", |s| s.contains("╭ Task settings"))?;
     t.click("Execution provider/model")?;
     type_field(&mut t, "codex/mouse")?;
     t.click("Apply")?;
     let saved = t.screen("mouse docs saved", |s| {
-        !s.contains("╭ Add task") && s.contains("[Docs] Mouse docs")
+        !s.contains("╭ Task settings") && s.contains("[Docs] Mouse docs")
     })?;
     crate::support::record("MOUSE DOCS TASK SAVED", true, &saved);
 
@@ -4838,6 +4840,250 @@ fn docs_kind_is_chosen_filtered_and_shown_by_keyboard_and_mouse() -> Result {
 }
 
 #[test]
+fn task_authoring_wraps_and_round_trips_separate_criteria() -> Result {
+    const FIRST_LINE: &str = "Keep the report readable when the input spans more than one terminal row and all headings have long names.";
+    const SECOND_LINE: &str = "Preserve the original labels.";
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            let mut writer = service(root)?;
+            let original = writer.project_overrides()?;
+            let mut defaults = original.clone();
+            defaults[1] = Some(ModelConfig {
+                provider: "codex".into(),
+                model: "author".into(),
+                effort: Some("high".into()),
+            });
+            writer.save_project_overrides(&original, &defaults)?;
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("empty", |s| s.contains("No current task."))?;
+            if mouse {
+                t.click_action("a Add")?;
+            } else {
+                t.send("a")?;
+            }
+            let form = t.screen("task authoring fields", |s| {
+                s.contains("╭ Add task") && s.contains("[Task settings]")
+            })?;
+            assert!(
+                form.contains("Title")
+                    && form.contains("Goal")
+                    && form.contains("Acceptance criteria")
+            );
+            assert!(form.contains("Approval") && !form.contains("Execution provider/model"));
+            assert!(form.contains("Enter / Ctrl-S: save") && !form.contains("Enter: new line"));
+            t.send("Readable report")?;
+            if mouse {
+                t.click_after("╭ Add task", "Goal")?;
+            } else {
+                t.send("\t")?;
+            }
+            key(
+                &mut t,
+                &format!("\x1b[200~{FIRST_LINE}\x1b[201~"),
+                "long names.▏",
+            )?;
+            let wrapped = t.screen("goal wraps across visible rows", |s| {
+                s.lines()
+                    .any(|row| row.contains("Keep the report readable"))
+                    && s.lines().any(|row| {
+                        row.contains("long names.▏") && !row.contains("Keep the report readable")
+                    })
+            })?;
+            assert!(wrapped.contains("Enter: new line"));
+            support::record("WRAPPING GOAL", mouse, &wrapped);
+            key(
+                &mut t,
+                &format!("\r{SECOND_LINE}"),
+                "Preserve the original labels.▏",
+            )?;
+            if mouse {
+                t.click("Acceptance criteria")?;
+            } else {
+                t.send("\t")?;
+            }
+            let pasted = key(
+                &mut t,
+                "\x1b[200~Export matches the fixture\r\nAll headings are present\x1b[201~",
+                "All headings are present▏",
+            )?;
+            assert!(
+                pasted
+                    .lines()
+                    .any(|row| row.contains("Export matches the fixture")
+                        && !row.contains("All headings are present"))
+            );
+            support::record("PASTED CRITERIA", mouse, &pasted);
+            view_task_settings(&mut t, mouse)?;
+            t.screen("task text survives settings", |s| {
+                s.contains("╭ Add task")
+                    && s.contains("Readable report")
+                    && s.contains(SECOND_LINE)
+                    && s.contains("Export matches the fixture")
+                    && s.contains("All headings are present▏")
+            })?;
+            if mouse {
+                t.click("Apply")?;
+            } else {
+                t.send("\x13")?;
+            }
+            t.screen("saved task", |s| {
+                on_queue(s) && !s.contains("╭ Add task") && s.contains("Readable report")
+            })?;
+            t.kill()?;
+
+            let shown = crate::cli::process(crate::cli::DEV, root)
+                .current_dir(project(root))
+                .args(["--json", "show", "1"])
+                .output()?;
+            let shown = crate::cli::json_result(shown, 0)?;
+            let saved = &shown["data"]["definition"];
+            assert_eq!(saved["goal"], format!("{FIRST_LINE}\n{SECOND_LINE}"));
+            assert_eq!(
+                saved["criteria"],
+                serde_json::json!(["Export matches the fixture", "All headings are present"])
+            );
+
+            let mut changed_defaults = defaults.clone();
+            changed_defaults[1] = Some(ModelConfig {
+                provider: "codex".into(),
+                model: "revised-default".into(),
+                effort: Some("medium".into()),
+            });
+            writer.save_project_overrides(&defaults, &changed_defaults)?;
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("reopened task", |s| s.contains("Readable report"))?;
+            if mouse {
+                t.click_action("e Edit")?;
+            } else {
+                t.send("e")?;
+            }
+            let reopened = t.screen("both criteria reopen in the editor", |s| {
+                s.contains("╭ Edit task")
+                    && s.contains("Export matches the fixture")
+                    && s.contains("All headings are present")
+            })?;
+            support::record("REOPENED CRITERIA", mouse, &reopened);
+            if mouse {
+                t.click("All headings are present")?;
+                key(&mut t, "Verify: ", "Verify: ▏All headings are present")?;
+            } else {
+                key(
+                    &mut t,
+                    "\t\t\x1b[HVerify: ",
+                    "Verify: ▏All headings are present",
+                )?;
+            }
+            key(
+                &mut t,
+                "\x1b[F\rReport opens without errors",
+                "Report opens without errors▏",
+            )?;
+            if mouse {
+                t.click("Approval")?;
+            } else {
+                t.send("\t\t ")?;
+            }
+            let draft = t.screen("draft with edited criterion", |s| {
+                s.contains("< Needs review >")
+            })?;
+            assert!(draft.contains("Enter / Ctrl-S: save") && !draft.contains("Enter: new line"));
+            support::record("DRAFT APPROVAL", mouse, &draft);
+            clear_edit_execution_and_save(&mut t, mouse)?;
+            t.screen("new revision stored", |s| {
+                s.contains("Pending revision 2") && !s.contains("╭ Task settings")
+            })?;
+            quit(&mut t)?;
+            let task = writer.task(1)?.unwrap();
+            assert_eq!(task.revisions.len(), 2);
+            assert_eq!(task.revisions[0].lifecycle, "ready");
+            assert_eq!(task.revisions[0].definition.models[0], defaults[1]);
+            assert_eq!(
+                task.revisions[0].definition.criteria,
+                ["Export matches the fixture", "All headings are present"]
+            );
+            assert_eq!(task.revisions[1].lifecycle, "draft");
+            assert_eq!(
+                task.revisions[1].definition.criteria,
+                [
+                    "Export matches the fixture",
+                    "Verify: All headings are present",
+                    "Report opens without errors"
+                ]
+            );
+            assert_eq!(task.revisions[1].definition.models[0], changed_defaults[1]);
+        }
+    }
+    Ok(())
+}
+
+fn view_task_settings(t: &mut Terminal, mouse: bool) -> Result {
+    if mouse {
+        t.click("Task settings")?;
+    } else {
+        t.send("\x14")?;
+    }
+    let settings = t.screen("settings show effective defaults", |s| {
+        s.contains("╭ Task settings") && s.contains("Default execution: codex/author / high")
+    })?;
+    assert!(
+        settings.contains("Default category: AI → code")
+            && settings.contains("Default review lenses: none")
+    );
+    assert!(settings.contains("Execution effort") && settings.contains("Work category"));
+    assert!(settings.contains("Ctrl-S: save task") && !settings.contains("[Cancel]"));
+    support::record("TASK SETTINGS DEFAULTS", mouse, &settings);
+    if !settings.contains("Review lens 5") {
+        if mouse {
+            t.click("Fields +")?;
+        } else {
+            t.send(&"\t".repeat(7))?;
+        }
+        let lenses = t.screen("later lens fields at minimum size", |s| {
+            s.contains("╭ Task settings") && s.contains("Review lens 5")
+        })?;
+        support::record("LATER REVIEW LENSES", mouse, &lenses);
+        if mouse {
+            t.click("Fields -")?;
+            t.screen("back to execution fields", |s| {
+                s.contains("Execution provider/model")
+            })?;
+        }
+    }
+    if mouse {
+        t.click("Back")?;
+    } else {
+        t.send("\x1b")?;
+    }
+    Ok(())
+}
+
+fn clear_edit_execution_and_save(t: &mut Terminal, mouse: bool) -> Result {
+    if mouse {
+        t.click("Task settings")?;
+    } else {
+        t.send("\x14")?;
+    }
+    let settings = t.screen("edit shows pinned and default execution", |s| {
+        s.contains("╭ Task settings")
+            && s.contains("Default execution: codex/revised-default / medium")
+            && s.contains("codex/author▏")
+    })?;
+    support::record("EDIT TASK SETTINGS DEFAULTS", mouse, &settings);
+    t.send("\x01")?;
+    if mouse {
+        t.click("Execution effort")?;
+        t.screen("edit execution effort focused", |s| s.contains("high▏"))?;
+        t.send("\x01")?;
+        t.click("Apply")?;
+    } else {
+        t.send("\t\x01\x13")?;
+    }
+    Ok(())
+}
+
+#[test]
 fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();
@@ -4850,61 +5096,63 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
     )?;
     t.screen("empty current", |s| s.contains("No current task."))?;
 
-    let form = key(&mut t, "a", "Execution provider/model")?;
+    let form = key(&mut t, "a\x14", "╭ Task settings")?;
     crate::support::record("KEYBOARD NEW TASK FORM", false, &form);
     let saved = submit(
         &mut t,
-        "Keyboard model task\tGoal\tCriterion\t\tcodex/worker\thigh\x13",
-        "╭ Add task",
+        "\x14Keyboard model task\tGoal\tCriterion\x14codex/worker\thigh\x13",
+        "╭ Task settings",
         "Keyboard model task",
     )?;
     crate::support::record("KEYBOARD MODEL SAVED", false, &saved);
     assert!(on_queue(&saved), "saving a new task shows it in Queue");
     t.click_action("a Add")?;
-    let form = t.screen("mouse new task form", |s| {
-        s.contains("Execution provider/model")
-    })?;
+    let form = t.screen("mouse new task form", |s| s.contains("╭ Add task"))?;
     crate::support::record("MOUSE NEW TASK FORM", true, &form);
     t.click("Title")?;
     type_field(&mut t, "Mouse model task")?;
     t.click("Goal")?;
     type_field(&mut t, "Goal")?;
-    t.click("Acceptance check")?;
+    t.click("Acceptance criteria")?;
     type_field(&mut t, "Criterion")?;
+    t.click("[Task settings]")?;
+    t.screen("settings", |s| s.contains("╭ Task settings"))?;
     t.click("Execution provider/model")?;
     type_field(&mut t, "codex/mouse")?;
     t.click("Execution effort")?;
     type_field(&mut t, "low")?;
     t.click("Apply")?;
     let saved = t.screen("mouse model saved", |s| {
-        !s.contains("╭ Add task") && s.contains("Mouse model task")
+        !s.contains("╭ Task settings") && s.contains("Mouse model task")
     })?;
     crate::support::record("MOUSE MODEL SAVED", true, &saved);
-    t.send("iInserted model task\tGoal\tCriterion\t\t1\tcodex/insert\tmax\x13")?;
+    t.send("iInserted model task\tGoal\tCriterion\t\t1\x14codex/insert\tmax\x13")?;
     let inserted = t.screen("keyboard insert committed", |s| {
-        s.contains("Saved") && !s.contains("╭ Insert task") && s.contains("Inserted model task")
+        s.contains("Saved") && !s.contains("╭ Task settings") && s.contains("Inserted model task")
     })?;
     crate::support::record("INSERTED MODEL SAVED", true, &inserted);
     t.click_action("i Insert")?;
     let form = t.screen("mouse insert task form", |s| {
-        s.contains("Before task ID") && s.contains("Execution provider/model")
+        s.contains("Before task ID") && s.contains("╭ Insert task")
     })?;
     crate::support::record("MOUSE INSERT TASK FORM", true, &form);
     t.click("Title")?;
     type_field(&mut t, "Mouse inserted task")?;
     t.click("Goal")?;
     type_field(&mut t, "Goal")?;
-    t.click("Acceptance check")?;
+    t.click("Acceptance criteria")?;
     type_field(&mut t, "Criterion")?;
     t.click("Before task ID")?;
     type_field(&mut t, "2")?;
+    t.click("[Task settings]")?;
+    t.screen("settings", |s| s.contains("╭ Task settings"))?;
     t.click("Execution provider/model")?;
     type_field(&mut t, "codex/mouse-insert")?;
     t.click("Execution effort")?;
     type_field(&mut t, "medium")?;
     t.click("Apply")?;
     let inserted = t.screen("mouse inserted model saved", |s| {
-        !s.contains("╭ Insert task")
+        !s.contains("╭ Task settings")
             && s.contains("Mouse inserted task")
             && s.contains("codex/mouse-insert")
     })?;
@@ -4970,12 +5218,12 @@ fn queue_add_whitespace_fields_keep_project_model_default() -> Result {
         100,
         30,
     )?;
-    let form = key(&mut t, "a", "Execution provider/model")?;
+    let form = key(&mut t, "a\x14", "Default execution: codex/default")?;
     crate::support::record("WHITESPACE DEFAULT FORM", false, &form);
     let saved = submit(
         &mut t,
-        "Default whitespace task\tGoal\tCriterion\t\t  \t  \x13",
-        "╭ Add task",
+        "\x14Default whitespace task\tGoal\tCriterion\x14  \t  \x13",
+        "╭ Task settings",
         "Default whitespace task",
     )?;
     crate::support::record("WHITESPACE DEFAULT SAVED", false, &saved);
@@ -4990,12 +5238,12 @@ fn queue_add_whitespace_fields_keep_project_model_default() -> Result {
         "╭ Task models and limits",
         "Default whitespace task",
     )?;
-    let form = key(&mut t, "a", "Execution provider/model")?;
+    let form = key(&mut t, "a\x14", "Default execution: codex/default")?;
     crate::support::record("WHITESPACE EFFORT FORM", false, &form);
     let saved = submit(
         &mut t,
-        "Trimmed effort task\tGoal\tCriterion\t\t  \t  high  \x13",
-        "╭ Add task",
+        "\x14Trimmed effort task\tGoal\tCriterion\x14  \t  high  \x13",
+        "╭ Task settings",
         "Trimmed effort task",
     )?;
     crate::support::record("TRIMMED EFFORT SAVED", false, &saved);
@@ -5194,7 +5442,7 @@ fn real_instances_and_demo_never_share_task_data() -> Result {
     })?;
     submit(
         &mut demo,
-        "aDemo only\tGoal\tCheck\r",
+        "aDemo only\tGoal\tCheck\x13",
         "╭ Add task",
         "Demo only",
     )?;

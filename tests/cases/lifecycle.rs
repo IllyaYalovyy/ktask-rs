@@ -24,7 +24,7 @@ fn automatic_queue_continues_but_stops_for_human_and_questions() -> Result {
     // Waits: #1 succeeds after a provider wait, #2 is Human work, #3 asks a question.
     dataset(&mut t, "    ", "< Waits >")?;
     configure(&mut t, "\t\x01100", "Simulation step delay: 100 ms")?;
-    key(&mut t, "aFollow-up\tGoal\tCheck\r", "Queue 4 · History 0")?;
+    key(&mut t, "aFollow-up\tGoal\tCheck\x13", "Queue 4 · History 0")?;
     current(&mut t, "1", "Current #1 · Pending")?;
     key(&mut t, "r", "Current #1 · Running")?;
     t.screen("human blocks automatic queue", |s| {

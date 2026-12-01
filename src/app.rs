@@ -97,6 +97,8 @@ pub enum Action {
     Submit,
     Cancel,
     Field(usize),
+    EditorRow(usize, usize),
+    TaskSettings,
     Select(usize),
     PreviousAttempt,
     NextAttempt,
@@ -845,9 +847,17 @@ impl App {
         if self.report_key(key.code) || self.fix_key(key.code) {
             return;
         }
-        if key.code == KeyCode::Esc || (readonly && matches!(key.code, KeyCode::Char('q' | '?'))) {
+        let settings = self.dialog.as_ref().is_some_and(Dialog::settings_open);
+        let editor = self.dialog.as_ref().is_some_and(Dialog::editing_lines);
+        if (key.code == KeyCode::Esc && settings)
+            || (key.code == KeyCode::Char('t') && key.modifiers.contains(KeyModifiers::CONTROL))
+        {
+            self.act(Action::TaskSettings);
+        } else if key.code == KeyCode::Esc
+            || (readonly && matches!(key.code, KeyCode::Char('q' | '?')))
+        {
             self.act(Action::Cancel);
-        } else if key.code == KeyCode::Enter
+        } else if (key.code == KeyCode::Enter && !editor)
             || (key.code == KeyCode::Char('s') && key.modifiers.contains(KeyModifiers::CONTROL))
         {
             self.act(Action::Submit);
@@ -1117,13 +1127,20 @@ impl App {
                 if dragged {
                     return;
                 }
-                if let Some((_, action)) = self
+                if let Some(&(rect, action)) = self
                     .hits
                     .iter()
                     .rev()
                     .find(|(rect, _)| rect.contains(point))
                 {
-                    self.act(*action);
+                    if let Action::EditorRow(field, row) = action {
+                        self.selection.clear();
+                        if let Some(dialog) = &mut self.dialog {
+                            dialog.click_editor(field, row, usize::from(event.column - rect.x));
+                        }
+                    } else {
+                        self.act(action);
+                    }
                 }
             }
             MouseEventKind::ScrollUp | MouseEventKind::ScrollDown => {
@@ -1134,7 +1151,22 @@ impl App {
                     3
                 };
                 if self.dialog.is_some() {
-                    self.act(Action::Scroll(delta));
+                    let editor = self.hits.iter().find_map(|(rect, action)| match action {
+                        Action::EditorRow(field, _) if rect.contains(point) => Some(*field),
+                        _ => None,
+                    });
+                    if let Some(field) = editor {
+                        let dialog = self.dialog.as_mut().expect("open dialog");
+                        dialog.focus = field;
+                        let key = if delta < 0 {
+                            KeyCode::PageUp
+                        } else {
+                            KeyCode::PageDown
+                        };
+                        dialog.key(KeyEvent::new(key, KeyModifiers::NONE));
+                    } else {
+                        self.act(Action::Scroll(delta));
+                    }
                 } else if self.log_rect.contains(point) || self.list_rect.contains(point) {
                     for _ in 0..3 {
                         self.navigate(

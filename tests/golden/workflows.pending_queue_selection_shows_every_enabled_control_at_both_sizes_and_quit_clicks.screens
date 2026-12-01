@@ -48,20 +48,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Edit task ─────────────────────────────────────────────────────────╮
-│Title, goal, and acceptance check are required.                     │
-│Blank execution fields use defaults; with a new model, blank effort │
-│means none.                                                         │
+│Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
 │Approve the queue interaction▏                                      │
 │Goal                                                                │
 │Inspect the queue and mark the result done.                         │
-│Acceptance check                                                    │
+│                                                                    │
+│Acceptance criteria (one per line)                                  │
 │A person confirms the interaction works.                            │
+│                                                                    │
 │Kind                                                                │
 │< Human >   click / Space to change                                 │
-│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
@@ -181,25 +181,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
-[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2╭ Edit task ─────────────────────────────────────────────────────────────────╮──────────╮
-│  #1   Fai│Title, goal, and acceptance check are required.                             │          │
-│› #2   Pen│Blank execution fields use defaults; with a new model, blank effort means   │          │
-│  #3   Pen│none.                                                                       │an        │
-│  #4   Pen│Title                                                                       │          │
-│  #5   Pen│Approve the queue interaction▏                                              │queue and │
-│  #6   Pen│Goal                                                                        │ne.       │
-│  #7   Pen│Inspect the queue and mark the result done.                                 │          │
-│  #8   Pen│Acceptance check                                                            │nfirms the│
-│  #9   Pen│A person confirms the interaction works.                                    │          │
-│  #10  Pen│Kind                                                                        │          │
-│  #11  Pen│< Human >   click / Space to change                                         │0         │
-│  #12  Pen│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  #13  Pen│                                                                            │          │
-│  #14  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │ / medium │
-│  #15  Pen│                                                                            │high      │
-│  #16  Pen╰────────────────────────────────────────────────────────────────────────────╯e / high  │
-│  #17  Pending  Workspace cleanup · case 17                         ││Remediation: capable / high │
+[f Filter: ╭ Edit task ─────────────────────────────────────────────────────────────────╮
+╭ Queue · 2│Title, goal, and acceptance criteria are required.                          │──────────╮
+│  #1   Fai│Title                                                                       │          │
+│› #2   Pen│Approve the queue interaction▏                                              │          │
+│  #3   Pen│Goal                                                                        │an        │
+│  #4   Pen│Inspect the queue and mark the result done.                                 │          │
+│  #5   Pen│                                                                            │queue and │
+│  #6   Pen│                                                                            │ne.       │
+│  #7   Pen│Acceptance criteria (one per line)                                          │          │
+│  #8   Pen│A person confirms the interaction works.                                    │nfirms the│
+│  #9   Pen│                                                                            │          │
+│  #10  Pen│                                                                            │          │
+│  #11  Pen│Kind                                                                        │0         │
+│  #12  Pen│< Human >   click / Space to change                                         │          │
+│  #13  Pen│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │          │
+│  #14  Pen│                                                                            │ / medium │
+│  #15  Pen│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │high      │
+│  #16  Pen│                                                                            │e / high  │
+│  #17  Pen╰────────────────────────────────────────────────────────────────────────────╯le / high │
 │  #18  Pending  Instance isolation · case 18                        ││                            │
 │  #19  Pending  Queue pagination · case 19                          ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
@@ -336,25 +336,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
  Queue · 120 shown / 120 total · execution order
-[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 120 · M╭ Edit task ─────────────────────────────────────────────────────────────────╮────────────────────╮
-│  #1   Failed   Reco│Title, goal, and acceptance check are required.                             │eue interaction     │
-│› #2   Pending  [Hum│Blank execution fields use defaults; with a new model, blank effort means   │ Human              │
-│  #3   Pending  Choo│none.                                                                       │                    │
-│  #4   Pending  Fail│Title                                                                       │the queue and mark  │
-│  #5   Pending  Work│Approve the queue interaction▏                                              │e.                  │
-│  #6   Pending  Inst│Goal                                                                        │                    │
-│  #7   Pending  Queu│Inspect the queue and mark the result done.                                 │n confirms the      │
-│  #8   Pending  Keyb│Acceptance check                                                            │rks.                │
-│  #9   Pending  Sear│A person confirms the interaction works.                                    │                    │
-│  #10  Pending  Fail│Kind                                                                        │$0.00               │
-│  #11  Pending  Work│< Human >   click / Space to change                                         │                    │
-│  #12  Pending  Inst│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  #13  Pending  Queu│                                                                            │nomy / medium       │
-│  #14  Pending  Keyb│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e / high            │
-│  #15  Pending  Sear│                                                                            │pable / high        │
-│  #16  Pending  Fail╰────────────────────────────────────────────────────────────────────────────╯apable / high       │
-│  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
+[f Filter: All] [/ Se╭ Edit task ─────────────────────────────────────────────────────────────────╮
+╭ Queue · 2 / 120 · M│Title, goal, and acceptance criteria are required.                          │────────────────────╮
+│  #1   Failed   Reco│Title                                                                       │eue interaction     │
+│› #2   Pending  [Hum│Approve the queue interaction▏                                              │ Human              │
+│  #3   Pending  Choo│Goal                                                                        │                    │
+│  #4   Pending  Fail│Inspect the queue and mark the result done.                                 │the queue and mark  │
+│  #5   Pending  Work│                                                                            │e.                  │
+│  #6   Pending  Inst│                                                                            │                    │
+│  #7   Pending  Queu│Acceptance criteria (one per line)                                          │n confirms the      │
+│  #8   Pending  Keyb│A person confirms the interaction works.                                    │rks.                │
+│  #9   Pending  Sear│                                                                            │                    │
+│  #10  Pending  Fail│                                                                            │$0.00               │
+│  #11  Pending  Work│Kind                                                                        │                    │
+│  #12  Pending  Inst│< Human >   click / Space to change                                         │                    │
+│  #13  Pending  Queu│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │nomy / medium       │
+│  #14  Pending  Keyb│                                                                            │e / high            │
+│  #15  Pending  Sear│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │pable / high        │
+│  #16  Pending  Fail│                                                                            │apable / high       │
+│  #17  Pending  Work╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯

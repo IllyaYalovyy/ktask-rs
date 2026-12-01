@@ -2,27 +2,27 @@
  demo workspace   DEMO · MOCK DATA
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
- Queue · Ne╭ Add task ──────────────────────────────────────────────────────────────────╮
- Queue · 12│Title, goal, and acceptance check are required.                             │
-[f Filter: │Blank execution fields use defaults; with a new model, blank effort means   │
-╭ Queue · 1│none.                                                                       │──────────╮
-│› #1   Fai│Title                                                                       │heck      │
-│  #2   Pen│Copy this title▏                                                            │          │
-│  #3   Pen│Goal                                                                        │          │
+ Queue · Next #2: Approve the queue interaction
+ Queue · 12╭ Add task ──────────────────────────────────────────────────────────────────╮
+[f Filter: │Title, goal, and acceptance criteria are required.                          │
+╭ Queue · 1│Title                                                                       │──────────╮
+│› #1   Fai│Copy this title▏                                                            │heck      │
+│  #2   Pen│Goal                                                                        │          │
+│  #3   Pen│                                                                            │          │
 │  #4   Pen│                                                                            │y task on │
-│  #5   Pen│Acceptance check                                                            │ge.       │
-│  #6   Pen│                                                                            │          │
-│  #7   Pen│Kind                                                                        │ks are    │
-│  #8   Pen│< AI >   click / Space to change                                            │          │
-│  #9   Pen│Execution provider/model (blank = default)                                  │          │
-│  #10  Pen│                                                                            │8         │
-│  #11  Pen│Execution effort (optional)                                                 │          │
-│  #12  Pen│                                                                            │          │
-│  #13  Pen│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ / medium │
-│  #14  Pen│                                                                            │high      │
-│  #15  Pen│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e / high  │
-│  #16  Pen│                                                                            │le / high │
-│  #17  Pen╰────────────────────────────────────────────────────────────────────────────╯          │
+│  #5   Pen│                                                                            │ge.       │
+│  #6   Pen│Acceptance criteria (one per line)                                          │          │
+│  #7   Pen│                                                                            │ks are    │
+│  #8   Pen│                                                                            │          │
+│  #9   Pen│                                                                            │          │
+│  #10  Pen│Kind                                                                        │8         │
+│  #11  Pen│< AI >   click / Space to change                                            │          │
+│  #12  Pen│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │          │
+│  #13  Pen│                                                                            │ / medium │
+│  #14  Pen│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │high      │
+│  #15  Pen│                                                                            │e / high  │
+│  #16  Pen╰────────────────────────────────────────────────────────────────────────────╯le / high │
+│  #17  Pending  Workspace cleanup · case 17                         ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [r Retry] [F8 More actions] [Copy]
 Sent 9 characters via OSC 52 · F7: native selection fallback

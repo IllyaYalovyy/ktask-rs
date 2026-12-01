@@ -2,22 +2,22 @@
  demo workspace   DEMO · MOCK DATA
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
-│Title, goal, and acceptance check are required.                     │
+│Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
 │▏                                                                   │
 │Goal                                                                │
 │                                                                    │
-│Acceptance check                                                    │
+│                                                                    │
+│Acceptance criteria (one per line)                                  │
+│                                                                    │
 │                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
 │Before task ID                                                      │
 │                                                                    │
-│Execution provider/model (blank = default)                          │
-│                                                                    │
-│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                 │
-│                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] │
+│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
+│Alt-Up/Down: position · Esc: cancel                                 │
+│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier]       │
 │[Later]                                                             │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -28,22 +28,22 @@ q or Ctrl-C: quit
  demo workspace   DEMO · MOCK DATA
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
-│Title, goal, and acceptance check are required.                     │
+│Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
 │!界🙂 taXk▏                                                         │
 │Goal                                                                │
 │                                                                    │
-│Acceptance check                                                    │
+│                                                                    │
+│Acceptance criteria (one per line)                                  │
+│                                                                    │
 │                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
 │Before task ID                                                      │
 │                                                                    │
-│Execution provider/model (blank = default)                          │
-│                                                                    │
-│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                 │
-│                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] │
+│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
+│Alt-Up/Down: position · Esc: cancel                                 │
+│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier]       │
 │[Later]                                                             │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

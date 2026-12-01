@@ -1,4 +1,5 @@
 //! Fitting text into terminal cells: clipping, ellipsis, tails and word wrapping.
+use crate::dialog::EditorRow;
 use ratatui::text::{Line, Span};
 
 #[derive(Default)]
@@ -101,6 +102,41 @@ pub fn wrapped(text: &str, width: usize) -> Vec<String> {
             };
         }
         rows.push(current);
+    }
+    rows
+}
+
+/// Keep the source character offsets so wrapping never changes the edited text.
+pub(super) fn editor_rows(text: &str, width: usize) -> Vec<EditorRow> {
+    let mut rows = Vec::new();
+    let mut start = 0;
+    for line in text.split('\n') {
+        let mut rest = line;
+        while !rest.is_empty() {
+            let clipped = clip(rest, width);
+            if clipped.len() == rest.len() {
+                break;
+            }
+            let (end, next) = if let Some(space) = clipped.rfind(' ').filter(|&i| i > 0) {
+                (space, space + 1)
+            } else {
+                let end = clipped
+                    .len()
+                    .max(rest.chars().next().expect("nonempty").len_utf8());
+                (end, end)
+            };
+            rows.push(EditorRow {
+                start,
+                text: rest[..end].into(),
+            });
+            start += rest[..next].chars().count();
+            rest = &rest[next..];
+        }
+        rows.push(EditorRow {
+            start,
+            text: rest.into(),
+        });
+        start += rest.chars().count() + 1;
     }
     rows
 }

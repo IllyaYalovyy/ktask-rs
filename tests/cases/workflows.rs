@@ -666,7 +666,7 @@ fn mouse_crud_cancel_copy_and_modal_focus() -> Result {
     key(&mut t, "Mouse task", "Mouse task")?;
     focus(&mut t, "Goal")?;
     key(&mut t, "Mouse goal", "Mouse goal")?;
-    focus(&mut t, "Acceptance check")?;
+    focus(&mut t, "Acceptance criteria")?;
     key(&mut t, "Mouse check", "Mouse check")?;
     click(&mut t, "Kind", "< Human >")?;
     click(&mut t, "Apply", "#241 saved")?;
@@ -973,9 +973,47 @@ fn configuration_validation_cancel_mouse_toggle_and_empty_state() -> Result {
     let empty = key(&mut t, "1", "No current task.")?;
     crate::support::record("EMPTY WORKSPACE", true, &empty);
     click(&mut t, "a Add", "Add task")?;
-    key(&mut t, "First task\tGoal\tCheck\r", "saved")?;
+    key(&mut t, "First task\tGoal\tCheck\x13", "saved")?;
     current(&mut t, "1", "Current #241 · Pending")?;
     quit(&mut t)
+}
+
+#[test]
+fn demo_edit_settings_clear_execution_to_defaults() -> Result {
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open(cols, rows)?;
+            ready(&t)?;
+            key(&mut t, "e\x14\x01custom\t\x01high\x13", "#1 saved")?;
+            if mouse {
+                click(&mut t, "e Edit", "╭ Edit task")?;
+                click(&mut t, "Task settings", "╭ Task settings")?;
+            } else {
+                t.send("e\x14")?;
+            }
+            let settings = t.screen("demo Edit shows pinned and default execution", |s| {
+                s.contains("╭ Task settings")
+                    && s.contains("Default execution: economy / medium")
+                    && s.contains("custom▏")
+            })?;
+            support::record("DEMO EDIT TASK SETTINGS DEFAULTS", mouse, &settings);
+            if mouse {
+                t.send("\x01")?;
+                focus(&mut t, "Execution effort")?;
+                t.send("\x01")?;
+                t.click("Apply")?;
+            } else {
+                t.send("\x01\t\x01\x13")?;
+            }
+            closed(&t, "╭ Task settings", "╭ Workflow ")?;
+            t.send("e\x14")?;
+            t.screen("demo restored the default", |s| {
+                s.contains("╭ Task settings") && s.contains("economy▏") && s.contains("medium")
+            })?;
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
 }
 
 #[test]
@@ -1055,7 +1093,7 @@ fn mouse_insertion_positions_paste_and_pending_breakdown() -> Result {
     )?;
     focus(&mut t, "Goal")?;
     key(&mut t, "Goal from mouse form", "Goal from mouse form")?;
-    focus(&mut t, "Acceptance check")?;
+    focus(&mut t, "Acceptance criteria")?;
     key(&mut t, "All checks pass", "All checks pass")?;
     click(&mut t, "Earlier", "after #119 / before #120")?;
     click(&mut t, "Later", "after #120 / before end")?;

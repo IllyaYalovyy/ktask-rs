@@ -1016,17 +1016,29 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
         } else {
             t.send("a")?;
         }
-        let form = t.screen("add form", |s| s.contains("Review lens 1"))?;
-        crate::support::record("LENS TASK FORM", mouse, &form);
-        assert!(form.contains("< Project default >"), "{form}");
+        t.screen("add form", |s| s.contains("╭ Add task"))?;
         t.send(&format!(
             "Chosen lenses\t{}\tresult.txt contains verified",
             "Create result.txt containing verified"
         ))?;
-        // Keyboard: Kind, model, effort, approval and category come before the lens fields;
-        // by mouse the first click on a lens choice takes the focus.
+        t.screen("task text entered", |s| {
+            s.contains("result.txt contains verified▏")
+        })?;
+        if mouse {
+            t.click("Task settings")?;
+        } else {
+            t.send("\x14")?;
+        }
+        let form = t.screen("task settings", |s| s.contains("Review lens 1"))?;
+        crate::support::record("LENS TASK FORM", mouse, &form);
+        assert!(form.contains("< Project default >"), "{form}");
+        assert!(
+            form.contains("Default review lenses: security, simplicity"),
+            "{form}"
+        );
+        // Model, effort and category precede the lens fields.
         if !mouse {
-            t.send("\t\t\t\t\t\t")?;
+            t.send("\t\t\t")?;
         }
         let first: Vec<&str> = ["Project default", "None (ordinary review)"]
             .into_iter()
@@ -1037,10 +1049,12 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
             t.send("\t")?;
         }
         cycle(&mut t, mouse, "Review lens 2", &later, 0, 2)?;
-        let filled = t.current_screen();
+        let filled = t.screen("task lenses selected", |s| {
+            choice_line(s, "Review lens 2").is_some_and(|line| line.contains("< security >"))
+        })?;
         crate::support::record("LENS TASK FORM FILLED", mouse, &filled);
         apply(&mut t, mouse)?;
-        t.screen("task saved", |s| !s.contains("Add task"))?;
+        t.screen("task saved", |s| !s.contains("╭ Task settings"))?;
         let created = f.ok(&["show", "1"])?;
         assert_eq!(
             lens_names(&created),

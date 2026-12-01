@@ -270,29 +270,11 @@ impl App {
                 self.dialog = None;
             }
             Action::Submit => self.submit_dialog(),
+            Action::EditorRow(_, _) => {} // Mouse coordinates are handled in App::mouse.
+            Action::TaskSettings | Action::Fields(_) | Action::Field(_) => {
+                self.form_action(action);
+            }
             Action::Position(delta) => self.adjust_position(delta),
-            Action::Fields(delta) => {
-                if let Some(dialog) = &mut self.dialog {
-                    dialog.focus = dialog
-                        .focus
-                        .saturating_add_signed(delta as isize * dialog.field_capacity as isize)
-                        .min(dialog.fields.len().saturating_sub(1));
-                }
-            }
-            Action::Field(index) => {
-                if let Some(dialog) = &mut self.dialog {
-                    dialog.focus = index;
-                    if let DialogKind::Inspect { search_active, .. } = &mut dialog.kind {
-                        *search_active = true;
-                    }
-                    if let Some(field) = dialog.fields.get_mut(index) {
-                        if !field.choices.is_empty() {
-                            dialog.error.clear();
-                        }
-                        field.cycle();
-                    }
-                }
-            }
             Action::Scroll(delta) => {
                 if let Some(dialog) = &mut self.dialog {
                     if let DialogKind::Move(proposal) = &mut dialog.kind {
@@ -432,6 +414,43 @@ impl App {
                 Ok(None) => {}
                 Err(error) => self.message(error),
             },
+        }
+    }
+
+    fn form_action(&mut self, action: Action) {
+        let Some(dialog) = &mut self.dialog else {
+            return;
+        };
+        match action {
+            Action::TaskSettings => dialog.toggle_task_settings(),
+            Action::Fields(delta) => {
+                let visible = dialog.visible_fields();
+                let settings = dialog.settings_open();
+                let start = if settings {
+                    dialog.field_offset
+                } else {
+                    dialog.focus
+                };
+                dialog.focus = start
+                    .saturating_add_signed(delta as isize * dialog.field_capacity as isize)
+                    .clamp(visible.start, visible.end.saturating_sub(1));
+                if settings {
+                    dialog.field_offset = dialog.focus;
+                }
+            }
+            Action::Field(index) => {
+                dialog.focus = index;
+                if let DialogKind::Inspect { search_active, .. } = &mut dialog.kind {
+                    *search_active = true;
+                }
+                if let Some(field) = dialog.fields.get_mut(index) {
+                    if !field.choices.is_empty() {
+                        dialog.error.clear();
+                    }
+                    field.cycle();
+                }
+            }
+            _ => unreachable!(),
         }
     }
 

@@ -198,6 +198,21 @@ pub struct Field {
     pub value: String,
     pub choices: Vec<String>,
     pub cursor: usize,
+    pub editor: Option<Editor>,
+}
+
+#[derive(Default)]
+pub struct Editor {
+    pub rows: Vec<EditorRow>,
+    pub offset: usize,
+    pub height: usize,
+    // Revisions authored through the CLI can have line breaks within a criterion.
+    continuations: Vec<usize>,
+}
+
+pub struct EditorRow {
+    pub start: usize,
+    pub text: String,
 }
 
 impl Field {
@@ -207,7 +222,49 @@ impl Field {
             value: value.into(),
             choices: Vec::new(),
             cursor: value.chars().count(),
+            editor: None,
         }
+    }
+    pub fn multiline(label: &str, value: &str) -> Self {
+        Self {
+            editor: Some(Editor::default()),
+            ..Self::text(label, value)
+        }
+    }
+
+    pub fn criteria(label: &str, criteria: &[String]) -> Self {
+        let mut field = Self::multiline(label, &criteria.join("\n"));
+        let editor = field.editor.as_mut().expect("multiline field");
+        let mut start = 0;
+        for criterion in criteria {
+            for (index, ch) in criterion.chars().enumerate() {
+                if ch == '\n' {
+                    editor.continuations.push(start + index);
+                }
+            }
+            start += criterion.chars().count() + 1;
+        }
+        field
+    }
+
+    pub fn criterion_lines(&self) -> Vec<String> {
+        let editor = self.editor.as_ref().expect("multiline criteria");
+        let mut continuation = editor.continuations.iter().peekable();
+        let mut criteria = Vec::new();
+        let mut line = String::new();
+        for (index, ch) in self.value.chars().enumerate() {
+            if ch != '\n' || continuation.next_if_eq(&&index).is_some() {
+                line.push(ch);
+            } else if line.trim().is_empty() {
+                line.clear();
+            } else {
+                criteria.push(std::mem::take(&mut line));
+            }
+        }
+        if !line.trim().is_empty() {
+            criteria.push(line);
+        }
+        criteria
     }
     pub fn choice(label: &str, choices: &[&str], value: &str) -> Self {
         Self {
@@ -237,34 +294,123 @@ impl Field {
             }
             return;
         }
-        let mut chars: Vec<_> = self.value.chars().collect();
+        let len = self.value.chars().count();
         if key.modifiers.contains(KeyModifiers::CONTROL) {
-            if key.code == KeyCode::Char('a') {
-                chars.clear();
-                self.cursor = 0;
-            }
-        } else {
             match key.code {
-                KeyCode::Char(ch) if !ch.is_control() && chars.len() < 8000 => {
-                    chars.insert(self.cursor, ch);
-                    self.cursor += 1;
-                }
-                KeyCode::Backspace if self.cursor > 0 => {
-                    self.cursor -= 1;
-                    chars.remove(self.cursor);
-                }
-                KeyCode::Delete if self.cursor < chars.len() => {
-                    chars.remove(self.cursor);
-                }
-                KeyCode::Left => self.cursor = self.cursor.saturating_sub(1),
-                KeyCode::Right => self.cursor = (self.cursor + 1).min(chars.len()),
-                KeyCode::Home => self.cursor = 0,
-                KeyCode::End => self.cursor = chars.len(),
+                KeyCode::Char('a') => self.replace(0..len, ""),
+                KeyCode::Home if self.editor.is_some() => self.cursor = 0,
+                KeyCode::End if self.editor.is_some() => self.cursor = len,
                 _ => {}
             }
+            return;
         }
-        self.value = chars.into_iter().collect();
+        if let Some(cursor) = self
+            .editor
+            .as_ref()
+            .and_then(|editor| editor.navigate(self.cursor, key.code))
+        {
+            self.cursor = cursor;
+            return;
+        }
+        match key.code {
+            KeyCode::Char(ch) if !ch.is_control() && len < 8000 => {
+                self.replace(self.cursor..self.cursor, ch.encode_utf8(&mut [0; 4]));
+            }
+            KeyCode::Enter if self.editor.is_some() && len < 8000 => {
+                self.replace(self.cursor..self.cursor, "\n");
+            }
+            KeyCode::Backspace if self.cursor > 0 => self.replace(self.cursor - 1..self.cursor, ""),
+            KeyCode::Delete if self.cursor < len => self.replace(self.cursor..self.cursor + 1, ""),
+            KeyCode::Left => self.cursor = self.cursor.saturating_sub(1),
+            KeyCode::Right => self.cursor = (self.cursor + 1).min(len),
+            KeyCode::Home => self.cursor = 0,
+            KeyCode::End => self.cursor = len,
+            _ => {}
+        }
     }
+
+    fn replace(&mut self, range: std::ops::Range<usize>, text: &str) {
+        let byte = |index| {
+            self.value
+                .char_indices()
+                .nth(index)
+                .map_or(self.value.len(), |(i, _)| i)
+        };
+        let len = text.chars().count();
+        self.value
+            .replace_range(byte(range.start)..byte(range.end), text);
+        if let Some(editor) = &mut self.editor {
+            editor.continuations.retain_mut(|index| {
+                if *index >= range.end {
+                    *index = *index - range.len() + len;
+                    true
+                } else {
+                    *index < range.start
+                }
+            });
+        }
+        self.cursor = range.start + len;
+    }
+
+    pub fn paste(&mut self, text: &str) {
+        if !self.choices.is_empty() {
+            return;
+        }
+        let multiline = self.editor.is_some();
+        let text = text.replace("\r\n", if multiline { "\n" } else { "  " });
+        let room = 8000_usize.saturating_sub(self.value.chars().count());
+        let pasted: String = text
+            .chars()
+            .take(room)
+            .map(|ch| match ch {
+                '\r' | '\n' if multiline => '\n',
+                ch if ch.is_control() => ' ',
+                ch => ch,
+            })
+            .collect();
+        self.replace(self.cursor..self.cursor, &pasted);
+    }
+}
+
+impl Editor {
+    fn navigate(&self, cursor: usize, key: KeyCode) -> Option<usize> {
+        let row = self.row_at(cursor);
+        let start = self.rows.get(row)?.start;
+        let target = match key {
+            KeyCode::Up => row.saturating_sub(1),
+            KeyCode::Down => row + 1,
+            KeyCode::PageUp => row.saturating_sub(self.height),
+            KeyCode::PageDown => row + self.height,
+            KeyCode::Home => return Some(start),
+            KeyCode::End => return Some(self.end_of(row)),
+            _ => return None,
+        }
+        .min(self.rows.len() - 1);
+        Some((self.rows[target].start + cursor - start).min(self.end_of(target)))
+    }
+
+    pub fn row_at(&self, cursor: usize) -> usize {
+        self.rows
+            .partition_point(|row| row.start <= cursor)
+            .saturating_sub(1)
+    }
+
+    pub fn end_of(&self, row: usize) -> usize {
+        let end = self.rows[row].start + self.rows[row].text.chars().count();
+        // At a hard wrap, the cursor at the boundary belongs to the next row.
+        if self.rows.get(row + 1).is_some_and(|next| next.start == end) {
+            end.saturating_sub(1)
+        } else {
+            end
+        }
+    }
+}
+
+pub struct TaskSettings {
+    pub first_field: usize,
+    pub body: String,
+    pub open: bool,
+    author_focus: usize,
 }
 
 pub struct Dialog {
@@ -281,6 +427,7 @@ pub struct Dialog {
     pub field_capacity: usize,
     /// At most this many fields show at once, even when more would fit.
     pub field_limit: Option<usize>,
+    pub task_settings: Option<TaskSettings>,
 }
 
 impl Dialog {
@@ -298,16 +445,86 @@ impl Dialog {
             field_offset: 0,
             field_capacity: 1,
             field_limit: None,
+            task_settings: None,
+        }
+    }
+
+    pub fn task_settings(&mut self, body: String, fields: Vec<Field>) {
+        self.task_settings = Some(TaskSettings {
+            first_field: self.fields.len(),
+            body,
+            open: false,
+            author_focus: 0,
+        });
+        self.fields.extend(fields);
+    }
+
+    pub fn visible_fields(&self) -> std::ops::Range<usize> {
+        match &self.task_settings {
+            Some(settings) if settings.open => settings.first_field..self.fields.len(),
+            Some(settings) => 0..settings.first_field,
+            None => 0..self.fields.len(),
+        }
+    }
+
+    pub fn settings_open(&self) -> bool {
+        self.task_settings
+            .as_ref()
+            .is_some_and(|settings| settings.open)
+    }
+
+    pub fn toggle_task_settings(&mut self) {
+        if let Some(settings) = &mut self.task_settings {
+            settings.open = !settings.open;
+            if settings.open {
+                settings.author_focus = self.focus;
+                self.focus = settings.first_field;
+            } else {
+                self.focus = settings.author_focus;
+            }
+            self.field_offset = self.visible_fields().start;
+            self.scroll = 0;
+        }
+    }
+
+    pub fn editing_lines(&self) -> bool {
+        self.fields
+            .get(self.focus)
+            .is_some_and(|field| field.editor.is_some())
+    }
+
+    pub fn click_editor(&mut self, index: usize, row: usize, column: usize) {
+        let focused = index == self.focus;
+        self.focus = index;
+        let field = &mut self.fields[index];
+        if let Some(editor) = &field.editor {
+            let line = &editor.rows[row];
+            let mut cells = 0;
+            let chars = line
+                .text
+                .chars()
+                .enumerate()
+                .take_while(|(offset, ch)| {
+                    if focused && line.start + offset == field.cursor {
+                        cells += 1; // Visible cursor marker.
+                    }
+                    cells += ratatui::text::Span::raw(ch.to_string()).width();
+                    cells <= column
+                })
+                .count();
+            field.cursor = (line.start + chars).min(editor.end_of(row));
         }
     }
     /// The trimmed value of the field labelled `label`; every form reads its own labels.
     pub fn get(&self, label: &str) -> &str {
+        self.field(label).value.trim()
+    }
+
+    pub(crate) fn field(&self, label: &str) -> &Field {
         self.fields
             .iter()
             .find(|field| field.label == label)
             .unwrap_or_else(|| panic!("{} has no field {label:?}", self.title))
-            .value
-            .trim()
     }
     pub fn key(&mut self, key: KeyEvent) {
         if matches!(
@@ -337,12 +554,26 @@ impl Dialog {
                 _ => {}
             }
         }
+        let visible = self.visible_fields();
+        let editor = self.editing_lines();
         match key.code {
-            KeyCode::Tab | KeyCode::Down if !self.fields.is_empty() => {
-                self.focus = (self.focus + 1) % self.fields.len()
+            KeyCode::Tab | KeyCode::Down
+                if !visible.is_empty() && (key.code == KeyCode::Tab || !editor) =>
+            {
+                self.focus = if self.focus + 1 == visible.end {
+                    visible.start
+                } else {
+                    self.focus + 1
+                };
             }
-            KeyCode::BackTab | KeyCode::Up if !self.fields.is_empty() => {
-                self.focus = (self.focus + self.fields.len() - 1) % self.fields.len()
+            KeyCode::BackTab | KeyCode::Up
+                if !visible.is_empty() && (key.code == KeyCode::BackTab || !editor) =>
+            {
+                self.focus = if self.focus == visible.start {
+                    visible.end - 1
+                } else {
+                    self.focus - 1
+                };
             }
             KeyCode::Down | KeyCode::Char('j') if self.fields.is_empty() => {
                 self.scroll = (self.scroll + 1).min(self.max_scroll)
@@ -350,8 +581,8 @@ impl Dialog {
             KeyCode::Up | KeyCode::Char('k') if self.fields.is_empty() => {
                 self.scroll = self.scroll.saturating_sub(1)
             }
-            KeyCode::PageDown => self.scroll = (self.scroll + 8).min(self.max_scroll),
-            KeyCode::PageUp => self.scroll = self.scroll.saturating_sub(8),
+            KeyCode::PageDown if !editor => self.scroll = (self.scroll + 8).min(self.max_scroll),
+            KeyCode::PageUp if !editor => self.scroll = self.scroll.saturating_sub(8),
             KeyCode::Home if self.fields.is_empty() => self.scroll = 0,
             KeyCode::End if self.fields.is_empty() => self.scroll = self.max_scroll,
             _ => {
@@ -393,9 +624,8 @@ impl Dialog {
 
     /// The field that sets where to insert a task.
     pub fn position_field(&self) -> Option<usize> {
-        self.fields
-            .iter()
-            .position(|field| field.label == crate::forms::BEFORE)
+        self.visible_fields()
+            .find(|&index| self.fields[index].label == crate::forms::BEFORE)
     }
 
     pub fn paste(&mut self, text: &str) {
@@ -414,17 +644,8 @@ impl Dialog {
                 excerpt.clear();
             }
         }
-        if let Some(field) = self
-            .fields
-            .get_mut(self.focus)
-            .filter(|f| f.choices.is_empty())
-        {
-            for ch in text
-                .chars()
-                .map(|ch| if ch.is_control() { ' ' } else { ch })
-            {
-                field.key(KeyEvent::new(KeyCode::Char(ch), KeyModifiers::NONE));
-            }
+        if let Some(field) = self.fields.get_mut(self.focus) {
+            field.paste(text);
         }
     }
 }
@@ -434,4 +655,29 @@ impl Dialog {
 pub struct BuildCachePlan {
     pub expected: crate::application::configuration::CacheMaintenance,
     pub command: Option<String>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn criteria_keep_old_embedded_breaks_and_split_new_breaks() {
+        let mut field = Field::criteria("Criteria", &["First\ncontinued".into(), "Second".into()]);
+        field.cursor = 0;
+        field.paste("新\r\n\r\n");
+        field.key(KeyEvent::new(KeyCode::End, KeyModifiers::CONTROL));
+        field.key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
+        field.paste("Third");
+        assert_eq!(
+            field.criterion_lines(),
+            ["新", "First\ncontinued", "Second", "Third"]
+        );
+        field.cursor = "新\n\nFirst".chars().count();
+        field.key(KeyEvent::new(KeyCode::Delete, KeyModifiers::NONE));
+        assert_eq!(
+            field.criterion_lines(),
+            ["新", "Firstcontinued", "Second", "Third"]
+        );
+    }
 }

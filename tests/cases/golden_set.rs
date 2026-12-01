@@ -490,6 +490,24 @@ fn a_duration_wrapped_by_its_width_reads_like_a_short_one() {
 }
 
 #[test]
+fn a_rail_time_cut_by_a_dialog_reads_as_a_zero_time() {
+    let none = Volatile {
+        paths: &[],
+        checkout: "/nowhere/to/be/seen",
+        version: "9.9.9",
+    };
+    let cut = |rail: &str| normalise::normalise(&format!("│{rail}│found → install│\n"), &none);
+    assert_eq!(cut("✓ Setup  1"), "│✓ Setup  0│found → install│\n");
+    assert_eq!(cut("✓ Setup 12"), cut("✓ Setup  0"));
+    assert_eq!(cut("✗ Repair!×2 4"), cut("✗ Repair!×2  "));
+    // A whole time is a duration, and a stage or repeat count that ends the pane is no time.
+    assert_eq!(cut("✓ Setup  1s"), "│✓ Setup <t>│found → install│\n");
+    for whole in ["✓ Repair×2", "✓ Setup ", "○ Verify", "✓ Setup   ?"] {
+        assert_eq!(cut(whole), format!("│{whole}│found → install│\n"));
+    }
+}
+
+#[test]
 fn only_what_a_storage_pause_measured_reads_as_zeros() {
     let none = Volatile {
         paths: &[],

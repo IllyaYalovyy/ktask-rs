@@ -1,33 +1,33 @@
 @@ KEYBOARD NEW TASK FORM · 100x30 · keyboard
  project
- 0 Projects╭ Add task ──────────────────────────────────────────────────────────────────╮
- No current│Save creates a task in this project. Blank execution fields use project     │
- Queue · no│defaults; with a new model, blank effort means none.                        │
- Current Ta│Title                                                                       │
-           │▏                                                                           │
-╭ Ready ───│Goal                                                                        │──────────╮
-│No current│                                                                            │          │
-│Set up thi│Acceptance check                                                            │          │
-│          │                                                                            │          │
-│          │Kind                                                                        │          │
-│          │< AI >   click / Space to change                                            │          │
-│          │Execution provider/model (blank = default)                                  │          │
-│          │                                                                            │          │
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current╭ Task settings ─────────────────────────────────────────────────────────────╮
+ Queue · no│Default execution: claude/sonnet / high                                     │
+ Current Ta│Blank model uses default; a custom model uses the entered effort.           │
+           │Default category: AI → code, Docs → documents, Human → none                 │
+╭ Ready ───│Default review lenses: none (ordinary review)                               │──────────╮
+│No current│Execution provider/model                                                    │          │
+│Set up thi│▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │
 │          │                                                                            │          │
-│          │Approval                                                                    │          │
-│          │< Ready >   click / Space to change                                         │          │
 │          │Work category                                                               │          │
 │          │< Default >   click / Space to change                                       │          │
 │          │Review lens 1                                                               │          │
 │          │< Project default >   click / Space to change                               │          │
 │          │Review lens 2                                                               │          │
 │          │< - >   click / Space to change                                             │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│          │                                                                            │          │
-╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
-[u Readines│                                                                            │
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+│          │Review lens 3                                                               │          │
+│          │< - >   click / Space to change                                             │          │
+│          │Review lens 4                                                               │          │
+│          │< - >   click / Space to change                                             │          │
+│          │Review lens 5                                                               │          │
+│          │< - >   click / Space to change                                             │          │
+│          │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │          │
+│          │Tab: field · Space: choice                                                  │          │
+│          │[Back] [Copy] [Apply] [Up] [Down]                                           │          │
+╰──────────│                                                                            │──────────╯
+[u Readines╰────────────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD MODEL SAVED · 100x30 · keyboard
  project
@@ -62,34 +62,34 @@ Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE NEW TASK FORM · 100x30 · mouse
  project
- 0 Projects╭ Add task ──────────────────────────────────────────────────────────────────╮
- Current #1│Save creates a task in this project. Blank execution fields use project     │
- Queue · la│defaults; with a new model, blank effort means none.                        │
- Queue · 1 │Title                                                                       │
-[f Filter: │▏                                                                           │
-╭ Queue · 1│Goal                                                                        │──────────╮
-│› #1   Pen│                                                                            │k         │
-│          │Acceptance check                                                            │ct check ·│
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ Queue · 1 ╭ Add task ──────────────────────────────────────────────────────────────────╮
+[f Filter: │Needs review saves a draft.                                                 │
+╭ Queue · 1│Title                                                                       │──────────╮
+│› #1   Pen│▏                                                                           │k         │
+│          │Goal                                                                        │ct check ·│
 │          │                                                                            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Acceptance criteria (one per line)                                          │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │                                                                            │ yet      │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
-│          │Execution provider/model (blank = default)                                  │          │
-│          │                                                                            │          │
-│          │Execution effort (optional)                                                 │          │
-│          │                                                                            │ yet      │
-│          │Approval                                                                    │          │
+│          │Approval                                                                    │orker /   │
 │          │< Ready >   click / Space to change                                         │          │
-│          │Work category                                                               │orker /   │
-│          │< Default >   click / Space to change                                       │          │
-│          │Review lens 1                                                               │s / high  │
-│          │< Project default >   click / Space to change                               │/sonnet / │
-│          │Review lens 2                                                               │          │
-│          │< - >   click / Space to change                                             │e/fable / │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│          │                                                                            │          │
-╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
-#1 [u Readi│                                                                            │
-Saved      ╰────────────────────────────────────────────────────────────────────────────╯
+│          │Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │s / high  │
+│          │                                                                            │/sonnet / │
+│          │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │          │
+│          │                                                                            │e/fable / │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#1 [u Readiness] [F8 More actions]
+Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE MODEL SAVED · 100x30 · mouse
  project
@@ -155,34 +155,34 @@ Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERT TASK FORM · 100x30 · mouse
  project
- 0 Projects╭ Insert task ───────────────────────────────────────────────────────────────╮
- Current #3│Position: after #2 / before end                                             │
- Queue · Ne│Save creates a task in this project. Blank execution fields use project     │
- Queue · 3 │Title                                                                       │
-[f Filter: │▏                                                                           │
-╭ Queue · 1│Goal                                                                        │──────────╮
-│› #3   Pen│                                                                            │k         │
-│  #1   Pen│Acceptance check                                                            │ct check ·│
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #3 · Pending   |   Queue 3 · History 0
+ Queue · Ne╭ Insert task ───────────────────────────────────────────────────────────────╮
+ Queue · 3 │Position: after #2 / before end                                             │
+[f Filter: │Needs review saves a draft.                                                 │
+╭ Queue · 1│Title                                                                       │──────────╮
+│› #3   Pen│▏                                                                           │k         │
+│  #1   Pen│Goal                                                                        │ct check ·│
 │  #2   Pen│                                                                            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Acceptance criteria (one per line)                                          │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │                                                                            │ yet      │
 │          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
-│          │Before task ID                                                              │          │
+│          │Before task ID                                                              │nsert /   │
 │          │                                                                            │          │
-│          │Execution provider/model (blank = default)                                  │          │
-│          │                                                                            │ yet      │
-│          │Execution effort (optional)                                                 │          │
+│          │Approval                                                                    │s / high  │
+│          │< Ready >   click / Space to change                                         │/sonnet / │
+│          │Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │          │
+│          │Alt-Up/Down: position · Esc: cancel                                         │e/fable / │
+│          │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]       │          │
 │          │                                                                            │          │
-│          │Approval                                                                    │nsert /   │
-│          │< Ready >   click / Space to change                                         │          │
-│          │Work category                                                               │s / high  │
-│          │< Default >   click / Space to change                                       │/sonnet / │
-│          │Review lens 1                                                               │          │
-│          │< Project default >   click / Space to change                               │e/fable / │
-│          │Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │          │
-│          │                                                                            │          │
-╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +] [Earlier] [Later] │──────────╯
-#3 [u Readi│                                                                            │
-Saved      ╰────────────────────────────────────────────────────────────────────────────╯
+╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
+#3 [u Readiness] [F8 More actions]
+Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERTED MODEL SAVED · 100x30 · mouse
  project

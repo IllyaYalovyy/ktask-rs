@@ -223,20 +223,19 @@ pub(crate) fn task_form(
     action: Action,
     stored: &BTreeMap<usize, domain::Task>,
     choices: &FormChoices,
-    destination: &str,
+    execution_default: Option<&domain::ModelConfig>,
 ) -> Dialog {
     let task = screen.target(action).filter(|_| action == Action::Edit);
     let body = if task.is_none() {
-        format!(
-            "Save creates a task {destination}. Blank execution fields use project defaults; with a new model, blank effort means none.\nNeeds review creates a draft."
-        )
+        "Needs review saves a draft."
     } else {
-        format!(
-            "Save commits a new revision {destination}. Earlier attempts remain unchanged.\nNeeds review creates a draft; any previous ready revision stays usable."
-        )
+        "Needs review saves a draft. Previous ready revisions stay usable."
     };
-    let mut dialog = forms::task(action, task, &body);
     let stored = task.and_then(|task| stored.get(&task.id));
+    let criteria = stored.map_or(&[][..], |task| {
+        task.definition().definition.criteria.as_slice()
+    });
+    let mut dialog = forms::task(action, task, body, Field::criteria(forms::CHECK, criteria));
     let ready = stored.is_none_or(|t| t.definition().lifecycle == "ready");
     dialog.fields.push(Field::choice(
         APPROVAL,
@@ -249,12 +248,32 @@ pub(crate) fn task_form(
     if let Some(name) = current.as_ref().filter(|n| !names.contains(n)) {
         names.push(name.clone());
     }
-    dialog.fields.push(Field::choice(
+    let pinned = stored.and_then(|task| task.definition().definition.models[0].as_ref());
+    let mut settings = forms::execution_fields(
+        &pinned
+            .map(domain::ModelConfig::identifier)
+            .unwrap_or_default(),
+        pinned
+            .and_then(|model| model.effort.as_deref())
+            .unwrap_or_default(),
+    );
+    settings.push(Field::choice(
         forms::CATEGORY,
         &names.iter().map(String::as_str).collect::<Vec<_>>(),
         current.as_deref().unwrap_or(forms::DEFAULT_CATEGORY),
     ));
-    dialog.fields.extend(lens_slots(stored, choices));
+    settings.extend(lens_slots(stored, choices));
+    let execution = model::role_setting("Default execution", execution_default);
+    let execution_hint = forms::EXECUTION_DEFAULT_HINT;
+    let lenses = if choices.lens_defaults.is_empty() {
+        "none (ordinary review)".into()
+    } else {
+        choices.lens_defaults.join(", ")
+    };
+    dialog.task_settings(
+        format!("{execution}\n{execution_hint}\nDefault category: AI → code, Docs → documents, Human → none\nDefault review lenses: {lenses}"),
+        settings,
+    );
     dialog.expected = stored.map(versioned);
     dialog
 }
@@ -271,10 +290,10 @@ fn lens_slots(stored: Option<&domain::Task>, choices: &FormChoices) -> Vec<Field
                 .collect()
         })
         .unwrap_or_default();
-    let mut fields = lens_ui::slots(&pinned, &choices.lenses, true);
     // An edited task that pinned no lens while the project defaults select some chose the
     // ordinary review; keep that choice rather than silently adopting the defaults.
-    if stored.is_some() && pinned.is_empty() && !choices.lens_defaults.is_empty() {
+    let mut fields = lens_ui::slots(&pinned, &choices.lenses, true);
+    if stored.is_some() && pinned.is_empty() {
         fields[0].value = lens_ui::NO_LENS.into();
     }
     fields

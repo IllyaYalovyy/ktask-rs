@@ -386,15 +386,21 @@ impl DemoWorkspace {
         id: Option<usize>,
         insert: bool,
     ) -> Result<(), String> {
-        let (title, goal, check) = (
-            dialog.get(forms::TITLE),
-            dialog.get(forms::GOAL),
-            dialog.get(forms::CHECK),
-        );
-        if title.is_empty() || goal.is_empty() || check.is_empty() {
-            return Err("Title, goal, and acceptance check are required".into());
+        let title = dialog.get(forms::TITLE);
+        let goal = &dialog.field(forms::GOAL).value;
+        let check = dialog.get(forms::CHECK);
+        if title.is_empty() || goal.trim().is_empty() || check.is_empty() {
+            return Err("Title, goal, and acceptance criteria are required".into());
         }
         let kind = Kind::from_label(dialog.get(forms::KIND)).unwrap_or(Kind::Ai);
+        let (model, effort) = (dialog.get(forms::MODEL), dialog.get(forms::EFFORT));
+        let [mut execution, ..] = crate::presentation::Settings::default().models;
+        if !model.is_empty() {
+            execution.name = model.into();
+            execution.effort = (!effort.is_empty()).then(|| effort.into());
+        } else if !effort.is_empty() {
+            execution.effort = Some(effort.into());
+        }
         let id = if let Some(id) = id {
             let task = screen
                 .queue
@@ -409,6 +415,7 @@ impl DemoWorkspace {
             revision.goal = goal.into();
             revision.check = check.into();
             revision.kind = kind;
+            revision.settings.models[0] = execution;
             revision.actor = "Human: owner".into();
             revision.state = if task.ready().is_some() {
                 RevisionState::Ready
@@ -430,14 +437,7 @@ impl DemoWorkspace {
             revision.goal = goal.into();
             revision.check = check.into();
             revision.kind = kind;
-            let (model, effort) = (dialog.get(forms::MODEL), dialog.get(forms::EFFORT));
-            let execution = &mut revision.settings.models[0];
-            if !model.is_empty() {
-                execution.name = model.into();
-                execution.effort = (!effort.is_empty()).then(|| effort.into());
-            } else if !effort.is_empty() {
-                execution.effort = Some(effort.into());
-            }
+            revision.settings.models[0] = execution;
             screen.queue.insert(position, task);
             id
         };
@@ -814,11 +814,25 @@ impl Backend for DemoWorkspace {
     fn open(&mut self, screen: &mut Screen, action: Action) -> Result<Option<Dialog>, String> {
         let target = screen.target(action);
         Ok(match action {
-            Action::Add | Action::Insert | Action::Edit => Some(forms::task(
-                action,
-                target.filter(|_| action == Action::Edit),
-                "Title, goal, and acceptance check are required.\nBlank execution fields use defaults; with a new model, blank effort means none.",
-            )),
+            Action::Add | Action::Insert | Action::Edit => {
+                let task = target.filter(|_| action == Action::Edit);
+                let criteria = Field::multiline(
+                    forms::CHECK,
+                    task.map_or("", |task| task.definition().check.as_str()),
+                );
+                let mut dialog = forms::task(action, task, "Title, goal, and acceptance criteria are required.", criteria);
+                let defaults = crate::presentation::Settings::default();
+                let default = &defaults.models[0];
+                let pinned = task.map(|task| &task.definition().settings.models[0]);
+                dialog.task_settings(
+                    format!("{}\n{}", crate::presentation::role_model("Default execution", Some((&default.name, default.effort.as_deref()))), forms::EXECUTION_DEFAULT_HINT),
+                    forms::execution_fields(
+                        pinned.map_or("", |model| model.name.as_str()),
+                        pinned.and_then(|model| model.effort.as_deref()).unwrap_or_default(),
+                    ),
+                );
+                Some(dialog)
+            }
             Action::Move => target.map(|task| forms::move_task(&screen.queue, task)),
             Action::Reject => target.map(|task| forms::reject(task.id)),
             Action::Models => target.map(Self::models_form),

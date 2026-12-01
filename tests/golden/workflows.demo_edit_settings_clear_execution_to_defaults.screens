@@ -1,0 +1,54 @@
+@@ DEMO EDIT TASK SETTINGS DEFAULTS · 70x22 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ #1 Recover a failed check
+╭ Task settings ─────────────────────────────────────────────────────╮
+│Default execution: economy / medium                                 │
+│Blank model uses default; a custom model uses the entered effort.   │
+│Execution provider/model                                            │
+│custom▏                                                             │
+│Execution effort (optional)                                         │
+│high                                                                │
+│Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                 │
+│Tab: field · Space: choice                                          │
+│[Back] [Copy] [Apply] [Up] [Down]                                   │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+│• Execution stopped              ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+#1 saved · mock workspace
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DEMO EDIT TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ #1 Recover a failed check
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
+│Failed: final row om╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
+│Simulation · step 6/│Default execution: economy / medium                                         │                    │
+│Budget 1 of 3 used  │Blank model uses default; a custom model uses the entered effort.           │                    │
+╰────────────────────│Execution provider/model                                                    │────────────────────╯
+╭ Activity ──────────│custom▏                                                                     │─────[Enter Details]╮
+│• #1 saved · mock wo│Execution effort (optional)                                                 │queue page.         │
+│• Check failed · #1 │high                                                                        │                    │
+│• Execution stopped │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │                    │
+│• Stopped for a deci│Tab: field · Space: choice                                                  │                    │
+│                    │[Back] [Copy] [Apply] [Up] [Down]                                           │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [r Retry] [F8 More actions]
+#1 saved · mock workspace
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
