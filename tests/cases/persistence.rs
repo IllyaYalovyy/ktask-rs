@@ -868,7 +868,7 @@ fn history_rows_show_attempts_total_time_and_usage_by_keyboard_and_mouse() -> Re
             .lines()
             .find(|line| line.contains(&format!("#{unknown_id}")))
             .unwrap();
-        // Newest finish first, and every row says when it finished ("Nov 1 14:05").
+        // Newest finish first, and every row says when it finished ("Nov 01 14:05").
         assert!(
             screen.find(&format!("#{unknown_id}")) < screen.find(&format!("#{known_id}")),
             "{screen}"

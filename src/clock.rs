@@ -56,11 +56,12 @@ pub(crate) fn local_date(ms: i64) -> (i32, u32, u32) {
     )
 }
 
-/// "Oct 26 23:32", with the year when it differs from `now_ms`'s year.
+/// "Oct 26 23:32", with the year when it differs from `now_ms`'s year. The day always has
+/// two digits ("Dec 01 08:05"), so text and columns around a date do not shift with it.
 pub(crate) fn format_local(ms: i64, now_ms: i64) -> String {
     let at = local(ms);
     let day = format!(
-        "{} {}",
+        "{} {:02}",
         MONTHS[usize::from(u8::from(at.month())) - 1],
         at.day()
     );
@@ -98,6 +99,9 @@ mod tests {
         let ms = local_ms(2026, 10, 26, 23, 32).unwrap();
         let now = local_ms(2026, 10, 20, 18, 0).unwrap();
         assert_eq!(format_local(ms, now), "Oct 26 23:32");
+        let first = local_ms(2026, 12, 1, 8, 5).unwrap();
+        assert_eq!(format_local(first, now), "Dec 01 08:05");
+        assert_eq!(format_local(first, now).len(), format_local(ms, now).len());
         assert_eq!(
             format_local(ms, local_ms(2025, 1, 1, 0, 0).unwrap()),
             "Oct 26 2026 23:32"
