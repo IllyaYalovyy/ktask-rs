@@ -17,7 +17,7 @@
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
 │• Resource limit: shared storage capacity reserve reached ││Proof: result.txt contains verified                       │
-│  (projected 876544 / 1048576 bytes, 18 / 100000 files);… ││                                                          │
+│  (projected 0000000 / 1048576 bytes, 18 / 100000 files);…││                                                          │
 │• Workflow · Check · repair round 0/10                    ││                                                          │
 │• Workflow · Implement · repair round 0/10                ││                                                          │
 │• Supervisor started                                      ││                                                          │
@@ -56,7 +56,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  1048576 bytes, nee│the same attempt. Recorded results are not repeated.                        │                    │
 │• Supervisor yielded│New value                                                                   │                    │
 │• Resource limit: sh│0000000▏                                                                    │                    │
-│  (projected 876544 │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+│  (projected 0000000│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
 │• Workflow · Check ·│                                                                            │                    │
 │• Workflow · Impleme│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
 │• Supervisor started│                                                                            │                    │
@@ -93,7 +93,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  1048576 bytes, nee│New value                                                                   │                    │
 │• Supervisor yielded│0000000▏                                                                    │                    │
 │• Resource limit: sh│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
-│  (projected 876544 │                                                                            │                    │
+│  (projected 0000000│                                                                            │                    │
 │• Workflow · Check ·│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
 │• Workflow · Impleme│                                                                            │                    │
 │• Supervisor started╰────────────────────────────────────────────────────────────────────────────╯                    │

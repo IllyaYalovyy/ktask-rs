@@ -19,7 +19,8 @@
 //!   and the budget proposed from them read as zeros. The live byte and file counts in
 //!   a capacity stop vary as SQLite and the observer run. A live capacity pause's projected
 //!   bytes in Session and Activity are shown in seven columns when the measurement crosses
-//!   one million. The configured budgets and pane widths are compared.
+//!   one million, wherever the pane wraps the message and also where a dialog covers what
+//!   follows the number. The configured budgets and pane widths are compared.
 //! - **disk space**: the host's free and total space read as `<size> of <size>`, and a
 //!   count of free bytes as `<size>`.
 //! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length.
@@ -363,7 +364,7 @@ static MEASURED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
 });
 static PROJECTED_STORAGE_BYTES: LazyLock<Rule> = LazyLock::new(|| {
     rule(
-        r"^(?: Session: .*Resource limit: shared storage capacity reserve reached |│  reserve reached )\(projected (?P<v>[0-9]{6,7}) /",
+        r"^(?: Session: .*Resource limit: shared storage capacity reserve reached |│  (?:reserve reached )?)\(projected (?P<v>[0-9]{6,7})(?: /| *│)",
         "0000000",
     )
 });
@@ -600,7 +601,7 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
                 .replace_all(&line, |found: &Captures<'_>| zeroed(found, "v"))
                 .into_owned();
         }
-        if line.contains("reached (projected ") {
+        if line.contains("(projected ") {
             line = normalise_storage_projection(&line);
         }
         line = HEX

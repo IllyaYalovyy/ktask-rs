@@ -536,6 +536,22 @@ fn storage_projection_keeps_the_configured_limit_and_visible_width() {
     let expected = long.replace("1245184", "0000000");
     assert_eq!(normalise::normalise(&short, &none), expected);
     assert_eq!(normalise::normalise(&long, &none), expected);
+    // A wider pane wraps before the measurement, and a dialog may cover what follows it.
+    let wrapped = |bytes, padding| {
+        format!(
+            "│  (projected {bytes} / 1048576 bytes, 18 / 100000 files);…{padding}││Next pane│\n\
+             │  (projected {bytes}{padding}│Dialog│\n"
+        )
+    };
+    let expected_wrapped = wrapped(1_245_184, "").replace("1245184", "0000000");
+    assert_eq!(
+        normalise::normalise(&wrapped(876_544, " "), &none),
+        expected_wrapped
+    );
+    assert_eq!(
+        normalise::normalise(&wrapped(1_245_184, ""), &none),
+        expected_wrapped
+    );
     let changed_limit = long.replacen("1048576", "2097152", 1);
     assert_eq!(
         normalise::normalise(&changed_limit, &none),
