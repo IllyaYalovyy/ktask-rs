@@ -282,15 +282,19 @@ pub(crate) fn inspect(
         },
         "c Checks",
     );
-    report.check(
-        "Approval",
-        if definition.lifecycle == "ready" {
-            Ok(())
-        } else {
-            Err("Current revision needs approval".into())
-        },
-        "v Approve",
-    );
+    match (task.ready_revision(), task.pending_revision()) {
+        (Some(ready), Some(draft)) => report.lines.push(format!(
+            "Ready revision {} · Revision {} needs approval",
+            ready.number, draft.number
+        )),
+        (_, draft) => report.check(
+            "Approval",
+            draft.map_or(Ok(()), |draft| {
+                Err(format!("Revision {} needs approval", draft.number))
+            }),
+            "v Approve / n Reject",
+        ),
+    }
     report.check(
         "Task",
         if definition.definition.kind.runs_ai() {

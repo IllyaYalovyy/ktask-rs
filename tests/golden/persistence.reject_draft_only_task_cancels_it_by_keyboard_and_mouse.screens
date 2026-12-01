@@ -1,3 +1,165 @@
+@@ DRAFT-ONLY REJECTION PREVIEW · 70x22 · keyboard+mouse
+ project
+╭ Reject revision 1 · task #1 ───────────────────────────────────────╮
+│Proposed revision 1 · Draft only                                    │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│No ready revision                                                   │
+│                                                                    │
+│Proposed execution settings                                         │
+│Kind: ai                                                            │
+│Work category: code (built-in, checks apply)                        │
+│Review lenses: none                                                 │
+│Execution: unconfigured                                             │
+│Reason · Rejecting cancels the task and moves it to History.        │
+│▏                                                                   │
+│Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
+│↓ More below                                                        │
+│[Reject revision 1] [Cancel] [Up] [Down] [Copy]                     │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DRAFT-ONLY REJECTION NEEDS A REASON · 70x22 · keyboard+mouse
+ project
+╭ Reject revision 1 · task #1 ───────────────────────────────────────╮
+│Proposed revision 1 · Draft only                                    │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│No ready revision                                                   │
+│                                                                    │
+│Proposed execution settings                                         │
+│Kind: ai                                                            │
+│Work category: code (built-in, checks apply)                        │
+│Review lenses: none                                                 │
+│Execution: unconfigured                                             │
+│Reason · Rejecting cancels the task and moves it to History.        │
+│▏                                                                   │
+│command conflict: A reason is required                              │
+│↓ More below                                                        │
+│[Reject revision 1] [Cancel] [Up] [Down] [Copy]                     │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DRAFT-ONLY REJECTION CONFIRMATION · 70x22 · keyboard+mouse
+ project
+╭ Reject revision 1 · task #1 ───────────────────────────────────────╮
+│Proposed revision 1 · Draft only                                    │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│No ready revision                                                   │
+│                                                                    │
+│Proposed execution settings                                         │
+│Kind: ai                                                            │
+│Work category: code (built-in, checks apply)                        │
+│Review lenses: none                                                 │
+│Execution: unconfigured                                             │
+│Reason · Rejecting cancels the task and moves it to History.        │
+│Not wanted▏                                                         │
+│Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
+│↓ More below                                                        │
+│[Reject revision 1] [Cancel] [Up] [Down] [Copy]                     │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REJECTED DRAFT · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Pending   |   Queue 1 · History 1
+ Queue · last task
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
+│› #1   Cancelled Draft only <date> 0 <t> -                          │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [C Copy to queue] [F8 More actions]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DRAFT-ONLY REJECTION PREVIEW · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs approval   |   Queue 2 · History 0
+ Queue · Next #2: Next ready
+ #1 Draft only       ╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮
+ Pending revision 1 ·│Proposed revision 1 · Draft only                                            │
+╭ Workflow ──────────│Goal: Persist a real task                                                   │────────────────────╮
+│Setup · Next: Owner │Acceptance criteria                                                         │                    │
+│‖ Setup → ○ Baseline│1. Survives restart                                                         │                    │
+│Pending revision 1 ·│                                                                            │                    │
+│Run blocked (11) · u│No ready revision                                                           │                    │
+│Budget 0 of 3 used  │                                                                            │                    │
+╰────────────────────│Proposed execution settings                                                 │────────────────────╯
+╭ Activity · #1 ─────│Kind: ai                                                                    │─────[Enter Details]╮
+│• #1 created: Draft │Work category: code (built-in, checks apply)                                │                    │
+│                    │Review lenses: none                                                         │                    │
+│                    │Execution: unconfigured                                                     │                    │
+│                    │Review: unconfigured                                                        │                    │
+│                    │Validation: unconfigured                                                    │                    │
+│                    │Remediation: unconfigured                                                   │                    │
+│                    │Attempt limit: 3                                                            │                    │
+│                    │Task limit: 10 min                                                          │                    │
+│                    │Stage limit: Off                                                            │                    │
+│                    │Reason · Rejecting cancels the task and moves it to History.                │                    │
+│                    │▏                                                                           │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Reject revision 1] [Cancel] [Up] [Down] [Copy]                             │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [v Approve] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DRAFT-ONLY REJECTION CONFIRMATION · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs approval   |   Queue 2 · History 0
+ Queue · Next #2: Next ready
+ #1 Draft only       ╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮
+ Pending revision 1 ·│Proposed revision 1 · Draft only                                            │
+╭ Workflow ──────────│Goal: Persist a real task                                                   │────────────────────╮
+│Setup · Next: Owner │Acceptance criteria                                                         │                    │
+│‖ Setup → ○ Baseline│1. Survives restart                                                         │                    │
+│Pending revision 1 ·│                                                                            │                    │
+│Run blocked (11) · u│No ready revision                                                           │                    │
+│Budget 0 of 3 used  │                                                                            │                    │
+╰────────────────────│Proposed execution settings                                                 │────────────────────╯
+╭ Activity · #1 ─────│Kind: ai                                                                    │─────[Enter Details]╮
+│• #1 created: Draft │Work category: code (built-in, checks apply)                                │                    │
+│                    │Review lenses: none                                                         │                    │
+│                    │Execution: unconfigured                                                     │                    │
+│                    │Review: unconfigured                                                        │                    │
+│                    │Validation: unconfigured                                                    │                    │
+│                    │Remediation: unconfigured                                                   │                    │
+│                    │Attempt limit: 3                                                            │                    │
+│                    │Task limit: 10 min                                                          │                    │
+│                    │Stage limit: Off                                                            │                    │
+│                    │Reason · Rejecting cancels the task and moves it to History.                │                    │
+│                    │Not wanted▏                                                                 │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Reject revision 1] [Cancel] [Up] [Down] [Copy]                             │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [v Approve] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REJECTED DRAFT · 120x34 · keyboard+mouse
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About

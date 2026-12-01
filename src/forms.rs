@@ -110,12 +110,29 @@ pub fn move_task(queue: &[Task], task: &Task) -> Dialog {
     )
 }
 
-pub fn reject(id: usize) -> Dialog {
+pub fn revision_decision(
+    task: usize,
+    revision: usize,
+    approve: bool,
+    has_ready: bool,
+    preview: &str,
+) -> Dialog {
+    let verb = if approve { "Approve" } else { "Reject" };
+    let fields = if approve {
+        vec![]
+    } else {
+        vec![Field::text(REJECT_REASON, "")]
+    };
     Dialog::new(
-        DialogKind::Reject(id),
-        "Reject pending revision",
-        "Previous approved inputs remain usable. With no approved revision, the task moves to History.",
-        vec![Field::text(REJECT_REASON, "")],
+        DialogKind::RevisionDecision {
+            task,
+            revision,
+            approve,
+            has_ready,
+        },
+        &format!("{verb} revision {revision} · task #{task}"),
+        preview,
+        fields,
     )
 }
 

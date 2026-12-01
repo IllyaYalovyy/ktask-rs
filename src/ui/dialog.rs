@@ -37,34 +37,38 @@ fn hint(dialog: &Dialog, has_position: bool) -> &str {
         };
     }
     if has_position {
-        "Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel"
-    } else if matches!(dialog.kind, DialogKind::Inspect { .. }) {
-        "[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t artifacts"
-    } else if matches!(dialog.kind, DialogKind::Report { running: true, .. }) {
-        "s stop · [ ] older/newer · b reports · Esc: close, it keeps running"
-    } else if matches!(dialog.kind, DialogKind::Report { finished: true, .. }) {
-        "f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc"
-    } else if matches!(dialog.kind, DialogKind::FixView { running: true, .. }) {
-        "s stop · [ ] older/newer · b fixes · Esc: close, it keeps running"
-    } else if matches!(dialog.kind, DialogKind::FixView { .. }) {
-        "[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close"
-    } else if matches!(dialog.kind, DialogKind::FixConfirm(_)) {
-        "Enter / Ctrl-S: start the fix · Esc: cancel"
-    } else if matches!(dialog.kind, DialogKind::Report { .. }) {
-        "[ ] older/newer · b reports · Wheel / PgUp / PgDn: scroll · Esc: close"
-    } else if dialog.read_only() {
-        "Wheel / PgUp / PgDn: scroll · Esc: close"
-    } else if matches!(dialog.kind, DialogKind::StorageConfirm(_)) {
-        "Enter / Ctrl-S: delete evidence · Esc: cancel"
-    } else if matches!(dialog.kind, DialogKind::BuildCacheConfirm(_)) {
-        "Enter / Ctrl-S: confirm · Esc: cancel"
-    } else if matches!(
-        dialog.kind,
-        DialogKind::RaiseLimit(_) | DialogKind::RaiseStorage(_)
-    ) {
-        "Enter / Ctrl-S: raise and resume · Esc: cancel"
-    } else {
-        "Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply"
+        return "Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel";
+    }
+    match dialog.kind {
+        DialogKind::Inspect { .. } => {
+            "[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t artifacts"
+        }
+        DialogKind::Report { running: true, .. } => {
+            "s stop · [ ] older/newer · b reports · Esc: close, it keeps running"
+        }
+        DialogKind::Report { finished: true, .. } => {
+            "f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc"
+        }
+        DialogKind::Report { .. } => {
+            "[ ] older/newer · b reports · Wheel / PgUp / PgDn: scroll · Esc: close"
+        }
+        DialogKind::FixView { running: true, .. } => {
+            "s stop · [ ] older/newer · b fixes · Esc: close, it keeps running"
+        }
+        DialogKind::FixView { .. } => {
+            "[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close"
+        }
+        DialogKind::FixConfirm(_) => "Enter / Ctrl-S: start the fix · Esc: cancel",
+        DialogKind::RevisionDecision { .. } => {
+            "Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel"
+        }
+        DialogKind::StorageConfirm(_) => "Enter / Ctrl-S: delete evidence · Esc: cancel",
+        DialogKind::BuildCacheConfirm(_) => "Enter / Ctrl-S: confirm · Esc: cancel",
+        DialogKind::RaiseLimit(_) | DialogKind::RaiseStorage(_) => {
+            "Enter / Ctrl-S: raise and resume · Esc: cancel"
+        }
+        _ if dialog.read_only() => "Wheel / PgUp / PgDn: scroll · Esc: close",
+        _ => "Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply",
     }
 }
 
@@ -104,11 +108,12 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     let lines = wrapped(&body_text, width);
     // Errors wrap in full: their end often names the file or value to fix.
     let hint = wrapped(hint(&dialog, position.is_some()).trim_end(), width);
+    let overflow_rows = usize::from(matches!(dialog.kind, DialogKind::RevisionDecision { .. }));
     let hint_rows = if matches!(dialog.kind, DialogKind::Inspect { .. }) && dialog.error.is_empty()
     {
         1
     } else {
-        hint.len().max(2)
+        (hint.len() + overflow_rows).max(2)
     };
     let action_rows = if matches!(
         dialog.kind,
@@ -220,12 +225,42 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     );
     app.selection.zone(body);
     draw_fields(frame, app, &mut dialog, fields, editor_height);
+    let mut hint = hint
+        .into_iter()
+        .take(usize::from(error.height).saturating_sub(overflow_rows))
+        .map(Line::raw)
+        .collect::<Vec<_>>();
+    if overflow_rows > 0 && dialog.scroll < dialog.max_scroll {
+        hint.push(Line::styled("↓ More below", Style::new().fg(ACCENT)));
+    }
     frame.render_widget(
-        Paragraph::new(hint.into_iter().map(Line::raw).collect::<Vec<_>>())
-            .style(Style::new().fg(if dialog.error.is_empty() { MUTED } else { WARN })),
+        Paragraph::new(hint).style(Style::new().fg(if dialog.error.is_empty() {
+            MUTED
+        } else {
+            WARN
+        })),
         error,
     );
-    let controls = controls(app, &dialog, position.is_some());
+    let decision_label = match dialog.kind {
+        DialogKind::RevisionDecision {
+            revision, approve, ..
+        } => {
+            let verb = if approve { "Approve" } else { "Reject" };
+            Some(format!("{verb} revision {revision}"))
+        }
+        _ => None,
+    };
+    let controls = if let Some(label) = decision_label.as_deref() {
+        vec![
+            (label, Action::Submit),
+            ("Cancel", Action::Cancel),
+            ("Up", Action::Scroll(-8)),
+            ("Down", Action::Scroll(8)),
+            ("Copy", Action::Copy),
+        ]
+    } else {
+        controls(app, &dialog, position.is_some())
+    };
     buttons(frame, app, actions, &controls, true);
     app.dialog = Some(dialog);
 }
@@ -424,6 +459,7 @@ fn readiness_controls(app: &App) -> Vec<(&'static str, Action)> {
     for (label, action) in [
         ("m Models", Action::Models),
         ("v Approve", Action::Approve),
+        ("n Reject", Action::Reject),
         ("p Pause", Action::Pause),
         (run_label(app), Action::Run),
     ] {
@@ -442,6 +478,19 @@ fn draw_fields(
     area: Rect,
     editor_height: usize,
 ) {
+    let rejection_effect = match dialog.kind {
+        DialogKind::RevisionDecision {
+            approve: false,
+            has_ready: true,
+            ..
+        } => " · Rejecting keeps the ready revision.",
+        DialogKind::RevisionDecision {
+            approve: false,
+            has_ready: false,
+            ..
+        } => " · Rejecting cancels the task and moves it to History.",
+        _ => "",
+    };
     let mut y = area.y;
     for (index, field) in dialog
         .fields
@@ -472,6 +521,7 @@ fn draw_fields(
                 .collect()
         };
         let mut label = field.label.clone();
+        label.push_str(rejection_effect);
         if let Some(editor) = &field.editor {
             if editor.offset > 0 {
                 label.push_str(" ↑");

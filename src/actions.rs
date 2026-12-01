@@ -227,6 +227,7 @@ impl App {
                 Action::ProjectChecks
                     | Action::Models
                     | Action::Approve
+                    | Action::Reject
                     | Action::Answer
                     | Action::Pause
                     | Action::Stop
@@ -372,7 +373,7 @@ impl App {
                 }
                 self.backend.act(&mut self.screen, action);
             }
-            Action::Run | Action::Pause | Action::Approve | Action::SetStopAfter => {
+            Action::Run | Action::Pause | Action::SetStopAfter => {
                 self.backend.act(&mut self.screen, action);
             }
             Action::Stats => match self.backend.stats(&self.screen) {
@@ -386,6 +387,7 @@ impl App {
             | Action::Breakdown
             | Action::Answer
             | Action::Models
+            | Action::Approve
             | Action::Reject
             | Action::Stop
             | Action::Restart

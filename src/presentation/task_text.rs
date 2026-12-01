@@ -4,6 +4,7 @@ use super::role_setting;
 use crate::application::{
     ROLES, Revision, Task, limits, usage_report::RoleUsage, usage_report::UsageTotals,
 };
+use std::fmt::Write;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Detail {
@@ -77,6 +78,127 @@ pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
         limits::label(definition.timeout_ms),
         limits::label(definition.stage_timeout_ms),
     )
+}
+
+fn revision_text(label: &str, revision: &Revision) -> String {
+    let definition = &revision.definition;
+    let mut text = format!(
+        "{label} revision {} · {}\nGoal: {}\nAcceptance criteria\n",
+        revision.number, definition.title, definition.goal
+    );
+    for (index, criterion) in definition.criteria.iter().enumerate() {
+        let _ = writeln!(text, "{}. {criterion}", index + 1);
+    }
+    text
+}
+
+fn execution_settings(revision: &Revision) -> Vec<(&'static str, String)> {
+    let definition = &revision.definition;
+    let category = revision.category.as_ref().map_or_else(
+        || "none".into(),
+        |category| {
+            let checks = if category.checks {
+                "checks apply"
+            } else {
+                "no checks"
+            };
+            format!("{} ({}, {checks})", category.name, category.scope.label())
+        },
+    );
+    let lenses = if revision.lenses.is_empty() {
+        "none".into()
+    } else {
+        revision
+            .lenses
+            .iter()
+            .map(|lens| format!("{} ({})", lens.name, lens.scope.label()))
+            .collect::<Vec<_>>()
+            .join(", ")
+    };
+    let mut settings = vec![
+        ("Kind", definition.kind.as_str().to_owned()),
+        ("Work category", category),
+        ("Review lenses", lenses),
+    ];
+    settings.extend(
+        super::ROLES
+            .iter()
+            .zip(&definition.models)
+            .map(|(&role, model)| {
+                let value = model.as_ref().map_or_else(
+                    || "unconfigured".into(),
+                    |model| super::model_label(&model.identifier(), model.effort.as_deref()),
+                );
+                (role, value)
+            }),
+    );
+    settings.extend([
+        (
+            "Attempt limit",
+            definition
+                .attempt_limit
+                .map_or("unlimited".into(), |limit| limit.to_string()),
+        ),
+        ("Task limit", limits::label(definition.timeout_ms)),
+        ("Stage limit", limits::label(definition.stage_timeout_ms)),
+    ]);
+    settings
+}
+
+/// Keep the proposal first, followed by its ready counterpart and the changed settings.
+pub(crate) fn revision_decision(draft: &Revision, ready: Option<&Revision>) -> String {
+    let mut text = revision_text("Proposed", draft);
+    let proposed_settings = execution_settings(draft);
+    if let Some(ready) = ready {
+        let _ = write!(text, "\n{}", revision_text("Effective ready", ready));
+        text.push_str("\nExecution setting changes (ready → proposed)\n");
+        let start = text.len();
+        for ((setting, proposed), (_, effective)) in
+            proposed_settings.into_iter().zip(execution_settings(ready))
+        {
+            if proposed != effective {
+                let _ = writeln!(text, "{setting}: {effective} → {proposed}");
+            }
+        }
+        pinned_prompt_changes(&mut text, ready, draft);
+        if text.len() == start {
+            text.push_str("None");
+        }
+    } else {
+        text.push_str("\nNo ready revision\n\nProposed execution settings\n");
+        for (setting, value) in proposed_settings {
+            let _ = writeln!(text, "{setting}: {value}");
+        }
+    }
+    text.trim_end().to_owned()
+}
+
+fn pinned_prompt_changes(text: &mut String, ready: &Revision, draft: &Revision) {
+    if let (Some(ready), Some(draft)) = (&ready.category, &draft.category)
+        && ready.name == draft.name
+    {
+        for role in crate::application::categories::TEMPLATE_ROLES {
+            let before = ready.templates.get(role).unwrap_or_default();
+            let after = draft.templates.get(role).unwrap_or_default();
+            if before != after {
+                let _ = writeln!(
+                    text,
+                    "\nCategory {role} template\nReady\n{before}\nProposed\n{after}"
+                );
+            }
+        }
+    }
+    for lens in &draft.lenses {
+        if let Some(before) = ready.lenses.iter().find(|before| before.name == lens.name)
+            && before.instructions != lens.instructions
+        {
+            let _ = writeln!(
+                text,
+                "\n{} lens instructions\nReady\n{}\nProposed\n{}",
+                lens.name, before.instructions, lens.instructions
+            );
+        }
+    }
 }
 
 /// One role's share of an attempt: "execution: codex/gpt / high · 3 calls … · provider time 2m 01s".

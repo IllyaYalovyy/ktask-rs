@@ -826,6 +826,7 @@ impl App {
                 KeyCode::Char('d') if self.current().is_none() => Some(Action::ProjectModels),
                 KeyCode::Char('m') => Some(Action::Models),
                 KeyCode::Char('v') => Some(Action::Approve),
+                KeyCode::Char('n') => Some(Action::Reject),
                 KeyCode::Char('w') => Some(Action::Answer),
                 KeyCode::Char('p') => Some(Action::Pause),
                 KeyCode::Char('r') => Some(Action::Run),

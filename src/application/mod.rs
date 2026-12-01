@@ -403,16 +403,25 @@ impl Task {
         &self.attempts[start.min(self.attempts.len())..]
     }
     pub fn definition(&self) -> &Revision {
-        self.revisions
-            .iter()
-            .rev()
-            .find(|r| r.lifecycle == "ready")
-            .or_else(|| self.revisions.iter().rev().find(|r| r.lifecycle == "draft"))
+        self.ready_revision()
+            .or_else(|| self.pending_revision())
             .unwrap_or_else(|| {
                 self.revisions
                     .last()
                     .expect("commands create task and revision atomically")
             })
+    }
+
+    pub(crate) fn ready_revision(&self) -> Option<&Revision> {
+        self.revisions.iter().rev().find(|r| r.lifecycle == "ready")
+    }
+
+    pub(crate) fn pending_revision(&self) -> Option<&Revision> {
+        let ready = self.ready_revision().map_or(0, |revision| revision.number);
+        self.revisions
+            .iter()
+            .rev()
+            .find(|r| r.lifecycle == "draft" && r.number > ready)
     }
 }
 pub struct Snapshot {

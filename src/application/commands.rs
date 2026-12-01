@@ -629,18 +629,53 @@ impl Service {
     }
 
     pub fn decide(&mut self, target: VersionedTask, approve: bool, reason: &str) -> Result<()> {
+        self.decide_pending(target, None, approve, reason)
+    }
+
+    /// A preview can only decide the revision it showed, at the task version it read.
+    pub(crate) fn decide_revision(
+        &mut self,
+        target: VersionedTask,
+        revision: i64,
+        approve: bool,
+        reason: &str,
+    ) -> Result<()> {
+        self.decide_pending(target, Some(revision), approve, reason)
+    }
+
+    fn decide_pending(
+        &mut self,
+        target: VersionedTask,
+        expected_revision: Option<i64>,
+        approve: bool,
+        reason: &str,
+    ) -> Result<()> {
         require(approve || !reason.trim().is_empty(), "A reason is required")?;
         let tx = self
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        editable(&tx, self.project_id, target)?;
+        if expected_revision.is_some() {
+            let action = if approve {
+                Action::Approve
+            } else {
+                Action::Reject
+            };
+            allowed(&tx, self.project_id, target, action)?;
+        } else {
+            editable(&tx, self.project_id, target)?;
+        }
         let revision: Option<i64> = tx.query_row(
             "SELECT pending_revision FROM task_details WHERE id = ?1",
             [target.id],
             |r| r.get(0),
         )?;
         let revision = revision.ok_or_else(|| Error::Conflict("No pending revision".into()))?;
+        if expected_revision.is_some_and(|expected| expected != revision) {
+            return Err(Error::Conflict(
+                "Pending revision changed; cancel and reopen this form".into(),
+            ));
+        }
         let now = now_ms();
         tx.execute("UPDATE task_revisions SET lifecycle = ?3, decided_at_ms = max(created_at_ms, ?4), decided_by_kind = ?6, decided_by = ?7, change_reason = ?5 WHERE task_id = ?1 AND revision = ?2",
             params![target.id, revision, if approve { "ready" } else { "rejected" }, now, reason, self.actor.kind.as_str(), self.actor.name])?;

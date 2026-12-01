@@ -10,7 +10,7 @@ fn planner_subtasks_need_approval_only_by_policy() -> Result {
     // Breakdown replaces pending work, so the failed current is stopped first.
     key(&mut t, "s\r", "Current #1 · Pending")?;
     key(&mut t, "b\r", "Current #241 · Needs approval")?;
-    key(&mut t, "v", "approved by Human")?;
+    key(&mut t, "v\r", "approved by Human")?;
     key(&mut t, "j", "› #242 ")?;
     key(&mut t, "nDiscard duplicate\r", "revision 1 rejected")?;
     current(&mut t, "1", "Current #241 · Pending")?;
@@ -148,7 +148,8 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
     let new = t.screen("new current", |s| s.contains("Current #1 · Needs approval"))?;
     crate::support::record("NEEDS APPROVAL", false, &new);
     key(&mut t, "r", "Approve a revision first")?;
-    click(&mut t, "v Approve", "approved by Human")?;
+    click(&mut t, "v Approve", "╭ Approve revision 1")?;
+    click(&mut t, "Approve revision 1", "approved by Human")?;
     key(&mut t, "r", "Current #1 · Running")?;
     t.screen("failure", |s| s.contains("Current #1 · Failed"))?;
     quit(&mut t)?;
@@ -179,7 +180,7 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
     crate::support::record(
         "REJECT REVISION",
         true,
-        &click(&mut t, "n Reject", "Reject pending revision")?,
+        &click(&mut t, "n Reject", "╭ Reject revision 2")?,
     );
     key(&mut t, "\r", "A reason is required")?;
     key(&mut t, "Keep the ready inputs\r", "Current #1 · Pending")?;
@@ -200,7 +201,7 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
     t.screen("external draft", |s| {
         s.contains("Current #1 · Needs approval")
     })?;
-    key(&mut t, "v", "#1 Second draft")?;
+    key(&mut t, "v\r", "#1 Second draft")?;
     t.screen("approved", |s| s.contains("Current #1 · Pending"))?;
     quit(&mut t)?;
     let shown = ktask(root, &["show", "1"])?;
@@ -353,9 +354,9 @@ fn timed_wait_keeps_attempt_session_and_active_time() -> Result {
 fn new_task_rejection_mouse_and_configuration_choice() -> Result {
     let mut t = open()?;
     dataset(&mut t, "     ", "< Approvals >")?;
-    click(&mut t, "n Reject", "Reject pending revision")?;
+    click(&mut t, "n Reject", "╭ Reject revision 1")?;
     key(&mut t, "Not needed", "Not needed")?;
-    click(&mut t, "Apply", "Current #2 · Pending")?;
+    click(&mut t, "Reject revision 1", "Current #2 · Pending")?;
     key(&mut t, "4e", "Planner approval")?;
     crate::support::record(
         "CONFIG BEFORE CHOICE",

@@ -165,21 +165,18 @@ impl DemoWorkspace {
         ))
     }
 
-    fn approve_selected(&mut self, screen: &mut Screen) {
-        let Some(id) = screen.selected_task().map(|t| t.id) else {
-            return;
-        };
+    fn approve_revision(
+        &mut self,
+        screen: &mut Screen,
+        id: usize,
+        number: usize,
+    ) -> Result<(), String> {
         let task = screen
             .queue
             .iter_mut()
             .find(|t| t.id == id)
-            .expect("queue task");
-        let number = task.draft().expect("enabled draft").number;
-        let revision = task
-            .revisions
-            .iter_mut()
-            .find(|r| r.number == number)
-            .expect("draft");
+            .ok_or("Task no longer queued")?;
+        let revision = Self::decision_target(task, number)?;
         revision.state = RevisionState::Ready;
         revision.actor = "Human: owner".into();
         screen.record(format!(
@@ -192,6 +189,49 @@ impl DemoWorkspace {
         {
             self.start_current(screen);
         }
+        Ok(())
+    }
+
+    fn decision_target(
+        task: &mut Task,
+        number: usize,
+    ) -> Result<&mut crate::presentation::Revision, String> {
+        if !task.draft().is_some_and(|draft| draft.number == number) {
+            return Err("Pending revision changed; cancel and reopen this form".into());
+        }
+        Ok(task
+            .revisions
+            .iter_mut()
+            .find(|r| r.number == number)
+            .expect("draft"))
+    }
+
+    fn revision_decision(task: &Task, approve: bool) -> Result<Dialog, String> {
+        let draft = task.draft().ok_or("No pending revision")?;
+        let ready = task.ready();
+        let section = |label, revision: &crate::presentation::Revision| {
+            format!(
+                "{label} revision {} · {}\nGoal: {}\nAcceptance criteria\n{}\n{} · {}",
+                revision.number,
+                revision.title,
+                revision.goal,
+                revision.check,
+                revision.kind.label(),
+                revision.summary()
+            )
+        };
+        let comparison = ready.map_or_else(
+            || "No ready revision".into(),
+            |revision| section("Effective ready", revision),
+        );
+        let preview = format!("{}\n\n{comparison}", section("Proposed", draft));
+        Ok(forms::revision_decision(
+            task.id,
+            draft.number,
+            approve,
+            ready.is_some(),
+            &preview,
+        ))
     }
 
     fn models_form(task: &Task) -> Dialog {
@@ -250,7 +290,12 @@ impl DemoWorkspace {
         Ok(())
     }
 
-    fn reject_revision(screen: &mut Screen, dialog: &Dialog, id: usize) -> Result<(), String> {
+    fn reject_revision(
+        screen: &mut Screen,
+        dialog: &Dialog,
+        id: usize,
+        number: usize,
+    ) -> Result<(), String> {
         let reason = dialog.get(forms::REJECT_REASON);
         if reason.is_empty() {
             return Err("A reason is required".into());
@@ -261,12 +306,7 @@ impl DemoWorkspace {
             .position(|t| t.id == id)
             .ok_or("Task no longer queued")?;
         let task = &mut screen.queue[index];
-        let number = task.draft().ok_or("No pending revision")?.number;
-        let revision = task
-            .revisions
-            .iter_mut()
-            .find(|r| r.number == number)
-            .expect("draft");
+        let revision = Self::decision_target(task, number)?;
         revision.state = RevisionState::Rejected;
         revision.actor = format!("Human rejected: {reason}");
         if task.ready().is_none() {
@@ -806,7 +846,6 @@ impl Backend for DemoWorkspace {
                 }
                 screen.record("Current paused · later tasks will not start");
             }
-            Action::Approve => self.approve_selected(screen),
             _ => {}
         }
     }
@@ -834,7 +873,9 @@ impl Backend for DemoWorkspace {
                 Some(dialog)
             }
             Action::Move => target.map(|task| forms::move_task(&screen.queue, task)),
-            Action::Reject => target.map(|task| forms::reject(task.id)),
+            Action::Approve | Action::Reject => target
+                .map(|task| Self::revision_decision(task, action == Action::Approve))
+                .transpose()?,
             Action::Models => target.map(Self::models_form),
             Action::Stop
             | Action::Restart
@@ -925,7 +966,18 @@ impl Backend for DemoWorkspace {
                 screen.record(format!("#{id} moved · execution order updated"));
             }
             DialogKind::Models(id) => Self::save_models(screen, dialog, id)?,
-            DialogKind::Reject(id) => Self::reject_revision(screen, dialog, id)?,
+            DialogKind::RevisionDecision {
+                task,
+                revision,
+                approve,
+                ..
+            } => {
+                if approve {
+                    self.approve_revision(screen, task, revision)?;
+                } else {
+                    Self::reject_revision(screen, dialog, task, revision)?;
+                }
+            }
             DialogKind::Breakdown(id) => self.accept_breakdown(screen, dialog, id)?,
             DialogKind::Answer(id) => Self::answer(screen, dialog, id)?,
             DialogKind::Import => {

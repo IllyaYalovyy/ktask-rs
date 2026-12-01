@@ -158,6 +158,25 @@ impl StoredWorkspace {
             .ok_or_else(|| "Task no longer exists in this view".into())
     }
 
+    fn revision_decision(&self, id: usize, approve: bool) -> Result<Dialog, String> {
+        let task = self
+            .stored
+            .get(&id)
+            .ok_or("Task no longer exists in this view")?;
+        let draft = task.pending_revision().ok_or("No pending revision")?;
+        let ready = task.ready_revision();
+        let preview = model::task_text::revision_decision(draft, ready);
+        let mut dialog = forms::revision_decision(
+            id,
+            draft.number as usize,
+            approve,
+            ready.is_some(),
+            &preview,
+        );
+        dialog.expected = Some(versioned(task));
+        Ok(dialog)
+    }
+
     pub(crate) fn committed(&mut self, screen: &mut Screen, message: &str) {
         match self.reload(screen) {
             Ok(()) => screen.message(message),
@@ -870,10 +889,16 @@ impl StoredWorkspace {
                     .move_between(target()?, after.map(|id| id as i64), before.map(|id| id as i64))
                     .map_err(|e| e.to_string())?;
             }
-            DialogKind::Reject(_) => self
-                .service
-                .decide(target()?, false, dialog.get(forms::REJECT_REASON))
-                .map_err(|e| e.to_string())?,
+            DialogKind::RevisionDecision { revision, approve, .. } => {
+                let reason = if approve {
+                    "Approved by owner"
+                } else {
+                    dialog.get(forms::REJECT_REASON)
+                };
+                self.service
+                    .decide_revision(target()?, revision as i64, approve, reason)
+                    .map_err(|e| e.to_string())?;
+            }
             DialogKind::Import
             | DialogKind::StoredImport(_)
             | DialogKind::Export
@@ -977,14 +1002,12 @@ impl StoredWorkspace {
 
 impl Backend for StoredWorkspace {
     fn act(&mut self, screen: &mut Screen, action: Action) {
-        let result = match action {
+        match action {
             Action::Readiness => {
                 self.open_readiness(screen);
-                return;
             }
             Action::Run => {
                 self.run(screen);
-                return;
             }
             Action::Pause => {
                 self.pending_queue_launch = None;
@@ -992,7 +1015,6 @@ impl Backend for StoredWorkspace {
                     Ok(()) => self.committed(screen, "Pause requested"),
                     Err(error) => screen.message(error),
                 }
-                return;
             }
             Action::SetStopAfter => {
                 let task = screen.selected_task().expect("enabled task");
@@ -1013,32 +1035,8 @@ impl Backend for StoredWorkspace {
                     ),
                     Err(error) => screen.message(error),
                 }
-                return;
             }
-            Action::Approve => {
-                let id = screen.selected_task().expect("enabled task").id;
-                self.target(id).and_then(|target| {
-                    self.service
-                        .decide(target, true, "Approved by owner")
-                        .map_err(|e| e.to_string())
-                })
-            }
-            _ => return,
-        };
-        match result {
-            Ok(()) => {
-                let continue_queue = action == Action::Approve
-                    && screen.selected_task().is_some_and(|selected| {
-                        screen
-                            .current()
-                            .is_some_and(|current| current.id == selected.id)
-                    });
-                self.committed(screen, "Saved");
-                if continue_queue {
-                    self.continue_queue(screen);
-                }
-            }
-            Err(error) => screen.message(error),
+            _ => {}
         }
     }
 
@@ -1084,9 +1082,9 @@ impl Backend for StoredWorkspace {
                     task.id,
                 )
             }),
-            Action::Reject => target.map(|task| {
-                project_view::with_version(forms::reject(task.id), &self.stored, task.id)
-            }),
+            Action::Approve | Action::Reject => target
+                .map(|task| self.revision_decision(task.id, action == Action::Approve))
+                .transpose()?,
             Action::Models => target.map(|task| self.models_form(task)).transpose()?,
             Action::Stop
             | Action::Restart
@@ -1194,6 +1192,11 @@ impl Backend for StoredWorkspace {
             dialog.kind,
             DialogKind::Export | DialogKind::FileOverwrite { .. }
         );
+        let approval_continues_queue = matches!(
+            dialog.kind,
+            DialogKind::RevisionDecision { task, approve: true, .. }
+                if screen.current().is_some_and(|current| current.id == task)
+        );
         let result = self.execute_form(screen, dialog)?;
         if result
             && !readonly
@@ -1210,7 +1213,8 @@ impl Backend for StoredWorkspace {
             if let Some(notice) = self.saved_notice.take() {
                 screen.message(notice);
             }
-            if matches!(dialog.kind, DialogKind::Answer(_))
+            if approval_continues_queue
+                || matches!(dialog.kind, DialogKind::Answer(_))
                 || (matches!(dialog.kind, DialogKind::MarkDone(_))
                     && self.pending_control.is_none())
             {
