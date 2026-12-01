@@ -80,7 +80,7 @@ TYPICAL SESSION
   ktask --json show 12                 # full record: revisions, attempts, steps, usage
   ktask --json pause                   # pause the runner; waits until it exits; run resumes
   ktask pause --all                    # pause all project runners in ktask and ktask-dev
-  ktask shutdown                       # pause all runners, close TUIs and MCP servers for upgrade
+  ktask shutdown                       # pause all runners and close TUIs for upgrade
   ktask --json projects                # every project: state, queue size, current task
   ktask project-move ID DIR            # the project now lives in DIR; ktask moves no files
   ktask project-delete ID --confirm NAME   # DANGER: permanent; the folder is not touched
@@ -148,19 +148,6 @@ AGENT FIXES (repair one project on request; only the owner starts it: no --actor
   done, cancel, supersede, approval unless the instruction says "approve #ID", settings
   shared between projects, privileges, product code (added as tasks). Refused steps are
   listed with status refused. Its changes are recorded as actor "agent fix #N" (AI).
-
-MCP SERVER (one registration serves every project of the instance)
-  codex mcp add ktask -- /abs/ktask --actor codex mcp
-  claude mcp add --scope user --transport stdio ktask -- /abs/ktask --actor claude-code mcp
-  ktask mcp serves stdio from any directory, creates no storage and registers no project.
-  Each call opens its project afresh. Tools: projects (the fields of ktask --json projects);
-  current, list, show, events (read) and add_draft (an AI-attributed draft; the only change).
-  Those five take an optional project: an ID or an absolute folder from projects. Without it
-  they use the --project pin, else the registered project containing the working directory;
-  otherwise they fail naming the projects tool. Results carry project {id, name}. --project
-  ABSDIR before mcp pins the server to that project and refuses calls naming another.
-  Changes are AI under --actor (default mcp); --actor-kind human is refused. There is no
-  approve, run, edit, move or delete tool.
 
 STATES ("state" in list, show and current; "actions" lists what each offers)
   needs_approval  no approved revision, or a newer draft: approve, reject, edit, move, done

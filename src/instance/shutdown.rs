@@ -1,5 +1,5 @@
-//! Every long-lived ktask process of an instance (a TUI window, an MCP server) registers a
-//! session here, so `shutdown` can ask it to end and wait until it has.
+//! Every long-lived ktask process of an instance that a runner's own control does not end (a
+//! TUI window) registers a session here, so `shutdown` can ask it to end and wait until it has.
 use std::{
     fs::{self, File, TryLockError},
     io,
@@ -19,9 +19,8 @@ const REQUEST: &str = "close";
 static PROCESS_LEASE: OnceLock<File> = OnceLock::new();
 
 /// Where sessions register. It is under the state directory because every process of an
-/// instance shares that directory, whatever environment started it: a client such as an
-/// editor may start `ktask mcp` without `XDG_RUNTIME_DIR`, and a shutdown from a shell must
-/// still find it.
+/// instance shares that directory, whatever environment started it: a desktop launcher may
+/// start ktask without `XDG_RUNTIME_DIR`, and a shutdown from a shell must still find it.
 fn registry(paths: &Paths) -> PathBuf {
     paths.state.join("run").join("tui")
 }
@@ -121,7 +120,7 @@ impl Shutdown {
             wait_for_lock(
                 || lease.try_lock_shared(),
                 deadline,
-                "Timed out waiting for a ktask window or MCP server to close",
+                "Timed out waiting for a ktask window to close",
             )?;
         }
         Ok(())

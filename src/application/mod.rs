@@ -92,7 +92,6 @@ pub mod session;
 pub mod settings;
 pub(crate) mod situation;
 pub mod stop;
-pub(crate) mod task_query;
 pub mod usage_report;
 pub mod user_defaults;
 pub(crate) mod workflow;

@@ -4,7 +4,6 @@ mod category;
 mod evidence;
 mod execute;
 mod lens;
-mod mcp;
 mod output;
 mod pause_all;
 mod profile;
@@ -282,34 +281,6 @@ fn project_delete(instance: Instance, id: i64, confirm: &str) -> Result<output::
     })
 }
 
-/// The host-wide MCP server: it opens nothing and registers nothing before a tool call, and a
-/// given `--project` only pins it to that registered project.
-fn mcp_host(instance: Instance, cli: &Cli) -> Result<mcp::Host> {
-    let paths = instance.paths()?;
-    let pin = match &cli.project {
-        None => None,
-        Some(folder) => {
-            let unregistered = || {
-                Failure::missing("--project is not a registered project; use add first, or omit it")
-            };
-            let db = Database::open_existing(&paths)?.ok_or_else(unregistered)?;
-            let service = Service::select(db, application::Selector::Folder(folder))?
-                .ok_or_else(unregistered)?;
-            Some(service.project_id)
-        }
-    };
-    Ok(mcp::Host {
-        paths,
-        version: instance.version(),
-        pin,
-        directory: std::env::current_dir().ok(),
-        actor: application::Actor {
-            kind: application::ActorKind::Ai,
-            name: cli.actor.clone().unwrap_or_else(|| "mcp".into()),
-        },
-    })
-}
-
 /// Who a CLI command records its changes as.
 fn actor(cli: &Cli) -> application::Actor {
     application::Actor {
@@ -383,7 +354,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         Some(Command::ProjectDelete { id, ref confirm }) => {
             return emit(project_delete(instance, id, confirm)?, cli.json);
         }
-        Some(Command::Mcp) => return mcp::serve(mcp_host(instance, cli)?).map_err(Into::into),
         _ => {}
     }
     let root = cli.project.clone().map_or_else(std::env::current_dir, Ok)?;
@@ -925,21 +895,7 @@ fn validate(cli: &Cli) -> Result<()> {
             "JSON and actor options require a task command",
         ));
     }
-    if matches!(cli.command, Some(Command::Mcp)) {
-        if cli.project.as_deref().is_some_and(|p| !p.is_absolute()) {
-            return Err(Failure::usage(
-                "mcp --project must be an absolute registered path",
-            ));
-        }
-        if cli.project_name.is_some() {
-            return Err(Failure::usage(
-                "mcp registers no project; omit --project-name",
-            ));
-        }
-        if matches!(cli.actor_kind, Some(args::ActorKind::Human)) {
-            return Err(Failure::usage("mcp always records the actor as AI"));
-        }
-    } else if matches!(cli.actor_kind, Some(args::ActorKind::Ai)) && cli.actor.is_none() {
+    if matches!(cli.actor_kind, Some(args::ActorKind::Ai)) && cli.actor.is_none() {
         return Err(Failure::usage("--actor-kind ai requires --actor NAME"));
     }
     if cli.actor.as_ref().is_some_and(|s| s.trim().is_empty())

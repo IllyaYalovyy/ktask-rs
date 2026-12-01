@@ -172,9 +172,6 @@ lifecycle::review_all_views_at_minimum_size	VIEW 4 Config	1
 lifecycle::review_all_views_at_minimum_size	VIEW 5 About	1
 lifecycle::timed_wait_keeps_attempt_session_and_active_time	RATE WAIT	1
 lifecycle::timed_wait_keeps_attempt_session_and_active_time	WAIT NOT CHARGED	1
-mcp::mcp_reads_one_project_and_files_a_draft_the_owner_can_review	MCP APPROVED	1
-mcp::mcp_reads_one_project_and_files_a_draft_the_owner_can_review	MCP DRAFT	1
-mcp::mcp_reads_one_project_and_files_a_draft_the_owner_can_review	MCP QUEUE	1
 persistence::attempt_browser_keeps_output_pages_stable_until_keyboard_or_mouse_refresh	BROWSER PAGE AFTER 80 APPENDS	1
 persistence::attempt_browser_keeps_output_pages_stable_until_keyboard_or_mouse_refresh	BROWSER PAGE BEFORE 80 APPENDS	1
 persistence::attempt_browser_keeps_output_pages_stable_until_keyboard_or_mouse_refresh	KEYBOARD REFRESH ADOPTS NEW OUTPUT	1

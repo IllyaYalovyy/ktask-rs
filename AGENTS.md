@@ -100,7 +100,7 @@
   that can change a project (worker, remediator, agent fix). Never ship an Off default and
   never make the owner switch it on. Off stays an explicit per-project choice.
 - Every long-lived ktask process registers an instance session (`instance::Session`), and
-  `ktask shutdown` ends them all: TUIs, runners, agent work and MCP servers. After it, nothing
+  `ktask shutdown` ends them all: TUIs, runners and agent work. After it, nothing
   may still run from the installed executable. Files that processes of one instance coordinate
   through live under its state directory, never under a path that depends on the environment
   of whoever started the process.

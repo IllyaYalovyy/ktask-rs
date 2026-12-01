@@ -75,7 +75,7 @@ for proc in /proc/[0-9]*; do
 done
 if [ -n "$live" ]; then
     fail "ktask is running from $target:$live
-Run ktask shutdown before reinstalling; it ends windows, runners and MCP servers. A version before 0.68.2 leaves its MCP servers running: close the client that started each one, or kill the pid. If the installed version predates shutdown, run cargo run --locked --manifest-path \"$repo/Cargo.toml\" --bin ktask -- shutdown and quit any older ktask windows with q."
+Run ktask shutdown before reinstalling; it ends windows and runners. If the installed version predates shutdown, run cargo run --locked --manifest-path \"$repo/Cargo.toml\" --bin ktask -- shutdown and quit any older ktask windows with q."
 fi
 
 echo "Installing $repo -> $target"

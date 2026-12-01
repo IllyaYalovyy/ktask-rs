@@ -169,7 +169,7 @@ fn scope(command: &Command) -> Scope {
             Refused("evidence retention and build caches are not part of a fix")
         }
         Command::Evidence { .. } => Refused("run ktask evidence directly, not through the fix"),
-        Command::Mcp | Command::FollowUp { .. } | Command::DependencyRequest { .. } => {
+        Command::FollowUp { .. } | Command::DependencyRequest { .. } => {
             Refused("it is not a command of a fix")
         }
         Command::InFix { .. } => Refused("fix commands do not nest"),

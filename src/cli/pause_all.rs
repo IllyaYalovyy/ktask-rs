@@ -289,7 +289,7 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
     let reports = investigations.len() - fixes;
     let mut ended = String::new();
     if closed > 0 {
-        ended.push_str(&format!(" Closed {closed} window(s) and MCP server(s)."));
+        ended.push_str(&format!(" Closed {closed} window(s)."));
     }
     if reports > 0 {
         ended.push_str(&format!(" Stopped {reports} agent report(s)."));

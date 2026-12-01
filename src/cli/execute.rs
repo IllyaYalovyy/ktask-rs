@@ -1002,7 +1002,6 @@ pub(super) fn command(
             }),
         },
         Command::Add(input) => add(service, input),
-        Command::Mcp => unreachable!("stdio MCP dispatch"),
         Command::Agent { .. } => unreachable!("agent report and fix dispatch"),
         Command::Evidence { .. } => unreachable!("read-only evidence dispatch"),
         Command::FollowUp { .. } | Command::DependencyRequest { .. } | Command::InFix { .. } => {

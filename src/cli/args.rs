@@ -29,10 +29,10 @@ pub struct Cli {
     /// checked otherwise.
     #[arg(long, global = true)]
     pub project_name: Option<String>,
-    /// Who makes the change, for attribution. Defaults to human for CLI commands and AI for MCP.
+    /// Who makes the change, for attribution. Defaults to human.
     #[arg(long, global = true, value_enum)]
     pub actor_kind: Option<ActorKind>,
-    /// Name recorded with changes, such as claude-code; defaults to owner for CLI and mcp for MCP.
+    /// Name recorded with changes, such as claude-code; defaults to owner.
     #[arg(long, global = true)]
     pub actor: Option<String>,
     /// Attempt capability for the restricted worker callback.
@@ -522,8 +522,7 @@ pub enum Command {
         #[arg(long, conflicts_with_all = ["project", "project_name"])]
         all: bool,
     },
-    /// Pause every runner and close the TUIs and MCP servers in both ktask instances for an
-    /// upgrade.
+    /// Pause every runner and close the TUIs in both ktask instances for an upgrade.
     Shutdown,
     /// List every registered project of this instance, from any working directory.
     ///
@@ -749,8 +748,6 @@ pub enum Command {
     },
     /// Show the current task like show; prints null when the queue is empty.
     Current,
-    /// Serve every project of this instance over MCP on standard input/output (--project pins one).
-    Mcp,
     /// Have an agent investigate this project and report what happened, or repair it.
     ///
     /// An agent fix (agent fix) repairs the project on request and records every change;

@@ -122,7 +122,9 @@ fn shutdown_restores_live_terminals_across_instances() -> Result {
         .env("XDG_STATE_HOME", root.join("state"))
         .env("XDG_CACHE_HOME", root.join("cache"))
         .env("XDG_DATA_HOME", root.join("data"))
-        .env("XDG_RUNTIME_DIR", root.join("runtime"))
+        // The windows were started with another XDG_RUNTIME_DIR, as a desktop launcher and a
+        // shell differ. Shutdown must find them all the same.
+        .env("XDG_RUNTIME_DIR", root.join("another-runtime"))
         .env("TMPDIR", root)
         .current_dir(root)
         .output()?;
@@ -131,6 +133,8 @@ fn shutdown_restores_live_terminals_across_instances() -> Result {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
+    let reply: serde_json::Value = serde_json::from_slice(&output.stdout)?;
+    assert_eq!(reply["data"]["closed"], 3, "{reply}");
     println!(
         "Shutdown reply\n{}",
         String::from_utf8_lossy(&output.stdout)

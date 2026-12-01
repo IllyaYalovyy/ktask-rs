@@ -990,20 +990,6 @@ pub(super) fn revisions(db: &Connection, task: i64) -> Result<Vec<Revision>> {
     read_revisions(db, task, "", [task])
 }
 
-pub(super) fn selected_revisions(
-    db: &Connection,
-    task: i64,
-    selected: i64,
-    draft: Option<i64>,
-) -> Result<Vec<Revision>> {
-    read_revisions(
-        db,
-        task,
-        " AND revision IN (?2, ?3)",
-        params![task, selected, draft],
-    )
-}
-
 fn read_revisions(
     db: &Connection,
     task: i64,
