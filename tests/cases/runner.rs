@@ -927,6 +927,17 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.provider("dependency-request")?;
+        let setup = f.root.join("ktask-dependencies.json");
+        fs::write(
+            &setup,
+            r#"[{"kind":"executable","item":"missing-runtime-tool","version":"1.2.3","setup":"Run ./setup-runtime"}]"#,
+        )?;
+        support::write_executable(
+            &f.root.join("setup-runtime"),
+            "#!/bin/sh\ntouch setup-ran\n",
+        )?;
+        f.git(&["add", "ktask-dependencies.json", "setup-runtime"])?;
+        f.git(&["commit", "-qm", "Record owner setup instructions"])?;
         f.add("Resume dependency in Current")?;
         let run = f.process().args(["run", "--one"]).output()?;
         assert!(
@@ -935,13 +946,58 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
             String::from_utf8_lossy(&run.stderr)
         );
         let waiting = f.ok(&["current"])?;
+        assert_eq!(
+            waiting["explanation"],
+            "missing-runtime-tool 1.2.3 · Run ./setup-runtime · ktask dependency-recheck 1"
+        );
         let attempt = waiting["attempts"][0]["id"].clone();
         let calls_before = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 28)?;
         let wait_screen = t.screen("dependency Current wait", |s| {
-            s.contains("Current #1 · Needs dependency") && s.contains("[r Recheck]")
+            s.contains("Current #1 · Needs dependency")
+                && s.contains("[r Recheck]")
+                && s.contains(
+                    "missing-runtime-tool 1.2.3 · Run ./setup-runtime · r Recheck · u Readiness",
+                )
         })?;
         crate::support::record("dependency live wait", mouse, &wait_screen);
+        t.resize(70, 22)?;
+        crate::support::record(
+            "dependency live wait",
+            mouse,
+            &t.screen("dependency message at minimum size", |s| {
+                s.lines().count() == 22
+                    && s.contains(
+                        "missing-runtime-tool · Follow project setup · r Recheck · u Readiness",
+                    )
+                    && !s
+                        .lines()
+                        .nth(5)
+                        .unwrap_or_default()
+                        .contains("./setup-runtime")
+            })?,
+        );
+        t.resize(100, 28)?;
+        // Worktree edits cannot substitute their own setup directions during a wait.
+        let hidden = f.scratch.path().join("setup-list");
+        fs::rename(&setup, &hidden)?;
+        press(&mut t, mouse, "u Readiness", "u")?;
+        crate::support::record(
+            "dependency setup details",
+            mouse,
+            &t.screen("recorded dependency details", |s| {
+                let detail = support::dialog_text(s, "Execution readiness", None);
+                detail.contains("ktask-dependencies.json")
+                    && detail.contains("Run ./setup-runtime")
+                    && detail.contains("command not found")
+            })?,
+        );
+        assert!(!f.root.join("setup-ran").exists());
+        fs::rename(&hidden, &setup)?;
+        t.send("\x1b")?;
+        t.screen("dependency readiness closed", |s| {
+            !s.contains("Execution readiness")
+        })?;
         let tool = f.scratch.path().join("bin/missing-runtime-tool");
         support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
         press(&mut t, mouse, "r Recheck", "r")?;
@@ -1002,6 +1058,7 @@ fn live_dependency_wait_stops_and_stashes_by_mouse_and_keyboard() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 28)?;
         t.screen("live dependency Stop offered", |s| {
             s.contains("Needs dependency")
+                && s.contains("Make missing-runtime-tool 1.2.3 executable on PATH · r Recheck")
         })?;
         press(&mut t, mouse, "s Stop", "s")?;
         t.screen("live dependency Stop dialog", |s| {
@@ -3369,7 +3426,20 @@ fn a_repeated_breach_can_switch_to_a_new_remedy_and_finish() -> Result {
         ["repair", "extend"]
     );
     assert_eq!(repair_rounds(&f)?, 1);
-    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded");
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    let db = f.db()?;
+    let repair_progress: Vec<String> = db.connection()
+        .prepare("SELECT message FROM events WHERE attempt_id=1 AND kind='workflow.progress' AND message LIKE 'Workflow · Fix ·%' ORDER BY id")?
+        .query_map([], |row| row.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    let trigger = "Workflow · Fix · repair round 1/10\nWhy: scratch_bytes limit exceeded · Stop the redundant copy";
+    assert_eq!(
+        repair_progress,
+        [trigger, trigger],
+        "the extension kept the trigger of the active repair round"
+    );
     let last = fs::read_to_string(f.scratch.path().join("breach-latest-prompt"))?;
     assert!(
         last.contains("Remove the project copy") && last.contains("attempt #1"),
@@ -8446,7 +8516,7 @@ if [ '{mode}' = noisy-review-storage ] && [ "$model" = review ] && [ ! -f "$HOME
   i=$((i + 1))
  done
 fi
-if [ '{mode}' = hold-repair ] && [ "$repair" = yes ]; then
+if [ "$repair" = yes ] && {{ [ '{mode}' = hold-repair ] || [ -f "$HOME/hold-repair" ]; }}; then
  touch "$HOME/repair-started"
  until [ -f "$HOME/repair-released" ]; do sleep 0.05; done
 fi
@@ -11150,8 +11220,25 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
                 && s.contains("Attempt 1")
                 && s.contains("Step: Repair")
                 && s.contains("repair: codex/execution · resume session")
+                && s.lines().any(|line| {
+                    line.starts_with(" Round 1/10 · ktask is fixing · result.txt:1:")
+                        && line.trim_end().ends_with("… · l Events")
+                })
         })?;
         crate::support::record("REPAIR RUNNING", mouse, &running);
+        t.resize(70, 22)?;
+        crate::support::record(
+            "REPAIR RUNNING",
+            mouse,
+            &t.screen("repair cause at minimum size", |s| {
+                s.lines().count() == 22
+                    && s.lines().any(|line| {
+                        line.starts_with(" Round 1/10 · ktask is fixing · result.txt:1:")
+                            && line.trim_end().ends_with("… · l Events")
+                    })
+            })?,
+        );
+        t.resize(100, 30)?;
         if mouse {
             t.click_action("p Pause")?;
         } else {
@@ -15167,6 +15254,7 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
             "action": "repair", "reason": "The suite is blocked waiting for setup.",
             "plan": "Supply check-ready.txt to release the waiting check."
         }))?;
+        fs::write(f.scratch.path().join("hold-repair"), "")?;
         if changed {
             fs::write(f.scratch.path().join("repair-timeout-source"), "")?;
         }
@@ -15182,12 +15270,66 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
             "--timeout-ms",
             &LIMIT_MS.to_string(),
         ])?;
-        let run = f.bounded_output(
+        let start = || {
             f.process()
                 .env("KTASK_TEST_CHECK_CLOCK", "1")
-                .args(["run", "--one"]),
-            "check timeout and repair finish",
-        )?;
+                .args(["run", "--one"])
+                .spawn()
+                .map(Running)
+        };
+        let started = f.scratch.path().join("repair-started");
+        let wait_for_repair = || {
+            support::eventually("timeout repair worker started", || {
+                Ok(started.exists().then_some(()))
+            })
+        };
+        let mut runner = start()?;
+        wait_for_repair()?;
+        let before = f.ok(&["current"])?;
+        assert_eq!(
+            before["explanation"],
+            format!(
+                "Round 1/10 · ktask is fixing · Check build timed out after {LIMIT_MS} ms · The suite is blocked waiting for setup."
+            )
+        );
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
+        terminal.screen("Current is ready to inspect", |s| s.contains("1 Current"))?;
+        press(&mut terminal, changed, "2 Queue", "2")?;
+        terminal.screen("Queue is open", |s| s.contains("Queue · 1 shown"))?;
+        press(&mut terminal, changed, "1 Current", "1")?;
+        for (columns, rows) in [(120, 34), (70, 22)] {
+            if columns == 70 {
+                terminal.resize(columns, rows)?;
+            }
+            let screen = terminal.screen(
+                "timeout repair names the check and its details control",
+                |s| {
+                    s.lines().count() == usize::from(rows)
+                        && s.lines().any(|line| {
+                            line.starts_with(
+                                " Round 1/10 · ktask is fixing · Check build timed out",
+                            ) && line.trim_end().ends_with("· l Events")
+                        })
+                },
+            )?;
+            crate::support::record("REPAIR TIMED-OUT CHECK", changed, &screen);
+        }
+        terminal.send("q")?;
+        terminal.finish()?;
+
+        f.ok(&["pause"])?;
+        assert!(runner.0.wait()?.success());
+        f.state("paused")?;
+        fs::remove_file(&started)?;
+        let mut resumed = start()?;
+        wait_for_repair()?;
+        let after = f.ok(&["current"])?;
+        assert_eq!(after["attempts"][0]["id"], before["attempts"][0]["id"]);
+        assert_eq!(after["explanation"], before["explanation"]);
+        fs::write(f.scratch.path().join("repair-released"), "")?;
+        let run = support::eventually("check timeout and repair finish", || {
+            Ok(resumed.0.try_wait()?)
+        })?;
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
         let db = f.db()?;
@@ -15197,18 +15339,14 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
             .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
             .collect::<rusqlite::Result<_>>()?;
         if changed {
-            assert!(
-                run.status.success(),
-                "{}",
-                String::from_utf8_lossy(&run.stderr)
-            );
+            assert!(run.success(), "{run:?}: {task}");
             assert_eq!(task["status"], "succeeded");
             assert_eq!(
                 checks,
                 [("failed".into(), LIMIT_MS), ("succeeded".into(), LIMIT_MS)]
             );
         } else {
-            assert_eq!(run.status.code(), Some(4), "{task}");
+            assert_eq!(run.code(), Some(4), "{task}");
             assert_eq!(task["attempts"][0]["failure_category"], "check_timeout");
             assert_eq!(checks, [("failed".into(), LIMIT_MS)]);
         }
@@ -15641,7 +15779,7 @@ fn provider_errors_right_after_a_usage_limit_wait_keep_waiting_instead_of_failin
 fn quota_wait_views(t: &mut Terminal, mouse: bool) -> Result {
     let current = t.screen("usage limit current", |s| {
         s.contains("Waiting for provider reset")
-            && s.contains("Until Oct 26 2099 23:33 · continues automatically")
+            && s.contains("Codex limit · Until Oct 26 2099 23:33 · continues automatically")
             && s.contains("Resumes in 2")
     })?;
     crate::support::record("USAGE LIMIT CURRENT", mouse, &current);
@@ -15694,7 +15832,8 @@ fn quota_wait_views(t: &mut Terminal, mouse: bool) -> Result {
         t.send("1")?;
     }
     let current = t.screen("quota timing fits the minimum Current view", |s| {
-        s.contains("╭ Status ") && s.contains("Until Oct 26 2099 23:33 · continues automatically")
+        s.contains("╭ Status ")
+            && s.contains("Codex limit · Until Oct 26 2099 23:33 · continues automatically")
     })?;
     crate::support::record("USAGE LIMIT CURRENT", mouse, &current);
     t.resize(120, 36)?;
@@ -15722,6 +15861,10 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
         assert_eq!(task["situation"]["activity"], "waiting");
         assert_eq!(task["situation"]["next_actor"], "automatic");
         assert_eq!(task["situation"]["resume_at_ms"], reset + 60_000);
+        assert_eq!(
+            task["explanation"],
+            "Codex limit · Until Oct 26 2099 23:33 · continues automatically"
+        );
         let project = &f.ok(&["projects"])?["projects"][0];
         assert_eq!(project["state"], "waiting");
         assert_eq!(project["current"]["state"], "running");
@@ -17138,10 +17281,40 @@ fn remediator_fixes_the_work_itself_after_three_failed_checks() -> Result {
         "check-set",
         "build",
         "--command",
-        "grep -q remediated result.txt || { echo 'not remediated'; exit 1; }",
+        r#"grep -q remediated result.txt || { echo 'not remediated'; exit 1; }
+           touch "$HOME/verify-fix-started"
+           until [ -f "$HOME/verify-fix-released" ]; do sleep 0.05; done"#,
     ])?;
     f.add("Checks the worker cannot make pass")?;
-    f.ok(&["run", "--one"])?;
+    let started = f.scratch.path().join("verify-fix-started");
+    let wait_for_check = || {
+        support::eventually("verifying the remediator's fix", || {
+            Ok(started.exists().then_some(()))
+        })
+    };
+    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    wait_for_check()?;
+    let before = f.ok(&["current"])?;
+    let explanation = before["explanation"].as_str().unwrap_or_default();
+    assert!(
+        explanation
+            .starts_with("Round 2/10 · ktask is checking the fix · Check build failed (exit 1)"),
+        "{before}"
+    );
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    f.state("paused")?;
+    fs::remove_file(&started)?;
+    let mut resumed = Running(f.process().args(["run", "--one"]).spawn()?);
+    wait_for_check()?;
+    let during_resume = f.ok(&["current"])?;
+    assert_eq!(
+        during_resume["attempts"][0]["id"],
+        before["attempts"][0]["id"]
+    );
+    assert_eq!(during_resume["explanation"], before["explanation"]);
+    fs::write(f.scratch.path().join("verify-fix-released"), "")?;
+    assert!(resumed.0.wait()?.success());
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
@@ -17183,11 +17356,11 @@ fn remediator_fixes_the_work_itself_after_three_failed_checks() -> Result {
     );
     assert_eq!(
         db.connection().query_row(
-            "SELECT group_concat(role || ':' || state) FROM (SELECT role,state FROM attempt_steps ORDER BY id DESC LIMIT 4)",
+            "SELECT group_concat(role || ':' || state) FROM (SELECT role,state FROM attempt_steps ORDER BY id DESC LIMIT 5)",
             [],
             |r| r.get::<_, String>(0)
         )?,
-        "validation:succeeded,review:succeeded,check:succeeded,remediation:succeeded"
+        "validation:succeeded,review:succeeded,check:succeeded,check:interrupted,remediation:succeeded"
     );
     assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "remediated\n");
     // The out-of-scope problem the remediator met became one draft for the owner, and the
@@ -17419,6 +17592,10 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         // Three failed checks call the remediator, which is held while Current is read. The
         // repaired work is then reviewed, and the final judge defers the reviewer's finding.
         f.fail_checks(3)?;
+        f.provider("hold-repair")?;
+        let repair_started = f.scratch.path().join("repair-started");
+        let repair_released = f.scratch.path().join("repair-released");
+        fs::write(&repair_released, "")?;
         f.fail_first_review()?;
         fs::write(f.scratch.path().join("final-judge-defers"), "")?;
         fs::write(f.scratch.path().join("remediator-hold"), "")?;
@@ -17434,12 +17611,27 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
                 .then_some(()))
         })?;
         let working = t.screen("remediator at work", |s| {
-            s.contains("Workflow · Remediate · repair round 2/10")
-                && s.contains("Step: Remediation")
+            s.lines().any(|line| {
+                line.starts_with(" Round 2/10 · ktask is remediating · Check build failed")
+                    && line.trim_end().ends_with("… · l Events")
+            }) && s.contains("Step: Remediation")
                 && s.contains("Checks still fail after 3 attempts in a row")
         })?;
         crate::support::record("REMEDIATOR AT WORK", mouse, &working);
+        fs::remove_file(&repair_released)?;
+        fs::remove_file(&repair_started)?;
         fs::write(f.scratch.path().join("remediator-released"), "")?;
+        support::eventually("worker applying the remediator's plan", || {
+            Ok(repair_started.exists().then_some(()))
+        })?;
+        let applying = t.screen("worker applying the remediator's plan", |s| {
+            s.lines().any(|line| {
+                line.starts_with(" Round 2/10 · ktask is fixing · Check build failed (exit 7)")
+                    && line.trim_end().ends_with("· l Events")
+            }) && s.contains("Step: Repair")
+        })?;
+        crate::support::record("WORKER APPLYING REMEDIATION PLAN", mouse, &applying);
+        fs::write(&repair_released, "")?;
         f.state("succeeded")?;
         t.screen("task finished", |s| s.contains("History 1"))?;
         press(&mut t, mouse, "2 Queue", "2")?;
@@ -17661,7 +17853,7 @@ fn a_running_fix_round_shows_why_in_status_and_activity() -> Result {
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
     let screen = t.screen("why in status", |s| {
         s.contains("Check build failed (exit 101) · worker fixing, round 1/10") && {
-            s.contains("Why: Check build failed (exit 101) ·")
+            s.contains("Round 1/10 · ktask is fixing · Check build failed (exit 101)")
                 && s.contains("repair: codex/execution · resume session")
         }
     })?;

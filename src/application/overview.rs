@@ -153,7 +153,9 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                 EXISTS(SELECT 1 FROM launch_storage_pauses p
                        WHERE p.project_id=t.project_id AND p.task_id=t.id AND p.generation=s.generation
                          AND (s.state IN ('running','paused') OR
-                              (s.state='waiting' AND substr(s.reason,1,length(?2))=?2)))
+                              (s.state='waiting' AND substr(s.reason,1,length(?2))=?2))),
+                (SELECT provider FROM attempt_steps WHERE attempt_id=t.latest_attempt_id AND provider IS NOT NULL
+                  ORDER BY ordinal DESC LIMIT 1)
          FROM task_details t LEFT JOIN execution_sessions s ON s.project_id=t.project_id
          WHERE t.id=?1",
     )?;
@@ -178,7 +180,11 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                         facts: TaskFacts {
                             kind: kind.as_deref().and_then(Kind::parse).unwrap_or(Kind::Ai),
                             phase: State::of(&status, wait),
-                            wait: Wait::read(wait, row.get(5)?),
+                            wait: Wait::read(
+                                wait,
+                                row.get(5)?,
+                                row.get::<_, Option<String>>(12)?.as_deref(),
+                            ),
                             question_open: row.get(6)?,
                             capacity: row.get(7)?,
                             orphaned: report.as_deref() == Some(super::session::ORPHANED),

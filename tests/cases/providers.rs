@@ -376,6 +376,10 @@ fn claude_limits_wait_for_the_reset_and_failures_spend_no_budget() -> Result {
         task["attempts"][0]["resume_at_ms"],
         4_102_444_800_000_i64 + 60_000
     );
+    assert!(task["explanation"].as_str().is_some_and(|message| {
+        message.starts_with("Claude Code limit · Until ")
+            && message.ends_with("continues automatically")
+    }));
     f.pause_runner(run)?;
 
     let f = Fixture::new()?;

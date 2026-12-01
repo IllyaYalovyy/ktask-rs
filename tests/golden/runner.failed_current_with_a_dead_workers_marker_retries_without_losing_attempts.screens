@@ -27,10 +27,10 @@
 │• command conflict: │                                                                            │onflict: Invalid    │
 │  assessment: EOF wh│After fixing setup, Refresh here or press r on Current. Inspection creates  │1 column 0          │
 │• Workflow · Fix · r│no attempt.                                                                 │                    │
-│  Why: The check fai│Wheel / PgUp / PgDn: scroll · Esc: close                                    │onflict: Invalid    │
+│  Why: command confl│Wheel / PgUp / PgDn: scroll · Esc: close                                    │onflict: Invalid    │
 │• Workflow · Remedia│                                                                            │1 column 0          │
-│• Current task attem│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │                    │
-│• command conflict: │                                                                            │onflict: Invalid    │
+│  Why: command confl│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │                    │
+│• Current task attem│                                                                            │onflict: Invalid    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [r Retry] [F8 More╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them

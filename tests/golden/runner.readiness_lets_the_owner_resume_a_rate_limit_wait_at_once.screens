@@ -2,9 +2,9 @@
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
- Until <date> · continues automatically
+
  #1 Readiness rate wait
- Waiting for provider reset · Until <date> · continues automatically
+ Codex limit · Until <date> · continues automatically
 ╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Waiting for provider reset · AI             ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
@@ -12,8 +12,8 @@
 │Model codex/execution / none                │╭ Log · following · attempt 1 · o: report ───────────────────────────────╮
 │Active <t> · waited <t>                     ││Execution started; results require checks, review and validation        │
 │Tokens none reported╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│? new tokens        │Waiting for provider reset · Until <date> · continues automatically         │rn.failed"}         │
-│Budget 0 of 3 used  │                                                                            │ler without         │
+│? new tokens        │Waiting for provider reset · Codex limit · Until <date> · continues         │rn.failed"}         │
+│Budget 0 of 3 used  │automatically                                                               │ler without         │
 │Execution   ! waitin│                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │

@@ -121,9 +121,32 @@ impl StoredWorkspace {
         let facts = task.map(TaskFacts::of);
         let initial = facts.map(|facts| facts.situation(runtime, &Readiness::Unknown));
         let active = initial.as_ref().filter(|s| s.next() == Next::Automatic);
-        let readiness = crate::readiness::inspect(&self.service, task, active);
+        let mut readiness = crate::readiness::inspect(&self.service, task, active);
         screen.current_situation =
             facts.map(|facts| facts.situation(runtime, &readiness.summary()));
+        if let (Some(task), Some(situation)) = (task, &screen.current_situation) {
+            let dependencies = if *situation == domain::situation::Situation::Dependency {
+                self.service.dependencies(task.id).unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            domain::explanation::Explanation::refresh(
+                &mut screen.current_explanation,
+                task,
+                situation,
+                &dependencies,
+                || domain::explanation::setup_source(&self.service, task),
+            );
+        } else {
+            screen.current_explanation = None;
+        }
+        if let Some(setup) = screen
+            .current_explanation
+            .as_ref()
+            .and_then(|message| message.setup.as_ref())
+        {
+            readiness.lines.insert(0, setup.clone());
+        }
         screen.readiness = Some(readiness);
         Ok(())
     }

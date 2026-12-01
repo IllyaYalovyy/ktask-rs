@@ -71,6 +71,7 @@ pub mod configuration;
 pub mod delivery;
 pub mod dependency;
 pub mod execution;
+pub(crate) mod explanation;
 pub mod fix;
 pub mod investigation;
 pub(crate) mod investigation_packet;
@@ -311,6 +312,8 @@ pub struct Attempt {
     pub cost_microusd: Option<i64>,
     /// Supervisor outcome or wait message; worker claims live on execution steps.
     pub report: Option<String>,
+    #[serde(skip)]
+    pub(crate) repair: Option<progress::Repair>,
     #[serde(skip)]
     pub(crate) observer_handoff: Option<execution::ObserverHandoff>,
     #[serde(skip)]

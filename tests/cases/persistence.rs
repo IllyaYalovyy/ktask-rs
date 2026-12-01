@@ -90,7 +90,8 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
         })?;
         t.send("\x1b")?;
         t.screen("return from configuration", |s| {
-            s.contains("#111 Dependency fixture 111") && s.contains("r Recheck after setup")
+            s.contains("#111 Dependency fixture 111")
+                && s.contains("Make fixture-rg 14.1.1 executable · r Recheck")
         })?;
         if mouse {
             t.click("2 Queue")?;

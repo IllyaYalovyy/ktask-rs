@@ -229,10 +229,11 @@ fn decide(
                 service,
                 run,
                 progress,
-                reason,
                 &format!(
-                    "{reason}\nAuthorized repair plan for the {} limit breach:\n{plan}\n{}\n{}",
-                    breach.limit, breach.summary, breach.report
+                    "{limit} limit exceeded\n{reason}\nAuthorized repair plan for the {limit} limit breach:\n{plan}\n{}\n{}",
+                    breach.summary,
+                    breach.report,
+                    limit = breach.limit,
                 ),
             )?;
             ("repair", reason, None, None)
@@ -245,7 +246,9 @@ fn decide(
                 breach.limit.show(*limit)
             );
             service.note(run, &message)?;
-            progress.why = message.lines().next().unwrap_or_default().to_owned();
+            if progress.why.is_empty() {
+                progress.why = message.lines().next().unwrap_or_default().to_owned();
+            }
             ("extend", reason, Some(*limit), None)
         }
         Decision::Moot(reason) => ("escalate", reason, None, None),

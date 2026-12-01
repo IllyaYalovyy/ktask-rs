@@ -66,7 +66,31 @@ fn task_with_dependencies(
         pause.is_some(),
     )?;
     reply.data["situation"] = situation.report();
-    if situation.label() != task.state().label() {
+    let dependencies = service.dependencies(id)?;
+    let mut explanation = None;
+    app::explanation::Explanation::refresh(
+        &mut explanation,
+        &task,
+        &situation,
+        &dependencies,
+        || app::explanation::setup_source(service, &task),
+    );
+    if let Some(explanation) = explanation {
+        let summary = explanation
+            .message
+            .summary(&format!("ktask dependency-recheck {id}"));
+        reply
+            .text
+            .push_str(&format!("Execution: {}\n", output::safe(&summary)));
+        reply.data["explanation"] = json!(summary);
+        if let Some(setup) = explanation.setup {
+            for line in setup.lines() {
+                reply.text.push_str(&output::safe(line));
+                reply.text.push('\n');
+            }
+            reply.data["dependency_setup"] = json!(setup);
+        }
+    } else if situation.label() != task.state().label() {
         reply.text.push_str(&format!(
             "Execution: {}{}\n",
             output::safe(situation.label()),
@@ -78,7 +102,6 @@ fn task_with_dependencies(
     if let Some(pause) = pause {
         reply.add_storage_pause(&pause);
     }
-    let dependencies = service.dependencies(id)?;
     reply.data["dependencies"] = json!(dependencies);
     for dependency in dependencies {
         reply.text.push_str(&format!(

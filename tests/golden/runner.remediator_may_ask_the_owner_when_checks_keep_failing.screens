@@ -21,7 +21,7 @@
 │• Supervisor yielded this attempt for resume││Supervisor check build · failed                     │
 │• Keep or drop the legacy export?           ││Check build: test counts unavailable                │
 │• Workflow · Remediate · repair round 2/10  ││Check build failed (exit 1)                         │
-│  Why: Checks still fail after 3 attempts…  ││                                                    │
+│  Why: Check build failed (exit 1) · Checks…││                                                    │
 │• Workflow · Check · repair round 2/10      ││Remediation · waiting · codex/remediation verdict:  │
 │  Why: Check build failed (exit 1) ·        ││Owner decision needed: Both readings satisfy the    │
 │• Workflow · Fix · repair round 2/10        ││criteria                                            │
@@ -52,7 +52,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervis│                                                                            │          │
 │• Keep or ╰────────────────────────────────────────────────────────────────────────────╯          │
 │• Workflow · Remediate · repair round 2/10  ││Check build failed (exit 1)                         │
-│  Why: Checks still fail after 3 attempts…  ││                                                    │
+│  Why: Check build failed (exit 1) · Checks…││                                                    │
 │• Workflow · Check · repair round 2/10      ││Remediation · waiting · codex/remediation verdict:  │
 │  Why: Check build failed (exit 1) ·        ││Owner decision needed: Both readings satisfy the    │
 │• Workflow · Fix · repair round 2/10        ││criteria                                            │

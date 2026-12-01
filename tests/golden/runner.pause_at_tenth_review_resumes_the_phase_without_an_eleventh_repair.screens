@@ -14,15 +14,15 @@
 │Tokens 180 new · 120 cached · 30 out        ││Validation verdict · changes requested: Confirmed the reviewers blocker │
 │210 new tokens + 1 call(s) unreported       ││Validation criterion verdict #1 · needs work: The reviewers finding is  │
 │Budget 0 of 3 used                          ││real and in scope                                                       │
-│Review      ↻ fixes                         ││Changes requested · worker fixing, round 10/10 · Confirmed the          │
-│Validation  ↻ fixes                         ││reviewers blocker                                                       │
+│Review      ↻ fixes                         ││Changes requested · worker fixing, round 10/10 · result.txt:1: the      │
+│Validation  ↻ fixes                         ││reviewers finding is real and in scope; fix it                          │
 ╰────────────────────────────────────────────╯│repair: codex/execution · resume session                                │
 ╭ Activity · #1 ───────────────────[l Events]╮│Worker claim (unverified) · complete: Verified result                   │
 │• Workflow · Review · repair round 10/10    ││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
 │• Workflow · Check · repair round 10/10     ││result.txt                                                              │
-│  Why: Confirmed the reviewers blocker      ││Check build: reused passing result from attempt #1 step #2 ·            │
+│  Why: result.txt:1: the reviewers finding… ││Check build: reused passing result from attempt #1 step #2 ·            │
 │• Workflow · Fix · repair round 10/10       ││transcript:                                                             │
-│  Why: Confirmed the reviewers blocker      ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
+│  Why: result.txt:1: the reviewers finding… ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
 │• Workflow · Validate · repair round 9/10   ││state/ktask-dev/evidence/attempt-1/step-2.log                           │
 │• Workflow · Review · repair round 9/10     ││review: codex/review · resume session                                   │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
@@ -45,8 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │210 new tokens + 1 call(s) unreported       ││Validation verdict · changes requested: Confirmed the reviewers blocker │
 │Budget 0 of 3 used                          ││Validation criterion verdict #1 · needs work: The reviewers finding is  │
 │Can run · u Readiness                       ││real and in scope                                                       │
-│Review      ↻ fixes                         ││Changes requested · worker fixing, round 10/10 · Confirmed the          │
-│Validation  ↻ fixes                         ││reviewers blocker                                                       │
+│Review      ↻ fixes                         ││Changes requested · worker fixing, round 10/10 · result.txt:1: the      │
+│Validation  ↻ fixes                         ││reviewers finding is real and in scope; fix it                          │
 ╰────────────────────────────────────────────╯│repair: codex/execution · resume session                                │
 ╭ Activity · #1 ───────────────────[l Events]╮│Worker claim (unverified) · complete: Verified result                   │
 │• Supervisor yielded this attempt for resume││Worker criterion claim (unverified) #1 · claimed pass: Inspected        │
@@ -54,7 +54,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Pause requested; stopping worker          ││Check build: reused passing result from attempt #1 step #2 ·            │
 │• Workflow · Review · repair round 10/10    ││transcript:                                                             │
 │• Workflow · Check · repair round 10/10     ││/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/│
-│  Why: Confirmed the reviewers blocker      ││state/ktask-dev/evidence/attempt-1/step-2.log                           │
+│  Why: result.txt:1: the reviewers finding… ││state/ktask-dev/evidence/attempt-1/step-2.log                           │
 │• Workflow · Fix · repair round 10/10       ││review: codex/review · resume session                                   │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]

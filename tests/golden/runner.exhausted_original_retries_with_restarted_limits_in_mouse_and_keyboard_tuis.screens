@@ -28,13 +28,13 @@
 │• Remediation did not finish the task after ││Critical: result.txt:1: missing boundary handling   │
 │  3 remediator turns. Work and evidence are…││produces incorrect results; implement the boundary  │
 │• Workflow · Remediate · repair round 10/10 ││case                                                │
-│  Why: Blockers remain after 10 repair…     ││                                                    │
+│  Why: result.txt:1: the reviewers finding… ││                                                    │
 │• Workflow · Validate · repair round 10/10  ││Validation · fixes requested · codex/validation     │
 │• Workflow · Review · repair round 10/10    ││verdict: Confirmed the reviewers blocker            │
 │• Workflow · Check · repair round 10/10     ││Critical: result.txt:1: the reviewers finding is    │
-│  Why: Confirmed the reviewers blocker      ││real and in scope; fix it                           │
+│  Why: result.txt:1: the reviewers finding… ││real and in scope; fix it                           │
 │• Workflow · Fix · repair round 10/10       ││                                                    │
-│  Why: Confirmed the reviewers blocker      ││Review · fixes requested · codex/review verdict:    │
+│  Why: result.txt:1: the reviewers finding… ││Review · fixes requested · codex/review verdict:    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them

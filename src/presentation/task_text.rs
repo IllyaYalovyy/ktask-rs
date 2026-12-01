@@ -347,6 +347,7 @@ mod tests {
                 output_pruning_records: 0,
                 cost_microusd: None,
                 report: Some("Supervisor said".into()),
+                repair: None,
                 observer_handoff: None,
                 observer_blocker: None,
                 worker_claim: None,

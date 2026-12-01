@@ -30,7 +30,7 @@
 │• Remediation did not finish the task after ││Remediation · succeeded · codex/remediation verdict: Repair: The check  │
 │  3 remediator turns. Work and evidence are…││failed on a missing file                                                │
 │• Workflow · Remediate · repair round 8/10  ││Repair plan:                                                            │
-│  Why: Checks still fail after 3 attempts…  ││Rerun the check after writing result.txt                                │
+│  Why: Check build failed (exit 1) · Checks…││Rerun the check after writing result.txt                                │
 │• Workflow · Check · repair round 8/10      ││                                                                        │
 │  Why: Check build failed (exit 1) ·        ││Remediation · succeeded · codex/remediation verdict: Repair: The check  │
 │• Workflow · Fix · repair round 8/10        ││failed on a missing file                                                │
@@ -71,7 +71,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Remediation did not finish the task after ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
 │  3 remediator turns. Work and evidence are…││Check build failed (exit 1) · worker fixing, round 8/10                 │
 │• Workflow · Remediate · repair round 8/10  ││repair: codex/execution · resume session                                │
-│  Why: Checks still fail after 3 attempts…  ││Worker claim (unverified) · complete: all checks pass                   │
+│  Why: Check build failed (exit 1) · Checks…││Worker claim (unverified) · complete: all checks pass                   │
 │• Workflow · Check · repair round 8/10      ││Worker criterion claim (unverified) #1 · claimed pass: worker says so   │
 │  Why: Check build failed (exit 1) ·        ││Check build: test ! -f wrong.txt (timeout 3600000 ms)                   │
 │• Workflow · Fix · repair round 8/10        ││Checks still fail after 3 attempts in a row · the remediator takes over │
@@ -112,7 +112,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Remediation did no│#44 [system] Remediation: codex/remediation                                 │)                   │
 │  3 remediator turns│#43 [system] Checks still fail after 3 attempts in a row · the remediator   │/10                 │
 │• Workflow · Remedia│takes over                                                                  │                    │
-│  Why: Checks still │#42 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │s                   │
+│  Why: Check build f│#42 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │s                   │
 │• Workflow · Check ·│Find output                                                                 │s: worker says so   │
 │  Why: Check build f│▏                                                                           │)                   │
 │• Workflow · Fix · r│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │mediator takes over │
@@ -153,7 +153,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Remediation did no│                                                                            │)                   │
 │  3 remediator turns│Step 5 · execution · codex/execution · succeeded                            │/10                 │
 │• Workflow · Remedia│Worker claim (unverified): all checks pass                                  │                    │
-│  Why: Checks still │Criterion 1 · passed: worker says so                                        │s                   │
+│  Why: Check build f│Criterion 1 · passed: worker says so                                        │s                   │
 │• Workflow · Check ·│Find results                                                                │s: worker says so   │
 │  Why: Check build f│▏                                                                           │)                   │
 │• Workflow · Fix · r│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │mediator takes over │

@@ -46,6 +46,31 @@ pub struct Progress {
     pub why: String,
 }
 
+/// The recorded cause and action of a live repair, without its prompts or transcripts.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Repair {
+    pub phase: Phase,
+    pub round: i64,
+    pub why: String,
+}
+
+pub(super) fn active_repair(db: &Connection, attempt: i64) -> Result<Option<Repair>> {
+    Ok(db
+        .prepare_cached(
+            "SELECT phase,repair_round,why FROM attempt_progress
+             WHERE attempt_id=?1 AND phase IN ('fix','judge','final_judge','verify_fix')
+               AND trim(why)<>''",
+        )?
+        .query_row([attempt], |row| {
+            Ok(Repair {
+                phase: row.get(0)?,
+                round: row.get(1)?,
+                why: row.get(2)?,
+            })
+        })
+        .optional()?)
+}
+
 impl Progress {
     pub(super) fn reserve_repair(&mut self, why: &str) -> Result<()> {
         require(
@@ -152,6 +177,23 @@ impl Service {
             [run.task],
             |r| r.get(0),
         )?)
+    }
+
+    /// The completed remediator turn that preceded verification of its fix.
+    pub(crate) fn remediator_report(&self, run: &Run) -> Result<Option<String>> {
+        self.db
+            .connection()
+            .query_row(
+                "SELECT s.report FROM attempt_steps s JOIN ai_sessions x ON x.id=s.session_id
+             WHERE s.attempt_id=?1 AND s.role='remediation' AND s.state='succeeded'
+               AND x.provider_scope LIKE '%#remediator'
+             ORDER BY s.ordinal DESC LIMIT 1",
+                [run.attempt],
+                |row| row.get(0),
+            )
+            .optional()
+            .map(Option::flatten)
+            .map_err(Into::into)
     }
 
     /// Whether the task's latest attempt ended in a judge's replan, so its next attempt is

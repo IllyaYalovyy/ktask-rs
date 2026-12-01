@@ -1,0 +1,303 @@
+//! Owner-facing messages from the current cause. The runner never calls this projection.
+use super::{
+    Task,
+    dependency::Dependency,
+    progress::{Phase, REPAIR_ROUNDS, Repair},
+    situation::{Situation, Wait},
+};
+use std::path::{Path, PathBuf};
+
+pub(crate) const SETUP_FILE: &str = "ktask-dependencies.json";
+
+#[derive(Clone, PartialEq, Eq)]
+enum Cause {
+    Dependency(Vec<Unmet>),
+    Provider(Wait),
+    Repair(Repair),
+}
+
+#[derive(Clone, PartialEq, Eq)]
+struct Unmet {
+    kind: String,
+    item: String,
+    version: Option<String>,
+    observed: Option<String>,
+}
+
+impl Cause {
+    fn of(task: &Task, situation: &Situation, dependencies: &[Dependency]) -> Option<Self> {
+        match situation {
+            Situation::Dependency => {
+                let attempt = waiting_dependency(task);
+                let unmet: Vec<_> = dependencies
+                    .iter()
+                    .filter(|dependency| {
+                        dependency.probe_ready()
+                            && (dependency.state == "waiting"
+                                || dependency.state == "unverified"
+                                    && attempt.is_some()
+                                    && dependency.attempt == attempt)
+                    })
+                    .map(|dependency| Unmet {
+                        kind: dependency.requirement.kind.clone(),
+                        item: dependency.requirement.item.clone(),
+                        version: dependency.requirement.version.clone(),
+                        observed: dependency.observed.clone(),
+                    })
+                    .collect();
+                (!unmet.is_empty()).then_some(Self::Dependency(unmet))
+            }
+            Situation::Provider(wait) => Some(Self::Provider(*wait)),
+            Situation::Executing => task.attempts.last()?.repair.clone().map(Self::Repair),
+            _ => None,
+        }
+    }
+}
+
+pub(crate) struct Explanation {
+    task: i64,
+    cause: Cause,
+    pub message: Message,
+    pub setup: Option<String>,
+}
+
+pub(crate) enum Message {
+    Dependency(DependencyMessage),
+    Provider(String),
+    Repair(String),
+}
+
+pub(crate) struct DependencyMessage {
+    pub action: String,
+    pub setup_item: Option<String>,
+    pub additional: usize,
+}
+
+pub(crate) const FOLLOW_PROJECT_SETUP: &str = "Follow the project setup directions";
+
+impl Message {
+    pub fn summary(&self, recheck: &str) -> String {
+        match self {
+            Self::Dependency(dependency) => {
+                let more = if dependency.additional > 0 {
+                    format!(" · +{} in Readiness", dependency.additional)
+                } else {
+                    String::new()
+                };
+                format!("{} · {recheck}{more}", dependency.action)
+            }
+            Self::Provider(summary) | Self::Repair(summary) => summary.clone(),
+        }
+    }
+}
+
+impl Explanation {
+    pub fn refresh(
+        cached: &mut Option<Self>,
+        task: &Task,
+        situation: &Situation,
+        dependencies: &[Dependency],
+        project: impl FnOnce() -> Option<(PathBuf, Option<String>)>,
+    ) {
+        let Some(cause) = Cause::of(task, situation, dependencies) else {
+            *cached = None;
+            return;
+        };
+        if cached
+            .as_ref()
+            .is_some_and(|old| old.task == task.id && old.cause == cause)
+        {
+            return;
+        }
+        let (message, setup) = match &cause {
+            Cause::Dependency(unmet) => {
+                let instructions = project()
+                    .and_then(|(root, baseline)| {
+                        read_setup(&root, baseline.as_deref().unwrap_or("HEAD"))
+                    })
+                    .unwrap_or_default();
+                let (message, setup) = dependency_message(unmet, &instructions);
+                (Message::Dependency(message), setup)
+            }
+            Cause::Provider(wait) => (Message::Provider(wait.detail()), None),
+            Cause::Repair(repair) => {
+                let action = match repair.phase {
+                    Phase::Judge | Phase::FinalJudge => "ktask is remediating",
+                    Phase::VerifyFix => "ktask is checking the fix",
+                    _ => "ktask is fixing",
+                };
+                (
+                    Message::Repair(format!(
+                        "Round {}/{REPAIR_ROUNDS} · {action} · {}",
+                        repair.round,
+                        one_line(&repair.why)
+                    )),
+                    None,
+                )
+            }
+        };
+        *cached = Some(Self {
+            task: task.id,
+            cause,
+            message,
+            setup,
+        });
+    }
+}
+
+fn one_line(value: &str) -> String {
+    value.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+impl Unmet {
+    fn label(&self, item: &str) -> String {
+        match &self.version {
+            Some(version) => format!("{item} {version}"),
+            None => item.to_owned(),
+        }
+    }
+
+    fn short_item(&self) -> &str {
+        Path::new(&self.item)
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or(&self.item)
+    }
+
+    fn action(&self) -> String {
+        let observed = self.observed.as_deref().unwrap_or_default();
+        let item = self.short_item();
+        let name = self.label(item);
+        if observed.starts_with("PROVIDER_DENIED|") {
+            format!("Make {name} accessible to the worker")
+        } else if observed.starts_with("MISSING_LICENSE:") {
+            format!("Set up the license at {name}")
+        } else if observed.starts_with("ABSENT_HARDWARE:") {
+            format!("Make device {name} available")
+        } else if observed.starts_with("TRANSIENT:") {
+            format!("Verify access to {name}")
+        } else if self.kind == "capability" {
+            format!("Make {name} accessible")
+        } else if let Some(version) = self.version.as_deref()
+            && (observed.starts_with("WRONG_VERSION:") || observed.starts_with("FAILED: found"))
+        {
+            format!("Make {item} --version report {version}")
+        } else if self.item.starts_with('/') {
+            format!("Make {name} executable")
+        } else {
+            format!("Make {name} executable on PATH")
+        }
+    }
+}
+
+fn dependency_message(
+    unmet: &[Unmet],
+    instructions: &[Setup],
+) -> (DependencyMessage, Option<String>) {
+    let first = &unmet[0];
+    let (action, setup_item) = match setup_for(first, instructions) {
+        Some(setup) => {
+            let item = first.short_item();
+            let step = if setup.contains(['\n', '\t']) {
+                FOLLOW_PROJECT_SETUP
+            } else {
+                setup
+            };
+            (
+                format!("{} · {step}", first.label(item)),
+                Some(item.to_owned()),
+            )
+        }
+        None => (first.action(), None),
+    };
+    let setup = unmet
+        .iter()
+        .filter_map(|dependency| {
+            setup_for(dependency, instructions).map(|setup| {
+                format!(
+                    "{} · {}\n{setup}",
+                    dependency.label(&dependency.item),
+                    SETUP_FILE
+                )
+            })
+        })
+        .collect::<Vec<_>>();
+    (
+        DependencyMessage {
+            action,
+            setup_item,
+            additional: unmet.len() - 1,
+        },
+        (!setup.is_empty()).then(|| setup.join("\n\n")),
+    )
+}
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Setup {
+    kind: String,
+    item: String,
+    version: Option<String>,
+    setup: String,
+}
+
+fn setup_for<'a>(dependency: &Unmet, instructions: &'a [Setup]) -> Option<&'a str> {
+    if dependency.observed.as_deref().is_some_and(|observed| {
+        observed.starts_with("PROVIDER_DENIED|") || observed.starts_with("TRANSIENT:")
+    }) {
+        return None;
+    }
+    let mut matching = instructions.iter().filter(|entry| {
+        entry.kind == dependency.kind
+            && entry.item == dependency.item
+            && entry.version == dependency.version
+    });
+    let setup = matching.next()?.setup.trim();
+    (matching.next().is_none()
+        && !setup.is_empty()
+        && !setup
+            .chars()
+            .any(|ch| ch.is_control() && !matches!(ch, '\n' | '\t')))
+    .then_some(setup)
+}
+
+fn read_setup(project: &Path, baseline: &str) -> Option<Vec<Setup>> {
+    use crate::runner::workspace::git;
+    // Pin the blob before checking its size. A worker's current edits cannot provide setup text.
+    let source = format!("{baseline}:{SETUP_FILE}");
+    let blob = git(
+        project,
+        &["rev-parse", "--verify", "--end-of-options", &source],
+    )
+    .ok()?;
+    let size = git(project, &["cat-file", "-s", &blob])
+        .ok()?
+        .parse::<usize>()
+        .ok()?;
+    if size > 64 * 1024 {
+        return None;
+    }
+    let contents = git(project, &["cat-file", "blob", &blob]).ok()?;
+    serde_json::from_str(&contents).ok()
+}
+
+pub(crate) fn setup_source(
+    service: &super::Service,
+    task: &Task,
+) -> Option<(PathBuf, Option<String>)> {
+    let baseline = if waiting_dependency(task).is_some() {
+        service.attempt_base(task.id).ok()?
+    } else {
+        None
+    };
+    Some((service.project_root().ok()?, baseline))
+}
+
+fn waiting_dependency(task: &Task) -> Option<i64> {
+    task.attempts
+        .last()
+        .filter(|attempt| {
+            attempt.state == "waiting" && attempt.wait_reason.as_deref() == Some("dependency")
+        })
+        .map(|attempt| attempt.id)
+}

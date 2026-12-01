@@ -32,6 +32,8 @@ pub struct Dependency {
     pub state: String,
     pub observed: Option<String>,
     #[serde(skip)]
+    pub(super) attempt: Option<i64>,
+    #[serde(skip)]
     pub(super) confirmed: bool,
 }
 
@@ -46,7 +48,7 @@ pub(super) fn task_dependencies(
     project: i64,
     task: i64,
 ) -> Result<Vec<Dependency>> {
-    let mut statement = db.prepare_cached("SELECT id,kind,item,required_version,scope,stage,reproduction,state,observed,(attempt_id IS NULL OR requested_by_kind<>'ai' OR necessity IS 'confirmed') FROM task_requirements WHERE project_id=?1 AND task_id=?2 ORDER BY id")?;
+    let mut statement = db.prepare_cached("SELECT id,kind,item,required_version,scope,stage,reproduction,state,observed,(attempt_id IS NULL OR requested_by_kind<>'ai' OR necessity IS 'confirmed'),attempt_id FROM task_requirements WHERE project_id=?1 AND task_id=?2 ORDER BY id")?;
     let rows = statement.query_map(params![project, task], |r| {
         Ok(Dependency {
             id: r.get(0)?,
@@ -61,6 +63,7 @@ pub(super) fn task_dependencies(
             state: r.get(7)?,
             observed: r.get(8)?,
             confirmed: r.get(9)?,
+            attempt: r.get(10)?,
         })
     })?;
     rows.collect::<rusqlite::Result<_>>().map_err(Into::into)

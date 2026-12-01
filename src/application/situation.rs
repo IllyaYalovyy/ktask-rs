@@ -1,41 +1,57 @@
 //! Execution facts alongside the lifecycle phase, which continues to govern actions.
 use super::{Kind, Task, lifecycle::State, session::ExecutionSession};
+use crate::runner::provider::Provider;
 use serde::Serialize;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum Wait {
-    ProviderReset(Option<i64>),
-    ProviderUnavailable(Option<i64>),
+pub(crate) struct Wait {
+    resume_at: Option<i64>,
+    provider: Option<Provider>,
+    rate_limit: bool,
 }
 
 impl Wait {
-    pub fn read(reason: Option<&str>, reset: Option<i64>) -> Option<Self> {
-        match reason {
-            Some("rate_limit") => Some(Self::ProviderReset(reset)),
-            Some("provider_unavailable") => Some(Self::ProviderUnavailable(reset)),
-            _ => None,
-        }
+    pub fn read(
+        reason: Option<&str>,
+        resume_at: Option<i64>,
+        provider: Option<&str>,
+    ) -> Option<Self> {
+        let rate_limit = match reason {
+            Some("rate_limit") => true,
+            Some("provider_unavailable") => false,
+            _ => return None,
+        };
+        Some(Self {
+            resume_at,
+            provider: provider.and_then(|name| Provider::parse(name).ok()),
+            rate_limit,
+        })
     }
 
     pub fn resume_at(self) -> Option<i64> {
-        match self {
-            Self::ProviderReset(at) | Self::ProviderUnavailable(at) => at,
-        }
+        self.resume_at
     }
 
     pub fn label(self) -> &'static str {
-        match self {
-            Self::ProviderReset(_) => "Waiting for provider reset",
-            Self::ProviderUnavailable(_) => "Waiting for provider",
+        if self.rate_limit {
+            "Waiting for provider reset"
+        } else {
+            "Waiting for provider"
         }
     }
 
     pub fn detail(self) -> String {
         let time = self.resume_at().map_or_else(
-            || "Reset time unknown".into(),
+            || "Retry time unknown".into(),
             |at| format!("Until {}", crate::clock::format_local(at, super::now_ms())),
         );
-        format!("{time} · continues automatically")
+        let provider = self.provider.map_or("Provider", Provider::label);
+        let reason = if self.rate_limit {
+            "limit"
+        } else {
+            "unavailable"
+        };
+        format!("{provider} {reason} · {time} · continues automatically")
     }
 }
 
@@ -56,9 +72,14 @@ impl TaskFacts {
         Self {
             phase: task.state(),
             kind: task.definition().definition.kind,
-            wait: attempt
-                .filter(|a| a.state == "waiting")
-                .and_then(|a| Wait::read(a.wait_reason.as_deref(), a.resume_at_ms)),
+            wait: attempt.filter(|a| a.state == "waiting").and_then(|a| {
+                let provider = a
+                    .steps
+                    .iter()
+                    .rev()
+                    .find_map(|step| step.provider.as_deref());
+                Wait::read(a.wait_reason.as_deref(), a.resume_at_ms, provider)
+            }),
             question_open: attempt.is_some_and(|a| a.question.is_some()),
             capacity: attempt.is_some_and(|a| a.resource_pause.is_some()),
             orphaned: attempt.and_then(|a| a.report.as_deref()) == Some(super::session::ORPHANED),
@@ -253,7 +274,7 @@ mod tests {
 
     #[test]
     fn provider_wait_depends_on_who_can_resume_it() {
-        let wait = Wait::ProviderReset(Some(42));
+        let wait = Wait::read(Some("rate_limit"), Some(42), Some("codex")).unwrap();
         let facts = TaskFacts {
             phase: State::Running,
             kind: Kind::Ai,

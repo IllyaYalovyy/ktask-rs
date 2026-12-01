@@ -2,9 +2,9 @@
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
- Until <date>99 <date> · continues automatically
+
  #1 Quota wait
- Waiting for provider reset · Until <date>99 <date> · continues automatically
+ Codex limit · Until <date>99 <date> · continues automatically
 ╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────────────────────────[Enter Details]╮
 │Waiting for provider reset · AI             ││Goal: Create result.txt containing verified                             │
 │Attempt 1                                   ││Proof: result.txt contains verified                                     │
@@ -39,14 +39,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
- Until <date>99 <date> · continues automatically
+ Codex limit · Until <date>99 <date> · continues automatically
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │› #1   Running  Quota wait                                         codex/execution││Quota wait                        │
 │                                                                                  ││#1 · Waiting for provider reset · │
-│                                                                                  ││Until <date>99 <date> ·           │
-│                                                                                  ││continues automatically · AI      │
+│                                                                                  ││Codex limit · Until <date>99      │
+│                                                                                  ││<date> · continues automatically ·│
+│                                                                                  ││AI                                │
 │                                                                                  ││                                  │
 │                                                                                  ││Goal: Create result.txt containing│
 │                                                                                  ││verified                          │
@@ -67,7 +68,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││waited <t>                        │
 │                                                                                  ││1 calls · uncached unknown · cache│
 │                                                                                  ││read unknown · cache write unknown│
-│                                                                                  ││· output unknown · ? new tokens   │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -76,14 +76,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
- Until <date>99 <date> · continues automatically
+ Codex limit · Until <date>99 <date> · continues automatically
  Projects · 1 registered · 0 running · 0 need you · 1 waiting
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 1 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
 │› * project Waiting for provider reset   1 queued · #1 Quota wait     ││project · open                                │
 │                                                                      ││State: Waiting for provider reset             │
-│                                                                      ││Until <date>99 <date> · continues             │
-│                                                                      ││automatically                                 │
+│                                                                      ││Codex limit · Until <date>99 <date> ·         │
+│                                                                      ││continues automatically                       │
 │                                                                      ││/tmp/ktask-screens-----------------------/ktas│
 │                                                                      ││k-test-scratch/run-000000/project             │
 │                                                                      ││Runner: supervisor alive                      │
@@ -113,21 +113,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
- Until <date>99 <date> · continues automatically
+ Codex limit · Until <date>99 <date> · continues automatically
  Projects · 1 registered · 0 running · 0 need you · 1 waiting
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 1 · * open ─────────────╮╭ Project ─────────────────╮
 │› * project Waiting for provider reset  ││project · open            │
 │                                        ││State: Waiting for        │
 │                                        ││provider reset            │
-│                                        ││Until <date>99 <date> ·   │
-│                                        ││continues automatically   │
+│                                        ││Codex limit · Until <date>│
+│                                        ││2099 <date> · continues   │
+│                                        ││automatically             │
 │                                        ││/tmp/ktask-screens--------│
 │                                        ││---------------/ktask-test│
 │                                        ││-scratch/run-000000/projec│
 │                                        ││t                         │
 │                                        ││Runner: supervisor alive  │
-│                                        ││Current: #1 Quota wait ·  │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
@@ -136,7 +136,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
- Until <date>99 <date> · continues automatically
+ Codex limit · Until <date>99 <date> · continues automatically
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Waiting for provider reset ────────────────────────╮
@@ -159,9 +159,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
- Until <date>99 <date> · continues automatically
+
  #1 Quota wait
- Waiting for provider reset · Until <date>99 <date> · continues auto
+ Codex limit · Until <date>99 <date> · continues automatically
 ╭ Status ────────────────────╮╭ Task brief ───────────[Enter Details]╮
 │Waiting for provider reset ·││Goal: Create result.txt containing ve…│
 │Attempt 1                   ││Proof: result.txt contains verified   │

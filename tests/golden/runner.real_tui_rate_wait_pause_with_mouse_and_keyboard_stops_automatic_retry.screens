@@ -2,9 +2,9 @@
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Waiting for provider reset   |   Queue 1 · History 0
- Until <date> · continues automatically
+
  #1 Rate limited
- Waiting for provider reset · Until <date> · continues automatically
+ Codex limit · Until <date> · continues automatically
 ╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Waiting for provider reset · AI             ││Goal: Create result.txt containing verified         │
 │Attempt 1                                   ││Proof: result.txt contains verified                 │

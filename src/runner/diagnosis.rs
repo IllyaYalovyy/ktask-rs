@@ -128,11 +128,11 @@ pub(super) fn diagnose(
 }
 
 /// Sends the repair plan to the executing worker as the next repair round.
+/// The report leads with the recorded trigger, then the diagnosis.
 pub(super) fn apply_repair(
     service: &Service,
     run: &Run,
     progress: &mut Progress,
-    reason: &str,
     report: &str,
 ) -> Result<()> {
     let baseline = progress.phase == Phase::Baseline;
@@ -141,7 +141,6 @@ pub(super) fn apply_repair(
         progress.context.push('\n');
         progress.context.push_str(BASELINE_FAILURE_NOTE);
     }
-    progress.why = reason.lines().next().unwrap_or_default().to_owned();
     Ok(())
 }
 

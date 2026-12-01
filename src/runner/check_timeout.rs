@@ -127,8 +127,10 @@ pub(super) fn resolve(
                 service,
                 run,
                 progress,
-                reason,
-                &format!("{reason}\nAuthorized timeout repair plan:\n{plan}\n{report}"),
+                &format!(
+                    "Check {} timed out after {} ms\n{reason}\nAuthorized timeout repair plan:\n{plan}\n{report}",
+                    timeout.name, timeout.timeout_ms
+                ),
             )?;
             ("repair", None, None)
         }
@@ -139,7 +141,9 @@ pub(super) fn resolve(
                 timeout.name, timeout.timeout_ms,
             );
             service.note(run, &report)?;
-            progress.why = report.lines().next().unwrap_or_default().to_owned();
+            if progress.why.is_empty() {
+                progress.why = report.lines().next().unwrap_or_default().to_owned();
+            }
             ("extend", Some(limit), None)
         }
         Judgment::Escalate { .. } => ("escalate", None, Some(stopped(timeout, reason, &report))),

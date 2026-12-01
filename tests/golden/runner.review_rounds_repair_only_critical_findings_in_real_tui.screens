@@ -208,7 +208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Remediation did not finish the task after ││Verified result                                                         │
 │  3 remediator turns. Work and evidence are…││                                                                        │
 │• Workflow · Remediate · repair round 10/10 ││Review · fixes requested · codex/review verdict: Review findings to     │
-│  Why: Blockers remain after 10 repair…     ││address                                                                 │
+│  Why: result.txt:1: the reviewers finding… ││address                                                                 │
 │• Workflow · Validate · repair round 10/10  ││Critical: result.txt:1: missing boundary handling produces incorrect    │
 ╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]

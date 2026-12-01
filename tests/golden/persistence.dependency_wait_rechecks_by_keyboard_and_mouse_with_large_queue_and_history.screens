@@ -2,9 +2,9 @@
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #111 · Needs dependency   |   Queue 110 · History 110
- Queue · Next #112: Dependency fixture 112
+
  #111 Dependency fixture 111
- Dependency setup needed · r Recheck after setup · u Readiness · s Stop
+ Make fixture-rg 14.1.1 executable · r Recheck · u Readiness
 ╭ Status ────────────────────────────────────╮╭ Task brief ─────────────────────────[Enter Details]╮
 │Needs dependency · AI                       ││Goal: Persist a real task                           │
 │No attempts yet                             ││Proof: Survives restart                             │
@@ -31,9 +31,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
  0 Projects╭ Execution readiness ───────────────────────────────────────────────────────╮
  Current #1│Run blocked · 10 blocker(s)                                                 │
- Queue · Ne│                                                                            │
+           │                                                                            │
  #111 Depen│BLOCK · executable                                                          │
- Dependency│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fixt│
+ Make fixtu│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fixt│
 ╭ Status ──│ure-rg 14.1.1 · baseline: MISSING: No such file or directory (os error 2) · │r Details]╮
 │Needs depe│rg: command not found → install/configure externally, then r Recheck        │          │
 │No attempt│OK · Execution state                                                        │          │

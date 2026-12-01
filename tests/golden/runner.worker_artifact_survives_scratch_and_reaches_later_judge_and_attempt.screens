@@ -23,7 +23,7 @@
 │• command co│Active <t> · waiting <t>                                                    │             │
 │  assessment│Find transcript                                                             │             │
 │• Workflow ·│▏                                                                           │             │
-│  Why: The c│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
+│  Why: comma│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │• Workflow ·│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ommand       │
 ╰────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │─────────────╯
 #1 [r Retry] │[Up] [Down] [Close] [Copy]                                                  │
@@ -54,7 +54,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• command co│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │  assessment│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 │• Workflow ·│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │             │
-│  Why: The c│                                                                            │             │
+│  Why: comma│                                                                            │             │
 │• Workflow ·╰────────────────────────────────────────────────────────────────────────────╯ommand       │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
@@ -91,14 +91,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• command conflict: In│execution: codex/execution / none · 3 calls · uncached unknown · cache read │flict: Invalid agent   │
 │  assessment: EOF whil│unknown · cache write 0 · output unknown · ? new tokens · provider time <t> │ 0                     │
 │• Workflow · Fix · rep│                                                                            │                       │
-│  Why: The check faile│#1 v8 · Failed · ai                                                         │flict: Invalid agent   │
+│  Why: command conflic│#1 v8 · Failed · ai                                                         │flict: Invalid agent   │
 │• Workflow · Remediate│Archive worker evidence                                                     │ 0                     │
-│• Current task attempt│Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │                       │
-│• command conflict: In│completion                                                                  │wner action is         │
-│  assessment: EOF whil│Find transcript                                                             │                       │
-│• Workflow · Fix · rep│▏                                                                           │                       │
-│  Why: The check faile│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │sessment: EOF while    │
-│• Workflow · Remediate│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
+│  Why: command conflic│Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │                       │
+│• Current task attempt│completion                                                                  │wner action is         │
+│• command conflict: In│Find transcript                                                             │                       │
+│  assessment: EOF whil│▏                                                                           │                       │
+│• Workflow · Fix · rep│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │sessment: EOF while    │
+│  Why: command conflic│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
 ╰──────────────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │───────────────────────╯
 #1 [r Retry] [F8 More a│[Up] [Down] [Close] [Copy]                                                  │
 Runs happen in a backgr╰────────────────────────────────────────────────────────────────────────────╯
@@ -134,14 +134,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• command conflict: In│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │flict: Invalid agent   │
 │  assessment: EOF whil│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │ 0                     │
 │• Workflow · Fix · rep│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                       │
-│  Why: The check faile│                                                                            │flict: Invalid agent   │
+│  Why: command conflic│                                                                            │flict: Invalid agent   │
 │• Workflow · Remediate╰────────────────────────────────────────────────────────────────────────────╯ 0                     │
-│• Current task attempt recorded             ││                                                                             │
-│• command conflict: Invalid agent           ││Remediation · succeeded · codex/remediation verdict: Owner action is         │
-│  assessment: EOF while parsing a value at… ││required before delivery can continue                                        │
-│• Workflow · Fix · repair round 0/10        ││                                                                             │
-│  Why: The check failed on a missing file   ││Supervisor outcome: command conflict: Invalid agent assessment: EOF while    │
-│• Workflow · Remediate · repair round 0/10  ││parsing a value at line 1 column 0                                           │
+│  Why: command conflict: Invalid agent…     ││                                                                             │
+│• Current task attempt recorded             ││Remediation · succeeded · codex/remediation verdict: Owner action is         │
+│• command conflict: Invalid agent           ││required before delivery can continue                                        │
+│  assessment: EOF while parsing a value at… ││                                                                             │
+│• Workflow · Fix · repair round 0/10        ││Supervisor outcome: command conflict: Invalid agent assessment: EOF while    │
+│  Why: command conflict: Invalid agent…     ││parsing a value at line 1 column 0                                           │
 ╰────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them

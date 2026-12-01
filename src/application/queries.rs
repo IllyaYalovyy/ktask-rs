@@ -1146,6 +1146,7 @@ fn attempts(
                 output_pruning_bytes: r.get(13)?,
                 output_pruning_records: r.get(14)?,
                 report: r.get(9)?,
+                repair: None,
                 observer_handoff: r.get(15)?,
                 observer_blocker: r.get(16)?,
                 worker_claim: None,
@@ -1160,6 +1161,9 @@ fn attempts(
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let latest = attempts.last().map(|attempt| attempt.id);
     for attempt in &mut attempts {
+        if Some(attempt.id) == latest && attempt.state == "running" {
+            attempt.repair = super::progress::active_repair(db, attempt.id)?;
+        }
         let mut artifact_query = db.prepare_cached("SELECT id,name,media_type,size_bytes,checksum_sha256,source_tree,pruned_at_ms IS NOT NULL FROM artifacts WHERE attempt_id=?1 ORDER BY id")?;
         attempt.artifacts = artifact_query
             .query_map([attempt.id], |r| {

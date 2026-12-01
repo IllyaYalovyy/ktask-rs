@@ -283,6 +283,14 @@ fn phases(
                 }
                 Phase::VerifyFix => {
                     progress.evidence.push_str(&report);
+                    // The live explanation kept the trigger. The verified decision is now
+                    // the outcome, including when verification resumed in a new process.
+                    progress.why = service
+                        .remediator_report(run)?
+                        .as_deref()
+                        .and_then(|report| report.lines().next())
+                        .unwrap_or("Fixed by the remediator")
+                        .to_owned();
                     settle_by_remediator(service, run, progress)?;
                 }
                 Phase::Validate | Phase::Decide => {
@@ -355,7 +363,7 @@ fn phases(
                         run,
                         progress,
                         &format!("Blockers remain after {REPAIR_ROUNDS} repair rounds"),
-                        &readable(&report),
+                        &report,
                     )?;
                 } else {
                     request_fixes(service, run, progress, &report)?;
@@ -476,7 +484,7 @@ fn remediated(
             progress.context = format!("Remediator fix: {summary}\n{reason}");
             progress.evidence.clone_from(&progress.context);
             progress.verified_tree.clear();
-            progress.why = format!("Fixed by the remediator: {}", headline(&summary));
+            let decision = format!("Fixed by the remediator: {}", headline(&summary));
             // A resolved conflict continues the rebase and is then verified like any change.
             progress.phase = if service
                 .attempt_delivery(run)
@@ -486,7 +494,7 @@ fn remediated(
             } else {
                 Phase::VerifyFix
             };
-            service.note(run, &format!("{} · checking the fix", progress.why))
+            service.note(run, &format!("{decision} · checking the fix"))
         }
         agent::Judgment::Repair { plan, reason } => {
             // The plan gets a few rounds, never a whole new budget.
@@ -494,11 +502,10 @@ fn remediated(
             progress.context = format!(
                 "The remediator sent the task back to the worker. Preserve useful work and the full goal.\nRepair plan from the remediator:\n{plan}"
             );
-            progress.why = headline(&reason);
             progress.phase = Phase::Fix;
             service.note(
                 run,
-                &format!("Remediator: back to the worker · {}", progress.why),
+                &format!("Remediator: back to the worker · {}", headline(&reason)),
             )
         }
         agent::Judgment::Revise { .. }
@@ -532,11 +539,17 @@ fn escalate(
     why: &str,
     report: &str,
 ) -> Result<()> {
+    let evidence = readable(report);
     progress.context = format!(
-        "The normal loop stopped: {why}. Work and evidence are retained.\nLatest evidence (verify it against the current worktree):\n{report}"
+        "The normal loop stopped: {why}. Work and evidence are retained.\nLatest evidence (verify it against the current worktree):\n{evidence}"
     );
     progress.phase = Phase::Judge;
-    progress.why = why.to_owned();
+    let trigger = finding_headline(report);
+    progress.why = if trigger.is_empty() || trigger == why {
+        why.to_owned()
+    } else {
+        format!("{trigger} · {why}")
+    };
     service.note(run, &format!("{why} · the remediator takes over"))
 }
 
@@ -563,12 +576,21 @@ pub(super) fn request_fixes(
     )
 }
 
-/// The reviewer's own summary of a recorded assessment, or the report's first line.
+/// Lead with a blocker the final judge kept, falling back to its summary.
 fn finding_headline(report: &str) -> String {
-    serde_json::from_str::<serde_json::Value>(report)
-        .ok()
-        .and_then(|value| value["assessment"]["summary"].as_str().map(str::to_owned))
-        .unwrap_or_else(|| report.to_owned())
+    let assessment = serde_json::from_str::<serde_json::Value>(report).ok();
+    let first = assessment.as_ref().and_then(|value| {
+        let assessment = &value["assessment"];
+        assessment["findings"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|finding| finding["severity"] == "critical")
+            .and_then(|finding| finding["description"].as_str())
+            .or_else(|| assessment["summary"].as_str())
+    });
+    first
+        .unwrap_or(report)
         .lines()
         .next()
         .unwrap_or_default()
@@ -691,6 +713,7 @@ fn opening_progress(
             let previous = service.prior_progress(run)?;
             let mut progress = fresh(Phase::Judge);
             progress.round = previous.as_ref().map_or(0, |p| p.round);
+            progress.why = prior.lines().next().unwrap_or_default().to_owned();
             progress.context = format!(
                 "Prior failure context (scope only; not proof of current success): {prior}"
             );

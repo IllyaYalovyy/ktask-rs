@@ -2,9 +2,9 @@
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs dependency   |   Queue 1 · History 0
- Session: Run one · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: co…
+
  #1 Use a worker-denied tool
- Dependency setup needed · r Recheck after setup · u Readiness · s Stop
+ Make missing-runtime-tool 1.2.3 accessible to the worker · r Recheck · u Readiness
 ╭ Status ────────────────────────────────────╮╭ Task brief ───────────────────────────────────[Enter Details]╮
 │Needs dependency · AI                       ││Goal: Create result.txt containing verified                   │
 │Attempt 1                                   ││Proof: result.txt contains verified                           │

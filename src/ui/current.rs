@@ -1,11 +1,14 @@
 //! Current Task: the first unfinished task, its status, activity, and output or report.
 use super::{
     ACCENT, BAD, MUTED, OK, TEXT, WARN, content, panel, panel_button, run_label, status_color,
-    text::{clip, shortened, wrapped},
+    text::{clip, shortened, width, wrapped},
 };
 use crate::{
     app::{Action, App},
-    application::situation::Situation,
+    application::{
+        explanation::{DependencyMessage, FOLLOW_PROJECT_SETUP, Message},
+        situation::Situation,
+    },
     presentation::{Kind, Status, Task},
 };
 use ratatui::{
@@ -196,7 +199,9 @@ fn status_lines(app: &App, task: &Task, width: usize, compact: bool) -> Vec<Line
                 .map(|step| Line::styled(shortened(&step, width), Style::new().fg(ACCENT))),
         );
     }
-    lines.extend(why_lines(task, width));
+    if app.current_explanation.is_none() {
+        lines.extend(why_lines(task, width));
+    }
     match status {
         Status::Running
             if provider || app.current_situation.is_none() && task.waiting_for_limit() =>
@@ -301,7 +306,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         );
         return;
     };
-    let (situation, tone) = situation(app, task);
+    let (situation, tone) = situation(app, task, usize::from(toolbar.width.saturating_sub(1)));
     frame.render_widget(
         Paragraph::new(vec![
             Line::styled(
@@ -511,7 +516,18 @@ fn until(task: &Task) -> String {
 }
 
 /// One line that says what is happening and what the owner can do about it.
-fn situation(app: &App, task: &Task) -> (String, Color) {
+fn situation(app: &App, task: &Task, columns: usize) -> (String, Color) {
+    if let Some(explanation) = &app.current_explanation {
+        return match &explanation.message {
+            Message::Repair(message) => {
+                let controls = " · l Events";
+                let message = shortened(message, columns.saturating_sub(width(controls)));
+                (format!("{message}{controls}"), ACCENT)
+            }
+            Message::Dependency(message) => (dependency_situation(message, columns), WARN),
+            Message::Provider(message) => (shortened(message, columns), WARN),
+        };
+    }
     if let Some(state) = &app.current_situation {
         match state {
             Situation::Provider(wait) => {
@@ -610,6 +626,31 @@ fn situation(app: &App, task: &Task) -> (String, Color) {
         Status::NeedsApproval => ("Draft · v Approve / n Reject".into(), WARN),
         Status::Done | Status::Cancelled | Status::Superseded => ("Finished".into(), MUTED),
     }
+}
+
+fn dependency_situation(message: &DependencyMessage, columns: usize) -> String {
+    let controls = if message.additional > 0 {
+        format!(" · r Recheck · u Readiness (+{})", message.additional)
+    } else {
+        " · r Recheck · u Readiness".to_owned()
+    };
+    let available = columns.saturating_sub(width(&controls));
+    let action = match &message.setup_item {
+        Some(item) if width(&message.action) > available => {
+            let directions = format!(" · {FOLLOW_PROJECT_SETUP}");
+            if width(item) + width(&directions) <= available {
+                format!("{item}{directions}")
+            } else {
+                let directions = " · Follow project setup";
+                format!(
+                    "{}{directions}",
+                    shortened(item, available.saturating_sub(width(directions)))
+                )
+            }
+        }
+        _ => shortened(&message.action, available),
+    };
+    format!("{action}{controls}")
 }
 
 /// A finished attempt or an open question leads with its report; live work follows the log.

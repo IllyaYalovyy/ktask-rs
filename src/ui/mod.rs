@@ -11,6 +11,7 @@ pub(crate) use text::OutputCache;
 
 use crate::{
     app::{Action, App, View},
+    application::situation::Situation,
     presentation::{Status, active_phase, duration},
 };
 use ratatui::{
@@ -108,9 +109,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
             t.status(),
             Status::Running | Status::Paused | Status::NeedsInput
         );
-        if let Some(crate::application::situation::Situation::Provider(wait)) =
-            app.current_situation
-        {
+        if let Some(Situation::Provider(wait)) = app.current_situation {
             return format!("Current #{} · {}", t.id, wait.label());
         }
         let supervisor = match app.supervisor_alive.filter(|_| live) {
@@ -207,7 +206,16 @@ fn stop_error(reason: &str) -> Option<&str> {
 }
 
 fn queue_progress(app: &App, width: u16) -> String {
-    if let Some(crate::application::situation::Situation::Provider(wait)) = app.current_situation {
+    if app.view == View::Current
+        && app.current_explanation.is_some()
+        && matches!(
+            app.current_situation,
+            Some(Situation::Dependency | Situation::Provider(_))
+        )
+    {
+        return String::new();
+    }
+    if let Some(Situation::Provider(wait)) = app.current_situation {
         return shortened(&format!(" {}", wait.detail()), width as usize);
     }
     if let Some(session) = &app.execution_session {
