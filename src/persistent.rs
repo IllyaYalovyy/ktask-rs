@@ -196,7 +196,8 @@ impl StoredWorkspace {
             .stored
             .get(&id)
             .ok_or("Task no longer exists in this view")?;
-        let draft = task.pending_revision().ok_or("No pending revision")?;
+        let mut drafts = task.pending_revisions();
+        let draft = drafts.next().ok_or("No pending revision")?;
         let ready = task.ready_revision();
         let preview = model::task_text::revision_decision(draft, ready);
         let mut dialog = forms::revision_decision(
@@ -204,6 +205,7 @@ impl StoredWorkspace {
             draft.number as usize,
             approve,
             ready.is_some(),
+            drafts.next().map(|draft| draft.number as usize),
             &preview,
         );
         dialog.expected = Some(versioned(task));
@@ -1689,11 +1691,7 @@ impl Backend for StoredWorkspace {
 
 /// The revision a Models form edits: a draft newer than the selected one, else the selected.
 fn models_revision(task: &domain::Task) -> &domain::Revision {
-    task.revisions
-        .iter()
-        .rev()
-        .find(|r| r.lifecycle == "draft" && r.number > task.definition().number)
-        .unwrap_or_else(|| task.definition())
+    task.pending_revision().unwrap_or_else(|| task.definition())
 }
 
 fn breakdown_review(

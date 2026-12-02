@@ -605,12 +605,7 @@ fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String
 /// A task edited while paused or waiting for an answer continues in a new attempt that uses
 /// the new revision, as Retry does. True when that happened.
 fn adopt_revision(service: &mut Service, task: Task) -> Result<(Task, bool)> {
-    let revised = matches!(task.status.as_str(), "paused" | "waiting")
-        && task
-            .attempts
-            .last()
-            .is_some_and(|a| a.revision != task.definition().number);
-    if !revised {
+    if task.attempt_to_replace().is_none() {
         return Ok((task, false));
     }
     service.end_for_new_revision(VersionedTask {

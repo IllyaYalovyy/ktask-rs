@@ -654,14 +654,22 @@ fn draw_fields(
         DialogKind::RevisionDecision {
             approve: false,
             has_ready: true,
+            remaining_draft: Some(revision),
             ..
-        } => " · Rejecting keeps the ready revision.",
+        } => Cow::Owned(format!(
+            " · Keeps the ready revision. Draft {revision} needs approval."
+        )),
+        DialogKind::RevisionDecision {
+            approve: false,
+            has_ready: true,
+            ..
+        } => Cow::Borrowed(" · Rejecting keeps the ready revision."),
         DialogKind::RevisionDecision {
             approve: false,
             has_ready: false,
             ..
-        } => " · Rejecting cancels the task and moves it to History.",
-        _ => "",
+        } => Cow::Borrowed(" · Rejecting cancels the task and moves it to History."),
+        _ => Cow::Borrowed(""),
     };
     let mut y = area.y;
     for index in shown {
@@ -687,7 +695,7 @@ fn draw_fields(
         if label == crate::forms::CHECK {
             label.push_str(&format!(" · {}", field.criterion_lines().len()));
         }
-        label.push_str(rejection_effect);
+        label.push_str(&rejection_effect);
         if let Some(editor) = &field.editor {
             if editor.offset > 0 {
                 label.push_str(" ↑");

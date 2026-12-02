@@ -1,0 +1,116 @@
+@@ PAUSED READINESS WITH A NEWER DRAFT · 70x22 · keyboard+mouse
+ project
+╭ Execution readiness ───────────────────────────────────────────────╮
+│Can run · 0 blocker(s)                                              │
+│                                                                    │
+│OK · Execution state                                                │
+│OK · Project checks                                                 │
+│Attempt continues on revision 1. Use s Stop to decide revision 2.   │
+│OK · Task                                                           │
+│OK · execution model                                                │
+│OK · review model                                                   │
+│OK · validation model                                               │
+│OK · remediation model                                              │
+│OK · Writable workers (execution and repair) · Agent network Off ·  │
+│Codex                                                               │
+│OK · Codex CLI                                                      │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[c Checks] [m Models] [r Resume] [u Refresh] [Close]                │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PAUSED READINESS WITH A NEWER READY REVISION · 70x22 · keyboard+mouse
+ project
+╭ Execution readiness ───────────────────────────────────────────────╮
+│Can run · 0 blocker(s)                                              │
+│                                                                    │
+│OK · Execution state                                                │
+│OK · Project checks                                                 │
+│Continuing ends the attempt on revision 1. Revision 3 is ready.     │
+│Revision 4 then needs approval. Use s Stop to decide it first.      │
+│OK · Task                                                           │
+│OK · execution model                                                │
+│OK · review model                                                   │
+│OK · validation model                                               │
+│OK · remediation model                                              │
+│OK · Writable workers (execution and repair) · Agent network Off ·  │
+│Codex                                                               │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[c Checks] [m Models] [r Resume] [u Refresh] [Close]                │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PAUSED READINESS WITH A NEWER DRAFT · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
+ #1 Paused with a new│Can run · 0 blocker(s)                                                      │
+ Pending revision 2 ·│                                                                            │
+╭ Workflow ──────────│OK · Execution state                                                        │────[g Path]─[o Log]╮
+│Setup · Next: Owner │OK · Project checks                                                         │                    │
+│‖ Setup   ? → – Base│Attempt continues on revision 1. Use s Stop to decide revision 2.           │                    │
+│Pending revision 2 ·│OK · Task                                                                   │                    │
+│Budget 0 of 3 used  │OK · execution model                                                        │                    │
+╰────────────────────│OK · review model                                                           │────────────────────╯
+╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
+│• #1 revision 2 save│OK · remediation model                                                      │ified               │
+│• Paused for review │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│• Current task attem│OK · Codex CLI                                                              │                    │
+│• #1 created: Paused│OK · Read-only sandbox                                                      │                    │
+│                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
+│                    │OK · Supervisor ownership                                                   │                    │
+│                    │OK · Worker ownership                                                       │                    │
+│                    │OK · Workspace baseline                                                     │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │no attempt.                                                                 │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[c Checks] [m Models] [r Resume] [u Refresh] [Close]                        │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PAUSED READINESS WITH A NEWER READY REVISION · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused ╭ Execution readiness ───────────────────────────────────────────────────────╮
+ Session: Queue · pau│Can run · 0 blocker(s)                                                      │
+ #1 Paused with a new│                                                                            │
+ Pending revision 4 ·│OK · Execution state                                                        │
+╭ Workflow ──────────│OK · Project checks                                                         │────[g Path]─[o Log]╮
+│Implement · Next: Ow│Continuing ends the attempt on revision 1. Revision 3 is ready. Revision 4  │                    │
+│✓ Setup <t> → – Base│then needs approval. Use s Stop to decide it first.                         │                    │
+│Pending revision 4 ·│OK · Task                                                                   │                    │
+│Budget 0 of 3 used  │OK · execution model                                                        │                    │
+╰────────────────────│OK · review model                                                           │────────────────────╯
+╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
+│• #1 revision 4 save│OK · remediation model                                                      │                    │
+│• #1 revision 3 save│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│• Supervisor yielded│OK · Codex CLI                                                              │                    │
+│• Paused; useful wor│OK · Read-only sandbox                                                      │                    │
+│• Pause requested; s│OK · Commit identity: Project Author <project@example.com>                  │                    │
+│• Workflow · Impleme│OK · Supervisor ownership                                                   │                    │
+│• Supervisor started│OK · Worker ownership                                                       │                    │
+│• Existing attempt r│OK · Workspace baseline                                                     │                    │
+│• #1 revision 2 save│                                                                            │                    │
+│• Paused for review │Queue: paused                                                               │                    │
+│• Current task attem│                                                                            │                    │
+│• #1 created: Paused│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │no attempt.                                                                 │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[c Checks] [m Models] [r Resume] [u Refresh] [Close]                        │                    │
+│                    │                                                                            │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [r Resume] [Enter ╰────────────────────────────────────────────────────────────────────────────╯ Models] [F8 More]
+Pause requested
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

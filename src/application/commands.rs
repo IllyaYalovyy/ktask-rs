@@ -2,10 +2,13 @@ use super::lifecycle::{Action, State};
 use super::*;
 use crate::storage::ordering;
 
+const REOPEN_FORM: &str = "Task changed elsewhere; cancel and reopen this form";
+const REFRESH_TASK: &str = "Task changed elsewhere; refresh the task";
+
 fn checked(tx: &Transaction<'_>, project: i64, target: VersionedTask) -> Result<(String, String)> {
     tx.query_row("SELECT lifecycle, status FROM task_details WHERE project_id = ?1 AND id = ?2 AND row_version = ?3",
         params![project, target.id, target.version], |r| Ok((r.get(0)?, r.get(1)?))).optional()?
-        .ok_or_else(|| Error::Conflict("Task changed elsewhere; cancel and reopen this form".into()))
+        .ok_or_else(|| Error::Conflict(REOPEN_FORM.into()))
 }
 /// Tasks are editable whenever they are not running or finished. Resume and Retry then
 /// continue the work with the new revision.
@@ -650,21 +653,21 @@ impl Service {
         approve: bool,
         reason: &str,
     ) -> Result<()> {
-        require(approve || !reason.trim().is_empty(), "A reason is required")?;
         let tx = self
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        if expected_revision.is_some() {
-            let action = if approve {
-                Action::Approve
-            } else {
-                Action::Reject
-            };
-            allowed(&tx, self.project_id, target, action)?;
+        let action = if approve {
+            Action::Approve
         } else {
-            editable(&tx, self.project_id, target)?;
-        }
+            Action::Reject
+        };
+        let stale = if expected_revision.is_some() {
+            REOPEN_FORM
+        } else {
+            REFRESH_TASK
+        };
+        allowed_with_conflict(&tx, self.project_id, target, action, stale)?;
         let revision: Option<i64> = tx.query_row(
             "SELECT pending_revision FROM task_details WHERE id = ?1",
             [target.id],
@@ -676,6 +679,7 @@ impl Service {
                 "Pending revision changed; cancel and reopen this form".into(),
             ));
         }
+        require(approve || !reason.trim().is_empty(), "A reason is required")?;
         let now = now_ms();
         tx.execute("UPDATE task_revisions SET lifecycle = ?3, decided_at_ms = max(created_at_ms, ?4), decided_by_kind = ?6, decided_by = ?7, change_reason = ?5 WHERE task_id = ?1 AND revision = ?2",
             params![target.id, revision, if approve { "ready" } else { "rejected" }, now, reason, self.actor.kind.as_str(), self.actor.name])?;
@@ -903,6 +907,16 @@ pub(super) fn allowed(
     target: VersionedTask,
     action: Action,
 ) -> Result<State> {
+    allowed_with_conflict(tx, project, target, action, REFRESH_TASK)
+}
+
+fn allowed_with_conflict(
+    tx: &Transaction<'_>,
+    project: i64,
+    target: VersionedTask,
+    action: Action,
+    stale: &str,
+) -> Result<State> {
     let (status, wait): (String, Option<String>) = tx
         .query_row(
             "SELECT status, wait_reason FROM task_details WHERE project_id=?1 AND id=?2 AND row_version=?3",
@@ -910,7 +924,7 @@ pub(super) fn allowed(
             |r| Ok((r.get(0)?, r.get(1)?)),
         )
         .optional()?
-        .ok_or_else(|| Error::Conflict("Task changed elsewhere; refresh the task".into()))?;
+        .ok_or_else(|| Error::Conflict(stale.into()))?;
     let state = State::of(&status, wait.as_deref());
     require(state.allows(action), &state.refusal(action))?;
     Ok(state)

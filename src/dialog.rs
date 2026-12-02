@@ -102,6 +102,7 @@ pub enum DialogKind {
         revision: usize,
         approve: bool,
         has_ready: bool,
+        remaining_draft: Option<usize>,
     },
     Breakdown(usize),
     Answer(usize),

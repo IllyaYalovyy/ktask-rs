@@ -165,10 +165,10 @@ pub(crate) fn readiness_dialog(screen: &Screen, launch_issue: Option<&str>) -> D
         && session.state != "running"
         && session.state != "completed"
     {
-        body.push_str(&format!(
-            "\n\nQueue: {} · {}",
-            session.state, session.reason
-        ));
+        body.push_str(&format!("\n\nQueue: {}", session.state));
+        if session.state != "paused" || !report.replaces_attempt {
+            body.push_str(&format!(" · {}", session.reason));
+        }
     }
     body.push_str("\n\nAfter fixing setup, Refresh here or press r on Current. Inspection creates no attempt.");
     Dialog::new(DialogKind::Readiness, "Execution readiness", &body, vec![])

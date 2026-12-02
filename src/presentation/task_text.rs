@@ -1,8 +1,9 @@
 //! The one task text. `ktask show` prints it in full; task details print the overview and
 //! page through each attempt's evidence in their own sections.
-use super::role_setting;
+use super::{model_setting, role_setting};
 use crate::application::{
-    ROLES, Revision, Task, limits, usage_report::RoleUsage, usage_report::UsageTotals,
+    Definition, ROLES, Revision, Task, categories::Category, lenses::Lens, limits,
+    usage_report::RoleUsage, usage_report::UsageTotals,
 };
 use std::fmt::Write;
 
@@ -34,32 +35,21 @@ pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
         .join("\n");
     // On the approval line: a row of its own would push the models out of a short pane.
     let category = revision.category.as_ref().map_or(String::new(), |c| {
-        format!(
-            " · Category: {} ({}, {})",
-            escape(&c.name),
-            c.scope.label(),
-            if c.checks {
-                "checks apply"
-            } else {
-                "no checks"
-            }
-        )
+        format!(" · Category: {}", category_text(c, escape))
     });
     let lenses = if revision.lenses.is_empty() {
         String::new()
     } else {
         format!(
             " · Review lenses: {}",
-            revision
-                .lenses
-                .iter()
-                .map(|lens| escape(&lens.name))
-                .collect::<Vec<_>>()
-                .join(", ")
+            lens_list(&revision.lenses, |lens| escape(&lens.name))
         )
     };
+    let limits = execution_limits(definition)
+        .map(|(name, value)| format!("{name}: {value}"))
+        .join(" · ");
     format!(
-        "Revision {} · {}\nApproval: {} · {}{category}{lenses}\nGoal: {}\nAcceptance: {}\n{models}\nAttempt limit: {} · Task limit: {} · Stage limit: {}",
+        "Revision {} · {}\nApproval: {} · {}{category}{lenses}\nGoal: {}\nAcceptance: {}\n{models}\n{limits}",
         revision.number,
         escape(&definition.title),
         revision.lifecycle,
@@ -72,48 +62,70 @@ pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
             .map(|(i, criterion)| format!("{}: {}", i + 1, escape(criterion)))
             .collect::<Vec<_>>()
             .join("; "),
-        definition
-            .attempt_limit
-            .map_or("unlimited".into(), |limit| limit.to_string()),
-        limits::label(definition.timeout_ms),
-        limits::label(definition.stage_timeout_ms),
     )
 }
 
-fn revision_text(label: &str, revision: &Revision) -> String {
-    let definition = &revision.definition;
-    let mut text = format!(
-        "{label} revision {} · {}\nGoal: {}\nAcceptance criteria\n",
-        revision.number, definition.title, definition.goal
-    );
-    for (index, criterion) in definition.criteria.iter().enumerate() {
+pub(crate) fn revision_text<'a>(
+    label: &str,
+    number: i64,
+    title: &str,
+    goal: &str,
+    criteria: impl IntoIterator<Item = &'a str>,
+) -> String {
+    let mut text =
+        format!("{label} revision {number} · {title}\nGoal: {goal}\nAcceptance criteria\n");
+    for (index, criterion) in criteria.into_iter().enumerate() {
         let _ = writeln!(text, "{}. {criterion}", index + 1);
     }
     text
+}
+
+fn category_text(category: &Category, escape: fn(&str) -> String) -> String {
+    let checks = if category.checks {
+        "checks apply"
+    } else {
+        "no checks"
+    };
+    format!(
+        "{} ({}, {checks})",
+        escape(&category.name),
+        category.scope.label()
+    )
+}
+
+fn lens_list(lenses: &[Lens], format_name: impl FnMut(&Lens) -> String) -> String {
+    lenses
+        .iter()
+        .map(format_name)
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+fn execution_limits(definition: &Definition) -> [(&'static str, String); 3] {
+    [
+        (
+            "Attempt limit",
+            definition
+                .attempt_limit
+                .map_or("unlimited".into(), |limit| limit.to_string()),
+        ),
+        ("Task limit", limits::label(definition.timeout_ms)),
+        ("Stage limit", limits::label(definition.stage_timeout_ms)),
+    ]
 }
 
 fn execution_settings(revision: &Revision) -> Vec<(&'static str, String)> {
     let definition = &revision.definition;
     let category = revision.category.as_ref().map_or_else(
         || "none".into(),
-        |category| {
-            let checks = if category.checks {
-                "checks apply"
-            } else {
-                "no checks"
-            };
-            format!("{} ({}, {checks})", category.name, category.scope.label())
-        },
+        |category| category_text(category, str::to_owned),
     );
     let lenses = if revision.lenses.is_empty() {
         "none".into()
     } else {
-        revision
-            .lenses
-            .iter()
-            .map(|lens| format!("{} ({})", lens.name, lens.scope.label()))
-            .collect::<Vec<_>>()
-            .join(", ")
+        lens_list(&revision.lenses, |lens| {
+            format!("{} ({})", lens.name, lens.scope.label())
+        })
     };
     let mut settings = vec![
         ("Kind", definition.kind.as_str().to_owned()),
@@ -124,33 +136,27 @@ fn execution_settings(revision: &Revision) -> Vec<(&'static str, String)> {
         super::ROLES
             .iter()
             .zip(&definition.models)
-            .map(|(&role, model)| {
-                let value = model.as_ref().map_or_else(
-                    || "unconfigured".into(),
-                    |model| super::model_label(&model.identifier(), model.effort.as_deref()),
-                );
-                (role, value)
-            }),
+            .map(|(&role, model)| (role, model_setting(model.as_ref()))),
     );
-    settings.extend([
-        (
-            "Attempt limit",
-            definition
-                .attempt_limit
-                .map_or("unlimited".into(), |limit| limit.to_string()),
-        ),
-        ("Task limit", limits::label(definition.timeout_ms)),
-        ("Stage limit", limits::label(definition.stage_timeout_ms)),
-    ]);
+    settings.extend(execution_limits(definition));
     settings
 }
 
 /// Keep the proposal first, followed by its ready counterpart and the changed settings.
 pub(crate) fn revision_decision(draft: &Revision, ready: Option<&Revision>) -> String {
-    let mut text = revision_text("Proposed", draft);
+    let section = |label, revision: &Revision| {
+        revision_text(
+            label,
+            revision.number,
+            &revision.definition.title,
+            &revision.definition.goal,
+            revision.definition.criteria.iter().map(String::as_str),
+        )
+    };
+    let mut text = section("Proposed", draft);
     let proposed_settings = execution_settings(draft);
     if let Some(ready) = ready {
-        let _ = write!(text, "\n{}", revision_text("Effective ready", ready));
+        let _ = write!(text, "\n{}", section("Effective ready", ready));
         text.push_str("\nExecution setting changes (ready → proposed)\n");
         let start = text.len();
         for ((setting, proposed), (_, effective)) in
@@ -175,7 +181,7 @@ pub(crate) fn revision_decision(draft: &Revision, ready: Option<&Revision>) -> S
 
 fn pinned_prompt_changes(text: &mut String, ready: &Revision, draft: &Revision) {
     if let (Some(ready), Some(draft)) = (&ready.category, &draft.category)
-        && ready.name == draft.name
+        && ready.name.eq_ignore_ascii_case(&draft.name)
     {
         for role in crate::application::categories::TEMPLATE_ROLES {
             let before = ready.templates.get(role).unwrap_or_default();
@@ -189,7 +195,10 @@ fn pinned_prompt_changes(text: &mut String, ready: &Revision, draft: &Revision) 
         }
     }
     for lens in &draft.lenses {
-        if let Some(before) = ready.lenses.iter().find(|before| before.name == lens.name)
+        if let Some(before) = ready
+            .lenses
+            .iter()
+            .find(|before| before.name.eq_ignore_ascii_case(&lens.name))
             && before.instructions != lens.instructions
         {
             let _ = writeln!(
@@ -402,7 +411,7 @@ fn evidence(text: &mut String, a: &crate::application::Attempt, escape: fn(&str)
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::application::{Attempt, Definition, Kind, ModelConfig};
+    use crate::application::{Attempt, Kind, ModelConfig, categories::Scope};
 
     fn revision_with(number: i64, lifecycle: &str, title: &str) -> Revision {
         Revision {
@@ -495,6 +504,54 @@ mod tests {
             revision(&revision_with(2, "ready", "Take"), str::to_owned),
             "Revision 2 · Take\nApproval: ready · Human: owner\nGoal: Take goal\nAcceptance: 1: First; 2: Second\nexecution: codex/m0 / high\nreview: codex/m1 / none\nvalidation: codex/m2 / none\nremediation: unconfigured\nAttempt limit: 3 · Task limit: 2 min 3 s · Stage limit: Off"
         );
+    }
+
+    #[test]
+    fn revision_decision_shows_changed_pins_across_name_casing() {
+        let mut ready = revision_with(1, "ready", "Original");
+        let mut category = Category::for_kind(Kind::Ai).unwrap();
+        category.templates.execution = "Use the ready template".into();
+        ready.category = Some(category.clone());
+        let lens = Lens {
+            name: "security".into(),
+            description: String::new(),
+            instructions: "Use the ready lens instructions".into(),
+            scope: Scope::BuiltIn,
+        };
+        ready.lenses = vec![lens.clone()];
+
+        let mut draft = revision_with(2, "draft", "Proposal");
+        draft.definition.kind = Kind::Docs;
+        category.name = "Code".into();
+        category.scope = Scope::Project;
+        category.templates.execution = "Use the proposed template".into();
+        draft.category = Some(category);
+        draft.lenses = vec![
+            Lens {
+                name: "Security".into(),
+                instructions: "Use the proposed lens instructions".into(),
+                scope: Scope::Project,
+                ..lens.clone()
+            },
+            Lens {
+                name: "maintainability".into(),
+                ..lens
+            },
+        ];
+
+        let preview = revision_decision(&draft, Some(&ready));
+        for expected in [
+            "Kind: ai → docs",
+            "Work category: code (built-in, checks apply) → Code (project, checks apply)",
+            "Review lenses: security (built-in) → Security (project), maintainability (built-in)",
+            "Category execution template\nReady\nUse the ready template\nProposed\nUse the proposed template",
+            "Security lens instructions\nReady\nUse the ready lens instructions\nProposed\nUse the proposed lens instructions",
+        ] {
+            assert!(
+                preview.contains(expected),
+                "Missing {expected:?} in {preview:?}"
+            );
+        }
     }
 
     #[test]

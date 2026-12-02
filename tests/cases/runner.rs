@@ -14709,6 +14709,142 @@ fn readiness_approval_action_is_available_with_mouse_and_keyboard() -> Result {
 }
 
 #[test]
+fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_draft() -> Result {
+    for (cols, rows, mouse) in [
+        (70, 22, false),
+        (70, 22, true),
+        (120, 34, false),
+        (120, 34, true),
+    ] {
+        let f = Fixture::new()?;
+        f.provider("dirty-live")?;
+        f.add("Paused with a newer proposal")?;
+        let base = f.git(&["rev-parse", "HEAD"])?;
+        let mut service = Service::find(f.db()?, &f.root)?.ok_or("fixture project missing")?;
+        let current = service.current_task()?.unwrap();
+        let run = service.begin_run(
+            VersionedTask {
+                id: current.id,
+                version: current.version,
+            },
+            "paused-readiness",
+            base.trim(),
+            false,
+        )?;
+        service.finish_run(&run, "paused", None, "Paused for review", None)?;
+        f.ok(&[
+            "edit",
+            "1",
+            "--approval",
+            "draft",
+            "--goal",
+            "Proposed for the next attempt",
+        ])?;
+
+        let paused = f.ok(&["show", "1"])?;
+        assert_eq!(paused["selected_revision"], 1);
+        assert_eq!(paused["pending_revision"], 2);
+        for (args, refusal) in [
+            (
+                &["approve", "1"][..],
+                "Approve is not available for a paused task",
+            ),
+            (
+                &["reject", "1", "--reason", "Keep ready"][..],
+                "Reject is not available for a paused task",
+            ),
+        ] {
+            let result = f.process().args(args).output()?;
+            assert_eq!(result.status.code(), Some(4), "{result:?}");
+            assert!(String::from_utf8(result.stderr)?.contains(refusal));
+        }
+        assert_eq!(f.ok(&["show", "1"])?["version"], paused["version"]);
+
+        let show_readiness = |t: &mut Terminal, message: &str, step: &str| -> Result {
+            press(t, mouse, "u Readiness", "u")?;
+            let screen = t.screen(step, |s| {
+                support::dialog_text(s, "Execution readiness", None).contains(message)
+            })?;
+            assert!(!screen.contains("[v Approve]"), "{screen}");
+            assert!(!screen.contains("[n Reject]"), "{screen}");
+            assert!(screen.contains("[r Resume]"), "{screen}");
+            assert!(
+                !screen.contains("Resume continues the same attempt"),
+                "{screen}"
+            );
+            crate::support::record(step, mouse, &screen);
+            Ok(())
+        };
+        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+        t.screen("paused current", |s| s.contains("Current #1 · Paused"))?;
+        show_readiness(
+            &mut t,
+            "Attempt continues on revision 1. Use s Stop to decide revision 2.",
+            "PAUSED READINESS WITH A NEWER DRAFT",
+        )?;
+        if mouse {
+            click_readiness_forward(&mut t)?;
+        } else {
+            t.send("r")?;
+        }
+        f.dirty_worker()?;
+        t.screen("resumed attempt offers Pause", |s| {
+            s.contains("Current #1 · Running") && s.contains("[p Pause]")
+        })?;
+        let running = f.ok(&["show", "1"])?;
+        let attempts = running["attempts"].as_array().unwrap();
+        assert_eq!(attempts.len(), 1);
+        assert_eq!(attempts[0]["id"], run.attempt);
+        assert_eq!(attempts[0]["revision"], 1);
+        press(&mut t, mouse, "p Pause", "p")?;
+        t.screen("paused again", |s| s.contains("Paused · runner stopped"))?;
+        f.guardian_finished()?;
+
+        f.ok(&[
+            "edit",
+            "1",
+            "--approval",
+            "ready",
+            "--goal",
+            "Ready for the next attempt",
+        ])?;
+        f.ok(&[
+            "edit",
+            "1",
+            "--approval",
+            "draft",
+            "--goal",
+            "New proposed revision",
+        ])?;
+        t.screen("new draft above the new ready revision", |s| {
+            s.contains("Pending revision 4")
+        })?;
+        show_readiness(
+            &mut t,
+            "Continuing ends the attempt on revision 1. Revision 3 is ready. Revision 4 then needs approval. Use s Stop to decide it first.",
+            "PAUSED READINESS WITH A NEWER READY REVISION",
+        )?;
+        press(&mut t, mouse, "Close", "\x1b")?;
+        t.screen("readiness closed", |s| !s.contains("╭ Execution readiness"))?;
+
+        press(&mut t, mouse, "s Stop", "s")?;
+        t.screen("stop confirmation", |s| {
+            s.contains("╭ Stop #1") && s.contains("[Apply]")
+        })?;
+        press(&mut t, mouse, "Apply", "\r")?;
+        t.screen("draft can now be decided", |s| {
+            s.contains("Current #1 · Needs approval") && s.contains("Pending revision 4")
+        })?;
+        f.ok(&["approve", "1"])?;
+        assert_eq!(f.ok(&["show", "1"])?["selected_revision"], 4);
+        t.send("q")?;
+        t.finish()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
 fn readiness_offers_answer_and_the_answer_continues_the_attempt() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;

@@ -1,6 +1,5 @@
 @@ STALE DECISION REFUSED · 70x22 · keyboard
  project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Approve revision 2 · task #1 ──────────────────────────────────────╮
 │Proposed revision 2 · Inspected draft                               │
 │Goal: Persist a real task                                           │
@@ -14,7 +13,8 @@
 │                                                                    │
 │Execution setting changes (ready → proposed)                        │
 │None                                                                │
-│command conflict: Task changed elsewhere; refresh the task          │
+│command conflict: Task changed elsewhere; cancel and reopen this    │
+│form                                                                │
 │                                                                    │
 │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                    │
 │                                                                    │
@@ -22,6 +22,98 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED DECISION · 70x22 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+╭ Approve revision 3 · task #1 ──────────────────────────────────────╮
+│Proposed revision 3 · Replacement draft                             │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│Effective ready revision 1 · Ready title                            │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│Execution setting changes (ready → proposed)                        │
+│None                                                                │
+│Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
+│                                                                    │
+│[Approve revision 3] [Cancel] [Up] [Down] [Copy]                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STALE Reject DECISION REFUSED · 70x22 · keyboard
+ project
+╭ Reject revision 2 · task #1 ───────────────────────────────────────╮
+│Proposed revision 2 · Inspected draft                               │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│Effective ready revision 1 · Ready title                            │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│Execution setting changes (ready → proposed)                        │
+│Reason · Rejecting keeps the ready revision.                        │
+│Keep ready▏                                                         │
+│command conflict: Task changed elsewhere; cancel and reopen this    │
+│form                                                                │
+│↓ More below                                                        │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REOPENED Reject DECISION · 70x22 · keyboard
+ project
+╭ Reject revision 3 · task #1 ───────────────────────────────────────╮
+│Proposed revision 3 · Replacement draft                             │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│Effective ready revision 1 · Ready title                            │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│Execution setting changes (ready → proposed)                        │
+│None                                                                │
+│Reason · Keeps the ready revision. Draft 2 needs approval.          │
+│▏                                                                   │
+│Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
+│                                                                    │
+│[Reject revision 3] [Cancel] [Up] [Down] [Copy]                     │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STALE Approve DECISION REFUSED · 70x22 · mouse
+ project
+╭ Approve revision 2 · task #1 ──────────────────────────────────────╮
+│Proposed revision 2 · Inspected draft                               │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│Effective ready revision 1 · Ready title                            │
+│Goal: Persist a real task                                           │
+│Acceptance criteria                                                 │
+│1. Survives restart                                                 │
+│                                                                    │
+│Execution setting changes (ready → proposed)                        │
+│None                                                                │
+│command conflict: Task changed elsewhere; cancel and reopen this    │
+│form                                                                │
+│                                                                    │
+│[Approve revision 2] [Cancel] [Up] [Down] [Copy]                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REOPENED Approve DECISION · 70x22 · mouse
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
 ╭ Approve revision 3 · task #1 ──────────────────────────────────────╮
@@ -58,11 +150,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1. Survives restart                                                 │
 │                                                                    │
 │Execution setting changes (ready → proposed)                        │
-│None                                                                │
 │Reason · Rejecting keeps the ready revision.                        │
 │Keep ready▏                                                         │
-│command conflict: Task changed elsewhere; refresh the task          │
-│                                                                    │
+│command conflict: Task changed elsewhere; cancel and reopen this    │
+│form                                                                │
+│↓ More below                                                        │
 │[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -82,7 +174,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Execution setting changes (ready → proposed)                        │
 │None                                                                │
-│Reason · Rejecting keeps the ready revision.                        │
+│Reason · Keeps the ready revision. Draft 2 needs approval.          │
 │▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │                                                                    │
@@ -112,7 +204,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │None                                                                        │                    │
-│                    │command conflict: Task changed elsewhere; refresh the task                  │                    │
+│                    │command conflict: Task changed elsewhere; cancel and reopen this form       │                    │
 │                    │                                                                            │                    │
 │                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
 │                    │                                                                            │                    │
@@ -126,6 +218,146 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED DECISION · 120x34 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs approval   |   Queue 1 · History 0
+ Queue · last task
+ #1 Ready title
+ Pending revision 3 · needs approval · v Approve / n Reject
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮                    │
+│Pending revision 3 ·│Proposed revision 3 · Replacement draft                                     │                    │
+│Run blocked (10) · u│Goal: Persist a real task                                                   │                    │
+│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
+╰────────────────────│1. Survives restart                                                         │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 revision 3 save│Effective ready revision 1 · Ready title                                    │                    │
+│• #1 revision 2 save│Goal: Persist a real task                                                   │                    │
+│• #1 created: Ready │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
+│                    │None                                                                        │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Approve revision 3] [Cancel] [Up] [Down] [Copy]                            │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STALE Reject DECISION REFUSED · 120x34 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs approval   |   Queue 1 · History 0
+ Queue · last task
+ #1 Ready title
+ Pending revision 2 · needs approval · v Approve / n Reject
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner ╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
+│‖ Setup → ○ Baseline│Proposed revision 2 · Inspected draft                                       │                    │
+│Pending revision 2 ·│Goal: Persist a real task                                                   │                    │
+│Run blocked (10) · u│Acceptance criteria                                                         │                    │
+│Budget 0 of 3 used  │1. Survives restart                                                         │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity · #1 ─────│Effective ready revision 1 · Ready title                                    │─────[Enter Details]╮
+│• #1 revision 2 save│Goal: Persist a real task                                                   │                    │
+│• #1 created: Ready │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
+│                    │None                                                                        │                    │
+│                    │Reason · Rejecting keeps the ready revision.                                │                    │
+│                    │Keep ready▏                                                                 │                    │
+│                    │command conflict: Task changed elsewhere; cancel and reopen this form       │                    │
+│                    │                                                                            │                    │
+│                    │[Reject revision 2] [Cancel] [Up] [Down] [Copy]                             │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REOPENED Reject DECISION · 120x34 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs approval   |   Queue 1 · History 0
+ Queue · last task
+ #1 Ready title
+ Pending revision 3 · needs approval · v Approve / n Reject
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner ╭ Reject revision 3 · task #1 ───────────────────────────────────────────────╮                    │
+│‖ Setup → ○ Baseline│Proposed revision 3 · Replacement draft                                     │                    │
+│Pending revision 3 ·│Goal: Persist a real task                                                   │                    │
+│Run blocked (10) · u│Acceptance criteria                                                         │                    │
+│Budget 0 of 3 used  │1. Survives restart                                                         │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity · #1 ─────│Effective ready revision 1 · Ready title                                    │─────[Enter Details]╮
+│• #1 revision 3 save│Goal: Persist a real task                                                   │                    │
+│• #1 revision 2 save│Acceptance criteria                                                         │                    │
+│• #1 created: Ready │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
+│                    │None                                                                        │                    │
+│                    │Reason · Keeps the ready revision. Draft 2 needs approval.                  │                    │
+│                    │▏                                                                           │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Reject revision 3] [Cancel] [Up] [Down] [Copy]                             │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STALE Approve DECISION REFUSED · 120x34 · mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs approval   |   Queue 1 · History 0
+ Queue · last task
+ #1 Ready title
+ Pending revision 2 · needs approval · v Approve / n Reject
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline╭ Approve revision 2 · task #1 ──────────────────────────────────────────────╮                    │
+│Pending revision 2 ·│Proposed revision 2 · Inspected draft                                       │                    │
+│Run blocked (10) · u│Goal: Persist a real task                                                   │                    │
+│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
+╰────────────────────│1. Survives restart                                                         │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 revision 2 save│Effective ready revision 1 · Ready title                                    │                    │
+│• #1 created: Ready │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
+│                    │None                                                                        │                    │
+│                    │command conflict: Task changed elsewhere; cancel and reopen this form       │                    │
+│                    │                                                                            │                    │
+│                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REOPENED Approve DECISION · 120x34 · mouse
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Needs approval   |   Queue 1 · History 0
@@ -183,7 +415,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │None                                                                        │                    │
 │                    │Reason · Rejecting keeps the ready revision.                                │                    │
 │                    │Keep ready▏                                                                 │                    │
-│                    │command conflict: Task changed elsewhere; refresh the task                  │                    │
+│                    │command conflict: Task changed elsewhere; cancel and reopen this form       │                    │
 │                    │                                                                            │                    │
 │                    │[Reject revision 2] [Cancel] [Up] [Down] [Copy]                             │                    │
 │                    │                                                                            │                    │
@@ -216,7 +448,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │None                                                                        │                    │
-│                    │Reason · Rejecting keeps the ready revision.                                │                    │
+│                    │Reason · Keeps the ready revision. Draft 2 needs approval.                  │                    │
 │                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │

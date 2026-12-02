@@ -148,6 +148,7 @@ pub fn revision_decision(
     revision: usize,
     approve: bool,
     has_ready: bool,
+    remaining_draft: Option<usize>,
     preview: &str,
 ) -> Dialog {
     let verb = if approve { "Approve" } else { "Reject" };
@@ -162,6 +163,7 @@ pub fn revision_decision(
             revision,
             approve,
             has_ready,
+            remaining_draft,
         },
         &format!("{verb} revision {revision} · task #{task}"),
         preview,

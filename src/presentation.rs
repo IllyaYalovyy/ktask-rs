@@ -251,11 +251,14 @@ impl Task {
             .find(|r| r.state == RevisionState::Ready)
     }
     pub fn draft(&self) -> Option<&Revision> {
+        self.drafts().next()
+    }
+    pub(crate) fn drafts(&self) -> impl Iterator<Item = &Revision> {
         let ready = self.ready().map_or(0, |r| r.number);
         self.revisions
             .iter()
             .rev()
-            .find(|r| r.state == RevisionState::Draft && r.number > ready)
+            .filter(move |r| r.state == RevisionState::Draft && r.number > ready)
     }
     pub fn definition(&self) -> &Revision {
         self.ready()
@@ -330,17 +333,24 @@ pub fn model_label(model: &str, effort: Option<&str>) -> String {
 
 /// The one role/model line: "Review: codex/gpt / high", or "Review: unconfigured".
 pub fn role_model(role: &str, model: Option<(&str, Option<&str>)>) -> String {
-    match model {
-        Some((model, effort)) => format!("{role}: {}", model_label(model, effort)),
-        None => format!("{role}: unconfigured"),
-    }
+    format!("{role}: {}", model_value(model))
+}
+
+fn model_value(model: Option<(&str, Option<&str>)>) -> String {
+    model.map_or_else(
+        || "unconfigured".into(),
+        |(model, effort)| model_label(model, effort),
+    )
 }
 
 /// [`role_model`] for a stored role setting.
 pub fn role_setting(role: &str, model: Option<&crate::application::ModelConfig>) -> String {
+    format!("{role}: {}", model_setting(model))
+}
+
+pub(crate) fn model_setting(model: Option<&crate::application::ModelConfig>) -> String {
     let identifier = model.map(crate::application::ModelConfig::identifier);
-    role_model(
-        role,
+    model_value(
         identifier
             .as_deref()
             .zip(model)

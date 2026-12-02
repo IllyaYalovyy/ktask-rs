@@ -451,12 +451,25 @@ impl Task {
         self.revisions.iter().rev().find(|r| r.lifecycle == "ready")
     }
 
+    /// The open attempt that continuation ends in order to adopt a newer revision.
+    pub(crate) fn attempt_to_replace(&self) -> Option<&Attempt> {
+        self.attempts.last().filter(|attempt| {
+            matches!(self.status.as_str(), "paused" | "waiting")
+                && attempt.revision != self.definition().number
+        })
+    }
+
     pub(crate) fn pending_revision(&self) -> Option<&Revision> {
+        self.pending_revisions().next()
+    }
+
+    /// Drafts newer than the effective ready revision, most recent first.
+    pub(crate) fn pending_revisions(&self) -> impl Iterator<Item = &Revision> {
         let ready = self.ready_revision().map_or(0, |revision| revision.number);
         self.revisions
             .iter()
             .rev()
-            .find(|r| r.lifecycle == "draft" && r.number > ready)
+            .filter(move |r| r.lifecycle == "draft" && r.number > ready)
     }
 }
 pub struct Snapshot {

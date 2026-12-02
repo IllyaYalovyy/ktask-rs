@@ -361,6 +361,36 @@ fn timed_wait_keeps_attempt_session_and_active_time() -> Result {
 }
 
 #[test]
+fn demo_revision_decision_shows_numbered_criteria() -> Result {
+    for (cols, rows, mouse) in [
+        (70, 22, false),
+        (70, 22, true),
+        (120, 34, false),
+        (120, 34, true),
+    ] {
+        let mut t = Terminal::open(cols, rows)?;
+        t.screen("demo startup", |s| s.contains("Current #1 · Failed"))?;
+        dataset(&mut t, "     ", "< Approvals >")?;
+        let screen = if mouse {
+            click(&mut t, "v Approve", "1. All 240 tasks are reachable.")?
+        } else {
+            key(&mut t, "v", "1. All 240 tasks are reachable.")?
+        };
+        assert!(
+            screen.contains("Proposed revision 1 · Review planned work"),
+            "{screen}"
+        );
+        assert!(
+            screen.contains("Goal: Include every task on the final queue page."),
+            "{screen}"
+        );
+        crate::support::record("DEMO REVISION APPROVAL", mouse, &screen);
+        quit(&mut t)?;
+    }
+    Ok(())
+}
+
+#[test]
 fn new_task_rejection_mouse_and_configuration_choice() -> Result {
     let mut t = open()?;
     dataset(&mut t, "     ", "< Approvals >")?;

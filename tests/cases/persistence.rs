@@ -818,78 +818,102 @@ fn revision_decisions_preview_the_selected_draft_from_current_queue_and_readines
 
 #[test]
 fn revision_decisions_refuse_a_new_draft_until_the_preview_is_reopened() -> Result {
-    for (cols, rows, mouse, open, verb) in [
-        (70, 22, false, "v Approve", "Approve"),
-        (70, 22, true, "n Reject", "Reject"),
-        (120, 34, false, "v Approve", "Approve"),
-        (120, 34, true, "n Reject", "Reject"),
+    for (cols, rows, mouse) in [
+        (70, 22, false),
+        (70, 22, true),
+        (120, 34, false),
+        (120, 34, true),
     ] {
-        let scratch = support::sandbox()?;
-        let root = scratch.path();
-        let mut writer = service(root)?;
-        let id = writer.create(&[definition("Ready title")], None, true)?[0];
-        let old = target(&mut writer, id)?;
-        writer.revise(old, &definition("Inspected draft"), false)?;
+        for (approve, open, verb) in [
+            (true, "v Approve", "Approve"),
+            (false, "n Reject", "Reject"),
+        ] {
+            let (stale_step, reopened_step) = if approve != mouse {
+                ("STALE DECISION REFUSED".into(), "REOPENED DECISION".into())
+            } else {
+                (
+                    format!("STALE {verb} DECISION REFUSED"),
+                    format!("REOPENED {verb} DECISION"),
+                )
+            };
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            let mut writer = service(root)?;
+            let id = writer.create(&[definition("Ready title")], None, true)?[0];
+            let old = target(&mut writer, id)?;
+            writer.revise(old, &definition("Inspected draft"), false)?;
 
-        let mut t = terminal_at(root, cols, rows)?;
-        t.screen("current ready title", on_current)?;
-        control(&mut t, mouse, open)?;
-        let button = format!("[{verb} revision 2]");
-        t.screen("original preview", |s| {
-            s.contains(&button) && s.contains("Proposed revision 2 · Inspected draft")
-        })?;
-        let inspected = target(&mut writer, id)?;
-        writer.revise(inspected, &definition("Replacement draft"), false)?;
-        if mouse {
-            type_field(&mut t, "Keep ready")?;
-            t.click(&button)?;
-        } else {
-            t.send("\r")?;
-        }
-        let conflict = t.screen("stale decision refused", |s| {
-            s.contains("Task changed elsewhere; refresh the task")
-                && s.contains("Proposed revision 2 · Inspected draft")
-                && s.contains(&button)
-        })?;
-        crate::support::record("STALE DECISION REFUSED", mouse, &conflict);
-        let after_conflict = writer.task(id)?.unwrap();
-        assert_eq!(after_conflict.version, inspected.version + 1);
-        assert_eq!(after_conflict.definition().number, 1);
-        assert_eq!(after_conflict.revisions[1].lifecycle, "draft");
-        assert_eq!(after_conflict.revisions[2].lifecycle, "draft");
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("current ready title", on_current)?;
+            control(&mut t, mouse, open)?;
+            let button = format!("[{verb} revision 2]");
+            t.screen("original preview", |s| {
+                s.contains(&button) && s.contains("Proposed revision 2 · Inspected draft")
+            })?;
+            let inspected = target(&mut writer, id)?;
+            writer.revise(inspected, &definition("Replacement draft"), false)?;
+            if !approve {
+                type_field(&mut t, "Keep ready")?;
+            }
+            if mouse {
+                t.click(&button)?;
+            } else {
+                t.send("\r")?;
+            }
+            let conflict = t.screen("stale decision refused", |s| {
+                support::dialog_text(s, &format!("{verb} revision 2"), None)
+                    .contains("Task changed elsewhere; cancel and reopen this form")
+                    && s.contains("Proposed revision 2 · Inspected draft")
+                    && s.contains(&button)
+                    && s.contains("[Cancel]")
+            })?;
+            crate::support::record(&stale_step, mouse, &conflict);
+            let after_conflict = writer.task(id)?.unwrap();
+            assert_eq!(after_conflict.version, inspected.version + 1);
+            assert_eq!(after_conflict.definition().number, 1);
+            assert_eq!(after_conflict.revisions[1].lifecycle, "draft");
+            assert_eq!(after_conflict.revisions[2].lifecycle, "draft");
 
-        if mouse {
-            t.click("Cancel")?;
-        } else {
-            t.send("\x1b")?;
+            if mouse {
+                t.click("Cancel")?;
+            } else {
+                t.send("\x1b")?;
+            }
+            t.screen("stale preview closed and current refreshed", |s| {
+                !s.contains(&button) && s.contains("Pending revision 3")
+            })?;
+            control(&mut t, mouse, open)?;
+            let button = format!("[{verb} revision 3]");
+            let reopened = t.screen("replacement preview", |s| {
+                s.contains(&button)
+                    && s.contains("Proposed revision 3 · Replacement draft")
+                    && (approve
+                        || s.contains("Reason · Keeps the ready revision. Draft 2 needs approval."))
+            })?;
+            crate::support::record(&reopened_step, mouse, &reopened);
+            if !approve {
+                type_field(&mut t, "Reviewed the replacement")?;
+            }
+            if mouse {
+                t.click(&button)?;
+            } else {
+                t.send("\r")?;
+            }
+            t.screen("replacement decision saved", |s| {
+                !s.contains(&button)
+                    && s.contains("Saved")
+                    && (approve || s.contains("Pending revision 2 · needs approval"))
+            })?;
+            let decided = writer.task(id)?.unwrap();
+            assert_eq!(decided.definition().number, if approve { 3 } else { 1 });
+            assert_eq!(decided.revisions[1].lifecycle, "draft");
+            assert_eq!(
+                decided.revisions[2].lifecycle,
+                if approve { "ready" } else { "rejected" }
+            );
+            assert_eq!(decided.version, after_conflict.version + 1);
+            quit(&mut t)?;
         }
-        t.screen("stale preview closed and current refreshed", |s| {
-            !s.contains(&button) && s.contains("Pending revision 3")
-        })?;
-        control(&mut t, mouse, open)?;
-        let button = format!("[{verb} revision 3]");
-        let reopened = t.screen("replacement preview", |s| {
-            s.contains(&button) && s.contains("Proposed revision 3 · Replacement draft")
-        })?;
-        crate::support::record("REOPENED DECISION", mouse, &reopened);
-        if mouse {
-            type_field(&mut t, "Reviewed the replacement")?;
-            t.click(&button)?;
-        } else {
-            t.send("\r")?;
-        }
-        t.screen("replacement decision saved", |s| {
-            !s.contains(&button) && s.contains("Saved")
-        })?;
-        let decided = writer.task(id)?.unwrap();
-        assert_eq!(decided.definition().number, if mouse { 1 } else { 3 });
-        assert_eq!(decided.revisions[1].lifecycle, "draft");
-        assert_eq!(
-            decided.revisions[2].lifecycle,
-            if mouse { "rejected" } else { "ready" }
-        );
-        assert_eq!(decided.version, after_conflict.version + 1);
-        quit(&mut t)?;
     }
     Ok(())
 }

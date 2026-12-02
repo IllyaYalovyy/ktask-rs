@@ -1124,18 +1124,11 @@ pub(super) fn command(
 
 fn edit(service: &mut Service, input: &Target, pending: bool, changes: &Changes) -> Result<Reply> {
     let (task, target) = target(service, input)?;
-    let selected = task.definition();
     let revision = if pending {
-        task.revisions
-            .iter()
-            .rev()
-            .find(|r| {
-                r.lifecycle == "draft"
-                    && (selected.lifecycle != "ready" || r.number > selected.number)
-            })
+        task.pending_revision()
             .ok_or_else(|| Failure::missing("Task has no pending draft"))?
     } else {
-        selected
+        task.definition()
     };
     let mut d = revision.definition.clone();
     if changes.preview_project_defaults {

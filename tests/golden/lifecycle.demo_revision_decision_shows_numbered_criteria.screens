@@ -1,0 +1,58 @@
+@@ DEMO REVISION APPROVAL · 70x22 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+╭ Approve revision 1 · task #1 ──────────────────────────────────────╮
+│Proposed revision 1 · Review planned work                           │
+│Goal: Include every task on the final queue page.                   │
+│Acceptance criteria                                                 │
+│1. All 240 tasks are reachable.                                     │
+│AI · Revision 1 · Needs approval                                    │
+│Execution: economy / medium                                         │
+│Review: capable / high                                              │
+│Validation: capable / high                                          │
+│Remediation: capable / high                                         │
+│Attempt limit: 3 · task limit: Off · stage limit: Off               │
+│                                                                    │
+│No ready revision                                                   │
+│Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
+│                                                                    │
+│[Approve revision 1] [Cancel] [Up] [Down] [Copy]                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DEMO REVISION APPROVAL · 120x34 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs approval   |   Queue 3 · History 0
+ Queue · Next #2: Approve the queue interaction
+ #1 Review planned work
+ Pending revision 1 · needs approval · v Approve / n Reject
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline╭ Approve revision 1 · task #1 ──────────────────────────────────────────────╮                    │
+│Pending revision 1 ·│Proposed revision 1 · Review planned work                                   │                    │
+│Budget 0 of 3 used  │Goal: Include every task on the final queue page.                           │                    │
+╰────────────────────│Acceptance criteria                                                         │────────────────────╯
+╭ Activity ──────────│1. All 240 tasks are reachable.                                             │─────[Enter Details]╮
+│• Configuration appl│AI · Revision 1 · Needs approval                                            │queue page.         │
+│• Mock workspace res│Execution: economy / medium                                                 │                    │
+│                    │Review: capable / high                                                      │                    │
+│                    │Validation: capable / high                                                  │                    │
+│                    │Remediation: capable / high                                                 │                    │
+│                    │Attempt limit: 3 · task limit: Off · stage limit: Off                       │                    │
+│                    │                                                                            │                    │
+│                    │No ready revision                                                           │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Approve revision 1] [Cancel] [Up] [Down] [Copy]                            │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

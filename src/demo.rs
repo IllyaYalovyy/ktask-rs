@@ -10,7 +10,7 @@ use crate::{
     forms, mock,
     presentation::{
         Attempt, Kind, ROLES, RevisionState, Status, Task, TaskAction, badge, duration, money,
-        settings_report,
+        settings_report, task_text::revision_text,
     },
 };
 use std::{
@@ -207,15 +207,19 @@ impl DemoWorkspace {
     }
 
     fn revision_decision(task: &Task, approve: bool) -> Result<Dialog, String> {
-        let draft = task.draft().ok_or("No pending revision")?;
+        let mut drafts = task.drafts();
+        let draft = drafts.next().ok_or("No pending revision")?;
         let ready = task.ready();
         let section = |label, revision: &crate::presentation::Revision| {
             format!(
-                "{label} revision {} · {}\nGoal: {}\nAcceptance criteria\n{}\n{} · {}",
-                revision.number,
-                revision.title,
-                revision.goal,
-                revision.check,
+                "{}{} · {}",
+                revision_text(
+                    label,
+                    revision.number as i64,
+                    &revision.title,
+                    &revision.goal,
+                    revision.check.lines(),
+                ),
                 revision.kind.label(),
                 revision.summary()
             )
@@ -230,6 +234,7 @@ impl DemoWorkspace {
             draft.number,
             approve,
             ready.is_some(),
+            drafts.next().map(|draft| draft.number),
             &preview,
         ))
     }

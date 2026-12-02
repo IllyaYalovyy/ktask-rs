@@ -33,6 +33,7 @@ pub(crate) struct Readiness {
     missing_check: bool,
     missing_models: bool,
     pub live: bool,
+    pub replaces_attempt: bool,
 }
 
 impl Readiness {
@@ -289,16 +290,47 @@ pub(crate) fn inspect(
         "c Checks",
     );
     match (task.ready_revision(), task.pending_revision()) {
-        (Some(ready), Some(draft)) => report.lines.push(format!(
-            "Ready revision {} · Revision {} needs approval",
-            ready.number, draft.number
-        )),
+        (Some(ready), Some(draft)) if state.allows(TaskAction::Approve) => {
+            report.lines.push(format!(
+                "Ready revision {} · Revision {} needs approval",
+                ready.number, draft.number
+            ))
+        }
+        (Some(ready), Some(draft)) => {
+            let line = if let Some(attempt) = task.attempt_to_replace() {
+                report.replaces_attempt = true;
+                format!(
+                    "Continuing ends the attempt on revision {}. Revision {} is ready. Revision {} then needs approval. Use s Stop to decide it first.",
+                    attempt.revision, ready.number, draft.number
+                )
+            } else {
+                let effective = task
+                    .attempts
+                    .last()
+                    .filter(|attempt| {
+                        matches!(attempt.state.as_str(), "running" | "paused" | "waiting")
+                    })
+                    .map_or_else(
+                        || format!("Ready revision {}", ready.number),
+                        |attempt| format!("Attempt continues on revision {}", attempt.revision),
+                    );
+                format!(
+                    "{effective}. Use s Stop to decide revision {}.",
+                    draft.number
+                )
+            };
+            report.lines.push(line);
+        }
         (_, draft) => report.check(
             "Approval",
             draft.map_or(Ok(()), |draft| {
                 Err(format!("Revision {} needs approval", draft.number))
             }),
-            "v Approve / n Reject",
+            if state.allows(TaskAction::Approve) {
+                "v Approve / n Reject"
+            } else {
+                "s Stop to decide the pending revision"
+            },
         ),
     }
     report.check(
