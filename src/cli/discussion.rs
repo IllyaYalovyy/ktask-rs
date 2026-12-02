@@ -5,10 +5,9 @@ use super::{
 };
 use crate::application::{
     Service,
-    discussion::{Message, MessageKind, PlanningMode, Post, Posted},
+    discussion::{MessageKind, PlanningMode, Post, Posted},
 };
 use serde_json::json;
-use std::fmt::Write;
 
 pub(super) fn command(
     service: &mut Service,
@@ -37,24 +36,24 @@ pub(super) fn command(
             },
         )?,
         Some(DiscussionAction::Promote { message, title }) => {
-            let topic = service.promote_discussion(id, version, *message, title)?;
+            let promoted = service.promote_discussion(id, version, *message, title)?;
+            let topic = promoted.topic;
+            let text = promoted.duplicate_notice(*message).map_or_else(
+                || format!("Topic #{topic} · promoted from message #{message}\n"),
+                |notice| format!("{notice}\n"),
+            );
             return Ok(Reply {
-                data: json!({"task":id,"topic":topic,"origin_message":message}),
-                text: format!("Topic #{topic} · promoted from message #{message}\n"),
+                data: json!({"task":id,"topic":topic,"origin_message":message,
+                             "already_promoted":promoted.already_promoted}),
+                text,
             });
         }
         None => {
             let topics = service.discussion(id)?;
             let mut text = format!("Task #{id} discussion\n");
             for topic in &topics {
-                writeln!(text, "\nTopic #{} · {}", topic.id, safe(&topic.title)).unwrap();
-                if let Some(origin) = &topic.origin {
-                    writeln!(text, "Promoted from topic #{}", origin.topic).unwrap();
-                    write_message(&mut text, &origin.message);
-                }
-                for message in &topic.messages {
-                    write_message(&mut text, message);
-                }
+                text.push('\n');
+                topic.write_transcript(&mut text, safe, "  ");
             }
             return Ok(Reply {
                 data: json!({"task":id,"topics":topics}),
@@ -62,7 +61,11 @@ pub(super) fn command(
             });
         }
     };
-    Ok(receipt(id, &posted))
+    Ok(receipt(
+        id,
+        &posted,
+        matches!(action, Some(DiscussionAction::Challenge { .. })),
+    ))
 }
 
 fn post(message: &DiscussionMessage) -> Post<'_> {
@@ -74,27 +77,23 @@ fn post(message: &DiscussionMessage) -> Post<'_> {
     }
 }
 
-fn receipt(task: i64, posted: &Posted) -> Reply {
+fn receipt(task: i64, posted: &Posted, challenge: bool) -> Reply {
     let mut text = format!("Topic #{} · message #{}", posted.topic, posted.message);
     if posted.planning {
-        text.push_str(" · planner queued");
-    }
-    if let Some(attempt) = posted.attempt {
-        write!(text, " · attempt #{attempt} queued").unwrap();
+        text.push_str(if challenge {
+            " · planner challenge pending"
+        } else {
+            " · planner reply pending"
+        });
+        text.push_str(if posted.attempt.is_some() {
+            " · to executor: queued"
+        } else {
+            " · next attempt only"
+        });
     }
     text.push('\n');
     Reply {
         data: json!({"task":task,"posted":posted}),
         text,
-    }
-}
-
-fn write_message(text: &mut String, message: &Message) {
-    writeln!(text, "  {}", safe(&message.heading())).unwrap();
-    for line in message.body.lines() {
-        writeln!(text, "    {}", safe(line)).unwrap();
-    }
-    if let Some(problem) = &message.planner_error {
-        writeln!(text, "    {}", safe(problem)).unwrap();
     }
 }

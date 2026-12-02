@@ -7,7 +7,7 @@ use super::{
 use crate::{
     application::{
         ModelConfig, Service,
-        discussion::{Boundary, PlannerReply, PlanningMode, Request},
+        discussion::{Boundary, MessageKind, PlannerReply, PlanningMode, Request},
         execution::Run,
         knowledge::{Audience, add_to_prompt, used_ids},
     },
@@ -46,7 +46,7 @@ fn plan(
     request: &Request,
 ) -> Result<(ModelConfig, PlannerReply, Vec<String>)> {
     let model = service.project_defaults()?[0].clone().ok_or_else(|| {
-        Error::Conflict("Configure a planning model and request another planner turn".into())
+        Error::Conflict("Configure a planning model, then use Ask planner in this topic".into())
     })?;
     service.validate_model("planning", &model)?;
     let definition = service.discussion_definition(request.task, request.revision)?;
@@ -119,7 +119,7 @@ fn plan(
         "properties":{
             "messages":{"type":"array","items":{"type":"object","additionalProperties":false,
                 "required":["kind","body","reply_to"],"properties":{
-                    "kind":{"type":"string","enum":["comment","question","answer","proposal","critique","hint"]},
+                    "kind":{"type":"string","enum":MessageKind::PLANNER},
                     "body":{"type":"string"},"reply_to":{"type":["integer","null"]}
                 }
             }},
@@ -172,40 +172,65 @@ pub(super) fn boundary(
     ctx: &Context<'_>,
     last: bool,
 ) -> Result<std::result::Result<bool, Outcome>> {
-    let mut requested = false;
-    loop {
-        match service.discussion_boundary(run, last)? {
-            Boundary::Input => return Ok(Ok(true)),
-            Boundary::Closed => return Ok(Ok(false)),
-            Boundary::Planning if !last => return Ok(Ok(false)),
-            Boundary::Planning => {
-                if !requested {
-                    super::observer::ensure(ctx.paths);
-                    requested = true;
-                }
-                if let Some(outcome) = wait(service, run, ctx)? {
-                    return Ok(Err(outcome));
-                }
-            }
+    match service.discussion_boundary(run, last)? {
+        Boundary::Input => Ok(Ok(true)),
+        Boundary::Planning(source) if last => {
+            wait_for_planner(service, run, ctx, source, |service| {
+                Ok(match service.discussion_boundary(run, true)? {
+                    Boundary::Input => Some(true),
+                    Boundary::Closed => Some(false),
+                    Boundary::Planning(_) => None,
+                })
+            })
         }
+        Boundary::Closed | Boundary::Planning(_) => Ok(Ok(false)),
     }
 }
 
 pub(super) fn wait_for_brief(
-    service: &Service,
+    service: &mut Service,
     run: &Run,
     ctx: &Context<'_>,
 ) -> Result<Option<Outcome>> {
-    if !service.pending_discussion_brief(run)? {
+    let Some(source) = service.pending_discussion_brief(run)? else {
         return Ok(None);
-    }
+    };
+    Ok(wait_for_planner(service, run, ctx, source, |service| {
+        Ok(service
+            .pending_discussion_brief(run)?
+            .is_none()
+            .then_some(()))
+    })?
+    .err())
+}
+
+fn wait_for_planner<T>(
+    service: &mut Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    source: i64,
+    mut poll: impl FnMut(&mut Service) -> Result<Option<T>>,
+) -> Result<std::result::Result<T, Outcome>> {
+    service.discussion_wait_event(
+        run,
+        &format!("Waiting for the planner on message #{source}"),
+    )?;
     super::observer::ensure(ctx.paths);
-    while service.pending_discussion_brief(run)? {
-        if let Some(outcome) = wait(service, run, ctx)? {
-            return Ok(Some(outcome));
+    let result: Result<_> = (|| {
+        loop {
+            if let Some(outcome) = wait(service, run, ctx)? {
+                return Ok(Err(outcome));
+            }
+            if let Some(ready) = poll(service)? {
+                return Ok(Ok(ready));
+            }
         }
-    }
-    Ok(None)
+    })();
+    let ended =
+        service.discussion_wait_event(run, &format!("Planner wait ended for message #{source}"));
+    let outcome = result?;
+    ended?;
+    Ok(outcome)
 }
 
 fn wait(service: &Service, run: &Run, ctx: &Context<'_>) -> Result<Option<Outcome>> {

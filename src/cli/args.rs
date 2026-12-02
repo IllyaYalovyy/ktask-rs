@@ -1140,7 +1140,9 @@ pub struct DiscussionMessage {
     /// Text of the message to post.
     pub body: String,
     /// Classify the message. A question requests a planner reply.
-    #[arg(long, default_value = "comment", value_parser = ["comment","question","answer","proposal","decision","constraint","hint"])]
+    #[arg(long, default_value = "comment", value_parser = clap::builder::PossibleValuesParser::new(
+        crate::application::discussion::MessageKind::OWNER.iter().map(|kind| kind.as_str())
+    ))]
     pub kind: String,
     /// ID of the message being answered or discussed. Required for an answer.
     #[arg(long, value_parser = positive)]

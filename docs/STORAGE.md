@@ -327,6 +327,7 @@ erDiagram
     discussion_messages ||--o| discussion_requests : "task_id, source_message"
     tasks ||--o{ discussion_requests : "task_id, project_id"
     attempts o|--o{ discussion_requests : "attempt_id, project_id, task_id, revision"
+    attempts o|--o{ discussion_requests : "deferred_attempt_id, project_id, task_id, revision"
     attempt_steps o|--o{ discussion_requests : "offered_step"
 ```
 
@@ -794,6 +795,7 @@ Planner messages identify the provider and model in their author field.
 One planning request per source message. The planner's replies, briefing and optional
 executor input are recorded atomically. Delivery belongs to the recorded attempt and a
 provider acknowledgement records receipt at its offered step. Pause retains the request and receipt.
+If the planner fails, an owner decision, constraint or hint can be offered directly from the source message.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -805,12 +807,13 @@ provider acknowledgement records receipt at its offered step. Pause retains the 
 | `source_message` | INTEGER | no | Message that requested planning. |
 | `mode` | TEXT | no | discuss or challenge. |
 | `attempt_id` | INTEGER | yes | Attempt eligible to receive live input. |
+| `deferred_attempt_id` | INTEGER | yes | Active attempt excluded from this request's briefing. Requires `attempt_id` to be NULL. |
 | `state` | TEXT | no | queued, ready, or failed. Defaults to queued. |
 | `brief` | TEXT | yes | Planner briefing with source message references. |
 | `executor_input` | TEXT | yes | Actionable guidance. Requires a ready request with an attempt. |
 | `error` | TEXT | yes | Planning failure detail. |
 | `offered_step` | INTEGER | yes | Executor step to which the guidance was last offered. |
-| `delivered_at_ms` | INTEGER | yes | Provider acknowledgement time. Requires executor input and an offered step. |
+| `delivered_at_ms` | INTEGER | yes | Provider acknowledgement time. Requires an offered step and either executor input or failed planning. |
 
 - PK `(id)`.
 - FK `(offered_step)` → `attempt_steps(id)`.
@@ -819,6 +822,7 @@ provider acknowledgement records receipt at its offered step. Pause retains the 
 - FK `(task_id, source_message)` → `discussion_messages(task_id, id)`.
 - FK `(task_id, project_id)` → `tasks(id, project_id)`.
 - FK `(attempt_id, project_id, task_id, revision)` → `attempts(id, project_id, task_id, revision)`.
+- FK `(deferred_attempt_id, project_id, task_id, revision)` → `attempts(id, project_id, task_id, revision)`.
 - UQ `(source_message)`.
 - Partial index `ix_discussion_planning` on `(project_id, id)` for queued requests.
 - Partial index `ix_discussion_relay` on `(attempt_id, id)` for requests without delivery acknowledgements.

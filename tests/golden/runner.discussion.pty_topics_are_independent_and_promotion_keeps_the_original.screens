@@ -64,14 +64,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  #1 Plan the result
  Ready · r Run; checks and repair run automatically
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Ne╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│○ Setup → │#2 · Encoding                                                               │h         │
-│Ready · r │#2 · v1 · human owner · comment                                             │          │
-│Can run · │Use UTF-8                                                                   │          │
-│Budget 0 o│Action                                                                      │          │
-╰──────────│< Reply >   click / Space to change                                         │──────────╯
-╭ Activity │Topic                                                                       │r Details]╮
-│• #1 creat│< #2 · Encoding >   click / Space to change                                 │ified     │
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
+│Ready · r │Topic #2 · Encoding                                                         │          │
+│Can run · │                                                                            │          │
+│Budget 0 o│#2 · v1 · human owner · comment                                             │          │
+╰──────────│Use UTF-8                                                                   │──────────╯
+╭ Activity │Action                                                                      │r Details]╮
+│• #1 creat│< Reply >   click / Space to change                                         │ified     │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -94,20 +94,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Ready · r Run; checks and repair run automatically
 ╭ Workflow ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮──────────╮
 │Setup · Ne│Use the question's message ID when posting an answer.                       │          │
-│○ Setup → │Message kind                                                                │h         │
-│Ready · r │< comment >   click / Space to change                                       │          │
-│Can run · │Reply to message # (optional)                                               │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│Message                                                                     │──────────╯
-╭ Activity │                                                                            │r Details]╮
+│○ Setup → │#2 · comment · Use UTF-8                                                    │h         │
+│Ready · r │Message kind                                                                │          │
+│Can run · │< comment >   click / Space to change                                       │          │
+│Budget 0 o│Reply to message # (optional)                                               │          │
+╰──────────│                                                                            │──────────╯
+╭ Activity │Message                                                                     │r Details]╮
 │• #1 creat│                                                                            │ified     │
+│          │                                                                            │          │
 │          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
@@ -122,15 +122,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  #1 Plan the result
  Ready · r Run; checks and repair run automatically
 ╭ Workflow ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╮
-│Setup · Ne│#2 · Encoding                                                               │          │
-│○ Setup → │#2 · v1 · human owner · comment                                             │h         │
-│Ready · r │Use UTF-8                                                                   │          │
-│Can run · │#3 · v1 · human owner · comment                                             │          │
-│Budget 0 o│Verify invalid bytes                                                        │          │
-╰──────────│Action                                                                      │──────────╯
-╭ Activity │< Reply >   click / Space to change                                         │r Details]╮
-│• #1 creat│Topic                                                                       │ified     │
-│          │< #2 · Encoding >   click / Space to change                                 │          │
+│Setup · Ne│Topic #2 · Encoding                                                         │          │
+│○ Setup → │                                                                            │h         │
+│Ready · r │#2 · v1 · human owner · comment                                             │          │
+│Can run · │Use UTF-8                                                                   │          │
+│Budget 0 o│                                                                            │          │
+╰──────────│#3 · v1 · human owner · comment                                             │──────────╯
+╭ Activity │Verify invalid bytes                                                        │r Details]╮
+│• #1 creat│Action                                                                      │ified     │
+│          │< Reply >   click / Space to change                                         │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -156,7 +156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Ready · r │The new topic links to the original message and thread.                     │          │
 │Can run · │                                                                            │          │
 │Budget 0 o│Source message #                                                            │          │
-╰──────────│▏                                                                           │──────────╯
+╰──────────│3▏                                                                          │──────────╯
 ╭ Activity │Topic title                                                                 │r Details]╮
 │• #1 creat│                                                                            │ified     │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
@@ -179,21 +179,50 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Plan the result
  Ready · r Run; checks and repair run automatically
-╭ Workflow ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╮
-│Setup · Ne│#3 · Invalid bytes                                                          │          │
-│○ Setup → │Promoted from topic #2                                                      │h         │
-│Ready · r │                                                                            │          │
-│Can run · │#3 · v1 · human owner · comment                                             │          │
-│Budget 0 o│Verify invalid bytes                                                        │          │
-╰──────────│Action                                                                      │──────────╯
-╭ Activity │< Reply >   click / Space to change                                         │r Details]╮
-│• #1 creat│Topic                                                                       │ified     │
-│          │< #3 · Invalid bytes >   click / Space to change                            │          │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Ne╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│○ Setup → │Topic #3 · Invalid bytes                                                    │h         │
+│Ready · r │Promoted from topic #2                                                      │          │
+│Can run · │                                                                            │          │
+│Budget 0 o│#3 · v1 · human owner · comment                                             │          │
+╰──────────│Verify invalid bytes                                                        │──────────╯
+╭ Activity │Action                                                                      │r Details]╮
+│• #1 creat│< Reply >   click / Space to change                                         │ified     │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ duplicate promotion · 100x28 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Ne╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│○ Setup → │Topic #3 · Invalid bytes                                                    │h         │
+│Ready · r │Promoted from topic #2                                                      │          │
+│Can run · │                                                                            │          │
+│Budget 0 o│#3 · v1 · human owner · comment                                             │          │
+╰──────────│Verify invalid bytes                                                        │──────────╯
+╭ Activity │Action                                                                      │r Details]╮
+│• #1 creat│< Reply >   click / Space to change                                         │ified     │
+│          │Message #3 is already topic #3                                              │          │
+│          │                                                                            │          │
+│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -238,14 +267,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  #1 Plan the result
  Ready · r Run; checks and repair run automatically
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Ne╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│○ Setup → │#1 · Storage                                                                │h         │
-│Ready · r │#1 · v1 · human owner · decision                                            │          │
-│Can run · │Use an atomic rename                                                        │          │
-│Budget 0 o│Action                                                                      │          │
-╰──────────│< Ask planner >   click / Space to change                                   │──────────╯
-╭ Activity │Topic                                                                       │r Details]╮
-│• #1 creat│< #1 · Storage >   click / Space to change                                  │ified     │
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
+│Ready · r │Topic #1 · Storage                                                          │          │
+│Can run · │                                                                            │          │
+│Budget 0 o│#1 · v1 · human owner · decision                                            │          │
+╰──────────│Use an atomic rename                                                        │──────────╯
+╭ Activity │Action                                                                      │r Details]╮
+│• #1 creat│< Ask planner >   click / Space to change                                   │ified     │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -295,23 +324,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · last task
  #1 Plan the result
  Ready · r ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
-╭ Workflow │#1 · Storage                                                                │──────────╮
-│Setup · Ne│#1 · v1 · human owner · decision                                            │          │
-│○ Setup → │Use an atomic rename                                                        │h         │
-│Ready · r │#4 · v1 · human owner · question · planner ready                            │          │
-│Can run · │Which encoding?                                                             │          │
-│Budget 0 o│#5 · v1 · ai planner codex/planning · answer · reply to #4                  │          │
-╰──────────│Use UTF-8.                                                                  │──────────╯
-╭ Activity │Action                                                                      │r Details]╮
-│• #1 creat│< Reply >   click / Space to change                                         │ified     │
-│          │Topic                                                                       │          │
-│          │< #1 · Storage >   click / Space to change                                  │          │
+╭ Workflow │Topic #1 · Storage                                                          │──────────╮
+│Setup · Ne│                                                                            │          │
+│○ Setup → │#1 · v1 · human owner · decision                                            │h         │
+│Ready · r │Use an atomic rename                                                        │          │
+│Can run · │                                                                            │          │
+│Budget 0 o│#4 · v1 · human owner · question · planner replied · next attempt only      │          │
+╰──────────│Which encoding?                                                             │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #1 creat│#5 · v1 · ai planner codex/planning · answer · reply to #4                  │ified     │
+│          │Use UTF-8.                                                                  │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
@@ -348,31 +377,31 @@ Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ adversarial critique · 100x28 · keyboard+mouse
  project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · la╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
- #1 Plan th│#1 · Storage                                                                │
- Ready · r │#1 · v1 · human owner · decision                                            │
-╭ Workflow │Use an atomic rename                                                        │──────────╮
-│Setup · Ne│#4 · v1 · human owner · question · planner ready                            │          │
+ 0 Projects╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
+ Current #1│Topic #1 · Storage                                                          │
+ Queue · la│                                                                            │
+ #1 Plan th│#1 · v1 · human owner · decision                                            │
+ Ready · r │Use an atomic rename                                                        │
+╭ Workflow │                                                                            │──────────╮
+│Setup · Ne│#4 · v1 · human owner · question · planner replied · next attempt only      │          │
 │○ Setup → │Which encoding?                                                             │h         │
-│Ready · r │#5 · v1 · ai planner codex/planning · answer · reply to #4                  │          │
-│Can run · │Use UTF-8.                                                                  │          │
-│Budget 0 o│#6 · v1 · human owner · comment · planner ready                             │          │
-╰──────────│Challenge atomic rename                                                     │──────────╯
-╭ Activity │#7 · v1 · ai planner codex/planning · critique · reply to #6                │r Details]╮
-│• #1 creat│An interrupted rename must leave the previous file readable.                │ified     │
+│Ready · r │                                                                            │          │
+│Can run · │#5 · v1 · ai planner codex/planning · answer · reply to #4                  │          │
+│Budget 0 o│Use UTF-8.                                                                  │          │
+╰──────────│                                                                            │──────────╯
+╭ Activity │#6 · v1 · human owner · comment · planner challenge ready · next attempt    │r Details]╮
+│• #1 creat│only                                                                        │ified     │
+│          │Challenge atomic rename                                                     │          │
+│          │                                                                            │          │
+│          │#7 · v1 · ai planner codex/planning · critique · reply to #6                │          │
+│          │An interrupted rename must leave the previous file readable.                │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
-│          │Topic                                                                       │          │
-│          │< #1 · Storage >   click / Space to change                                  │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
+╰──────────│                                                                            │──────────╯
+#1 [r Run] ╰────────────────────────────────────────────────────────────────────────────╯ [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ empty discussion · 140x45 · keyboard+mouse
@@ -485,18 +514,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │#2 · Encoding                                                               │                              │
+│                              │Topic #2 · Encoding                                                         │                              │
+│                              │                                                                            │                              │
 │                              │#2 · v1 · human owner · comment                                             │                              │
 │                              │Use UTF-8                                                                   │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< #2 · Encoding >   click / Space to change                                 │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -528,9 +557,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
-│                              ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮                              │
+│• #1 created: Plan the result ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮ified                         │
 │                              │Use the question's message ID when posting an answer.                       │                              │
+│                              │#2 · comment · Use UTF-8                                                    │                              │
 │                              │Message kind                                                                │                              │
 │                              │< comment >   click / Space to change                                       │                              │
 │                              │Reply to message # (optional)                                               │                              │
@@ -576,15 +605,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │#2 · Encoding                                                               │                              │
+│                              │Topic #2 · Encoding                                                         │                              │
+│                              │                                                                            │                              │
 │                              │#2 · v1 · human owner · comment                                             │                              │
 │                              │Use UTF-8                                                                   │                              │
+│                              │                                                                            │                              │
 │                              │#3 · v1 · human owner · comment                                             │                              │
 │                              │Verify invalid bytes                                                        │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< #2 · Encoding >   click / Space to change                                 │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
@@ -626,7 +655,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │The new topic links to the original message and thread.                     │                              │
 │                              │                                                                            │                              │
 │                              │Source message #                                                            │                              │
-│                              │▏                                                                           │                              │
+│                              │3▏                                                                          │                              │
 │                              │Topic title                                                                 │                              │
 │                              │                                                                            │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
@@ -667,21 +696,67 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │#3 · Invalid bytes                                                          │                              │
+│                              │Topic #3 · Invalid bytes                                                    │                              │
 │                              │Promoted from topic #2                                                      │                              │
 │                              │                                                                            │                              │
 │                              │#3 · v1 · human owner · comment                                             │                              │
 │                              │Verify invalid bytes                                                        │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< #3 · Invalid bytes >   click / Space to change                            │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ duplicate promotion · 140x45 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Topic #3 · Invalid bytes                                                    │                              │
+│                              │Promoted from topic #2                                                      │                              │
+│                              │                                                                            │                              │
+│                              │#3 · v1 · human owner · comment                                             │                              │
+│                              │Verify invalid bytes                                                        │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Message #3 is already topic #3                                              │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -761,18 +836,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │#1 · Storage                                                                │                              │
+│                              │Topic #1 · Storage                                                          │                              │
+│                              │                                                                            │                              │
 │                              │#1 · v1 · human owner · decision                                            │                              │
 │                              │Use an atomic rename                                                        │                              │
 │                              │Action                                                                      │                              │
 │                              │< Ask planner >   click / Space to change                                   │                              │
-│                              │Topic                                                                       │                              │
-│                              │< #1 · Storage >   click / Space to change                                  │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -849,19 +924,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Can run · u Readiness                                                                                                                     │
 │Budget 0 of 3 used                                                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• #1 created: Plan the result ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ified                         │
-│                              │#1 · Storage                                                                │                              │
+╭ Activity · #1 ───────────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮───────────────[Enter Details]╮
+│• #1 created: Plan the result │Topic #1 · Storage                                                          │ified                         │
+│                              │                                                                            │                              │
 │                              │#1 · v1 · human owner · decision                                            │                              │
 │                              │Use an atomic rename                                                        │                              │
-│                              │#4 · v1 · human owner · question · planner ready                            │                              │
+│                              │                                                                            │                              │
+│                              │#4 · v1 · human owner · question · planner replied · next attempt only      │                              │
 │                              │Which encoding?                                                             │                              │
+│                              │                                                                            │                              │
 │                              │#5 · v1 · ai planner codex/planning · answer · reply to #4                  │                              │
 │                              │Use UTF-8.                                                                  │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< #1 · Storage >   click / Space to change                                  │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
@@ -938,31 +1013,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 │Ready · r Run; checks and repair run automatically                                                                                        │
-│Can run · u Readiness                                                                                                                     │
-│Budget 0 of 3 used                                                                                                                        │
-╰──────────────────────────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────────────────────────╯
-╭ Activity · #1 ───────────────│#1 · Storage                                                                │───────────────[Enter Details]╮
-│• #1 created: Plan the result │#1 · v1 · human owner · decision                                            │ified                         │
-│                              │Use an atomic rename                                                        │                              │
-│                              │#4 · v1 · human owner · question · planner ready                            │                              │
+│Can run · u Readiness         ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│Budget 0 of 3 used            │Topic #1 · Storage                                                          │                              │
+╰──────────────────────────────│                                                                            │──────────────────────────────╯
+╭ Activity · #1 ───────────────│#1 · v1 · human owner · decision                                            │───────────────[Enter Details]╮
+│• #1 created: Plan the result │Use an atomic rename                                                        │ified                         │
+│                              │                                                                            │                              │
+│                              │#4 · v1 · human owner · question · planner replied · next attempt only      │                              │
 │                              │Which encoding?                                                             │                              │
+│                              │                                                                            │                              │
 │                              │#5 · v1 · ai planner codex/planning · answer · reply to #4                  │                              │
 │                              │Use UTF-8.                                                                  │                              │
-│                              │#6 · v1 · human owner · comment · planner ready                             │                              │
+│                              │                                                                            │                              │
+│                              │#6 · v1 · human owner · comment · planner challenge ready · next attempt    │                              │
+│                              │only                                                                        │                              │
 │                              │Challenge atomic rename                                                     │                              │
+│                              │                                                                            │                              │
 │                              │#7 · v1 · ai planner codex/planning · critique · reply to #6                │                              │
 │                              │An interrupted rename must leave the previous file readable.                │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< #1 · Storage >   click / Space to change                                  │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

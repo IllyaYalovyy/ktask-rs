@@ -22,11 +22,41 @@ stored_names! {
 }
 
 stored_names! {
+    #[derive(Serialize)]
+    #[serde(rename_all = "snake_case")]
     pub enum PlanningMode {
         Discuss => "discuss",
         Challenge => "challenge",
     }
 }
+
+impl MessageKind {
+    pub const OWNER: &[Self] = &[
+        Self::Comment,
+        Self::Question,
+        Self::Answer,
+        Self::Proposal,
+        Self::Decision,
+        Self::Constraint,
+        Self::Hint,
+    ];
+    pub const PLANNER: &[Self] = &[
+        Self::Comment,
+        Self::Question,
+        Self::Answer,
+        Self::Proposal,
+        Self::Critique,
+        Self::Hint,
+    ];
+}
+
+pub(crate) const DISCUSSION_TASK_CHANGED: &str = "Task changed or does not exist in this project";
+
+// After a failed planner turn, actionable owner guidance is still executor input.
+// Use the same eligibility rule when deciding to run and when preparing the prompt.
+const FAILED_HANDOFF: &str = "r.state='failed' AND EXISTS(
+    SELECT 1 FROM discussion_messages m WHERE m.id=r.source_message
+      AND m.kind IN ('decision','constraint','hint'))";
 
 #[derive(Debug, Serialize)]
 pub struct Topic {
@@ -54,6 +84,7 @@ pub struct Message {
     pub created_at_ms: i64,
     pub unanswered: bool,
     pub planning: Option<String>,
+    pub planning_mode: Option<PlanningMode>,
     pub attempt: Option<i64>,
     pub delivery: Option<String>,
     pub delivered_step: Option<i64>,
@@ -74,6 +105,18 @@ pub struct Posted {
     pub message: i64,
     pub planning: bool,
     pub attempt: Option<i64>,
+}
+
+pub struct Promoted {
+    pub topic: i64,
+    pub already_promoted: bool,
+}
+
+impl Promoted {
+    pub(crate) fn duplicate_notice(&self, message: i64) -> Option<String> {
+        self.already_promoted
+            .then(|| format!("Message #{message} is already topic #{}", self.topic))
+    }
 }
 
 pub(crate) struct Request {
@@ -114,7 +157,7 @@ pub(crate) struct PlannerMessage {
 
 pub(crate) enum Boundary {
     Input,
-    Planning,
+    Planning(i64),
     Closed,
 }
 
@@ -156,7 +199,7 @@ impl Service {
     ) -> Result<Posted> {
         checked_text(post.body, 8000, "Message")?;
         require(
-            post.kind != MessageKind::Critique,
+            MessageKind::OWNER.contains(&post.kind),
             "Request a planner challenge to add a critique",
         )?;
         let tx = self
@@ -188,10 +231,11 @@ impl Service {
             .receiving
             .filter(|_| mode == Some(PlanningMode::Discuss));
         if let Some(mode) = mode {
+            let deferred = scope.active.filter(|_| attempt.is_none());
             tx.execute(
-                "INSERT INTO discussion_requests(project_id,task_id,topic_id,revision,source_message,mode,attempt_id)
-                 VALUES (?1,?2,?3,?4,?5,?6,?7)",
-                params![self.project_id,task,topic,scope.revision,message,mode,attempt],
+                "INSERT INTO discussion_requests(project_id,task_id,topic_id,revision,source_message,mode,attempt_id,deferred_attempt_id)
+                 VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",
+                params![self.project_id,task,topic,scope.revision,message,mode,attempt,deferred],
             )?;
         }
         tx.commit()?;
@@ -209,7 +253,7 @@ impl Service {
         version: Option<i64>,
         message: i64,
         title: &str,
-    ) -> Result<i64> {
+    ) -> Result<Promoted> {
         checked_text(title, 160, "Topic title")?;
         let tx = self
             .db
@@ -224,7 +268,7 @@ impl Service {
             )?,
             "Message does not exist on this task",
         )?;
-        tx.execute(
+        let inserted = tx.execute(
             "INSERT INTO discussion_topics(task_id,title,origin_message) VALUES (?1,?2,?3)
              ON CONFLICT(task_id,origin_message) DO NOTHING",
             params![task, title.trim(), message],
@@ -235,7 +279,10 @@ impl Service {
             |r| r.get(0),
         )?;
         tx.commit()?;
-        Ok(id)
+        Ok(Promoted {
+            topic: id,
+            already_promoted: inserted == 0,
+        })
     }
 
     pub(crate) fn next_discussion_request(&self) -> Result<Option<Request>> {
@@ -261,13 +308,22 @@ impl Service {
             .optional()?)
     }
 
-    pub(crate) fn pending_discussion_brief(&self, run: &Run) -> Result<bool> {
+    pub(crate) fn pending_discussion_brief(&self, run: &Run) -> Result<Option<i64>> {
         Ok(self.db.connection().query_row(
-            "SELECT EXISTS(SELECT 1 FROM discussion_requests WHERE task_id=?1 AND revision=?2
-                AND attempt_id IS NULL AND state='queued')",
-            params![run.task, run.revision],
+            "SELECT min(source_message) FROM discussion_requests WHERE task_id=?1 AND revision=?2
+                AND attempt_id IS NULL AND deferred_attempt_id IS NOT ?3 AND state='queued'",
+            params![run.task, run.revision, run.attempt],
             |row| row.get(0),
         )?)
+    }
+
+    pub(crate) fn discussion_wait_event(&self, run: &Run, message: &str) -> Result<()> {
+        self.db.connection().execute(
+            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+             VALUES (?1,?2,?3,?4,'discussion.wait','info',?5)",
+            params![self.project_id, run.task, run.attempt, now_ms(), message],
+        )?;
+        Ok(())
     }
 
     pub(crate) fn discussion_definition(&self, task: i64, revision: i64) -> Result<Definition> {
@@ -348,15 +404,7 @@ impl Service {
         }
         for message in &reply.messages {
             require(
-                matches!(
-                    message.kind,
-                    MessageKind::Comment
-                        | MessageKind::Proposal
-                        | MessageKind::Question
-                        | MessageKind::Answer
-                        | MessageKind::Critique
-                        | MessageKind::Hint
-                ),
+                MessageKind::PLANNER.contains(&message.kind),
                 "Planner returned an owner-only message kind",
             )?;
             checked_text(&message.body, 4000, "Planner message")?;
@@ -430,16 +478,17 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let (input, planning): (bool, bool) = tx.query_row(
-            "SELECT coalesce(max(executor_input IS NOT NULL),0),coalesce(max(state='queued'),0)
-             FROM discussion_requests WHERE attempt_id=?1 AND delivered_at_ms IS NULL",
+        let (input, planning): (bool, Option<i64>) = tx.query_row(
+            &format!("SELECT coalesce(max(r.executor_input IS NOT NULL OR ({FAILED_HANDOFF})),0),
+                             min(CASE WHEN r.state='queued' THEN r.source_message END)
+                      FROM discussion_requests r WHERE r.attempt_id=?1 AND r.delivered_at_ms IS NULL"),
             [run.attempt],
             |r| Ok((r.get(0)?, r.get(1)?)),
         )?;
         let boundary = if input {
             Boundary::Input
-        } else if planning {
-            Boundary::Planning
+        } else if let Some(source) = planning {
+            Boundary::Planning(source)
         } else {
             if seal {
                 tx.execute("UPDATE attempts SET conversation_sealed=1 WHERE id=?1 AND execution_token=?2 AND state='running'", params![run.attempt,run.token])?;
@@ -454,14 +503,16 @@ impl Service {
         let db = self.db.connection();
         let mut brief = String::new();
         let mut notes = db.prepare(
-            "SELECT t.id,t.title,m.id,m.kind,m.author_kind,m.author,m.body,m.reply_to
+            &format!("SELECT t.id,t.title,m.id,m.kind,m.author_kind,m.author,m.body,m.reply_to
              FROM discussion_messages m JOIN discussion_topics t ON t.id=m.topic_id
              LEFT JOIN discussion_requests r ON r.source_message=m.id OR r.id=m.planner_request
-             WHERE m.task_id=?1 AND m.revision=?2
+             WHERE m.task_id=?1 AND m.revision=?2 AND r.deferred_attempt_id IS NOT ?3
                AND (r.attempt_id IS NOT ?3 OR (r.state IN ('ready','failed') AND r.executor_input IS NULL))
+               AND (r.attempt_id IS NOT ?3 OR NOT ({FAILED_HANDOFF}))
                AND (m.kind IN ('decision','constraint','hint','answer') OR (m.kind='question' AND NOT EXISTS(
-                   SELECT 1 FROM discussion_messages a WHERE a.reply_to=m.id AND a.kind='answer')))
-             ORDER BY m.id",
+                   SELECT 1 FROM discussion_messages a LEFT JOIN discussion_requests ar ON ar.source_message=a.id OR ar.id=a.planner_request
+                   WHERE a.reply_to=m.id AND a.kind='answer' AND ar.deferred_attempt_id IS NOT ?3)))
+             ORDER BY m.id"),
         )?;
         let rows = notes.query_map(params![run.task, run.revision, run.attempt], |r| {
             Ok((
@@ -492,12 +543,13 @@ impl Service {
         }
         let mut summaries = db.prepare(
             "SELECT r.topic_id,r.source_message,r.brief FROM discussion_requests r
-             WHERE r.task_id=?1 AND r.revision=?2 AND r.attempt_id IS NOT ?3 AND r.brief IS NOT NULL
+             WHERE r.task_id=?1 AND r.revision=?2 AND r.attempt_id IS NOT ?3
+               AND r.deferred_attempt_id IS NOT ?3 AND r.brief IS NOT NULL
                AND r.id=(SELECT max(s.id) FROM discussion_requests s WHERE s.topic_id=r.topic_id
-                   AND s.revision=r.revision AND s.attempt_id IS NOT ?3)
-               AND NOT EXISTS(SELECT 1 FROM discussion_messages m
+                   AND s.revision=r.revision AND s.attempt_id IS NOT ?3 AND s.deferred_attempt_id IS NOT ?3)
+               AND NOT EXISTS(SELECT 1 FROM discussion_messages m LEFT JOIN discussion_requests mr ON mr.source_message=m.id
                    WHERE m.task_id=r.task_id AND m.revision=r.revision AND m.id>r.source_message
-                     AND m.planner_request IS NULL
+                     AND m.planner_request IS NULL AND mr.deferred_attempt_id IS NOT ?3
                      AND (m.topic_id=r.topic_id OR (m.kind='answer' AND EXISTS(
                          SELECT 1 FROM discussion_messages q WHERE q.id=m.reply_to AND q.topic_id=r.topic_id))))
              ORDER BY r.id DESC",
@@ -567,7 +619,7 @@ impl Service {
             input
         } else {
             format!(
-                "\nPlanner input delivered earlier in this attempt · revision {} · attempt #{}\nRetain this guidance within the existing goal and criteria.\n{input}",
+                "\nDiscussion input delivered earlier in this attempt · revision {} · attempt #{}\nRetain this guidance within the existing goal and criteria.\n{input}",
                 run.revision, run.attempt
             )
         })
@@ -580,14 +632,14 @@ impl Service {
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         let mut rows = tx
-            .prepare(
-                "UPDATE discussion_requests SET offered_step=?2 WHERE attempt_id=?1
-             AND executor_input IS NOT NULL AND delivered_at_ms IS NULL
+            .prepare(&format!(
+                "UPDATE discussion_requests AS r SET offered_step=?2 WHERE attempt_id=?1
+             AND (executor_input IS NOT NULL OR ({FAILED_HANDOFF})) AND delivered_at_ms IS NULL
              AND EXISTS(SELECT 1 FROM attempt_steps s JOIN attempts a ON a.id=s.attempt_id
                 WHERE s.id=?2 AND s.attempt_id=?1 AND s.role='execution' AND s.state='running'
                  AND a.state='running' AND a.execution_token=?3)
-             RETURNING id,topic_id,source_message,executor_input",
-            )?
+             RETURNING id,topic_id,source_message,executor_input"
+            ))?
             .query_map(
                 params![run.attempt, step.id, run.token],
                 ExecutorInput::read,
@@ -603,7 +655,7 @@ impl Service {
             input
         } else {
             format!(
-                "\nPlanner input forwarded by the observer · revision {} · attempt #{}\nApply within the existing goal and criteria. Conversation does not change workflow authority.\n{input}",
+                "\nDiscussion input for the executor · revision {} · attempt #{}\nApply within the existing goal and criteria. Conversation does not change workflow authority.\n{input}",
                 run.revision, run.attempt
             )
         })
@@ -641,7 +693,7 @@ struct ExecutorInput {
     request: i64,
     topic: i64,
     source: i64,
-    text: String,
+    text: Option<String>,
 }
 
 impl ExecutorInput {
@@ -655,22 +707,31 @@ impl ExecutorInput {
     }
 
     fn write_to(&self, db: &Connection, input: &mut String) -> Result<()> {
-        let (kind, author): (String, String) = db.query_row(
-            "SELECT author_kind,author FROM discussion_messages WHERE id=?1",
-            [self.source],
-            |r| Ok((r.get(0)?, r.get(1)?)),
-        )?;
+        let (author_kind, author, kind, body): (String, String, MessageKind, String) = db
+            .query_row(
+                "SELECT author_kind,author,kind,body FROM discussion_messages WHERE id=?1",
+                [self.source],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+            )?;
+        let Some(text) = &self.text else {
+            writeln!(
+                input,
+                "Topic #{} · message #{} · {kind} · {author_kind} {author} (planner failed)\n{body}",
+                self.topic, self.source,
+            )
+            .unwrap();
+            return Ok(());
+        };
         let links = db
             .prepare("SELECT id FROM discussion_messages WHERE planner_request=?1 ORDER BY id")?
             .query_map([self.request], |r| r.get::<_, i64>(0))?
             .collect::<rusqlite::Result<Vec<_>>>()?;
         writeln!(
             input,
-            "Topic #{} · message #{} by {kind} {author} · planner messages {}\n{}",
+            "Topic #{} · message #{} by {author_kind} {author} · planner messages {}\n{text}",
             self.topic,
             self.source,
             message_refs(&links),
-            self.text,
         )
         .unwrap();
         Ok(())
@@ -688,7 +749,7 @@ fn scope(db: &Connection, project: i64, task: i64, version: Option<i64>) -> Resu
            AND (?3 IS NULL OR d.row_version=?3)",
         params![project,task,version],
         |r| Ok(Scope { revision:r.get(0)?,active:r.get(1)?,receiving:r.get(2)? }),
-    ).optional()?.ok_or_else(|| Error::Conflict("Task changed or does not exist in this project".into()))
+    ).optional()?.ok_or_else(|| Error::Conflict(DISCUSSION_TASK_CHANGED.into()))
 }
 
 fn require_topic(db: &Connection, task: i64, topic: i64) -> Result<()> {
@@ -777,20 +838,20 @@ fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let mut messages = db.prepare(
-        "SELECT m.id,m.revision,m.author_kind,m.author,m.kind,m.body,m.reply_to,m.created_at_ms,
+        &format!("SELECT m.id,m.revision,m.author_kind,m.author,m.kind,m.body,m.reply_to,m.created_at_ms,
                 m.kind='question' AND NOT EXISTS(SELECT 1 FROM discussion_messages a WHERE a.reply_to=m.id AND a.kind='answer'),
                 r.state,r.attempt_id,
                 CASE WHEN r.delivered_at_ms IS NOT NULL THEN 'delivered'
                      WHEN r.attempt_id IS NULL THEN NULL
-                     WHEN r.state='failed' THEN 'planner failed'
+                     WHEN r.state='failed' AND NOT ({FAILED_HANDOFF}) THEN 'planner failed'
                      WHEN r.state='ready' AND r.executor_input IS NULL THEN 'no executor input'
                      WHEN a.state NOT IN ('running','paused','waiting') THEN 'attempt ended'
                      ELSE 'queued' END,
                 CASE WHEN r.delivered_at_ms IS NOT NULL THEN r.offered_step END,
-                r.error,m.topic_id
+                r.error,m.topic_id,r.mode
          FROM discussion_messages m LEFT JOIN discussion_requests r ON r.source_message=m.id
            LEFT JOIN attempts a ON a.id=r.attempt_id
-         WHERE m.task_id=?1 AND ((?2 IS NULL AND m.id=?3) OR m.topic_id=?2) ORDER BY m.id",
+         WHERE m.task_id=?1 AND ((?2 IS NULL AND m.id=?3) OR m.topic_id=?2) ORDER BY m.id"),
     )?;
     let read = |r: &rusqlite::Row<'_>| {
         Ok((
@@ -805,6 +866,7 @@ fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
                 created_at_ms: r.get(7)?,
                 unanswered: r.get(8)?,
                 planning: r.get(9)?,
+                planning_mode: r.get(15)?,
                 attempt: r.get(10)?,
                 delivery: r.get(11)?,
                 delivered_step: r.get(12)?,
@@ -840,7 +902,7 @@ fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
 }
 
 impl Message {
-    pub(crate) fn heading(&self) -> String {
+    fn heading(&self) -> String {
         let mut heading = format!(
             "#{} · v{} · {} {} · {}",
             self.id,
@@ -855,16 +917,57 @@ impl Message {
         if let Some(id) = self.reply_to {
             write!(heading, " · reply to #{id}").unwrap();
         }
-        if let Some(planning) = &self.planning {
-            write!(heading, " · planner {planning}").unwrap();
+        match (self.planning_mode, self.planning.as_deref()) {
+            (Some(PlanningMode::Challenge), Some("queued")) => {
+                heading.push_str(" · planner challenge pending")
+            }
+            (Some(PlanningMode::Challenge), Some("ready")) => {
+                heading.push_str(" · planner challenge ready")
+            }
+            (Some(PlanningMode::Challenge), Some("failed")) => {
+                heading.push_str(" · planner challenge failed")
+            }
+            (_, Some("queued")) => heading.push_str(" · planner reply pending"),
+            (_, Some("ready")) => heading.push_str(" · planner replied"),
+            (_, Some("failed")) => heading.push_str(" · planner failed"),
+            _ => {}
         }
-        if let (Some(attempt), Some(delivery)) = (self.attempt, &self.delivery) {
-            write!(heading, " · attempt #{attempt} {delivery}").unwrap();
-        }
-        if let Some(step) = self.delivered_step {
-            write!(heading, " at step #{step}").unwrap();
+        match (self.attempt, self.delivery.as_deref()) {
+            (_, Some("queued")) => heading.push_str(" · to executor: queued"),
+            (Some(attempt), Some("delivered")) => {
+                write!(heading, " · to executor: delivered (attempt #{attempt})").unwrap()
+            }
+            (_, Some("attempt ended")) => heading.push_str(" · to executor: attempt ended"),
+            (_, Some("no executor input")) => heading.push_str(" · no executor input"),
+            (None, _) if self.planning.is_some() => heading.push_str(" · next attempt only"),
+            _ => {}
         }
         heading
+    }
+}
+
+impl Topic {
+    pub(crate) fn write_transcript(
+        &self,
+        output: &mut String,
+        sanitise: impl Fn(&str) -> String,
+        indent: &str,
+    ) {
+        writeln!(output, "Topic #{} · {}", self.id, sanitise(&self.title)).unwrap();
+        if let Some(origin) = &self.origin {
+            writeln!(output, "Promoted from topic #{}", origin.topic).unwrap();
+        }
+        let messages = self.origin.iter().map(|origin| origin.message.as_ref());
+        for entry in messages.chain(&self.messages) {
+            writeln!(output, "\n{indent}{}", sanitise(&entry.heading())).unwrap();
+            for line in entry
+                .body
+                .lines()
+                .chain(entry.planner_error.iter().flat_map(|s| s.lines()))
+            {
+                writeln!(output, "{indent}{indent}{}", sanitise(line)).unwrap();
+            }
+        }
     }
 }
 

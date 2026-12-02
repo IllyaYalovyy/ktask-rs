@@ -386,6 +386,7 @@ CREATE TABLE discussion_requests (
     source_message INTEGER NOT NULL,
     mode TEXT NOT NULL CHECK (mode IN ('discuss','challenge')),
     attempt_id INTEGER,
+    deferred_attempt_id INTEGER,
     state TEXT NOT NULL DEFAULT 'queued' CHECK (state IN ('queued','ready','failed')),
     brief TEXT,
     executor_input TEXT,
@@ -397,9 +398,11 @@ CREATE TABLE discussion_requests (
     FOREIGN KEY (task_id, source_message) REFERENCES discussion_messages(task_id, id),
     FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
     FOREIGN KEY (attempt_id, project_id, task_id, revision) REFERENCES attempts(id, project_id, task_id, revision),
+    FOREIGN KEY (deferred_attempt_id, project_id, task_id, revision) REFERENCES attempts(id, project_id, task_id, revision),
     UNIQUE (source_message),
+    CHECK (deferred_attempt_id IS NULL OR attempt_id IS NULL),
     CHECK (executor_input IS NULL OR (attempt_id IS NOT NULL AND state = 'ready')),
-    CHECK (delivered_at_ms IS NULL OR (executor_input IS NOT NULL AND offered_step IS NOT NULL))
+    CHECK (delivered_at_ms IS NULL OR (offered_step IS NOT NULL AND (executor_input IS NOT NULL OR state='failed')))
 ) STRICT;
 CREATE INDEX ix_discussion_planning ON discussion_requests(project_id, id) WHERE state='queued';
 

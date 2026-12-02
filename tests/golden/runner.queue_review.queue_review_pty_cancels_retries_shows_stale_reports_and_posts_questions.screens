@@ -140,16 +140,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 4 · History 0
+ Queue · Next #2: Define report schema
 ╭ Task #3 · Discussion ──────────────────────────────────────────────╮
-│#1 · Queue review                                                   │
+│Topic #1 · Queue review                                             │
 │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx    │
+│                                                                    │
 │#1 · v1 · ai queue planner codex/queue-planner · question ·         │
 │unanswered                                                          │
 │Which report behavior should change?                                │
 │Action                                                              │
 │< Reply >   click / Space to change                                 │
-│Topic                                                               │
-│< #1 · Queue review xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx│
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
 │[Copy] [Open] [Close] [Up] [Down]                                   │
@@ -355,19 +355,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Queue · 3 / 4 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │  #1   Pending  Export CSV                                         codex/execution││Improve reports                   │
 │  #2   Pending  Defi╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮AI                  │
-│› #3   Pending  Impr│#1 · Queue review                                                           │                    │
+│› #3   Pending  Impr│Topic #1 · Queue review                                                     │                    │
 │  #4   Pending  Expo│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx            │reports             │
-│                    │#1 · v1 · ai queue planner codex/queue-planner · question · unanswered      │                    │
-│                    │Which report behavior should change?                                        │ are better         │
-│                    │Action                                                                      │                    │
-│                    │< Reply >   click / Space to change                                         │none yet            │
-│                    │Topic                                                                       │                    │
-│                    │< #1 · Queue review xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx│                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ex/execution / none │
-│                    │                                                                            │review / none       │
-│                    │[Copy] [Open] [Close] [Up] [Down]                                           │dex/validation /    │
 │                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯odex/remediation /  │
+│                    │#1 · v1 · ai queue planner codex/queue-planner · question · unanswered      │ are better         │
+│                    │Which report behavior should change?                                        │                    │
+│                    │Action                                                                      │none yet            │
+│                    │< Reply >   click / Space to change                                         │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │ex/execution / none │
+│                    │[Copy] [Open] [Close] [Up] [Down]                                           │review / none       │
+│                    │                                                                            │dex/validation /    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                  ││Remediation: codex/remediation /  │
 │                                                                                  ││none                              │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │

@@ -39,11 +39,12 @@ pub(crate) trait Backend {
     fn tick(&mut self, screen: &mut Screen) -> bool;
     /// Refresh the current task's readiness when the project list observes a change.
     fn refresh_readiness(&mut self, _screen: &mut Screen) {}
-    /// Whether work this workspace started still needs `tick` to finish while another
-    /// project is on screen.
+    /// Whether this workspace exposes the task discussion.
     fn discussion_available(&self) -> bool {
         false
     }
+    /// Whether work this workspace started still needs `tick` to finish while another
+    /// project is on screen.
     fn busy(&self) -> bool {
         false
     }

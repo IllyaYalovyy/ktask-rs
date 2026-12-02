@@ -6,21 +6,21 @@
  #1 Plan the result
  Workflow · Implement · repair round 0/10 · p Pause · s Stop
 ╭ Workflow ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h]─[o Log]╮
-│Implement │#1 · Live guidance                                                          │          │
-│✓ Setup  0│#1 · v1 · human owner · comment                                             │ → – Push │
-│Workflow ·│Keep the result reviewed                                                    │          │
-│Budget 0 o│#2 · v1 · human owner · comment · planner queued · attempt #1 queued        │          │
-╰──────────│Use the final marker                                                        │──────────╯
-╭ Activity │Action                                                                      │r Details]╮
-│• Workflow│< Reply >   click / Space to change                                         │ified     │
-│• Supervis│Topic                                                                       │          │
-│• Current │< #1 · Live guidance >   click / Space to change                            │          │
-│• #1 creat│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│Implement │Topic #1 · Live guidance                                                    │          │
+│✓ Setup  0│                                                                            │ → – Push │
+│Workflow ·│#1 · v1 · human owner · comment                                             │          │
+│Budget 0 o│Keep the result reviewed                                                    │          │
+╰──────────│                                                                            │──────────╯
+╭ Activity │#2 · v1 · human owner · comment · planner reply pending · to executor:      │r Details]╮
+│• Workflow│queued                                                                      │ified     │
+│• Supervis│Use the final marker                                                        │          │
+│• Current │Action                                                                      │          │
+│• #1 creat│< Reply >   click / Space to change                                         │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
@@ -32,20 +32,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
  Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Plan the result
- Workflow ·╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
-╭ Workflow │#1 · Live guidance                                                          │h]─[o Log]╮
+ #1 Plan th╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
+ Workflow ·│Topic #1 · Live guidance                                                    │
+╭ Workflow │                                                                            │h]─[o Log]╮
 │Implement │#1 · v1 · human owner · comment                                             │          │
 │✓ Setup  0│Keep the result reviewed                                                    │ → – Push │
-│Workflow ·│#2 · v1 · human owner · comment · planner ready · attempt #1 delivered at   │          │
-│Budget 0 o│step #2                                                                     │          │
-╰──────────│Use the final marker                                                        │──────────╯
-╭ Activity │#3 · v1 · ai planner codex/planning · proposal · reply to #2                │r Details]╮
-│• Workflow│Keep the test marker stable.                                                │ified     │
+│Workflow ·│                                                                            │          │
+│Budget 0 o│#2 · v1 · human owner · comment · planner replied · to executor: delivered  │          │
+╰──────────│(attempt #1)                                                                │──────────╯
+╭ Activity │Use the final marker                                                        │r Details]╮
+│• Workflow│                                                                            │ified     │
+│• Supervis│#3 · v1 · ai planner codex/planning · proposal · reply to #2                │          │
+│• Existing│Keep the test marker stable.                                                │          │
 │• Supervis│Action                                                                      │          │
-│• Existing│< Reply >   click / Space to change                                         │          │
-│• Supervis│Topic                                                                       │          │
-│• Paused; │< #1 · Live guidance >   click / Space to change                            │          │
+│• Paused; │< Reply >   click / Space to change                                         │          │
 │• Pause re│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │• Workflow│                                                                            │          │
 │• Supervis│[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -71,17 +71,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10                          ││Goal: Create result.txt containing verified                         │
-│• Supervisor started                                                ││Proof: result.txt contains verified                                 │
-│• Current task attempt recorde╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│• #1 created: Plan the result │#1 · Live guidance                                                          │                              │
+│• Supervisor started          ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│• Current task attempt recorde│Topic #1 · Live guidance                                                    │                              │
+│• #1 created: Plan the result │                                                                            │                              │
 │                              │#1 · v1 · human owner · comment                                             │                              │
 │                              │Keep the result reviewed                                                    │                              │
-│                              │#2 · v1 · human owner · comment · planner queued · attempt #1 queued        │                              │
+│                              │                                                                            │                              │
+│                              │#2 · v1 · human owner · comment · planner reply pending · to executor:      │                              │
+│                              │queued                                                                      │                              │
 │                              │Use the final marker                                                        │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< #1 · Live guidance >   click / Space to change                            │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
@@ -117,24 +117,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Workflow · Implement · repai╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ified                         │
-│• Supervisor started          │#1 · Live guidance                                                          │                              │
-│• Existing attempt resumed    │#1 · v1 · human owner · comment                                             │                              │
-│• Supervisor yielded this atte│Keep the result reviewed                                                    │                              │
-│• Paused; useful work and sess│#2 · v1 · human owner · comment · planner ready · attempt #1 delivered at   │                              │
-│• Pause requested; stopping wo│step #2                                                                     │                              │
-│• Workflow · Implement · repai│Use the final marker                                                        │                              │
-│• Supervisor started          │#3 · v1 · ai planner codex/planning · proposal · reply to #2                │                              │
-│• Current task attempt recorde│Keep the test marker stable.                                                │                              │
-│• #1 created: Plan the result │Action                                                                      │                              │
+│• Supervisor started          │Topic #1 · Live guidance                                                    │                              │
+│• Existing attempt resumed    │                                                                            │                              │
+│• Supervisor yielded this atte│#1 · v1 · human owner · comment                                             │                              │
+│• Paused; useful work and sess│Keep the result reviewed                                                    │                              │
+│• Pause requested; stopping wo│                                                                            │                              │
+│• Workflow · Implement · repai│#2 · v1 · human owner · comment · planner replied · to executor: delivered  │                              │
+│• Supervisor started          │(attempt #1)                                                                │                              │
+│• Current task attempt recorde│Use the final marker                                                        │                              │
+│• #1 created: Plan the result │                                                                            │                              │
+│                              │#3 · v1 · ai planner codex/planning · proposal · reply to #2                │                              │
+│                              │Keep the test marker stable.                                                │                              │
+│                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< #1 · Live guidance >   click / Space to change                            │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

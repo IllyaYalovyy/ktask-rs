@@ -1,0 +1,225 @@
+@@ stale editor retains text · 100x28 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ╭ New topic ─────────────────────────────────────────────────────────────────╮──────────╮
+│Setup · Ne│Start an independent discussion.                                            │          │
+│○ Setup → │Topic title                                                                 │h         │
+│Ready · r │Output paths                                                                │          │
+│Can run · │Message kind                                                                │          │
+│Budget 0 o│< comment >   click / Space to change                                       │          │
+╰──────────│Message                                                                     │──────────╯
+╭ Activity │Keep the existing paths▏                                                    │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │                                                                            │          │
+│          │Task changed while you were editing. Save again to use the current task     │          │
+│          │version.                                                                    │          │
+│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ planner failure with recovery action · 100x28 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
+╭ Workflow │Topic #1 · Output paths                                                     │──────────╮
+│Setup · Ne│                                                                            │          │
+│○ Setup → │#1 · v2 · human owner · comment                                             │h         │
+│Ready · r │Keep the existing paths                                                     │          │
+│Can run · │                                                                            │          │
+│Budget 0 o│#2 · v2 · human owner · question · unanswered · planner failed · next       │          │
+╰──────────│attempt only                                                                │──────────╯
+╭ Activity │Where should the output go?                                                 │r Details]╮
+│• #1 creat│command conflict: Configure a planning model, then use Ask planner in this  │ified     │
+│          │topic                                                                       │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ unanswered planner question · 100x28 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Revise the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╮
+│Setup · Ne│Topic #2 · Fallback paths                                                   │          │
+│○ Setup → │                                                                            │h         │
+│Ready · r │#3 · v2 · human owner · comment · planner replied · next attempt only       │          │
+│Can run · │Ask what is unresolved                                                      │          │
+│Budget 0 o│                                                                            │          │
+╰──────────│#4 · v2 · ai planner codex/planning · question · unanswered · reply to #3   │──────────╯
+╭ Activity │What is the fallback directory?                                             │r Details]╮
+│• #1 revis│Action                                                                      │ified     │
+│• #1 creat│< Reply >   click / Space to change                                         │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ stale editor retains text · 140x45 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                              ╭ New topic ─────────────────────────────────────────────────────────────────╮                              │
+│                              │Start an independent discussion.                                            │                              │
+│                              │Topic title                                                                 │                              │
+│                              │Output paths                                                                │                              │
+│                              │Message kind                                                                │                              │
+│                              │< comment >   click / Space to change                                       │                              │
+│                              │Message                                                                     │                              │
+│                              │Keep the existing paths▏                                                    │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │Task changed while you were editing. Save again to use the current task     │                              │
+│                              │version.                                                                    │                              │
+│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ planner failure with recovery action · 140x45 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮───────────────[Enter Details]╮
+│• #1 created: Plan the result │Topic #1 · Output paths                                                     │ified                         │
+│                              │                                                                            │                              │
+│                              │#1 · v2 · human owner · comment                                             │                              │
+│                              │Keep the existing paths                                                     │                              │
+│                              │                                                                            │                              │
+│                              │#2 · v2 · human owner · question · unanswered · planner failed · next       │                              │
+│                              │attempt only                                                                │                              │
+│                              │Where should the output go?                                                 │                              │
+│                              │command conflict: Configure a planning model, then use Ask planner in this  │                              │
+│                              │topic                                                                       │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ unanswered planner question · 140x45 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Revise the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 revision 2 saved                                               ││Goal: Create result.txt containing verified                         │
+│• #1 created: Plan the result ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Topic #2 · Fallback paths                                                   │                              │
+│                              │                                                                            │                              │
+│                              │#3 · v2 · human owner · comment · planner replied · next attempt only       │                              │
+│                              │Ask what is unresolved                                                      │                              │
+│                              │                                                                            │                              │
+│                              │#4 · v2 · ai planner codex/planning · question · unanswered · reply to #3   │                              │
+│                              │What is the fallback directory?                                             │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -29,13 +29,25 @@ if [ "$model" = planning ]; then
   reply '{\"messages\":[{\"kind\":\"proposal\",\"body\":\"Preserve the earlier marker.\",\"reply_to\":null}],\"brief\":null,\"references\":[],\"executor_input\":\"Preserve EARLIER-MARKER within the original task.\"}';;
  *"Ask what is unresolved"*)
   reply '{\"messages\":[{\"kind\":\"question\",\"body\":\"What is the fallback directory?\",\"reply_to\":null}],\"brief\":\"Fallback directory remains open.\",\"references\":[],\"executor_input\":null}';;
+ *"After the final boundary"*)
+  reply '{\"messages\":[{\"kind\":\"comment\",\"body\":\"Discuss this in the next attempt.\",\"reply_to\":null}],\"brief\":null,\"references\":[],\"executor_input\":null}';;
  *"Which encoding?"*)
   id=$(printf '%s\n' "$prompt" | sed -n 's/^Selected message #//p')
   reply "$(printf '%s%s%s' '{\"messages\":[{\"kind\":\"answer\",\"body\":\"Use UTF-8.\",\"reply_to\":' "$id" '}],\"brief\":null,\"references\":[],\"executor_input\":null}')" ;;
+ *"Keep the existing output paths"*)
+  touch "$HOME/planning-constraint"
+  while [ -f "$HOME/hold-constraint-planner" ]; do sleep 0.05; done
+  exit 3;;
  *) exit 3;;
  esac
 fi
 case "$prompt" in
+ *"constraint · human Mira (planner failed)"*)
+  if [ ! -f "$HOME/no-fallback-receipt" ]; then
+   printf '%s\n' '{"type":"item.started","item":{"type":"reasoning","text":"Applying owner constraint"}}'
+  fi
+  touch "$HOME/fallback-started"
+  while [ -f "$HOME/hold-fallback" ]; do sleep 0.05; done;;
  *FINAL-MARKER*)
   printf '%s\n' "$prompt" >> "$HOME/discussion-relays"
   if [ ! -f "$HOME/no-relay-receipt" ]; then
@@ -170,8 +182,25 @@ fn cli_topics_planner_and_summary_survive_restart() -> Result {
     assert_eq!(question["unanswered"], true);
     let id = question["id"].as_i64().unwrap().to_string();
     let promoted = f.ok(&["discussion", "1", "promote", &id, "Fallback"])?;
-    let retry = f.ok(&["discussion", "1", "promote", &id, "Fallback"])?;
-    assert_eq!(promoted, retry);
+    let retry = f.ok(&["discussion", "1", "promote", &id, "Different title"])?;
+    assert_eq!(promoted["already_promoted"], false);
+    assert_eq!(retry["already_promoted"], true);
+    assert_eq!(promoted["topic"], retry["topic"]);
+    let retry_text = f
+        .process()
+        .args(["discussion", "1", "promote", &id, "Another title"])
+        .output()?;
+    assert!(retry_text.status.success());
+    assert!(
+        String::from_utf8(retry_text.stdout)?
+            .contains(&format!("Message #{id} is already topic #3"))
+    );
+    let transcript = f.process().args(["discussion", "1"]).output()?;
+    assert!(transcript.status.success());
+    let transcript = String::from_utf8(transcript.stdout)?;
+    assert!(transcript.contains("planner challenge ready · next attempt only"));
+    assert!(transcript.contains("Promoted from topic #2"));
+    assert!(transcript.contains("question · unanswered"));
     f.ok(&[
         "discussion",
         "1",
@@ -187,6 +216,7 @@ fn cli_topics_planner_and_summary_survive_restart() -> Result {
     assert_eq!(restarted[1], topics[1]);
     assert_eq!(restarted[2]["origin"]["message"], *question);
     assert_eq!(restarted[2]["origin"]["topic"], 2);
+    assert_eq!(restarted[2]["title"], "Fallback");
     assert_eq!(
         restarted[2]["messages"][0]["body"],
         "Use the workspace fallback"
@@ -423,10 +453,11 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             let added = t.screen("independent thread", |s| {
                 s.contains("#2 · Encoding") && s.contains("Use UTF-8")
             })?;
+            assert!(!added.contains("< #2 · Encoding >"));
             support::record("independent topic", mouse, &added);
             submit(&mut t, mouse, "Open")?;
             let editor = t.screen("reply editor", |s| {
-                s.contains("Reply to topic #2") && s.contains("Message kind")
+                s.contains("Reply to topic #2") && s.contains("#2 · comment · Use UTF-8")
             })?;
             support::record("reply editor", mouse, &editor);
             if mouse {
@@ -453,12 +484,30 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             submit(&mut t, mouse, "Open")?;
             let editor = t.screen("promote editor", |s| s.contains("Source message #"))?;
             support::record("promote editor", mouse, &editor);
-            t.send("3\tInvalid bytes")?;
+            t.send("\tInvalid bytes")?;
             submit(&mut t, mouse, "Save")?;
             let promoted = t.screen("promoted thread", |s| {
                 s.contains("Promoted from topic #2") && s.contains("Verify invalid bytes")
             })?;
             support::record("promoted reply with origin", mouse, &promoted);
+            for (current, next) in [
+                ("Reply", "Ask planner"),
+                ("Ask planner", "Challenge"),
+                ("Challenge", "Promote"),
+            ] {
+                choose(&mut t, mouse, "Action", current)?;
+                t.screen(next, |s| s.contains(&format!("< {next} >")))?;
+            }
+            submit(&mut t, mouse, "Open")?;
+            t.screen("origin message prefilled", |s| {
+                s.contains("Source message #")
+            })?;
+            t.send("\tDifferent title")?;
+            submit(&mut t, mouse, "Save")?;
+            let duplicate = t.screen("duplicate promotion", |s| {
+                s.contains("Message #3 is already topic #3") && s.contains("Invalid bytes")
+            })?;
+            support::record("duplicate promotion", mouse, &duplicate);
             close(&mut t, mouse)?;
             t.send("q")?;
             t.finish()?;
@@ -502,7 +551,7 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             t.send("Challenge atomic rename")?;
             submit(&mut t, mouse, "Save")?;
             let critique = t.screen("critique in topic", |s| {
-                s.contains("planner codex/planning") && s.contains("previous file readable.")
+                s.contains("planner challenge ready") && s.contains("previous file readable.")
             })?;
             support::record("adversarial critique", mouse, &critique);
             close(&mut t, mouse)?;
@@ -547,7 +596,9 @@ fn pty_live_comment_survives_pause_before_and_after_ack() -> Result {
             submit(&mut t, mouse, "Save")?;
             marker(&f, "planning-live")?;
             let pending = t.screen("live planner queue", |s| {
-                s.contains("attempt #1 queued") && s.contains("Use the final marker")
+                s.contains("planner reply pending · to executor:")
+                    && s.contains("queued")
+                    && s.contains("Use the final marker")
             })?;
             support::record("live comment queued", mouse, &pending);
             close(&mut t, mouse)?;
@@ -564,7 +615,9 @@ fn pty_live_comment_survives_pause_before_and_after_ack() -> Result {
             open(&mut t, mouse)?;
             submit(&mut t, mouse, "Open")?;
             let delivered = t.screen("delivery receipt", |s| {
-                s.contains("attempt #1 delivered") && s.contains("Keep the test marker stable")
+                s.contains("planner replied · to executor: delivered")
+                    && s.contains("(attempt #1)")
+                    && s.contains("Keep the test marker stable")
             })?;
             support::record("live comment delivered", mouse, &delivered);
             close(&mut t, mouse)?;
@@ -588,6 +641,239 @@ fn pty_live_comment_survives_pause_before_and_after_ack() -> Result {
                         .contains("FINAL-MARKER")
                 );
             }
+            f.ok(&["shutdown"])?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn pty_discussion_retries_a_stale_editor_and_shows_planner_failure_and_question() -> Result {
+    for (width, height) in [(100, 28), (140, 45)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            support::write_executable(&file(&f, "bin/codex"), PROVIDER)?;
+            Service::open(f.db()?, &f.root, None)?.save_new_project_defaults(&Default::default())?;
+            f.add("Plan the result")?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+            open(&mut t, mouse)?;
+            submit(&mut t, mouse, "Open")?;
+            t.screen("new topic editor", |s| s.contains("Topic title"))?;
+            f.ok(&["edit", "1", "--title", "Revise the result"])?;
+            t.send("Output paths")?;
+            if mouse {
+                t.click("Message    ")?;
+            } else {
+                t.send("\t\t")?;
+            }
+            t.send("Keep the existing paths")?;
+            submit(&mut t, mouse, "Save")?;
+            let conflict = t.screen("stale editor retains text", |s| {
+                s.contains("Task changed while you were editing.")
+                    && s.contains("Keep the existing paths")
+                    && s.contains("Output paths")
+            })?;
+            support::record("stale editor retains text", mouse, &conflict);
+            assert!(discussion(&f)?.as_array().unwrap().is_empty());
+            submit(&mut t, mouse, "Save")?;
+            t.screen("retry saves the draft", |s| {
+                s.contains("Topic #1 · Output paths") && s.contains("Keep the existing paths")
+            })?;
+            let saved = discussion(&f)?;
+            assert_eq!(saved[0]["messages"][0]["revision"], 2);
+            assert_eq!(saved[0]["messages"].as_array().unwrap().len(), 1);
+
+            choose(&mut t, mouse, "Action", "Reply")?;
+            t.screen("ask selected", |s| s.contains("< Ask planner >"))?;
+            submit(&mut t, mouse, "Open")?;
+            t.screen("ask editor", |s| s.contains("Ask planner · topic #1"))?;
+            t.send("Where should the output go?")?;
+            submit(&mut t, mouse, "Save")?;
+            let failure = t.screen("planner failure with recovery action", |s| {
+                s.contains("planner failed") && s.contains("then use Ask planner")
+            })?;
+            support::record("planner failure with recovery action", mouse, &failure);
+            assert!(
+                discussion(&f)?[0]["messages"][1]["planner_error"]
+                    .as_str()
+                    .unwrap()
+                    .contains("then use Ask planner in this topic")
+            );
+            close(&mut t, mouse)?;
+
+            f.ok(&[
+                "model-default",
+                "planning",
+                "--provider",
+                "codex",
+                "--model",
+                "planning",
+            ])?;
+            f.ok(&[
+                "discussion",
+                "1",
+                "topic",
+                "Fallback paths",
+                "Ask what is unresolved",
+                "--plan",
+            ])?;
+            open(&mut t, mouse)?;
+            t.screen("second topic available", |s| {
+                s.contains("#2 · Fallback paths")
+            })?;
+            if !mouse {
+                t.send("\t")?;
+            }
+            choose(&mut t, mouse, "Topic", "#1 · Output paths")?;
+            t.screen("second topic selected", |s| {
+                s.contains("< #2 · Fallback paths >")
+            })?;
+            submit(&mut t, mouse, "Open")?;
+            let unanswered = t.screen("unanswered planner question", |s| {
+                s.contains("ai planner codex/planning · question · unanswered")
+                    && s.contains("What is the fallback directory?")
+            })?;
+            support::record("unanswered planner question", mouse, &unanswered);
+            close(&mut t, mouse)?;
+            t.send("q")?;
+            t.finish()?;
+            f.ok(&["shutdown"])?;
+        }
+    }
+    Ok(())
+}
+
+fn live_constraint(f: &Fixture) -> Result<Value> {
+    f.ok(&[
+        "--actor",
+        "Mira",
+        "discussion",
+        "1",
+        "reply",
+        "1",
+        "Keep the existing output paths",
+        "--kind",
+        "constraint",
+    ])
+}
+
+#[test]
+fn pty_final_boundary_shows_planner_wait_and_forwards_failed_constraint() -> Result {
+    for (width, height) in [(100, 28), (140, 45)] {
+        for mouse in [false, true] {
+            let f = setup()?;
+            f.ok(&[
+                "discussion",
+                "1",
+                "topic",
+                "Output paths",
+                "Discuss output locations",
+            ])?;
+            for hold in [
+                "hold-initial",
+                "hold-constraint-planner",
+                "hold-fallback",
+                "hold-commit",
+            ] {
+                fs::write(file(&f, hold), "")?;
+            }
+            support::write_executable(
+                &f.root.join(".git/hooks/pre-commit"),
+                r#"#!/bin/sh
+touch "$HOME/committing"
+while [ -f "$HOME/hold-commit" ]; do sleep 0.05; done
+"#,
+            )?;
+            f.ok(&["run", "--one", "--background"])?;
+            marker(&f, "initial-started")?;
+            assert_eq!(live_constraint(&f)?["posted"]["attempt"], 1);
+            marker(&f, "planning-constraint")?;
+
+            let challenged = f.ok(&[
+                "--actor",
+                "Jo",
+                "discussion",
+                "1",
+                "challenge",
+                "1",
+                "Challenge a live design",
+            ])?;
+            assert!(challenged["posted"]["attempt"].is_null());
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+            open(&mut t, mouse)?;
+            submit(&mut t, mouse, "Open")?;
+            let challenge = t.screen("challenge during execution", |s| {
+                s.contains("planner challenge pending") && s.contains("next attempt only")
+            })?;
+            support::record("challenge during execution", mouse, &challenge);
+            close(&mut t, mouse)?;
+            fs::remove_file(file(&f, "hold-initial"))?;
+            let waiting = t.screen("final boundary waits for planner", |s| {
+                s.contains("Waiting for the planner on message #2")
+            })?;
+            support::record("waiting for the planner", mouse, &waiting);
+            fs::remove_file(file(&f, "hold-constraint-planner"))?;
+            marker(&f, "fallback-started")?;
+            let ended = t.screen("planner wait ended", |s| {
+                s.contains("Planner wait ended for message #2")
+            })?;
+            support::record("planner wait ended", mouse, &ended);
+            let receipt = status(&f, 1, "delivery", "delivered")?;
+            assert_eq!(receipt[0]["messages"][1]["planning"], "failed");
+            let prompt = fs::read_to_string(file(&f, "discussion-prompt-execution"))?;
+            assert_eq!(prompt.matches("Keep the existing output paths").count(), 1);
+            assert!(!prompt.contains("Watch interruption during a rename."));
+            fs::remove_file(file(&f, "hold-fallback"))?;
+            marker(&f, "committing")?;
+
+            let late = f.ok(&[
+                "discussion",
+                "1",
+                "topic",
+                "Late discussion",
+                "After the final boundary",
+            ])?;
+            assert!(late["posted"]["attempt"].is_null());
+            support::eventually("planner answered the late message", || {
+                let topics = discussion(&f)?;
+                Ok((topics[1]["messages"][0]["planning"] == "ready").then_some(()))
+            })?;
+            open(&mut t, mouse)?;
+            t.screen("late topic available", |s| {
+                s.contains("#2 · Late discussion")
+            })?;
+            if !mouse {
+                t.send("\t")?;
+            }
+            choose(&mut t, mouse, "Topic", "#1 · Output paths")?;
+            t.screen("late topic selected", |s| {
+                s.contains("< #2 · Late discussion >")
+            })?;
+            submit(&mut t, mouse, "Open")?;
+            let late_frame = t.screen("post-seal message", |s| {
+                s.contains("After the final boundary")
+                    && s.contains("planner replied · next attempt only")
+            })?;
+            support::record("after the final boundary", mouse, &late_frame);
+            close(&mut t, mouse)?;
+            fs::remove_file(file(&f, "hold-commit"))?;
+            t.screen("same attempt finishes without a pause", support::finished)?;
+            t.send("q")?;
+            t.finish()?;
+            let db = f.db()?;
+            let steps: i64 = db.connection().query_row(
+                "SELECT count(*) FROM attempt_steps WHERE attempt_id=1 AND role='execution'",
+                [],
+                |row| row.get(0),
+            )?;
+            assert_eq!(steps, 2);
+            let waits: i64 = db.connection().query_row(
+                "SELECT count(*) FROM events WHERE attempt_id=1 AND kind='discussion.wait'",
+                [],
+                |row| row.get(0),
+            )?;
+            assert_eq!(waits, 2);
+            drop(db);
             f.ok(&["shutdown"])?;
         }
     }
@@ -658,7 +944,7 @@ fn late_comment_reopens_verification_and_unacknowledged_input_retries_in_a_fresh
     let replacement_prompt = fs::read_to_string(file(&f, "discussion-prompt-execution"))?;
     assert_eq!(replacement_prompt.matches("EARLIER-MARKER").count(), 1);
     assert_eq!(replacement_prompt.matches("FINAL-MARKER").count(), 1);
-    assert!(replacement_prompt.contains("Planner input delivered earlier in this attempt"));
+    assert!(replacement_prompt.contains("Discussion input delivered earlier in this attempt"));
     assert!(
         replacement_prompt.contains("Topic #1 · message #2 by human Riley · planner messages #3")
     );
@@ -701,7 +987,7 @@ fn late_comment_reopens_verification_and_unacknowledged_input_retries_in_a_fresh
 }
 
 #[test]
-fn live_owner_constraint_enters_resumed_executor_brief_after_planner_failure() -> Result {
+fn failed_constraint_retries_if_paused_before_executor_acknowledgement() -> Result {
     let f = setup()?;
     f.ok(&[
         "discussion",
@@ -710,36 +996,91 @@ fn live_owner_constraint_enters_resumed_executor_brief_after_planner_failure() -
         "Paths",
         "Discuss output locations",
     ])?;
-    fs::write(file(&f, "hold-initial"), "")?;
+    for hold in ["hold-initial", "hold-fallback", "no-fallback-receipt"] {
+        fs::write(file(&f, hold), "")?;
+    }
     f.ok(&["run", "--one", "--background"])?;
     marker(&f, "initial-started")?;
-    let posted = f.ok(&[
-        "--actor",
-        "Mira",
-        "discussion",
-        "1",
-        "reply",
-        "1",
-        "Keep the existing output paths",
-        "--kind",
-        "constraint",
-    ])?;
+    let posted = live_constraint(&f)?;
     assert_eq!(posted["posted"]["attempt"], 1);
     let failed = status(&f, 1, "planning", "failed")?;
-    assert_eq!(failed[0]["messages"][1]["delivery"], "planner failed");
+    assert_eq!(failed[0]["messages"][1]["delivery"], "queued");
     assert!(failed[0]["messages"][1]["delivered_step"].is_null());
-    f.ok(&["pause"])?;
     fs::remove_file(file(&f, "hold-initial"))?;
+    marker(&f, "fallback-started")?;
+    f.ok(&["pause"])?;
+    assert_eq!(discussion(&f)?, failed);
+    fs::remove_file(file(&f, "no-fallback-receipt"))?;
+    fs::remove_file(file(&f, "hold-fallback"))?;
     f.ok(&["run", "--one"])?;
     let prompt = fs::read_to_string(file(&f, "discussion-prompt-execution"))?;
-    assert!(prompt.contains("Task conversation briefing · revision 1"));
+    assert!(prompt.contains("Discussion input for the executor · revision 1 · attempt #1"));
     assert!(prompt.contains(
-        "Topic #1 \"Paths\" · message #2 · constraint · human Mira: Keep the existing output paths"
+        "Topic #1 · message #2 · constraint · human Mira (planner failed)\nKeep the existing output paths"
     ));
-    assert_eq!(discussion(&f)?, failed);
+    let delivered = status(&f, 1, "delivery", "delivered")?;
+    assert_eq!(delivered[0]["messages"][1]["planning"], "failed");
+    assert!(delivered[0]["messages"][1]["delivered_step"].is_number());
+    let db = f.db()?;
+    let sessions: i64 = db.connection().query_row(
+        "SELECT count(DISTINCT session_id) FROM attempt_steps WHERE role='execution'",
+        [],
+        |row| row.get(0),
+    )?;
+    assert_eq!(sessions, 2);
     assert_eq!(
         f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len(),
         1
+    );
+    f.ok(&["shutdown"])?;
+    Ok(())
+}
+
+#[test]
+fn briefing_planner_wait_ends_on_pause_and_is_recorded_again_on_resume() -> Result {
+    let f = setup()?;
+    f.ok(&[
+        "discussion",
+        "1",
+        "topic",
+        "Paths",
+        "Use the final marker",
+        "--plan",
+    ])?;
+    marker(&f, "planning-live")?;
+    let wait_events = || -> Result<Vec<String>> {
+        let events = f.ok(&["events"])?;
+        Ok(events["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|event| event["kind"] == "discussion.wait")
+            .map(|event| event["message"].as_str().unwrap().to_owned())
+            .collect())
+    };
+    let wait_count = |count| {
+        support::eventually("planner wait events", || {
+            Ok((wait_events()?.len() == count).then_some(()))
+        })
+    };
+    f.ok(&["run", "--one", "--background"])?;
+    wait_count(1)?;
+    assert!(!file(&f, "initial-started").exists());
+    f.ok(&["pause"])?;
+    wait_count(2)?;
+    f.ok(&["run", "--one", "--background"])?;
+    wait_count(3)?;
+    fs::write(file(&f, "allow-live-plan"), "")?;
+    marker(&f, "initial-started")?;
+    f.state("succeeded")?;
+    assert_eq!(
+        wait_events()?,
+        [
+            "Waiting for the planner on message #1",
+            "Planner wait ended for message #1",
+            "Waiting for the planner on message #1",
+            "Planner wait ended for message #1",
+        ]
     );
     f.ok(&["shutdown"])?;
     Ok(())
