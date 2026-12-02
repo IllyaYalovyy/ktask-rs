@@ -14,7 +14,6 @@ use crate::{
     application::{
         Deferred, ModelConfig, ROLES, Service,
         execution::{Run, Step},
-        has_golden_screens,
         knowledge::Audience,
     },
     instance::Paths,
@@ -278,23 +277,23 @@ fn answered_turn(
     } else {
         None
     };
-    // Only review and validation follow a passed check, whose screen comparison they rely on.
-    let golden_screens = matches!(role, "review" | "validation")
-        && run.runs_checks()
-        && has_golden_screens(&ctx.workspace.root);
+    let check_review = matches!(role, "review" | "validation") && run.runs_checks();
     let packet_context = service.review_bundle(
         run.attempt,
         &ctx.paths.state,
         packet.path(),
         &tree,
         evidence,
-        golden_screens,
+        check_review,
     )?;
     let packet_context = format!(
         "{packet_context}{notes}\nRead/search evidence: '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]. Use next_offset until eof. This command works in the read-only sandbox.\n",
         ctx.paths.executable.display()
     );
     let prompt = match (nudge, lens) {
+        (Some(question), _) if check_review => {
+            format!("{}\n{packet_context}", agent::nudge(role, question))
+        }
         (Some(question), _) => agent::nudge(role, question),
         (None, Some(lens)) => agent::lens_prompt(run, lens.lens, &packet_context)?,
         (None, None) => agent::prompt(

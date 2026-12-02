@@ -16,7 +16,7 @@ Emit one result for every suite the check intends to run, followed by exactly on
 | `status` | `passed`, `failed`, `crashed`, `incomplete`, or `unknown`. Only `passed` can satisfy a check. Report `incomplete` when a planned suite did not finish. Use `unknown` when the producer cannot establish a result. |
 | `passed`, `failed`, `skipped` | Optional counts. Supply all three or omit all three. Counts are nonnegative integers and each check-wide total must fit in a signed 64-bit integer. A positive failed count blocks the check, regardless of the reported status. |
 | `diagnostics` | Optional array of strings. Include concise failure details and locations that a worker or owner can use. |
-| `evidence` | Optional reference string. Use `transcript` for captured output, or `artifact:relative/path` for a file the check writes under `KTASK_ARTIFACT_DIR`. Archiving uses the ordinary artifact limits. ktask displays the reference as text and does not open paths or initiate any action from it. |
+| `evidence` | Optional reference string. Use `transcript` for captured output or `artifact:NAME` for a regular file the check writes directly under `KTASK_ARTIFACT_DIR`. Archiving uses the ordinary artifact limits. For a suite that declares review instructions, use `artifact:NAME` or `none` as described below. |
 
 The completion record has `version`, `check` and `suites`. The `suites` array lists every planned suite identity exactly once and must be nonempty. The list and received results must agree. The completion record does not replace a suite's result or override the process exit status. Use the same version and check name throughout.
 
@@ -47,6 +47,34 @@ emit(suites=["inventory"])
 ```
 
 Require the report for that check with `ktask check-set verify --command 'sh scripts/verify.sh' --report required` or **Configuration → Checks → Result report → Required**. The setting also round-trips in project settings as `report_required`. With the optional setting, a command that emits no records can pass without coverage counts. A command that begins a version 1 report must finish it even in optional mode.
+
+## Evidence for review
+
+A version 1 suite can opt in by adding one diagnostic starting with `Review instructions: `
+followed by the project's instructions for interpreting its evidence. Include the suite in
+the completion record on every run that plans to produce this evidence. For example, a
+check named `verify` could emit the following suite and completion records.
+
+```text
+KTASK_CHECK_RESULT {"version":1,"check":"verify","name":"rendering","status":"passed","diagnostics":["Review instructions: Inspect the changed renderings only."],"evidence":"artifact:rendering.delta"}
+KTASK_CHECK_RESULT {"version":1,"check":"verify","suites":["rendering"]}
+```
+
+Write the declared file before emitting the result. Use `"evidence":"none"` to state explicitly
+that there is nothing separate to inspect. Explain what that means in the review instructions.
+Review and validation use the declaration from the complete passing check for the verified tree.
+An omitted reference or a missing, pruned or unarchived file makes the declared evidence
+unavailable and blocks acceptance. A comparison that did not finish should report an
+`incomplete` suite and a diagnostic explaining what to rerun. A failed comparison should
+report `failed`. An interrupted producer that cannot emit completion fails under the normal
+reporting rules. A result with declared review evidence can be reused only with the same
+review base and the ordinary check reuse guards.
+
+The instructions and file conventions live in the project-owned producer. Project settings
+export and import preserve its check command, working directory and `report_required` flag.
+Keep the producer with the project source when moving those settings to another checkout.
+Projects opt in through this declaration. Any retained artifacts from an ordinary check
+remain available in the evidence packet.
 
 ## Existing producers and stored evidence
 

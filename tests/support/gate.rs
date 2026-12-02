@@ -10,6 +10,12 @@ use std::{
 const GOLDEN: &str = "tests/golden";
 pub const REPORT: &str = "changed-screens.txt";
 
+#[derive(Debug)]
+pub struct Verification {
+    pub messages: Vec<String>,
+    pub has_changes: bool,
+}
+
 fn git(project: &Path, args: &[&str]) -> Result<String, String> {
     let output = Command::new("git")
         .arg("-C")
@@ -85,7 +91,7 @@ pub fn check(
     recording: &Path,
     reports: &Path,
     base: &str,
-) -> Result<Vec<String>, String> {
+) -> Result<Verification, String> {
     let produced = recorded(recording)?;
     let commit = git(
         project,
@@ -103,7 +109,10 @@ pub fn check(
     let matched = golden::verify(&golden::load(&project.join(GOLDEN))?, &produced)
         .map_err(|error| format!("{}\n{error}", said.join("\n")))?;
     said.push(format!("Screens verified: {matched} match {GOLDEN}"));
-    Ok(said)
+    Ok(Verification {
+        messages: said,
+        has_changes: report.is_some(),
+    })
 }
 
 /// Makes what the tests recorded the golden set of `project`.

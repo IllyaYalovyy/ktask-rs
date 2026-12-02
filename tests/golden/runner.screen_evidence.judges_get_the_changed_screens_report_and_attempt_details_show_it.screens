@@ -7,7 +7,7 @@
 [f Filter: All] [/ Se│Outcome: Checks, independent review and validation passed after 0 repair    │
 ╭ History · 1 / 1 · F│rounds                                                                      │────────────────────╮
 │› #1   Done     Chan│                                                                            │                    │
-│                    │Changed-screens report: artifact #1 (its text is in Transcripts)            │cess · AI · finished│
+│                    │Check evidence: artifact #1 · frame-delta.snapshot (open Transcripts)       │cess · AI · finished│
 │                    │Recorded steps (select Reviews or Failures for findings)                    │                    │
 │                    │Step 1 · execution · succeeded · codex/execution                            │                    │
 │                    │Worker claim (unverified): Verified result                                  │txt containing      │
@@ -20,10 +20,10 @@
 │                    │Accepted: validation passed                                                 │                    │
 │                    │                                                                            │cution / none       │
 │                    │Artifacts (open text in Transcripts; ,/. selects file)                      │ / none             │
-│                    │#1 changed-screens.txt · text/plain · 106 bytes                             │lidation / none     │
+│                    │#1 frame-delta.snapshot · text/plain · 106 bytes                            │lidation / none     │
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │emediation / none   │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │ctive <t>           │
-│                    │#2 build · text/plain · 0 bytes                                             │80 · cache read 120 │
+│                    │#2 build · text/plain · 387 bytes                                           │80 · cache read 120 │
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │tput 30 · 210 new   │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Session: Run one · c│Outcome: Checks, independent review and validation passed after 0 repair    │ter 0 repair rounds
  History · 1 shown / │rounds                                                                      │
 [f Filter: All] [/ Se│Supervisor check transcripts · 2 artifact(s)                                │
-╭ History · 1 / 1 · F│Artifact 1 / 2 · changed-screens.txt · 106 bytes                            │────────────────────╮
+╭ History · 1 / 1 · F│Artifact 1 / 2 · frame-delta.snapshot · 106 bytes                           │────────────────────╮
 │› #1   Done     Chan│Chunk 1 / 1                                                                 │                    │
 │                    │Changed screens report.                                                     │cess · AI · finished│
 │                    │=== NEW ui · opened · 80x24 · keyboard ===                                  │                    │
@@ -80,7 +80,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  │Outcome: Checks, independent review and validation passed after 0 repair    │
 [│rounds                                                                      │
 ╭│                                                                            │╮
-││Changed-screens report: artifact #1 (its text is in Transcripts)            ││
+││Check evidence: artifact #1 · frame-delta.snapshot (open Transcripts)       ││
 ││Recorded steps (select Reviews or Failures for findings)                    ││
 ││Step 1 · execution · succeeded · codex/execution                            ││
 ││Worker claim (unverified): Verified result                                  ││
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  │Outcome: Checks, independent review and validation passed after 0 repair    │…
  │rounds                                                                      │
 [│Supervisor check transcripts · 2 artifact(s)                                │
-╭│Artifact 1 / 2 · changed-screens.txt · 106 bytes                            │╮
+╭│Artifact 1 / 2 · frame-delta.snapshot · 106 bytes                           │╮
 ││Chunk 1 / 1                                                                 ││
 ││Changed screens report.                                                     ││
 ││=== NEW ui · opened · 80x24 · keyboard ===                                  ││

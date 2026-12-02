@@ -84,7 +84,9 @@
   golden files. After an intended UI change the worker runs `make golden` and leaves the updated
   files in the task diff; they are approved when the task passes review and validation and is
   committed. Matched screens are proven in code: review and validation judge only the new and
-  changed screens in the check's `changed-screens.txt` report. Normalise only volatile tokens,
+  changed screens in the check's `changed-screens.txt` report. The project's version 1 check
+  report declares the artifact or an explicit zero-change result and gives the review
+  instructions. Normalise only volatile tokens,
   by a named rule; never mask a frame or a test, and never drop a screen.
 - The owner authorized persistence, CLI and real orchestration. All use shared application
   commands. Codex execution must pass supervisor checks plus independent review/validation

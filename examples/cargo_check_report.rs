@@ -1,7 +1,20 @@
-//! ktask-rs owns the translation from this project's Cargo/libtest output to check results.
-//! The check script captures Cargo's output with colors disabled and keeps it as a transcript.
+//! Publish ktask-rs's Cargo and golden-screen results as one versioned check report.
+#[allow(dead_code)]
+#[path = "../tests/support/gate.rs"]
+mod gate;
+#[allow(dead_code)]
+#[path = "../tests/support/golden.rs"]
+mod golden;
+
 use serde_json::{Value, json};
-use std::{env, fs, io, process::ExitCode};
+use std::{
+    env, fs, io,
+    path::{Path, PathBuf},
+    process::ExitCode,
+};
+
+const SCREENS: &str = "golden-screens";
+const SCREEN_REVIEW: &str = "Review instructions: The check verifies every recorded terminal screen against the approved golden set. Review only the new and changed frames in the changed-screens report, and verify that removed frames have a reason. When the suite declares no separate evidence, no frames changed.";
 
 #[derive(Debug)]
 struct Suite<'a> {
@@ -39,10 +52,19 @@ fn summary(line: &str) -> Option<[i64; 3]> {
     Some([passed.parse().ok()?, failed, skipped.parse().ok()?])
 }
 
-fn records(check: &str, transcript: &str) -> impl Iterator<Item = Value> {
-    let suites = suites(transcript);
-    let names: Vec<_> = suites.iter().map(|suite| suite.name).collect();
-    let completion = (!names.is_empty()).then(|| json!({"version":1,"check":check,"suites":names}));
+fn records<'a>(
+    check: &'a str,
+    suites: Vec<Suite<'a>>,
+    screens: Value,
+) -> impl Iterator<Item = Value> + 'a {
+    let mut names: Vec<_> = suites.iter().map(|suite| suite.name).collect();
+    let missing_cargo = suites.is_empty().then(|| {
+        names.push("cargo-tests");
+        json!({"version":1,"check":check,"name":"cargo-tests","status":"incomplete",
+            "diagnostics":["Cargo produced no suite results. Inspect the check transcript."]})
+    });
+    names.push(SCREENS);
+    let completion = json!({"version":1,"check":check,"suites":names});
     suites.into_iter().map(move |suite| {
         let mut record = json!({"version":1,"check":check,"name":suite.name,"status":"incomplete","evidence":"transcript"});
         if let Some([passed, failed, skipped]) = suite.counts {
@@ -52,29 +74,72 @@ fn records(check: &str, transcript: &str) -> impl Iterator<Item = Value> {
             record["skipped"] = json!(skipped);
         }
         record
-    }).chain(completion)
+    }).chain(missing_cargo).chain([screens, completion])
 }
 
-fn run() -> io::Result<()> {
+fn screen_record(check: &str, result: Option<Result<gate::Verification, String>>) -> (Value, bool) {
+    // This gate contributes no libtest tests to the check's aggregate.
+    let mut record = json!({"version":1,"check":check,"name":SCREENS,
+        "passed":0,"failed":0,"skipped":0,"diagnostics":[SCREEN_REVIEW]});
+    let status = match result {
+        Some(Ok(verification)) => {
+            let evidence = if verification.has_changes {
+                format!("artifact:{}", gate::REPORT)
+            } else {
+                "none".into()
+            };
+            eprintln!("{}", verification.messages.join("\n"));
+            record["evidence"] = json!(evidence);
+            "passed"
+        }
+        Some(Err(error)) => {
+            eprintln!("{error}");
+            record["diagnostics"] = json!([SCREEN_REVIEW, error]);
+            "failed"
+        }
+        None => {
+            record["diagnostics"] = json!([
+                SCREEN_REVIEW,
+                "Screen comparison did not run. Fix the Cargo test failure and rerun the check."
+            ]);
+            "incomplete"
+        }
+    };
+    record["status"] = json!(status);
+    (record, status == "passed")
+}
+
+fn run() -> io::Result<bool> {
     let check = env::var("KTASK_CHECK_NAME").map_err(io::Error::other)?;
-    let path = env::args_os()
-        .nth(1)
-        .ok_or_else(|| io::Error::other("Expected a Cargo transcript path"))?;
+    let mut args = env::args_os().skip(1);
+    let (Some(path), Some(recording), Some(status)) = (args.next(), args.next(), args.next())
+    else {
+        return Err(io::Error::other(
+            "Expected Cargo transcript, recorded screens directory and test exit status",
+        ));
+    };
     let bytes = fs::read(path)?;
     let transcript = String::from_utf8_lossy(&bytes);
-    let mut records = records(&check, &transcript).peekable();
-    if records.peek().is_none() {
-        return Err(io::Error::other("Cargo produced no suite results"));
-    }
-    for record in records {
+    let cargo_suites = suites(&transcript);
+    let cargo_reported = !cargo_suites.is_empty();
+    let reports =
+        env::var_os("KTASK_ARTIFACT_DIR").map_or_else(|| PathBuf::from("target"), PathBuf::from);
+    let base = env::var("KTASK_BASE_COMMIT").unwrap_or_else(|_| "HEAD".into());
+    let (screen, verified) = screen_record(
+        &check,
+        (status == "0")
+            .then(|| gate::check(Path::new("."), Path::new(&recording), &reports, &base)),
+    );
+    for record in records(&check, cargo_suites, screen) {
         println!("KTASK_CHECK_RESULT {record}");
     }
-    Ok(())
+    Ok(verified && cargo_reported)
 }
 
 fn main() -> ExitCode {
     match run() {
-        Ok(()) => ExitCode::SUCCESS,
+        Ok(true) => ExitCode::SUCCESS,
+        Ok(false) => ExitCode::FAILURE,
         Err(error) => {
             eprintln!("Cargo check report: {error}");
             ExitCode::FAILURE
@@ -96,14 +161,45 @@ test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out
 test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
      Running tests/smoke.rs (target/debug/deps/c)
 ";
-        let records = records("full", transcript).collect::<Vec<_>>();
+        let (screen, verified) = screen_record("full", None);
+        assert!(!verified);
+        let records = records("full", suites(transcript), screen).collect::<Vec<_>>();
         assert_eq!(records[0]["passed"], 3);
         assert_eq!(records[0]["skipped"], 1);
         assert_eq!(records[1]["status"], "failed");
         assert_eq!(records[2]["status"], "incomplete");
         assert_eq!(
-            records[3]["suites"],
-            json!(["unittests src/lib.rs", "tests/tui.rs", "tests/smoke.rs"])
+            records[4]["suites"],
+            json!([
+                "unittests src/lib.rs",
+                "tests/tui.rs",
+                "tests/smoke.rs",
+                SCREENS
+            ])
         );
+        assert_eq!(records[3]["status"], "incomplete");
+        assert!(records[3].get("evidence").is_none());
+    }
+
+    #[test]
+    fn only_a_completed_screen_comparison_reports_an_artifact_or_none() {
+        for (has_changes, evidence) in [(true, "artifact:changed-screens.txt"), (false, "none")] {
+            let (record, verified) = screen_record(
+                "full",
+                Some(Ok(gate::Verification {
+                    messages: vec!["Screen comparison finished".into()],
+                    has_changes,
+                })),
+            );
+            assert!(verified);
+            assert_eq!(record["status"], "passed");
+            assert_eq!(record["evidence"], evidence);
+            assert_eq!(record["diagnostics"][0], SCREEN_REVIEW);
+        }
+        let (record, verified) = screen_record("full", Some(Err("Screen differs".into())));
+        assert!(!verified);
+        assert_eq!(record["status"], "failed");
+        assert_eq!(record["diagnostics"][1], "Screen differs");
+        assert!(record.get("evidence").is_none());
     }
 }

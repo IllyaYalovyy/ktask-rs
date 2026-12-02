@@ -13,8 +13,7 @@ check:
 	cargo clippy --locked --all-targets -- -D warnings
 	cargo deny --offline check bans licenses sources
 	rm -rf "$(SCREENS)"
-	bash scripts/check-tests.sh $(SUITE) -- --show-output
-	cargo run --locked --quiet --example screens -- verify "$(SCREENS)"
+	bash scripts/check-tests.sh "$(SCREENS)" $(SUITE) -- --show-output
 	cargo build --locked
 
 # Known vulnerabilities and unmaintained crates in the dependency tree. It needs the network

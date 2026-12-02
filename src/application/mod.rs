@@ -66,7 +66,6 @@ mod review_bundle;
 pub use commands::Deferred;
 pub use evidence::{EvidenceCursor, EvidenceMatch, EvidenceSearch};
 pub(crate) use output_text::visible_controls;
-pub(crate) use review_bundle::{SCREEN_REPORT, has_golden_screens};
 pub mod categories;
 pub mod collection;
 pub mod configuration;

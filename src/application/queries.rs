@@ -440,16 +440,7 @@ impl Service {
     /// Short index for History. Reports stay in their individual step views.
     pub fn browse_step_outline(&self, attempt: i64) -> Result<String> {
         let db = self.db.connection();
-        let report: Option<i64> = db
-            .query_row(
-                "SELECT id FROM artifacts WHERE attempt_id=?1 AND name=?2 AND pruned_at_ms IS NULL ORDER BY id DESC LIMIT 1",
-                params![attempt, super::SCREEN_REPORT],
-                |r| r.get(0),
-            )
-            .optional()?;
-        let mut text = report.map_or_else(String::new, |id| {
-            format!("Changed-screens report: artifact #{id} (its text is in Transcripts)\n")
-        });
+        let mut text = self.review_artifact_outline(attempt)?;
         text.push_str("Recorded steps (select Reviews or Failures for findings)\n");
         let mut stmt = db.prepare(
             "SELECT s.ordinal,s.role,s.state,coalesce(s.failed_count,0),s.report,s.provider,s.model,

@@ -181,7 +181,9 @@ fn the_gate_reports_changes_against_the_committed_set_and_only_update_rewrites_i
         "{missing}"
     );
     gate::update(&project, &recording).unwrap();
-    let said = check().unwrap().join("\n");
+    let verification = check().unwrap();
+    assert!(verification.has_changes);
+    let said = verification.messages.join("\n");
     assert!(said.contains("0 matched, 1 new"), "{said}");
     let report = std::fs::read_to_string(reports.join(gate::REPORT)).unwrap();
     assert!(report.contains("+++ after\nfirst\n"), "{report}");
@@ -189,7 +191,9 @@ fn the_gate_reports_changes_against_the_committed_set_and_only_update_rewrites_i
     // Committed, it is approved: an unchanged tree leaves no report.
     git(&["add", "-f", "tests/golden"]);
     git(&["commit", "-qm", "approve"]);
-    let said = check().unwrap().join("\n");
+    let verification = check().unwrap();
+    assert!(!verification.has_changes);
+    let said = verification.messages.join("\n");
     assert!(
         said.contains("1 matched, 0 new, 0 changed, 0 removed"),
         "{said}"
@@ -279,7 +283,7 @@ fn the_suite_runs_without_the_artifact_directory() {
         .and_then(|(_, rest)| rest.split_once("\ngolden:\n"))
         .expect("check and golden targets");
     assert!(
-        check.contains("$(SUITE) -- --show-output\n") && check.contains("-- verify \"$(SCREENS)\""),
+        check.contains("scripts/check-tests.sh \"$(SCREENS)\" $(SUITE) -- --show-output\n"),
         "{check}"
     );
     assert!(!check.contains("-- update"), "{check}");

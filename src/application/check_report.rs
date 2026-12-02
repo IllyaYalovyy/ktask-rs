@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 
 const MARKER: &str = "KTASK_CHECK_RESULT";
 const VERSION: u64 = 1;
+const REVIEW_INSTRUCTIONS: &str = "Review instructions: ";
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -30,6 +31,29 @@ pub struct Suite {
     pub diagnostics: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub evidence: Option<String>,
+}
+
+impl Suite {
+    fn review_instruction_lines(&self) -> impl Iterator<Item = &str> {
+        self.diagnostics
+            .iter()
+            .filter(|_| self.version == Some(VERSION))
+            .filter_map(|line| line.strip_prefix(REVIEW_INSTRUCTIONS))
+    }
+
+    fn valid_review_instructions(&self) -> bool {
+        let mut instructions = self.review_instruction_lines();
+        instructions
+            .next()
+            .is_none_or(|first| !first.trim().is_empty() && instructions.next().is_none())
+    }
+
+    pub(crate) fn review_artifact(&self) -> Option<&str> {
+        let name = self.evidence.as_deref()?.strip_prefix("artifact:")?;
+        // The archive accepts regular files directly in KTASK_ARTIFACT_DIR.
+        let path = std::path::Path::new(name);
+        (path.file_name().and_then(|file| file.to_str()) == Some(name)).then_some(name)
+    }
 }
 
 fn present<'de, T: Deserialize<'de>, D: Deserializer<'de>>(
@@ -69,6 +93,9 @@ pub struct Report {
     pub complete: bool,
     pub suites: Vec<Suite>,
     pub errors: Vec<String>,
+    /// Supervisor metadata. Review evidence may compare the verified tree with this commit.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    review_base: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -94,6 +121,7 @@ impl Report {
             complete: false,
             suites: Vec::new(),
             errors: Vec::new(),
+            review_base: None,
         };
         let mut completion = None;
         let lines = stdout
@@ -214,6 +242,11 @@ impl Report {
         if suite.name.trim().is_empty() {
             return Err("suite name is empty".into());
         }
+        if !suite.valid_review_instructions() {
+            return Err(
+                "a suite needs exactly one nonempty review instruction when it opts in".into(),
+            );
+        }
         let counts = [suite.passed, suite.failed, suite.skipped];
         if counts.iter().flatten().any(|count| *count < 0)
             || (suite.version.is_some()
@@ -263,6 +296,22 @@ impl Report {
             || self.suites.iter().any(|suite| {
                 suite.status != Status::Passed || suite.failed.is_some_and(|count| count > 0)
             })
+    }
+
+    pub(crate) fn bind_review_base(&mut self, base: &str) {
+        if self.review_suites().next().is_some() {
+            self.review_base = Some(base.to_owned());
+        }
+    }
+
+    pub(crate) fn matches_review_base(&self, base: &str) -> bool {
+        self.review_suites().next().is_none() || self.review_base.as_deref() == Some(base)
+    }
+
+    pub(crate) fn review_suites(&self) -> impl Iterator<Item = (&Suite, &str)> {
+        self.suites
+            .iter()
+            .filter_map(|suite| Some((suite, suite.review_instruction_lines().next()?)))
     }
 
     pub(crate) fn decode(text: String) -> rusqlite::Result<Self> {
@@ -329,6 +378,14 @@ mod tests {
             valid.replace(r#","skipped":1"#, ""),
             valid.replace(r#""passed":5"#, r#""passed":-5"#),
             valid.replace(r#""status":"passed""#, r#""status":"incomplete""#),
+            valid.replace(
+                r#""evidence":"transcript""#,
+                r#""diagnostics":["Review instructions: "]"#,
+            ),
+            valid.replace(
+                r#""evidence":"transcript""#,
+                r#""diagnostics":["Review instructions: one","Review instructions: two"]"#,
+            ),
             format!("{valid}\nKTASK_CHECK_RESULT {{"),
         ] {
             let report = Report::parse("verify", true, &text, "");

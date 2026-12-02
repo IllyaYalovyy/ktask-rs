@@ -28,7 +28,8 @@ fn main() -> ExitCode {
             // The supervisor names the commit the work started from; HEAD is that commit
             // until the work is committed.
             let base = std::env::var("KTASK_BASE_COMMIT").unwrap_or_else(|_| "HEAD".into());
-            gate::check(project, Path::new(recording), &reports, &base).map(|said| said.join("\n"))
+            gate::check(project, Path::new(recording), &reports, &base)
+                .map(|verification| verification.messages.join("\n"))
         }
         ["update", recording] => gate::update(project, Path::new(recording)),
         _ => Err("usage: screens verify|update RECORDED_DIR".into()),

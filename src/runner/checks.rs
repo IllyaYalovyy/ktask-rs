@@ -58,7 +58,7 @@ pub(super) fn run(
             service.note(run, &format!("Check {} uses the {extended} ms timeout verified by project attempt #{source} (configured {} ms)", check.name, check.timeout_ms))?;
             check.timeout_ms = extended;
         }
-        match recorded_result(service, run, ctx, &check, tree)? {
+        match recorded_result(service, run, ctx, &check, (tree, base))? {
             Some(Outcome::Passed(recorded)) => {
                 evidence.push_str(&recorded);
                 continue;
@@ -66,7 +66,7 @@ pub(super) fn run(
             Some(failed) => return Ok(failed),
             None => {}
         }
-        if let Some(source) = service.reuse_check(run, &check, tree, &ctx.paths.state)? {
+        if let Some(source) = service.reuse_check(run, &check, (tree, base), &ctx.paths.state)? {
             service.note(
                 run,
                 &format!(
@@ -119,11 +119,18 @@ fn recorded_result(
     run: &Run,
     ctx: &Context<'_>,
     check: &Check,
-    tree: &str,
+    (tree, base): (&str, &str),
 ) -> Result<Option<Outcome>> {
     let Some(pending) = service.pending_transcript(run, check, tree)? else {
         return Ok(None);
     };
+    if pending
+        .check_report
+        .as_ref()
+        .is_some_and(|report| !report.matches_review_base(base))
+    {
+        return Ok(None);
+    }
     let transcript = Transcript {
         relative: &pending.relative,
         name: &check.name,
@@ -337,12 +344,13 @@ fn run_one(
     let (outcome, exit, check_report, bytes) = match finish {
         Ok(Finish::Exited(code)) => {
             let captured = service.check_output(run, output)?;
-            let check_report = CheckReport::parse(
+            let mut check_report = CheckReport::parse(
                 &check.name,
                 check.report_required,
                 &captured.stdout,
                 &captured.stderr,
             );
+            check_report.bind_review_base(base);
             let outcome = judge_output(&check.name, code, &check_report, || {
                 service.output_tail(run, output, DIAGNOSTIC_TAIL_BYTES)
             })?;

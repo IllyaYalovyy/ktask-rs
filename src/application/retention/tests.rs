@@ -2228,7 +2228,7 @@ fn shared_payloads_keep_ids_and_judge_paths_through_interrupted_pruning() -> Res
     second.publish_artifact(
         second_run.attempt,
         &second_run.token,
-        "changed-screens.txt",
+        "comparison.txt",
         &source,
         &artifact,
         &tree_a,
@@ -2236,7 +2236,7 @@ fn shared_payloads_keep_ids_and_judge_paths_through_interrupted_pruning() -> Res
     second.publish_artifact(
         second_run.attempt,
         &second_run.token,
-        "changed-screens.txt",
+        "comparison.txt",
         &source,
         &observation,
         &tree_b,
@@ -2251,13 +2251,21 @@ fn shared_payloads_keep_ids_and_judge_paths_through_interrupted_pruning() -> Res
     assert!(!state.join(&observation).exists());
 
     let packet = sandbox.path().join("packet");
-    let summary = second.review_bundle(second_run.attempt, &state, &packet, &tree_b, "", true)?;
+    second.review_bundle(second_run.attempt, &state, &packet, &tree_b, "", true)?;
     let index = std::fs::read_to_string(packet.join("artifacts.jsonl"))?;
     assert_eq!(index.lines().count(), 1, "{index}");
     let entry: serde_json::Value = serde_json::from_str(index.trim()).unwrap();
     assert_eq!(entry["matches_current_tree"], true);
     let artifact_id = entry["id"].as_i64().unwrap();
-    assert!(summary.contains(&format!("changed-screens report, artifact #{artifact_id}")));
+    assert_eq!(
+        second.check_artifact(
+            &state,
+            (second_run.attempt, step.id),
+            &tree_b,
+            "comparison.txt"
+        )?,
+        Some((artifact_id, artifact_path.clone()))
+    );
     assert_eq!(
         std::fs::read_to_string(entry["path"].as_str().unwrap())?,
         content

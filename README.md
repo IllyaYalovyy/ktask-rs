@@ -769,12 +769,11 @@ The golden files in a change become approved when its task passes review and val
 committed. The check compares the recorded screens with the set committed at the task's starting
 commit (`KTASK_BASE_COMMIT`, which ktask passes to every check; `HEAD` otherwise) and archives
 one `changed-screens.txt` report: the before and after text of every new, changed or removed
-screen, and how many matched. A task that changes no screen archives no screen file. In any
-project with `tests/golden/*.screens`, ktask tells review and validation that matched screens
-were verified in code and that they judge only the new and changed screens in that report.
-They are told that no screen changed only when the check's evidence was archived completely
-without a report; a report that is missing, pruned or possibly among files left out is named
-unavailable, and that blocks acceptance.
+screen, and how many matched. The `golden-screens` suite declares this artifact and the
+project's review instructions in the [version 1 check report](docs/REPORTING.md#evidence-for-review).
+Review and validation inspect the new and changed frames and check the reason for any
+removal. The suite explicitly declares `none` on a complete comparison with zero changes,
+which archives no screen file. Missing or incomplete declared evidence blocks acceptance.
 Attempt details and CLI `show` name the report; `artifact ID` prints it, and review turns page
 it with `ktask evidence`.
 

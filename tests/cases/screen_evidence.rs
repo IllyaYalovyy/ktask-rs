@@ -4,20 +4,40 @@ use super::*;
 
 const REPORT: &str = "Changed screens report.\n=== NEW ui · opened · 80x24 · keyboard ===\n+++ after\nhello from the new screen\n";
 
-/// A project with a committed golden set whose check keeps `command`'s evidence.
-fn golden_project(command: &str) -> Result<(Fixture, String)> {
+const REVIEW: &str = "Review only new and changed frames. Matched frames were checked in code. If no separate evidence is declared, zero frames changed.";
+const ARTIFACT: &str = "frame-delta.snapshot";
+
+fn declaration(evidence: Option<&str>) -> String {
+    let mut suite = serde_json::json!({"version":1,"check":"build","name":"visual-comparison",
+        "status":"passed","diagnostics":[format!("Review instructions: {REVIEW}")]});
+    if let Some(evidence) = evidence {
+        suite["evidence"] = serde_json::json!(evidence);
+    }
+    format!(
+        "printf '%s\\n' 'KTASK_CHECK_RESULT {suite}' 'KTASK_CHECK_RESULT {{\"version\":1,\"check\":\"build\",\"suites\":[\"visual-comparison\"]}}'"
+    )
+}
+
+fn declared_project(command: &str, evidence: Option<&str>) -> Result<Fixture> {
     let f = Fixture::new()?;
-    fs::create_dir_all(f.root.join("tests/golden"))?;
-    fs::write(
-        f.root.join("tests/golden/ui.screens"),
-        "@@ opened · 80x24 · keyboard\nhello\n",
-    )?;
-    f.git(&["add", "tests/golden"])?;
-    f.git(&["commit", "-qm", "approved screens"])?;
-    f.ok(&["check-set", "build", "--command", command])?;
+    let command = format!(
+        "set -e; test -f result.txt; {command}; {}",
+        declaration(evidence)
+    );
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        &command,
+        "--report",
+        "required",
+    ])?;
     f.add("Change a screen")?;
-    let head = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
-    Ok((f, head))
+    Ok(f)
+}
+
+fn artifact_command() -> String {
+    format!("printf '%s' '{REPORT}' > \"$KTASK_ARTIFACT_DIR/{ARTIFACT}\"")
 }
 
 fn prompt(f: &Fixture, role: &str) -> Result<String> {
@@ -39,12 +59,14 @@ fn plain(f: &Fixture, args: &[&str]) -> Result<String> {
 #[test]
 fn judges_get_the_changed_screens_report_and_attempt_details_show_it() -> Result {
     let command = format!(
-        "printf %s \"$KTASK_BASE_COMMIT\" > \"$HOME/check-base\"; printf '%s' '{REPORT}' > \"$KTASK_ARTIFACT_DIR/changed-screens.txt\"; test -f result.txt"
+        "printf %s \"$KTASK_BASE_COMMIT\" > \"$HOME/check-base\"; {}",
+        artifact_command()
     );
-    let (f, head) = golden_project(&command)?;
+    let reference = format!("artifact:{ARTIFACT}");
+    let f = declared_project(&command, Some(&reference))?;
+    let head = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
     f.ok(&["run", "--one"])?;
     f.state("succeeded")?;
-    // The check compares against the commit the work started from, also after delivery.
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("check-base"))?,
         head
@@ -52,28 +74,24 @@ fn judges_get_the_changed_screens_report_and_attempt_details_show_it() -> Result
     let mut artifact = 0;
     for role in ["review", "validation"] {
         let prompt = prompt(&f, role)?;
-        let report = f.packet_artifact(role, "changed-screens.txt")?;
+        let report = f.packet_artifact(role, ARTIFACT)?;
+        assert_eq!(report["matches_current_tree"], true);
         artifact = report["id"].as_i64().ok_or("report ID")?;
         let path = report["path"].as_str().ok_or("report path")?;
         for part in [
-            "Screen evidence: this project keeps an approved set of terminal screens in tests/golden",
-            "Screens that match the approved set were verified in code against it",
-            &format!(
-                "The changed-screens report, artifact #{artifact} at {path}, is the only screen evidence"
-            ),
-            "judge those new and changed screens against the criteria",
+            REVIEW,
+            "Project review evidence for check \"build\", suite \"visual-comparison\" on the current source tree.",
+            &format!("Retained artifact #{artifact} ({ARTIFACT:?}) at {path}"),
         ] {
             assert!(prompt.contains(part), "{role} lacks {part:?}:\n{prompt}");
         }
         let page = plain(&f, &["evidence", path, "--offset", "0", "--limit", "4096"])?;
         assert!(page.contains("hello from the new screen"), "{page}");
     }
-    assert!(!prompt(&f, "execution")?.contains("Screen evidence:"));
+    assert!(!prompt(&f, "execution")?.contains("Project review evidence"));
     let shown = plain(&f, &["show", "1"])?;
     assert!(
-        shown.contains(&format!(
-            "Changed-screens report: artifact {artifact} (read it with: artifact {artifact})"
-        )),
+        shown.contains(&format!("Artifact {artifact}: {ARTIFACT}")),
         "{shown}"
     );
     let text = plain(&f, &["artifact", &artifact.to_string()])?;
@@ -89,14 +107,16 @@ fn judges_get_the_changed_screens_report_and_attempt_details_show_it() -> Result
             t.screen("details", |s| s.contains("Task details / attempts"))?;
             press(&mut t, mouse, "Summary", "s")?;
             let summary = t.screen("summary names the report", |s| {
-                s.contains(&format!("Changed-screens report: artifact #{artifact}"))
+                s.contains(&format!(
+                    "Check evidence: artifact #{artifact} · {ARTIFACT}"
+                ))
             })?;
             crate::support::record("changed screens report in attempt summary", mouse, &summary);
             press(&mut t, mouse, "Transcripts", "t")?;
             t.screen("transcripts", |s| s.contains("Artifact 1 / "))?;
             // The report is the first file the check's worker left.
             let report = t.screen("report text", |s| {
-                s.contains("changed-screens.txt") && s.contains("hello from the new screen")
+                s.contains(ARTIFACT) && s.contains("hello from the new screen")
             });
             let report = match report {
                 Ok(report) => report,
@@ -116,71 +136,105 @@ fn judges_get_the_changed_screens_report_and_attempt_details_show_it() -> Result
 }
 
 #[test]
-fn judges_are_told_when_no_screen_changed_and_nothing_without_a_golden_set() -> Result {
-    let (f, _) = golden_project("test -f result.txt")?;
-    f.ok(&["run", "--one"])?;
-    f.state("succeeded")?;
+fn report_required_and_the_producer_survive_export_and_import() -> Result {
+    let source = declared_project("true", Some("none"))?;
+    let target = source.second_project("imported")?;
+    let file = source.scratch.path().join("checks.json");
+    source.ok(&["settings-export", file.to_str().unwrap()])?;
+    source.ok_in(&target, &["settings-import", file.to_str().unwrap()])?;
+    let checks = source.ok_in(&target, &["checks"])?;
+    assert_eq!(checks["checks"][0]["report_required"], true);
+    assert_eq!(
+        checks["checks"][0]["command"],
+        source.ok(&["checks"])?["checks"][0]["command"]
+    );
+    source.ok_in(
+        &target,
+        &[
+            "add",
+            "--title",
+            "Evaluate a project declaration",
+            "--goal",
+            "Verify the import",
+            "--criterion",
+            "The result exists",
+        ],
+    )?;
+    source.ok_in(&target, &["run", "--one"])?;
     for role in ["review", "validation"] {
-        let prompt = prompt(&f, role)?;
+        let prompt = prompt(&source, role)?;
+        assert!(prompt.contains(REVIEW), "{prompt}");
         assert!(
-            prompt.contains("verified in code against it")
-                && prompt.contains("No changed-screens report is archived")
-                && prompt.contains("there is no screen to review"),
+            prompt.contains(
+                "The completed check declared that there is no separate evidence to inspect."
+            ),
             "{prompt}"
         );
-    }
-    let shown = plain(&f, &["show", "1"])?;
-    assert!(!shown.contains("Changed-screens report"), "{shown}");
-
-    let f = Fixture::new()?;
-    f.add("No golden set")?;
-    f.ok(&["run", "--one"])?;
-    f.state("succeeded")?;
-    for role in ["review", "validation"] {
-        assert!(!prompt(&f, role)?.contains("Screen evidence:"));
+        assert!(!prompt.contains(BLOCKS), "{prompt}");
     }
     Ok(())
 }
 
-/// What judges are told when the report cannot stand for the screens.
-const BLOCKS: &str = "this missing evidence blocks acceptance";
+#[test]
+fn an_unrelated_project_with_golden_files_receives_ordinary_review() -> Result {
+    let f = Fixture::new()?;
+    fs::create_dir_all(f.root.join("tests/golden"))?;
+    fs::write(
+        f.root.join("tests/golden/ui.screens"),
+        "@@ list · 80x24 · keyboard\nlist\n",
+    )?;
+    f.git(&["add", "tests/golden"])?;
+    f.git(&["commit", "-qm", "Unrelated golden files"])?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        "test -f result.txt; printf 'unrelated' > \"$KTASK_ARTIFACT_DIR/changed-screens.txt\"",
+    ])?;
+    f.add("Run ordinary review")?;
+    f.ok(&["run", "--one"])?;
+    f.state("succeeded")?;
+    for role in ["review", "validation"] {
+        let prompt = prompt(&f, role)?;
+        assert!(!prompt.contains("Project review evidence"), "{prompt}");
+        assert!(!prompt.contains("approved golden set"), "{prompt}");
+        assert!(f.packet_artifact(role, "changed-screens.txt")?["path"].is_string());
+    }
+    Ok(())
+}
 
-/// The screen statement a judge's packet for the checked source would hold now.
-fn screen_statement(f: &Fixture) -> Result<String> {
+const BLOCKS: &str = "Missing required review evidence blocks acceptance";
+const NONE: &str = "The completed check declared that there is no separate evidence to inspect.";
+
+fn packet(f: &Fixture) -> Result<String> {
     let (attempt, tree): (i64, String) = f.db()?.connection().query_row(
         "SELECT attempt_id,source_tree FROM attempt_steps WHERE role='check' ORDER BY id DESC",
         [],
         |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
-    let packet = Service::open(f.db()?, &f.root, None)?.review_bundle(
+    Ok(Service::open(f.db()?, &f.root, None)?.review_bundle(
         attempt,
         &f.scratch.path().join("state/ktask-dev"),
         &f.scratch.path().join("packet"),
         &tree,
         "",
         true,
-    )?;
-    let statement = packet
-        .lines()
-        .find(|line| line.starts_with("Screen evidence:"));
-    Ok(statement.ok_or("no screen statement")?.to_owned())
+    )?)
 }
 
-fn assert_unavailable(statement: &str) {
+fn assert_unavailable(packet: &str, reason: &str) {
     assert!(
-        statement.contains("The changed-screens report of the current source tree is unavailable")
-            && statement.contains(BLOCKS)
-            && !statement.contains("no screen to review"),
-        "{statement}"
+        packet.contains(reason) && packet.contains(BLOCKS) && !packet.contains(NONE),
+        "{packet}"
     );
 }
 
 #[test]
-fn a_report_over_the_artifact_limit_is_unavailable_not_a_sign_of_no_change() -> Result {
-    // The report is over the file limit; the check's empty transcript is not.
-    let command = "head -c 2000 /dev/zero | tr '\\000' x > \"$KTASK_ARTIFACT_DIR/changed-screens.txt\"; test -f result.txt";
-    let (f, _) = golden_project(command)?;
-    // A ceiling at the limit, so that the limit does not grow to take the report.
+fn a_report_over_the_artifact_limit_is_unavailable() -> Result {
+    // The report is over the file limit; the short check transcript is not.
+    let command =
+        format!("head -c 2000 /dev/zero | tr '\\000' x > \"$KTASK_ARTIFACT_DIR/{ARTIFACT}\"");
+    let f = declared_project(&command, Some(&format!("artifact:{ARTIFACT}")))?;
     f.ok(&[
         "limits",
         "artifact_file_bytes",
@@ -192,53 +246,132 @@ fn a_report_over_the_artifact_limit_is_unavailable_not_a_sign_of_no_change() -> 
     f.ok(&["run", "--one"])?;
     f.state("succeeded")?;
     for role in ["review", "validation"] {
-        assert_unavailable(&prompt(&f, role)?);
+        assert_unavailable(
+            &prompt(&f, role)?,
+            "missing, pruned or could not be archived",
+        );
     }
     Ok(())
 }
 
 #[test]
-fn a_missing_or_pruned_report_blocks_acceptance() -> Result {
-    let command = format!(
-        "printf %s '{REPORT}' > \"$KTASK_ARTIFACT_DIR/changed-screens.txt\"; test -f result.txt"
-    );
-    let (f, _) = golden_project(&command)?;
+fn missing_stale_or_pruned_artifacts_are_unavailable() -> Result {
+    let f = declared_project(&artifact_command(), Some(&format!("artifact:{ARTIFACT}")))?;
     f.ok(&["run", "--one"])?;
     f.state("succeeded")?;
-    assert!(screen_statement(&f)?.contains("is the only screen evidence"));
+    assert!(packet(&f)?.contains("Retained artifact #"));
     let db = f.db()?;
-    let relative: String = db.connection().query_row(
-        "SELECT relative_path FROM artifacts WHERE name='changed-screens.txt'",
-        [],
-        |r| r.get(0),
+    let (relative, tree): (String, String) = db.connection().query_row(
+        "SELECT relative_path,source_tree FROM artifacts WHERE name=?1",
+        [ARTIFACT],
+        |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
     let report = f.scratch.path().join("state/ktask-dev").join(relative);
     let kept = f.scratch.path().join("kept-report");
     fs::rename(&report, &kept)?;
-    assert_unavailable(&screen_statement(&f)?);
+    assert_unavailable(&packet(&f)?, ARTIFACT);
     fs::rename(&kept, &report)?;
+    assert!(packet(&f)?.contains("Retained artifact #"));
     db.connection().execute(
-        "UPDATE artifacts SET pruned_at_ms=created_at_ms WHERE name='changed-screens.txt'",
-        [],
+        "UPDATE artifacts SET source_tree=?1 WHERE name=?2",
+        [&"a".repeat(40), ARTIFACT],
     )?;
-    assert_unavailable(&screen_statement(&f)?);
+    assert_unavailable(&packet(&f)?, ARTIFACT);
+    db.connection().execute(
+        "UPDATE artifacts SET source_tree=?1,pruned_at_ms=created_at_ms WHERE name=?2",
+        [&tree, ARTIFACT],
+    )?;
+    assert_unavailable(&packet(&f)?, ARTIFACT);
     Ok(())
 }
 
 #[test]
-fn no_change_is_said_only_when_the_checks_evidence_was_collected() -> Result {
-    let (f, _) = golden_project("test -f result.txt")?;
+fn only_an_explicit_none_in_a_complete_result_is_zero_change_proof() -> Result {
+    let f = declared_project("true", None)?;
     f.ok(&["run", "--one"])?;
     f.state("succeeded")?;
-    assert!(screen_statement(&f)?.contains("there is no screen to review"));
+    assert_unavailable(&packet(&f)?, "needs an explicit artifact reference");
     let db = f.db()?;
-    for state in ["truncated", "collecting"] {
-        db.connection()
-            .execute("UPDATE evidence_collections SET state=?1", [state])?;
-        assert_unavailable(&screen_statement(&f)?);
-    }
+    db.connection().execute(
+        "UPDATE attempt_steps SET check_report=json_set(check_report,'$.suites[0].evidence','none') WHERE role='check'",
+        [],
+    )?;
     db.connection()
         .execute("DELETE FROM evidence_collections", [])?;
-    assert_unavailable(&screen_statement(&f)?);
+    assert!(packet(&f)?.contains(NONE));
+    db.connection().execute(
+        "UPDATE attempt_steps SET check_report=json_set(check_report,'$.complete',json('false')) WHERE role='check'",
+        [],
+    )?;
+    assert_unavailable(
+        &packet(&f)?,
+        "did not finish with a complete passing report",
+    );
+    Ok(())
+}
+
+#[test]
+fn a_retried_review_resolves_evidence_from_the_reused_check_step() -> Result {
+    let command = format!(
+        "printf 'run\\n' >> \"$HOME/check-runs\"; {}",
+        artifact_command()
+    );
+    let f = declared_project(&command, Some(&format!("artifact:{ARTIFACT}")))?;
+    f.provider("reuse-unchanged")?;
+    f.ok(&["run", "--one"])?;
+    f.state("succeeded")?;
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("check-runs"))?,
+        "run\n"
+    );
+    let reused: i64 = f.db()?.connection().query_row(
+        "SELECT reused_from_step_id FROM attempt_steps WHERE role='check' ORDER BY id DESC LIMIT 1",
+        [],
+        |row| row.get(0),
+    )?;
+    let report = f.packet_artifact("validation", ARTIFACT)?;
+    let id = report["id"].as_i64().ok_or("report ID")?;
+    for role in ["review", "validation"] {
+        let prompt = prompt(&f, role)?;
+        assert!(
+            prompt.contains(&format!("Retained artifact #{id}")),
+            "{prompt}"
+        );
+        assert!(prompt.contains(REVIEW), "{prompt}");
+    }
+    let steps = f.packet_text("validation", "latest.jsonl")?;
+    assert!(
+        steps.contains(&format!("\"reused_from_step\":{reused}")),
+        "{steps}"
+    );
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn a_new_comparison_base_invalidates_same_tree_evidence() -> Result {
+    let command = "printf '%s\\n' \"$KTASK_BASE_COMMIT\" >> \"$HOME/check-bases\"";
+    let f = declared_project(command, Some("none"))?;
+    let original = f.git(&["rev-parse", "HEAD"])?;
+    f.ok(&["run", "--one"])?;
+    f.state("succeeded")?;
+    let delivered = f.git(&["rev-parse", "HEAD"])?;
+    assert_ne!(original, delivered);
+    f.ok(&["init", "--check-before-task", "on"])?;
+    f.add("Check identical source against a new base")?;
+    f.ok(&["run", "--one"])?;
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("check-bases"))?,
+        format!("{original}{delivered}")
+    );
+    let db = f.db()?;
+    let checks = db
+        .connection()
+        .prepare("SELECT source_tree,reused_from_step_id FROM attempt_steps WHERE role='check' ORDER BY id")?
+        .query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, Option<i64>>(1)?)))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    assert_eq!(checks.len(), 3, "{checks:?}");
+    assert!(checks.iter().all(|(tree, _)| tree == &checks[0].0));
+    assert!(checks[0].1.is_none() && checks[1].1.is_none() && checks[2].1.is_some());
     Ok(())
 }

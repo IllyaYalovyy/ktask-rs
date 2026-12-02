@@ -11,42 +11,13 @@ use std::{
 
 const PREVIEW_BYTES: usize = 12 * 1024;
 
-/// What a project's check names its report of new, changed and removed screens.
-pub(crate) const SCREEN_REPORT: &str = "changed-screens.txt";
-
-/// A project keeps an approved set of terminal screens as `tests/golden/*.screens`, and its
-/// check compares every recorded screen with it.
-pub(crate) fn has_golden_screens(project: &Path) -> bool {
-    std::fs::read_dir(project.join("tests/golden")).is_ok_and(|entries| {
-        entries
-            .flatten()
-            .any(|entry| entry.path().extension().is_some_and(|ext| ext == "screens"))
-    })
-}
-
-/// What the checks of the current source left to say about its screens.
-enum ScreenReport {
-    /// The report of new, changed and removed screens, as an artifact.
-    Available { id: i64, path: PathBuf },
-    /// Their evidence was archived completely and holds no report.
-    NothingChanged,
-    /// A report cannot be read, or may be among files that were not archived.
-    Unavailable,
-}
-
-/// What judges are told about the screens of a project with a golden set.
-fn screen_evidence(report: &ScreenReport) -> String {
-    let report = match report {
-        ScreenReport::Available { id, path } => format!(
-            "The changed-screens report, artifact #{id} at {}, is the only screen evidence: it holds the before and after text of every new, changed or removed screen. Page or search it with the evidence command and judge those new and changed screens against the criteria; a removed screen needs a reason in the change.",
-            path.display()
-        ),
-        ScreenReport::NothingChanged => "No changed-screens report is archived for the current source tree, whose check evidence is complete: that is how the check says that no screen is new, changed or removed, so there is no screen to review.".into(),
-        ScreenReport::Unavailable => "The changed-screens report of the current source tree is unavailable: it is missing, pruned, or the check's evidence is incomplete. New and changed screens could not be reviewed, and this missing evidence blocks acceptance.".into(),
-    };
-    format!(
-        "Screen evidence: this project keeps an approved set of terminal screens in tests/golden, and its check compares every recorded screen with it. Screens that match the approved set were verified in code against it; do not reread them, the .screens files or their diff. {report}\n"
-    )
+struct ReviewCheck {
+    name: String,
+    tree: Option<String>,
+    passed: bool,
+    origin: i64,
+    step: i64,
+    report: super::check_report::Report,
 }
 
 fn record(out: &mut impl Write, value: &Value) -> Result<()> {
@@ -81,67 +52,133 @@ fn pending_check_output(
 }
 
 impl Service {
-    /// Looks at the latest run of each check on `tree`, a reused result standing for the
-    /// run it reused. Only a report one of them kept, or all their evidence collected
-    /// completely without one, says anything about the screens.
-    fn screen_report(&self, attempt: i64, archive: &Path, tree: &str) -> Result<ScreenReport> {
+    fn review_checks(&self, attempt: i64) -> Result<Vec<ReviewCheck>> {
         let db = self.db.connection();
         let mut checks = db.prepare(
-            "SELECT s.state,o.attempt_id,o.id FROM attempt_steps s
+            "SELECT s.check_name,s.source_tree,s.state='succeeded' AND s.exit_code=0,
+                    o.attempt_id,o.id,s.check_report FROM attempt_steps s
              JOIN attempt_steps o ON o.id=coalesce(s.reused_from_step_id,s.id)
              WHERE s.id IN (SELECT max(id) FROM attempt_steps
-                 WHERE attempt_id=?1 AND role='check' AND source_tree=?2 GROUP BY check_name)
-             ORDER BY s.id DESC",
+                 WHERE attempt_id=?1 AND project_id=?2 AND role='check' GROUP BY check_name)
+               AND s.check_report IS NOT NULL
+             ORDER BY s.id",
         )?;
-        let checks = checks
-            .query_map(params![attempt, tree], |r| {
-                Ok((
-                    r.get::<_, String>(0)?,
-                    r.get::<_, i64>(1)?,
-                    r.get::<_, i64>(2)?,
-                ))
+        Ok(checks
+            .query_map(params![attempt, self.project_id], |row| {
+                Ok(ReviewCheck {
+                    name: row.get(0)?,
+                    tree: row.get(1)?,
+                    passed: row.get::<_, Option<bool>>(2)?.unwrap_or(false),
+                    origin: row.get(3)?,
+                    step: row.get(4)?,
+                    report: super::check_report::Report::decode(row.get(5)?)?,
+                })
             })?
-            .collect::<rusqlite::Result<Vec<_>>>()?;
-        let mut complete = !checks.is_empty();
-        for (state, origin, step) in checks {
-            let prefix = format!("evidence/attempt-{origin}/step-{step}");
-            let report = db
-                .query_row(
-                    "SELECT id,relative_path,pruned FROM (
-                       SELECT id,relative_path,pruned_at_ms IS NOT NULL AS pruned FROM artifacts
-                       WHERE attempt_id=?1 AND relative_path GLOB ?2 AND name=?3
-                       UNION ALL SELECT a.id,a.relative_path,a.pruned_at_ms IS NOT NULL FROM artifact_observations o
-                       JOIN artifacts a ON a.id=o.artifact_id
-                       WHERE a.attempt_id=?1 AND o.relative_path GLOB ?2 AND a.name=?3 AND o.source_tree=?4
-                     ) ORDER BY id DESC",
-                    params![origin, format!("{prefix}/*"), SCREEN_REPORT, tree],
-                    |r| Ok((r.get(0)?, r.get::<_, String>(1)?, r.get::<_, bool>(2)?)),
-                )
-                .optional()?;
-            if let Some((id, relative, pruned)) = report {
-                let path = (!pruned)
-                    .then(|| super::queries::retained_artifact_path(archive, &relative))
-                    .flatten()
-                    .filter(|path| path.is_file());
-                return Ok(path.map_or(ScreenReport::Unavailable, |path| {
-                    ScreenReport::Available { id, path }
-                }));
+            .collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Resolve an exact producer-relative reference against the check's own collection.
+    pub(super) fn check_artifact(
+        &self,
+        archive: &Path,
+        (origin, step): (i64, i64),
+        tree: &str,
+        name: &str,
+    ) -> Result<Option<(i64, PathBuf)>> {
+        let prefix = format!("evidence/attempt-{origin}/step-{step}/*");
+        let stored = self.db.connection().query_row(
+            "SELECT id,relative_path,size_bytes,unavailable FROM (
+               SELECT id,relative_path,size_bytes,
+                      pruned_at_ms IS NOT NULL OR pruning_requested_at_ms IS NOT NULL AS unavailable
+               FROM artifacts WHERE attempt_id=?1 AND relative_path GLOB ?2 AND name=?3 AND source_tree=?4
+               UNION ALL
+               SELECT a.id,a.relative_path,a.size_bytes,
+                      a.pruned_at_ms IS NOT NULL OR a.pruning_requested_at_ms IS NOT NULL
+               FROM artifact_observations o JOIN artifacts a ON a.id=o.artifact_id
+               WHERE a.attempt_id=?1 AND o.relative_path GLOB ?2 AND a.name=?3 AND o.source_tree=?4
+             ) ORDER BY id DESC LIMIT 1",
+            params![origin, prefix, name, tree],
+            |r| Ok((r.get(0)?, r.get::<_, String>(1)?, r.get::<_, i64>(2)?, r.get::<_, bool>(3)?)),
+        ).optional()?;
+        Ok(stored.and_then(|(id, relative, bytes, unavailable)| {
+            if unavailable {
+                return None;
             }
-            let collection: Option<String> = db
-                .query_row(
-                    "SELECT state FROM evidence_collections
-                     WHERE attempt_id=?1 AND relative_prefix=?2 AND source_tree=?3 ORDER BY id DESC",
-                    params![origin, prefix, tree],
-                    |r| r.get(0),
-                )
-                .optional()?;
-            complete &= state == "succeeded" && collection.as_deref() == Some("complete");
+            let path = super::queries::retained_artifact_path(archive, &relative)?;
+            let metadata = path.metadata().ok()?;
+            (metadata.is_file() && Some(metadata.len()) == u64::try_from(bytes).ok())
+                .then_some((id, path))
+        }))
+    }
+
+    fn project_review_evidence(&self, attempt: i64, archive: &Path, tree: &str) -> Result<String> {
+        let mut text = String::new();
+        for check in self.review_checks(attempt)? {
+            if check.tree.as_deref() != Some(tree) {
+                continue;
+            }
+            for (suite, instructions) in check.report.review_suites() {
+                let status: std::result::Result<String, String> = if !check.passed
+                    || !check.report.complete
+                    || check.report.blocks()
+                {
+                    Err("The check did not finish with a complete passing report.".into())
+                } else if suite.evidence.as_deref() == Some("none") {
+                    Ok("The completed check declared that there is no separate evidence to inspect.".into())
+                } else if let Some(name) = suite.review_artifact() {
+                    match self.check_artifact(archive, (check.origin, check.step), tree, name)? {
+                        Some((id, path)) => Ok(format!(
+                            "Retained artifact #{id} ({name:?}) at {}. Page or search it with the evidence command.",
+                            path.display()
+                        )),
+                        None => Err(format!(
+                            "The declared artifact {name:?} is missing, pruned or could not be archived. See manifest.jsonl for collection omissions."
+                        )),
+                    }
+                } else {
+                    Err(
+                        "The suite needs an explicit artifact reference or the value 'none'."
+                            .into(),
+                    )
+                };
+                text.push_str(&format!(
+                    "Project review evidence for check {:?}, suite {:?} on the current source tree.\n{instructions}\n",
+                    check.name, suite.name
+                ));
+                match status {
+                    Ok(available) => text.push_str(&format!("{available}\n")),
+                    Err(reason) => text.push_str(&format!(
+                        "Unavailable. {reason}\nMissing required review evidence blocks acceptance. Restore the declared evidence from a complete check on this source tree.\n"
+                    )),
+                }
+            }
         }
-        Ok(if complete {
-            ScreenReport::NothingChanged
-        } else {
-            ScreenReport::Unavailable
-        })
+        Ok(text)
+    }
+
+    pub(super) fn review_artifact_outline(&self, attempt: i64) -> Result<String> {
+        let archive = self.db.state_file("")?;
+        let mut text = String::new();
+        for check in self.review_checks(attempt)? {
+            let Some(tree) = &check.tree else { continue };
+            for (suite, _) in check.report.review_suites() {
+                if let Some(name) = suite.review_artifact()
+                    && let Some((id, _)) =
+                        self.check_artifact(&archive, (check.origin, check.step), tree, name)?
+                {
+                    let location = if check.origin == attempt {
+                        "open Transcripts".into()
+                    } else {
+                        format!("retained from attempt #{}", check.origin)
+                    };
+                    text.push_str(&format!(
+                        "Check evidence: artifact #{id} · {} ({location})\n",
+                        super::visible_controls(name)
+                    ));
+                }
+            }
+        }
+        Ok(text)
     }
 
     /// Materialize a read-only snapshot for one model turn. Published logs stay in the
@@ -153,7 +190,7 @@ impl Service {
         folder: &Path,
         tree: &str,
         context: &str,
-        golden_screens: bool,
+        include_project_review: bool,
     ) -> Result<String> {
         let db = self.db.connection();
         let (task, revision): (i64, i64) = db.query_row(
@@ -200,8 +237,8 @@ impl Service {
             )?;
         }
         artifacts.flush()?;
-        let screens = if golden_screens {
-            screen_evidence(&self.screen_report(attempt, archive, tree)?)
+        let project_review = if include_project_review {
+            self.project_review_evidence(attempt, archive, tree)?
         } else {
             String::new()
         };
@@ -349,7 +386,7 @@ impl Service {
         }
         latest_file.flush()?;
         Ok(format!(
-            "Evidence packet: task #{task}, attempt #{attempt}, revision {revision}, current source tree {tree}.\nRead-only index directory: {}\n{criterion_count} criteria in criteria.jsonl; {} latest role/check records in latest.jsonl ({shown} shown below); {step_count} historical steps in steps.jsonl; {artifact_count} artifacts in artifacts.jsonl ({matching} available with matching tree).\nStart with criteria.jsonl and latest.jsonl. Inspect every criterion's proof and every unresolved critical finding; reports are complete files, not summaries. Earlier findings are hypotheses until checked against the current diff. A missing, pruned, stale or unverified source is NOT proof. Matching tree alone does not prove the check definition matches: retain the supervisor's reuse guards.\nFull review scope, owner answers, the reviewers' findings and authorized repair scope: workflow.txt. Search that file for 'Review scope', 'Recorded answers', 'Reviewers' findings' and 'Repair plan'; do not replay it wholesale. The task criteria and mandatory review bar are unchanged.\nUse the supervisor's evidence command to page/search these files; open required image paths with your image viewer. Do not concatenate archives into context. Actual inspection is mandatory for visual criteria: images in your viewer, recorded terminal screens as text.\n{screens}{truncated}Latest results (not a substitute for source inspection):\n{preview}",
+            "Evidence packet: task #{task}, attempt #{attempt}, revision {revision}, current source tree {tree}.\nRead-only index directory: {}\n{criterion_count} criteria in criteria.jsonl; {} latest role/check records in latest.jsonl ({shown} shown below); {step_count} historical steps in steps.jsonl; {artifact_count} artifacts in artifacts.jsonl ({matching} available with matching tree).\nStart with criteria.jsonl and latest.jsonl. Inspect every criterion's proof and every unresolved critical finding; reports are complete files, not summaries. Earlier findings are hypotheses until checked against the current diff. A missing, pruned, stale or unverified source is NOT proof. Matching tree alone does not prove the check definition matches: retain the supervisor's reuse guards.\nFull review scope, owner answers, the reviewers' findings and authorized repair scope: workflow.txt. Search that file for 'Review scope', 'Recorded answers', 'Reviewers' findings' and 'Repair plan'; do not replay it wholesale. The task criteria and mandatory review bar are unchanged.\nUse the supervisor's evidence command to page/search these files; open required image paths with your image viewer. Do not concatenate archives into context. Actual inspection is mandatory for visual criteria: images in your viewer, recorded terminal screens as text.\n{project_review}{truncated}Latest results (not a substitute for source inspection):\n{preview}",
             folder.display(),
             latest.len()
         ))
