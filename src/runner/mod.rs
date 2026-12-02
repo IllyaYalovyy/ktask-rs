@@ -22,6 +22,7 @@ mod failure_summary;
 pub mod fix;
 pub(crate) mod investigate;
 mod judge;
+mod knowledge;
 mod lens;
 mod log;
 mod maintenance;

@@ -88,7 +88,7 @@ fn plan(
         Task #{} revision {}\nTitle: {}\nGoal: {}\nCriteria: {:?}\nTopic #{}: {}\nSelected message #{}\nTranscript: {transcript}\n\n\
         Return one to six attributed conversation messages. Use reply_to with the question's message ID for an answer. A suggested design is a proposal. Decisions and constraints are the owner's. \
         Provide a short standalone brief of current decisions, constraints, hints and still-unanswered questions in this topic, or null if there is nothing to summarize. \
-        Reference the relevant original message IDs supplied in the transcript. {delivery}",
+        Reference the relevant original message IDs supplied in the transcript. If the transcript supports a decision or proven fix reusable across tasks in this project, propose one knowledge entry with a stable lowercase kebab-case topic, explicit applicability, exact lowercase version/environment labels (empty for all), concise guidance, why it is reusable, and the ID of the original supporting message. Use null when there is no supported reusable entry. {delivery}",
         request.task,
         request.revision,
         definition.title,
@@ -100,7 +100,7 @@ fn plan(
     );
     let schema = json!({
         "type":"object","additionalProperties":false,
-        "required":["messages","brief","references","executor_input"],
+        "required":["messages","brief","references","executor_input","knowledge"],
         "properties":{
             "messages":{"type":"array","items":{"type":"object","additionalProperties":false,
                 "required":["kind","body","reply_to"],"properties":{
@@ -110,7 +110,22 @@ fn plan(
             }},
             "brief":{"type":["string","null"]},
             "references":{"type":"array","items":{"type":"integer"}},
-            "executor_input":{"type":["string","null"]}
+            "executor_input":{"type":["string","null"]},
+            "knowledge":{"type":["object","null"],"additionalProperties":false,
+                "required":["source_message","advice"],
+                "properties":{
+                    "source_message":{"type":"integer"},
+                    "advice":{"type":"object","additionalProperties":false,
+                        "required":["kind","topic","title","applicability","version_scope","environment_scope","guidance","reusable_because"],
+                        "properties":{
+                            "kind":{"type":"string","enum":["decision","fix"]},
+                            "topic":{"type":"string"},"title":{"type":"string"},"applicability":{"type":"string"},
+                            "version_scope":{"type":"string"},"environment_scope":{"type":"string"},
+                            "guidance":{"type":"string"},"reusable_because":{"type":"string"}
+                        }
+                    }
+                }
+            }
         }
     });
     let response = readonly_proposal(

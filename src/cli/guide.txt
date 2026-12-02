@@ -249,3 +249,27 @@ RULES FOR AI CALLERS
     waiting; the supervisor owns it. Check with: ktask --json current
   - Agents working inside an attempt cannot manage tasks. They may only file a follow-up
     draft (follow-up), using the callback the supervisor provides.
+
+Project knowledge
+  ktask --json knowledge search QUERY --limit 10
+  ktask --json knowledge get ID
+  ktask knowledge search --all                 # inspect proposals, conflicts and archives
+  ktask knowledge get ID --all                 # source links, conflicts and decision history
+  ktask knowledge propose --help               # record a reusable decision or proven fix
+  ktask knowledge approve ID --reason REASON
+  ktask knowledge archive ID --reason REASON
+  ktask knowledge export FILE ID [ID ...]
+  ktask --project DEST --project-name NAME knowledge import FILE
+  ktask --project DEST --project-name NAME knowledge import FILE --apply
+  ktask knowledge schedule --hours 168         # defaults to weekly; 0 disables review
+
+Knowledge transfers use versioned JSON. Register the destination first. Import
+previews the destination and source checks. Add --keep-both to preserve divergent
+edits as separate claims. Approval or scheduled planning review checks local
+applicability and evidence. Search returns active claims with at least one confirmed source that still
+matches. Use --all to see why a claim is excluded. To resolve a conflict
+manually, archive the superseded claim with an evidence-based reason, then
+approve the surviving claim. Reuse the topic key for claims about the same
+decision. Use exact version and environment labels for different applicable
+guidance. The observer runs bounded reviews when due and
+resumes the persisted schedule when the instance starts again.

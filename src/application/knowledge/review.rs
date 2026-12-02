@@ -1,0 +1,1025 @@
+use super::*;
+use std::collections::{BTreeMap, BTreeSet};
+
+const REVIEW_LIMIT: usize = 12;
+const PRIORITY_LIMIT: usize = REVIEW_LIMIT / 2;
+const OLDER_LIMIT: usize = REVIEW_LIMIT / 4;
+const PROBE_LIMIT: usize = 2 * REVIEW_LIMIT;
+const RETRY_MS: i64 = 60 * 60 * 1000;
+
+#[derive(Clone, Debug, Serialize)]
+struct Candidate {
+    #[serde(flatten)]
+    entry: Entry,
+    sources: Vec<Observation>,
+    conflicts: Vec<(String, String)>,
+    sources_truncated: bool,
+}
+
+#[derive(Debug, Serialize)]
+pub(crate) struct Batch {
+    #[serde(skip)]
+    catalog_generation: i64,
+    #[serde(skip)]
+    root: PathBuf,
+    #[serde(skip)]
+    due_at_ms: i64,
+    #[serde(skip)]
+    probed: Vec<String>,
+    candidates: Vec<Candidate>,
+}
+
+impl Batch {
+    pub(crate) fn is_empty(&self) -> bool {
+        self.candidates.is_empty()
+    }
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Decision {
+    id: String,
+    action: Action,
+    related_id: Option<String>,
+    source_index: Option<usize>,
+    reason: String,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+enum Action {
+    Keep,
+    Activate,
+    Archive,
+    Merge,
+    Conflict,
+}
+
+impl Service {
+    pub(crate) fn knowledge_schedule(&self) -> Result<Schedule> {
+        Ok(self
+            .db
+            .connection()
+            .query_row(
+                "SELECT interval_ms,CASE WHEN interval_ms>0 THEN due_at_ms END,last_error
+             FROM knowledge_catalogs WHERE project_id=?1",
+                [self.project_id],
+                |r| {
+                    Ok(Schedule {
+                        interval_ms: r.get(0)?,
+                        due_at_ms: r.get(1)?,
+                        last_error: r.get(2)?,
+                    })
+                },
+            )
+            .optional()?
+            .unwrap_or(Schedule {
+                interval_ms: DEFAULT_INTERVAL_MS,
+                due_at_ms: None,
+                last_error: None,
+            }))
+    }
+
+    pub(crate) fn set_knowledge_schedule(
+        &mut self,
+        interval_ms: i64,
+        now: i64,
+    ) -> Result<Schedule> {
+        require(
+            matches!(self.actor.kind, ActorKind::Human),
+            "The schedule belongs to the owner",
+        )?;
+        require(
+            (0..=365 * 86_400_000).contains(&interval_ms),
+            "Review interval must be 0–365 days",
+        )?;
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        ensure_catalog(&tx, self.project_id, now)?;
+        tx.execute(
+            "UPDATE knowledge_catalogs SET interval_ms=?2,due_at_ms=?3,generation=generation+1,last_error=NULL
+             WHERE project_id=?1 AND interval_ms<>?2",
+            params![self.project_id,interval_ms,now.saturating_add(interval_ms)],
+        )?;
+        tx.commit()?;
+        self.knowledge_schedule()
+    }
+
+    pub(crate) fn prepare_knowledge_review(&self, now: i64) -> Result<Option<Batch>> {
+        let tx = self.db.connection().unchecked_transaction()?;
+        let Some(catalog) = catalog(&tx, self.project_id)? else {
+            return Ok(None);
+        };
+        let Some(due) = self
+            .knowledge_schedule()?
+            .due_at_ms
+            .filter(|due| *due <= now)
+        else {
+            return Ok(None);
+        };
+        let (mut pool, probed) = review_pool(&tx, &catalog)?;
+        let chosen = choose(&tx, &catalog, &mut pool)?;
+        let mut candidates = Vec::new();
+        for id in chosen {
+            let mut candidate = pool.remove(&id).ok_or(rusqlite::Error::InvalidQuery)?;
+            // Keep the prompt compact while retaining stable source indices for citations.
+            let mut excerpts = 0;
+            for status in [Verification::Verified, Verification::Changed] {
+                for source in candidate
+                    .sources
+                    .iter_mut()
+                    .filter(|s| s.verification == status)
+                {
+                    excerpts += 1;
+                    if excerpts > 2 {
+                        source.excerpt = None;
+                    }
+                }
+            }
+            candidates.push(candidate);
+        }
+        tx.commit()?;
+        Ok(Some(Batch {
+            catalog_generation: catalog.generation,
+            root: catalog.root,
+            due_at_ms: due,
+            probed,
+            candidates,
+        }))
+    }
+
+    pub(crate) fn finish_knowledge_review(
+        &mut self,
+        batch: &Batch,
+        model: &crate::application::ModelConfig,
+        decisions: Vec<Decision>,
+        now: i64,
+    ) -> Result<bool> {
+        let actor = Actor {
+            kind: ActorKind::Ai,
+            name: format!("planner {}", model.identifier()),
+        };
+        self.complete_knowledge_review(batch, &actor, &decisions, now)
+    }
+
+    pub(crate) fn skip_empty_knowledge_review(&mut self, batch: &Batch, now: i64) -> Result<bool> {
+        require(batch.is_empty(), "Only empty reviews can skip planning")?;
+        self.complete_knowledge_review(batch, &Actor::default(), &[], now)
+    }
+
+    fn complete_knowledge_review(
+        &mut self,
+        batch: &Batch,
+        actor: &Actor,
+        decisions: &[Decision],
+        now: i64,
+    ) -> Result<bool> {
+        let project = self.project_id;
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let Some(catalog) = matching_catalog(&tx, project, batch)? else {
+            return Ok(false);
+        };
+        let verified = validate_decisions(&tx, &catalog, batch, decisions)?;
+        let audit = Audit {
+            db: &tx,
+            project,
+            actor,
+            now,
+        };
+        apply_decisions(&audit, &catalog, &verified)?;
+        for id in &batch.probed {
+            tx.execute(
+                "UPDATE knowledge_entries SET source_checked_at_ms=?3 WHERE project_id=?1 AND id=?2",
+                params![project,id,now],
+            )?;
+        }
+        for candidate in &batch.candidates {
+            tx.execute(
+                "UPDATE knowledge_entries SET reviewed_at_ms=?3 WHERE project_id=?1 AND id=?2",
+                params![project, candidate.entry.id, now],
+            )?;
+        }
+        tx.execute(
+            "UPDATE knowledge_catalogs SET due_at_ms=?2+interval_ms,last_error=NULL,generation=generation+1
+             WHERE project_id=?1",
+            params![project,now],
+        )?;
+        tx.commit()?;
+        Ok(true)
+    }
+
+    pub(crate) fn defer_knowledge_review(
+        &self,
+        batch: &Batch,
+        error: &Error,
+        now: i64,
+    ) -> Result<()> {
+        self.db.connection().execute(
+            "UPDATE knowledge_catalogs SET last_error=?4,due_at_ms=?5+min(interval_ms,?6),
+               generation=generation+1
+             WHERE project_id=?1 AND generation=?2 AND due_at_ms=?3 AND interval_ms>0",
+            params![
+                self.project_id,
+                batch.catalog_generation,
+                batch.due_at_ms,
+                error.to_string().chars().take(400).collect::<String>(),
+                now,
+                RETRY_MS
+            ],
+        )?;
+        Ok(())
+    }
+}
+
+fn matching_catalog(db: &Connection, project: i64, batch: &Batch) -> Result<Option<Catalog>> {
+    let Some(catalog) = catalog(db, project)? else {
+        return Ok(None);
+    };
+    let matches = catalog.generation == batch.catalog_generation
+        && catalog.root == batch.root
+        && db.prepare(
+            "SELECT 1 FROM knowledge_catalogs WHERE project_id=?1 AND due_at_ms=?2 AND interval_ms>0",
+        )?.exists(params![project,batch.due_at_ms])?;
+    Ok(matches.then_some(catalog))
+}
+
+fn review_pool(
+    db: &Connection,
+    catalog: &Catalog,
+) -> Result<(BTreeMap<String, Candidate>, Vec<String>)> {
+    let project = catalog.project;
+    let select = |filter: &str, order: &str, limit: usize| -> Result<Vec<String>> {
+        Ok(db
+            .prepare(&format!(
+                "SELECT id FROM knowledge_entries WHERE project_id=?1 AND ({filter})
+             ORDER BY {order},created_at_ms,id LIMIT ?2"
+            ))?
+            .query_map(params![project, limit as i64], |row| row.get(0))?
+            .collect::<rusqlite::Result<_>>()?)
+    };
+    let probed = select(
+        "status<>'archived'",
+        "source_checked_at_ms NULLS FIRST",
+        PROBE_LIMIT,
+    )?;
+    let oldest = select(
+        "status='active'",
+        "reviewed_at_ms NULLS FIRST",
+        REVIEW_LIMIT,
+    )?;
+    let urgent = select(
+        "status IN ('proposed','conflicted')",
+        "reviewed_at_ms NULLS FIRST",
+        REVIEW_LIMIT,
+    )?;
+    let mut pool = BTreeMap::new();
+    for id in probed
+        .iter()
+        .cloned()
+        .chain(oldest)
+        .chain(urgent)
+        .collect::<BTreeSet<_>>()
+    {
+        pool.insert(id.clone(), read_candidate(db, catalog, &id)?);
+    }
+    Ok((pool, probed))
+}
+
+fn read_candidate(db: &Connection, catalog: &Catalog, id: &str) -> Result<Candidate> {
+    let links = conflicts(db, catalog.project, id)?;
+    let (sources, sources_truncated) = review_sources(db, catalog, id, true)?;
+    Ok(Candidate {
+        entry: required_entry(db, catalog.project, id)?,
+        sources,
+        conflicts: links.into_iter().take(REVIEW_LIMIT).collect(),
+        sources_truncated,
+    })
+}
+
+fn review_sources(
+    db: &Connection,
+    catalog: &Catalog,
+    id: &str,
+    excerpts: bool,
+) -> Result<(Vec<Observation>, bool)> {
+    let direct = select_sources(db, catalog.project, id, (VISIBLE_SOURCES + 1) as i64)?;
+    let truncated = direct.len() > VISIBLE_SOURCES;
+    let visible = direct
+        .iter()
+        .take(VISIBLE_SOURCES)
+        .map(|source| source.observe(db, catalog, excerpts))
+        .collect::<Result<_>>()?;
+    Ok((visible, truncated))
+}
+
+fn choose(
+    db: &Connection,
+    catalog: &Catalog,
+    pool: &mut BTreeMap<String, Candidate>,
+) -> Result<Vec<String>> {
+    let mut order: Vec<_> = pool.values().collect();
+    order.sort_by_key(|candidate| {
+        (
+            candidate.entry.reviewed_at_ms,
+            candidate.entry.created_at_ms,
+            &candidate.entry.id,
+        )
+    });
+    let id = |candidate: &&Candidate| candidate.entry.id.clone();
+    let mut chosen: Vec<_> = order
+        .iter()
+        .filter(|candidate| {
+            candidate.entry.status == Status::Active
+                && candidate
+                    .sources
+                    .iter()
+                    .any(|source| source_changed(source, &candidate.sources))
+        })
+        .take(PRIORITY_LIMIT / 2)
+        .map(id)
+        .collect();
+    chosen.extend(
+        order
+            .iter()
+            .filter(|candidate| {
+                matches!(
+                    candidate.entry.status,
+                    Status::Proposed | Status::Conflicted
+                )
+            })
+            .take(PRIORITY_LIMIT / 2)
+            .map(id),
+    );
+    let urgent = chosen.clone();
+    let older: Vec<_> = order
+        .iter()
+        .filter(|candidate| {
+            candidate.entry.status == Status::Active && !chosen.contains(&candidate.entry.id)
+        })
+        .take(OLDER_LIMIT)
+        .map(id)
+        .collect();
+    chosen.extend(older);
+
+    // Give the planner both sides of a conflict without taking the reserved active slots.
+    for id in urgent {
+        if chosen.len() == REVIEW_LIMIT {
+            break;
+        }
+        if let Some(link) = pool[&id]
+            .conflicts
+            .iter()
+            .find(|(id, _)| !chosen.contains(id))
+        {
+            chosen.push(link.0.clone());
+        }
+    }
+    for candidate in order {
+        if chosen.len() == REVIEW_LIMIT {
+            break;
+        }
+        if !chosen.contains(&candidate.entry.id) {
+            chosen.push(candidate.entry.id.clone());
+        }
+    }
+    for id in &chosen {
+        if !pool.contains_key(id) {
+            pool.insert(id.clone(), read_candidate(db, catalog, id)?);
+        }
+    }
+    Ok(chosen)
+}
+
+fn source_changed(source: &Observation, entry_sources: &[Observation]) -> bool {
+    source.supports_guidance
+        && source.verification != Verification::Verified
+        && !entry_sources.iter().any(|current| {
+            current.supports_guidance
+                && current.verification == Verification::Verified
+                && current.source.kind == source.source.kind
+                && current.source.locator == source.source.locator
+        })
+}
+
+struct Verified<'a> {
+    decision: &'a Decision,
+    subject: &'a Candidate,
+    related: Option<&'a Candidate>,
+    cited: Option<&'a Observation>,
+}
+
+fn validate_decisions<'a>(
+    db: &Connection,
+    catalog: &Catalog,
+    batch: &'a Batch,
+    decisions: &'a [Decision],
+) -> Result<Vec<Verified<'a>>> {
+    require(
+        decisions.len() <= batch.candidates.len(),
+        "The planner exceeded the review batch",
+    )?;
+    let by_id: BTreeMap<_, _> = batch
+        .candidates
+        .iter()
+        .map(|c| (c.entry.id.as_str(), c))
+        .collect();
+    let mut seen = BTreeSet::new();
+    let find = |id: &str| {
+        by_id
+            .get(id)
+            .copied()
+            .ok_or_else(|| Error::Conflict("Decision names an entry outside this review".into()))
+    };
+    let mut result = Vec::new();
+    for decision in decisions {
+        field(&decision.reason, 400, "Review reason")?;
+        require(seen.insert(&decision.id), "Use one decision per entry")?;
+        let subject = find(&decision.id)?;
+        let related = decision.related_id.as_deref().map(find).transpose()?;
+        require(
+            decision.related_id.as_ref() != Some(&decision.id),
+            "A review cannot link an entry to itself",
+        )?;
+        let cited = citation(decision, subject, related)?;
+        result.push(Verified {
+            decision,
+            subject,
+            related,
+            cited,
+        });
+    }
+    // Check every source included in the decision input again before any writes.
+    for candidate in &batch.candidates {
+        let (current, _) = review_sources(db, catalog, &candidate.entry.id, false)?;
+        require(
+            current
+                .iter()
+                .map(|s| (&s.source, &s.current_fingerprint))
+                .eq(candidate
+                    .sources
+                    .iter()
+                    .map(|s| (&s.source, &s.current_fingerprint))),
+            "Project sources changed during review",
+        )?;
+    }
+    require(
+        result
+            .iter()
+            .filter(|v| v.decision.action == Action::Merge)
+            .all(|v| {
+                v.related.is_some_and(|r| {
+                    result.iter().all(|d| {
+                        d.subject.entry.id != r.entry.id
+                            || matches!(d.decision.action, Action::Keep | Action::Activate)
+                    })
+                })
+            }),
+        "Merge into a surviving entry",
+    )?;
+    Ok(result)
+}
+
+fn citation<'a>(
+    decision: &Decision,
+    subject: &'a Candidate,
+    related: Option<&'a Candidate>,
+) -> Result<Option<&'a Observation>> {
+    let owner = if decision.action == Action::Archive {
+        related.unwrap_or(subject)
+    } else {
+        subject
+    };
+    let cited = decision
+        .source_index
+        .and_then(|index| index.checked_sub(1))
+        .and_then(|index| owner.sources.get(index))
+        .filter(|source| source.excerpt.is_some());
+    require(
+        decision.source_index.is_none() || cited.is_some(),
+        "A cited source must be in the review with current evidence",
+    )?;
+    match decision.action {
+        Action::Keep | Action::Activate => require(
+            related.is_none() && cited.is_some(),
+            "Verification requires its own current source",
+        )?,
+        Action::Merge => require(
+            cited.is_some_and(|s| s.verification == Verification::Verified)
+                && related.is_some_and(|r| {
+                    verification(&r.sources, false) == Verification::Verified
+                        && subject.entry.advice.same_dimensions(&r.entry.advice)
+                        && subject.entry.advice.kind == r.entry.advice.kind
+                }),
+            "Merging requires verified sources and the same applicability",
+        )?,
+        Action::Conflict => require(
+            related.is_some_and(|r| subject.entry.advice.overlaps(&r.entry.advice)),
+            "Conflicts require two entries with overlapping applicability",
+        )?,
+        Action::Archive => {
+            require(cited.is_some(), "Archiving requires current evidence")?;
+            if let Some(related) = related {
+                require(
+                    subject
+                        .conflicts
+                        .iter()
+                        .any(|(id, _)| *id == related.entry.id),
+                    "Only a linked conflicting claim can supply evidence for resolution",
+                )?;
+            }
+        }
+    }
+    Ok(cited)
+}
+
+fn apply_decisions(audit: &Audit<'_>, catalog: &Catalog, decisions: &[Verified<'_>]) -> Result<()> {
+    // Withdraw the claims first. Admission below examines the final remaining conflicts.
+    for item in decisions
+        .iter()
+        .filter(|item| item.decision.action == Action::Archive)
+    {
+        audit.status(
+            &item.subject.entry.id,
+            Status::Archived,
+            &review_reason(item),
+            item.related.map(|r| r.entry.id.as_str()),
+        )?;
+    }
+    for item in decisions
+        .iter()
+        .filter(|item| item.decision.action == Action::Conflict)
+    {
+        let related = &item
+            .related
+            .expect("review conflict has a related entry")
+            .entry;
+        if required_entry(audit.db, audit.project, &related.id)?.status != Status::Archived {
+            audit.conflict(&item.subject.entry.id, &related.id, &review_reason(item))?;
+        }
+    }
+    let mut merged = BTreeMap::new();
+    for item in decisions {
+        let entry = &item.subject.entry;
+        let reason = review_reason(item);
+        match item.decision.action {
+            Action::Merge => {
+                let into = &item
+                    .related
+                    .expect("review merge has a surviving entry")
+                    .entry;
+                let conflict_ids = conflicts(audit.db, audit.project, &entry.id)?;
+                for (other, reason) in conflict_ids {
+                    if other != into.id {
+                        audit.conflict(&into.id, &other, &reason)?;
+                    }
+                }
+                audit.merge(entry, into, &reason)?;
+                let witness = item.cited.expect("a merge cites evidence");
+                audit.confirm_source(&into.id, &witness.source, &reason)?;
+                merged.insert(&into.id, reason);
+            }
+            Action::Keep | Action::Activate => {
+                let cited = item.cited.expect("verification cites evidence");
+                let mut source = cited.source.clone();
+                if cited.verification == Verification::Changed {
+                    source.origin = catalog.origin.clone();
+                    source.origin_project = catalog.name.clone();
+                    source.fingerprint = cited
+                        .current_fingerprint
+                        .clone()
+                        .expect("changed source has a fingerprint");
+                }
+                audit.confirm_source(&entry.id, &source, &reason)?;
+            }
+            _ => {}
+        }
+    }
+    for (id, reason) in merged {
+        let ever_admitted = audit.db.prepare(
+            "SELECT 1 FROM knowledge_history WHERE project_id=?1 AND entry_id=?2 AND action='active'",
+        )?.exists(params![audit.project,id])?;
+        if ever_admitted {
+            let entry = required_entry(audit.db, audit.project, id)?;
+            admit(audit, catalog, &entry, &reason)?;
+        }
+    }
+    for item in decisions {
+        if matches!(item.decision.action, Action::Keep | Action::Activate) {
+            let entry = required_entry(audit.db, audit.project, &item.subject.entry.id)?;
+            if item.decision.action == Action::Activate || entry.status == Status::Active {
+                admit(audit, catalog, &entry, &review_reason(item))?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn review_reason(item: &Verified<'_>) -> String {
+    match item.cited {
+        Some(citation) => format!(
+            "{} · {} {} ({})",
+            item.decision.reason,
+            citation.source.kind.name(),
+            citation.source.locator,
+            citation.current_fingerprint.as_deref().unwrap_or_default(),
+        ),
+        None => item.decision.reason.clone(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{application::ModelConfig, storage::Database};
+    use std::{fs, path::Path};
+
+    fn record(
+        service: &mut Service,
+        topic: &str,
+        guidance: &str,
+        source: &str,
+        version: &str,
+    ) -> Result<String> {
+        service.propose_knowledge(
+            Advice {
+                kind: EntryKind::Fix,
+                topic: topic.into(),
+                title: topic.into(),
+                applicability: "Local checkpoint files".into(),
+                version_scope: version.into(),
+                environment_scope: "linux".into(),
+                guidance: guidance.into(),
+                reusable_because: "Checkpoint writes can be interrupted in any task".into(),
+            },
+            Kind::File,
+            source.into(),
+        )
+    }
+
+    fn open(state: &Path, root: &Path) -> Result<Service> {
+        Service::open(Database::open_in(state)?, root, Some("knowledge"))
+    }
+
+    fn write_review_sources(root: &Path) -> Result<()> {
+        for (name, body) in [
+            ("safe", "Write checkpoints with atomic rename."),
+            ("dup", "Always use an atomic rename for a checkpoint."),
+            (
+                "obsolete",
+                "Use a sidecar journal before moving a checkpoint.",
+            ),
+            ("conflict-a", "Enable verification before restart."),
+            ("conflict-b", "Disable verification before restart."),
+            ("variant", "Use config version 2 for recovery."),
+            (
+                "older",
+                "Write out a manifest before publishing an archive.",
+            ),
+            (
+                "proven",
+                "The primary docs are authoritative. Set debug off.",
+            ),
+            ("wrong", "Old debug notes incorrectly say to turn debug on."),
+        ] {
+            fs::write(root.join(name), body)?;
+        }
+        Ok(())
+    }
+
+    fn review_decision(
+        id: &str,
+        action: Action,
+        related_id: Option<&String>,
+        reason: &str,
+    ) -> Decision {
+        Decision {
+            id: id.into(),
+            action,
+            related_id: related_id.cloned(),
+            source_index: Some(1),
+            reason: reason.into(),
+        }
+    }
+
+    fn detail(service: &Service, id: &str) -> Result<Detail> {
+        Ok(service
+            .get_knowledge(id, true)?
+            .expect("fixture entry exists"))
+    }
+
+    fn assert_active_guidance(service: &Service, expected: [&str; 4]) -> Result<()> {
+        let rows = service.search_knowledge("", 20, false)?;
+        let active: BTreeSet<_> = rows.iter().map(|summary| summary.id.as_str()).collect();
+        assert_eq!(active, BTreeSet::from(expected));
+        Ok(())
+    }
+
+    #[test]
+    fn controlled_clock_reopens_due_review_and_applies_each_evidence_decision_once() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let state = temp.path().join("state");
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        write_review_sources(&root)?;
+        let mut service = open(&state, &root)?;
+        service.set_knowledge_schedule(1000, 10_000)?;
+        let main = record(&mut service, "atomic", "Use atomic rename", "safe", "")?;
+        service.decide_knowledge(&main, true, "Source supports the checkpoint rule")?;
+        let duplicate = record(
+            &mut service,
+            "atomic",
+            "Rename checkpoints atomically",
+            "dup",
+            "",
+        )?;
+        let obsolete = record(
+            &mut service,
+            "sidecar",
+            "Use a sidecar journal",
+            "obsolete",
+            "",
+        )?;
+        service.decide_knowledge(&obsolete, true, "Previous journal design")?;
+        let a = record(
+            &mut service,
+            "verify",
+            "Enable verification",
+            "conflict-a",
+            "1",
+        )?;
+        service.decide_knowledge(&a, true, "First source")?;
+        let b = record(
+            &mut service,
+            "verify",
+            "Disable verification",
+            "conflict-b",
+            "1",
+        )?;
+        let variant = record(
+            &mut service,
+            "verify",
+            "Use config version 2",
+            "variant",
+            "2",
+        )?;
+        service.decide_knowledge(&variant, true, "Applies to v2 only")?;
+        let old = record(
+            &mut service,
+            "manifest",
+            "Write an archive manifest",
+            "older",
+            "",
+        )?;
+        service.decide_knowledge(&old, true, "Applies to every archive")?;
+        let winner = record(&mut service, "debug", "Disable debug", "proven", "")?;
+        let loser = record(&mut service, "debug", "Enable debug", "wrong", "")?;
+        service.db.connection().execute(
+            "UPDATE knowledge_entries SET reviewed_at_ms=42,source_checked_at_ms=42 WHERE id=?1",
+            [&old],
+        )?;
+        fs::write(
+            root.join("obsolete"),
+            "The checkpoint sidecar has been removed.",
+        )?;
+        assert!(
+            service.get_knowledge(&obsolete, false)?.is_none(),
+            "changed evidence is immediately suppressed"
+        );
+        assert!(service.prepare_knowledge_review(10_999)?.is_none());
+        let abandoned = service.prepare_knowledge_review(11_000)?.unwrap();
+        drop(service);
+
+        let mut service = open(&state, &root)?;
+        assert_eq!(service.knowledge_schedule()?.due_at_ms, Some(11_000));
+        let batch = service.prepare_knowledge_review(11_000)?.unwrap();
+        let actions = || {
+            vec![
+                review_decision(
+                    &duplicate,
+                    Action::Merge,
+                    Some(&main),
+                    "Both current sources prescribe an atomic rename",
+                ),
+                review_decision(
+                    &obsolete,
+                    Action::Archive,
+                    None,
+                    "Current source confirms the sidecar was removed",
+                ),
+                review_decision(
+                    &a,
+                    Action::Conflict,
+                    Some(&b),
+                    "The two v1 verification sources give equally applicable opposing rules",
+                ),
+                review_decision(
+                    &old,
+                    Action::Keep,
+                    None,
+                    "The archive still needs its manifest",
+                ),
+                review_decision(
+                    &loser,
+                    Action::Archive,
+                    Some(&winner),
+                    "The primary current documentation contradicts the old notes",
+                ),
+                review_decision(
+                    &winner,
+                    Action::Activate,
+                    None,
+                    "Authoritative local instructions keep debug off",
+                ),
+            ]
+        };
+        let model = ModelConfig {
+            provider: "codex".into(),
+            model: "planning".into(),
+            effort: None,
+        };
+
+        // A provider response from before a source update cannot publish any decisions.
+        fs::write(
+            root.join("older"),
+            "The archive must still contain its original manifest.",
+        )?;
+        assert!(
+            service
+                .finish_knowledge_review(&abandoned, &model, actions(), 11_000)
+                .is_err()
+        );
+        assert_eq!(service.knowledge_schedule()?.due_at_ms, Some(11_000));
+        assert_eq!(
+            service
+                .get_knowledge(&duplicate, true)?
+                .unwrap()
+                .entry
+                .status,
+            Status::Conflicted
+        );
+        fs::write(
+            root.join("older"),
+            "Write out a manifest before publishing an archive.",
+        )?;
+
+        assert!(service.finish_knowledge_review(&batch, &model, actions(), 11_000)?);
+        assert_active_guidance(&service, [&main, &variant, &old, &winner])?;
+        let saved = detail(&service, &main)?;
+        assert_eq!(saved.sources.len(), 2);
+        assert!(
+            saved
+                .history
+                .iter()
+                .any(|h| h.related_id.as_deref() == Some(&duplicate) && h.action == "merged")
+        );
+        let archived = detail(&service, &obsolete)?;
+        assert_eq!(archived.entry.status, Status::Archived);
+        assert!(archived.entry.reason.contains("sidecar was removed"));
+        let conflict = detail(&service, &a)?;
+        assert_eq!(conflict.entry.status, Status::Conflicted);
+        assert_eq!(conflict.conflicts[0].id, b);
+        assert_eq!(conflict.conflicts[0].advice.version_scope, "1");
+        assert_eq!(
+            conflict.conflicts[0].sources[0].source.locator,
+            "conflict-b"
+        );
+        assert_eq!(detail(&service, &old)?.entry.reviewed_at_ms, Some(11_000));
+        assert_eq!(detail(&service, &loser)?.entry.status, Status::Archived);
+        assert_eq!(service.knowledge_schedule()?.due_at_ms, Some(12_000));
+
+        drop(service);
+        let mut service = open(&state, &root)?;
+        assert!(!service.finish_knowledge_review(&batch, &model, actions(), 11_000)?);
+        assert_eq!(detail(&service, &main)?, saved);
+        assert_eq!(detail(&service, &obsolete)?, archived);
+        assert!(service.prepare_knowledge_review(11_999)?.is_none());
+        let again = service.prepare_knowledge_review(12_000)?.unwrap();
+        assert!(service.finish_knowledge_review(
+            &again,
+            &model,
+            vec![review_decision(
+                &a,
+                Action::Conflict,
+                Some(&b),
+                "The two v1 verification sources give equally applicable opposing rules"
+            ),],
+            12_000
+        )?);
+        assert_eq!(detail(&service, &a)?.history, conflict.history);
+        Ok(())
+    }
+
+    #[test]
+    fn merging_a_proposal_preserves_its_link_without_confirming_its_evidence() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        fs::write(root.join("proof"), "Rename a checkpoint atomically")?;
+        fs::write(root.join("unrelated"), "Unrelated local configuration")?;
+        let mut service = open(&temp.path().join("state"), &root)?;
+        let first = record(&mut service, "atomic", "Rename atomically", "proof", "")?;
+        service.decide_knowledge(&first, true, "Supports atomic rename")?;
+        let duplicate = record(&mut service, "atomic", "Rename atomically", "unrelated", "")?;
+        assert_eq!(
+            service
+                .get_knowledge(&duplicate, true)?
+                .unwrap()
+                .entry
+                .status,
+            Status::Archived
+        );
+        let merged = service.get_knowledge(&first, true)?.unwrap();
+        assert_eq!(merged.sources.len(), 2);
+        let added_source = merged
+            .sources
+            .iter()
+            .find(|source| source.source.locator == "unrelated")
+            .unwrap();
+        assert!(!added_source.supports_guidance);
+        fs::remove_file(root.join("proof"))?;
+        assert!(service.search_knowledge("atomic", 20, false)?.is_empty());
+        assert!(service.get_knowledge(&first, false)?.is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn restoring_a_source_cannot_reopen_conflicting_default_guidance() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        fs::write(root.join("original"), "Keep the original setting")?;
+        fs::write(root.join("alternative"), "Use the alternative setting")?;
+        let mut service = open(&temp.path().join("state"), &root)?;
+        let first = record(&mut service, "settings", "Keep original", "original", "")?;
+        service.decide_knowledge(&first, true, "Original source")?;
+        fs::remove_file(root.join("original"))?;
+        assert!(service.search_knowledge("settings", 20, false)?.is_empty());
+        let second = record(
+            &mut service,
+            "settings",
+            "Use alternative",
+            "alternative",
+            "",
+        )?;
+        fs::write(root.join("original"), "Keep the original setting")?;
+        assert!(service.search_knowledge("settings", 20, false)?.is_empty());
+        let conflict = service.get_knowledge(&second, true)?.unwrap();
+        assert_eq!(conflict.entry.status, Status::Conflicted);
+        assert_eq!(conflict.conflicts[0].id, first);
+        Ok(())
+    }
+
+    #[test]
+    fn bounded_review_rotates_sources_and_reserves_room_for_older_entries() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let state = temp.path().join("state");
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        fs::write(root.join("source"), "Current instructions")?;
+        let mut service = open(&state, &root)?;
+        service.set_knowledge_schedule(1000, 10_000)?;
+        let older = record(
+            &mut service,
+            "very-old",
+            "Older active guidance",
+            "source",
+            "",
+        )?;
+        service.decide_knowledge(&older, true, "Repeated recovery advice")?;
+        service.db.connection().execute(
+            "UPDATE knowledge_entries SET created_at_ms=1,reviewed_at_ms=10,source_checked_at_ms=10 WHERE id=?1",
+            [&older],
+        )?;
+        let mut ids = Vec::new();
+        for index in 0..30 {
+            ids.push(record(
+                &mut service,
+                &format!("case-{index}"),
+                "New decision",
+                "source",
+                "",
+            )?);
+        }
+        let model = ModelConfig {
+            provider: "codex".into(),
+            model: "planning".into(),
+            effort: None,
+        };
+        let mut seen = BTreeSet::new();
+        for now in (11_000..=15_000).step_by(1000) {
+            let batch = service.prepare_knowledge_review(now)?.unwrap();
+            assert_eq!(batch.candidates.len(), REVIEW_LIMIT);
+            assert_eq!(batch.probed.len(), PROBE_LIMIT);
+            seen.extend(batch.candidates.iter().map(|c| c.entry.id.clone()));
+            service.finish_knowledge_review(&batch, &model, Vec::new(), now)?;
+        }
+        assert!(seen.contains(&older));
+        assert!(ids.iter().all(|id| seen.contains(id)));
+        Ok(())
+    }
+}

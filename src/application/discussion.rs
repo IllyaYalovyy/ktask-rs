@@ -93,6 +93,15 @@ pub(crate) struct PlannerReply {
     pub brief: Option<String>,
     pub references: Vec<i64>,
     pub executor_input: Option<String>,
+    #[serde(default)]
+    pub knowledge: Option<KnowledgeProposal>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct KnowledgeProposal {
+    pub advice: knowledge::Advice,
+    pub source_message: i64,
 }
 
 #[derive(Deserialize)]
@@ -349,6 +358,40 @@ impl Service {
                     kind: message.kind,
                     body: &message.body,
                     reply_to,
+                    planning: None,
+                },
+                Some(request.id),
+            )?;
+        }
+        if let Some(proposal) = reply.knowledge {
+            validate_reply(
+                &tx,
+                request.task,
+                request.topic,
+                MessageKind::Comment,
+                Some(proposal.source_message),
+            )?;
+            let id = knowledge::propose_from_discussion(
+                &tx,
+                self.project_id,
+                &actor,
+                proposal.advice,
+                request.task,
+                proposal.source_message,
+            )?;
+            append(
+                &tx,
+                request.task,
+                request.topic,
+                request.revision,
+                &actor,
+                Post {
+                    kind: MessageKind::Proposal,
+                    body: &format!(
+                        "Knowledge proposal {id} · source message #{}",
+                        proposal.source_message
+                    ),
+                    reply_to: Some(proposal.source_message),
                     planning: None,
                 },
                 Some(request.id),

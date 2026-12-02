@@ -11,9 +11,9 @@
 │  Agent network: Ena╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Baseline checks: E│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Delivery: direct  │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Storage: task outp│Allocated: 950272 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│  Project checks: 0 │reusable SQLite: 0 · protected: 950272 bytes                                │                    │
-│  Project profile: N│SQLite: 888832 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Storage: task outp│Allocated: 1015808 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Project checks: 0 │reusable SQLite: 0 · protected: 1015808 bytes                               │                    │
+│  Project profile: N│SQLite: 954368 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
 │  Default review len│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
 │  Planning model: cl│referenced by reused checks · 0 bytes of open work                          │                    │
 │  Execution model: c│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -54,9 +54,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: Ena╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Baseline checks: E│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Delivery: direct  │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Storage: task outp│Allocated: 950272 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│  Project checks: 0 │reusable SQLite: 0 · protected: 950272 bytes                                │                    │
-│  Project profile: N│SQLite: 888832 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Storage: task outp│Allocated: 1015808 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Project checks: 0 │reusable SQLite: 0 · protected: 1015808 bytes                               │                    │
+│  Project profile: N│SQLite: 954368 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
 │  Default review len│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
 │  Planning model: cl│referenced by reused checks · 0 bytes of open work                          │                    │
 │  Execution model: c│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -97,9 +97,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: Ena╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Baseline checks: E│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Delivery: direct  │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Storage: task outp│Allocated: 958464 bytes in 10 files/directories · eligible files: 0 ·       │                    │
-│  Project checks: 0 │reusable SQLite: 0 · protected: 958464 bytes                                │                    │
-│  Project profile: N│SQLite: 888832 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Storage: task outp│Allocated: 1024000 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Project checks: 0 │reusable SQLite: 0 · protected: 1024000 bytes                               │                    │
+│  Project profile: N│SQLite: 954368 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
 │  Default review len│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
 │  Planning model: cl│referenced by reused checks · 0 bytes of open work                          │                    │
 │  Execution model: c│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -168,9 +168,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project╭ Storage retention ─────────────────────────────────────────────────────────╮
 ← → Scope · ↑│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │  [Enter Edit]
 ╭ Config · Th│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│› Mouse: Ena│Allocated: 966656 bytes in 10 files/directories · eligible files: 0 ·       │             │
-│  Planner ap│reusable SQLite: 0 · protected: 966656 bytes                                │             │
-│  Agent netw│SQLite: 888832 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│› Mouse: Ena│Allocated: 1032192 bytes in 10 files/directories · eligible files: 0 ·      │             │
+│  Planner ap│reusable SQLite: 0 · protected: 1032192 bytes                               │             │
+│  Agent netw│SQLite: 954368 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
 │  Baseline c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Delivery: │referenced by reused checks · 0 bytes of open work                          │             │
 │  Storage: t│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
@@ -201,9 +201,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project╭ Storage retention ─────────────────────────────────────────────────────────╮
 ← → Scope · ↑│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │  [Enter Edit]
 ╭ Config · Th│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│› Mouse: Ena│Allocated: 966656 bytes in 10 files/directories · eligible files: 0 ·       │             │
-│  Planner ap│reusable SQLite: 0 · protected: 966656 bytes                                │             │
-│  Agent netw│SQLite: 888832 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│› Mouse: Ena│Allocated: 1032192 bytes in 10 files/directories · eligible files: 0 ·      │             │
+│  Planner ap│reusable SQLite: 0 · protected: 1032192 bytes                               │             │
+│  Agent netw│SQLite: 954368 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
 │  Baseline c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Delivery: │referenced by reused checks · 0 bytes of open work                          │             │
 │  Storage: t│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
@@ -233,10 +233,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · no q╭ Storage retention ─────────────────────────────────────────────────────────╮
  This project│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
 ← → Scope · ↑│Artifacts: 0 logical bytes · 0 distinct bytes                               │  [Enter Edit]
-╭ Config · Th│Allocated: 5160960 bytes in 11 files/directories · eligible files: 0 ·      │─────────────╮
-│› Mouse: Ena│reusable SQLite: 0 · protected: 5160960 bytes · WORK PAUSED AT CAPACITY     │             │
+╭ Config · Th│Allocated: 5226496 bytes in 11 files/directories · eligible files: 0 ·      │─────────────╮
+│› Mouse: Ena│reusable SQLite: 0 · protected: 5226496 bytes · WORK PAUSED AT CAPACITY     │             │
 │  Planner ap│RESERVE                                                                     │             │
-│  Agent netw│SQLite: 888832 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
+│  Agent netw│SQLite: 954368 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
 │  Baseline c│directories: 4                                                              │             │
 │  Delivery: │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Storage: t│referenced by reused checks · 0 bytes of open work                          │             │

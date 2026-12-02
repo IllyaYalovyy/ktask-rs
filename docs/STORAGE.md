@@ -327,6 +327,20 @@ erDiagram
     attempt_steps o|--o{ discussion_requests : "offered_step"
 ```
 
+### Project knowledge
+
+```mermaid
+erDiagram
+    projects ||--o| knowledge_catalogs : "project_id"
+    knowledge_catalogs ||--o{ knowledge_entries : "project_id"
+    knowledge_entries ||--o{ knowledge_sources : "project_id, entry_id"
+    knowledge_entries ||--o{ knowledge_conflicts : "project_id, first_id"
+    knowledge_entries ||--o{ knowledge_conflicts : "project_id, second_id"
+    knowledge_entries ||--o{ knowledge_history : "project_id, entry_id"
+    knowledge_catalogs ||--o{ knowledge_imports : "project_id"
+    knowledge_entries ||--o{ knowledge_imports : "project_id, entry_id"
+```
+
 ### Evidence
 
 ```mermaid
@@ -1269,6 +1283,121 @@ Time and cost one agent report or fix of a project may use. A missing row means 
 
 - PK `(project_id)`.
 - FK `(project_id)` → `projects(id)`.
+
+### knowledge_catalogs
+
+Per-project maintenance schedule and a stable identity for portable source links.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Registered project. |
+| `origin` | TEXT | no | Random catalog identity, stable across project moves and renames. |
+| `interval_ms` | INTEGER | no | Review interval. Zero disables scheduling. |
+| `due_at_ms` | INTEGER | no | Persisted due time for the next review. |
+| `generation` | INTEGER | no | Guards applying a review against changes since its input was captured. |
+| `last_error` | TEXT | yes | Reason the previous review was deferred. |
+
+- PK `(project_id)`.
+- FK `(project_id)` → `projects(id)` ON DELETE CASCADE.
+
+### knowledge_conflicts
+
+Unordered pairs of overlapping claims that need resolution. Archived claims remain linked for history.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Owning project. |
+| `first_id` | TEXT | no | Lexicographically first entry. |
+| `second_id` | TEXT | no | Lexicographically second entry. |
+| `reason` | TEXT | no | Why the claims conflict. |
+
+- PK `(project_id, first_id, second_id)`.
+- FK `(project_id, first_id)` → `knowledge_entries(project_id, id)` ON DELETE CASCADE.
+- FK `(project_id, second_id)` → `knowledge_entries(project_id, id)` ON DELETE CASCADE.
+- Index `ix_knowledge_conflict_second` on `(project_id, second_id)`.
+
+### knowledge_entries
+
+One reusable decision or fix, with scope and provenance preserved on import.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Destination project. |
+| `id` | TEXT | no | Stable ID in this project. |
+| `origin_id` | TEXT | no | ID at the source of the entry. |
+| `origin` | TEXT | no | Original catalog identity. |
+| `origin_project` | TEXT | no | Project name at authorship. |
+| `author_kind` | TEXT | no | Human or AI. |
+| `author` | TEXT | no | Person or model recorded as author. |
+| `kind` | TEXT | no | Decision or fix. |
+| `topic` | TEXT | no | Stable key used to detect overlapping claims. |
+| `title` | TEXT | no | Search summary. |
+| `applicability` | TEXT | no | Where the guidance applies. |
+| `version_scope` | TEXT | no | Exact version label or empty for all. |
+| `environment_scope` | TEXT | no | Exact environment label or empty for all. |
+| `guidance` | TEXT | no | The decision or fix. |
+| `reusable_because` | TEXT | no | Why the guidance is useful beyond one task. |
+| `status` | TEXT | no | Proposed, active, conflicted or archived. |
+| `created_at_ms` | INTEGER | no | Creation in the current catalog. |
+| `reviewed_at_ms` | INTEGER | yes | Last scheduled review that considered the entry. |
+| `source_checked_at_ms` | INTEGER | yes | Last time the scheduler reached the entry in its source rotation. |
+| `reason` | TEXT | no | Reason for the current status. |
+
+- PK `(project_id, id)`.
+- FK `(project_id)` → `knowledge_catalogs(project_id)` ON DELETE CASCADE.
+- Index `ix_knowledge_topic` on `(project_id, topic, status)`.
+
+### knowledge_history
+
+Attribution, rationale and linked entries for decisions, merges and source updates.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `seq` | INTEGER | no | History sequence. |
+| `project_id` | INTEGER | no | Owning project. |
+| `entry_id` | TEXT | no | Entry altered. |
+| `occurred_at_ms` | INTEGER | no | Decision time. |
+| `actor_kind` | TEXT | no | Human or AI. |
+| `actor` | TEXT | no | Author of the change. |
+| `action` | TEXT | no | Change recorded. |
+| `reason` | TEXT | no | Reason and any cited evidence. |
+| `related_id` | TEXT | yes | ID of a merged or conflicting claim. |
+
+- PK `(seq)`.
+- FK `(project_id, entry_id)` → `knowledge_entries(project_id, id)` ON DELETE CASCADE.
+- Index `ix_knowledge_history_entry` on `(project_id, entry_id, seq)`.
+
+### knowledge_imports
+
+Idempotency receipts for applying portable entries to a particular project.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Destination catalog. |
+| `entry_digest` | TEXT | no | SHA-256 of the canonical portable entry. |
+| `entry_id` | TEXT | no | Destination entry selected by the import. |
+
+- PK `(project_id, entry_digest)`.
+- FK `(project_id)` → `knowledge_catalogs(project_id)` ON DELETE CASCADE.
+- FK `(project_id, entry_id)` → `knowledge_entries(project_id, id)` ON DELETE CASCADE.
+
+### knowledge_sources
+
+Source links retain origin and exact versions. A discussion locator resolves only in its original catalog.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Project storing the claim. |
+| `entry_id` | TEXT | no | Entry the source supports. |
+| `origin` | TEXT | no | Source catalog identity. |
+| `origin_project` | TEXT | no | Source project name when recorded. |
+| `kind` | TEXT | no | File, commit or discussion. |
+| `locator` | TEXT | no | Relative path, full commit ID, or task/message ID pair. |
+| `fingerprint` | TEXT | no | SHA-256 of the reviewed source content. |
+| `supports_guidance` | INTEGER | no | Local confirmation that this source supports the claim. |
+
+- PK `(project_id, entry_id, origin, kind, locator, fingerprint)`.
+- FK `(project_id, entry_id)` → `knowledge_entries(project_id, id)` ON DELETE CASCADE.
 
 ### lens_review_findings
 

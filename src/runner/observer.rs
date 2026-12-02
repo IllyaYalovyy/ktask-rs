@@ -9,7 +9,7 @@ use crate::{
         investigation::AgentKind,
         lifecycle::State,
         now_ms,
-        session::{ExecutionSession, ORPHANED},
+        session::{ExecutionSession, ORPHANED, ObservedProject},
         stop::unresolvable,
     },
     instance::{Instance, Paths},
@@ -148,7 +148,7 @@ impl Projects {
             match snapshot {
                 Ok(projects) => {
                     self.available
-                        .retain(|id, _| projects.iter().any(|(candidate, ..)| candidate == id));
+                        .retain(|id, _| projects.iter().any(|project| project.id == *id));
                     if projects.is_empty() && idle && self.running.is_empty() {
                         return Ok(());
                     }
@@ -187,11 +187,21 @@ impl Projects {
     fn dispatch(
         &mut self,
         paths: &Paths,
-        mut projects: Vec<(i64, String, bool)>,
+        mut projects: Vec<ObservedProject>,
         stop: &Arc<AtomicBool>,
     ) {
-        projects.sort_by_key(|(id, ..)| (*id <= self.last_dispatched, *id));
-        for (id, name, planning) in projects {
+        projects.sort_by_key(|project| (project.id <= self.last_dispatched, project.id));
+        for ObservedProject {
+            id,
+            name,
+            planning,
+            queue,
+            knowledge_due,
+        } in projects
+        {
+            if !planning && !queue && !knowledge_due {
+                continue;
+            }
             if self.running.len() >= PARALLEL_PROJECTS {
                 break;
             }
@@ -231,6 +241,8 @@ impl Projects {
                 thread::spawn(move || {
                     let result = if planning {
                         super::discussion::plan_next(&mut service.service, &paths, &stop)
+                    } else if knowledge_due {
+                        super::knowledge::review_next(&mut service.service, &paths, &stop)
                     } else {
                         reconcile(&paths, &mut service, &stop)
                     };

@@ -145,6 +145,8 @@ fn scope(command: &Command) -> Scope {
             AgentAction::List | AgentAction::Show { .. } => Read,
             _ => Refused("a fix does not start, stop or reconfigure agent runs"),
         },
+        Command::Knowledge { action } if super::knowledge::worker_lookup(action).is_some() => Read,
+        Command::Knowledge { .. } => Refused("a fix only reads active project guidance"),
         Command::Discussion { action: None, .. } => Read,
         Command::Discussion { .. } => {
             Refused("a fix does not speak for the owner in a task discussion")

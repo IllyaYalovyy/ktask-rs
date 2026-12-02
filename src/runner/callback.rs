@@ -67,6 +67,10 @@ enum Request {
         token: String,
         requirement: Requirement,
     },
+    Knowledge {
+        token: String,
+        lookup: crate::cli::knowledge::Lookup,
+    },
     Fix {
         token: String,
         args: Vec<String>,
@@ -104,6 +108,25 @@ pub fn dependency(token: &str, requirement: &Requirement) -> Result<i64> {
         token: token.into(),
         requirement: requirement.clone(),
     })
+}
+
+pub fn knowledge(token: &str, lookup: crate::cli::knowledge::Lookup) -> Result<serde_json::Value> {
+    let reply = exchange(
+        Request::Knowledge {
+            token: token.into(),
+            lookup,
+        },
+        Duration::from_secs(15),
+    )?;
+    let output = reply.output.ok_or_else(|| {
+        Error::Conflict(
+            reply
+                .error
+                .unwrap_or_else(|| "Knowledge callback returned no result".into()),
+        )
+    })?;
+    serde_json::from_slice(&output.stdout)
+        .map_err(|error| Error::Conflict(format!("Invalid knowledge callback reply: {error}")))
 }
 
 /// One command of an agent fix: a ktask command or one of the fix's own record words.
@@ -287,6 +310,7 @@ fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Resp
     let token = match &request {
         Request::FollowUp { token, .. }
         | Request::Dependency { token, .. }
+        | Request::Knowledge { token, .. }
         | Request::Fix { token, .. } => token,
     };
     if *token != capability.token {
@@ -355,6 +379,20 @@ fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Resp
             error: None,
             output: None,
         }),
+        Request::Knowledge { token, lookup } => {
+            service.require_knowledge_worker(capability.task, capability.attempt, &token)?;
+            let result = lookup.read(&service)?;
+            let stdout = serde_json::to_vec(&result).map_err(std::io::Error::other)?;
+            Ok(Response {
+                id: None,
+                error: None,
+                output: Some(Output {
+                    code: 0,
+                    stdout,
+                    stderr: Vec::new(),
+                }),
+            })
+        }
         Request::Fix { .. } => Err(Error::Conflict("No agent fix owns this callback".into())),
     }
 }

@@ -4,6 +4,7 @@ mod category;
 mod discussion;
 mod evidence;
 mod execute;
+pub(crate) mod knowledge;
 mod lens;
 mod output;
 mod pause_all;
@@ -416,6 +417,15 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             },
             cli.json,
         );
+    }
+    if let Command::Knowledge { action } = command
+        && let Some(token) = &cli.worker_token
+    {
+        let lookup = knowledge::worker_lookup(action).ok_or_else(|| {
+            Failure::usage("Workers can only search and get verified project guidance")
+        })?;
+        let data = crate::runner::callback::knowledge(token, lookup)?;
+        return emit(knowledge::lookup_reply(data)?, cli.json);
     }
     // Import registers the folder inside its own transaction, and its preview registers
     // nothing, so neither opens the project first.
@@ -841,18 +851,30 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
 }
 
 fn validate(cli: &Cli) -> Result<()> {
-    let callback = matches!(
-        cli.command,
-        Some(Command::FollowUp { .. } | Command::DependencyRequest { .. } | Command::InFix { .. })
-    );
+    let knowledge_lookup = matches!(&cli.command, Some(Command::Knowledge { action })
+        if cli.worker_token.is_some() && knowledge::worker_lookup(action).is_some());
+    if knowledge_lookup && cli.project.is_some() {
+        return Err(Failure::usage(
+            "Worker knowledge lookups use the capability's project; omit --project",
+        ));
+    }
+    let callback = knowledge_lookup
+        || matches!(
+            cli.command,
+            Some(
+                Command::FollowUp { .. }
+                    | Command::DependencyRequest { .. }
+                    | Command::InFix { .. }
+            )
+        );
     if std::env::var_os("KTASK_WORKER_CALLBACK").is_some() && !callback {
         return Err(Failure::usage(
-            "Workers may only request follow-up drafts or missing dependencies; an agent fix runs ktask commands through fix-command",
+            "Workers may only search project guidance, request follow-up drafts or report missing dependencies; an agent fix runs ktask commands through fix-command",
         ));
     }
     if cli.worker_token.is_some() != callback {
         return Err(Failure::usage(
-            "Follow-up and dependency-request callbacks require --worker-token and a live worker",
+            "Worker callbacks require --worker-token and a live worker",
         ));
     }
     if cli.worker_token.is_some()

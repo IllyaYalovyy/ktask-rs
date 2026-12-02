@@ -653,6 +653,7 @@ pub(super) fn command(
     command: &Command,
 ) -> Result<Reply> {
     match command {
+        Command::Knowledge { action } => super::knowledge::command(service, action),
         Command::Discussion { target, action } => {
             super::discussion::command(service, target, action.as_ref())
         }

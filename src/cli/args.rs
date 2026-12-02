@@ -321,6 +321,11 @@ pub enum Switch {
 
 #[derive(Subcommand)]
 pub enum Command {
+    /// Find and maintain guidance belonging to the selected project.
+    Knowledge {
+        #[command(subcommand)]
+        action: KnowledgeAction,
+    },
     /// Read or contribute to the planner conversation on a task.
     Discussion {
         #[command(flatten)]
@@ -920,6 +925,117 @@ pub enum Command {
     },
     /// Project counts, active and waiting time, recorded token usage, and cost.
     Stats,
+}
+
+#[derive(Subcommand)]
+pub enum KnowledgeAction {
+    /// Search concise summaries of verified project guidance.
+    Search {
+        /// Words to match against guidance, titles and applicability. Omit to browse.
+        #[arg(default_value = "")]
+        query: String,
+        /// Maximum number of summaries to return (1 to 20).
+        #[arg(long, default_value_t = 10, value_parser = clap::value_parser!(u32).range(1..=20))]
+        limit: u32,
+        /// Include proposals, conflicts and archived guidance for owner inspection.
+        #[arg(long)]
+        all: bool,
+    },
+    /// Open one entry by its stable ID.
+    Get {
+        /// Stable entry ID from search.
+        id: String,
+        /// Include inactive entries and show conflicts and decision history.
+        #[arg(long)]
+        all: bool,
+    },
+    /// Propose one reusable decision or fix against a current source.
+    Propose {
+        /// Whether the entry records a decision or a proven fix.
+        #[arg(long, value_enum)]
+        kind: KnowledgeKind,
+        /// Stable lowercase key shared by claims about the same decision or fix.
+        #[arg(long)]
+        topic: String,
+        /// Short title shown in search results.
+        #[arg(long)]
+        title: String,
+        /// Describe where and when the guidance applies.
+        #[arg(long)]
+        applicability: String,
+        /// Exact lowercase version label. Omit for guidance that applies across versions.
+        #[arg(long, default_value = "")]
+        version_scope: String,
+        /// Exact lowercase environment label. Omit for guidance that applies across environments.
+        #[arg(long, default_value = "")]
+        environment_scope: String,
+        /// The decision to follow or the fix to reuse.
+        #[arg(long)]
+        guidance: String,
+        /// Why the guidance matters beyond the originating task.
+        #[arg(long)]
+        reusable_because: String,
+        /// What kind of evidence the source points to.
+        #[arg(long, value_enum)]
+        source_kind: KnowledgeSource,
+        /// Repository-relative file, full commit ID, or task/message.
+        #[arg(long)]
+        source: String,
+    },
+    /// Admit a source-backed claim after confirming its applicability and reusable value.
+    Approve {
+        /// Stable ID of the entry to approve.
+        id: String,
+        /// Why the evidence supports using this guidance in the project.
+        #[arg(long)]
+        reason: String,
+    },
+    /// Withdraw a claim while retaining its sources and history.
+    Archive {
+        /// Stable ID of the entry to archive.
+        id: String,
+        /// Why the guidance should be withdrawn.
+        #[arg(long)]
+        reason: String,
+    },
+    /// Write a versioned JSON file containing only selected IDs.
+    Export {
+        /// Destination for the versioned JSON file.
+        file: std::path::PathBuf,
+        /// Stable IDs of the entries to include.
+        #[arg(required = true)]
+        ids: Vec<String>,
+    },
+    /// Preview import into the selected project, or apply the previewed rules.
+    Import {
+        /// Versioned JSON file produced by knowledge export.
+        file: std::path::PathBuf,
+        /// Apply the import to the selected project. Omit to preview changes.
+        #[arg(long)]
+        apply: bool,
+        /// Preserve divergent edits as separate claims. The default refuses those imports.
+        #[arg(long)]
+        keep_both: bool,
+    },
+    /// Show the periodic planning review schedule, or set its interval in hours (0 disables it).
+    Schedule {
+        /// Hours between reviews. Use 0 to disable review or omit to show the schedule.
+        #[arg(long, value_parser = clap::value_parser!(i64).range(0..=8760))]
+        hours: Option<i64>,
+    },
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+pub enum KnowledgeKind {
+    Decision,
+    Fix,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+pub enum KnowledgeSource {
+    File,
+    Commit,
+    Discussion,
 }
 
 #[derive(Subcommand)]

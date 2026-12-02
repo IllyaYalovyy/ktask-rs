@@ -13,7 +13,7 @@ const HEADER_V3: &str = "ktask-tasks-v3";
 const HEADER_V2: &str = "ktask-tasks-v2";
 /// v1 rows have no stage limit column; they still import.
 const HEADER_V1: &str = "ktask-tasks-v1";
-const MAX_BYTES: u64 = 4 * 1024 * 1024;
+pub(crate) const MAX_BYTES: u64 = 4 * 1024 * 1024;
 
 pub fn encode(definitions: &[Definition]) -> Result<String> {
     let mut lines = vec![HEADER.to_owned()];

@@ -77,6 +77,7 @@ pub(crate) mod explanation;
 pub mod fix;
 pub mod investigation;
 pub(crate) mod investigation_packet;
+pub(crate) mod knowledge;
 pub mod lenses;
 pub mod lifecycle;
 pub mod limits;

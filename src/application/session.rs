@@ -12,6 +12,14 @@ const LEGACY_INTERVENTION: &str = "Intervention resolved; Run one awaits explici
 pub(crate) const ORPHANED: &str =
     "The supervisor stopped unexpectedly; Resume continues this attempt";
 
+pub(crate) struct ObservedProject {
+    pub id: i64,
+    pub name: String,
+    pub planning: bool,
+    pub queue: bool,
+    pub knowledge_due: bool,
+}
+
 /// The observer passes its reservation to the child across exec. A stale child
 /// or startup error may act only on the exact reservation it received.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -206,18 +214,27 @@ impl Service {
         })
     }
 
-    pub(crate) fn observed_projects(db: &Database) -> Result<Vec<(i64, String, bool)>> {
+    pub(crate) fn observed_projects(db: &Database) -> Result<Vec<ObservedProject>> {
         Ok(db.connection().prepare(
-            "SELECT p.id,p.name,EXISTS (SELECT 1 FROM discussion_requests r WHERE r.project_id=p.id AND r.state='queued') AS planning
-             FROM projects p
-             LEFT JOIN execution_sessions s ON s.project_id=p.id
-             WHERE planning OR (s.project_id IS NOT NULL AND (
-                   (s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
-                OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
-                OR EXISTS (SELECT 1 FROM pending_controls c WHERE c.project_id=p.id AND c.state='requested')
-                OR EXISTS (SELECT 1 FROM attempts a WHERE a.project_id=p.id AND a.state='running')))
-             ORDER BY p.id",
-        )?.query_map([], |r| Ok((r.get(0)?, r.get(1)?,r.get(2)?)))?.collect::<rusqlite::Result<_>>()?)
+            "WITH work AS (
+               SELECT p.id,p.name,
+                 EXISTS (SELECT 1 FROM discussion_requests r WHERE r.project_id=p.id AND r.state='queued') AS planning,
+                 (s.project_id IS NOT NULL AND (
+                    (s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
+                    OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
+                    OR EXISTS (SELECT 1 FROM pending_controls c WHERE c.project_id=p.id AND c.state='requested')
+                    OR EXISTS (SELECT 1 FROM attempts a WHERE a.project_id=p.id AND a.state='running')
+                 )) AS queue,
+                 (coalesce(k.interval_ms,0)>0) AS scheduled,
+                 coalesce(k.due_at_ms<=?1,0) AS due
+               FROM projects p LEFT JOIN execution_sessions s ON s.project_id=p.id
+               LEFT JOIN knowledge_catalogs k ON k.project_id=p.id
+             )
+             SELECT id,name,planning,queue,scheduled AND due FROM work
+             WHERE planning OR queue OR scheduled ORDER BY id",
+        )?.query_map([now_ms()], |r| Ok(ObservedProject {
+            id:r.get(0)?, name:r.get(1)?, planning:r.get(2)?, queue:r.get(3)?, knowledge_due:r.get(4)?,
+        }))?.collect::<rusqlite::Result<_>>()?)
     }
 
     /// Reserve one launch for this evidence before spawning. A new generation
@@ -506,6 +523,8 @@ impl Service {
                 SELECT 1 FROM pending_controls WHERE state='requested'
                 UNION ALL
                 SELECT 1 FROM discussion_requests WHERE state='queued'
+                UNION ALL
+                SELECT 1 FROM knowledge_catalogs WHERE interval_ms>0
             )",
             [],
             |r| r.get(0),
