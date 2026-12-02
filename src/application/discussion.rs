@@ -876,6 +876,7 @@ impl Service {
         snapshot: super::queue_review::Snapshot,
         model: ModelConfig,
         proposal: super::queue_review::Proposal,
+        automatic: bool,
     ) -> Result<super::queue_review::Review> {
         use super::queue_review::{DiscussionReceipt, Snapshot};
 
@@ -888,9 +889,18 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let stale = Snapshot::read(&tx, self.project_id)?.id() != snapshot_id;
+        if automatic {
+            require(
+                !super::session::read_session(&tx, self.project_id)?
+                    .is_some_and(|session| session.state == "paused"),
+                "Queue review cancelled",
+            )?;
+        }
+        let mut current_snapshot = (Snapshot::read(&tx, self.project_id)?.id() == snapshot_id)
+            .then(|| snapshot_id.clone());
         let mut discussion = Vec::new();
-        if !stale {
+        let mut prepared = Vec::new();
+        if current_snapshot.is_some() {
             let title = format!("Queue review {snapshot_id}");
             let actor = Actor {
                 kind: ActorKind::Ai,
@@ -932,9 +942,20 @@ impl Service {
                     message_id,
                 });
             }
+            prepared = snapshot.prepare_drafts(&tx, &proposal, &actor)?;
+            if !prepared.is_empty() {
+                current_snapshot = Some(Snapshot::read(&tx, self.project_id)?.id());
+            }
         }
         tx.commit()?;
-        Ok(snapshot.finish(snapshot_id, model, proposal, stale, discussion))
+        Ok(snapshot.finish(
+            snapshot_id,
+            model,
+            proposal,
+            current_snapshot,
+            discussion,
+            prepared,
+        ))
     }
 }
 

@@ -14,9 +14,9 @@
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #2 created: Owner gate         ││Goal: Confirm direction          │
-│                                 ││Proof: Direction confirmed       │
-│                                 ││                                 │
+│• Queue review left drafts       ││Goal: Confirm direction          │
+│  unchanged: command conflict:…  ││Proof: Direction confirmed       │
+│• Preparing 1 draft with the     ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [p Pause] [Enter Details] [v Approve] [n Reject] [e Edit] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution

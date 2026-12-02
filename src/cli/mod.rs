@@ -525,6 +525,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         let request = crate::runner::queue_review::Request::prepare(&service)?;
         let session = crate::instance::Session::register(&paths)?;
         let stopped = crate::runner::process::stopped()?;
+        note!("{}", request.progress());
         let response =
             request.run(&paths, || {
                 Ok(!stopped.load(std::sync::atomic::Ordering::Relaxed)

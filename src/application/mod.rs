@@ -289,6 +289,7 @@ pub struct Revision {
     /// The review lenses this revision pinned, in review order; none means the ordinary
     /// single review.
     pub lenses: Vec<lenses::Lens>,
+    pub(crate) preparation: Option<queue_review::Preparation>,
 }
 impl Revision {
     /// Whether the project's checks gate this revision's work.

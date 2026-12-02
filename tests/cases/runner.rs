@@ -16,6 +16,7 @@ use std::{
     time::{Duration, Instant},
 };
 const BIN: &str = env!("CARGO_BIN_EXE_ktask-dev");
+const STORAGE_PRESSURE_PROOF_BYTES: i64 = 2 * 1024 * 1024;
 
 #[path = "cache_maintenance.rs"]
 mod cache_maintenance;
@@ -3125,17 +3126,27 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
             "fixture-base",
             false,
         )?;
-        service.output(&run, "system", &"x".repeat(32 * 1024))?;
         service.finish_run(&run, "succeeded", None, "Closed", None)?;
     }
-    let before = service.storage_preview()?;
-    // The capacity must exceed what the schema, tasks and revisions alone occupy by the
-    // launch reserve (half of it), yet stay far below the output that has to be reclaimed.
-    assert!(before.allocated_bytes > 4 * 1024 * 1024);
-    let policy = service.retention_policy()?;
-    service.set_storage_policy(policy, 0, 4 * 1024 * 1024, 100_000)?;
-    drop(service);
     f.add("Run after automatic cleanup")?;
+    let db = f.db()?;
+    db.connection()
+        .execute_batch("PRAGMA wal_checkpoint(TRUNCATE)")?;
+    // The launch reserve must hold the history metadata and room for cleanup receipts and WAL.
+    let budget = (service.storage_preview()?.allocated_bytes + 256 * 1024) * 2;
+    db.connection().execute(
+        "INSERT INTO attempt_output(attempt_id,sequence,stream,recorded_at_ms,content)
+         SELECT id,1,'system',1,?1 FROM attempts WHERE task_id<=900",
+        ["x".repeat(32 * 1024)],
+    )?;
+    db.connection()
+        .execute_batch("PRAGMA wal_checkpoint(TRUNCATE)")?;
+    drop(db);
+    let before = service.storage_preview()?;
+    assert!(before.allocated_bytes > budget);
+    let policy = service.retention_policy()?;
+    service.set_storage_policy(policy, 0, budget, 100_000)?;
+    drop(service);
     let started = Instant::now();
     let run = f.process().args(["run", "--queue"]).output()?;
     assert!(
@@ -3151,9 +3162,18 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
     );
     let after = f.ok(&["storage"])?;
     assert!(after["preview"]["allocated_bytes"].as_i64().unwrap() < before.allocated_bytes);
-    let pruned: i64 = f.db()?.connection().query_row(
-        "SELECT count(*) FROM output_pruning p JOIN attempts a ON a.id=p.attempt_id WHERE a.task_id<=900", [], |r| r.get(0)
+    let (pruned, before_launch): (i64, i64) = f.db()?.connection().query_row(
+        "SELECT count(*), count(*) FILTER (
+            WHERE p.pruned_at_ms <= (SELECT started_at_ms FROM attempts WHERE task_id=901)
+         )
+         FROM output_pruning p JOIN attempts a ON a.id=p.attempt_id WHERE a.task_id<=900",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?)),
     )?;
+    assert!(
+        before_launch > 4 * 64,
+        "only {before_launch} attempts pruned before launch"
+    );
     assert_eq!(
         pruned, 900,
         "automatic queue cleanup stopped before draining the backlog"
@@ -3263,11 +3283,19 @@ fn storage_pressure_leaves_worker_evidence_out_with_a_note_instead_of_pausing() 
     f.add("Archive proof within shared capacity")?;
     let before = f.ok(&["storage"])?;
     let allocated = before["preview"]["allocated_bytes"].as_i64().unwrap();
-    let budget = (allocated + 1024 * 1024).max(1_048_576).to_string();
-    f.ok(&["retention", "30", "--max-bytes", &budget])?;
+    // Leave room for launch and normal database writes, but not for the proof at the work reserve.
+    let budget = (allocated + 256 * 1024) * 2;
+    assert!(allocated + STORAGE_PRESSURE_PROOF_BYTES >= budget - budget / 4);
+    f.ok(&["retention", "30", "--max-bytes", &budget.to_string()])?;
     let run = f.process().args(["run", "--one"]).output()?;
     assert!(run.status.success(), "{run:?}");
     let task = f.ok(&["show", "1", "--manifest"])?;
+    assert_eq!(
+        task["status"],
+        "succeeded",
+        "allocated {allocated} bytes, budget {budget}, runner: {}",
+        String::from_utf8_lossy(&run.stdout)
+    );
     assert!(
         !String::from_utf8_lossy(&run.stdout).contains("artifact evidence incomplete"),
         "{run:?}"
@@ -3281,7 +3309,7 @@ fn storage_pressure_leaves_worker_evidence_out_with_a_note_instead_of_pausing() 
         proof["omitted"].as_str().unwrap().contains("storage"),
         "{task}"
     );
-    assert_eq!(proof["size_bytes"], 524_288);
+    assert_eq!(proof["size_bytes"], STORAGE_PRESSURE_PROOF_BYTES);
     assert_eq!(proof["checksum_sha256"].as_str().unwrap().len(), 64);
     f.guardian_finished()?;
     f.no_scratch()?;
@@ -9167,7 +9195,7 @@ case '{mode}' in
  artifact-oversize)
   if [ "$model" = execution ]; then head -c 8388609 /dev/zero > "$KTASK_ARTIFACT_DIR/huge.bin"; fi;;
  artifact-capacity)
-  if [ "$model" = execution ]; then head -c 524288 /dev/zero > "$KTASK_ARTIFACT_DIR/proof.bin"; printf 'verified\n' > result.txt; fi;;
+  if [ "$model" = execution ]; then head -c {STORAGE_PRESSURE_PROOF_BYTES} /dev/zero > "$KTASK_ARTIFACT_DIR/proof.bin"; printf 'verified\n' > result.txt; fi;;
  artifact-empty-flood)
   if [ "$model" = execution ]; then
    i=0; while [ "$i" -lt 400 ]; do : > "$KTASK_ARTIFACT_DIR/empty-$i"; i=$((i + 1)); done
@@ -9807,6 +9835,7 @@ impl Drop for Running {
 fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> Result {
     let f = Fixture::new()?;
     f.provider("follow-up")?;
+    queue_review::refuse_runner_planning(&f)?;
     f.add("Origin task")?;
     f.add("Later task")?;
     let mut runner = Running(f.process().args(["run", "--queue"]).spawn()?);
@@ -9954,6 +9983,7 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
         false,
         &t.screen("draft current", |s| {
             s.contains("Current #3 · Needs approval")
+                && s.contains("Queue review left drafts unchanged")
         })?,
     );
     t.send("2")?;
@@ -15154,6 +15184,9 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
     for mouse in [false, true] {
         for human in [false, true] {
             let f = Fixture::new()?;
+            if !human {
+                queue_review::refuse_runner_planning(&f)?;
+            }
             f.add("Completed before owner gate")?;
             f.ok(&[
                 "add",
@@ -15184,7 +15217,9 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
                         "needs Mark done"
                     } else {
                         "needs approval"
-                    }) && { s.contains("Current #2") && s.contains("Owner gate") }
+                    }) && s.contains("Current #2")
+                        && s.contains("Owner gate")
+                        && (human || s.contains("Queue review left drafts"))
                 })?,
             );
             if human {
@@ -15228,6 +15263,9 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
         (false, false, true),
     ] {
         let f = Fixture::new()?;
+        if !human {
+            queue_review::refuse_runner_planning(&f)?;
+        }
         f.add("First verified task")?;
         f.ok(&[
             "add",
@@ -15257,6 +15295,7 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
         let gate = t.screen("durable gate", |s| {
             s.contains("Current #2")
                 && s.contains("Owner gate")
+                && (human || s.contains("Queue review left drafts unchanged"))
                 && s.contains(if queue {
                     "Session: Queue · waiting"
                 } else {

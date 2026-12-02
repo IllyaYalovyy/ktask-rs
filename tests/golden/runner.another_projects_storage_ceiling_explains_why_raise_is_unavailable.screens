@@ -13,8 +13,8 @@
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Storage reserve wait: 3125248 of 1048576 bytes and 17 of 100000 files/directories projected at the pause.             ┃
-┃Another project's storage_max_bytes caps the shared budget at 1048576 bytes. Raise it there to at least 6250497 bytes.┃
+┃Storage reserve wait: 3133440 of 1048576 bytes and 17 of 100000 files/directories projected at the pause.             ┃
+┃Another project's storage_max_bytes caps the shared budget at 1048576 bytes. Raise it there to at least 6266881 bytes.┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• #1 created: Wait for another project's budget           ││Goal: Create result.txt containing verified               │
@@ -56,10 +56,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                     │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Storage reserve wait: 3125248 of 1048576 bytes and 17 of 100000 files/directories projected at the     ┃
+┃Storage reserve wait: 3133440 of 1048576 bytes and 17 of 100000 files/directories projected at the     ┃
 ┃pause.                                                                                                 ┃
 ┃Another project's storage_max_bytes caps the shared budget at 1048576 bytes. Raise it there to at least┃
-┃6250497 bytes.                                                                                         ┃
+┃6266881 bytes.                                                                                         ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• #1 created: Wait for another project's budget    ││Goal: Create result.txt containing verified       │

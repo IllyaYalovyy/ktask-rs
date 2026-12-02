@@ -48,8 +48,9 @@ pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
     let limits = execution_limits(definition)
         .map(|(name, value)| format!("{name}: {value}"))
         .join(" · ");
+    let preparation = preparation_text(revision, escape);
     format!(
-        "Revision {} · {}\nApproval: {} · {}{category}{lenses}\nGoal: {}\nAcceptance: {}\n{models}\n{limits}",
+        "Revision {} · {}\nApproval: {} · {}{category}{lenses}\n{preparation}Goal: {}\nAcceptance: {}\n{models}\n{limits}",
         revision.number,
         escape(&definition.title),
         revision.lifecycle,
@@ -63,6 +64,20 @@ pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
             .collect::<Vec<_>>()
             .join("; "),
     )
+}
+
+fn preparation_text(revision: &Revision, escape: fn(&str) -> String) -> String {
+    revision
+        .preparation
+        .as_ref()
+        .map_or_else(String::new, |prep| {
+            format!(
+                "{} · {}\n{}\n",
+                prep.label(),
+                escape(&prep.planner),
+                escape(&prep.reason)
+            )
+        })
 }
 
 pub(crate) fn revision_text<'a>(
@@ -154,6 +169,9 @@ pub(crate) fn revision_decision(draft: &Revision, ready: Option<&Revision>) -> S
         )
     };
     let mut text = section("Proposed", draft);
+    if let Some((heading, _)) = text.split_once('\n') {
+        text.insert_str(heading.len() + 1, &preparation_text(draft, str::to_owned));
+    }
     let proposed_settings = execution_settings(draft);
     if let Some(ready) = ready {
         let _ = write!(text, "\n{}", section("Effective ready", ready));
@@ -420,6 +438,7 @@ mod tests {
             actor: Some("Human: owner".into()),
             category: None,
             lenses: Vec::new(),
+            preparation: None,
             definition: Definition {
                 title: title.into(),
                 goal: format!("{title} goal"),

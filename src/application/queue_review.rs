@@ -1,21 +1,45 @@
-//! A review reads one consistent queue and publishes advisory questions only while it matches.
-use super::{dependency, queries::TASK_ORDER, *};
+//! Queue review publishes advice and prepares drafts only while the reviewed queue still matches.
+use super::{
+    dependency,
+    lifecycle::{Action, State},
+    queries::{TASK_ORDER, revision_at},
+    *,
+};
+use crate::storage::ordering;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
-use std::collections::BTreeSet;
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    path::PathBuf,
+};
 
 #[derive(Serialize)]
 pub(crate) struct Snapshot {
     project_id: i64,
+    #[serde(skip)]
+    pub root: PathBuf,
     tasks: Vec<QueueTask>,
+    available_lenses: Vec<AvailableLens>,
+}
+
+#[derive(Serialize)]
+struct AvailableLens {
+    name: String,
+    description: String,
+    version: i64,
+    scope: categories::Scope,
 }
 
 #[derive(Serialize)]
 struct QueueTask {
     id: i64,
     version: i64,
+    #[serde(skip)]
+    order_key: String,
     state: String,
     stop_after_completion: bool,
+    prepare_revision: Option<i64>,
+    draft_order_slot: bool,
     definition: Plan,
     pending_draft: Option<Plan>,
     prerequisites: Vec<dependency::Dependency>,
@@ -29,6 +53,8 @@ struct Plan {
     goal: String,
     kind: String,
     criteria: Vec<String>,
+    lenses: Vec<String>,
+    preparation: Option<Preparation>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -38,6 +64,10 @@ pub(crate) struct Proposal {
     pub findings: Vec<Finding>,
     pub questions: Vec<Question>,
     pub proposed_order: Option<ProposedOrder>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub draft_decisions: Vec<DraftDecision>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub draft_order: Option<ProposedOrder>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -63,15 +93,121 @@ pub(crate) struct ProposedOrder {
     pub reason: String,
 }
 
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct DraftDecision {
+    pub task_id: i64,
+    pub revision: i64,
+    pub reason: String,
+    pub action: DraftAction,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(tag = "decision", rename_all = "snake_case", deny_unknown_fields)]
+pub(crate) enum DraftAction {
+    Revise {
+        title: String,
+        goal: String,
+        criteria: Vec<String>,
+        lenses: Vec<String>,
+    },
+    Merge {
+        merge_task_id: i64,
+    },
+    ProposeRejection,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum Decision {
+    Revise,
+    Merge,
+    ProposeRejection,
+}
+
+impl Decision {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Revise => "revise",
+            Self::Merge => "merge",
+            Self::ProposeRejection => "propose_rejection",
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub(crate) struct Preparation {
+    pub decision: Decision,
+    pub reason: String,
+    pub merge_task_id: Option<i64>,
+    pub planner: String,
+}
+
+impl Preparation {
+    pub(crate) fn label(&self) -> String {
+        match self.decision {
+            Decision::Revise => "Revised draft".into(),
+            Decision::Merge => format!(
+                "Merged into task #{}",
+                self.merge_task_id.expect("merge has a target")
+            ),
+            Decision::ProposeRejection => "Proposed rejection".into(),
+        }
+    }
+
+    pub(super) fn read(db: &Connection, task: i64, revision: i64) -> Result<Option<Self>> {
+        db.prepare_cached(
+            "SELECT decision, reason, merge_task_id, planner FROM draft_preparations
+             WHERE task_id=?1 AND revision=?2",
+        )?
+        .query_row(params![task, revision], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get(1)?,
+                row.get(2)?,
+                row.get(3)?,
+            ))
+        })
+        .optional()?
+        .map(|(decision, reason, merge_task_id, planner)| {
+            let decision = match decision.as_str() {
+                "revise" => Decision::Revise,
+                "merge" => Decision::Merge,
+                "propose_rejection" => Decision::ProposeRejection,
+                _ => return Err(Error::Conflict("Unknown stored draft decision".into())),
+            };
+            Ok(Self {
+                decision,
+                reason,
+                merge_task_id,
+                planner,
+            })
+        })
+        .transpose()
+    }
+}
+
+#[derive(Serialize)]
+pub(crate) struct PreparedDraft {
+    pub task_id: i64,
+    pub revision: i64,
+    #[serde(flatten)]
+    pub preparation: Preparation,
+}
+
 #[derive(Serialize)]
 pub(crate) struct Review {
     pub snapshot: String,
+    #[serde(skip)]
+    pub current_snapshot: String,
     pub project_id: i64,
     pub reviewed_queue: Vec<ReviewedTask>,
     pub model: ModelConfig,
     pub stale: bool,
     pub proposal: Proposal,
     pub discussion: Vec<DiscussionReceipt>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub prepared_drafts: Vec<PreparedDraft>,
 }
 
 #[derive(Serialize)]
@@ -91,8 +227,16 @@ pub(crate) struct DiscussionReceipt {
 
 impl Snapshot {
     pub(super) fn read(db: &Connection, project_id: i64) -> Result<Self> {
+        use std::{ffi::OsString, os::unix::ffi::OsStringExt};
+
+        let root = db.query_row(
+            "SELECT root_path FROM projects WHERE id=?1",
+            [project_id],
+            |row| row.get::<_, Vec<u8>>(0),
+        )?;
         let mut statement = db.prepare_cached(&format!(
-            "SELECT id, row_version, status, stop_after_completion,
+            "SELECT id, row_version, status, stop_after_completion, order_key, wait_reason,
+                    revision IS NOT NULL,
                     coalesce(CASE WHEN attempt_state IN ('running','paused','waiting')
                                   THEN attempt_revision END, revision, pending_revision,
                              (SELECT max(revision) FROM task_revisions WHERE task_id=queue_tasks.id)),
@@ -103,32 +247,85 @@ impl Snapshot {
             Ok((
                 row.get(0)?,
                 row.get(1)?,
-                row.get(2)?,
+                row.get::<_, String>(2)?,
                 row.get(3)?,
                 row.get(4)?,
-                row.get::<_, Option<i64>>(5)?,
+                row.get::<_, Option<String>>(5)?,
+                row.get::<_, bool>(6)?,
+                row.get(7)?,
+                row.get::<_, Option<i64>>(8)?,
             ))
         })?;
         let mut tasks = Vec::new();
+        let mut source_in_use = false;
         for row in rows {
-            let (id, version, state, stop_after_completion, revision, draft) = row?;
-            tasks.push(QueueTask {
+            let (
                 id,
                 version,
                 state,
                 stop_after_completion,
-                definition: Plan::read(db, id, revision)?,
-                pending_draft: draft
-                    .filter(|&draft| draft != revision)
-                    .map(|draft| Plan::read(db, id, draft))
-                    .transpose()?,
+                order_key,
+                wait,
+                ready,
+                revision,
+                draft,
+            ) = row?;
+            let definition = Plan::read(db, id, revision)?;
+            let pending_draft = draft
+                .filter(|&draft| draft != revision)
+                .map(|draft| Plan::read(db, id, draft))
+                .transpose()?;
+            let lifecycle = State::of(&state, wait.as_deref());
+            source_in_use |= lifecycle == State::Running;
+            let editable = lifecycle.allows(Action::Edit);
+            let prepare_revision = draft.filter(|_| editable).filter(|_| {
+                pending_draft
+                    .as_ref()
+                    .unwrap_or(&definition)
+                    .preparation
+                    .is_none()
+            });
+            tasks.push(QueueTask {
+                id,
+                version,
+                order_key,
+                state,
+                stop_after_completion,
+                draft_order_slot: !ready && prepare_revision.is_some(),
+                prepare_revision,
+                definition,
+                pending_draft,
                 prerequisites: dependency::task_dependencies(db, project_id, id)?
                     .into_iter()
                     .filter(|dep| dep.confirmed)
                     .collect(),
             });
         }
-        Ok(Self { project_id, tasks })
+        // A manual review can still give advice while a worker is changing the source.
+        if source_in_use {
+            for task in &mut tasks {
+                task.prepare_revision = None;
+                task.draft_order_slot = false;
+            }
+        }
+        Ok(Self {
+            project_id,
+            root: OsString::from_vec(root).into(),
+            available_lenses: if tasks.iter().any(|task| task.prepare_revision.is_some()) {
+                lenses::available(db, project_id)?
+                    .into_iter()
+                    .map(|entry| AvailableLens {
+                        name: entry.lens.name,
+                        description: entry.lens.description,
+                        version: entry.version,
+                        scope: entry.lens.scope,
+                    })
+                    .collect()
+            } else {
+                Vec::new()
+            },
+            tasks,
+        })
     }
 
     pub(crate) fn is_empty(&self) -> bool {
@@ -136,11 +333,20 @@ impl Snapshot {
     }
 
     pub(crate) fn id(&self) -> String {
-        format!("{:x}", Sha256::digest(self.json()))
+        let mut hash = Sha256::new();
+        hash.update(self.root.as_os_str().as_encoded_bytes());
+        hash.update(self.json());
+        format!("{:x}", hash.finalize())
     }
 
     pub(crate) fn json(&self) -> String {
         serde_json::to_string(self).expect("queue snapshot uses only serializable fields")
+    }
+
+    pub(crate) fn drafts(&self) -> impl Iterator<Item = (i64, i64)> + '_ {
+        self.tasks
+            .iter()
+            .filter_map(|task| Some((task.id, task.prepare_revision?)))
     }
 
     pub(super) fn finish(
@@ -148,10 +354,13 @@ impl Snapshot {
         snapshot: String,
         model: ModelConfig,
         proposal: Proposal,
-        stale: bool,
+        current_snapshot: Option<String>,
         discussion: Vec<DiscussionReceipt>,
+        prepared_drafts: Vec<PreparedDraft>,
     ) -> Review {
+        let stale = current_snapshot.is_none();
         Review {
+            current_snapshot: current_snapshot.unwrap_or_else(|| snapshot.clone()),
             snapshot,
             project_id: self.project_id,
             reviewed_queue: self
@@ -168,6 +377,7 @@ impl Snapshot {
             stale,
             proposal,
             discussion,
+            prepared_drafts,
         }
     }
 
@@ -214,7 +424,211 @@ impl Snapshot {
                 )?;
             }
         }
+        self.validate_drafts(proposal)
+    }
+
+    fn validate_drafts(&self, proposal: &Proposal) -> Result<()> {
+        let expected: BTreeMap<_, _> = self.drafts().collect();
+        let decisions: BTreeMap<_, _> = proposal
+            .draft_decisions
+            .iter()
+            .map(|draft| (draft.task_id, draft))
+            .collect();
+        require(
+            decisions.len() == proposal.draft_decisions.len()
+                && decisions
+                    .iter()
+                    .map(|(&task, draft)| (task, draft.revision))
+                    .eq(expected),
+            "Queue review must decide each draft marked for preparation exactly once",
+        )?;
+        for draft in &proposal.draft_decisions {
+            require(
+                !draft.reason.trim().is_empty(),
+                "Draft preparation needs a reason for every decision",
+            )?;
+            match &draft.action {
+                DraftAction::Revise { lenses, .. } => require(
+                    lenses.iter().all(|name| {
+                        self.available_lenses
+                            .iter()
+                            .any(|entry| entry.name.eq_ignore_ascii_case(name.trim()))
+                    }),
+                    "Draft preparation selected an unavailable review lens",
+                )?,
+                DraftAction::Merge { merge_task_id } => require(
+                    *merge_task_id != draft.task_id
+                        && self
+                            .tasks
+                            .iter()
+                            .any(|task| task.id == *merge_task_id && task.covers_merge(&decisions)),
+                    "Draft merge must name a different open task that will retain the work",
+                )?,
+                DraftAction::ProposeRejection => {}
+            }
+        }
+        if let Some(order) = &proposal.draft_order {
+            let slots = self
+                .draft_order_slots()
+                .map(|task| task.id)
+                .collect::<BTreeSet<_>>();
+            require(
+                !slots.is_empty()
+                    && order.task_ids.iter().copied().collect::<BTreeSet<_>>() == slots
+                    && order.task_ids.len() == slots.len()
+                    && !order.reason.trim().is_empty(),
+                "Draft order must contain each marked draft-only slot once and explain the change",
+            )?;
+        }
         Ok(())
+    }
+
+    fn draft_order_slots(&self) -> impl Iterator<Item = &QueueTask> {
+        self.tasks.iter().filter(|task| task.draft_order_slot)
+    }
+
+    fn order_drafts(&self, tx: &Transaction<'_>, order: &ProposedOrder) -> Result<()> {
+        let moves: Vec<_> = self
+            .draft_order_slots()
+            .zip(&order.task_ids)
+            .filter(|(slot, destination)| slot.id != **destination)
+            .collect();
+        // Vacate the affected slots before permuting their unique keys.
+        let parking = ordering::keys_before(tx, self.project_id, None, moves.len())?;
+        let mut move_task = tx.prepare_cached("UPDATE tasks SET order_key=?2 WHERE id=?1")?;
+        for ((_, task), key) in moves.iter().zip(parking) {
+            move_task.execute(params![task, key])?;
+        }
+        for (slot, task) in moves {
+            move_task.execute(params![task, slot.order_key])?;
+        }
+        Ok(())
+    }
+
+    pub(super) fn prepare_drafts(
+        &self,
+        tx: &Transaction<'_>,
+        proposal: &Proposal,
+        actor: &Actor,
+    ) -> Result<Vec<PreparedDraft>> {
+        let mut prepared = Vec::new();
+        let now = now_ms();
+        let versions: BTreeMap<_, _> = self
+            .tasks
+            .iter()
+            .map(|task| (task.id, task.version))
+            .collect();
+        for draft in &proposal.draft_decisions {
+            let task = draft.task_id;
+            let (revision, decision, merge_task_id) = match &draft.action {
+                DraftAction::Revise {
+                    title,
+                    goal,
+                    criteria,
+                    lenses,
+                } => {
+                    let mut prior = revision_at(tx, task, draft.revision)?;
+                    let definition = &mut prior.definition;
+                    definition.title = title.trim().into();
+                    definition.goal = goal.trim().into();
+                    definition.criteria = criteria.iter().map(|text| text.trim().into()).collect();
+                    definition.lenses = Some(lenses.clone());
+                    let pins = super::lenses::pin_for(tx, self.project_id, task, definition)?;
+                    let next = tx.query_row(
+                        "SELECT max(revision) + 1 FROM task_revisions WHERE task_id=?1",
+                        [task],
+                        |row| row.get(0),
+                    )?;
+                    commands::write_revision(
+                        tx,
+                        task,
+                        next,
+                        definition,
+                        (false, actor),
+                        now,
+                        (prior.category.as_ref(), &pins),
+                    )?;
+                    tx.execute(
+                        "UPDATE task_revisions SET lifecycle='retired', change_reason=?5,
+                         decided_at_ms=max(created_at_ms,?3), decided_by_kind='ai', decided_by=?4
+                         WHERE task_id=?1 AND revision=?2",
+                        params![task, draft.revision, now, actor.name, draft.reason.trim()],
+                    )?;
+                    (next, Decision::Revise, None)
+                }
+                DraftAction::Merge { merge_task_id } => {
+                    (draft.revision, Decision::Merge, Some(*merge_task_id))
+                }
+                DraftAction::ProposeRejection => (draft.revision, Decision::ProposeRejection, None),
+            };
+            let reason = draft.reason.trim();
+            tx.execute(
+                "INSERT INTO draft_preparations(task_id,revision,decision,reason,merge_task_id,planner)
+                 VALUES (?1,?2,?3,?4,?5,?6)",
+                params![task, revision, decision.as_str(), reason, merge_task_id, actor.name],
+            )?;
+            bump(
+                tx,
+                VersionedTask {
+                    id: task,
+                    version: versions[&task],
+                },
+                now,
+            )?;
+            let preparation = Preparation {
+                decision,
+                reason: reason.into(),
+                merge_task_id,
+                planner: actor.name.clone(),
+            };
+            event(
+                tx,
+                self.project_id,
+                task,
+                now,
+                "queue_review.draft_prepared",
+                &format!(
+                    "#{task} revision {revision} · {} · {reason}",
+                    preparation.label()
+                ),
+            )?;
+            prepared.push(PreparedDraft {
+                task_id: task,
+                revision,
+                preparation,
+            });
+        }
+        if let Some(order) = &proposal.draft_order {
+            self.order_drafts(tx, order)?;
+            event(
+                tx,
+                self.project_id,
+                order.task_ids[0],
+                now,
+                "queue_review.draft_order",
+                &format!(
+                    "Planner ordered drafts {:?}: {}",
+                    order.task_ids,
+                    order.reason.trim()
+                ),
+            )?;
+        }
+        Ok(prepared)
+    }
+}
+
+impl QueueTask {
+    fn covers_merge(&self, decisions: &BTreeMap<i64, &DraftDecision>) -> bool {
+        self.definition.lifecycle == "ready"
+            || (self.definition.lifecycle == "draft"
+                && self
+                    .definition
+                    .preparation
+                    .as_ref()
+                    .is_none_or(|preparation| matches!(preparation.decision, Decision::Revise))
+                && decisions
+                    .get(&self.id)
+                    .is_none_or(|decision| matches!(decision.action, DraftAction::Revise { .. })))
     }
 }
 
@@ -231,12 +645,19 @@ impl Plan {
                     goal: row.get(2)?,
                     kind: row.get(3)?,
                     criteria: Vec::new(),
+                    lenses: Vec::new(),
+                    preparation: None,
                 })
             },
         )?;
         plan.criteria = db.prepare_cached(
             "SELECT description FROM acceptance_criteria WHERE task_id=?1 AND revision=?2 ORDER BY ordinal",
         )?.query_map(params![task, revision], |row| row.get(0))?.collect::<rusqlite::Result<_>>()?;
+        plan.lenses = lenses::pinned(db, task, revision)?
+            .into_iter()
+            .map(|lens| lens.name)
+            .collect();
+        plan.preparation = Preparation::read(db, task, revision)?;
         Ok(plan)
     }
 }
@@ -247,5 +668,30 @@ impl Service {
         let snapshot = Snapshot::read(&tx, self.project_id)?;
         tx.commit()?;
         Ok(snapshot)
+    }
+
+    /// Draft preparation is opportunistic at a task boundary. A busy writer may
+    /// postpone publication while the normal supervisor retains its usual wait.
+    pub(crate) fn between_task_review(
+        &mut self,
+        review: impl FnOnce(&mut Self) -> Result<()>,
+    ) -> Result<()> {
+        self.db
+            .connection()
+            .busy_timeout(std::time::Duration::ZERO)?;
+        let result = review(self);
+        self.db
+            .connection()
+            .busy_timeout(crate::storage::BUSY_TIMEOUT)?;
+        result
+    }
+
+    pub(crate) fn queue_review_progress(&self, message: &str) -> Result<()> {
+        self.db.connection().execute(
+            "INSERT INTO events(project_id,occurred_at_ms,kind,level,message)
+             VALUES (?1,?2,'queue_review.progress','info',?3)",
+            params![self.project_id, now_ms(), message],
+        )?;
+        Ok(())
     }
 }

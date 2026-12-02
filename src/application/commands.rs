@@ -33,20 +33,40 @@ fn insert_revision(
     now: i64,
     actor: &Actor,
 ) -> Result<()> {
-    definition.validate()?;
     let project: i64 = tx.query_row("SELECT project_id FROM tasks WHERE id = ?1", [task], |r| {
         r.get(0)
     })?;
     let category = categories::pin_for(tx, project, task, definition)?;
     let lenses = lenses::pin_for(tx, project, task, definition)?;
+    write_revision(
+        tx,
+        task,
+        number,
+        definition,
+        (ready, actor),
+        now,
+        (category.as_ref(), &lenses),
+    )
+}
+
+pub(super) fn write_revision(
+    tx: &Transaction<'_>,
+    task: i64,
+    number: i64,
+    definition: &Definition,
+    (ready, actor): (bool, &Actor),
+    now: i64,
+    (category, lenses): (Option<&categories::Category>, &[lenses::Lens]),
+) -> Result<()> {
+    definition.validate()?;
     tx.execute("INSERT INTO task_revisions(task_id, revision, lifecycle, kind, title, goal, created_by_kind, created_by, attempt_limit, attempt_timeout_ms, created_at_ms, decided_at_ms, decided_by_kind, decided_by, stage_timeout_ms)
         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)",
         params![task, number, if ready { "ready" } else { "draft" }, definition.kind.as_str(), definition.title, definition.goal, actor.kind.as_str(), actor.name, definition.attempt_limit, definition.timeout_ms, now,
             ready.then_some(now), ready.then_some(actor.kind.as_str()), ready.then_some(&actor.name), definition.stage_timeout_ms])?;
-    if let Some(category) = &category {
+    if let Some(category) = category {
         categories::write_pin(tx, task, number, category)?;
     }
-    lenses::write_pin(tx, task, number, &lenses)?;
+    lenses::write_pin(tx, task, number, lenses)?;
     for (index, criterion) in definition.criteria.iter().enumerate() {
         tx.execute("INSERT INTO acceptance_criteria(task_id, revision, ordinal, description) VALUES (?1, ?2, ?3, ?4)", params![task, number, index as i64 + 1, criterion])?;
     }

@@ -263,6 +263,8 @@ erDiagram
     task_revisions ||--o| revision_categories : "task_id, revision"
     category_snapshots ||--o{ revision_categories : "snapshot_id"
     task_revisions ||--o{ revision_lenses : "task_id, revision"
+    task_revisions ||--o| draft_preparations : "task_id, revision"
+    tasks o|--o{ draft_preparations : "merge_task_id"
     task_revisions ||--o{ acceptance_criteria : "task_id, revision"
     tasks ||--o{ task_links : "related_task_id, project_id"
     tasks ||--o{ task_links : "task_id, project_id"
@@ -840,6 +842,25 @@ message, which stays in its source thread.
 - UQ `(task_id, id)`.
 - UQ `(task_id, origin_message)`.
 - Index `ix_discussion_topics_task` on `(task_id, id)`.
+
+### draft_preparations
+
+The queue planner's decision for an exact draft revision. A revision or merge records the
+reason for the change. A proposed rejection records the supporting evidence in its reason.
+The owner decides whether to approve or reject the draft.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `task_id` | INTEGER | no | Task whose draft was prepared. |
+| `revision` | INTEGER | no | Draft revision that carries the decision. |
+| `decision` | TEXT | no | `revise`, `merge`, or `propose_rejection`. |
+| `reason` | TEXT | no | Nonblank explanation of the decision. |
+| `merge_task_id` | INTEGER | yes | Required for a merge and must identify a different task. |
+| `planner` | TEXT | no | Nonblank AI planner attribution. |
+
+- PK `(task_id, revision)`.
+- FK `(task_id, revision)` → `task_revisions(task_id, revision)` ON DELETE CASCADE.
+- FK `(merge_task_id)` → `tasks(id)`.
 
 ### events
 

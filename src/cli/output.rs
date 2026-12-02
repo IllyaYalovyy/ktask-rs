@@ -95,7 +95,26 @@ pub fn task_value(task: &Task) -> Value {
         "definition".into(),
         definition(&task.definition().definition),
     );
-    object.insert("revisions".into(), json!(task.revisions.iter().map(|r| json!({"number":r.number,"lifecycle":r.lifecycle,"actor":r.actor,"definition":definition(&r.definition)})).collect::<Vec<_>>()));
+    object.insert(
+        "revisions".into(),
+        Value::Array(
+            task.revisions
+                .iter()
+                .map(|revision| {
+                    let mut value = json!({
+                        "number": revision.number,
+                        "lifecycle": revision.lifecycle,
+                        "actor": revision.actor,
+                        "definition": definition(&revision.definition),
+                    });
+                    if let Some(preparation) = &revision.preparation {
+                        value["preparation"] = json!(preparation);
+                    }
+                    value
+                })
+                .collect(),
+        ),
+    );
     object.insert("attempts".into(), json!(task.attempts));
     object.insert("resolution_reason".into(), json!(task.resolution_reason));
     object.insert("resolved_by".into(), json!(task.resolved_by));

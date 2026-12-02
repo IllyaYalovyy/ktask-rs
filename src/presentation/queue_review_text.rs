@@ -20,6 +20,31 @@ pub(crate) fn review(review: &Review) -> String {
     );
     if review.stale {
         writeln!(text, "\n{STALE}").unwrap();
+        if !review.proposal.draft_decisions.is_empty() {
+            writeln!(text, "Drafts were left unchanged.").unwrap();
+        }
+    }
+    for draft in &review.prepared_drafts {
+        writeln!(
+            text,
+            "\n#{} revision {} · {}\n{}",
+            draft.task_id,
+            draft.revision,
+            draft.preparation.label(),
+            draft.preparation.reason,
+        )
+        .unwrap();
+    }
+    if let Some(order) = &review.proposal.draft_order
+        && !review.stale
+    {
+        writeln!(
+            text,
+            "\nDraft order · {}\n{}",
+            task_ids(&order.task_ids, " → "),
+            order.reason.trim(),
+        )
+        .unwrap();
     }
     for finding in &review.proposal.findings {
         writeln!(

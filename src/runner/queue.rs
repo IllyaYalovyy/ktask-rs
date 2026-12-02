@@ -259,6 +259,7 @@ fn run_inner(
         id: claim.task,
         version: claim.version,
     });
+    let mut draft_preparation = super::queue_review::BetweenTasks::default();
     loop {
         if let Some(halt) = halted(service, stop)? {
             return Ok(halt);
@@ -354,7 +355,16 @@ fn run_inner(
             detach_stdout();
         }
         notified = true;
-        match attempt::run(service, launch, begun)? {
+        let result = attempt::run(service, launch, begun);
+        let between_tasks = match &result {
+            Ok(Then::Continue) => service.current_id().is_ok_and(|id| id != Some(task.id)),
+            Ok(Then::Repair) => false,
+            Ok(Then::Return(_)) | Err(_) => true,
+        };
+        if between_tasks {
+            draft_preparation.prepare(service, paths, stop);
+        }
+        match result? {
             Then::Continue => {}
             Then::Repair => repairing = true,
             Then::Return(message) => return Ok(completion_stop(service)?.unwrap_or(message)),

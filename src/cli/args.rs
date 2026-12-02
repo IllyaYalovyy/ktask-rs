@@ -854,8 +854,8 @@ pub enum Command {
     },
     /// Ask the planning model to review the project's unfinished tasks.
     ///
-    /// Returns recommendations for a queue snapshot and posts questions to the tasks'
-    /// discussions while the snapshot is current. Use edit and move to make changes.
+    /// Prepares pending drafts, returns recommendations and posts questions to task
+    /// discussions while the snapshot is current. Drafts still need owner approval.
     QueueReview,
     /// Ask the planning model to split a task into ordered subtasks.
     ///

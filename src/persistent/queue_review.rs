@@ -28,6 +28,7 @@ impl StoredWorkspace {
         screen: &Screen,
     ) -> std::result::Result<Dialog, String> {
         let request = Request::prepare(&self.service).map_err(|error| error.to_string())?;
+        let progress = request.progress();
         let paths = screen.instance.paths().map_err(|error| error.to_string())?;
         let cancelled = Arc::new(AtomicBool::new(false));
         let stop = Arc::clone(&cancelled);
@@ -40,7 +41,7 @@ impl StoredWorkspace {
         Ok(Dialog::new(
             DialogKind::QueueReviewPending,
             "Reviewing queue",
-            "The planning model is reviewing this project's execution order.\nCancel stops the request.",
+            &format!("{progress}\nCancel stops the request."),
             vec![],
         ))
     }
@@ -75,9 +76,16 @@ impl StoredWorkspace {
                 let data_version = self.service.data_version()?;
                 let reviewed = response.finish(&mut self.service)?;
                 let body = queue_review_text::review(&reviewed);
+                if !reviewed.prepared_drafts.is_empty()
+                    && let Err(error) = self.reload(screen)
+                {
+                    screen.message(format!(
+                        "Drafts prepared, but queue refresh failed: {error}"
+                    ));
+                }
                 Ok(Dialog::new(
                     DialogKind::QueueReview {
-                        snapshot: reviewed.snapshot,
+                        snapshot: reviewed.current_snapshot,
                         data_version,
                         stale: reviewed.stale,
                     },

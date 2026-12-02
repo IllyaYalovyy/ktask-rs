@@ -1039,6 +1039,12 @@ pub(super) fn revisions(db: &Connection, task: i64) -> Result<Vec<Revision>> {
     read_revisions(db, task, "", [task])
 }
 
+pub(super) fn revision_at(db: &Connection, task: i64, revision: i64) -> Result<Revision> {
+    read_revisions(db, task, " AND revision = ?2", params![task, revision])?
+        .pop()
+        .ok_or_else(|| Error::Conflict("Draft revision no longer exists".into()))
+}
+
 fn read_revisions(
     db: &Connection,
     task: i64,
@@ -1054,6 +1060,7 @@ fn read_revisions(
                 actor: r.get(7)?,
                 category: None,
                 lenses: Vec::new(),
+                preparation: None,
                 definition: Definition {
                     title: r.get(2)?,
                     goal: r.get(3)?,
@@ -1070,6 +1077,7 @@ fn read_revisions(
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     for revision in &mut revisions {
+        revision.preparation = super::queue_review::Preparation::read(db, task, revision.number)?;
         let pin = categories::pinned(db, task, revision.number, revision.definition.kind)?;
         revision.definition.category = pin.as_ref().map(|c| c.name.clone());
         revision.category = pin;

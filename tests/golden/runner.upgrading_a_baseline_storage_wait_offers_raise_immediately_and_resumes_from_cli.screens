@@ -15,10 +15,10 @@
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
 │                    ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
-│                    │Storage capacity reserve reached. 3125248 of 1048576 bytes and 9 of 100000  │                    │
+│                    │Storage capacity reserve reached. 3133440 of 1048576 bytes and 9 of 100000  │                    │
 │                    │files/directories projected at the pause.                                   │                    │
 │                    │                                                                            │                    │
-│                    │Raise storage_max_bytes from 1048576 bytes to 12500994 bytes                │                    │
+│                    │Raise storage_max_bytes from 1048576 bytes to 12533762 bytes                │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
@@ -53,10 +53,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Capacity limit · u Readiness · r Run after reclaiming space                                            │
 │Can run · u ╭ Raise and resume ──────────────────────────────────────────────────────────╮             │
-│Budget 0 of │Storage capacity reserve reached. 3125248 of 1048576 bytes and 9 of 100000  │             │
+│Budget 0 of │Storage capacity reserve reached. 3133440 of 1048576 bytes and 9 of 100000  │             │
 ╰────────────│files/directories projected at the pause.                                   │─────────────╯
 ╭ Activity · │                                                                            │nter Details]╮
-│• #1 created│Raise storage_max_bytes from 1048576 bytes to 12500994 bytes                │rified       │
+│• #1 created│Raise storage_max_bytes from 1048576 bytes to 12533762 bytes                │rified       │
 │            │                                                                            │             │
 │            │                                                                            │             │
 │            │Enter / Ctrl-S: raise and resume · Esc: cancel                              │             │

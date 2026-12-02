@@ -5,14 +5,28 @@ const PROVIDER: &str = r#"#!/bin/sh
 set -eu
 printf '%s\n' "$@" > "$HOME/queue-review-args"
 cat > "$HOME/queue-review-prompt"
+printf 'review\n' >> "$HOME/queue-review-calls"
+if [ -f "$HOME/assert-review-readonly" ]; then
+    grep -q 'Initial project' README.md
+    if (: > review-write-probe) 2> "$HOME/review-write-error"; then exit 24; fi
+fi
 touch "$HOME/queue-review-started"
 while [ -f "$HOME/hold-queue-review" ]; do sleep 0.05; done
+if [ -f "$HOME/refuse-queue-review" ]; then
+    echo "fixture planner refused" >&2
+    exit 23
+fi
 cat "$HOME/queue-review-reply"
 "#;
 
 fn setup() -> Result<Fixture> {
     let f = Fixture::new()?;
     support::write_executable(&f.scratch.path().join("bin/codex"), PROVIDER)?;
+    configure_planner(&f)?;
+    Ok(f)
+}
+
+fn configure_planner(f: &Fixture) -> Result {
     f.ok(&[
         "model-default",
         "planning",
@@ -23,7 +37,7 @@ fn setup() -> Result<Fixture> {
         "--effort",
         "high",
     ])?;
-    Ok(f)
+    Ok(())
 }
 
 fn file(f: &Fixture, name: &str) -> PathBuf {
@@ -181,6 +195,263 @@ fn assert_review_input(f: &Fixture, id: &str) -> Result {
     Ok(())
 }
 
+fn add_draft(f: &Fixture, title: &str, goal: &str) -> Result {
+    f.ok(&[
+        "add",
+        "--title",
+        title,
+        "--goal",
+        goal,
+        "--criterion",
+        "Check the finding",
+        "--approval",
+        "draft",
+        "--lens",
+        "security",
+    ])?;
+    Ok(())
+}
+
+fn draft_queue(f: &Fixture) -> Result {
+    add(
+        f,
+        "Export CSV",
+        "Export the report in CSV",
+        "CSV includes all report columns",
+    )?;
+    add_draft(f, "Duplicate export", "Export the same report in CSV")?;
+    add(
+        f,
+        "Keep schema stable",
+        "Document the existing columns",
+        "Every column is documented",
+    )?;
+    add_draft(f, "Fix cleanup", "Cancellation leaves temporary files")?;
+    add_draft(f, "Restore README", "The new project has no README")?;
+    Ok(())
+}
+
+fn review_with_decisions(decisions: Vec<Value>) -> Value {
+    json!({
+        "summary": "Pending drafts reviewed.",
+        "findings": [],
+        "questions": [],
+        "proposed_order": null,
+        "draft_decisions": decisions,
+        "draft_order": null,
+    })
+}
+
+fn cleanup_revision(task: i64) -> Value {
+    json!({
+        "task_id": task, "revision": 1,
+        "reason": "Cancellation leaves the worker scratch path.",
+        "action": {
+            "decision": "revise", "title": "Clean up cancelled work",
+            "goal": "Remove worker scratch after cancellation",
+            "criteria": ["Cancel a worker and verify its scratch path disappears"],
+            "lenses": ["concurrency"],
+        }
+    })
+}
+
+fn draft_proposal() -> Value {
+    let mut proposal = review_with_decisions(vec![
+        json!({
+            "task_id": 2, "revision": 1, "reason": "Task #1 already exports every report column.",
+            "action": {"decision": "merge", "merge_task_id": 1},
+        }),
+        cleanup_revision(4),
+        json!({
+            "task_id": 5, "revision": 1, "reason": "README.md:1 already identifies the project.",
+            "action": {"decision": "propose_rejection"},
+        }),
+    ]);
+    proposal["draft_order"] = json!({"task_ids": [4, 2, 5], "reason": "Check cleanup first."});
+    proposal
+}
+
+#[test]
+fn queue_review_cli_rolls_back_all_preparation_on_an_invalid_revision() -> Result {
+    let f = setup()?;
+    draft_queue(&f)?;
+    let before = f.ok(&["list", "--scope", "queue"])?;
+    // Fail the last revision write after recording a merge and replacing another draft.
+    let mut invalid = draft_proposal();
+    invalid["draft_decisions"][2] = cleanup_revision(5);
+    invalid["draft_decisions"][2]["action"]["criteria"] = json!([]);
+    reply(&f, invalid)?;
+    let invalid = f.process().args(["--json", "queue-review"]).output()?;
+    assert_eq!(invalid.status.code(), Some(4), "{invalid:?}");
+    assert!(String::from_utf8_lossy(&invalid.stderr).contains("nonempty acceptance criterion"));
+    assert_eq!(f.ok(&["list", "--scope", "queue"])?, before);
+    assert_eq!(
+        f.ok(&["show", "2"])?["revisions"][0]["preparation"],
+        Value::Null
+    );
+    assert_eq!(
+        f.ok(&["show", "4"])?["revisions"].as_array().unwrap().len(),
+        1
+    );
+    f.no_scratch()
+}
+
+fn assert_draft_review_input(f: &Fixture) -> Result {
+    let (_, input) = snapshot_prompt(f)?;
+    assert_eq!(
+        input["tasks"][2]["pending_draft"]["goal"],
+        "List the report columns"
+    );
+    assert_eq!(
+        input["tasks"][3]["definition"]["lenses"],
+        json!(["security"])
+    );
+    assert!(
+        input["available_lenses"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|lens| lens["name"] == "concurrency")
+    );
+    assert!(fs::read_to_string(file(f, "review-write-error"))?.contains("Read-only file system"));
+    assert!(!f.root.join("review-write-probe").exists());
+    Ok(())
+}
+
+#[test]
+fn queue_review_cli_prepares_drafts_and_keeps_ready_work() -> Result {
+    let f = setup()?;
+    draft_queue(&f)?;
+    fs::write(file(&f, "assert-review-readonly"), "")?;
+    f.ok(&[
+        "edit",
+        "3",
+        "--goal",
+        "List the report columns",
+        "--approval",
+        "draft",
+    ])?;
+    let before = f.ok(&["list", "--scope", "queue"])?;
+    let ready = f.ok(&["show", "3"])?["revisions"][0].clone();
+    let mut proposal = draft_proposal();
+    proposal["draft_decisions"].as_array_mut().unwrap().push(json!({
+        "task_id": 3, "revision": 2, "reason": "The schema goal should name the published format.",
+        "action": {
+            "decision": "revise", "title": "Document the report schema",
+            "goal": "List the exported column names and types",
+            "criteria": ["The schema names and types match the report header"],
+            "lenses": [],
+        },
+    }));
+
+    reply(&f, proposal)?;
+    let review = f.ok(&["queue-review"])?;
+    assert_eq!(review["stale"], false);
+    assert_eq!(
+        review["prepared_drafts"][0],
+        json!({
+            "task_id": 2, "revision": 1, "decision": "merge", "merge_task_id": 1,
+            "reason": "Task #1 already exports every report column.",
+            "planner": "queue planner codex/queue-planner",
+        })
+    );
+    assert_eq!(review["prepared_drafts"][1]["decision"], "revise");
+    assert_eq!(review["prepared_drafts"][1]["revision"], 2);
+    assert_eq!(
+        review["prepared_drafts"][2]["decision"],
+        "propose_rejection"
+    );
+    assert_eq!(
+        review["prepared_drafts"][2]["reason"],
+        "README.md:1 already identifies the project."
+    );
+    assert_eq!(review["reviewed_queue"][2]["revision"], 1);
+    assert_eq!(review["reviewed_queue"][2]["pending_revision"], 2);
+    assert_draft_review_input(&f)?;
+
+    let after = f.ok(&["list", "--scope", "queue"])?;
+    let tasks = after["tasks"].as_array().expect("queue list");
+    assert_eq!(
+        tasks
+            .iter()
+            .map(|task| task["id"].as_i64().unwrap())
+            .collect::<Vec<_>>(),
+        [1, 4, 3, 2, 5]
+    );
+    assert_eq!(tasks[0], before["tasks"][0], "merge target");
+    assert_eq!(
+        tasks[2]["order_key"], before["tasks"][2]["order_key"],
+        "ready slot"
+    );
+    let on_ready = f.ok(&["show", "3"])?;
+    assert_eq!(on_ready["revisions"][0], ready, "approved definition");
+    assert_eq!(on_ready["pending_revision"], 3);
+    let revised = f.ok(&["show", "4"])?;
+    assert_eq!(revised["state"], "needs_approval");
+    assert_eq!(revised["revisions"][0]["lifecycle"], "retired");
+    assert_eq!(revised["revisions"][1]["lifecycle"], "draft");
+    assert_eq!(
+        revised["revisions"][1]["actor"],
+        "ai: queue planner codex/queue-planner"
+    );
+    assert_eq!(revised["definition"]["lenses"], json!(["concurrency"]));
+    assert_eq!(
+        f.ok(&["show", "2"])?["revisions"][0]["preparation"]["merge_task_id"],
+        1
+    );
+    assert_eq!(f.ok(&["show", "5"])?["state"], "needs_approval");
+
+    // A retry in a new process sees the stored decisions and creates no additional revision.
+    reply(&f, review_with_decisions(vec![]))?;
+    assert_eq!(f.ok(&["queue-review"])?["prepared_drafts"], Value::Null);
+    assert_eq!(f.ok(&["list", "--scope", "queue"])?, after);
+    assert_eq!(f.ok(&["show", "4"])?, revised);
+    f.ok(&["project-delete", "1", "--confirm", "project"])?;
+    assert!(f.root.join("README.md").is_file());
+    f.no_scratch()
+}
+
+#[test]
+fn queue_review_cli_withholds_all_decisions_after_a_concurrent_edit() -> Result {
+    let f = setup()?;
+    draft_queue(&f)?;
+    reply(&f, draft_proposal())?;
+    pending_review(&f)?;
+    let mut command = Running(
+        f.process()
+            .args(["--json", "queue-review"])
+            .stdout(Stdio::piped())
+            .spawn()?,
+    );
+    let mut stdout = command.0.stdout.take().unwrap();
+    support::eventually("planner reads the original queue", || {
+        Ok(file(&f, "queue-review-started").exists().then_some(()))
+    })?;
+    f.ok(&[
+        "edit",
+        "1",
+        "--criterion",
+        "Include every approved report column",
+    ])?;
+    let owner_queue = f.ok(&["list", "--scope", "queue"])?;
+    release_review(&f)?;
+    let result: Value = serde_json::from_reader(&mut stdout)?;
+    assert!(command.0.wait()?.success());
+    let review = &result["data"];
+    assert_eq!(review["stale"], true);
+    assert_eq!(review["prepared_drafts"], Value::Null);
+    assert_eq!(f.ok(&["list", "--scope", "queue"])?, owner_queue);
+    assert_eq!(
+        f.ok(&["show", "2"])?["revisions"][0]["preparation"],
+        Value::Null
+    );
+    assert_eq!(
+        f.ok(&["show", "4"])?["revisions"].as_array().unwrap().len(),
+        1
+    );
+    f.no_scratch()
+}
+
 #[test]
 fn queue_review_cli_returns_specific_advice_and_uses_guarded_owner_commands() -> Result {
     let f = setup()?;
@@ -193,6 +464,15 @@ fn queue_review_cli_returns_specific_advice_and_uses_guarded_owner_commands() ->
         "--approval",
         "draft",
     ])?;
+    reply(
+        &f,
+        review_with_decisions(vec![json!({
+            "task_id": 3, "revision": 2,
+            "reason": "The ready revision already asks for the same report changes.",
+            "action": {"decision": "propose_rejection"},
+        })]),
+    )?;
+    f.ok(&["queue-review"])?;
     // Another project in the same instance and a completed task in this project are outside scope.
     let other = f.scratch.path().join("another-project");
     fs::create_dir(&other)?;
@@ -455,4 +735,278 @@ fn queue_review_pty_cancels_retries_shows_stale_reports_and_posts_questions() ->
         }
     }
     Ok(())
+}
+
+#[test]
+fn queue_review_pty_prepares_merges_and_changes_lenses_for_owner_approval() -> Result {
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let f = setup()?;
+            draft_queue(&f)?;
+            reply(&f, draft_proposal())?;
+            pending_review(&f)?;
+            let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            terminal.screen("project open", |s| s.contains("2 Queue"))?;
+            press(&mut terminal, mouse, "2 Queue", "2")?;
+            terminal.screen("queue open", |s| s.contains("Queue · 5 shown"))?;
+            press(&mut terminal, mouse, "w Review queue", "w")?;
+            let pending = terminal.screen("preparation pending", |s| {
+                s.contains("Reviewing queue") && s.contains("Preparing 3 drafts")
+            })?;
+            support::record("DRAFT PREPARATION PENDING", mouse, &pending);
+            support::eventually("planner starts", || {
+                Ok(file(&f, "queue-review-started").exists().then_some(()))
+            })?;
+            press(&mut terminal, mouse, "Cancel", "\x1b")?;
+            let cancelled = terminal.screen("preparation cancelled", |s| {
+                !s.contains("Reviewing queue") && s.contains("Queue · 5 shown")
+            })?;
+            assert!(cancelled.contains("Fix cleanup"));
+            assert_eq!(
+                f.ok(&["show", "2"])?["revisions"][0]["preparation"],
+                Value::Null
+            );
+            release_review(&f)?;
+
+            press(&mut terminal, mouse, "w Review queue", "w")?;
+            let report = terminal.screen("preparation result", |s| {
+                s.contains("Pending drafts reviewed.") && s.contains("Merged into task #1")
+            })?;
+            support::record("DRAFT PREPARATION RESULT", mouse, &report);
+            if !report.contains("Draft order · #4 → #2 → #5") {
+                if mouse {
+                    terminal.click("Down")?;
+                } else {
+                    terminal.send("\x1b[F")?;
+                }
+            }
+            let order = terminal.screen("prepared draft order", |s| {
+                s.contains("Draft order · #4 → #2 → #5") && s.contains("Proposed rejection")
+            })?;
+            support::record("DRAFT PREPARATION ORDER AND REJECTION", mouse, &order);
+            press(&mut terminal, mouse, "Close", "\x1b")?;
+            terminal.screen("prepared queue visible", |s| {
+                s.contains("Clean up cancelled work")
+            })?;
+
+            if mouse {
+                terminal.click("Duplicate export")?;
+            } else {
+                terminal.send("jjj")?;
+            }
+            terminal.screen("merge draft selected", |s| s.contains("› #2 "))?;
+            press(&mut terminal, mouse, "n Reject", "n")?;
+            let merged = terminal.screen("merge in owner review", |s| {
+                s.contains("Reject revision 1 · task #2")
+                    && s.contains("Merged into task #1")
+                    && s.contains("Task #1 already exports every report column.")
+            })?;
+            support::record("OWNER REVIEWS MERGED DRAFT", mouse, &merged);
+            press(&mut terminal, mouse, "Cancel", "\x1b")?;
+            terminal.screen("merge dialog closed", |s| !s.contains("Reject revision 1"))?;
+            if mouse {
+                terminal.click("#4   Needs approval")?;
+            } else {
+                terminal.send("kk")?;
+            }
+            terminal.screen("revised draft selected", |s| s.contains("› #4 "))?;
+            press(&mut terminal, mouse, "v Approve", "v")?;
+            let draft = terminal.screen("revised goal in owner review", |s| {
+                s.contains("Approve revision 2 · task #4")
+                    && s.contains("Cancellation leaves the worker scratch path.")
+                    && s.contains("Remove worker scratch after cancellation")
+            })?;
+            support::record("OWNER REVIEWS AI DRAFT REVISION", mouse, &draft);
+            if !draft.contains("Review lenses: concurrency") {
+                if mouse {
+                    terminal.click("Down")?;
+                } else {
+                    terminal.send("\x1b[6~")?;
+                }
+            }
+            let lenses = terminal.screen("revised review lenses", |s| {
+                s.contains("Review lenses: concurrency")
+            })?;
+            support::record("OWNER REVIEWS PLANNER CHOSEN LENSES", mouse, &lenses);
+            assert_eq!(f.ok(&["show", "4"])?["state"], "needs_approval");
+            press(&mut terminal, mouse, "Approve revision 2", "\r")?;
+            terminal.screen("owner approved the revision", |s| {
+                s.contains("Saved") && !s.contains("Approve revision 2")
+            })?;
+            let approved = f.ok(&["show", "4"])?;
+            assert_eq!(approved["state"], "pending");
+            assert_eq!(approved["definition"]["lenses"], json!(["concurrency"]));
+            terminal.send("q")?;
+            terminal.finish()?;
+            f.no_scratch()?;
+        }
+    }
+    Ok(())
+}
+
+fn setup_runner() -> Result<Fixture> {
+    let f = Fixture::new()?;
+    install_runner_planner(&f)?;
+    Ok(f)
+}
+
+pub(super) fn refuse_runner_planning(f: &Fixture) -> Result {
+    install_runner_planner(f)?;
+    fs::write(file(f, "refuse-queue-review"), "")?;
+    Ok(())
+}
+
+fn install_runner_planner(f: &Fixture) -> Result {
+    let bin = file(f, "bin");
+    fs::rename(bin.join("codex"), bin.join("workflow-codex"))?;
+    support::write_executable(&bin.join("queue-planner"), PROVIDER)?;
+    support::write_executable(
+        &bin.join("codex"),
+        r#"#!/bin/sh
+case " $* " in
+    *" -m queue-planner "*) exec "$HOME/bin/queue-planner" "$@";;
+    *) exec "$HOME/bin/workflow-codex" "$@";;
+esac
+"#,
+    )?;
+    configure_planner(f)
+}
+
+#[test]
+fn queue_review_runner_prepares_new_drafts_before_the_next_task_starts() -> Result {
+    let f = setup_runner()?;
+    f.ok(&["init", "--check-before-task", "on"])?;
+    fs::write(file(&f, "remediator-fixes"), "repaired start\n")?;
+    fs::write(file(&f, "remediator-defers"), "")?;
+    fs::write(file(&f, "final-judge-defers"), "")?;
+    f.fail_reviews(1)?;
+    f.add("Work that yields findings")?;
+    f.add("Next approved work")?;
+    let mut revision = cleanup_revision(3);
+    revision["reason"] = json!("The export timer depends on scheduling under load.");
+    revision["action"]["title"] = json!("Make the export timing test deterministic");
+    revision["action"]["goal"] = json!("Replace timing assumptions in the export test");
+    revision["action"]["criteria"] = json!(["The export timing test uses a controlled clock"]);
+    reply(
+        &f,
+        review_with_decisions(vec![
+            revision,
+            json!({
+                "task_id": 4, "revision": 1, "reason": "Task #2's export coverage includes the boundary.",
+                "action": {"decision": "merge", "merge_task_id": 2},
+            }),
+        ]),
+    )?;
+    pending_review(&f)?;
+
+    let mut runner = Running(f.process().args(["run", "--queue"]).spawn()?);
+    support::eventually("between-task planner starts", || {
+        Ok(file(&f, "queue-review-started").exists().then_some(()))
+    })?;
+    let (_, snapshot) = snapshot_prompt(&f)?;
+    assert_eq!(snapshot["tasks"][0]["id"], 2);
+    assert_eq!(snapshot["tasks"][1]["prepare_revision"], 1);
+    for (id, origin) in [("3", "the remediator"), ("4", "the final judge")] {
+        let draft = f.ok(&["show", id])?;
+        assert_eq!(draft["origin_task_id"], 1);
+        assert!(
+            draft["definition"]["goal"]
+                .as_str()
+                .unwrap()
+                .contains(origin),
+            "{draft}"
+        );
+    }
+    assert_eq!(f.ok(&["show", "1"])?["state"], "done");
+    assert_eq!(f.ok(&["show", "2"])?["attempts"], json!([]));
+    let events = f.ok(&["events", "--limit", "1000"])?;
+    assert!(
+        events
+            .to_string()
+            .contains("Preparing 2 drafts with the planning model.")
+    );
+    release_review(&f)?;
+    support::eventually("queue finished after preparation", || {
+        Ok(runner.0.try_wait()?)
+    })?;
+    assert!(runner.0.wait()?.success());
+    assert_eq!(f.ok(&["show", "2"])?["state"], "done");
+    let draft = f.ok(&["show", "3"])?;
+    assert_eq!(draft["state"], "needs_approval");
+    assert_eq!(draft["revisions"][1]["preparation"]["decision"], "revise");
+    assert_eq!(draft["definition"]["lenses"], json!(["concurrency"]));
+    let merged = f.ok(&["show", "4"])?;
+    assert_eq!(merged["state"], "needs_approval");
+    assert_eq!(merged["revisions"][0]["preparation"]["merge_task_id"], 2);
+    let events = f.ok(&["events", "--limit", "1000"])?;
+    assert!(
+        events
+            .to_string()
+            .contains("Draft preparation complete · 2 prepared")
+    );
+    assert_eq!(
+        fs::read_to_string(file(&f, "queue-review-calls"))?,
+        "review\n"
+    );
+    f.no_scratch()
+}
+
+#[test]
+fn queue_review_runner_continues_after_planner_refuses_preparation() -> Result {
+    let f = setup_runner()?;
+    f.fail_reviews(1)?;
+    fs::write(file(&f, "final-judge-defers"), "")?;
+    fs::write(file(&f, "refuse-queue-review"), "")?;
+    f.add("First task")?;
+    f.add("Later task")?;
+    let result = f.bounded_output(
+        f.process().args(["run", "--queue"]),
+        "queue after planner refusal",
+    )?;
+    assert!(result.status.success(), "{result:?}");
+    assert!(String::from_utf8_lossy(&result.stderr).contains("fixture planner refused"));
+    assert_eq!(f.ok(&["show", "2"])?["state"], "done");
+    let draft = f.ok(&["show", "3"])?;
+    assert_eq!(draft["state"], "needs_approval");
+    assert_eq!(draft["version"], 1);
+    assert_eq!(draft["revisions"].as_array().unwrap().len(), 1);
+    assert_eq!(draft["revisions"][0]["preparation"], Value::Null);
+    assert_eq!(
+        fs::read_to_string(file(&f, "queue-review-calls"))?,
+        "review\n"
+    );
+    f.no_scratch()
+}
+
+#[test]
+fn queue_review_runner_pause_interrupts_preparation_and_owner_can_retry_it() -> Result {
+    let f = setup_runner()?;
+    f.fail_reviews(1)?;
+    fs::write(file(&f, "final-judge-defers"), "")?;
+    f.add("First task")?;
+    f.add("Later task")?;
+    reply(&f, review_with_decisions(vec![cleanup_revision(3)]))?;
+    pending_review(&f)?;
+    let mut runner = Running(f.process().args(["run", "--queue"]).spawn()?);
+    support::eventually("automatic preparation waits on the planner", || {
+        Ok(file(&f, "queue-review-started").exists().then_some(()))
+    })?;
+    let draft = f.ok(&["show", "3"])?;
+    let pause = f.bounded_output(f.process().arg("pause"), "pause while preparing drafts")?;
+    assert!(pause.status.success(), "{pause:?}");
+    assert!(runner.0.wait()?.success());
+    assert_eq!(f.ok(&["show", "2"])?["attempts"], json!([]));
+    assert_eq!(f.ok(&["show", "3"])?, draft);
+    release_review(&f)?;
+    f.no_scratch()?;
+
+    let prepared = f.ok(&["queue-review"])?;
+    assert_eq!(prepared["prepared_drafts"][0]["revision"], 2);
+    f.ok(&["run", "--queue"])?;
+    assert_eq!(f.ok(&["show", "2"])?["state"], "done");
+    assert_eq!(
+        fs::read_to_string(file(&f, "queue-review-calls"))?,
+        "review\nreview\n"
+    );
+    f.no_scratch()
 }

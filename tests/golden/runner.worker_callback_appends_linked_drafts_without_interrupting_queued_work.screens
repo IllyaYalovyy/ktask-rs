@@ -175,11 +175,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                     │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #3 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
-│• #3 follow-up draft from task #1, attempt #1:     ││Goal: Investigate discovered work                 │
-│  Discovered follow-up                             ││Proof: Review the discovery                       │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
+│• Queue review left drafts unchanged: command      ││Goal: Investigate discovered work                 │
+│  conflict: queue review provider failed: fixture… ││Proof: Review the discovery                       │
+│• Preparing 2 drafts with the planning model.      ││                                                  │
+│• #3 follow-up draft from task #1, attempt #1:     ││                                                  │
+│  Discovered follow-up                             ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │

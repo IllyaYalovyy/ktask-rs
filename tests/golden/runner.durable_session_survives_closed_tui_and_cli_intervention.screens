@@ -75,10 +75,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• #2 created: Owner gate                        ││Goal: Confirm direction                         │
-│                                                ││Proof: Direction confirmed                      │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Queue review left drafts unchanged: command   ││Goal: Confirm direction                         │
+│  conflict: queue review provider failed:…      ││Proof: Direction confirmed                      │
+│• Preparing 1 draft with the planning model.    ││                                                │
+│• #2 created: Owner gate                        ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -199,10 +199,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• #2 created: Owner gate                        ││Goal: Confirm direction                         │
-│                                                ││Proof: Direction confirmed                      │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Queue review left drafts unchanged: command   ││Goal: Confirm direction                         │
+│  conflict: queue review provider failed:…      ││Proof: Direction confirmed                      │
+│• Preparing 1 draft with the planning model.    ││                                                │
+│• #2 created: Owner gate                        ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -231,10 +231,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• #2 revision 1 approved by human: owner        ││Goal: Confirm direction                         │
-│• #2 created: Owner gate                        ││Proof: Direction confirmed                      │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Queue review left drafts unchanged: command   ││Proof: Direction confirmed                      │
+│  conflict: queue review provider failed:…      ││                                                │
+│• Preparing 1 draft with the planning model.    ││                                                │
+│• #2 created: Owner gate                        ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

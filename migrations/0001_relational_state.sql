@@ -328,6 +328,21 @@ CREATE TABLE task_revisions (
             AND decided_by IS NOT NULL AND length(trim(decided_by)) > 0))
 ) STRICT;
 
+-- A preparation belongs to the resulting draft revision. The owner still decides
+-- whether to approve it or reject it, including when it was merged into another task.
+CREATE TABLE draft_preparations (
+    task_id INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    decision TEXT NOT NULL CHECK (decision IN ('revise', 'merge', 'propose_rejection')),
+    reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
+    merge_task_id INTEGER REFERENCES tasks(id),
+    planner TEXT NOT NULL CHECK (length(trim(planner)) > 0),
+    PRIMARY KEY (task_id, revision),
+    FOREIGN KEY (task_id, revision) REFERENCES task_revisions(task_id, revision) ON DELETE CASCADE,
+    CHECK ((decision = 'merge') = (merge_task_id IS NOT NULL)),
+    CHECK (merge_task_id <> task_id)
+) STRICT;
+
 -- A promoted topic links to the original message; the source topic keeps its transcript.
 CREATE TABLE discussion_topics (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
