@@ -384,6 +384,7 @@ pub struct Task {
     pub resolution_reason: Option<String>,
     pub resolved_by: Option<String>,
     pub lifecycle_events: Vec<LifecycleEvent>,
+    pub dependency_history: Vec<Event>,
     pub revisions: Vec<Revision>,
     pub attempts: Vec<Attempt>,
     pub attempts_used: i64,

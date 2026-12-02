@@ -583,9 +583,15 @@ CREATE TABLE task_requirements (
     checked_at_ms INTEGER,
     necessity TEXT CHECK (necessity IN ('confirmed', 'dismissed')),
     necessity_reason TEXT,
+    decline_reason TEXT CHECK (length(trim(decline_reason)) BETWEEN 1 AND 2048),
+    declined_by_kind TEXT CHECK (declined_by_kind IN ('human', 'ai', 'system')),
+    declined_by TEXT CHECK (length(trim(declined_by)) > 0),
     created_at_ms INTEGER NOT NULL,
     FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
-    FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id)
+    FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id),
+    CHECK ((decline_reason IS NULL AND declined_by_kind IS NULL AND declined_by IS NULL)
+        OR (decline_reason IS NOT NULL AND declined_by_kind IS NOT NULL AND declined_by IS NOT NULL
+            AND necessity IS 'dismissed' AND state='satisfied'))
 ) STRICT;
 CREATE UNIQUE INDEX ux_task_requirement_identity ON task_requirements(task_id, kind, item, coalesce(required_version,''), scope, stage);
 CREATE INDEX ix_task_requirements_pending ON task_requirements(task_id, state);
@@ -1394,7 +1400,9 @@ SELECT t.*, r.revision, r.lifecycle AS revision_lifecycle,
          WHEN a.state IN ('running', 'paused', 'waiting') THEN a.state
          WHEN EXISTS(SELECT 1 FROM task_requirements req WHERE req.task_id=t.id
               AND req.state='waiting' AND (req.attempt_id IS NULL OR req.requested_by_kind<>'ai'
-              OR req.necessity IS 'confirmed')) THEN 'dependency_wait'
+              OR req.necessity IS 'confirmed')
+              AND NOT EXISTS (SELECT 1 FROM attempts ended WHERE ended.id=req.attempt_id
+                              AND ended.state='interrupted')) THEN 'dependency_wait'
          WHEN r.revision IS NULL OR draft.revision IS NOT NULL THEN 'new'
          WHEN a.state = 'failed' AND t.reset_pending = 0 THEN 'failed'
          ELSE 'ready' END AS status,

@@ -40,6 +40,8 @@ const PROJECT_DEFAULTS: &str = "Project defaults";
 const APPLY_DEFAULTS: &str = "Apply current project defaults";
 const SUPERVISOR_STARTED: &str = "Supervisor started · close TUI safely · Pause stops execution";
 const QUEUE_CONTINUATION_PENDING: &str = "Queue continuation pending";
+const DEPENDENCY: &str = "Dependency";
+const DECLINE_REASON: &str = "Reason";
 
 pub(crate) struct StoredWorkspace {
     pub(crate) service: Service,
@@ -248,7 +250,7 @@ impl StoredWorkspace {
                 if action == Action::Restart {
                     self.run(screen);
                 } else if action == Action::MarkDone {
-                    self.continue_queue(screen);
+                    self.continue_execution(screen, crate::runner::continue_after_intervention);
                 }
             }
             Err(error) => {
@@ -260,14 +262,17 @@ impl StoredWorkspace {
     }
 
     /// A committed intervention must not be presented as a failed form if starting fails.
-    fn continue_queue(&mut self, screen: &mut Screen) {
+    fn continue_execution(
+        &mut self,
+        screen: &mut Screen,
+        continue_session: fn(&mut Service, &crate::instance::Paths) -> crate::storage::Result<bool>,
+    ) {
         let result = screen
             .instance
             .paths()
             .map_err(|e| e.to_string())
             .and_then(|paths| {
-                crate::runner::continue_after_intervention(&mut self.service, &paths)
-                    .map_err(|e| e.to_string())
+                continue_session(&mut self.service, &paths).map_err(|e| e.to_string())
             });
         match result {
             // The action notice confirms the edit. The refreshed session shows
@@ -423,10 +428,9 @@ impl StoredWorkspace {
                         .map_err(|e| e.to_string())
                 });
             match result {
-                Ok(true) => self.committed(
-                    screen,
-                    "Dependencies verified · r Resume continues the task",
-                ),
+                Ok(true) => {
+                    self.committed(screen, "Dependency wait cleared · r continues the task")
+                }
                 Ok(false) => self.committed(
                     screen,
                     "Dependency not verified · u Readiness shows the observed result",
@@ -607,6 +611,57 @@ impl StoredWorkspace {
             ))),
             None => Err("No open question; refresh the task".into()),
         }
+    }
+
+    fn decline_form(&self, screen: &Screen) -> Result<Option<Dialog>, String> {
+        let Some(task) = screen.current().and_then(|t| self.stored.get(&t.id)) else {
+            return Ok(None);
+        };
+        let attempt = task.attempts.last().map(|attempt| attempt.id);
+        let choices = self
+            .service
+            .dependencies(task.id)
+            .map_err(|e| e.to_string())?
+            .into_iter()
+            .filter(|d| d.awaits_resolution(attempt))
+            .map(|d| {
+                let req = d.requirement;
+                (
+                    d.id,
+                    format!(
+                        "#{} {} {}{}",
+                        d.id,
+                        req.kind,
+                        req.item,
+                        req.version.map_or_else(String::new, |v| format!(" {v}"))
+                    ),
+                )
+            })
+            .collect::<Vec<_>>();
+        let instruction =
+            "The worker will receive your reason and continue without this prerequisite.";
+        let mut fields = Vec::new();
+        let (requirement, body) = match choices.as_slice() {
+            [] => return Err("No unmet dependency; refresh the task".into()),
+            [(id, label)] => (Some(*id), format!("{label}\n\n{instruction}")),
+            many => {
+                let labels = many
+                    .iter()
+                    .map(|(_, label)| label.as_str())
+                    .collect::<Vec<_>>();
+                fields.push(Field::choice(DEPENDENCY, &labels, labels[0]));
+                (None, instruction.into())
+            }
+        };
+        fields.push(Field::text(DECLINE_REASON, ""));
+        let mut dialog = Dialog::new(
+            DialogKind::DeclineDependency(requirement),
+            "Decline dependency",
+            &body,
+            fields,
+        );
+        dialog.expected = Some(versioned(task));
+        Ok(Some(dialog))
     }
 
     fn apply_breakdown(
@@ -911,6 +966,15 @@ impl StoredWorkspace {
                 .service
                 .answer(target()?, dialog.get(forms::ANSWER))
                 .map_err(|e| e.to_string())?,
+            DialogKind::DeclineDependency(requirement) => {
+                let id = requirement.or_else(|| dialog.get(DEPENDENCY).split_whitespace().next()
+                    .and_then(|label| label.strip_prefix('#'))
+                    .and_then(|id| id.parse().ok()))
+                    .ok_or("Choose a dependency to decline")?;
+                self.service.decline_dependency(target()?, id, dialog.get(DECLINE_REASON))
+                    .map_err(|e| e.to_string())?;
+                self.saved_notice = Some("Dependency declined".into());
+            }
             DialogKind::Task { id, insert } => {
                 self.save_task(screen, dialog, id, insert, target)?
             }
@@ -1216,6 +1280,7 @@ impl Backend for StoredWorkspace {
                     .map(|dialog| project_view::with_version(dialog, &self.stored, task.id))
             }),
             Action::Answer => self.answer_form(screen)?,
+            Action::DeclineDependency => self.decline_form(screen)?,
             Action::Help => Some(forms::help(&format!(
                 "Changes save immediately. {}",
                 project_view::HELP
@@ -1346,12 +1411,14 @@ impl Backend for StoredWorkspace {
             if let Some(notice) = self.saved_notice.take() {
                 screen.message(notice);
             }
-            if approval_continues_queue
+            if matches!(dialog.kind, DialogKind::DeclineDependency(_)) {
+                self.continue_execution(screen, crate::runner::continue_pending_session);
+            } else if approval_continues_queue
                 || matches!(dialog.kind, DialogKind::Answer(_))
                 || (matches!(dialog.kind, DialogKind::MarkDone(_))
                     && self.pending_control.is_none())
             {
-                self.continue_queue(screen);
+                self.continue_execution(screen, crate::runner::continue_after_intervention);
             }
         }
         Ok(result)

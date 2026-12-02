@@ -31,13 +31,7 @@ impl Cause {
                 let attempt = waiting_dependency(task);
                 let unmet: Vec<_> = dependencies
                     .iter()
-                    .filter(|dependency| {
-                        dependency.probe_ready()
-                            && (dependency.state == "waiting"
-                                || dependency.state == "unverified"
-                                    && attempt.is_some()
-                                    && dependency.attempt == attempt)
-                    })
+                    .filter(|dependency| dependency.awaits_resolution(attempt))
                     .map(|dependency| Unmet {
                         kind: dependency.requirement.kind.clone(),
                         item: dependency.requirement.item.clone(),
@@ -165,6 +159,13 @@ impl Unmet {
     }
 
     fn action(&self) -> String {
+        if !matches!(self.kind.as_str(), "executable" | "capability") {
+            return format!(
+                "{} {} has no local probe",
+                self.kind,
+                self.label(&self.item)
+            );
+        }
         let observed = self.observed.as_deref().unwrap_or_default();
         let item = self.short_item();
         let name = self.label(item);
@@ -242,6 +243,9 @@ struct Setup {
 }
 
 fn setup_for<'a>(dependency: &Unmet, instructions: &'a [Setup]) -> Option<&'a str> {
+    if !matches!(dependency.kind.as_str(), "executable" | "capability") {
+        return None;
+    }
     if dependency.observed.as_deref().is_some_and(|observed| {
         observed.starts_with("PROVIDER_DENIED|") || observed.starts_with("TRANSIENT:")
     }) {

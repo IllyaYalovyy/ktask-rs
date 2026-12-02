@@ -135,7 +135,9 @@ impl Database {
                AND NOT EXISTS (SELECT 1 FROM questions WHERE attempt_id = attempts.id AND state = 'open')
                AND NOT EXISTS (SELECT 1 FROM task_requirements WHERE task_id = attempts.task_id
                    AND state <> 'satisfied'
-                   AND (attempt_id IS NULL OR requested_by_kind <> 'ai' OR necessity IS 'confirmed'))
+                   AND (attempt_id IS NULL OR requested_by_kind <> 'ai' OR necessity IS 'confirmed')
+                   AND NOT EXISTS (SELECT 1 FROM attempts ended WHERE ended.id=task_requirements.attempt_id
+                                   AND ended.state='interrupted'))
                AND id IN (SELECT latest_attempt_id FROM current_tasks WHERE id = ?1 AND row_version = ?2)
                AND EXISTS (SELECT 1 FROM task_revisions r WHERE r.task_id = attempts.task_id
                    AND r.revision = attempts.revision

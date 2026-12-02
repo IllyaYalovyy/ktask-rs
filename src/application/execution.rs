@@ -517,9 +517,17 @@ impl Service {
         let attempt = latest_attempt(&tx, target.id)?;
         let now = now_ms();
         let reason = labelled(reason, "Stopped", &self.actor);
+        let attempt_id = attempt.as_ref().map(|(id, _)| *id);
         end_attempt(&tx, self.project_id, target.id, attempt, now, &reason)?;
+        // A recheck can put a prerequisite discovered in an older attempt back into wait.
         tx.execute(
-            "UPDATE task_requirements SET state='unverified' WHERE task_id=?1 AND state='waiting'",
+            "DELETE FROM task_requirements WHERE task_id=?1 AND attempt_id IS NOT NULL
+               AND (state='waiting' OR (attempt_id=?2 AND state<>'satisfied'))",
+            params![target.id, attempt_id],
+        )?;
+        tx.execute(
+            "UPDATE task_requirements SET state='unverified'
+             WHERE task_id=?1 AND attempt_id IS NULL AND state='waiting'",
             [target.id],
         )?;
         tx.execute("UPDATE ai_sessions SET state='closed' WHERE project_id=?1 AND task_id=?2 AND state='open'", params![self.project_id,target.id])?;

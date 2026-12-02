@@ -126,7 +126,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             t.send("r")?;
         }
         t.screen("dependency rechecked", |s| {
-            s.contains("Dependencies verified") && s.contains("Current #111 · Pending")
+            s.contains("Dependency wait cleared") && s.contains("Current #111 · Pending")
         })?;
         t.send("q")?;
         t.finish()?;

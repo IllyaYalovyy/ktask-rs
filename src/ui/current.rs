@@ -24,6 +24,7 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     let [first, second] = super::actions::task_completion_controls(app);
     let mut controls = vec![
         (run_label(app), Action::Run),
+        ("X Decline", Action::DeclineDependency),
         ("+ Raise and resume", Action::RaiseResume),
         ("w Answer", Action::Answer),
         ("p Pause", Action::Pause),

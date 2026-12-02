@@ -31,7 +31,7 @@ impl Control {
     }
 }
 
-fn available(app: &App) -> (Control, Vec<Control>) {
+fn available(app: &App) -> (Control, Option<Control>, Vec<Control>) {
     use Action::*;
     let [first, second] = task_completion_controls(app);
     let mut commands = match app.view {
@@ -117,7 +117,12 @@ fn available(app: &App) -> (Control, Vec<Control>) {
             }
         });
     let primary = controls.next().expect("Help and Quit are always available");
-    (primary, controls.collect())
+    let mut overflow: Vec<_> = controls.collect();
+    let decline = overflow
+        .iter()
+        .position(|control| control.action == DeclineDependency)
+        .map(|position| overflow.remove(position));
+    (primary, decline, overflow)
 }
 
 pub(super) fn task_completion_controls(app: &App) -> [(&'static str, Action); 2] {
@@ -183,7 +188,7 @@ pub(super) fn offered(app: &App, action: Action) -> bool {
 }
 
 pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
-    let (primary, _) = available(app);
+    let (primary, decline, _) = available(app);
     let more = Control {
         label: "F8 More actions",
         action: Action::MoreActions,
@@ -195,7 +200,11 @@ pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
         task: None,
     };
     let copy = app.selection.text().is_some().then_some(copy);
-    let controls = [primary, more].into_iter().chain(copy);
+    let controls = [primary]
+        .into_iter()
+        .chain(decline)
+        .chain([more])
+        .chain(copy);
     let mut x = area.x;
     for control in controls {
         let label = control.text();
@@ -250,7 +259,7 @@ pub(crate) struct ActionMenu {
 impl ActionMenu {
     pub fn open(app: &App) -> Self {
         Self {
-            controls: available(app).1,
+            controls: available(app).2,
             selected_project: selected_project(app),
             list: ListState::default().with_selected(Some(0)),
             page: 1,
@@ -259,7 +268,7 @@ impl ActionMenu {
     }
 
     pub fn is_current(&self, app: &App) -> bool {
-        self.selected_project == selected_project(app) && self.controls == available(app).1
+        self.selected_project == selected_project(app) && self.controls == available(app).2
     }
 
     pub fn navigate(&mut self, delta: isize) {

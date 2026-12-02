@@ -53,6 +53,9 @@ impl App {
                         .is_some_and(|step| step != TaskAction::Approve)
             }
             Action::Answer => self.view == View::Current && allows(current, TaskAction::Answer),
+            Action::DeclineDependency => {
+                self.view == View::Current && allows(current, TaskAction::DeclineDependency)
+            }
             // A live run can be paused from every screen, not only Current.
             Action::Pause => {
                 allows(current, TaskAction::Pause)
@@ -152,6 +155,7 @@ impl App {
                     .into();
             }
             Action::Answer => TaskAction::Answer,
+            Action::DeclineDependency => TaskAction::DeclineDependency,
             Action::Pause => TaskAction::Pause,
             Action::Stop => TaskAction::Stop,
             Action::Restart => TaskAction::Restart,
@@ -169,7 +173,9 @@ impl App {
             _ => return ELSEWHERE.into(),
         };
         let target = match action {
-            Action::Run | Action::Answer | Action::Pause => self.current(),
+            Action::Run | Action::Answer | Action::DeclineDependency | Action::Pause => {
+                self.current()
+            }
             Action::Stop | Action::Restart => self.stop_target(),
             _ => self.selected_task(),
         };
@@ -438,6 +444,7 @@ impl App {
             | Action::QueueReview
             | Action::Discussion
             | Action::Answer
+            | Action::DeclineDependency
             | Action::Models
             | Action::Approve
             | Action::Reject

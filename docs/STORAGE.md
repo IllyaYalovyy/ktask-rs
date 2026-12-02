@@ -2048,19 +2048,22 @@ Bounded local prerequisites and their latest deterministic probe result. A task 
 | `project_id` | INTEGER | no | Owning project. |
 | `task_id` | INTEGER | no | Current task needing this prerequisite. |
 | `attempt_id` | INTEGER | yes | Discovering live attempt, if any. |
-| `kind` | TEXT | no | executable or capability; sdk_component and registered_tool remain only on older rows. |
-| `item` | TEXT | no | Executable name or path, or local capability path. |
+| `kind` | TEXT | no | executable and capability have local probes. sdk_component and registered_tool are recorded but dismissed before entering a wait. |
+| `item` | TEXT | no | Prerequisite identity, such as an executable name or local capability path. |
 | `required_version` | TEXT | yes | Exact version token. |
 | `scope` | TEXT | no | task, project, or host. |
 | `stage` | TEXT | no | baseline, execution, check, review, or validation. |
 | `reproduction` | TEXT | no | Bounded observed failure and reproduction. |
 | `requested_by_kind` | TEXT | no | human, ai, or system. |
 | `requested_by` | TEXT | no | Explicit requesting actor. |
-| `state` | TEXT | no | unverified, waiting, or satisfied. |
+| `state` | TEXT | no | unverified, waiting, or satisfied. Satisfied requests have passed their probe or been dismissed. |
 | `observed` | TEXT | yes | Latest bounded local probe result. |
 | `checked_at_ms` | INTEGER | yes | Latest probe time. |
-| `necessity` | TEXT | yes | Independent worker-request decision. Values are confirmed and dismissed. Null means the request has no independent decision. Explicit declarations and system bindings carry their own authority. |
+| `necessity` | TEXT | yes | Decision about whether the requirement can block the task. Values are confirmed and dismissed. Null means the request has no independent decision. Explicit declarations and system bindings carry their own authority. |
 | `necessity_reason` | TEXT | yes | Evidence-backed reason for the independent necessity decision. |
+| `decline_reason` | TEXT | yes | Reason the actor declined to provide the prerequisite. A decline is durable across attempts and revisions. |
+| `declined_by_kind` | TEXT | yes | human, ai, or system when declined. |
+| `declined_by` | TEXT | yes | Explicit actor who declined the prerequisite. |
 | `created_at_ms` | INTEGER | no | Request time. |
 
 - PK `(id)`.

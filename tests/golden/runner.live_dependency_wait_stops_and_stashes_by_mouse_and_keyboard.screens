@@ -4,13 +4,13 @@
  Current #1 · Pending   |   Queue 1 · History 0
  Session: Run one · stopped · Stopped by owner
  #1 Stop live dependency wait
- Run blocked · executable missing-runtime-tool 1.2.3 · execution: MISSING: missing-runtime-tool is n
+ Ready · r Run; checks and repair run automatically
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                   │
-│‖ Setup <t> → – Baseline → × Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│✓ Setup <t> → – Baseline → × Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│Run blocked · executable missing-runtime-tool 1.2.3 · execution: MISSING: missing-runtime-tool is…│
-│Run blocked (1) · u Readiness                                                                     │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
@@ -24,6 +24,6 @@
 │• executable missing-runtime-tool: Requested    ││                                                │
 │  version 1.2.3. The fixture acceptance…        ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [r Run] [F8 More actions]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -24,7 +24,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#111 [r Recheck] [F8 More actions]
+#111 [r Recheck] [X Decline] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency readiness · 100x28 · keyboard+mouse

@@ -237,7 +237,13 @@ pub(crate) fn inspect(
                         .map_or(String::new(), |v| format!(" {v}")),
                     dependency.requirement.stage
                 );
-                if dependency.state == "satisfied" {
+                if let Some(reason) = dependency.requirement.unsupported_probe() {
+                    report.check(
+                        &name,
+                        Err(reason),
+                        "decline or recheck to resolve the request",
+                    );
+                } else if dependency.state == "satisfied" {
                     report.check(&name, Ok(()), "");
                 } else {
                     report.check(

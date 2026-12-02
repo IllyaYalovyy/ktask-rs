@@ -154,6 +154,49 @@ fn dependency_recheck_requires_observed_version_and_stop_restores_pending() -> R
 /// An installed tool must clear its wait however it reports a version: Cargo plugins
 /// reject a bare `--version`, and other tools do not answer it at all.
 #[test]
+fn dependency_recheck_detects_when_a_missing_capability_becomes_accessible() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    support::empty_repository(root)?;
+    add(root, "Uses a local capability")?;
+    let capability = root.join("fixture-capability");
+    json(
+        root,
+        &[
+            "require",
+            "1",
+            "--kind",
+            "capability",
+            "--item",
+            capability.to_str().unwrap(),
+            "--scope",
+            "task",
+            "--stage",
+            "baseline",
+            "--reproduction",
+            "Local capability is absent",
+        ],
+        0,
+    )?;
+    let missing = json(root, &["dependency-recheck", "1"], 0)?;
+    assert_eq!(missing["data"]["passed"], false);
+    assert!(
+        missing["data"]["dependencies"][0]["observed"]
+            .as_str()
+            .unwrap()
+            .starts_with("MISSING:")
+    );
+    std::fs::write(capability, "fixture capability")?;
+    let present = json(root, &["dependency-recheck", "1"], 0)?;
+    assert_eq!(present["data"]["passed"], true);
+    assert_eq!(
+        present["data"]["dependencies"][0]["observed"],
+        "OK: local capability is accessible"
+    );
+    Ok(())
+}
+
+#[test]
 fn dependency_recheck_accepts_installed_tools_that_reject_bare_version() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();

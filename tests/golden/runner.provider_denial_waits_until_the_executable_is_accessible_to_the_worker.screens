@@ -62,5 +62,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Resume] [F8 More actions]
-Dependencies verified · r Resume continues the task
+Dependency wait cleared · r continues the task
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

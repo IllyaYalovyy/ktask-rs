@@ -105,6 +105,7 @@ pub enum DialogKind {
     },
     Breakdown(usize),
     Answer(usize),
+    DeclineDependency(Option<i64>),
     Readiness,
     /// Add the folder the TUI started in as a project, under the name entered.
     RegisterProject,

@@ -314,6 +314,13 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
             entry.occurred_at_ms
         ));
     }
+    for entry in &task.dependency_history {
+        text.push_str(&format!(
+            "Dependency {}: {}\n",
+            entry.kind.trim_start_matches("dependency."),
+            escape(&entry.message)
+        ));
+    }
     text
 }
 
@@ -445,6 +452,7 @@ mod tests {
             resolution_reason: None,
             resolved_by: None,
             lifecycle_events: Vec::new(),
+            dependency_history: Vec::new(),
             revisions: vec![
                 revision_with(1, "retired", "First take"),
                 revision_with(2, "ready", "Current take"),

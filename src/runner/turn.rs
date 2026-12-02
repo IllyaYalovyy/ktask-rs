@@ -311,11 +311,23 @@ fn answered_turn(
     } else {
         String::new()
     };
+    let declines = if matches!(role, "execution" | "repair") {
+        service.decline_constraints(run.task)?
+    } else {
+        String::new()
+    };
     let prompt = if settled.is_empty() {
         prompt
     } else {
         format!(
             "{prompt}\nIndependent dependency findings for this task. Continue within the full original scope using the supported path and verified prerequisites. Do not resubmit unchanged requests as blockers or owner questions.\n{settled}"
+        )
+    };
+    let prompt = if declines.is_empty() {
+        prompt
+    } else {
+        format!(
+            "{prompt}\nDeclined dependencies are task constraints. The owner will not provide the prerequisites below. Finish without them. If that is impossible, report why using outcome not_caused so the remediator can decide. Do not request them again.\n{declines}"
         )
     };
     let mut stream = provider::Stream::new(turn.provider);
@@ -520,10 +532,11 @@ fn record_assessment(
         service.note(run, &format!("Minor findings {filed}"))?;
         summary.push_str(&format!("\nMinor findings {filed}."));
     }
-    // Only a worker fixing what the loop reported may say that it is not its task's.
-    let not_caused = role == "repair"
-        && ask.supervisor_repair.is_none()
-        && assessment.outcome == agent::NOT_CAUSED;
+    // A worker can refer an unrelated repair failure or an impossible decline constraint.
+    let not_caused = assessment.outcome == agent::NOT_CAUSED
+        && (role == "repair" && ask.supervisor_repair.is_none()
+            || matches!(role, "execution" | "repair")
+                && !service.decline_constraints(run.task)?.is_empty());
     let claim = assessment.summary.clone();
     if let Some(prompt) = ask.supervisor_repair {
         service.finish_supervisor_repair_assessment(step, prompt, &summary, preparation_tree)?;
@@ -535,7 +548,9 @@ fn record_assessment(
         "step_id": step.id, "role": role, "assessment": assessment,
     })
     .to_string();
-    Ok(if not_caused {
+    Ok(if not_caused && ask.supervisor_repair.is_some() {
+        Outcome::Failed("agent", claim)
+    } else if not_caused {
         Outcome::NotCaused(claim)
     } else if needs_work {
         Outcome::Changes { report }

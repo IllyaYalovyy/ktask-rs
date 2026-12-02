@@ -24,6 +24,10 @@ pub(super) fn resolve(
     checks: &[Check],
 ) -> Result<Option<Outcome>> {
     while let Some(dependency) = service.unconfirmed_worker_dependency(run)? {
+        if let Some(reason) = dependency.requirement.unsupported_probe() {
+            service.decide_worker_dependency(run, dependency.id, false, &reason, Some(&reason))?;
+            continue;
+        }
         let packet = crate::scratch::Scratch::new(&ctx.paths.state.join("review-packets"))?;
         let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
         let request = &dependency.requirement;
@@ -121,7 +125,7 @@ pub(super) fn resolve(
         )?;
     }
     Ok(service
-        .pending_dependency(run.attempt)?
+        .unmet_worker_dependency(run.attempt)?
         .map(Outcome::Dependency))
 }
 

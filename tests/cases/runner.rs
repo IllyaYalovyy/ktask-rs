@@ -86,7 +86,7 @@ fn provider_denial_waits_until_the_executable_is_accessible_to_the_worker() -> R
         support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
         press(&mut terminal, mouse, "r Recheck", "r")?;
         let paused = terminal.screen("provider access repaired", |s| {
-            s.contains("Current #1 · Paused") && s.contains("Dependencies verified")
+            s.contains("Current #1 · Paused") && s.contains("Dependency wait cleared")
         })?;
         crate::support::record("provider denial repaired", mouse, &paused);
         terminal.send("q")?;
@@ -365,6 +365,7 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
         fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
         calls_before
     );
+    assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], false);
     let tool = f.scratch.path().join("bin/missing-runtime-tool");
     support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
     assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
@@ -378,6 +379,314 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
     assert_eq!(done["status"], "succeeded");
     assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
     assert_eq!(done["attempts"][0]["id"], attempt);
+    Ok(())
+}
+
+const RETRO_REQUIREMENT: &str = "rust-std for x86_64-pc-windows-gnu";
+const RETRO_REASON: &str = "This project only targets Linux.";
+
+fn retro_work_dependency_wait(f: &Fixture, mode: &str) -> Result<(i64, String)> {
+    f.provider("dependency-request")?;
+    f.add("Build RetroWork for Linux")?;
+    f.ok(&["run", mode])?;
+    let waiting = f.ok(&["current"])?;
+    assert_eq!(waiting["state"], "needs_dependency");
+    let attempt = waiting["attempts"][0]["id"].as_i64().unwrap();
+    let id = waiting["dependencies"][0]["id"].as_i64().unwrap();
+    // Replay a confirmed row and its events from the earlier schema, including the
+    // unrelated probe result that was presented for the Windows Rust target.
+    let db = f.db()?;
+    db.connection().execute(
+        "UPDATE task_requirements SET kind='sdk_component',item=?2,required_version=NULL,
+            reproduction='Rust target standard library unavailable',
+            necessity_reason='The Windows target was confirmed as necessary',
+            observed='MISSING: set ANDROID_SDK_ROOT or ANDROID_HOME to an installed SDK'
+         WHERE id=?1 AND necessity='confirmed'",
+        rusqlite::params![id, RETRO_REQUIREMENT],
+    )?;
+    db.connection().execute(
+        "UPDATE events SET message='sdk_component ' || ?2 || ': ' || CASE kind
+            WHEN 'dependency.confirmed' THEN 'The Windows target was confirmed as necessary'
+            ELSE 'Rust target standard library unavailable' END
+         WHERE attempt_id=?1 AND kind IN ('dependency.requested','dependency.confirmed','attempt.waiting')",
+        rusqlite::params![attempt, RETRO_REQUIREMENT],
+    )?;
+    Ok((attempt, id.to_string()))
+}
+
+fn finished_declined_attempt(f: &Fixture, attempt: i64) -> Result<Value> {
+    let task = support::eventually("declined dependency attempt finishes", || {
+        let task = f.ok(&["show", "1"])?;
+        Ok((task["status"] == "succeeded").then_some(task))
+    })?;
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(task["attempts"][0]["id"], attempt);
+    f.guardian_finished()?;
+    Ok(task)
+}
+
+#[test]
+fn sdk_dependency_decline_resumes_the_same_attempt_and_records_the_actor() -> Result {
+    let f = Fixture::new()?;
+    let (attempt, id) = retro_work_dependency_wait(&f, "--one")?;
+    let waiting = f.ok(&["current"])?;
+    let observed = waiting["dependencies"][0]["observed"].as_str().unwrap();
+    assert!(observed.contains(&format!("sdk_component {RETRO_REQUIREMENT}")));
+    let explanation = waiting["explanation"].as_str().unwrap();
+    assert!(explanation.contains("sdk_component") && explanation.contains("has no local probe"));
+    assert!(!explanation.contains("executable on PATH"));
+    let help = f.process().args(["edit", "--help"]).output()?;
+    let help = String::from_utf8(help.stdout)?;
+    assert!(help.contains("Needs dependency to Pending before editing"));
+    let edit = f
+        .process()
+        .args(["edit", "1", "--title", "Edit while waiting"])
+        .output()?;
+    assert_eq!(edit.status.code(), Some(4));
+
+    f.provider("normal")?;
+    let receipt = f.ok(&[
+        "--actor-kind",
+        "ai",
+        "--actor",
+        "fixture-agent",
+        "dependency-decline",
+        "1",
+        "--requirement",
+        &id,
+        "--reason",
+        RETRO_REASON,
+    ])?;
+    assert_eq!(receipt["action"], "dependency_declined");
+    assert_eq!(receipt["decline"]["actor_kind"], "ai");
+    assert_eq!(receipt["decline"]["actor"], "fixture-agent");
+    assert_eq!(receipt["decline"]["reason"], RETRO_REASON);
+    assert!(receipt.get("continuation_error").is_none(), "{receipt}");
+    let task = finished_declined_attempt(&f, attempt)?;
+    assert_eq!(task["revisions"].as_array().unwrap().len(), 1);
+    assert_eq!(task["dependencies"][0]["decline"], receipt["decline"]);
+    assert_eq!(task["dependencies"][0]["necessity"], "dismissed");
+    let history = task["dependency_history"].as_array().unwrap();
+    let feed = f.ok(&["events", "--after", "0"])?;
+    let events = feed["events"].as_array().unwrap();
+    for (kind, detail) in [
+        ("dependency.requested", RETRO_REQUIREMENT),
+        ("dependency.confirmed", "confirmed as necessary"),
+        ("dependency.declined", "declined by ai fixture-agent"),
+    ] {
+        let entry = history.iter().find(|e| e["kind"] == kind).unwrap();
+        assert_eq!(entry["attempt_id"], attempt);
+        assert!(
+            entry["message"].as_str().unwrap().contains(detail),
+            "{entry}"
+        );
+        assert!(events.iter().any(|event| event["id"] == entry["id"]));
+    }
+    assert_eq!(
+        events
+            .iter()
+            .filter(|e| e["kind"] == "attempt.waiting")
+            .count(),
+        1
+    );
+    assert!(
+        events
+            .iter()
+            .any(|e| e["kind"] == "attempt.resumed" && e["attempt_id"] == attempt)
+    );
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
+    assert!(prompt.contains("The owner will not provide"));
+    assert!(prompt.contains(&format!("{RETRO_REQUIREMENT}: {RETRO_REASON}")));
+    Ok(())
+}
+
+#[test]
+fn sdk_dependency_retry_after_interrupted_decline_routes_repeat_to_remediator() -> Result {
+    let f = Fixture::new()?;
+    let (attempt, id) = retro_work_dependency_wait(&f, "--one")?;
+    let mut service = Service::find(f.db()?, &f.root)?.ok_or("fixture project missing")?;
+    let current = service.current_task()?.unwrap();
+    let target = VersionedTask {
+        id: current.id,
+        version: current.version,
+    };
+    // Interrupt between committing the owner's decision and launching the continuation.
+    service.decline_dependency(target, id.parse()?, RETRO_REASON)?;
+    assert!(
+        service
+            .decline_dependency(target, id.parse()?, RETRO_REASON)
+            .is_err()
+    );
+    assert_eq!(
+        service.execution_session()?.unwrap().state,
+        "resume_requested"
+    );
+    drop(service);
+    assert_eq!(f.ok(&["current"])?["state"], "paused");
+    f.provider("repeat-declined-dependency")?;
+    f.ok(&["run", "--one"])?;
+    let task = finished_declined_attempt(&f, attempt)?;
+    let history = task["dependency_history"].as_array().unwrap();
+    assert_eq!(
+        history
+            .iter()
+            .filter(|e| e["kind"] == "dependency.declined")
+            .count(),
+        1
+    );
+    assert_eq!(
+        history
+            .iter()
+            .filter(|e| e["kind"] == "dependency.repeated")
+            .count(),
+        1
+    );
+    let events = f.ok(&["events", "--after", "0"])?;
+    assert_eq!(
+        events["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|e| e["kind"] == "attempt.waiting")
+            .count(),
+        1
+    );
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
+    assert!(
+        prompt.contains("The worker requested a declined dependency"),
+        "{prompt}"
+    );
+    assert!(prompt.contains(&format!("{RETRO_REQUIREMENT} was declined: {RETRO_REASON}")));
+    Ok(())
+}
+
+#[test]
+fn declining_one_declared_dependency_keeps_the_other_waiting() -> Result {
+    let f = Fixture::new()?;
+    f.add("Continue without either optional tool")?;
+    for item in ["fixture-tool-one", "fixture-tool-two"] {
+        f.ok(&[
+            "require",
+            "1",
+            "--kind",
+            "executable",
+            "--item",
+            item,
+            "--scope",
+            "task",
+            "--stage",
+            "execution",
+            "--reproduction",
+            "Tool is unavailable",
+        ])?;
+    }
+    f.ok(&["run", "--one"])?;
+    for (id, reason, state) in [
+        ("1", "Use the existing command", "needs_dependency"),
+        ("2", "Use the existing libraries", "pending"),
+    ] {
+        let receipt = f.ok(&[
+            "dependency-decline",
+            "1",
+            "--requirement",
+            id,
+            "--reason",
+            reason,
+        ])?;
+        assert!(receipt.get("continuation_error").is_none(), "{receipt}");
+        let current = f.ok(&["current"])?;
+        assert_eq!(current["state"], state);
+        assert!(current["attempts"].as_array().unwrap().is_empty());
+    }
+    f.ok(&["run", "--one"])?;
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
+    assert!(prompt.contains("fixture-tool-one: Use the existing command"));
+    assert!(prompt.contains("fixture-tool-two: Use the existing libraries"));
+    Ok(())
+}
+
+#[test]
+fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_recheck() -> Result {
+    for kind in ["sdk_component", "registered_tool"] {
+        let f = Fixture::new()?;
+        f.provider("unsupported-dependency")?;
+        fs::write(f.scratch.path().join("unsupported-dependency-kind"), kind)?;
+        f.add("Reject an unsupported prerequisite")?;
+        f.ok(&["run", "--one"])?;
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["status"], "succeeded", "{task}");
+        let events = f.ok(&["events", "--after", "0"])?;
+        assert!(
+            !events["events"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|e| e["kind"] == "attempt.waiting")
+        );
+        let history = task["dependency_history"].as_array().unwrap();
+        let entry = history
+            .iter()
+            .find(|event| event["kind"] == "dependency.dismissed")
+            .unwrap_or_else(|| panic!("{kind} must be dismissed: {history:?}"));
+        assert!(entry["message"].as_str().unwrap().contains(&format!(
+            "{kind} fixture-component: no supported local probe"
+        )));
+    }
+    let f = Fixture::new()?;
+    retro_work_dependency_wait(&f, "--one")?;
+    let recheck = f.ok(&["dependency-recheck", "1"])?;
+    assert_eq!(recheck["passed"], true);
+    assert_eq!(
+        recheck["dependencies"][0]["observed"],
+        format!("sdk_component {RETRO_REQUIREMENT}: no supported local probe")
+    );
+    assert_eq!(f.ok(&["current"])?["state"], "paused");
+    f.provider("normal")?;
+    f.ok(&["run", "--one"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    Ok(())
+}
+
+#[test]
+fn decline_dependency_by_keyboard_and_mouse_at_both_sizes() -> Result {
+    for (width, height) in [(100, 28), (140, 45)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            let (attempt, _) = retro_work_dependency_wait(&f, "--queue")?;
+            f.provider("normal")?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+            let waiting = t.screen("SDK wait shows the kind and Decline", |s| {
+                s.contains("Needs dependency")
+                    && s.contains("[X Decline]")
+                    && s.contains("sdk_component")
+                    && !s.contains("executable on PATH")
+            })?;
+            support::record("SDK dependency wait", mouse, &waiting);
+            press(&mut t, mouse, "X Decline", "X")?;
+            let form = t.screen("Decline dependency form", |s| {
+                s.contains("Decline dependency")
+                    && s.contains(RETRO_REQUIREMENT)
+                    && s.contains("Reason")
+                    && s.contains("[Apply]")
+            })?;
+            support::record("Decline dependency form", mouse, &form);
+            press(&mut t, mouse, "Apply", "\x13")?;
+            let missing = t.screen("Decline requires a reason", |s| {
+                s.contains("Decline reason is required")
+            })?;
+            support::record("Decline requires a reason", mouse, &missing);
+            t.send(RETRO_REASON)?;
+            press(&mut t, mouse, "Apply", "\x13")?;
+            let completed = t.screen("Same attempt completed without the SDK", |s| {
+                s.contains("Queue complete") && !s.contains("Decline dependency")
+            })?;
+            support::record("Dependency declined and task complete", mouse, &completed);
+            let task = finished_declined_attempt(&f, attempt)?;
+            assert_eq!(task["dependencies"][0]["decline"]["reason"], RETRO_REASON);
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
     Ok(())
 }
 
@@ -1104,6 +1413,21 @@ fn stop_from_dependency_wait_stashes_partial_work_and_returns_pending() -> Resul
         String::from_utf8_lossy(&run.stderr)
     );
     assert_eq!(f.ok(&["current"])?["state"], "needs_dependency");
+    // A previous attempt's prerequisite can regress and also block this attempt.
+    let db = f.db()?;
+    db.connection().execute_batch(
+        "UPDATE attempts SET number=2 WHERE task_id=1;
+         INSERT INTO attempts(project_id,task_id,revision,number,state,execution_token,
+                              started_at_ms,finished_at_ms,outcome,failure_category)
+         SELECT project_id,task_id,revision,1,'failed','previous',0,1,'Earlier failure','check'
+         FROM attempts WHERE task_id=1 AND number=2;
+         INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,scope,stage,
+             reproduction,requested_by_kind,requested_by,state,necessity,created_at_ms)
+         SELECT project_id,task_id,id,'executable','earlier-tool','task','execution',
+             'Earlier tool is missing again','ai','fixture','waiting','confirmed',0
+         FROM attempts WHERE task_id=1 AND number=1;",
+    )?;
+    drop(db);
     assert!(f.root.join("partial.txt").exists());
     f.git(&["config", "status.showUntrackedFiles", "no"])?;
     assert!(f.git(&["status", "--porcelain"])?.trim().is_empty());
@@ -1113,9 +1437,28 @@ fn stop_from_dependency_wait_stashes_partial_work_and_returns_pending() -> Resul
     assert!(!f.root.join("partial.txt").exists());
     assert!(
         f.git(&["stash", "list"])?
-            .contains("ktask: task #1 attempt #1")
+            .contains("ktask: task #1 attempt #2")
     );
     assert_eq!(f.git(&["show", "stash@{0}^3:partial.txt"])?, partial);
+    let pending = f.ok(&["current"])?;
+    assert_eq!(pending["dependencies"].as_array().unwrap().len(), 0);
+    assert!(
+        pending["dependency_history"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|e| e["kind"] == "dependency.confirmed")
+    );
+    f.ok(&["edit", "1", "--goal", "Verify the revised goal after Stop"])?;
+    f.provider("normal")?;
+    f.ok(&["run", "--one"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 3);
+    assert_eq!(task["attempts"][0]["state"], "failed");
+    assert_eq!(task["attempts"][1]["state"], "interrupted");
+    assert_eq!(task["attempts"][2]["revision"], 2);
+    assert!(f.scratch.path().join("revised-prompt").exists());
     Ok(())
 }
 
@@ -8759,6 +9102,26 @@ case '{mode}' in
    [ -n "$artifact" ] || exit 22
    cat "$artifact" > "$HOME/repair-capture-read" || exit 23
    if (printf tamper >> "$artifact") 2>/dev/null; then exit 24; fi
+  fi;;
+ repeat-declined-dependency)
+  if [ "$model" = execution ] && [ ! -f "$HOME/component-requested" ]; then
+   touch "$HOME/component-requested"
+   callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
+   [ -n "$callback" ] || exit 31
+   eval "$callback --kind sdk_component --item 'rust-std for x86_64-pc-windows-gnu' --scope task --stage execution --reproduction 'Rust target standard library unavailable'" > "$HOME/component-receipt" 2>&1
+   sleep 10
+  fi;;
+ unsupported-dependency)
+  if [ "$model" = execution ]; then
+   kind=$(cat "$HOME/unsupported-dependency-kind") || exit 30
+   case "$prompt" in
+    *"$kind fixture-component: no supported local probe"*) ;;
+    *)
+     callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
+     [ -n "$callback" ] || exit 31
+     eval "$callback --kind '$kind' --item fixture-component --scope task --stage execution --reproduction 'Fixture component unavailable'" > "$HOME/component-receipt" 2>&1 || exit 32
+     sleep 10;;
+   esac
   fi;;
  dependency-request|dependency-baseline|dependency-crash|required-dependency|irrelevant-dependency|optional-baseline-dependency)
   if [ '{mode}' = optional-baseline-dependency ] && [ "$model" = execution ] && [ -f "$HOME/dependency-requested" ]; then

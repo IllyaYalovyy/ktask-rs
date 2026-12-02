@@ -18,7 +18,7 @@
 │• executable                     ││                                 │
 │  /tmp/ktask-screens------------…││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Recheck] [F8 More actions]
+#1 [r Recheck] [X Decline] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency stop · 70x22 · keyboard+mouse
@@ -70,7 +70,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [F8 More actions]
+#1 [r Recheck] [X Decline] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency stop · 100x28 · keyboard+mouse

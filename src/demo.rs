@@ -1072,6 +1072,7 @@ impl Backend for DemoWorkspace {
             | DialogKind::SettingsPreview { .. } => {
                 return Err("Disk operations require SQLite mode".into());
             }
+            DialogKind::DeclineDependency(_) => return Err("No dependency request in demo".into()),
         }
         Ok(true)
     }

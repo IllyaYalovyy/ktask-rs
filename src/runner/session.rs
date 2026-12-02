@@ -40,7 +40,7 @@ pub fn continue_after_intervention(service: &mut Service, paths: &Paths) -> Resu
 
 /// The exiting supervisor may claim an intervention already recorded by
 /// another process, but must never create a new intervention itself.
-pub(super) fn continue_pending_session(service: &mut Service, paths: &Paths) -> Result<bool> {
+pub(crate) fn continue_pending_session(service: &mut Service, paths: &Paths) -> Result<bool> {
     continue_session(service, paths, false)
 }
 
@@ -64,6 +64,9 @@ fn continue_session_inner(
         return Ok(false);
     }
     if session.mode == "one" {
+        if session.state == "resume_requested" {
+            return resume_declined(service, paths);
+        }
         if !intervention {
             return Ok(false);
         }
@@ -106,6 +109,7 @@ fn continue_session_inner(
     }
     if matches!(task.status.as_str(), "waiting" | "paused")
         && let Some(attempt) = task.attempts.last()
+        && attempt.report.as_deref() != Some(crate::application::dependency::DECLINED_RESUME)
         && !service.supervisor_released(attempt.id)?
     {
         // A missing release event still requires explicit recovery, even after
@@ -123,6 +127,18 @@ fn continue_session_inner(
         return Err(error);
     }
     Ok(true)
+}
+
+/// Run one continues only the attempt whose dependency intervention was recorded.
+fn resume_declined(service: &mut Service, paths: &Paths) -> Result<bool> {
+    if supervisor_alive(service)? {
+        return Ok(false);
+    }
+    match background(service, paths, false, true) {
+        Ok(()) => Ok(true),
+        Err(Error::Conflict(message)) if message == WORKSPACE_BUSY => Ok(false),
+        Err(error) => Err(error),
+    }
 }
 
 /// Run one: an answer is the owner's go-ahead for the same task, so its attempt continues

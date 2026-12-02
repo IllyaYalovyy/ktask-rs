@@ -129,11 +129,14 @@ pub fn launch(instance: instance::Instance) -> std::process::ExitCode {
         if kind == "executable" {
             return application::dependency::probe_executable(&item);
         }
+        if kind != "capability" {
+            return std::process::ExitCode::FAILURE;
+        }
         use std::io::Write as _;
         let _ = writeln!(
             std::io::stdout(),
             "{}",
-            application::dependency::probe_local_file(&kind, &item)
+            application::dependency::probe_capability(&item)
         );
         return std::process::ExitCode::SUCCESS;
     }

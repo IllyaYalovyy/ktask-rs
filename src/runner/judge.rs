@@ -95,8 +95,14 @@ fn remediate_once(
         &evidence,
         false,
     )?;
+    let declines = service.decline_constraints(run.task)?;
+    let declines = if declines.is_empty() {
+        String::new()
+    } else {
+        format!("\nThe owner will not provide these prerequisites:\n{declines}\n")
+    };
     let evidence = format!(
-        "{evidence}{notes}\nRead/search with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]; follow next_offset.\n",
+        "{evidence}{notes}{declines}\nRead/search with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]; follow next_offset.\n",
         ctx.paths.executable.display()
     );
     let (step, stream, outcome) = remediation_turn(

@@ -9,6 +9,20 @@ use sha2::{Digest, Sha256};
 const LAUNCH_CLAIM_GRACE_MS: i64 = 30_000;
 const LEGACY_INTERVENTION: &str = "Intervention resolved; Run one awaits explicit Run or Resume";
 
+pub(super) fn request_dependency_continuation(
+    tx: &Transaction<'_>,
+    project: i64,
+    now: i64,
+) -> Result<()> {
+    tx.execute(
+        "UPDATE execution_sessions SET state='resume_requested',
+            reason='Dependency declined; waiting for supervisor handoff',updated_at_ms=?2
+         WHERE project_id=?1 AND state IN ('running','waiting') AND stopped_after_task IS NULL",
+        params![project, now],
+    )?;
+    Ok(())
+}
+
 pub(crate) const ORPHANED: &str =
     "The supervisor stopped unexpectedly; Resume continues this attempt";
 
@@ -649,19 +663,22 @@ impl Service {
         Ok(())
     }
 
-    /// Adopt a legacy answer handoff without opening a new session or clearing a stop.
+    /// Adopt a Run one intervention without opening a new session or clearing a stop.
     pub(crate) fn resume_single_intervention(&mut self) -> Result<bool> {
         Ok(self.db.connection().execute(
             "UPDATE execution_sessions SET state='running',reason='Intervention resolved; continuing task',
                 updated_at_ms=?2
-             WHERE project_id=?1 AND mode='one' AND state='stopped' AND reason=?3
-               AND stopped_after_task IS NULL AND EXISTS (
+             WHERE project_id=?1 AND mode='one' AND stopped_after_task IS NULL
+               AND (state='resume_requested' AND EXISTS (
+                   SELECT 1 FROM current_tasks t JOIN attempts a ON a.id=t.latest_attempt_id
+                   WHERE t.project_id=?1 AND t.status='paused' AND a.report=?4
+               ) OR state='stopped' AND reason=?3 AND EXISTS (
                    SELECT 1 FROM current_tasks t JOIN questions q ON q.attempt_id=t.latest_attempt_id
                    WHERE t.project_id=?1 AND t.status='waiting' AND q.state='answered'
                        AND NOT EXISTS (
                            SELECT 1 FROM questions open WHERE open.attempt_id=t.latest_attempt_id AND open.state='open'
-                       ))",
-            params![self.project_id, now_ms(), LEGACY_INTERVENTION],
+                       )))",
+            params![self.project_id, now_ms(), LEGACY_INTERVENTION, super::dependency::DECLINED_RESUME],
         )? == 1)
     }
 

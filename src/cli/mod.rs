@@ -830,19 +830,23 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         );
     }
     let mut reply = execute::command(&mut service, &paths.config, &paths.cache, &paths, command)?;
-    if matches!(
+    let continuation = if matches!(command, Command::DependencyDecline { .. }) {
+        crate::runner::continue_pending_session(&mut service, &paths)
+    } else if matches!(
         command,
         Command::Answer { .. } | Command::Approve { .. } | Command::Done { .. }
     ) {
-        // The edit is committed. Report any continuation failure alongside its
-        // successful receipt, and retain the reason in the execution session.
-        if let Err(error) = crate::runner::continue_after_intervention(&mut service, &paths) {
-            let message = error.to_string();
-            reply.data["continuation_error"] = json!(message);
-            reply
-                .text
-                .push_str(&format!("Continuation could not be confirmed: {message}\n"));
-        }
+        crate::runner::continue_after_intervention(&mut service, &paths)
+    } else {
+        Ok(false)
+    };
+    // The intervention is committed. Report any continuation failure alongside its receipt.
+    if let Err(error) = continuation {
+        let message = error.to_string();
+        reply.data["continuation_error"] = json!(message);
+        reply
+            .text
+            .push_str(&format!("Continuation could not be confirmed: {message}\n"));
     }
     if service.instance_needs_observer().unwrap_or(false) {
         crate::runner::observer::ensure(&paths);

@@ -62,6 +62,7 @@ BEFORE THE FIRST RUN
     Declare known prerequisites with require; after setup, dependency-recheck probes
     them locally. Run probes again in its own environment before resuming the same attempt.
     Recheck exits 0 when the probe completed; JSON passed=false means setup remains missing.
+    Use dependency-decline ID --requirement ID --reason REASON to continue without a prerequisite.
   - The provider CLI (codex, claude or opencode) is on PATH and logged in, and bubblewrap
     (bwrap) is installed: review, validation and judges run in a sandbox where the project
     and ktask's own records are read-only, whatever the provider allows.

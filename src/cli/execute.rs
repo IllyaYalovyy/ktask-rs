@@ -9,6 +9,7 @@ use crate::application::{
     transfer,
 };
 use serde_json::json;
+use std::path::Path;
 
 fn task_situation(
     service: &Service,
@@ -46,6 +47,36 @@ fn task_situation(
         return Ok(facts.situation(runtime, &readiness));
     }
     Ok(initial)
+}
+
+fn dependency_recheck(
+    service: &mut Service,
+    target: VersionedTask,
+    scratch: &Path,
+) -> Result<Reply> {
+    let passed = service.recheck_dependencies(target, scratch, &std::env::current_exe()?)?;
+    let dependencies = service.dependencies(target.id)?;
+    let mut text = if passed {
+        "dependency recheck: ready to resume\n".to_owned()
+    } else {
+        "dependency recheck: not verified\n".to_owned()
+    };
+    for dependency in &dependencies {
+        if let Some(reason) = dependency.requirement.unsupported_probe() {
+            text.push_str(&format!("{reason}\n"));
+        } else if dependency.probe_ready() && dependency.state != "satisfied" {
+            text.push_str(&format!(
+                "{} {}: {}\n",
+                dependency.requirement.kind,
+                dependency.requirement.item,
+                dependency.observed.as_deref().unwrap_or("not checked")
+            ));
+        }
+    }
+    Ok(Reply {
+        data: json!({"action":"dependency_rechecked","passed":passed,"dependencies":dependencies}),
+        text,
+    })
 }
 
 fn task_with_dependencies(
@@ -871,30 +902,21 @@ pub(super) fn command(
         }
         Command::DependencyRecheck { target: input } => {
             let (_, target) = target(service, input)?;
-            let scratch = cache.join("workers");
-            let passed =
-                service.recheck_dependencies(target, &scratch, &std::env::current_exe()?)?;
-            let dependencies = service.dependencies(target.id)?;
-            let text = if passed {
-                "dependency recheck: ready to resume\n".to_owned()
-            } else {
-                let mut text = String::from("dependency recheck: not verified\n");
-                for dependency in dependencies
-                    .iter()
-                    .filter(|d| d.probe_ready() && d.state != "satisfied")
-                {
-                    text.push_str(&format!(
-                        "{} {}: {}\n",
-                        dependency.requirement.kind,
-                        dependency.requirement.item,
-                        dependency.observed.as_deref().unwrap_or("not checked")
-                    ));
-                }
-                text
-            };
+            dependency_recheck(service, target, &cache.join("workers"))
+        }
+        Command::DependencyDecline {
+            target: input,
+            requirement,
+            reason,
+        } => {
+            let (_, target) = target(service, input)?;
+            let decline = service.decline_dependency(target, *requirement, reason)?;
             Ok(Reply {
-                data: json!({"action":"dependency_rechecked","passed":passed,"dependencies":dependencies}),
-                text,
+                data: json!({"action":"dependency_declined","task_id":target.id,"requirement_id":requirement,"decline":decline}),
+                text: format!(
+                    "Dependency #{requirement} declined for task #{}\n",
+                    target.id
+                ),
             })
         }
         Command::CheckSet {

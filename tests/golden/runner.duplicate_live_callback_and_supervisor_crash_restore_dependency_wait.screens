@@ -16,14 +16,14 @@
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• executable fixture-rg: fixture tool: command  ││Goal: Create result.txt containing verified     │
 │  not found                                     ││Proof: result.txt contains verified             │
-│• executable fixture-rg required for baseline:  ││                                                │
-│  fixture tool: command not found               ││                                                │
 │• executable fixture-rg: The supervisor's       ││                                                │
 │  direct check reported the executable missing  ││                                                │
+│• executable fixture-rg required for baseline:  ││                                                │
+│  fixture tool: command not found               ││                                                │
 │• Workflow · Fix · repair round 0/10            ││                                                │
 │  Why: Check build failed (exit 127) · The…     ││                                                │
 │• Workflow · Remediate · repair round 0/10      ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [F8 More actions]
+#1 [r Recheck] [X Decline] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -102,6 +102,7 @@ pub fn task_value(task: &Task) -> Value {
     object.insert("resolution_reason".into(), json!(task.resolution_reason));
     object.insert("resolved_by".into(), json!(task.resolved_by));
     object.insert("lifecycle_events".into(), json!(task.lifecycle_events));
+    object.insert("dependency_history".into(), json!(task.dependency_history));
     object.insert("output_limit_per_attempt".into(), json!(2000));
     value
 }

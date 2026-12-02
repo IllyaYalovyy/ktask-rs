@@ -282,6 +282,9 @@ fn repair(
         if let Some(limit) = ctx.deadline_outcome(run) {
             return Ok(limit);
         }
+        if let Some((_, report)) = service.repeated_decline(run.attempt)? {
+            return Ok(Outcome::Failed("agent", report));
+        }
         if let Some(outcome) =
             dependency::resolve(service, run, ctx, ("Supervisor repair", prompt), &checks)?
         {

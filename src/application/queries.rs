@@ -3,7 +3,7 @@ use super::*;
 use rusqlite::Connection;
 use std::io::{Read, Seek};
 
-#[derive(Serialize)]
+#[derive(Clone, Debug, Serialize)]
 pub struct Event {
     pub id: i64,
     pub task_id: Option<i64>,
@@ -12,6 +12,20 @@ pub struct Event {
     pub kind: String,
     pub level: String,
     pub message: String,
+}
+
+impl Event {
+    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+        Ok(Self {
+            id: row.get(0)?,
+            task_id: row.get(1)?,
+            attempt_id: row.get(2)?,
+            occurred_at_ms: row.get(3)?,
+            kind: row.get(4)?,
+            level: row.get(5)?,
+            message: row.get(6)?,
+        })
+    }
 }
 
 const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason, attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id, counted_from, closed_at_ms, stop_after_completion";
@@ -39,6 +53,7 @@ fn task_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<Task> {
         attempts_used: r.get(6)?,
         resolved_by: r.get(7)?,
         lifecycle_events: Vec::new(),
+        dependency_history: Vec::new(),
         revisions: Vec::new(),
         attempts: Vec::new(),
         counted_from: r.get(10)?,
@@ -55,7 +70,19 @@ fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {
     task.attempts = attempts(db, task.id, true, None)?;
     task.follow_ups = follow_ups(db, task.id)?;
     task.lifecycle_events = lifecycle_events(db, task.id)?;
+    task.dependency_history = dependency_history(db, task.id)?;
     Ok(task)
+}
+
+fn dependency_history(db: &Connection, task: i64) -> Result<Vec<Event>> {
+    let mut stmt = db.prepare_cached(
+        "SELECT id,task_id,attempt_id,occurred_at_ms,kind,level,message FROM events
+         WHERE task_id=?1 AND kind IN ('dependency.requested','dependency.confirmed',
+             'dependency.declined','dependency.dismissed','dependency.repeated') ORDER BY id",
+    )?;
+    Ok(stmt
+        .query_map([task], Event::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?)
 }
 fn lifecycle_events(db: &Connection, task: i64) -> Result<Vec<LifecycleEvent>> {
     let mut stmt = db.prepare_cached("SELECT action,outcome,actor_kind || ': ' || actor,reason,occurred_at_ms FROM task_lifecycle_events WHERE task_id=?1 ORDER BY id")?;
@@ -860,17 +887,7 @@ impl Service {
         )?;
         let mut stmt = self.db.connection().prepare("SELECT id, task_id, attempt_id, occurred_at_ms, kind, level, message FROM events WHERE project_id = ?1 AND id > ?2 ORDER BY id LIMIT ?3")?;
         Ok(stmt
-            .query_map(params![self.project_id, after, limit], |r| {
-                Ok(Event {
-                    id: r.get(0)?,
-                    task_id: r.get(1)?,
-                    attempt_id: r.get(2)?,
-                    occurred_at_ms: r.get(3)?,
-                    kind: r.get(4)?,
-                    level: r.get(5)?,
-                    message: r.get(6)?,
-                })
-            })?
+            .query_map(params![self.project_id, after, limit], Event::from_row)?
             .collect::<rusqlite::Result<Vec<_>>>()?)
     }
     /// A single read transaction keeps queue, revisions, history and events consistent.
@@ -908,6 +925,7 @@ impl Service {
                 task.attempts = attempts(&tx, task.id, historical_logs, live)?;
                 task.follow_ups = follow_ups(&tx, task.id)?;
                 task.lifecycle_events = lifecycle_events(&tx, task.id)?;
+                task.dependency_history = dependency_history(&tx, task.id)?;
                 if closed.is_some() {
                     history.push(task);
                 } else {

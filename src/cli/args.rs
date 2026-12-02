@@ -647,6 +647,17 @@ pub enum Command {
         #[command(flatten)]
         target: Target,
     },
+    /// Decline an unmet prerequisite and continue without it.
+    DependencyDecline {
+        #[command(flatten)]
+        target: Target,
+        /// Requirement ID from show or current.
+        #[arg(long, value_parser = positive)]
+        requirement: i64,
+        /// Reason the prerequisite will not be provided.
+        #[arg(long, value_parser = nonempty)]
+        reason: String,
+    },
     /// Add or update a project check: a shell command run from the project root.
     ///
     /// Every attempt must pass all enabled checks, for example: check-set build --command
@@ -805,9 +816,9 @@ pub enum Command {
     },
     /// Change a task by appending a revision; unspecified fields are kept.
     ///
-    /// The approval state is kept unless --approval is given. Running and finished tasks
-    /// cannot be edited. A paused, waiting or failed task continues with the new revision
-    /// in a new attempt.
+    /// The approval state is kept unless --approval is given. Edit is available for
+    /// Pending, Needs approval, Paused, Needs input and Failed tasks. Use Stop to
+    /// return a task in Needs dependency to Pending before editing.
     Edit {
         #[command(flatten)]
         target: Target,
@@ -1148,8 +1159,8 @@ pub struct Target {
 
 #[derive(Args)]
 pub struct RequirementArgs {
-    /// executable or capability.
-    #[arg(long, value_parser = ["executable", "capability"])]
+    /// Local prerequisite kind. Supported probes cover executable and capability.
+    #[arg(long, value_parser = ["executable", "capability", "sdk_component", "registered_tool"])]
     pub kind: String,
     /// Executable name/path, or absolute capability path.
     #[arg(long, value_parser = nonempty)]

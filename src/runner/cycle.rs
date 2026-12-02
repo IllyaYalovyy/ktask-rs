@@ -70,6 +70,20 @@ fn phases(
         if ctx.interrupted(service, run)? {
             return Ok(Outcome::Paused);
         }
+        if let Some((id, report)) = service.repeated_decline(run.attempt)? {
+            escalate(
+                service,
+                run,
+                progress,
+                "The worker requested a declined dependency",
+                &report,
+            )?;
+            service.save_decision(
+                run,
+                progress,
+                &crate::application::dependency::RouteRepeatedDecline(id),
+            )?;
+        }
         // Reviewers are given complete evidence, or the fact that it is truncated.
         evidence::finish(service, ctx.workspace, &ctx.scratch_root())?;
         refresh_verified_proof(service, run, ctx, progress)?;

@@ -49,6 +49,7 @@ pub(crate) mod workspace;
 pub use backoff::wait_for_limit_reset;
 pub(crate) use log::rotate_log;
 pub use queue::{holds_own_work, run};
+pub(crate) use session::continue_pending_session;
 pub(crate) use session::{TerminalLaunch, background_from_terminal, terminal_queue_start};
 pub use session::{background, background_run, continue_after_intervention, supervisor_alive};
 pub(crate) use turn::provider_invocation;

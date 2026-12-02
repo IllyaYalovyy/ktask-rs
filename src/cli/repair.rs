@@ -152,6 +152,7 @@ fn scope(command: &Command) -> Scope {
             Refused("a fix does not speak for the owner in a task discussion")
         }
         Command::Done { .. }
+        | Command::DependencyDecline { .. }
         | Command::StopAfter { .. }
         | Command::Cancel { .. }
         | Command::Supersede { .. }
