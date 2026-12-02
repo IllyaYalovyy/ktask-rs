@@ -1377,6 +1377,7 @@ One reusable decision or fix, with scope and provenance preserved on import.
 | `created_at_ms` | INTEGER | no | Creation in the current catalog. |
 | `reviewed_at_ms` | INTEGER | yes | Last scheduled review that considered the entry. |
 | `source_checked_at_ms` | INTEGER | yes | Last time the scheduler reached the entry in its source rotation. |
+| `source_withheld` | INTEGER | no | 1 when a lookup has already requested early review for a loss of confirmed evidence. Resets when evidence is verified again, the entry changes status, or scheduling is disabled. |
 | `reason` | TEXT | no | Reason for the current status. |
 
 - PK `(project_id, id)`.

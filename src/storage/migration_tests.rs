@@ -203,6 +203,102 @@ fn v1_reconciliation_copies_data_and_rejects_incompatible_columns() -> Result {
 }
 
 #[test]
+fn v1_reconciliation_makes_knowledge_strict_and_preserves_linked_rows() -> Result {
+    let scratch = sandbox()?;
+    let path = scratch.path().join("knowledge.sqlite3");
+    let mut db = Connection::open(&path)?;
+    db.pragma_update(None, "foreign_keys", true)?;
+    let current = ALL[0].sql;
+    let start = current.find("-- Project-owned guidance.").unwrap();
+    let end = current.find("CREATE TABLE revision_models").unwrap();
+    let legacy_tables = current[start..end]
+        .replace(") STRICT;", ");")
+        .replace(
+            "interval_ms INTEGER NOT NULL",
+            "interval_ms INTEGER NOT NULL DEFAULT 604800000",
+        )
+        .replace(
+            "    source_withheld INTEGER NOT NULL DEFAULT 0 CHECK (source_withheld IN (0,1)),\n",
+            "",
+        );
+    let legacy = format!("{}{legacy_tables}{}", &current[..start], &current[end..]);
+    let previous = [Migration {
+        name: ALL[0].name,
+        sql: Box::leak(legacy.into_boxed_str()),
+    }];
+    apply(&mut db, &previous)?;
+    db.execute_batch(
+        "INSERT INTO projects(id,name,root_path,created_at_ms) VALUES
+             (1,'Source',x'2f736f75726365',1),(2,'Reader',x'2f726561646572',2);
+         INSERT INTO knowledge_catalogs(project_id,due_at_ms) VALUES (1,30);
+         INSERT INTO knowledge_entries(project_id,id,origin_id,origin,origin_project,author_kind,author,
+             kind,topic,title,applicability,version_scope,environment_scope,guidance,reusable_because,
+             status,created_at_ms,reason)
+         SELECT 1,'a','a',origin,'Source','human','owner','fix','checkpoint','Checkpoints',
+             'Local files','','','Rename first','Shared recovery','active',10,'Reviewed'
+             FROM knowledge_catalogs WHERE project_id=1;
+         INSERT INTO knowledge_entries
+         SELECT project_id,'b',origin_id,origin,origin_project,author_kind,author,kind,topic,title,
+             applicability,version_scope,environment_scope,guidance,reusable_because,
+             'conflicted',20,reviewed_at_ms,source_checked_at_ms,reason
+             FROM knowledge_entries WHERE id='a';
+         INSERT INTO knowledge_publications VALUES (1,'a','active','any','','','Published');
+         INSERT INTO knowledge_publication_exceptions VALUES ('a',2);
+         INSERT INTO knowledge_sources SELECT 1,'a',origin,'Source','file','readme','fingerprint',1
+             FROM knowledge_catalogs WHERE project_id=1;
+         INSERT INTO knowledge_conflicts VALUES (1,'a','b','Overlap');
+         INSERT INTO knowledge_history VALUES (19,1,'a',20,'human','owner','active','Reviewed',NULL);
+         INSERT INTO knowledge_imports VALUES (1,'digest','a');",
+    )?;
+    let strict_tables = |db: &Connection| -> rusqlite::Result<i64> {
+        db.query_row(
+            "SELECT count(*) FROM pragma_table_list WHERE name GLOB 'knowledge_*' AND strict=1",
+            [],
+            |row| row.get(0),
+        )
+    };
+    assert_eq!(strict_tables(&db)?, 0);
+    db.execute("UPDATE knowledge_history SET reason=x'01'", [])?;
+    assert!(apply(&mut db, ALL).is_err());
+    assert_eq!(strict_tables(&db)?, 0);
+    assert_eq!(count(&db, "knowledge_publication_exceptions"), 1);
+    db.execute("UPDATE knowledge_history SET reason='Reviewed'", [])?;
+    drop(db);
+
+    let mut db = Connection::open(&path)?;
+    db.pragma_update(None, "foreign_keys", true)?;
+    apply(&mut db, ALL)?;
+    apply(&mut db, ALL)?;
+    for (table, rows) in [
+        ("knowledge_catalogs", 1),
+        ("knowledge_entries", 2),
+        ("knowledge_publications", 1),
+        ("knowledge_publication_exceptions", 1),
+        ("knowledge_sources", 1),
+        ("knowledge_conflicts", 1),
+        ("knowledge_history", 1),
+        ("knowledge_imports", 1),
+    ] {
+        assert_eq!(count(&db, table), rows, "{table}");
+    }
+    assert_eq!(strict_tables(&db)?, 8);
+    assert!(!db.prepare("PRAGMA foreign_key_check")?.exists([])?);
+    assert!(
+        db.execute("UPDATE knowledge_history SET reason=x'01'", [])
+            .is_err()
+    );
+    assert_eq!(
+        db.query_row(
+            "SELECT reason FROM knowledge_history WHERE seq=19",
+            [],
+            |row| row.get::<_, String>(0)
+        )?,
+        "Reviewed"
+    );
+    Ok(())
+}
+
+#[test]
 fn v1_reconciliation_adds_nullable_column_without_losing_rows() -> Result {
     let scratch = sandbox()?;
     let mut store = Database::open_in(scratch.path())?;

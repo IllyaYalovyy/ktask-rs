@@ -305,6 +305,58 @@ fn selected_transfer_preserves_provenance_across_projects_and_instances() -> Res
 }
 
 #[test]
+fn reimport_adds_unverified_sources_to_the_existing_entry_once() -> Result {
+    let f = Fixture::new()?;
+    let other = f.second_project("another")?;
+    let guidance = "Write then atomically rename the checkpoint";
+    let id = propose(&f, "file", "README.md", guidance)?;
+    approve(&f, &id)?;
+    let transfer = f.scratch.path().join("sources.json");
+    let path = transfer.to_str().unwrap();
+    f.ok(&["knowledge", "export", path, &id])?;
+    f.ok_in(&other, &["knowledge", "import", path, "--apply"])?;
+    f.add("Discuss repeated checkpoint recovery")?;
+    let discussion = f.ok(&["discussion", "1", "topic", "Checkpoint evidence", guidance])?;
+    let source = format!("1/{}", discussion["posted"]["message"]);
+    propose(&f, "discussion", &source, guidance)?;
+    let transfer = f.scratch.path().join("updated-sources.json");
+    let path = transfer.to_str().unwrap();
+    f.ok(&["knowledge", "export", path, &id])?;
+
+    let before = f.ok_in(&other, &["knowledge", "get", &id, "--all"])?;
+    let preview = f.ok_in(&other, &["knowledge", "import", path])?;
+    assert_eq!(preview["applied"], false);
+    assert_eq!(preview["entries"][0]["action"], "updated");
+    assert_eq!(
+        f.ok_in(&other, &["knowledge", "get", &id, "--all"])?,
+        before
+    );
+
+    let applied = f.ok_in(&other, &["knowledge", "import", path, "--apply"])?;
+    assert_eq!(applied["conflicts"], serde_json::json!([]));
+    assert_eq!(applied["entries"][0]["action"], "updated");
+    assert_eq!(applied["entries"][0]["destination_id"], id);
+    let updated = &applied["entries"][0]["entry"];
+    assert_eq!(updated["status"], "proposed");
+    assert_eq!(updated["sources"].as_array().unwrap().len(), 2);
+    let added = updated["sources"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|item| item["locator"] == source)
+        .unwrap();
+    assert_eq!(added["verification"], "needs_verification");
+    assert_eq!(added["supports_guidance"], false);
+    assert_eq!(updated["history"][1]["action"], "sources_imported");
+    let retry = f.ok_in(&other, &["knowledge", "import", path, "--apply"])?;
+    assert_eq!(retry["entries"][0]["action"], "identical");
+    assert_eq!(retry["entries"][0]["entry"], *updated);
+    let cards = f.ok_in(&other, &["knowledge", "search", "atomic", "--all"])?;
+    assert_eq!(cards["entries"].as_array().unwrap().len(), 1);
+    Ok(())
+}
+
+#[test]
 fn second_project_worker_reads_shared_rule_and_fresh_reviews_receive_only_applicable_guidance()
 -> Result {
     let f = Fixture::new()?;
@@ -772,6 +824,166 @@ printf '%s\n' '{"type":"turn.completed","usage":{}}'
             .unwrap()
             > 1
     );
+    Ok(())
+}
+
+#[test]
+fn rejected_discussion_knowledge_keeps_the_answer_brief_and_note() -> Result {
+    let f = Fixture::new()?;
+    f.add("Choose checkpoint recovery")?;
+    f.ok(&[
+        "model-default",
+        "planning",
+        "--provider",
+        "codex",
+        "--model",
+        "planning",
+    ])?;
+    support::write_executable(
+        &f.scratch.path().join("bin/codex"),
+        r#"#!/bin/sh
+set -eu
+schema=
+while [ "$#" -gt 0 ]; do
+    if [ "$1" = "--output-schema" ]; then
+        schema=$2
+        break
+    fi
+    shift
+done
+test -n "$schema"
+grep -Fq '"knowledge"' "$schema"
+grep -Fq '"advice"' "$schema"
+if grep -Eq '"(minLength|maxLength|pattern)"[[:space:]]*:' "$schema"; then
+    printf '%s\n' 'Unexpected string constraint in conversation planner schema' >&2
+    exit 3
+fi
+prompt=$(cat)
+printf '%s\n' "$prompt" | grep -Fq 'topic of 1–80 characters using only lowercase ASCII letters, digits, and hyphens'
+printf '%s\n' "$prompt" | grep -Fq 'up to 80 characters using only lowercase ASCII letters, digits, periods, underscores, and hyphens'
+printf '%s\n' "$prompt" | grep -Fq '1–120 characters for title, 1–240 for applicability, 1–900 for guidance, and 1–240 for reusable_because'
+id=$(printf '%s\n' "$prompt" | sed -n 's/^Selected message #//p')
+printf '%s\n' '{"type":"thread.started","thread_id":"knowledge-rejected"}'
+sed "s/987654321/$id/g" "$HOME/planner-reply"
+printf '%s\n' '{"type":"turn.completed","usage":{}}'
+"#,
+    )?;
+    let outside = f.ok(&[
+        "discussion",
+        "1",
+        "topic",
+        "Other topic",
+        "Separate evidence",
+    ])?;
+    let valid = serde_json::json!({
+        "kind":"decision","topic":"atomic-writes","title":"Atomic writes",
+        "applicability":"Local checkpoints","version_scope":"","environment_scope":"",
+        "guidance":"Rename the complete file.","reusable_because":"Restarts can interrupt writes."
+    });
+    for (index, (field, value, reason)) in [
+        ("topic", "Atomic-Writes".into(), "lowercase topic"),
+        (
+            "version_scope",
+            "v2 beta".into(),
+            "version or environment label",
+        ),
+        ("title", "x".repeat(121), "Title must contain"),
+        ("guidance", "x".repeat(901), "Guidance must contain"),
+        ("kind", "fixes".into(), "Invalid knowledge proposal fields"),
+        ("", String::new(), "a message in this topic or its origin"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut advice = valid.clone();
+        if !field.is_empty() {
+            advice[field] = value.into();
+        }
+        let source = if field.is_empty() {
+            outside["posted"]["message"].clone()
+        } else {
+            987654321.into()
+        };
+        let reply = serde_json::json!({
+            "messages":[{"kind":"answer","body":"Rename the complete file.","reply_to":null}],
+            "brief":"Use atomic rename for checkpoints.","references":[],"executor_input":null,
+            "knowledge":{"source_message":source,"advice":advice}
+        });
+        let event = serde_json::json!({
+            "type":"item.completed","item":{"type":"agent_message","text":reply.to_string()}
+        });
+        fs::write(f.scratch.path().join("planner-reply"), format!("{event}\n"))?;
+        let title = format!("Question {}", index + 1);
+        let posted = f.ok(&[
+            "discussion",
+            "1",
+            "topic",
+            &title,
+            "How should checkpoints be saved?",
+            "--kind",
+            "question",
+        ])?;
+        let topic = support::eventually("answer and rejection note", || {
+            let data = f.ok(&["discussion", "1"])?;
+            let topic = &data["topics"][index + 1];
+            let question = &topic["messages"][0];
+            assert_ne!(question["planning"], "failed", "{topic}");
+            Ok((question["planning"] == "ready").then(|| topic.clone()))
+        })?;
+        let messages = topic["messages"].as_array().unwrap();
+        let question = &posted["posted"]["message"];
+        assert_eq!(messages.len(), 3);
+        assert_eq!(messages[0]["unanswered"], false);
+        assert_eq!(messages[1]["kind"], "answer");
+        assert_eq!(messages[1]["reply_to"], *question);
+        assert_eq!(messages[2]["kind"], "comment");
+        assert_eq!(messages[2]["reply_to"], *question);
+        let note = messages[2]["body"].as_str().unwrap();
+        assert!(
+            note.starts_with("Knowledge proposal rejected") && note.contains(reason),
+            "{note}"
+        );
+        let brief: String = f.db()?.connection().query_row(
+            "SELECT brief FROM discussion_requests WHERE source_message=?1 AND state='ready'",
+            [question.as_i64().unwrap()],
+            |row| row.get(0),
+        )?;
+        assert!(brief.starts_with("Use atomic rename for checkpoints."));
+    }
+    assert_eq!(
+        f.ok(&["knowledge", "search", "atomic", "--all"])?["entries"],
+        serde_json::json!([])
+    );
+    f.ok(&["shutdown"])?;
+    Ok(())
+}
+
+#[test]
+fn knowledge_schedule_cli_sets_hours_and_disables_review() -> Result {
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    let f = Fixture::new()?;
+    let now = || {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_millis() as i64
+    };
+    let before = now();
+    let set = f.ok(&["knowledge", "schedule", "--hours", "3"])?;
+    let after = now();
+    let interval = 3 * 3_600_000;
+    assert_eq!(set["schedule"]["interval_ms"], interval);
+    let due = set["schedule"]["due_at_ms"].as_i64().unwrap();
+    assert!((before + interval..=after + interval).contains(&due));
+    assert_eq!(f.ok(&["knowledge", "schedule"])?, set);
+    assert_eq!(f.ok(&["knowledge", "schedule", "--hours", "3"])?, set);
+
+    let disabled = f.ok(&["knowledge", "schedule", "--hours", "0"])?;
+    assert_eq!(disabled["schedule"]["interval_ms"], 0);
+    assert!(disabled["schedule"]["due_at_ms"].is_null());
+    assert_eq!(f.ok(&["knowledge", "schedule"])?, disabled);
+    f.ok(&["shutdown"])?;
     Ok(())
 }
 

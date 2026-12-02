@@ -20,6 +20,19 @@ pub(crate) enum Lookup {
 }
 
 impl Lookup {
+    fn read(&self, service: &Service, all: bool) -> crate::storage::Result<Value> {
+        match self {
+            Self::Search { query, limit } => Ok(json!({
+                "project": service.project_name,
+                "entries": service.search_knowledge(query, *limit, all)?,
+            })),
+            Self::Get { id } => Ok(json!(service.get_knowledge(id, all)?)),
+            Self::ProposeDiscussion { .. } => Err(crate::storage::Error::Conflict(
+                "A knowledge proposal is not a lookup".into(),
+            )),
+        }
+    }
+
     pub(crate) fn execute(
         &self,
         service: &mut Service,
@@ -29,11 +42,6 @@ impl Lookup {
     ) -> crate::storage::Result<Value> {
         service.require_knowledge_worker(task, attempt, token)?;
         match self {
-            Self::Search { query, limit } => Ok(json!({
-                "project": service.project_name,
-                "entries": service.search_knowledge(query, *limit, false)?,
-            })),
-            Self::Get { id } => Ok(json!(service.get_knowledge(id, false)?)),
             Self::ProposeDiscussion { advice, source } => {
                 let id = service.propose_worker_knowledge(
                     task,
@@ -44,6 +52,7 @@ impl Lookup {
                 )?;
                 Ok(json!({"id":id, "scope":"project"}))
             }
+            Self::Search { .. } | Self::Get { .. } => self.read(service, false),
         }
     }
 }
@@ -131,11 +140,14 @@ fn reply(data: Value) -> Result<Reply> {
 pub(super) fn command(service: &mut Service, action: &KnowledgeAction) -> Result<Reply> {
     use KnowledgeAction::*;
     match action {
-        Search { query, limit, all } => reply(json!({
-            "project": service.project_name,
-            "entries": service.search_knowledge(query, *limit, *all)?,
-        })),
-        Get { id, all } => lookup_reply(json!(service.get_knowledge(id, *all)?)),
+        Search { query, limit, all } => lookup_reply(
+            Lookup::Search {
+                query: query.clone(),
+                limit: *limit,
+            }
+            .read(service, *all)?,
+        ),
+        Get { id, all } => lookup_reply(Lookup::Get { id: id.clone() }.read(service, *all)?),
         Propose {
             source_kind,
             source,

@@ -12,30 +12,13 @@ use std::{
 const MAX_SOURCE_BYTES: u64 = 1024 * 1024;
 const MAX_EXCERPT_CHARS: usize = 1200;
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub(crate) enum Kind {
-    File,
-    Commit,
-    Discussion,
-}
-
-impl Kind {
-    pub(super) fn name(self) -> &'static str {
-        match self {
-            Self::File => "file",
-            Self::Commit => "commit",
-            Self::Discussion => "discussion",
-        }
-    }
-
-    pub(super) fn read(value: &str) -> rusqlite::Result<Self> {
-        match value {
-            "file" => Ok(Self::File),
-            "commit" => Ok(Self::Commit),
-            "discussion" => Ok(Self::Discussion),
-            _ => Err(rusqlite::Error::InvalidQuery),
-        }
+stored_names! {
+    #[derive(Deserialize, Serialize)]
+    #[serde(rename_all = "snake_case")]
+    pub enum Kind {
+        File => "file",
+        Commit => "commit",
+        Discussion => "discussion",
     }
 }
 

@@ -145,7 +145,7 @@ impl Service {
             .into_iter()
             .map(|(id, destination_id, action)| {
                 let saved = required_entry(&tx, project, &destination_id)?;
-                let entry = detail(&tx, &catalog, saved, true)?.expect("unfiltered detail");
+                let entry = detail(&tx, &catalog, saved, true, None)?.expect("unfiltered detail");
                 Ok(ImportEntry {
                     id,
                     destination_id,
@@ -175,14 +175,14 @@ fn ordered(sources: &mut [Source]) {
     sources.sort_by(|a, b| {
         (
             &a.origin,
-            a.kind.name(),
+            a.kind.as_str(),
             &a.locator,
             &a.fingerprint,
             &a.origin_project,
         )
             .cmp(&(
                 &b.origin,
-                b.kind.name(),
+                b.kind.as_str(),
                 &b.locator,
                 &b.fingerprint,
                 &b.origin_project,
@@ -213,14 +213,22 @@ fn import_entry(
         && existing.advice == incoming.advice
         && existing.provenance == incoming.provenance
     {
-        let current = sources(db, project, &existing.id)?;
-        if incoming
-            .sources
-            .iter()
-            .all(|source| current.contains(source))
-        {
-            return Ok((existing.id.clone(), "identical"));
+        let mut updated = false;
+        for source in &incoming.sources {
+            updated |= add_source(db, project, &existing.id, source, false)?;
         }
+        if updated {
+            audit.record(
+                &existing.id,
+                "sources_imported",
+                "Added source links from import",
+                None,
+            )?;
+        }
+        return Ok((
+            existing.id.clone(),
+            if updated { "updated" } else { "identical" },
+        ));
     }
     let id = if existing.is_some() {
         incoming_digest[..32].to_owned()
@@ -238,6 +246,7 @@ fn import_entry(
         },
         created_at_ms: audit.now,
         reviewed_at_ms: None,
+        source_withheld: false,
         reason: match incoming.status {
             Status::Archived => "Archived in the source project",
             Status::Conflicted => "Unresolved in the source project. Verify the claim here.",

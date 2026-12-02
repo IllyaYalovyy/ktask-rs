@@ -104,11 +104,18 @@ impl Service {
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         ensure_catalog(&tx, self.project_id, now)?;
-        tx.execute(
+        let changed = tx.execute(
             "UPDATE knowledge_catalogs SET interval_ms=?2,due_at_ms=?3,generation=generation+1,last_error=NULL
              WHERE project_id=?1 AND interval_ms<>?2",
             params![self.project_id,interval_ms,now.saturating_add(interval_ms)],
         )?;
+        if changed != 0 && interval_ms == 0 {
+            tx.execute(
+                "UPDATE knowledge_entries SET source_withheld=0
+                 WHERE project_id=?1 AND source_withheld=1",
+                [self.project_id],
+            )?;
+        }
         tx.commit()?;
         self.knowledge_schedule()
     }
@@ -275,7 +282,7 @@ fn review_pool(
     )?;
     let oldest = select(
         "status='active'",
-        "reviewed_at_ms NULLS FIRST",
+        "source_withheld DESC,reviewed_at_ms NULLS FIRST",
         REVIEW_LIMIT,
     )?;
     let urgent = select(
@@ -338,7 +345,7 @@ fn choose(
         )
     });
     let id = |candidate: &&Candidate| candidate.entry.id.clone();
-    let mut chosen: Vec<_> = order
+    let mut changed: Vec<_> = order
         .iter()
         .filter(|candidate| {
             candidate.entry.status == Status::Active
@@ -347,6 +354,10 @@ fn choose(
                     .iter()
                     .any(|source| source_changed(source, &candidate.sources))
         })
+        .collect();
+    changed.sort_by_key(|candidate| !candidate.entry.source_withheld);
+    let mut chosen: Vec<_> = changed
+        .into_iter()
         .take(PRIORITY_LIMIT / 2)
         .map(id)
         .collect();
@@ -533,15 +544,22 @@ fn citation<'a>(
                     .is_some_and(sharing::Publication::active),
             "Keeping shared guidance requires current evidence and an active publication",
         )?,
-        Action::Merge => require(
-            cited.is_some_and(|s| s.verification == Verification::Verified)
-                && related.is_some_and(|r| {
-                    verification(&r.sources, false) == Verification::Verified
-                        && subject.entry.advice.same_dimensions(&r.entry.advice)
-                        && subject.entry.advice.kind == r.entry.advice.kind
-                }),
-            "Merging requires verified sources and the same applicability",
-        )?,
+        Action::Merge => {
+            require(
+                subject.entry.status != Status::Active
+                    || related.is_some_and(|r| r.entry.status == Status::Active),
+                "An active entry can merge only into another active entry",
+            )?;
+            require(
+                cited.is_some_and(|s| s.verification == Verification::Verified)
+                    && related.is_some_and(|r| {
+                        verification(&r.sources, false) == Verification::Verified
+                            && subject.entry.advice.same_dimensions(&r.entry.advice)
+                            && subject.entry.advice.kind == r.entry.advice.kind
+                    }),
+                "Merging requires verified sources and the same applicability",
+            )?;
+        }
         Action::Conflict => require(
             related.is_some_and(|r| subject.entry.advice.overlaps(&r.entry.advice)),
             "Conflicts require two entries with overlapping applicability",
@@ -693,7 +711,7 @@ fn review_reason(item: &Verified<'_>) -> String {
         Some(citation) => format!(
             "{} · {} {} ({})",
             item.decision.reason,
-            citation.source.kind.name(),
+            citation.source.kind,
             citation.source.locator,
             citation.current_fingerprint.as_deref().unwrap_or_default(),
         ),
@@ -785,6 +803,128 @@ mod tests {
         let rows = service.search_knowledge("", 20, false)?;
         let active: BTreeSet<_> = rows.iter().map(|summary| summary.id.as_str()).collect();
         assert_eq!(active, BTreeSet::from(expected));
+        Ok(())
+    }
+
+    #[test]
+    fn active_merge_into_proposal_leaves_guidance_visible_and_can_retry() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let state = temp.path().join("state");
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        write_review_sources(&root)?;
+        let mut service = open(&state, &root)?;
+        service.set_knowledge_schedule(1000, 10_000)?;
+        let active = record(&mut service, "atomic", "Use atomic rename", "safe", "")?;
+        service.decide_knowledge(&active, true, "Safe after interruption")?;
+        let proposal = record(&mut service, "checkpoints", "Use atomic rename", "dup", "")?;
+        let batch = service.prepare_knowledge_review(11_000)?.unwrap();
+        let merge = |from, to| [review_decision(from, Action::Merge, Some(to), "Same rule")];
+        let actor = Actor::default();
+        let error = service
+            .complete_knowledge_review(&batch, &actor, &merge(&active, &proposal), 11_000)
+            .unwrap_err();
+        assert!(error.to_string().contains("only into another active entry"));
+        drop(service);
+
+        let mut service = open(&state, &root)?;
+        assert_eq!(service.knowledge_schedule()?.due_at_ms, Some(11_000));
+        assert!(service.get_knowledge(&active, false)?.is_some());
+        assert_eq!(detail(&service, &proposal)?.entry.status, Status::Proposed);
+        assert!(service.complete_knowledge_review(
+            &batch,
+            &actor,
+            &merge(&proposal, &active),
+            11_000
+        )?);
+        assert!(!service.complete_knowledge_review(
+            &batch,
+            &actor,
+            &merge(&proposal, &active),
+            11_000
+        )?);
+        assert_eq!(detail(&service, &proposal)?.entry.status, Status::Archived);
+        assert_eq!(
+            service
+                .get_knowledge(&active, false)?
+                .unwrap()
+                .sources
+                .len(),
+            2
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn lookup_accelerates_review_once_per_detected_source_loss() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let state = temp.path().join("state");
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        write_review_sources(&root)?;
+        let mut service = open(&state, &root)?;
+        let id = record(&mut service, "atomic", "Use atomic rename", "safe", "")?;
+        service.decide_knowledge(&id, true, "Safe after interruption")?;
+        let periodic = service.knowledge_schedule()?.due_at_ms.unwrap();
+        let proof = root.join("safe");
+        let original = fs::read(&proof)?;
+        fs::write(&proof, "Use atomic rename after syncing the file.")?;
+        assert!(service.get_knowledge(&id, false)?.is_none());
+        let due = service.knowledge_schedule()?.due_at_ms.unwrap();
+        assert!(due < periodic);
+        assert!(service.prepare_knowledge_review(due - 1)?.is_none());
+        drop(service);
+
+        let mut service = open(&state, &root)?;
+        assert_eq!(service.knowledge_schedule()?.due_at_ms, Some(due));
+        let batch = service.prepare_knowledge_review(due)?.unwrap();
+        assert_eq!(batch.candidates[0].entry.id, id);
+        assert!(service.complete_knowledge_review(&batch, &Actor::default(), &[], due)?);
+        assert!(service.search_knowledge("atomic", 20, false)?.is_empty());
+        assert_eq!(
+            service.knowledge_schedule()?.due_at_ms,
+            Some(due + DEFAULT_INTERVAL_MS)
+        );
+
+        fs::write(&proof, original)?;
+        assert!(service.get_knowledge(&id, false)?.is_some());
+        service.set_knowledge_schedule(0, due)?;
+        fs::remove_file(&proof)?;
+        assert!(service.get_knowledge(&id, false)?.is_none());
+        assert!(service.knowledge_schedule()?.due_at_ms.is_none());
+        service.set_knowledge_schedule(DEFAULT_INTERVAL_MS, due)?;
+        assert!(service.search_knowledge("atomic", 20, false)?.is_empty());
+        assert!(service.knowledge_schedule()?.due_at_ms.unwrap() < due + DEFAULT_INTERVAL_MS);
+        Ok(())
+    }
+
+    #[test]
+    fn verified_conflict_persists_an_early_review_with_both_claims() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let state = temp.path().join("state");
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        write_review_sources(&root)?;
+        let mut service = open(&state, &root)?;
+        let original = record(&mut service, "atomic", "Use atomic rename", "safe", "")?;
+        service.decide_knowledge(&original, true, "Safe after interruption")?;
+        let periodic = service.knowledge_schedule()?.due_at_ms.unwrap();
+        let proposal = record(
+            &mut service,
+            "atomic",
+            "Always rename checkpoints",
+            "dup",
+            "",
+        )?;
+        let due = service.knowledge_schedule()?.due_at_ms.unwrap();
+        assert!(due < periodic);
+        drop(service);
+
+        let service = open(&state, &root)?;
+        assert!(service.get_knowledge(&original, false)?.is_none());
+        let batch = service.prepare_knowledge_review(due)?.unwrap();
+        let ids: BTreeSet<_> = batch.candidates.iter().map(|c| &c.entry.id).collect();
+        assert_eq!(ids, BTreeSet::from([&original, &proposal]));
         Ok(())
     }
 

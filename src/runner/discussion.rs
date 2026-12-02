@@ -2,14 +2,14 @@
 //! that input is independent of observer recovery and the task's review workflow.
 use super::{
     Context, Outcome,
-    agent::{DEFAULT_READ_ONLY_TIMEOUT, ReadOnlyTurn, readonly_proposal},
+    agent::{DEFAULT_READ_ONLY_TIMEOUT, ReadOnlyTurn, planning_model, readonly_proposal},
 };
 use crate::{
     application::{
         ModelConfig, Service,
         discussion::{Boundary, MessageKind, PlannerReply, PlanningMode, Request},
         execution::Run,
-        knowledge::{Audience, add_to_prompt, used_ids},
+        knowledge::{Advice, Audience, add_to_prompt, used_ids},
     },
     instance::Paths,
     storage::{Error, Result},
@@ -45,10 +45,10 @@ fn plan(
     stop: &AtomicBool,
     request: &Request,
 ) -> Result<(ModelConfig, PlannerReply, Vec<String>)> {
-    let model = service.project_defaults()?[0].clone().ok_or_else(|| {
-        Error::Conflict("Configure a planning model, then use Ask planner in this topic".into())
-    })?;
-    service.validate_model("planning", &model)?;
+    let model = planning_model(
+        service,
+        "Configure a planning model, then use Ask planner in this topic",
+    )?;
     let definition = service.discussion_definition(request.task, request.revision)?;
     let topics = service.discussion(request.task)?;
     let topic = topics
@@ -90,7 +90,7 @@ fn plan(
         Task #{} revision {}\nTitle: {}\nGoal: {}\nCriteria: {:?}\nTopic #{}: {}\nSelected message #{}\nTranscript: {transcript}\n\n\
         Return one to six attributed conversation messages. Use reply_to with the question's message ID for an answer. A suggested design is a proposal. Decisions and constraints are the owner's. \
         Provide a short standalone brief of current decisions, constraints, hints and still-unanswered questions in this topic, or null if there is nothing to summarize. \
-        Reference the relevant original message IDs supplied in the transcript. If the transcript supports a decision or proven fix reusable across tasks in this project, propose one knowledge entry with a stable lowercase kebab-case topic, explicit applicability, exact lowercase version/environment labels (empty for all), concise guidance, why it is reusable, and the ID of the original supporting message. Use null when there is no supported reusable entry. {delivery}",
+        Reference the relevant original message IDs supplied in the transcript. If the transcript supports a decision or proven fix reusable across tasks in this project, propose one knowledge entry. State where it applies, what to do, and why it is reusable. Cite the original supporting message. {} Use null when there is no supported reusable entry. {delivery}",
         request.task,
         request.revision,
         definition.title,
@@ -99,6 +99,7 @@ fn plan(
         topic.id,
         topic.title,
         request.source,
+        Advice::proposal_instructions(),
     );
     let entries = service.shared_guidance(
         Audience::Planning,
@@ -130,15 +131,7 @@ fn plan(
                 "required":["source_message","advice"],
                 "properties":{
                     "source_message":{"type":"integer"},
-                    "advice":{"type":"object","additionalProperties":false,
-                        "required":["kind","topic","title","applicability","version_scope","environment_scope","guidance","reusable_because"],
-                        "properties":{
-                            "kind":{"type":"string","enum":["decision","fix"]},
-                            "topic":{"type":"string"},"title":{"type":"string"},"applicability":{"type":"string"},
-                            "version_scope":{"type":"string"},"environment_scope":{"type":"string"},
-                            "guidance":{"type":"string"},"reusable_because":{"type":"string"}
-                        }
-                    }
+                    "advice":Advice::proposal_schema()
                 }
             }
         }

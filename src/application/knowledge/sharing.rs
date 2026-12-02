@@ -216,11 +216,19 @@ pub(super) fn visible_keys(
         .collect::<rusqlite::Result<_>>()?)
 }
 
-pub(super) fn eligible(db: &Connection, project: i64, origin: i64, entry: &Entry) -> Result<bool> {
+pub(super) fn eligible(
+    db: &Connection,
+    project: i64,
+    origin: i64,
+    entry: &Entry,
+    checks: &mut SourceChecks,
+) -> Result<bool> {
     let Some(source) = catalog(db, origin)? else {
         return Ok(false);
     };
-    if verification(&observations(db, &source, &entry.id, false)?, true) != Verification::Verified {
+    let verified = verification(&observations(db, &source, &entry.id, false)?, true);
+    checks.record(&source, entry, verified);
+    if !entry.visible_by_default(verified) {
         return Ok(false);
     }
     if origin == project {
@@ -235,17 +243,23 @@ pub(super) fn eligible(db: &Connection, project: i64, origin: i64, entry: &Entry
     ))?;
     for row in stmt.query_map(params![project, entry.advice.topic, entry.id], Entry::read)? {
         let local_entry = row?;
-        if (local_entry.id == entry.id || local_entry.advice.overlaps(&entry.advice))
-            && verification(&observations(db, &local, &local_entry.id, false)?, true)
-                == Verification::Verified
-        {
-            return Ok(false);
+        if local_entry.id == entry.id || local_entry.advice.overlaps(&entry.advice) {
+            let verified = verification(&observations(db, &local, &local_entry.id, false)?, true);
+            checks.record(&local, &local_entry, verified);
+            if local_entry.visible_by_default(verified) {
+                return Ok(false);
+            }
         }
     }
     Ok(true)
 }
 
-pub(super) fn get(db: &Connection, project: i64, id: &str) -> Result<Option<Detail>> {
+pub(super) fn get(
+    db: &Connection,
+    project: i64,
+    id: &str,
+    checks: &mut SourceChecks,
+) -> Result<Option<Detail>> {
     let publication = db
         .query_row(
             &format!(
@@ -260,7 +274,7 @@ pub(super) fn get(db: &Connection, project: i64, id: &str) -> Result<Option<Deta
         return Ok(None);
     };
     let mut entry = required_entry(db, origin, id)?;
-    if !eligible(db, project, origin, &entry)? {
+    if !eligible(db, project, origin, &entry, checks)? {
         return Ok(None);
     }
     entry.reason = "Published by the instance owner".into();
@@ -543,7 +557,7 @@ impl Service {
             withdraw(&audit, id, &change.reason)?;
         }
         generation_changed(&tx, project)?;
-        let result = detail(&tx, &catalog, entry, true)?;
+        let result = detail(&tx, &catalog, entry, true, None)?;
         tx.commit()?;
         Ok(result)
     }
@@ -688,6 +702,7 @@ impl Service {
     ) -> Result<Vec<TurnGuidance>> {
         let context = TaskContext::new(context);
         let tx = self.db.connection().unchecked_transaction()?;
+        let mut checks = SourceChecks::default();
         let mut ranked = Vec::new();
         for (origin, id) in visible_keys(&tx, self.project_id, true)? {
             let entry = required_entry(&tx, origin, &id)?;
@@ -702,7 +717,7 @@ impl Service {
         });
         let mut selected = Vec::new();
         for (_, entry, origin) in ranked {
-            if eligible(&tx, self.project_id, origin, &entry)? {
+            if eligible(&tx, self.project_id, origin, &entry, &mut checks)? {
                 selected.push(TurnGuidance {
                     id: entry.id,
                     title: entry.advice.title,
@@ -717,6 +732,7 @@ impl Service {
             }
         }
         tx.commit()?;
+        checks.persist(self.db.connection())?;
         Ok(selected)
     }
 }

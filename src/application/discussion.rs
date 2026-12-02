@@ -138,14 +138,30 @@ pub(crate) struct PlannerReply {
     pub references: Vec<i64>,
     pub executor_input: Option<String>,
     #[serde(default)]
-    pub knowledge: Option<KnowledgeProposal>,
+    pub knowledge: Option<serde_json::Value>,
 }
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-pub(crate) struct KnowledgeProposal {
-    pub advice: knowledge::Advice,
-    pub source_message: i64,
+struct KnowledgeProposal {
+    advice: knowledge::Advice,
+    source_message: i64,
+}
+
+impl KnowledgeProposal {
+    fn checked(value: serde_json::Value, db: &Connection, request: &Request) -> Result<Self> {
+        let proposal: Self = serde_json::from_value(value)
+            .map_err(|_| Error::Conflict("Invalid knowledge proposal fields".into()))?;
+        proposal.advice.validate()?;
+        validate_reply(
+            db,
+            request.task,
+            request.topic,
+            MessageKind::Comment,
+            Some(proposal.source_message),
+        )?;
+        Ok(proposal)
+    }
 }
 
 #[derive(Deserialize)]
@@ -353,7 +369,7 @@ impl Service {
             checked_text(input, 2000, "Executor input")?;
         }
         require(reply.references.len() <= 16, "Too many planner references")?;
-        let tx = self
+        let mut tx = self
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -427,21 +443,8 @@ impl Service {
             )?;
         }
         if let Some(proposal) = reply.knowledge {
-            validate_reply(
-                &tx,
-                request.task,
-                request.topic,
-                MessageKind::Comment,
-                Some(proposal.source_message),
-            )?;
-            let id = knowledge::propose_from_discussion(
-                &tx,
-                self.project_id,
-                &actor,
-                proposal.advice,
-                request.task,
-                proposal.source_message,
-            )?;
+            let (kind, source, body) =
+                planner_knowledge(&mut tx, self.project_id, request, &actor, proposal)?;
             append(
                 &tx,
                 request.task,
@@ -449,12 +452,9 @@ impl Service {
                 request.revision,
                 &actor,
                 Post {
-                    kind: MessageKind::Proposal,
-                    body: &format!(
-                        "Knowledge proposal {id} · source message #{}",
-                        proposal.source_message
-                    ),
-                    reply_to: Some(proposal.source_message),
+                    kind,
+                    body: &body,
+                    reply_to: Some(source),
                     planning: None,
                 },
                 Some(request.id),
@@ -762,6 +762,49 @@ fn require_topic(db: &Connection, task: i64, topic: i64) -> Result<()> {
         )?,
         "Topic does not exist on this task",
     )
+}
+
+fn planner_knowledge(
+    tx: &mut rusqlite::Transaction<'_>,
+    project: i64,
+    request: &Request,
+    actor: &Actor,
+    value: serde_json::Value,
+) -> Result<(MessageKind, i64, String)> {
+    let proposal = KnowledgeProposal::checked(value, tx, request).and_then(|proposal| {
+        let savepoint = tx.savepoint()?;
+        let id = knowledge::propose_from_discussion(
+            &savepoint,
+            project,
+            actor,
+            proposal.advice,
+            request.task,
+            proposal.source_message,
+        );
+        match id {
+            Ok(id) => {
+                savepoint.commit()?;
+                Ok((id, proposal.source_message))
+            }
+            Err(error) => {
+                savepoint.finish()?;
+                Err(error)
+            }
+        }
+    });
+    match proposal {
+        Ok((id, source)) => Ok((
+            MessageKind::Proposal,
+            source,
+            format!("Knowledge proposal {id} · source message #{source}"),
+        )),
+        Err(Error::Conflict(reason)) => Ok((
+            MessageKind::Comment,
+            request.source,
+            format!("Knowledge proposal rejected · {reason}"),
+        )),
+        Err(error) => Err(error),
+    }
 }
 
 fn validate_reply(

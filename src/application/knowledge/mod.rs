@@ -53,24 +53,70 @@ pub(crate) struct Advice {
 }
 
 impl Advice {
-    fn validate(&self) -> Result<()> {
+    const TOPIC_LIMIT: usize = 80;
+    const TITLE_LIMIT: usize = 120;
+    const APPLICABILITY_LIMIT: usize = 240;
+    const SCOPE_LIMIT: usize = 80;
+    const GUIDANCE_LIMIT: usize = 900;
+    const REUSABLE_LIMIT: usize = 240;
+
+    pub(crate) fn proposal_schema() -> serde_json::Value {
+        serde_json::json!({
+            "type":"object","additionalProperties":false,
+            "required":["kind","topic","title","applicability","version_scope","environment_scope","guidance","reusable_because"],
+            "properties":{
+                "kind":{"type":"string","enum":EntryKind::ALL},
+                "topic":{"type":"string"},
+                "title":{"type":"string"},
+                "applicability":{"type":"string"},
+                "version_scope":{"type":"string"},
+                "environment_scope":{"type":"string"},
+                "guidance":{"type":"string"},
+                "reusable_because":{"type":"string"},
+            }
+        })
+    }
+
+    pub(crate) fn proposal_instructions() -> String {
+        format!(
+            "Use a stable topic of 1–{} characters using only lowercase ASCII letters, digits, and hyphens. \
+             Each version or environment label may be empty for general applicability, or contain up to {} characters using only lowercase ASCII letters, digits, periods, underscores, and hyphens. \
+             Use 1–{} characters for title, 1–{} for applicability, 1–{} for guidance, and 1–{} for reusable_because. Trim surrounding whitespace from these fields.",
+            Self::TOPIC_LIMIT,
+            Self::SCOPE_LIMIT,
+            Self::TITLE_LIMIT,
+            Self::APPLICABILITY_LIMIT,
+            Self::GUIDANCE_LIMIT,
+            Self::REUSABLE_LIMIT,
+        )
+    }
+
+    pub(super) fn validate(&self) -> Result<()> {
         require(
             !self.topic.is_empty()
-                && self.topic.len() <= 80
+                && self.topic.len() <= Self::TOPIC_LIMIT
                 && self
                     .topic
                     .bytes()
                     .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-'),
             "Use a stable lowercase topic key (for example sqlite-backup)",
         )?;
-        field(&self.title, 120, "Title")?;
-        field(&self.applicability, 240, "Applicability")?;
-        field(&self.guidance, 900, "Guidance")?;
-        field(&self.reusable_because, 240, "Reusable value")?;
+        field(&self.title, Self::TITLE_LIMIT, "Title")?;
+        field(
+            &self.applicability,
+            Self::APPLICABILITY_LIMIT,
+            "Applicability",
+        )?;
+        field(&self.guidance, Self::GUIDANCE_LIMIT, "Guidance")?;
+        field(
+            &self.reusable_because,
+            Self::REUSABLE_LIMIT,
+            "Reusable value",
+        )?;
         for scope in [&self.version_scope, &self.environment_scope] {
             require(
                 scope.is_empty()
-                    || (scope.len() <= 80
+                    || (scope.len() <= Self::SCOPE_LIMIT
                         && scope.bytes().all(|c| {
                             c.is_ascii_lowercase()
                                 || c.is_ascii_digit()
@@ -117,6 +163,8 @@ pub(super) struct Entry {
     created_at_ms: i64,
     reviewed_at_ms: Option<i64>,
     reason: String,
+    #[serde(skip)]
+    source_withheld: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -186,11 +234,12 @@ struct Catalog {
     root: PathBuf,
     origin: String,
     generation: i64,
+    review_enabled: bool,
 }
 
 const ENTRY_COLUMNS: &str = "id,kind,topic,title,applicability,version_scope,environment_scope,
     guidance,reusable_because,origin_id,origin,origin_project,author_kind,author,status,
-    created_at_ms,reviewed_at_ms,reason";
+    created_at_ms,reviewed_at_ms,reason,source_withheld";
 
 impl Entry {
     fn read(row: &Row<'_>) -> rusqlite::Result<Self> {
@@ -217,6 +266,7 @@ impl Entry {
             created_at_ms: row.get(15)?,
             reviewed_at_ms: row.get(16)?,
             reason: row.get(17)?,
+            source_withheld: row.get(18)?,
         })
     }
 
@@ -240,6 +290,10 @@ impl Entry {
             },
             audience: target.as_ref().map(sharing::Target::audience),
         }
+    }
+
+    fn visible_by_default(&self, verification: Verification) -> bool {
+        self.status == Status::Active && verification == Verification::Verified
     }
 }
 
@@ -278,7 +332,7 @@ fn field(value: &str, max: usize, label: &str) -> Result<()> {
 fn catalog(db: &Connection, project: i64) -> Result<Option<Catalog>> {
     Ok(db
         .query_row(
-            "SELECT p.name,p.root_path,c.origin,c.generation FROM knowledge_catalogs c
+            "SELECT p.name,p.root_path,c.origin,c.generation,c.interval_ms>0 FROM knowledge_catalogs c
              JOIN projects p ON p.id=c.project_id WHERE c.project_id=?1",
             [project],
             |r| {
@@ -289,6 +343,7 @@ fn catalog(db: &Connection, project: i64) -> Result<Option<Catalog>> {
                     root: PathBuf::from(OsString::from_vec(r.get(1)?)),
                     origin: r.get(2)?,
                     generation: r.get(3)?,
+                    review_enabled: r.get(4)?,
                 })
             },
         )
@@ -297,9 +352,13 @@ fn catalog(db: &Connection, project: i64) -> Result<Option<Catalog>> {
 
 fn ensure_catalog(db: &Connection, project: i64, now: i64) -> Result<Catalog> {
     db.execute(
-        "INSERT INTO knowledge_catalogs(project_id,due_at_ms) VALUES (?1,?2)
+        "INSERT INTO knowledge_catalogs(project_id,interval_ms,due_at_ms) VALUES (?1,?2,?3)
          ON CONFLICT(project_id) DO NOTHING",
-        params![project, now.saturating_add(DEFAULT_INTERVAL_MS)],
+        params![
+            project,
+            DEFAULT_INTERVAL_MS,
+            now.saturating_add(DEFAULT_INTERVAL_MS)
+        ],
     )?;
     catalog(db, project)?.ok_or_else(|| Error::Conflict("Project is no longer registered".into()))
 }
@@ -361,7 +420,7 @@ fn select_sources(db: &Connection, project: i64, id: &str, limit: i64) -> Result
                 source: Source {
                     origin: r.get(0)?,
                     origin_project: r.get(1)?,
-                    kind: Kind::read(r.get_ref(2)?.as_str()?)?,
+                    kind: r.get(2)?,
                     locator: r.get(3)?,
                     fingerprint: r.get(4)?,
                 },
@@ -399,6 +458,70 @@ fn verification(sources: &[Observation], confirmed_only: bool) -> Verification {
     }
 }
 
+fn expedite_review(db: &Connection, project: i64, now: i64) -> Result<()> {
+    db.execute(
+        "UPDATE knowledge_catalogs SET due_at_ms=?2
+         WHERE project_id=?1 AND interval_ms>0 AND due_at_ms>?2",
+        params![project, now],
+    )?;
+    Ok(())
+}
+
+// Persist transitions after releasing the read snapshot. The generation guard
+// keeps a lookup from requesting review based on a superseded catalog.
+#[derive(Default)]
+struct SourceChecks(Vec<SourceCheck>);
+
+struct SourceCheck {
+    project: i64,
+    generation: i64,
+    id: String,
+    withheld: bool,
+}
+
+impl SourceChecks {
+    fn record(&mut self, catalog: &Catalog, entry: &Entry, verification: Verification) {
+        if entry.status == Status::Active {
+            let withheld = !entry.visible_by_default(verification);
+            if withheld != entry.source_withheld && (!withheld || catalog.review_enabled) {
+                self.0.push(SourceCheck {
+                    project: catalog.project,
+                    generation: catalog.generation,
+                    id: entry.id.clone(),
+                    withheld,
+                });
+            }
+        }
+    }
+
+    fn persist(self, db: &Connection) -> Result<()> {
+        if self.0.is_empty() {
+            return Ok(());
+        }
+        let tx = rusqlite::Transaction::new_unchecked(db, TransactionBehavior::Immediate)?;
+        let mut urgent = std::collections::BTreeSet::new();
+        for check in self.0 {
+            let changed = tx.execute(
+                "UPDATE knowledge_entries SET source_withheld=?3
+                 WHERE project_id=?1 AND id=?2 AND status='active' AND source_withheld<>?3
+                   AND EXISTS (SELECT 1 FROM knowledge_catalogs WHERE project_id=?1
+                               AND generation=?4 AND (interval_ms>0 OR NOT ?3))",
+                params![check.project, check.id, check.withheld, check.generation],
+            )? != 0;
+            if changed && check.withheld {
+                urgent.insert(check.project);
+            }
+        }
+        let now = now_ms();
+        for project in urgent {
+            expedite_review(&tx, project, now)?;
+            generation_changed(&tx, project)?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+}
+
 fn add_source(
     db: &Connection,
     project: i64,
@@ -410,7 +533,7 @@ fn add_source(
         "INSERT INTO knowledge_sources(project_id,entry_id,origin,origin_project,kind,locator,fingerprint,supports_guidance)
          VALUES (?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT DO UPDATE SET supports_guidance=1
          WHERE excluded.supports_guidance=1 AND knowledge_sources.supports_guidance=0",
-        params![project,id,source.origin,source.origin_project,source.kind.name(),source.locator,source.fingerprint,supports_guidance],
+        params![project,id,source.origin,source.origin_project,source.kind,source.locator,source.fingerprint,supports_guidance],
     )? != 0)
 }
 
@@ -451,7 +574,8 @@ impl Audit<'_> {
 
     fn status(&self, id: &str, status: Status, reason: &str, related: Option<&str>) -> Result<()> {
         if self.db.execute(
-            "UPDATE knowledge_entries SET status=?3,reason=?4
+            "UPDATE knowledge_entries SET status=?3,reason=?4,
+                 source_withheld=CASE WHEN status<>?3 THEN 0 ELSE source_withheld END
              WHERE project_id=?1 AND id=?2 AND (status<>?3 OR reason<>?4)",
             params![self.project, id, status, reason],
         )? != 0
@@ -474,6 +598,16 @@ impl Audit<'_> {
             params![self.project, first, second, reason],
         )? != 0
         {
+            if self
+                .db
+                .prepare(
+                    "SELECT 1 FROM knowledge_entries
+                 WHERE project_id=?1 AND id IN (?2,?3) AND status='active'",
+                )?
+                .exists(params![self.project, first, second])?
+            {
+                expedite_review(self.db, self.project, self.now)?;
+            }
             self.status(first, Status::Conflicted, reason, Some(second))?;
             self.status(second, Status::Conflicted, reason, Some(first))?;
         }
@@ -481,6 +615,11 @@ impl Audit<'_> {
     }
 
     fn confirm_source(&self, id: &str, source: &Source, reason: &str) -> Result<()> {
+        self.db.execute(
+            "UPDATE knowledge_entries SET source_withheld=0
+             WHERE project_id=?1 AND id=?2 AND source_withheld=1",
+            params![self.project, id],
+        )?;
         if add_source(self.db, self.project, id, source, true)? {
             self.record(id, "source_confirmed", reason, None)?;
         }
@@ -528,13 +667,22 @@ fn conflict_links(
         .collect::<rusqlite::Result<_>>()?)
 }
 
-fn detail(db: &Connection, catalog: &Catalog, entry: Entry, all: bool) -> Result<Option<Detail>> {
+fn detail(
+    db: &Connection,
+    catalog: &Catalog,
+    entry: Entry,
+    all: bool,
+    checks: Option<&mut SourceChecks>,
+) -> Result<Option<Detail>> {
     if !all && entry.status != Status::Active {
         return Ok(None);
     }
     let mut sources = observations(db, catalog, &entry.id, false)?;
     let verification = verification(&sources, entry.status == Status::Active);
-    if !all && verification != Verification::Verified {
+    if let Some(checks) = checks {
+        checks.record(catalog, &entry, verification);
+    }
+    if !all && !entry.visible_by_default(verification) {
         return Ok(None);
     }
     if !all {
@@ -680,6 +828,7 @@ fn propose(
         status: Status::Proposed,
         created_at_ms: audit.now,
         reviewed_at_ms: None,
+        source_withheld: false,
         reason: "Awaiting project admission".into(),
     };
     candidate.provenance.validate()?;
@@ -864,10 +1013,6 @@ impl Service {
             now,
         };
         if activate {
-            require(
-                candidate.status != Status::Archived,
-                "Archived knowledge remains in history",
-            )?;
             for witness in observations(&tx, &catalog, id, false)? {
                 if witness.verification == Verification::Verified {
                     audit.confirm_source(id, &witness.source, reason)?;
@@ -878,7 +1023,7 @@ impl Service {
             audit.status(id, Status::Archived, reason, None)?;
         }
         generation_changed(&tx, project)?;
-        let result = detail(&tx, &catalog, required_entry(&tx, project, id)?, true)?;
+        let result = detail(&tx, &catalog, required_entry(&tx, project, id)?, true, None)?;
         tx.commit()?;
         Ok(result)
     }
@@ -886,19 +1031,21 @@ impl Service {
     pub(crate) fn get_knowledge(&self, id: &str, all: bool) -> Result<Option<Detail>> {
         validate_id(id)?;
         let tx = self.db.connection().unchecked_transaction()?;
+        let mut checks = SourceChecks::default();
         let local = match (
             catalog(&tx, self.project_id)?,
             entry(&tx, self.project_id, id)?,
         ) {
-            (Some(catalog), Some(entry)) => detail(&tx, &catalog, entry, all)?,
+            (Some(catalog), Some(entry)) => detail(&tx, &catalog, entry, all, Some(&mut checks))?,
             _ => None,
         };
         let value = if local.is_some() {
             local
         } else {
-            sharing::get(&tx, self.project_id, id)?
+            sharing::get(&tx, self.project_id, id, &mut checks)?
         };
         tx.commit()?;
+        checks.persist(self.db.connection())?;
         Ok(value)
     }
 
@@ -915,15 +1062,35 @@ impl Service {
         require(query.chars().count() <= 240, "Search query is too long")?;
         let words: Vec<_> = sharing::words(query).take(16).collect();
         let tx = self.db.connection().unchecked_transaction()?;
-        let results = search(&tx, self.project_id, &words, limit as usize, all, true)?;
+        let mut checks = SourceChecks::default();
+        let results = search(
+            &tx,
+            self.project_id,
+            &words,
+            limit as usize,
+            all,
+            true,
+            &mut checks,
+        )?;
         tx.commit()?;
+        checks.persist(self.db.connection())?;
         Ok(results)
     }
 
     pub(crate) fn project_knowledge_cards(&self) -> Result<Vec<Summary>> {
         let tx = self.db.connection().unchecked_transaction()?;
-        let results = search(&tx, self.project_id, &[], MAX_SEARCH as usize, true, false)?;
+        let mut checks = SourceChecks::default();
+        let results = search(
+            &tx,
+            self.project_id,
+            &[],
+            MAX_SEARCH as usize,
+            true,
+            false,
+            &mut checks,
+        )?;
         tx.commit()?;
+        checks.persist(self.db.connection())?;
         Ok(results)
     }
 
@@ -962,6 +1129,7 @@ fn search(
     limit: usize,
     all: bool,
     include_shared: bool,
+    checks: &mut SourceChecks,
 ) -> Result<Vec<Summary>> {
     use std::cmp::Reverse;
     let mut stmt = db.prepare(&format!(
@@ -1008,12 +1176,14 @@ fn search(
     for (_, entry, origin) in ranked {
         let verified = if origin == project {
             let catalog = catalog(db, project)?.ok_or(rusqlite::Error::InvalidQuery)?;
-            verification(
+            let verified = verification(
                 &observations(db, &catalog, &entry.id, false)?,
                 entry.status == Status::Active,
-            )
+            );
+            checks.record(&catalog, &entry, verified);
+            verified
         } else {
-            if !sharing::eligible(db, project, origin, &entry)? {
+            if !sharing::eligible(db, project, origin, &entry, checks)? {
                 continue;
             }
             Verification::Verified
@@ -1021,7 +1191,7 @@ fn search(
         if matches.iter().any(|item: &Summary| item.id == entry.id) {
             continue;
         }
-        if all || verified == Verification::Verified {
+        if all || entry.visible_by_default(verified) {
             let target = sharing::active_target(db, origin, &entry)?;
             matches.push(entry.summary(verified, target));
             if matches.len() == limit {

@@ -405,17 +405,20 @@ CREATE TABLE discussion_requests (
     CHECK (delivered_at_ms IS NULL OR (offered_step IS NOT NULL AND (executor_input IS NOT NULL OR state='failed')))
 ) STRICT;
 CREATE INDEX ix_discussion_planning ON discussion_requests(project_id, id) WHERE state='queued';
+CREATE INDEX ix_discussion_relay ON discussion_requests(attempt_id, id)
+    WHERE delivered_at_ms IS NULL;
+CREATE INDEX ix_discussion_offered ON discussion_requests(offered_step) WHERE offered_step IS NOT NULL;
 
 -- Project-owned guidance. The generated catalog key travels with local source
 -- references, so equal task/message numbers in different instances cannot alias.
 CREATE TABLE knowledge_catalogs (
     project_id INTEGER PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
     origin TEXT NOT NULL UNIQUE DEFAULT (lower(hex(randomblob(16)))),
-    interval_ms INTEGER NOT NULL DEFAULT 604800000 CHECK (interval_ms >= 0),
+    interval_ms INTEGER NOT NULL CHECK (interval_ms >= 0),
     due_at_ms INTEGER NOT NULL,
     generation INTEGER NOT NULL DEFAULT 0,
     last_error TEXT
-);
+) STRICT;
 
 CREATE TABLE knowledge_entries (
     project_id INTEGER NOT NULL REFERENCES knowledge_catalogs(project_id) ON DELETE CASCADE,
@@ -437,9 +440,10 @@ CREATE TABLE knowledge_entries (
     created_at_ms INTEGER NOT NULL,
     reviewed_at_ms INTEGER,
     source_checked_at_ms INTEGER,
+    source_withheld INTEGER NOT NULL DEFAULT 0 CHECK (source_withheld IN (0,1)),
     reason TEXT NOT NULL,
     PRIMARY KEY (project_id,id)
-);
+) STRICT;
 CREATE INDEX ix_knowledge_topic ON knowledge_entries(project_id,topic,status);
 
 -- Only an explicit owner decision creates a publication. Its wording, evidence
@@ -453,13 +457,13 @@ CREATE TABLE knowledge_publications (
     keywords TEXT NOT NULL,
     reason TEXT NOT NULL,
     FOREIGN KEY (project_id,entry_id) REFERENCES knowledge_entries(project_id,id) ON DELETE CASCADE
-);
+) STRICT;
 
 CREATE TABLE knowledge_publication_exceptions (
     entry_id TEXT NOT NULL REFERENCES knowledge_publications(entry_id) ON DELETE CASCADE,
     project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
     PRIMARY KEY (entry_id,project_id)
-);
+) STRICT;
 
 CREATE TABLE knowledge_sources (
     project_id INTEGER NOT NULL,
@@ -472,7 +476,7 @@ CREATE TABLE knowledge_sources (
     supports_guidance INTEGER NOT NULL DEFAULT 0 CHECK (supports_guidance IN (0,1)),
     FOREIGN KEY (project_id,entry_id) REFERENCES knowledge_entries(project_id,id) ON DELETE CASCADE,
     PRIMARY KEY (project_id,entry_id,origin,kind,locator,fingerprint)
-);
+) STRICT;
 
 CREATE TABLE knowledge_conflicts (
     project_id INTEGER NOT NULL,
@@ -482,7 +486,7 @@ CREATE TABLE knowledge_conflicts (
     FOREIGN KEY (project_id,first_id) REFERENCES knowledge_entries(project_id,id) ON DELETE CASCADE,
     FOREIGN KEY (project_id,second_id) REFERENCES knowledge_entries(project_id,id) ON DELETE CASCADE,
     PRIMARY KEY (project_id,first_id,second_id)
-);
+) STRICT;
 CREATE INDEX ix_knowledge_conflict_second ON knowledge_conflicts(project_id,second_id);
 
 CREATE TABLE knowledge_history (
@@ -496,7 +500,7 @@ CREATE TABLE knowledge_history (
     reason TEXT NOT NULL,
     related_id TEXT,
     FOREIGN KEY (project_id,entry_id) REFERENCES knowledge_entries(project_id,id) ON DELETE CASCADE
-);
+) STRICT;
 CREATE INDEX ix_knowledge_history_entry ON knowledge_history(project_id,entry_id,seq);
 
 CREATE TABLE knowledge_imports (
@@ -505,10 +509,7 @@ CREATE TABLE knowledge_imports (
     entry_id TEXT NOT NULL,
     FOREIGN KEY (project_id,entry_id) REFERENCES knowledge_entries(project_id,id) ON DELETE CASCADE,
     PRIMARY KEY (project_id,entry_digest)
-);
-CREATE INDEX ix_discussion_relay ON discussion_requests(attempt_id, id)
-    WHERE delivered_at_ms IS NULL;
-CREATE INDEX ix_discussion_offered ON discussion_requests(offered_step) WHERE offered_step IS NOT NULL;
+) STRICT;
 
 CREATE TABLE revision_models (
     task_id INTEGER NOT NULL,

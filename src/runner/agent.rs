@@ -1,7 +1,7 @@
 use super::provider::{Access, Provider, Stream};
 use crate::{
     application::{
-        ModelConfig,
+        ModelConfig, Service,
         categories::Category,
         execution::Run,
         lenses::Lens,
@@ -14,6 +14,14 @@ use serde_json::{Value, json};
 use std::time::Duration;
 
 pub(super) const DEFAULT_READ_ONLY_TIMEOUT: Duration = Duration::from_secs(120);
+
+pub(super) fn planning_model(service: &Service, missing: &str) -> Result<ModelConfig> {
+    let model = service.project_defaults()?[0]
+        .take()
+        .ok_or_else(|| Error::Conflict(missing.into()))?;
+    service.validate_model("planning", &model)?;
+    Ok(model)
+}
 
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
