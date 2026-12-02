@@ -111,9 +111,17 @@ The form, CLI and runner log show the command and project folder. The runner use
 in the registered root after admitting the first attempt of a fresh task, before checks or
 agent work and while holding the project's workspace lease. Maintenance is skipped when
 continuing, retrying or taking over another task's in-progress delivery. The guardian uses
-ktask-owned scratch and applies the task's scratch and active-time limits. On interruption
-it stops and reaps the command and its descendants. A maintenance failure is logged with
-bounded diagnostics.
+ktask-owned scratch, applies the task's scratch limits and stops the command after 10 seconds
+or the remaining task-wide active time, whichever is shorter. Maintenance time is excluded
+from the task's active clock. The guardian stops and reaps the command and its descendants
+on timeout, Pause, Stop or loss of the runner.
+
+The attempt's events record the command's start, failure and timeout. A failure or timeout
+allows the task to proceed once the worktree is verified clean. If maintenance leaves
+modified tracked files or unignored files, the task pauses before checks, agent work or
+delivery. The pause names the command and changed paths. Preserve or remove those changes,
+then resume. If the runner was interrupted before verifying a clean worktree, it checks the
+worktree on resume and skips rerunning the command.
 
 The project command must preserve current outputs, limit its writes to the project's cache
 and coordinate with external builds or any other project that can use the same cache. Use

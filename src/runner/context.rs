@@ -21,15 +21,17 @@ pub(super) struct Context<'a> {
     pub(super) stop: Arc<AtomicBool>,
     /// The control cursor when this supervisor took the attempt; a newer request interrupts.
     pub(super) cursor: i64,
-    pub(super) started: Instant,
+    /// The active clock starts after the cache maintenance gate.
+    pub(super) started: Option<Instant>,
     pub(super) prior_ms: i64,
     pub(super) earlier_task_ms: i64,
 }
 
 impl Context<'_> {
     pub(super) fn active_ms(&self) -> i64 {
+        let elapsed = self.started.map_or(0, |start| start.elapsed().as_millis());
         self.prior_ms
-            .saturating_add(self.started.elapsed().as_millis().min(i64::MAX as u128) as i64)
+            .saturating_add(elapsed.min(i64::MAX as u128) as i64)
     }
 
     pub(super) fn persist_active_time(&self, service: &Service, run: &Run) -> Result<()> {

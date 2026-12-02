@@ -425,6 +425,42 @@ impl Service {
         )?)
     }
 
+    /// The last start stays pending until the runner has verified a clean worktree.
+    /// A revised task can open another attempt while keeping the old one's workspace.
+    pub(crate) fn pending_cache_maintenance(&self, run: &execution::Run) -> Result<Option<String>> {
+        Ok(self
+            .db
+            .connection()
+            .query_row(
+                "SELECT workflow_key FROM events WHERE project_id=?1 AND task_id=?2
+             AND kind IN ('cache_maintenance.started','cache_maintenance.checked')
+             ORDER BY id DESC LIMIT 1",
+                params![self.project_id, run.task],
+                |row| row.get::<_, Option<String>>(0),
+            )
+            .optional()?
+            .flatten())
+    }
+
+    pub(crate) fn record_cache_maintenance(
+        &self,
+        run: &execution::Run,
+        kind: &str,
+        level: &str,
+        message: &str,
+        command: Option<&str>,
+    ) -> Result<()> {
+        require(
+            self.db.connection().execute(
+                "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key)
+                 SELECT project_id,task_id,id,?3,?4,?5,?6,?7 FROM attempts
+                 WHERE id=?1 AND execution_token=?2 AND state='running'",
+                params![run.attempt, run.token, now_ms(), kind, level, message, command],
+            )? == 1,
+            "Runner lost ownership during cache maintenance",
+        )
+    }
+
     /// A local opt-in cannot change while a runner holds this project's registration.
     pub fn save_cache_maintenance(
         &self,

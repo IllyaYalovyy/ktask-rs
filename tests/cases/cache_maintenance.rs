@@ -1,5 +1,5 @@
-use super::{Fixture, Running};
-use crate::support::{self, Result};
+use super::{BIN, Fixture, Running};
+use crate::support::{self, Result, Terminal};
 use ktask_rs_mk3::scratch::Scratch;
 use std::{fs, os::unix::fs::MetadataExt, path::Path, process::Stdio};
 
@@ -163,6 +163,21 @@ fn opted_in_maintenance_stays_with_the_selected_project_and_respects_a_live_buil
         log.contains(&format!("{:?}", f.root)) && log.contains(cleanup),
         "{log}"
     );
+    let events = f.ok(&["events", "--after", "0"])?;
+    let task = f.ok(&["show", "2"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    let attempt = &task["attempts"][0]["id"];
+    assert!(
+        events["events"].as_array().unwrap().iter().any(|event| {
+            event["attempt_id"] == *attempt
+                && event["kind"] == "cache_maintenance.failed"
+                && event["message"]
+                    .as_str()
+                    .unwrap()
+                    .contains("command exited 1")
+        }),
+        "{events}"
+    );
     assert_eq!(fs::read_to_string(f.root.join("target/obsolete"))?, "stale");
     assert_eq!(fs::read_to_string(f.root.join("target/current"))?, "warm");
     assert_eq!(
@@ -206,13 +221,162 @@ fn opted_in_maintenance_stays_with_the_selected_project_and_respects_a_live_buil
 }
 
 #[test]
-fn interrupted_maintenance_reaps_descendants_and_resume_preserves_the_attempt() -> Result {
+fn maintenance_timeout_leaves_the_active_budget_for_the_task() -> Result {
+    maintenance_timeout("4000", 4000)
+}
+
+#[test]
+fn maintenance_is_bounded_without_a_task_time_limit() -> Result {
+    maintenance_timeout("unlimited", 10_000)
+}
+
+fn maintenance_timeout(task_timeout: &str, maintenance_ms: i64) -> Result {
+    let f = Fixture::new()?;
+    ignore_targets(&f.root)?;
+    fs::create_dir(f.root.join("target"))?;
+    let command = "sleep 60 & child=$!; printf '%s\\n' \"$child\" > target/child; wait \"$child\"";
+    f.ok(&["cache", "set", "--command", command])?;
+    f.ok(&[
+        "add",
+        "--title",
+        "Task after maintenance timeout",
+        "--goal",
+        "Create result.txt",
+        "--criterion",
+        "result.txt exists",
+        "--timeout-ms",
+        task_timeout,
+    ])?;
+    let output = f.bounded_output(
+        f.process().args(["run", "--one"]),
+        "task after maintenance timeout",
+    )?;
+    assert!(output.status.success(), "{output:?}");
+    let finished = f.ok(&["show", "1"])?;
+    assert_eq!(finished["status"], "succeeded", "{finished}");
+    let attempt = &finished["attempts"][0];
+    if task_timeout != "unlimited" {
+        assert!(
+            attempt["active_ms"].as_i64().unwrap() < maintenance_ms,
+            "{attempt}"
+        );
+    }
+    let events = f.ok(&["events", "--after", "0"])?;
+    let notes = events["events"].as_array().unwrap();
+    let maintenance_event = |kind| {
+        notes
+            .iter()
+            .find(|event| event["attempt_id"] == attempt["id"] && event["kind"] == kind)
+    };
+    let started = maintenance_event("cache_maintenance.started").expect("maintenance start event");
+    let timed_out =
+        maintenance_event("cache_maintenance.timed_out").expect("maintenance timeout event");
+    assert_eq!(
+        timed_out["message"],
+        format!("Build cache maintenance timed out after {maintenance_ms} ms: {command}")
+    );
+    assert!(started["id"].as_i64() < timed_out["id"].as_i64());
+    assert!(
+        timed_out["occurred_at_ms"].as_i64().unwrap() - started["occurred_at_ms"].as_i64().unwrap()
+            >= maintenance_ms,
+        "{started} {timed_out}"
+    );
+    let pid = fs::read_to_string(f.root.join("target/child"))?
+        .trim()
+        .parse::<u32>()?;
+    assert!(support::start_time(pid)?.is_none());
+    f.no_scratch()
+}
+
+#[test]
+fn dirty_maintenance_pauses_before_work_and_resume_requires_cleanup() -> Result {
+    let f = Fixture::new()?;
+    let command = "printf dirty > README.md && git add README.md && mkdir stray-cache && touch stray-cache/output";
+    f.ok(&["cache", "set", "--command", command])?;
+    f.add("Never deliver maintenance changes")?;
+    let head = f.git(&["rev-parse", "HEAD"])?;
+    for _ in 0..2 {
+        let report = f.ok(&["run", "--one"])?;
+        let message = report.to_string();
+        for detail in [
+            "Build cache maintenance changed the worktree",
+            command,
+            "README.md",
+            "stray-cache/output",
+        ] {
+            assert!(message.contains(detail), "{report}");
+        }
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["status"], "paused", "{task}");
+        assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
+        assert!(!f.root.join("result.txt").exists());
+        assert_eq!(f.git(&["rev-parse", "HEAD"])?, head);
+        assert!(f.root.join("stray-cache/output").exists());
+        // A new setting cannot erase the record of the command that already ran.
+        f.ok(&["cache", "disable"])?;
+    }
+    let paused = f.ok(&["show", "1"])?;
+    let events = f.ok(&["events", "--after", "0"])?;
+    let notes = events["events"].as_array().unwrap();
+    assert_eq!(
+        notes
+            .iter()
+            .filter(|event| event["kind"] == "cache_maintenance.started")
+            .count(),
+        1
+    );
+    assert!(
+        notes.iter().any(|event| {
+            event["attempt_id"] == paused["attempts"][0]["id"]
+                && event["kind"] == "attempt.paused"
+                && event["message"]
+                    .as_str()
+                    .unwrap()
+                    .contains("stray-cache/output")
+        }),
+        "{events}"
+    );
+    f.git(&[
+        "restore",
+        "--source=HEAD",
+        "--staged",
+        "--worktree",
+        "README.md",
+    ])?;
+    fs::remove_file(f.root.join("stray-cache/output"))?;
+    f.ok(&["run", "--one"])?;
+    let finished = f.ok(&["show", "1"])?;
+    assert_eq!(finished["status"], "succeeded", "{finished}");
+    assert_eq!(finished["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(finished["attempts"][0]["id"], paused["attempts"][0]["id"]);
+    assert_eq!(
+        f.git(&["diff", "--name-only", "HEAD^", "HEAD"])?.trim(),
+        "result.txt"
+    );
+    f.no_scratch()
+}
+
+#[test]
+fn pause_during_maintenance_reaps_descendants_and_resume_preserves_the_attempt() -> Result {
+    interrupt_maintenance(false)
+}
+
+#[test]
+fn lost_runner_reaps_maintenance_and_resume_checks_its_worktree() -> Result {
+    interrupt_maintenance(true)
+}
+
+fn interrupt_maintenance(kill: bool) -> Result {
     let f = Fixture::new()?;
     ignore_targets(&f.root)?;
     fs::create_dir(f.root.join("target"))?;
     fs::write(f.root.join("target/current"), "warm")?;
-    let command = r#"sleep 60 & child=$!; printf '%s\n' "$TMPDIR" "$child" > target/starting; mv target/starting target/started; wait "$child""#;
-    f.ok(&["cache", "set", "--command", command])?;
+    let mut command = String::new();
+    if kill {
+        command.push_str("touch recovery-stray; ");
+    }
+    command.push_str(r#"sleep 60 & child=$!; printf '%s\n' "$TMPDIR" "$child" > target/starting; mv target/starting target/started; wait "$child""#);
+    f.ok(&["cache", "set", "--command", &command])?;
     f.add("Resume after interrupted maintenance")?;
     let mut runner = Running(
         f.process()
@@ -239,11 +403,35 @@ fn interrupted_maintenance_reaps_descendants_and_resume_preserves_the_attempt() 
         Some(4),
     );
 
-    runner.0.kill()?;
+    if kill {
+        runner.0.kill()?;
+    } else {
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
+        terminal.screen("maintenance start appears on Current Task", |screen| {
+            screen.contains("Build cache maintenance started")
+        })?;
+        let pause = f.ok(&["pause"])?;
+        assert_eq!(pause["runner_was_running"], true, "{pause}");
+        terminal.screen("Current Task is paused", |screen| {
+            screen.contains("Current #1 · Paused")
+        })?;
+        terminal.send("q")?;
+        terminal.finish()?;
+    }
     runner.0.wait()?;
     f.guardian_finished()?;
     assert!(support::start_time(pid)?.is_none());
     assert!(!Path::new(scratch).exists());
+    if kill {
+        let report = f.ok(&["run", "--one"])?;
+        assert!(report.to_string().contains("recovery-stray"), "{report}");
+        assert!(!f.root.join("result.txt").exists());
+        fs::remove_file(f.root.join("recovery-stray"))?;
+    }
+    let paused = f.ok(&["show", "1"])?;
+    assert_eq!(paused["status"], "paused", "{paused}");
+    assert_eq!(paused["attempts"][0]["id"], attempt);
+    assert_eq!(paused["attempts"][0]["active_ms"], 0);
     f.bounded_output(
         f.process().args(["run", "--one"]),
         "resume after maintenance interruption",

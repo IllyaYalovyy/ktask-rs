@@ -240,24 +240,26 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
         workspace: launch.workspace,
         stop: Arc::clone(launch.stop),
         cursor,
-        started: Instant::now(),
+        started: None,
         prior_ms: run.active_ms,
         earlier_task_ms: service.earlier_task_active_ms(&run)?,
     };
-    // Launch receipts are already durable. Maintenance has the workspace to itself and
-    // a resumed attempt will skip it, including after a lost runner.
-    let maintenance_interrupted =
-        maintain_cache && delivery.is_ok() && maintenance::run(service, &run, &context);
-    let result = if maintenance_interrupted {
-        Ok(Outcome::Paused)
-    } else {
-        match service.install_observer_plan(&run, |service| {
-            cycle::progress_or_opening(service, &run, &context, opening)
-        }) {
-            Ok(()) => super::recovery::run(service, &run, &mut context, opening, delivery),
-            Err(_) if context.interrupted(service, &run)? => Ok(Outcome::Paused),
-            Err(error) => Err(error),
+    // Launch receipts are already durable. Maintenance has the workspace to itself
+    // and spends none of the task's active time, including when it pauses the attempt.
+    let result = match maintenance::run(service, &run, &context, maintain_cache && delivery.is_ok())
+    {
+        Ok(Some(outcome)) => Ok(outcome),
+        Ok(None) => {
+            context.started = Some(Instant::now());
+            match service.install_observer_plan(&run, |service| {
+                cycle::progress_or_opening(service, &run, &context, opening)
+            }) {
+                Ok(()) => super::recovery::run(service, &run, &mut context, opening, delivery),
+                Err(_) if context.interrupted(service, &run)? => Ok(Outcome::Paused),
+                Err(error) => Err(error),
+            }
         }
+        Err(error) => Err(error),
     };
     // A breach outside the workflow, such as no room for the opening notice, pauses too.
     if let Err(Error::Breach(breach)) = &result {
