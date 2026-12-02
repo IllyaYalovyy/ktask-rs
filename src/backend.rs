@@ -112,11 +112,7 @@ pub(crate) trait Backend {
         None
     }
     /// Settings for the active scope. Demo keeps its separate session-only controls.
-    fn settings(
-        &self,
-        _screen: &Screen,
-        _scope: usize,
-    ) -> Option<Vec<crate::config_browser::Setting>> {
+    fn settings(&self, _screen: &Screen, _scope: usize) -> Option<crate::config_browser::Settings> {
         None
     }
     /// The About screen or the demo Config screen's text.

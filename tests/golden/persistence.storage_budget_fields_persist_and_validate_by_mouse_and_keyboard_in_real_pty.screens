@@ -8,9 +8,9 @@
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Ena╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
-│  Baseline checks: E│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
-│  Delivery: direct  │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
+│  Agent network: On ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
+│  Check before task:│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
+│  Delivery: Direct p│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
 │  Storage: task outp│Allocated: 1040384 bytes in 10 files/directories · eligible files: 0 ·      │                    │
 │  Project checks: 0 │reusable SQLite: 0 · protected: 1040384 bytes                               │                    │
 │  Project profile: N│SQLite: 978944 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
@@ -31,14 +31,14 @@
 │  artifact_attempt_b│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │  artifact_attempt_f│                                                                            │                    │
 │  output_bytes: 6710╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  output_rows: 100000 / 400000 [built-in]                                                                             │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
+│  output_rows: 100000 rows [built-in]                                                                                 │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
 │                                                                                                                      │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INVALID BYTE BUDGET · 120x42 · mouse
@@ -51,9 +51,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Ena╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
-│  Baseline checks: E│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
-│  Delivery: direct  │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
+│  Agent network: On ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
+│  Check before task:│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
+│  Delivery: Direct p│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
 │  Storage: task outp│Allocated: 1040384 bytes in 10 files/directories · eligible files: 0 ·      │                    │
 │  Project checks: 0 │reusable SQLite: 0 · protected: 1040384 bytes                               │                    │
 │  Project profile: N│SQLite: 978944 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
@@ -74,14 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_b│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │  artifact_attempt_f│                                                                            │                    │
 │  output_bytes: 6710╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  output_rows: 100000 / 400000 [built-in]                                                                             │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
+│  output_rows: 100000 rows [built-in]                                                                                 │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
 │                                                                                                                      │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE SAVED BUDGETS · 120x42 · mouse
@@ -94,9 +94,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Ena╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
-│  Baseline checks: E│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
-│  Delivery: direct  │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
+│  Agent network: On ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
+│  Check before task:│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
+│  Delivery: Direct p│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
 │  Storage: task outp│Allocated: 1048576 bytes in 10 files/directories · eligible files: 0 ·      │                    │
 │  Project checks: 0 │reusable SQLite: 0 · protected: 1048576 bytes · WORK PAUSED AT CAPACITY     │                    │
 │  Project profile: N│RESERVE                                                                     │                    │
@@ -118,13 +118,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_f│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │  output_bytes: 6710│                                                                            │                    │
 │  output_rows: 10000╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
 │                                                                                                                      │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD SAVED BUDGETS · 105x32 · keyboard
@@ -137,9 +137,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                       │
 │  Planner approval: Automatic                                                                          │
-│  Agent network: Enabled                                                                               │
-│  Baseline checks: Enabled                                                                             │
-│  Delivery: direct                                                                                     │
+│  Agent network: On                                                                                    │
+│  Check before task: On                                                                                │
+│  Delivery: Direct push · remote or base branch not set                                                │
 │  Storage: task output · 30 days retention                                                             │
 │  Project checks: 0 enabled of 0                                                                       │
 │  Project profile: None                                                                                │
@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                │
 │                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD REOPENED BUDGETS · 105x32 · keyboard
@@ -171,7 +171,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Ena│Allocated: 1056768 bytes in 10 files/directories · eligible files: 0 ·      │             │
 │  Planner ap│reusable SQLite: 0 · protected: 1056768 bytes                               │             │
 │  Agent netw│SQLite: 978944 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
-│  Baseline c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
+│  Check befo│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Delivery: │referenced by reused checks · 0 bytes of open work                          │             │
 │  Storage: t│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
 │  Project ch│                                                                            │             │
@@ -190,7 +190,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled     ╰────────────────────────────────────────────────────────────────────────────╯             │
 │                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD INVALID FILE BUDGET · 105x32 · keyboard
@@ -204,7 +204,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Ena│Allocated: 1056768 bytes in 10 files/directories · eligible files: 0 ·      │             │
 │  Planner ap│reusable SQLite: 0 · protected: 1056768 bytes                               │             │
 │  Agent netw│SQLite: 978944 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
-│  Baseline c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
+│  Check befo│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Delivery: │referenced by reused checks · 0 bytes of open work                          │             │
 │  Storage: t│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
 │  Project ch│                                                                            │             │
@@ -223,7 +223,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled     ╰────────────────────────────────────────────────────────────────────────────╯             │
 │                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD CAPACITY STATUS · 105x32 · keyboard
@@ -237,7 +237,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Ena│reusable SQLite: 0 · protected: 5251072 bytes · WORK PAUSED AT CAPACITY     │             │
 │  Planner ap│RESERVE                                                                     │             │
 │  Agent netw│SQLite: 978944 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
-│  Baseline c│directories: 4                                                              │             │
+│  Check befo│directories: 4                                                              │             │
 │  Delivery: │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Storage: t│referenced by reused checks · 0 bytes of open work                          │             │
 │  Project ch│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
@@ -256,6 +256,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled     │                                                                            │             │
 │            ╰────────────────────────────────────────────────────────────────────────────╯             │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -147,13 +147,17 @@ pub enum DialogKind {
     Profile {
         expected: Option<Box<crate::application::profiles::Profile>>,
     },
-    Categories(Vec<crate::application::categories::Entry>),
+    Categories {
+        entries: Vec<crate::application::categories::Entry>,
+        project_scope: bool,
+    },
     Category {
         expected: Option<Box<crate::application::categories::Entry>>,
     },
     Lenses {
         entries: Vec<crate::application::lenses::Entry>,
         shared: bool,
+        project_scope: bool,
     },
     Lens {
         expected: Option<Box<crate::application::lenses::Entry>>,
@@ -169,7 +173,11 @@ pub enum DialogKind {
     /// Every resource limit, to choose one to edit.
     Limits(Vec<crate::application::resource_limits::LimitSetting>),
     /// One limit's stored project and instance values, at what was read.
-    Limit(Box<crate::application::resource_limits::LimitSetting>),
+    Limit {
+        expected: Box<crate::application::resource_limits::LimitSetting>,
+        /// None is the overview shortcut, which edits both stored scopes.
+        scope: Option<crate::application::resource_limits::LimitScope>,
+    },
     /// Raise the limit a paused task waits on and resume it.
     RaiseLimit(usize),
     RaiseStorage(Box<crate::application::retention::LaunchStoragePause>),

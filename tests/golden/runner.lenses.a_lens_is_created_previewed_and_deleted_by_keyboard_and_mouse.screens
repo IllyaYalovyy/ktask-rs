@@ -8,9 +8,9 @@
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: ╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
-│  Agent network: Dis│A new lens starts as a copy of the security lens; change what differs.      │                    │
-│  Baseline checks: D│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│  Delivery: local vi│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Agent network: Off│A new lens starts as a copy of the security lens; change what differs.      │                    │
+│  Check before task:│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  Delivery: Local   │Task fields and context are always delivered; a placeholder only chooses    │                    │
 │  Storage: task outp│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
 │  Project checks: 1 │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
 │  Project profile: N│The supervisor's rules, evidence handling and response schema are added     │                    │
@@ -40,7 +40,7 @@
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS INVALID PLACEHOLDER · 120x44 · keyboard+mouse
@@ -53,9 +53,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: ╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
-│  Agent network: Dis│A new lens starts as a copy of the security lens; change what differs.      │                    │
-│  Baseline checks: D│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│  Delivery: local vi│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Agent network: Off│A new lens starts as a copy of the security lens; change what differs.      │                    │
+│  Check before task:│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  Delivery: Local   │Task fields and context are always delivered; a placeholder only chooses    │                    │
 │  Storage: task outp│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
 │  Project checks: 1 │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
 │  Project profile: N│The supervisor's rules, evidence handling and response schema are added     │                    │
@@ -85,7 +85,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS PREVIEW · 120x44 · keyboard+mouse
@@ -98,9 +98,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This proje│task content filled in; the model reads the supervisor rules first ==       │────────────────────╮
 │› Mouse: Enabled    │Look for lock misuse in Example task.                                       │                    │
 │  Planner approval: │Goal: Example goal: the outcome wanted.                                     │                    │
-│  Agent network: Dis│Criteria:                                                                   │                    │
-│  Baseline checks: D│1. First example criterion                                                  │                    │
-│  Delivery: local vi│2. Second example criterion                                                 │                    │
+│  Agent network: Off│Criteria:                                                                   │                    │
+│  Check before task:│1. First example criterion                                                  │                    │
+│  Delivery: Local   │2. Second example criterion                                                 │                    │
 │  Storage: task outp│Context:                                                                    │                    │
 │  Project checks: 1 │[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
 │  Project profile: N│review scope, check results, evidence paths, earlier findings, the repair   │                    │
@@ -130,7 +130,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
-[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
+[Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DELETED · 120x44 · keyboard+mouse
@@ -143,9 +143,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Disabled                                                                                             │
-│  Baseline checks: Disabled                                                                                           │
-│  Delivery: local via origin/main                                                                                     │
+│  Agent network: Off                                                                                                  │
+│  Check before task: Off                                                                                              │
+│  Delivery: Local                                                                                                     │
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 1 enabled of 1                                                                                      │
 │  Project profile: None                                                                                               │
@@ -160,14 +160,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                          │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                     │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                       │
-│  output_rows: 100000 / 400000 [built-in]                                                                             │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 100000 rows [built-in]                                                                                 │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -175,6 +175,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Deleted user lens Lock misuse; it inherits again
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

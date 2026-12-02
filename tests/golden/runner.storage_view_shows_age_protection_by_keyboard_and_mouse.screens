@@ -8,9 +8,9 @@
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                │
 │  Planner approval: Autom╭ Storage retention ─────────────────────────────────────────────────────────╮                         │
-│  Agent network: Disabled│Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
-│  Baseline checks: Disabl│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
-│  Delivery: local via ori│Allocated: 2060288 bytes in 21 files/directories · eligible files: 0 ·      │                         │
+│  Agent network: Off     │Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
+│  Check before task: Off │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
+│  Delivery: Local        │Allocated: 2060288 bytes in 21 files/directories · eligible files: 0 ·      │                         │
 │  Storage: task output · │reusable SQLite: 0 · protected: 2060288 bytes · WORK PAUSED AT CAPACITY     │                         │
 │  Project checks: 1 enabl│RESERVE                                                                     │                         │
 │  Project profile: None  │SQLite: 978944 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
@@ -31,14 +31,14 @@
 │  artifact_attempt_bytes:│                                                                            │                         │
 │  artifact_attempt_files:│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                         │
 │  output_bytes: 67108864 │                                                                            │                         │
-│  output_rows: 100000 / 4╰────────────────────────────────────────────────────────────────────────────╯                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                               │
+│  output_rows: 100000 row╰────────────────────────────────────────────────────────────────────────────╯                         │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                    │
 │                                                                                                                                │
 │Mouse                                                                                                                           │
 │Enabled                                                                                                                         │
 │                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [c Checks] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STORAGE AGE PROTECTION · 100x35 · keyboard+mouse
@@ -52,7 +52,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: E│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │          │
 │  Planner │Allocated: 2060288 bytes in 21 files/directories · eligible files: 0 ·      │          │
 │  Agent ne│reusable SQLite: 0 · protected: 2060288 bytes · WORK PAUSED AT CAPACITY     │          │
-│  Baseline│RESERVE                                                                     │          │
+│  Check be│RESERVE                                                                     │          │
 │  Delivery│SQLite: 978944 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
 │  Storage:│8                                                                           │          │
 │  Project │Protected evidence: 2097744 bytes younger than the 30-day minimum age · 0   │          │
@@ -74,6 +74,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled   ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

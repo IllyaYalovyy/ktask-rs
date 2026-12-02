@@ -207,9 +207,15 @@ impl StoredWorkspace {
                     fields,
                 )
             }
-            Action::Profiles => self.open_profiles()?,
-            Action::Categories => self.open_categories(false)?,
-            Action::Lenses => self.open_lenses(false)?,
+            Action::Profiles | Action::ProjectProfile => {
+                self.open_profiles(action == Action::ProjectProfile)?
+            }
+            Action::Categories | Action::ProjectCategories => {
+                self.open_categories(false, action == Action::ProjectCategories)?
+            }
+            Action::Lenses | Action::ProjectLenses => {
+                self.open_lenses(false, action == Action::ProjectLenses)?
+            }
             Action::ProjectChecks => {
                 let checks = self.service.project_checks().map_err(|e| e.to_string())?;
                 let mut field = Field::choice(CHECK_TO_OPEN, &["Add new check"], "Add new check");
@@ -289,7 +295,7 @@ impl StoredWorkspace {
             DialogKind::Profiles(_) | DialogKind::Profile { .. } => {
                 return self.save_profile_form(screen, dialog);
             }
-            DialogKind::Categories(_) | DialogKind::Category { .. } => {
+            DialogKind::Categories { .. } | DialogKind::Category { .. } => {
                 return self.save_category_form(screen, dialog);
             }
             DialogKind::Lenses { .. } | DialogKind::Lens { .. } | DialogKind::LensDefaults(_) => {
@@ -398,6 +404,7 @@ impl StoredWorkspace {
                 self.service
                     .save_new_project_setup(expected, &value, &models)
                     .map_err(|e| e.to_string())?;
+                screen.message("User defaults saved");
                 if dialog.get(AFTER_SAVE) == SAVE_PREVIEW {
                     let paths = screen.instance.paths().map_err(|e| e.to_string())?;
                     let rows = self
@@ -417,9 +424,9 @@ impl StoredWorkspace {
                             KEEP_SETTINGS,
                         )],
                     );
-                    screen.message("User defaults saved");
                     return Ok(false);
                 }
+                return Ok(true);
             }
             DialogKind::ApplyDefaults(expected) => {
                 if dialog.get(PROJECT_SETTINGS) == APPLY_SETTINGS {
@@ -617,7 +624,7 @@ pub(crate) fn models_from(dialog: &Dialog) -> Result<Defaults, String> {
     }
     Ok(values)
 }
-fn switch_label(on: bool) -> &'static str {
+pub(crate) fn switch_label(on: bool) -> &'static str {
     if on { "On" } else { "Off" }
 }
 fn delivery_mode_from(label: &str) -> &'static str {
@@ -627,7 +634,7 @@ fn delivery_mode_from(label: &str) -> &'static str {
         _ => "local",
     }
 }
-fn delivery_label(mode: &str) -> &'static str {
+pub(crate) fn delivery_label(mode: &str) -> &'static str {
     match mode {
         "direct" => "Direct push",
         "pr" => "Pull request",

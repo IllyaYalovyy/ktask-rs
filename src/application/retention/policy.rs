@@ -171,6 +171,11 @@ impl Service {
         policy(self.db.connection(), self.project_id)
     }
 
+    pub(crate) fn effective_storage_budget(&self) -> Result<(i64, i64)> {
+        let limits = instance_limits(self.db.connection())?;
+        Ok((limits.max_bytes, limits.max_files))
+    }
+
     pub fn set_retention(&mut self, expected: Policy, days: i64) -> Result<Policy> {
         self.set_storage_policy(expected, days, expected.max_bytes, expected.max_files)
     }

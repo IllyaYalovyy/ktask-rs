@@ -1039,7 +1039,7 @@ impl StoredWorkspace {
             | DialogKind::ApplyDefaults(_)
             | DialogKind::Profiles(_)
             | DialogKind::Profile { .. }
-            | DialogKind::Categories(_)
+            | DialogKind::Categories { .. }
             | DialogKind::Category { .. }
             | DialogKind::Lenses { .. }
             | DialogKind::Lens { .. }
@@ -1049,7 +1049,7 @@ impl StoredWorkspace {
             | DialogKind::Preferences(_)
             | DialogKind::Delivery(_)
             | DialogKind::Limits(_)
-            | DialogKind::Limit(_)
+            | DialogKind::Limit { .. }
             | DialogKind::RaiseLimit(_)
             | DialogKind::RaiseStorage(_)
             | DialogKind::Storage(_)
@@ -1231,8 +1231,11 @@ impl Backend for StoredWorkspace {
             | Action::ProjectModels
             | Action::UserDefaults
             | Action::Profiles
+            | Action::ProjectProfile
             | Action::Categories
+            | Action::ProjectCategories
             | Action::Lenses
+            | Action::ProjectLenses
             | Action::ProjectChecks
             | Action::Delivery
             | Action::Storage
@@ -1240,8 +1243,8 @@ impl Backend for StoredWorkspace {
             Action::ResourceLimits => Some(self.limits_dialog()?),
             Action::EditResourceLimit(limit, scope) => Some(self.limit_editor(limit, scope)?),
             Action::ProjectLensDefaults => Some(self.project_lens_defaults()?),
-            Action::SharedCategories => Some(self.open_categories(true)?),
-            Action::SharedLenses => Some(self.open_lenses(true)?),
+            Action::SharedCategories => Some(self.open_categories(true, false)?),
+            Action::SharedLenses => Some(self.open_lenses(true, false)?),
             Action::RaiseResume => target
                 .map(|task| {
                     match screen
@@ -1341,7 +1344,7 @@ impl Backend for StoredWorkspace {
                 | DialogKind::ApplyDefaults(_)
                 | DialogKind::Profiles(_)
                 | DialogKind::Profile { .. }
-                | DialogKind::Categories(_)
+                | DialogKind::Categories { .. }
                 | DialogKind::Category { .. }
                 | DialogKind::Lenses { .. }
                 | DialogKind::Lens { .. }
@@ -1357,7 +1360,10 @@ impl Backend for StoredWorkspace {
         ) {
             return self.save_project_config(screen, dialog);
         }
-        if matches!(dialog.kind, DialogKind::Limits(_) | DialogKind::Limit(_)) {
+        if matches!(
+            dialog.kind,
+            DialogKind::Limits(_) | DialogKind::Limit { .. }
+        ) {
             return self.save_limits_form(screen, dialog);
         }
         if let DialogKind::RaiseLimit(id) = dialog.kind {
@@ -1652,17 +1658,14 @@ impl Backend for StoredWorkspace {
         )
     }
 
-    fn settings(
-        &self,
-        screen: &Screen,
-        scope: usize,
-    ) -> Option<Vec<crate::config_browser::Setting>> {
+    fn settings(&self, screen: &Screen, scope: usize) -> Option<crate::config_browser::Settings> {
         Some(StoredWorkspace::settings(self, screen, scope))
     }
 
     fn config_controls(&self) -> Vec<(&'static str, Action)> {
         vec![
             ("r Recheck", Action::Run),
+            ("Esc Back", Action::Back),
             ("e Preferences", Action::Configure),
             ("m Defaults", Action::ProjectModels),
             ("u User defaults", Action::UserDefaults),
@@ -1677,7 +1680,6 @@ impl Backend for StoredWorkspace {
             ("i Report limits", Action::ReportLimits),
             ("E Export settings", Action::ExportSettings),
             ("o Import settings", Action::ImportSettings),
-            ("Esc Back", Action::Back),
         ]
     }
 }

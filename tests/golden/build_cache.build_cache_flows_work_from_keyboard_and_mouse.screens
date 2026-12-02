@@ -41,9 +41,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct via origin/master                                                              │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push via origin/master                                                         │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off · 100x32 · keyboard+mouse
@@ -75,7 +75,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
 │  Agent ne╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Baseline│Project project                                                             │          │
+│  Check be│Project project                                                             │          │
 │  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │  Storage:│ect                                                                         │          │
 │  Project │Maintenance: Off                                                            │          │
@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enable build cache maintenance? · 100x32 · keyboard+mouse
@@ -107,8 +107,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
+│  Agent network: On                                                                               │
+│  Check be╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
 │  Delivery│Project project                                                             │          │
 │  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │  Project │ect                                                                         │          │
@@ -127,7 +127,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance enabled · 100x32 · keyboard+mouse
@@ -140,9 +140,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct via origin/master                                                              │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push via origin/master                                                         │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On · 100x32 · keyboard+mouse
@@ -174,7 +174,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
 │  Agent ne╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Baseline│Project project                                                             │          │
+│  Check be│Project project                                                             │          │
 │  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │  Storage:│ect                                                                         │          │
 │  Project │Maintenance: On                                                             │          │
@@ -193,7 +193,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? · 100x32 · keyboard+mouse
@@ -206,8 +206,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│  Agent network: On                                                                               │
+│  Check be╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
 │  Delivery│Project project                                                             │          │
 │  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │  Project │ect                                                                         │          │
@@ -226,7 +226,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable cancelled · 100x32 · keyboard+mouse
@@ -239,9 +239,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct via origin/master                                                              │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push via origin/master                                                         │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -259,7 +259,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On #2 · 100x32 · keyboard+mouse
@@ -273,7 +273,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
 │  Agent ne╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Baseline│Project project                                                             │          │
+│  Check be│Project project                                                             │          │
 │  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │  Storage:│ect                                                                         │          │
 │  Project │Maintenance: On                                                             │          │
@@ -292,7 +292,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? #2 · 100x32 · keyboard+mouse
@@ -305,8 +305,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│  Agent network: On                                                                               │
+│  Check be╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
 │  Delivery│Project project                                                             │          │
 │  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │  Project │ect                                                                         │          │
@@ -325,7 +325,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance disabled · 100x32 · keyboard+mouse
@@ -338,9 +338,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct via origin/master                                                              │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push via origin/master                                                         │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -358,7 +358,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off #2 · 100x32 · keyboard+mouse
@@ -372,7 +372,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
 │  Agent ne╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Baseline│Project project                                                             │          │
+│  Check be│Project project                                                             │          │
 │  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
 │  Storage:│ect                                                                         │          │
 │  Project │Maintenance: Off                                                            │          │
@@ -391,7 +391,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No current task · 140x45 · keyboard+mouse
@@ -450,9 +450,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -467,14 +467,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                                        │
 │  Build cache: Off                                                                                                                        │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                                       │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                                      │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                                             │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                                              │
+│  scratch_entries: 200000 entries [built-in]                                                                                              │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -483,7 +483,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off · 140x45 · keyboard+mouse
@@ -496,9 +496,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -513,14 +513,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 pro│▏                                                                           │                              │
 │  Build cache: Off            │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  Report and fix limits: Repor│                                                                            │                              │
-│  scratch_bytes: 4294967296 / │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  scratch_bytes: 4294967296 by│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_entries: 200000 entr│                                                                            │                              │
 │  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -529,7 +529,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enable build cache maintenance? · 140x45 · keyboard+mouse
@@ -542,9 +542,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -559,14 +559,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 pro│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
 │  Build cache: Off            │                                                                            │                              │
 │  Report and fix limits: Repor│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│  scratch_bytes: 4294967296 / │                                                                            │                              │
-│  scratch_entries: 200000 / 80╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  scratch_bytes: 4294967296 by│                                                                            │                              │
+│  scratch_entries: 200000 entr╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -575,7 +575,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance enabled · 140x45 · keyboard+mouse
@@ -588,9 +588,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -605,14 +605,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                                        │
 │  Build cache: make cache-maintenance                                                                                                     │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                                       │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                                      │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                                             │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                                              │
+│  scratch_entries: 200000 entries [built-in]                                                                                              │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -621,7 +621,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On · 140x45 · keyboard+mouse
@@ -634,9 +634,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -651,14 +651,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 pro│make cache-maintenance▏                                                     │                              │
 │  Build cache: make cache-main│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  Report and fix limits: Repor│                                                                            │                              │
-│  scratch_bytes: 4294967296 / │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  scratch_bytes: 4294967296 by│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_entries: 200000 entr│                                                                            │                              │
 │  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -667,7 +667,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? · 140x45 · keyboard+mouse
@@ -680,9 +680,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -697,14 +697,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 pro│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
 │  Build cache: make cache-main│                                                                            │                              │
 │  Report and fix limits: Repor│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│  scratch_bytes: 4294967296 / │                                                                            │                              │
-│  scratch_entries: 200000 / 80╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  scratch_bytes: 4294967296 by│                                                                            │                              │
+│  scratch_entries: 200000 entr╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -713,7 +713,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable cancelled · 140x45 · keyboard+mouse
@@ -726,9 +726,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -743,14 +743,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                                        │
 │  Build cache: make cache-maintenance                                                                                                     │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                                       │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                                      │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                                             │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                                              │
+│  scratch_entries: 200000 entries [built-in]                                                                                              │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -759,7 +759,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On #2 · 140x45 · keyboard+mouse
@@ -772,9 +772,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -789,14 +789,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 pro│make cache-maintenance▏                                                     │                              │
 │  Build cache: make cache-main│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  Report and fix limits: Repor│                                                                            │                              │
-│  scratch_bytes: 4294967296 / │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  scratch_bytes: 4294967296 by│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_entries: 200000 entr│                                                                            │                              │
 │  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -805,7 +805,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? #2 · 140x45 · keyboard+mouse
@@ -818,9 +818,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -835,14 +835,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 pro│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
 │  Build cache: make cache-main│                                                                            │                              │
 │  Report and fix limits: Repor│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│  scratch_bytes: 4294967296 / │                                                                            │                              │
-│  scratch_entries: 200000 / 80╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  scratch_bytes: 4294967296 by│                                                                            │                              │
+│  scratch_entries: 200000 entr╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -851,7 +851,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance disabled · 140x45 · keyboard+mouse
@@ -864,9 +864,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -881,14 +881,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                                        │
 │  Build cache: Off                                                                                                                        │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                                       │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                                      │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                                             │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                                                   │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                                              │
+│  scratch_entries: 200000 entries [built-in]                                                                                              │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -897,7 +897,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off #2 · 140x45 · keyboard+mouse
@@ -910,9 +910,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic                                                                                                             │
-│  Agent network: Enabled                                                                                                                  │
-│  Baseline checks: Enabled                                                                                                                │
-│  Delivery: direct via origin/master                                                                                                      │
+│  Agent network: On                                                                                                                       │
+│  Check before task: On                                                                                                                   │
+│  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
@@ -927,14 +927,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 pro│▏                                                                           │                              │
 │  Build cache: Off            │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  Report and fix limits: Repor│                                                                            │                              │
-│  scratch_bytes: 4294967296 / │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  scratch_bytes: 4294967296 by│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_entries: 200000 entr│                                                                            │                              │
 │  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                                              │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                                         │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                                         │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -943,6 +943,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

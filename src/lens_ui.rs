@@ -116,19 +116,29 @@ pub(crate) fn defaults_text(defaults: &[String]) -> String {
     }
 }
 
+fn fixed_choices(shared: bool) -> &'static [&'static str] {
+    if shared { &[NEW] } else { &[NEW, DEFAULTS] }
+}
+
 impl StoredWorkspace {
-    pub(crate) fn open_lenses(&mut self, shared: bool) -> Result<Dialog, String> {
+    pub(crate) fn open_lenses(
+        &mut self,
+        shared: bool,
+        project_scope: bool,
+    ) -> Result<Dialog, String> {
         let entries = if shared {
             self.service.shared_lenses()
         } else {
             self.service.lenses()
         }
         .map_err(|e| e.to_string())?;
-        let mut choices = vec![NEW.to_owned()];
+        let mut choices: Vec<_> = fixed_choices(shared)
+            .iter()
+            .map(|choice| (*choice).to_owned())
+            .collect();
         let scope = if shared {
             "Shared templates are available to every project. A project override takes precedence for that project.".into()
         } else {
-            choices.push(DEFAULTS.to_owned());
             let defaults = self.service.lens_defaults().map_err(|e| e.to_string())?;
             format!(
                 "Default lenses of this project: {}",
@@ -156,7 +166,11 @@ impl StoredWorkspace {
         );
         let refs: Vec<&str> = choices.iter().map(String::as_str).collect();
         Ok(Dialog::new(
-            DialogKind::Lenses { entries, shared },
+            DialogKind::Lenses {
+                entries,
+                shared,
+                project_scope,
+            },
             if shared {
                 "Shared review lenses"
             } else {
@@ -182,7 +196,13 @@ impl StoredWorkspace {
     }
 }
 
-fn lens_form(expected: Option<Entry>, base: &Lens, from_new: bool, note: &str) -> Dialog {
+fn lens_form(
+    expected: Option<Entry>,
+    base: &Lens,
+    from_new: bool,
+    note: &str,
+    project_scope: bool,
+) -> Dialog {
     let stored = expected
         .as_ref()
         .is_some_and(|e| e.lens.scope != Scope::BuiltIn);
@@ -193,7 +213,11 @@ fn lens_form(expected: Option<Entry>, base: &Lens, from_new: bool, note: &str) -
     let fields = vec![
         Field::text(NAME, if from_new { "" } else { &base.name }),
         Field::choice(ACTION, &actions, SAVE),
-        Field::choice(SCOPE, &[USER, PROJECT], scope_label(base.scope)),
+        Field::choice(
+            SCOPE,
+            &[USER, PROJECT],
+            scope_label(base.scope, project_scope),
+        ),
         Field::text(DESCRIPTION, if from_new { "" } else { &base.description }),
         Field::text(INSTRUCTIONS, &to_line(&base.instructions)),
     ];
@@ -262,12 +286,17 @@ impl StoredWorkspace {
         dialog: &mut Dialog,
     ) -> Result<bool, String> {
         match &dialog.kind {
-            DialogKind::Lenses { entries, shared } => {
+            DialogKind::Lenses {
+                entries,
+                shared,
+                project_scope,
+            } => {
                 let position = chosen_position(dialog, OPEN, "Select a lens")?;
                 let note = preview_task(screen).3;
                 let entries = entries.clone();
-                *dialog = match position {
-                    0 => lens_form(
+                let fixed = fixed_choices(*shared);
+                *dialog = match fixed.get(position).copied() {
+                    Some(NEW) => lens_form(
                         None,
                         &crate::application::lenses::builtin::named(
                             crate::application::lenses::builtin::SECURITY,
@@ -275,15 +304,23 @@ impl StoredWorkspace {
                         .expect("security is built in"),
                         true,
                         &note,
+                        *project_scope,
                     ),
-                    1 if !shared => self.defaults_form(entries)?,
-                    _ => {
+                    Some(DEFAULTS) => self.defaults_form(entries)?,
+                    None => {
                         let entry = entries
-                            .get(position - if *shared { 1 } else { 2 })
+                            .get(position - fixed.len())
                             .ok_or("Lens is no longer listed; reopen the list")?
                             .clone();
-                        lens_form(Some(entry.clone()), &entry.lens, false, &note)
+                        lens_form(
+                            Some(entry.clone()),
+                            &entry.lens,
+                            false,
+                            &note,
+                            *project_scope,
+                        )
                     }
+                    Some(_) => return Err("Select a lens".into()),
                 };
                 Ok(false)
             }

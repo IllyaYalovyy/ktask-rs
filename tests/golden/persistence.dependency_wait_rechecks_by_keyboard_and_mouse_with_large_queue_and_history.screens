@@ -66,9 +66,9 @@ Dependency setup required · r Recheck                                          
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -82,7 +82,7 @@ Dependency setup required · r Recheck                                          
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] #111 [r Recheck] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
+[Enter Edit] #111 [r Recheck] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEPENDENCY QUEUE · 100x28 · keyboard+mouse

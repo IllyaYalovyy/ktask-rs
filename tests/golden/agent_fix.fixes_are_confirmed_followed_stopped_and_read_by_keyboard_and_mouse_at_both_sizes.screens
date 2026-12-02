@@ -1480,9 +1480,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Ena╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
-│  Baseline checks: E│What one report or fix of this project may use; running ones keep theirs.   │                    │
-│  Delivery: local vi│Codex reports no cost, so only the time limit bounds it.                    │                    │
+│  Agent network: On ╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
+│  Check before task:│What one report or fix of this project may use; running ones keep theirs.   │                    │
+│  Delivery: Local   │Codex reports no cost, so only the time limit bounds it.                    │                    │
 │  Storage: task outp│The model is the operator role in m Defaults; unset, the remediation model. │                    │
 │  Project checks: 1 │Time limit per report (minutes)                                             │                    │
 │  Project profile: N│15▏                                                                         │                    │
@@ -1497,13 +1497,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │  Build cache: Off  │                                                                            │                    │
 │  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Agent fix #3: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

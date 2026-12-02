@@ -6,7 +6,7 @@ use crate::{
     application::retention::LaunchStoragePause,
     dialog::{Dialog, DialogKind, Field},
     persistent::StoredWorkspace,
-    resource::{Limit, Stored},
+    resource::{Effective, Limit, Stored},
 };
 
 const CHOOSE: &str = "Limit to edit";
@@ -30,23 +30,58 @@ pub(crate) fn raise_storage_dialog(pause: &LaunchStoragePause) -> Dialog {
 }
 
 fn used(setting: &LimitSetting) -> String {
+    setting.high_water.map_or_else(String::new, |need| {
+        format!(" · used {}", setting.limit.show(need))
+    })
+}
+
+pub(crate) fn limit_source(source: &str) -> &'static str {
+    match source {
+        "project" => "project override",
+        "instance" => "instance default",
+        "automatic" => "automatic raise",
+        "env" => "environment",
+        _ => "built-in",
+    }
+}
+
+fn instance_limit(setting: &LimitSetting, env: (Option<u64>, Option<u64>)) -> Effective {
     setting
-        .high_water
-        .map_or_else(String::new, |need| format!(" · used {need}"))
+        .limit
+        .resolve(env, Stored::default(), setting.instance)
+}
+
+pub(crate) fn effective_limit(setting: &LimitSetting, scope: LimitScope) -> Effective {
+    match scope {
+        LimitScope::Project => Effective {
+            value: setting.value,
+            ceiling: setting.ceiling,
+            source: setting.source,
+        },
+        LimitScope::Instance => instance_limit(
+            setting,
+            (setting.limit.env_value(), setting.limit.env_ceiling()),
+        ),
+    }
+}
+
+fn describe_limit(limit: Limit, effective: Effective) -> String {
+    let source = limit_source(effective.source);
+    let value = limit.show(effective.value);
+    let ceiling = limit.show(effective.ceiling);
+    format!("{value} ({source}) · ceiling {ceiling}")
 }
 
 /// Every limit, its value in force and what a successful task needed.
 fn overview(settings: &[LimitSetting]) -> String {
     let mut text = String::from(
-        "Project values override instance defaults. A change applies to the next step of a paused attempt. Value / ceiling · source · most a successful task used:\n",
+        "Project values override instance defaults. A change applies to the next step of a paused attempt.\n",
     );
     for setting in settings {
         text.push_str(&format!(
-            "{}: {} / {} · {}{}\n",
+            "{}: {}{}\n",
             setting.limit,
-            setting.value,
-            setting.ceiling,
-            setting.source,
+            describe_limit(setting.limit, effective_limit(setting, LimitScope::Project)),
             used(setting)
         ));
     }
@@ -56,41 +91,73 @@ fn overview(settings: &[LimitSetting]) -> String {
     text
 }
 
-fn edit_form(setting: LimitSetting) -> Dialog {
+fn scopes(scope: Option<LimitScope>) -> impl DoubleEndedIterator<Item = LimitScope> {
+    // The instance default first: it replaces an automatic raise.
+    [LimitScope::Instance, LimitScope::Project]
+        .into_iter()
+        .filter(move |&candidate| scope.is_none_or(|scope| scope == candidate))
+}
+
+fn scope_fields(
+    setting: &LimitSetting,
+    scope: LimitScope,
+) -> ((&'static str, &'static str), Stored) {
+    match scope {
+        LimitScope::Project => ((PROJECT_VALUE, PROJECT_CEILING), setting.project),
+        LimitScope::Instance => ((INSTANCE_VALUE, INSTANCE_CEILING), setting.instance),
+    }
+}
+
+fn edit_form(setting: LimitSetting, scope: Option<LimitScope>) -> Dialog {
     let shown = |value: Option<u64>| value.map_or_else(String::new, |v| v.to_string());
-    let Stored { value, ceiling, .. } = setting.project;
-    let shared = setting.instance;
-    let fields = vec![
-        Field::text(PROJECT_VALUE, &shown(value)),
-        Field::text(PROJECT_CEILING, &shown(ceiling)),
-        Field::text(INSTANCE_VALUE, &shown(shared.value)),
-        Field::text(INSTANCE_CEILING, &shown(shared.ceiling)),
-    ];
-    let body = format!(
-        "In force: {} ({}) · ceiling {} · built-in {}{}{}\n{}\nThe ceiling bounds automatic extensions and Raise and resume.",
-        setting.value,
-        setting.source,
-        setting.ceiling,
-        setting.default,
-        used(&setting),
-        setting
-            .project
-            .extended
-            .map_or_else(String::new, |to| format!(
-                " · extended automatically to {to}"
-            )),
-        if setting.source == "env" {
-            format!(
-                "{} overrides every stored value while it is set.",
-                setting.limit.env()
-            )
-        } else {
-            "Values are bytes or counts.".into()
-        }
-    );
+    let fields = scopes(scope)
+        .rev()
+        .flat_map(|scope| {
+            let ((value, ceiling), saved) = scope_fields(&setting, scope);
+            [
+                Field::text(value, &shown(saved.value)),
+                Field::text(ceiling, &shown(saved.ceiling)),
+            ]
+        })
+        .collect();
+    let limit = setting.limit;
+    let project = effective_limit(&setting, LimitScope::Project);
+    let mut body = if scope == Some(LimitScope::Instance) {
+        let instance = instance_limit(&setting, (None, None));
+        format!(
+            "Instance value: {}\nThis project: {}{}",
+            describe_limit(limit, instance),
+            describe_limit(limit, project),
+            used(&setting),
+        )
+    } else {
+        format!(
+            "In force: {}{}",
+            describe_limit(limit, project),
+            used(&setting)
+        )
+    };
+    body.push_str(&format!(
+        "\nBuilt-in value: {}.",
+        limit.show(setting.default)
+    ));
+    if limit.env_value().is_some() {
+        body.push_str(&format!("\n{} overrides the stored value.", limit.env()));
+    }
+    if limit.env_ceiling().is_some() {
+        body.push_str(&format!(
+            "\n{}_CEILING overrides the stored ceiling.",
+            limit.env()
+        ));
+    }
+    body.push_str("\nThe ceiling bounds automatic extensions and Raise and resume.");
+    let title = format!("Resource limit · {limit}");
     Dialog::new(
-        DialogKind::Limit(Box::new(setting.clone())),
-        &format!("Resource limit · {}", setting.limit),
+        DialogKind::Limit {
+            expected: Box::new(setting),
+            scope,
+        },
+        &title,
         &body,
         fields,
     )
@@ -114,9 +181,6 @@ fn change(
     (value, ceiling): (&str, &str),
     saved: Stored,
 ) -> Result<Option<LimitChange>, String> {
-    if !dialog.fields.iter().any(|field| field.label == value) {
-        return Ok(None);
-    }
     let (value, ceiling) = (number(dialog, value)?, number(dialog, ceiling)?);
     let change = LimitChange {
         value: (value != saved.value).then_some(value),
@@ -150,15 +214,7 @@ impl StoredWorkspace {
             .service
             .resource_limit(limit)
             .map_err(|error| error.to_string())?;
-        let mut dialog = edit_form(setting);
-        let labels = match scope {
-            LimitScope::Project => [PROJECT_VALUE, PROJECT_CEILING],
-            LimitScope::Instance => [INSTANCE_VALUE, INSTANCE_CEILING],
-        };
-        dialog
-            .fields
-            .retain(|field| labels.contains(&field.label.as_str()));
-        Ok(dialog)
+        Ok(edit_form(setting, Some(scope)))
     }
 
     pub(crate) fn limits_dialog(&mut self) -> Result<Dialog, String> {
@@ -184,23 +240,16 @@ impl StoredWorkspace {
                     .iter()
                     .find(|setting| setting.limit.name() == chosen)
                     .ok_or("Select a limit")?;
-                *dialog = edit_form(setting.clone());
+                *dialog = edit_form(setting.clone(), None);
                 Ok(false)
             }
-            DialogKind::Limit(expected) => {
+            DialogKind::Limit { expected, scope } => {
                 let mut changes = Vec::new();
-                // The instance default first: it replaces an automatic raise.
-                if let Some(shared) = change(
-                    dialog,
-                    (INSTANCE_VALUE, INSTANCE_CEILING),
-                    expected.instance,
-                )? {
-                    changes.push((LimitScope::Instance, shared));
-                }
-                if let Some(own) =
-                    change(dialog, (PROJECT_VALUE, PROJECT_CEILING), expected.project)?
-                {
-                    changes.push((LimitScope::Project, own));
+                for scope in scopes(*scope) {
+                    let (labels, saved) = scope_fields(expected, scope);
+                    if let Some(change) = change(dialog, labels, saved)? {
+                        changes.push((scope, change));
+                    }
                 }
                 if changes.is_empty() {
                     screen.message("Resource limit unchanged");
@@ -210,11 +259,14 @@ impl StoredWorkspace {
                     .service
                     .set_resource_limits(expected.limit, &changes, Some(expected))
                     .map_err(|e| e.to_string())?;
+                let effective = effective_limit(&saved, scope.unwrap_or(LimitScope::Project));
                 self.committed(
                     screen,
                     &format!(
                         "Saved {}: {} in force ({})",
-                        saved.limit, saved.value, saved.source
+                        saved.limit,
+                        saved.limit.show(effective.value),
+                        limit_source(effective.source)
                     ),
                 );
                 Ok(true)

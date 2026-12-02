@@ -8,9 +8,9 @@
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
 │  Planner approval: Automatic                                                                               │
-│  Agent network: Enabled                                                                                    │
-│  Baseline checks: Enabled                                                                                  │
-│  Delivery: direct via origin/master                                                                        │
+│  Agent network: On                                                                                         │
+│  Check before task: On                                                                                     │
+│  Delivery: Direct push via origin/master                                                                   │
 │  Storage: task output · 0 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
@@ -25,20 +25,20 @@
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  Report and fix limits: Report 15 min · fix 30 min                                                         │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
-│  scratch_entries: 200000 / 800000 [built-in]                                                               │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
-│  output_rows: 100000 / 400000 [built-in]                                                                   │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
+│  scratch_entries: 200000 entries [built-in]                                                                │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                           │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                       │
+│  artifact_attempt_files: 4096 files [built-in]                                                             │
+│  output_bytes: 67108864 bytes [built-in]                                                                   │
+│  output_rows: 100000 rows [built-in]                                                                       │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                │
 │                                                                                                            │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Cleaned 1 attempt(s), 896 bytes · batch limit reached; reopen Storage for more
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION POPULATED KEYBOARD BATCH · 110x42 · mouse
@@ -51,9 +51,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
 │  Planner approval: Automatic                                                                               │
-│  Agent network: Enabled                                                                                    │
-│  Baseline checks: Enabled                                                                                  │
-│  Delivery: direct via origin/master                                                                        │
+│  Agent network: On                                                                                         │
+│  Check before task: On                                                                                     │
+│  Delivery: Direct push via origin/master                                                                   │
 │  Storage: task output · 0 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
@@ -68,20 +68,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  Report and fix limits: Report 15 min · fix 30 min                                                         │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                        │
-│  scratch_entries: 200000 / 800000 [built-in]                                                               │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                     │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                           │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                             │
-│  output_rows: 100000 / 400000 [built-in]                                                                   │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                           │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
+│  scratch_entries: 200000 entries [built-in]                                                                │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                           │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                       │
+│  artifact_attempt_files: 4096 files [built-in]                                                             │
+│  output_bytes: 67108864 bytes [built-in]                                                                   │
+│  output_rows: 100000 rows [built-in]                                                                       │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                │
 │                                                                                                            │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Cleaned 1 attempt(s), 398 bytes · batch limit reached; reopen Storage for more
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION PARTIAL HISTORY SCREEN · 110x42 · mouse

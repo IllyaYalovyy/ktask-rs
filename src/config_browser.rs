@@ -2,15 +2,21 @@
 use crate::{
     app::{Action, Screen},
     application::{
-        categories::Scope, profiles::Effective, resource_limits::LimitScope,
+        categories::Scope,
+        preferences::PlannerApproval,
+        profiles::{Effective, Source},
+        resource_limits::{LimitScope, LimitSetting},
         user_defaults::model_text,
     },
     configuration_ui::{
-        BASELINE, CHECK_FIRST, DEFAULT_PROFILE, MODE, NETWORK, PLANNER, TIMEOUT, model_label,
+        BASELINE, CHECK_FIRST, DEFAULT_PROFILE, MODE, NETWORK, PLANNER, TIMEOUT, delivery_label,
+        model_label, switch_label,
     },
     forms::{MOUSE, PLANNER_APPROVAL},
+    limits_ui::{effective_limit, limit_source},
     persistent::StoredWorkspace,
-    resource::{Limit, Stored},
+    report_ui::minutes,
+    resource::Limit,
     storage::Result,
 };
 use ratatui::{crossterm::event::KeyCode, widgets::ListState};
@@ -28,6 +34,7 @@ pub(crate) struct Setting {
     pub field: Option<String>,
     pub warning: Option<String>,
     pub note: Option<&'static str>,
+    pub detail: Option<String>,
 }
 
 impl Setting {
@@ -39,6 +46,7 @@ impl Setting {
             field: None,
             warning: None,
             note: None,
+            detail: None,
         }
     }
 
@@ -46,6 +54,11 @@ impl Setting {
         self.field = Some(label.into());
         self
     }
+}
+
+pub(crate) struct Settings {
+    pub rows: Vec<Setting>,
+    pub warning_count: usize,
 }
 
 #[derive(Default)]
@@ -88,7 +101,10 @@ impl Browser {
     }
 }
 
-fn describe<T>(value: Result<T>, format: impl FnOnce(T) -> String) -> String {
+fn describe<T, E: std::fmt::Display>(
+    value: std::result::Result<T, E>,
+    format: impl FnOnce(T) -> String,
+) -> String {
     value.map_or_else(|error| format!("Unavailable · {error}"), format)
 }
 
@@ -96,8 +112,8 @@ fn enabled(on: bool) -> String {
     if on { "Enabled" } else { "Disabled" }.into()
 }
 
-fn approval(required: bool) -> String {
-    if required {
+fn approval(value: PlannerApproval) -> String {
+    if value == PlannerApproval::ReviewRequired {
         "Review required"
     } else {
         "Automatic"
@@ -128,8 +144,12 @@ fn models(values: Result<Vec<Effective>>, action: Action) -> Vec<Setting> {
             );
             let mut setting = Setting::new(&name, value, action).field(model_label(role));
             if action == Action::UserDefaults {
-                setting.note =
-                    Some("Also affects existing projects that inherit user default models.");
+                setting.note = Some(match values.get(index).map(|row| &row.source) {
+                    Some(Source::Profile(_)) => {
+                        "The profile supplies this value. The form edits the user fallback."
+                    }
+                    _ => "Also affects existing projects that inherit user default models.",
+                });
             }
             setting
         })
@@ -150,55 +170,102 @@ fn template_sources(scopes: impl IntoIterator<Item = Scope>) -> String {
 }
 
 impl StoredWorkspace {
-    pub(crate) fn settings(&self, screen: &Screen, scope: usize) -> Vec<Setting> {
-        match scope {
+    pub(crate) fn settings(&self, screen: &Screen, scope: usize) -> Settings {
+        let mut rows = match scope {
             0 => self.project_settings(screen),
             1 => self.new_project_settings(),
             _ => self.shared_settings(),
+        };
+        let limits: Vec<_> = Limit::SETTINGS
+            .into_iter()
+            .map(|limit| (limit, self.service.resource_limit(limit)))
+            .collect();
+        let warning_count = limits
+            .iter()
+            .filter(|(_, setting)| {
+                setting
+                    .as_ref()
+                    .is_ok_and(|setting| setting.warning.is_some())
+            })
+            .count();
+        match scope {
+            0 => rows.extend(limit_settings(LimitScope::Project, limits)),
+            1 => {}
+            _ => rows.extend(limit_settings(LimitScope::Instance, limits)),
+        }
+        Settings {
+            rows,
+            warning_count,
         }
     }
 
     fn project_settings(&self, screen: &Screen) -> Vec<Setting> {
         use Action::*;
         let service = &self.service;
+        let preferences = screen
+            .instance
+            .paths()
+            .map_err(Into::into)
+            .and_then(|paths| service.preferences(&paths.config));
         let mut rows = vec![
-            Setting::new("Mouse", enabled(screen.mouse_enabled), Configure).field(MOUSE),
             Setting::new(
-                "Planner approval",
-                approval(self.review_required),
+                MOUSE,
+                describe(preferences.as_ref(), |saved| enabled(saved.mouse)),
+                Configure,
+            )
+            .field(MOUSE),
+            Setting::new(
+                PLANNER_APPROVAL,
+                describe(preferences, |saved| approval(saved.planner_approval)),
                 Configure,
             )
             .field(PLANNER_APPROVAL),
             Setting::new(
-                "Agent network",
-                describe(service.agent_network(), enabled),
+                NETWORK,
+                describe(service.agent_network(), |on| switch_label(on).into()),
                 Configure,
             )
             .field(NETWORK),
             Setting::new(
-                "Baseline checks",
-                describe(service.check_before_task(), enabled),
+                CHECK_FIRST,
+                describe(service.check_before_task(), |on| switch_label(on).into()),
                 Configure,
             )
             .field(CHECK_FIRST),
             Setting::new(
                 "Delivery",
                 describe(service.delivery_config(), |value| {
-                    if value.remote.is_empty() || value.base_branch.is_empty() {
-                        value.mode
+                    let mode = delivery_label(&value.mode);
+                    if value.mode == "local" {
+                        mode.into()
+                    } else if value.remote.is_empty() || value.base_branch.is_empty() {
+                        format!("{mode} · remote or base branch not set")
                     } else {
-                        format!("{} via {}/{}", value.mode, value.remote, value.base_branch)
+                        format!("{mode} via {}/{}", value.remote, value.base_branch)
                     }
                 }),
                 Delivery,
             ),
-            Setting::new(
-                "Storage",
-                describe(service.retention_policy(), |value| {
-                    format!("task output · {} days retention", value.days)
-                }),
-                Storage,
-            ),
+            {
+                let mut storage = Setting::new(
+                    "Storage",
+                    describe(service.retention_policy(), |value| {
+                        format!("task output · {} days retention", value.days)
+                    }),
+                    Storage,
+                );
+                storage.detail = Some(format!(
+                    "{}\n{}",
+                    storage.value,
+                    describe(
+                        service.effective_storage_budget(),
+                        |(bytes, files)| format!(
+                            "Effective budget: {bytes} bytes · {files} files/directories"
+                        )
+                    )
+                ));
+                storage
+            },
             Setting::new(
                 "Project checks",
                 describe(service.project_checks(), |checks| {
@@ -212,7 +279,7 @@ impl StoredWorkspace {
                 describe(service.selected_profile(), |profile| {
                     profile.map_or_else(|| "None".into(), |p| p.name)
                 }),
-                Profiles,
+                ProjectProfile,
             ),
             Setting::new(
                 "Default review lenses",
@@ -233,14 +300,14 @@ impl StoredWorkspace {
                 describe(service.categories(), |entries| {
                     template_sources(entries.into_iter().map(|entry| entry.category.scope))
                 }),
-                Categories,
+                ProjectCategories,
             ),
             Setting::new(
                 "Review lens overrides",
                 describe(service.lenses(), |entries| {
                     template_sources(entries.into_iter().map(|entry| entry.lens.scope))
                 }),
-                Lenses,
+                ProjectLenses,
             ),
             Setting::new(
                 "Build cache",
@@ -258,15 +325,14 @@ impl StoredWorkspace {
                     |(report, fix)| {
                         format!(
                             "Report {} min · fix {} min",
-                            report.time_limit_ms / 60_000,
-                            fix.time_limit_ms / 60_000
+                            minutes(report.time_limit_ms),
+                            minutes(fix.time_limit_ms)
                         )
                     },
                 ),
                 ReportLimits,
             ),
         ]);
-        rows.extend(self.limit_settings(false));
         rows
     }
 
@@ -281,14 +347,14 @@ impl StoredWorkspace {
         };
         let mut rows = vec![
             Setting::new(
-                "Agent network",
-                value(|d| enabled(d.agent_network)),
+                NETWORK,
+                value(|d| switch_label(d.agent_network).into()),
                 UserDefaults,
             )
             .field(NETWORK),
             Setting::new(
-                "Baseline checks",
-                value(|d| enabled(d.check_before_task)),
+                BASELINE,
+                value(|d| switch_label(d.check_before_task).into()),
                 UserDefaults,
             )
             .field(BASELINE),
@@ -299,14 +365,14 @@ impl StoredWorkspace {
             )
             .field(TIMEOUT),
             Setting::new(
-                "Planner approval",
-                value(|d| approval(d.planner_approval.name() == "review_required")),
+                PLANNER,
+                value(|d| approval(d.planner_approval)),
                 UserDefaults,
             )
             .field(PLANNER),
             Setting::new(
                 "Git delivery mode",
-                value(|d| d.delivery_mode.clone()),
+                value(|d| delivery_label(&d.delivery_mode).into()),
                 UserDefaults,
             )
             .field(MODE),
@@ -324,7 +390,7 @@ impl StoredWorkspace {
     fn shared_settings(&self) -> Vec<Setting> {
         use Action::*;
         let service = &self.service;
-        let mut rows = vec![
+        vec![
             Setting::new(
                 "Model profiles",
                 describe(service.profiles(), |profiles| {
@@ -346,47 +412,41 @@ impl StoredWorkspace {
                 }),
                 SharedLenses,
             ),
-        ];
-        rows.extend(self.limit_settings(true));
-        rows
+        ]
     }
+}
 
-    fn limit_settings(&self, shared: bool) -> Vec<Setting> {
-        Limit::SETTINGS
-            .into_iter()
-            .map(|limit| {
-                let setting = self.service.resource_limit(limit);
-                let warning = setting
-                    .as_ref()
-                    .ok()
-                    .and_then(|setting| setting.warning.clone());
-                let value = describe(setting, |setting| {
-                    let (value, ceiling, source) = if shared {
-                        let layer =
-                            limit.resolve((None, None), Stored::default(), setting.instance);
-                        (layer.value, layer.ceiling, layer.source)
-                    } else {
-                        (setting.value, setting.ceiling, setting.source)
-                    };
-                    let source = match source {
-                        "project" => "project override",
-                        "instance" => "instance default",
-                        "default" => "built-in",
-                        "automatic" => "automatic raise",
-                        _ => "environment",
-                    };
-                    format!("{value} / {ceiling} [{source}]")
-                });
-                let scope = if shared {
-                    LimitScope::Instance
-                } else {
-                    LimitScope::Project
-                };
-                let mut row =
-                    Setting::new(limit.name(), value, Action::EditResourceLimit(limit, scope));
-                row.warning = warning.filter(|_| !shared);
-                row
-            })
-            .collect()
-    }
+fn limit_settings(scope: LimitScope, limits: Vec<(Limit, Result<LimitSetting>)>) -> Vec<Setting> {
+    limits
+        .into_iter()
+        .map(|(limit, setting)| {
+            let action = Action::EditResourceLimit(limit, scope);
+            let setting = match setting {
+                Ok(setting) => setting,
+                Err(error) => {
+                    return Setting::new(limit.name(), format!("Unavailable · {error}"), action);
+                }
+            };
+            let effective = effective_limit(&setting, scope);
+            let value = limit.show(effective.value);
+            let ceiling = limit.show(effective.ceiling);
+            let source = limit_source(effective.source);
+            let ceiling_override = if limit.env_ceiling().is_some() {
+                " [environment]"
+            } else {
+                ""
+            };
+            let mut row = Setting::new(limit.name(), format!("{value} [{source}]"), action);
+            row.detail = Some(format!(
+                "Value: {value} [{source}] · Ceiling: {ceiling}{ceiling_override}"
+            ));
+            if limit.env_ceiling().is_some() && effective.source != "env" {
+                row.value.push_str(" · ceiling from environment");
+            }
+            if scope == LimitScope::Project {
+                row.warning = setting.warning;
+            }
+            row
+        })
+        .collect()
 }

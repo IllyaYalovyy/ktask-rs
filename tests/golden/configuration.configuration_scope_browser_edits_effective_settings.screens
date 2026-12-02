@@ -6,8 +6,8 @@
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Baseline checks: Enabled                                          │
-│  Delivery: local                                                   │
+│  Check before task: On                                             │
+│  Delivery: Local                                                   │
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
@@ -18,7 +18,7 @@
 │codex/inherited [user defaults]                                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override editor · 70x22 · keyboard+mouse
@@ -52,8 +52,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Baseline checks: Enabled                                          │
-│  Delivery: local                                                   │
+│  Check before task: On                                             │
+│  Delivery: Local                                                   │
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/own-model [project override]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Default check timeout setting · 70x22 · keyboard+mouse
@@ -75,11 +75,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Defaults for new projects ────────────────────────────────╮
-│  Agent network: Disabled                                           │
-│  Baseline checks: Enabled                                          │
+│  Agent network: Off                                                │
+│  Baseline checks: On                                               │
 │› Check timeout: 600000 ms                                          │
 │  Planner approval: Automatic                                       │
-│  Git delivery mode: local                                          │
+│  Git delivery mode: Local                                          │
 │  Default profile: None                                             │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/inherited [user defaults]                  │
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │600000 ms                                                           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default editor · 70x22 · keyboard+mouse
@@ -121,11 +121,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Defaults for new projects ────────────────────────────────╮
-│  Agent network: Disabled                                           │
-│  Baseline checks: Enabled                                          │
+│  Agent network: Off                                                │
+│  Baseline checks: On                                               │
 │› Check timeout: 45000 ms                                           │
 │  Planner approval: Automatic                                       │
-│  Git delivery mode: local                                          │
+│  Git delivery mode: Local                                          │
 │  Default profile: None                                             │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/inherited [user defaults]                  │
@@ -133,8 +133,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │45000 ms                                                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Project configuration saved
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared work categories · 70x22 · keyboard+mouse
  run-000000
@@ -182,37 +182,38 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Shared output limit setting · 70x22 · keyboard
+@@ ╭ Lens concurrency (built-in) · 70x22 · keyboard+mouse
  run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
-╭ Config · Shared instance ──────────────────────────────────────────╮
-│  Review lens templates: 3 available templates                      │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                │
-│  scratch_entries: 200000 / 800000 [built-in]                       │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]             │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]        │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                   │
-│  output_bytes: 67108864 / 268435456 [built-in]                     │
-│› output_rows: 100000 / 400000 [built-in]                           │
-│output_rows                                                         │
-│100000 / 400000 [built-in]                                          │
+╭ Lens concurrency (built-in) ───────────────────────────────────────╮
+│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}},      │
+│{{context}}. Task fields and context are always delivered; a        │
+│placeholder only chooses where. {{context}} is runtime-only:        │
+│previews show a labelled stand-in.                                  │
+│Lens name                                                           │
+│concurrency▏                                                        │
+│Action                                                              │
+│< Save >   click / Space to change                                  │
+│Save in                                                             │
+│< User scope >   click / Space to change                            │
+│Description                                                         │
+│Races, locking, atomicity, cancellation and cleanup, each with a con│
+│Instructions                                                        │
+│Specialist review through the concurrency lens: shared state and ord│
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Shared output limit editor · 70x22 · keyboard+mouse
+@@ Shared limit editor distinguishes project override · 70x22 · keyboard+mouse
  run-000000
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
- Queue · no queued work
-╭ Resource limit · output_rows ──────────────────────────────────────╮
-│In force: 100000 (default) · ceiling 400000 · built-in 100000       │
-│Values are bytes or counts.                                         │
+╭ Resource limit · scratch_entries ──────────────────────────────────╮
+│Instance value: 200000 entries (built-in) · ceiling 800000 entries  │
+│This project: 65000 entries (project override) · ceiling 260000     │
+│entries                                                             │
+│Built-in value: 200000 entries.                                     │
 │The ceiling bounds automatic extensions and Raise and resume.       │
 │Instance default value (blank = built-in)                           │
 │▏                                                                   │
@@ -223,10 +224,55 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+User defaults saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Shared output limit setting · 70x22 · keyboard
+ run-000000
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · Shared instance ──────────────────────────────────────────╮
+│  Review lens templates: 3 available templates                      │
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 75000 entries [instance default]                 │
+│  artifact_file_bytes: 134217728 bytes [built-in]                   │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
+│  artifact_attempt_files: 4096 files [built-in]                     │
+│  output_bytes: 67108864 bytes [built-in]                           │
+│› output_rows: 100000 rows [built-in]                               │
+│output_rows                                                         │
+│Value: 100000 rows [built-in] · Ceiling: 400000 rows                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Project configuration saved
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved scratch_entries: 75000 entries in force (instance default)
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Shared output limit editor · 70x22 · keyboard+mouse
+ run-000000
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+╭ Resource limit · output_rows ──────────────────────────────────────╮
+│Instance value: 100000 rows (built-in) · ceiling 400000 rows        │
+│This project: 100000 rows (built-in) · ceiling 400000 rows          │
+│Built-in value: 100000 rows.                                        │
+│The ceiling bounds automatic extensions and Raise and resume.       │
+│Instance default value (blank = built-in)                           │
+│▏                                                                   │
+│Instance default ceiling (blank = built-in)                         │
+│                                                                    │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved scratch_entries: 75000 entries in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit saved · 70x22 · keyboard
  run-000000
@@ -237,19 +283,42 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Shared instance ──────────────────────────────────────────╮
 │  Review lens templates: 3 available templates                      │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                │
-│  scratch_entries: 200000 / 800000 [built-in]                       │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]             │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]        │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                   │
-│  output_bytes: 67108864 / 268435456 [built-in]                     │
-│› output_rows: 12345 / 49380 [instance default]                     │
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 75000 entries [instance default]                 │
+│  artifact_file_bytes: 134217728 bytes [built-in]                   │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
+│  artifact_attempt_files: 4096 files [built-in]                     │
+│  output_bytes: 67108864 bytes [built-in]                           │
+│› output_rows: 12345 rows [instance default]                        │
 │output_rows                                                         │
-│12345 / 49380 [instance default]                                    │
+│Value: 12345 rows [instance default] · Ceiling: 49380 rows          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Shared limit shows environment override · 70x22 · keyboard+mouse
+ run-000000
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · Shared instance ──────────────────────────────────────────╮
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 75000 entries [instance default]                 │
+│  artifact_file_bytes: 134217728 bytes [built-in]                   │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
+│  artifact_attempt_files: 4096 files [built-in]                     │
+│  output_bytes: 67108864 bytes [built-in]                           │
+│  output_rows: 12345 rows [instance default]                        │
+│› runner_log_bytes: 45000 bytes [environment]                       │
+│runner_log_bytes                                                    │
+│Value: 45000 bytes [environment] · Ceiling: 180000 bytes            │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model setting explains its reach · 70x22 · keyboard+mouse
  run-000000
@@ -259,10 +328,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Defaults for new projects ────────────────────────────────╮
-│  Baseline checks: Enabled                                          │
+│  Baseline checks: On                                               │
 │  Check timeout: 45000 ms                                           │
 │  Planner approval: Automatic                                       │
-│  Git delivery mode: local                                          │
+│  Git delivery mode: Local                                          │
 │  Default profile: None                                             │
 │  Planning model: unconfigured [unset]                              │
 │› Execution model: codex/inherited [user defaults]                  │
@@ -271,8 +340,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Also affects existing projects that inherit user default models.    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model editor explains its reach · 70x22 · keyboard+mouse
  run-000000
@@ -317,8 +386,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1 project override · 0 user · 2 built-in                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Review lens overrides · 70x22 · keyboard+mouse
  run-000000
@@ -340,8 +409,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1 project override · 1 user · 1 built-in                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherits shared output limit · 70x22 · keyboard+mouse
  run-000000
@@ -352,19 +421,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │  Report and fix limits: Report 15 min · fix 30 min                 │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                │
-│  scratch_entries: 200000 / 800000 [built-in]                       │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]             │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]        │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                   │
-│  output_bytes: 67108864 / 268435456 [built-in]                     │
-│› output_rows: 12345 / 49380 [instance default]                     │
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 65000 entries [project override]                 │
+│  artifact_file_bytes: 134217728 bytes [built-in]                   │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
+│  artifact_attempt_files: 4096 files [built-in]                     │
+│  output_bytes: 67108864 bytes [built-in]                           │
+│› output_rows: 12345 rows [instance default]                        │
 │output_rows                                                         │
-│12345 / 49380 [instance default]                                    │
+│Value: 12345 rows [instance default] · Ceiling: 49380 rows          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherited model · 70x22 · mouse
  run-000000
@@ -386,7 +455,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/inherited [user defaults]                                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override saved · 70x22 · mouse
@@ -409,7 +478,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/own-model [project override]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit setting · 70x22 · mouse
@@ -420,20 +489,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Shared instance ──────────────────────────────────────────╮
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                │
-│  scratch_entries: 200000 / 800000 [built-in]                       │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]             │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]        │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                   │
-│  output_bytes: 67108864 / 268435456 [built-in]                     │
-│› output_rows: 100000 / 400000 [built-in]                           │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                   │
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 75000 entries [instance default]                 │
+│  artifact_file_bytes: 134217728 bytes [built-in]                   │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
+│  artifact_attempt_files: 4096 files [built-in]                     │
+│  output_bytes: 67108864 bytes [built-in]                           │
+│› output_rows: 100000 rows [built-in]                               │
+│  runner_log_bytes: 45000 bytes [environment]                       │
 │output_rows                                                         │
-│100000 / 400000 [built-in]                                          │
+│Value: 100000 rows [built-in] · Ceiling: 400000 rows                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Project configuration saved
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved scratch_entries: 75000 entries in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit saved · 70x22 · mouse
  run-000000
@@ -443,20 +512,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Shared instance ──────────────────────────────────────────╮
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                │
-│  scratch_entries: 200000 / 800000 [built-in]                       │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]             │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]        │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                   │
-│  output_bytes: 67108864 / 268435456 [built-in]                     │
-│› output_rows: 12345 / 49380 [instance default]                     │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                   │
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 75000 entries [instance default]                 │
+│  artifact_file_bytes: 134217728 bytes [built-in]                   │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
+│  artifact_attempt_files: 4096 files [built-in]                     │
+│  output_bytes: 67108864 bytes [built-in]                           │
+│› output_rows: 12345 rows [instance default]                        │
+│  runner_log_bytes: 45000 bytes [environment]                       │
 │output_rows                                                         │
-│12345 / 49380 [instance default]                                    │
+│Value: 12345 rows [instance default] · Ceiling: 49380 rows          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work categories · 70x22 · mouse
  run-000000
@@ -478,8 +547,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1 project override · 0 user · 2 built-in                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherited model · 120x36 · keyboard+mouse
  run-000000
@@ -491,9 +560,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Disabled                                                                                             │
-│  Baseline checks: Enabled                                                                                            │
-│  Delivery: local                                                                                                     │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│  Delivery: Local                                                                                                     │
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
@@ -508,14 +577,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 1 project override · 1 user · 1 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 65000 entries [project override]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │Execution model                                                                                                       │
 │codex/inherited [user defaults]                                                                                       │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override editor · 120x36 · keyboard+mouse
@@ -528,9 +597,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This proje│planning effort (optional)                                                  │────────────────────╮
 │  Mouse: Enabled    │                                                                            │                    │
 │  Planner approval: │execution provider/model                                                    │                    │
-│  Agent network: Dis│▏                                                                           │                    │
-│  Baseline checks: E│execution effort (optional)                                                 │                    │
-│  Delivery: local   │                                                                            │                    │
+│  Agent network: Off│▏                                                                           │                    │
+│  Check before task:│execution effort (optional)                                                 │                    │
+│  Delivery: Local   │                                                                            │                    │
 │  Storage: task outp│review provider/model                                                       │                    │
 │  Project checks: 0 │                                                                            │                    │
 │  Project profile: N│review effort (optional)                                                    │                    │
@@ -546,13 +615,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Build cache: Off  │operator provider/model                                                     │                    │
 │  Report and fix lim│                                                                            │                    │
 │  scratch_bytes: 429│operator effort (optional)                                                  │                    │
-│  scratch_entries: 2│                                                                            │                    │
+│  scratch_entries: 6│                                                                            │                    │
 │  artifact_file_byte│New projects                                                                │                    │
 │Execution model     │< Keep their defaults >   click / Space to change                           │                    │
 │codex/inherited [use│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
-[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
+[Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override saved · 120x36 · keyboard+mouse
@@ -565,9 +634,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Disabled                                                                                             │
-│  Baseline checks: Enabled                                                                                            │
-│  Delivery: local                                                                                                     │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│  Delivery: Local                                                                                                     │
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
@@ -582,14 +651,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 1 project override · 1 user · 1 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 65000 entries [project override]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │Execution model                                                                                                       │
 │codex/own-model [project override]                                                                                    │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Default check timeout setting · 120x36 · keyboard+mouse
@@ -600,11 +669,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Defaults for new projects ──────────────────────────────────────────────────────────────────────────────────╮
-│  Agent network: Disabled                                                                                             │
-│  Baseline checks: Enabled                                                                                            │
+│  Agent network: Off                                                                                                  │
+│  Baseline checks: On                                                                                                 │
 │› Check timeout: 600000 ms                                                                                            │
 │  Planner approval: Automatic                                                                                         │
-│  Git delivery mode: local                                                                                            │
+│  Git delivery mode: Local                                                                                            │
 │  Default profile: None                                                                                               │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: codex/inherited [user defaults]                                                                    │
@@ -626,7 +695,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │600000 ms                                                                                                             │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default editor · 120x36 · keyboard+mouse
@@ -637,8 +706,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defau│execution provider/model                                                    │
 ← → Scope · ↑ ↓ Setti│codex/inherited                                                             │         [Enter Edit]
 ╭ Config · Defaults f│execution effort (optional)                                                 │────────────────────╮
-│  Agent network: Dis│                                                                            │                    │
-│  Baseline checks: E│review provider/model                                                       │                    │
+│  Agent network: Off│                                                                            │                    │
+│  Baseline checks: O│review provider/model                                                       │                    │
 │› Check timeout: 600│                                                                            │                    │
 │  Planner approval: │review effort (optional)                                                    │                    │
 │  Git delivery mode:│                                                                            │                    │
@@ -663,7 +732,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │600000 ms           │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
-[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
+[Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
 Project configuration╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default saved · 120x36 · keyboard+mouse
@@ -674,11 +743,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Defaults for new projects ──────────────────────────────────────────────────────────────────────────────────╮
-│  Agent network: Disabled                                                                                             │
-│  Baseline checks: Enabled                                                                                            │
+│  Agent network: Off                                                                                                  │
+│  Baseline checks: On                                                                                                 │
 │› Check timeout: 45000 ms                                                                                             │
 │  Planner approval: Automatic                                                                                         │
-│  Git delivery mode: local                                                                                            │
+│  Git delivery mode: Local                                                                                            │
 │  Default profile: None                                                                                               │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: codex/inherited [user defaults]                                                                    │
@@ -700,8 +769,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │45000 ms                                                                                                              │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Project configuration saved
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared work categories · 120x36 · keyboard+mouse
  run-000000
@@ -737,8 +806,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │3 available template│                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Project configuration saved
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared review lenses · 120x36 · keyboard+mouse
  run-000000
@@ -774,8 +843,82 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │3 available template│                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Enter Edit] [e Prefe╰────────────────────────────────────────────────────────────────────────────╯iew lenses] [F8 More]
-Project configuration saved
+[Enter Edit] [Esc Bac╰────────────────────────────────────────────────────────────────────────────╯ies] [F8 More]
+User defaults saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ╭ Lens concurrency (built-in) · 120x36 · keyboard+mouse
+ run-000000
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setti╭ Lens concurrency (built-in) ───────────────────────────────────────────────╮         [Enter Edit]
+╭ Config · Shared ins│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │────────────────────╮
+│  Model profiles: 0 │Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Work category temp│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│› Review lens templa│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  scratch_bytes: 429│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  scratch_entries: 2│around every lens and cannot be edited here.                                │                    │
+│  artifact_file_byte│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  artifact_attempt_b│name for this project only. Preview shows the effective prompt for an       │                    │
+│  artifact_attempt_f│example task (select a task first to preview its content), with             │                    │
+│  output_bytes: 6710│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  output_rows: 10000│Lens name                                                                   │                    │
+│  runner_log_bytes: │concurrency▏                                                                │                    │
+│                    │Action                                                                      │                    │
+│                    │< Save >   click / Space to change                                          │                    │
+│                    │Save in                                                                     │                    │
+│                    │< User scope >   click / Space to change                                    │                    │
+│                    │Description                                                                 │                    │
+│                    │Races, locking, atomicity, cancellation and cleanup, each with a concrete in│                    │
+│                    │Instructions                                                                │                    │
+│                    │Specialist review through the concurrency lens: shared state and ordering. L│                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│Review lens template│                                                                            │                    │
+│3 available template╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+User defaults saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Shared limit editor distinguishes project override · 120x36 · keyboard+mouse
+ run-000000
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Model profiles: 0 saved                                                                                             │
+│  Work category templates: 3 available templates                                                                      │
+│  Review lens templates: 3 available templates                                                                        │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│› scratch_entries: 2╭ Resource limit · scratch_entries ──────────────────────────────────────────╮                    │
+│  artifact_file_byte│Instance value: 200000 entries (built-in) · ceiling 800000 entries          │                    │
+│  artifact_attempt_b│This project: 65000 entries (project override) · ceiling 260000 entries     │                    │
+│  artifact_attempt_f│Built-in value: 200000 entries.                                             │                    │
+│  output_bytes: 6710│The ceiling bounds automatic extensions and Raise and resume.               │                    │
+│  output_rows: 10000│Instance default value (blank = built-in)                                   │                    │
+│  runner_log_bytes: │▏                                                                           │                    │
+│                    │Instance default ceiling (blank = built-in)                                 │                    │
+│                    │                                                                            │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│scratch_entries                                                                                                       │
+│Value: 200000 entries [built-in] · Ceiling: 800000 entries                                                            │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit setting · 120x36 · keyboard+mouse
  run-000000
@@ -788,14 +931,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
 │  Review lens templates: 3 available templates                                                                        │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                          │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                     │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                       │
-│› output_rows: 100000 / 400000 [built-in]                                                                             │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 75000 entries [instance default]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│› output_rows: 100000 rows [built-in]                                                                                 │
+│  runner_log_bytes: 45000 bytes [environment]                                                                         │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -808,11 +951,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │output_rows                                                                                                           │
-│100000 / 400000 [built-in]                                                                                            │
+│Value: 100000 rows [built-in] · Ceiling: 400000 rows                                                                  │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Project configuration saved
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved scratch_entries: 75000 entries in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit editor · 120x36 · keyboard+mouse
  run-000000
@@ -825,14 +968,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
 │  Review lens templates: 3 available templates                                                                        │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 2╭ Resource limit · output_rows ──────────────────────────────────────────────╮                    │
-│  artifact_file_byte│In force: 100000 (default) · ceiling 400000 · built-in 100000               │                    │
-│  artifact_attempt_b│Values are bytes or counts.                                                 │                    │
-│  artifact_attempt_f│The ceiling bounds automatic extensions and Raise and resume.               │                    │
-│  output_bytes: 6710│Instance default value (blank = built-in)                                   │                    │
-│› output_rows: 10000│▏                                                                           │                    │
-│  runner_log_bytes: │Instance default ceiling (blank = built-in)                                 │                    │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 7╭ Resource limit · output_rows ──────────────────────────────────────────────╮                    │
+│  artifact_file_byte│Instance value: 100000 rows (built-in) · ceiling 400000 rows                │                    │
+│  artifact_attempt_b│This project: 100000 rows (built-in) · ceiling 400000 rows                  │                    │
+│  artifact_attempt_f│Built-in value: 100000 rows.                                                │                    │
+│  output_bytes: 6710│The ceiling bounds automatic extensions and Raise and resume.               │                    │
+│› output_rows: 10000│Instance default value (blank = built-in)                                   │                    │
+│  runner_log_bytes: │▏                                                                           │                    │
+│                    │Instance default ceiling (blank = built-in)                                 │                    │
 │                    │                                                                            │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -843,13 +987,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
-│                                                                                                                      │
 │output_rows                                                                                                           │
-│100000 / 400000 [built-in]                                                                                            │
+│Value: 100000 rows [built-in] · Ceiling: 400000 rows                                                                  │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Project configuration saved
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved scratch_entries: 75000 entries in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit saved · 120x36 · keyboard+mouse
  run-000000
@@ -862,14 +1005,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
 │  Review lens templates: 3 available templates                                                                        │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                          │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                     │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                       │
-│› output_rows: 12345 / 49380 [instance default]                                                                       │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                                     │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 75000 entries [instance default]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│› output_rows: 12345 rows [instance default]                                                                          │
+│  runner_log_bytes: 45000 bytes [environment]                                                                         │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -882,11 +1025,48 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │output_rows                                                                                                           │
-│12345 / 49380 [instance default]                                                                                      │
+│Value: 12345 rows [instance default] · Ceiling: 49380 rows                                                            │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Shared limit shows environment override · 120x36 · keyboard+mouse
+ run-000000
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Model profiles: 0 saved                                                                                             │
+│  Work category templates: 3 available templates                                                                      │
+│  Review lens templates: 3 available templates                                                                        │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 75000 entries [instance default]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 12345 rows [instance default]                                                                          │
+│› runner_log_bytes: 45000 bytes [environment]                                                                         │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│runner_log_bytes                                                                                                      │
+│Value: 45000 bytes [environment] · Ceiling: 180000 bytes                                                              │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model setting explains its reach · 120x36 · keyboard+mouse
  run-000000
@@ -896,11 +1076,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Defaults for new projects ──────────────────────────────────────────────────────────────────────────────────╮
-│  Agent network: Disabled                                                                                             │
-│  Baseline checks: Enabled                                                                                            │
+│  Agent network: Off                                                                                                  │
+│  Baseline checks: On                                                                                                 │
 │  Check timeout: 45000 ms                                                                                             │
 │  Planner approval: Automatic                                                                                         │
-│  Git delivery mode: local                                                                                            │
+│  Git delivery mode: Local                                                                                            │
 │  Default profile: None                                                                                               │
 │  Planning model: unconfigured [unset]                                                                                │
 │› Execution model: codex/inherited [user defaults]                                                                    │
@@ -922,8 +1102,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │Also affects existing projects that inherit user default models.                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model editor explains its reach · 120x36 · keyboard+mouse
  run-000000
@@ -933,8 +1113,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defau│planning provider/model                                                     │
 ← → Scope · ↑ ↓ Setti│                                                                            │         [Enter Edit]
 ╭ Config · Defaults f│planning effort (optional)                                                  │────────────────────╮
-│  Agent network: Dis│                                                                            │                    │
-│  Baseline checks: E│execution provider/model                                                    │                    │
+│  Agent network: Off│                                                                            │                    │
+│  Baseline checks: O│execution provider/model                                                    │                    │
 │  Check timeout: 450│codex/inherited▏                                                            │                    │
 │  Planner approval: │execution effort (optional)                                                 │                    │
 │  Git delivery mode:│                                                                            │                    │
@@ -959,7 +1139,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │Also affects existin│                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
-[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
+[Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
 Saved output_rows: 12╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work categories · 120x36 · keyboard+mouse
@@ -972,9 +1152,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Disabled                                                                                             │
-│  Baseline checks: Enabled                                                                                            │
-│  Delivery: local                                                                                                     │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│  Delivery: Local                                                                                                     │
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
@@ -989,15 +1169,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 1 project override · 1 user · 1 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 65000 entries [project override]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │Work categories                                                                                                       │
 │1 project override · 0 user · 2 built-in                                                                              │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Review lens overrides · 120x36 · keyboard+mouse
  run-000000
@@ -1009,9 +1189,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Disabled                                                                                             │
-│  Baseline checks: Enabled                                                                                            │
-│  Delivery: local                                                                                                     │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│  Delivery: Local                                                                                                     │
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
@@ -1026,15 +1206,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Review lens overrides: 1 project override · 1 user · 1 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 65000 entries [project override]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │Review lens overrides                                                                                                 │
 │1 project override · 1 user · 1 built-in                                                                              │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherits shared output limit · 120x36 · keyboard+mouse
  run-000000
@@ -1044,7 +1224,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
-│  Delivery: local                                                                                                     │
+│  Delivery: Local                                                                                                     │
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
@@ -1059,17 +1239,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 1 project override · 1 user · 1 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                                                  │
-│  scratch_entries: 200000 / 800000 [built-in]                                                                         │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                                               │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                                          │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                                     │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                       │
-│› output_rows: 12345 / 49380 [instance default]                                                                       │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 65000 entries [project override]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│› output_rows: 12345 rows [instance default]                                                                          │
 │output_rows                                                                                                           │
-│12345 / 49380 [instance default]                                                                                      │
+│Value: 12345 rows [instance default] · Ceiling: 49380 rows                                                            │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
-Saved output_rows: 12345 in force (instance)
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

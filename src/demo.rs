@@ -1065,7 +1065,7 @@ impl Backend for DemoWorkspace {
             | DialogKind::ApplyDefaults(_)
             | DialogKind::Profiles(_)
             | DialogKind::Profile { .. }
-            | DialogKind::Categories(_)
+            | DialogKind::Categories { .. }
             | DialogKind::Category { .. }
             | DialogKind::Lenses { .. }
             | DialogKind::Lens { .. }
@@ -1075,7 +1075,7 @@ impl Backend for DemoWorkspace {
             | DialogKind::Preferences(..)
             | DialogKind::Delivery(_)
             | DialogKind::Limits(_)
-            | DialogKind::Limit(_)
+            | DialogKind::Limit { .. }
             | DialogKind::RaiseLimit(_)
             | DialogKind::RaiseStorage(_)
             | DialogKind::Storage(_)

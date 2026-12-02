@@ -79,9 +79,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -96,14 +96,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Model profiles · 100x70 · keyboard+mouse
@@ -150,9 +150,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -208,7 +208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile name · 100x70 · keyboard+mouse
@@ -221,9 +221,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project ╭ New profile ───────────────────────────────────────────────────────────────╮          │
@@ -279,7 +279,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved profile Anthropic; this project uses it · 100x70 · keyboard+mouse
@@ -292,9 +292,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
@@ -309,14 +309,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -350,7 +350,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved profile Anthropic; this project uses it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 100x70 · keyboard+mouse
@@ -363,8 +363,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
 │  Delivery╭ Project model defaults ────────────────────────────────────────────────────╮          │
 │  Storage:│Effective models for tasks defined now, and where each comes from (user     │          │
 │  Project │defaults, then the selected profile, then these overrides):                 │          │
@@ -421,7 +421,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved profile Anthropic; this project uses it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Anthropic v1 · 100x70 · keyboard+mouse
@@ -434,9 +434,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
@@ -492,7 +492,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile name #2 · 100x70 · keyboard+mouse
@@ -505,9 +505,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project ╭ New profile ───────────────────────────────────────────────────────────────╮          │
@@ -563,7 +563,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved profile Qwen · 100x70 · keyboard+mouse
@@ -576,9 +576,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
@@ -593,14 +593,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -634,7 +634,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Qwen v1 · 100x70 · keyboard+mouse
@@ -647,9 +647,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
@@ -705,7 +705,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile Anthropic · 100x70 · keyboard+mouse
@@ -718,9 +718,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
@@ -776,7 +776,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETE REFUSED · 100x70 · keyboard+mouse
@@ -789,9 +789,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
@@ -847,7 +847,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Qwen v1 #2 · 100x70 · keyboard+mouse
@@ -860,9 +860,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
@@ -918,7 +918,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project uses the user defaults without a profile · 100x70 · keyboard+mouse
@@ -931,9 +931,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -948,14 +948,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -989,7 +989,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project uses the user defaults without a profile
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Anthropic v1 #2 · 100x70 · keyboard+mouse
@@ -1002,9 +1002,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1060,7 +1060,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project uses the user defaults without a profile
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile Anthropic #2 · 100x70 · keyboard+mouse
@@ -1073,9 +1073,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
@@ -1131,7 +1131,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project uses the user defaults without a profile
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Deleted profile Anthropic · 100x70 · keyboard+mouse
@@ -1144,9 +1144,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1161,14 +1161,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1202,7 +1202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Deleted profile Anthropic
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Qwen v1 #3 · 100x70 · keyboard+mouse
@@ -1215,9 +1215,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1273,7 +1273,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Deleted profile Anthropic
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile Qwen · 100x70 · keyboard+mouse
@@ -1286,9 +1286,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project ╭ Profile Qwen ──────────────────────────────────────────────────────────────╮          │
@@ -1344,7 +1344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Deleted profile Anthropic
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ new projects start with it · 100x70 · keyboard+mouse
@@ -1357,9 +1357,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1374,14 +1374,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1415,6 +1415,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved profile Qwen; new projects start with it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,4 +1,7 @@
-use super::{ACCENT, BG, MUTED, PANEL, TEXT, WARN, buttons, panel, shortened, text::wrapped};
+use super::{
+    ACCENT, BG, MUTED, PANEL, TEXT, WARN, buttons, panel, shortened,
+    text::{clip, wrapped},
+};
 use crate::{
     app::{Action, App},
     config_browser::SCOPES,
@@ -7,15 +10,25 @@ use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect},
     style::Style,
-    widgets::{List, ListItem, Paragraph, Wrap},
+    widgets::{List, ListItem, Paragraph},
 };
 
+fn visible_text(mut lines: Vec<String>, rows: u16, width: usize) -> String {
+    if lines.len() > usize::from(rows) {
+        lines.truncate(rows.into());
+        if let Some(last) = lines.last_mut() {
+            *last = format!("{}…", clip(last, width.saturating_sub(1)));
+        }
+    }
+    lines.join("\n")
+}
+
 pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) {
-    let Some(rows) = app.backend.settings(&app.screen, app.configuration.scope) else {
+    let Some(settings) = app.backend.settings(&app.screen, app.configuration.scope) else {
         super::draw_information(frame, app, toolbar, area);
         return;
     };
-    app.configuration.rows = rows;
+    app.configuration.rows = settings.rows;
     let scope = app.configuration.scope;
     let mut x = toolbar.x;
     for (index, label) in SCOPES.into_iter().enumerate() {
@@ -53,44 +66,64 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
     if browser.list().selected().is_none() {
         browser.select(0);
     }
-    let warning_count = browser
-        .rows
-        .iter()
-        .filter(|row| row.warning.is_some())
-        .count();
+    let warning_count = settings.warning_count;
     let selected = browser.selected();
+    let width = usize::from(inner.width);
+    let detail_text = selected
+        .map(|row| {
+            wrapped(
+                &format!(
+                    "{}\n{}",
+                    row.name,
+                    row.detail.as_deref().unwrap_or(&row.value)
+                ),
+                width,
+            )
+        })
+        .unwrap_or_default();
+    let note_text = selected
+        .and_then(|row| row.note)
+        .map(|note| wrapped(note, width))
+        .unwrap_or_default();
     let warning = selected
         .and_then(|row| row.warning.as_deref())
-        .map(|warning| wrapped(&format!("Limit warning: {warning}"), inner.width.into()))
-        .unwrap_or_default()
-        .join("\n");
-    let warning_rows = if warning.is_empty() {
-        0
+        .map(|warning| wrapped(&format!("Limit warning: {warning}"), width))
+        .unwrap_or_default();
+    let summary_rows = u16::from(warning_count > 0);
+    let mut available = inner.height.saturating_sub(4 + summary_rows);
+    let warning_rows = available.min(warning.len() as u16);
+    available -= warning_rows;
+    let note_rows = available.min(note_text.len() as u16);
+    available -= note_rows;
+    let detail_rows = if selected.is_some() {
+        usize::from(available).min(detail_text.len().max(3)) as u16
     } else {
-        warning.lines().count() as u16
+        0
     };
-    let has_note = selected.is_some_and(|row| row.note.is_some());
     let [list, detail, note, warning_area, summary] = Layout::vertical([
         Constraint::Min(1),
-        Constraint::Length(3),
-        Constraint::Length(u16::from(has_note)),
+        Constraint::Length(detail_rows),
+        Constraint::Length(note_rows),
         Constraint::Length(warning_rows),
-        Constraint::Length(u16::from(warning_count > 0)),
+        Constraint::Length(summary_rows),
     ])
     .areas(inner);
     if warning_rows > 0 {
         frame.render_widget(
-            Paragraph::new(warning).style(Style::new().fg(WARN)),
+            Paragraph::new(visible_text(warning, warning_rows, width)).style(Style::new().fg(WARN)),
             warning_area,
         );
         app.screen.selection.zone(warning_area);
     }
     if warning_count > 0 {
+        let guidance = if scope == 0 {
+            "Select a marked limit for details"
+        } else {
+            "see This project"
+        };
         frame.render_widget(
-            Paragraph::new(format!(
-                "Limit warnings: {warning_count} · Select a marked limit for details"
-            ))
-            .style(Style::new().fg(WARN)),
+            Paragraph::new(format!("Limit warnings: {warning_count} · {guidance}"))
+                .style(Style::new().fg(WARN)),
             summary,
         );
     }
@@ -127,16 +160,18 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         ));
     }
     app.screen.list_rect = list;
-    if let Some(setting) = browser.selected() {
+    if detail_rows > 0 {
         frame.render_widget(
-            Paragraph::new(format!("{}\n{}", setting.name, setting.value))
-                .wrap(Wrap { trim: true })
+            Paragraph::new(visible_text(detail_text, detail_rows, width))
                 .style(Style::new().fg(TEXT)),
             detail,
         );
         app.screen.selection.zone(detail);
-        if let Some(text) = setting.note {
-            frame.render_widget(Paragraph::new(text).style(Style::new().fg(MUTED)), note);
-        }
+    }
+    if note_rows > 0 {
+        frame.render_widget(
+            Paragraph::new(visible_text(note_text, note_rows, width)).style(Style::new().fg(MUTED)),
+            note,
+        );
     }
 }

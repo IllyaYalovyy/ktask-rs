@@ -33,9 +33,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
 │  Planner approval: Automatic                                                 │
-│  Agent network: Disabled                                                     │
-│  Baseline checks: Enabled                                                    │
-│  Delivery: local                                                             │
+│  Agent network: Off                                                          │
+│  Check before task: On                                                       │
+│  Delivery: Local                                                             │
 │  Storage: task output · 30 days retention                                    │
 │  Project checks: 0 enabled of 0                                              │
 │  Project profile: None                                                       │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                       │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GIT DELIVERY FORM · 80x24 · keyboard+mouse
@@ -70,7 +70,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │╰────────────────────────────────────────────────────────────────────────────╯│
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Delivery: direct via upstream/trunk · 80x24 · keyboard+mouse
@@ -83,9 +83,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
 │  Planner approval: Automatic                                                 │
-│  Agent network: Disabled                                                     │
-│  Baseline checks: Enabled                                                    │
-│  Delivery: direct via upstream/trunk                                         │
+│  Agent network: Off                                                          │
+│  Check before task: On                                                       │
+│  Delivery: Direct push via upstream/trunk                                    │
 │  Storage: task output · 30 days retention                                    │
 │  Project checks: 0 enabled of 0                                              │
 │  Project profile: None                                                       │
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                       │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GIT DELIVERY CONFIG · 80x24 · keyboard+mouse
@@ -108,9 +108,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
 │  Planner approval: Automatic                                                 │
-│  Agent network: Disabled                                                     │
-│  Baseline checks: Enabled                                                    │
-│  Delivery: direct via upstream/trunk                                         │
+│  Agent network: Off                                                          │
+│  Check before task: On                                                       │
+│  Delivery: Direct push via upstream/trunk                                    │
 │  Storage: task output · 30 days retention                                    │
 │  Project checks: 0 enabled of 0                                              │
 │  Project profile: None                                                       │
@@ -120,6 +120,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                       │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

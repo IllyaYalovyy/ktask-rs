@@ -79,9 +79,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -96,14 +96,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns · 100x70 · keyboard+mouse
@@ -150,9 +150,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -208,7 +208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A new category starts as a copy · 100x70 · keyboard+mouse
@@ -221,9 +221,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -279,7 +279,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID PLACEHOLDER · 100x70 · keyboard+mouse
@@ -292,9 +292,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -350,7 +350,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Preview of the review prompt for task #1. Nothing is saved. · 100x70 · keyboard+mouse
@@ -364,7 +364,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: E│bar: intention-revealing names; small functions that do one thing at one    │          │
 │  Planner │level of abstraction; no duplication of logic the project already has; no   │          │
 │  Agent ne│dead or commented-out code; comments only where the code cannot say it,     │          │
-│  Baseline│never narration or noise; error handling that does not obscure the logic;   │          │
+│  Check be│never narration or noise; error handling that does not obscure the logic;   │          │
 │  Delivery│no magic values; consistency with the project's existing structure and      │          │
 │  Storage:│conventions; tests that are fast, independent, repeatable and readable,     │          │
 │  Project │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
@@ -421,7 +421,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled   │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[Enter Edit│                                                                            │] [F8 More]
+[Enter Edit│                                                                            │ore]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW Goal: Goal with {{context}} kept literally · 100x70 · keyboard+mouse
@@ -435,7 +435,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: E│bar: intention-revealing names; small functions that do one thing at one    │          │
 │  Planner │level of abstraction; no duplication of logic the project already has; no   │          │
 │  Agent ne│dead or commented-out code; comments only where the code cannot say it,     │          │
-│  Baseline│never narration or noise; error handling that does not obscure the logic;   │          │
+│  Check be│never narration or noise; error handling that does not obscure the logic;   │          │
 │  Delivery│no magic values; consistency with the project's existing structure and      │          │
 │  Storage:│conventions; tests that are fast, independent, repeatable and readable,     │          │
 │  Project │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
@@ -492,7 +492,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled   │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[Enter Edit│                                                                            │] [F8 More]
+[Enter Edit│                                                                            │ore]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW [runtime-only context: · 100x70 · keyboard+mouse
@@ -506,7 +506,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: E│bar: intention-revealing names; small functions that do one thing at one    │          │
 │  Planner │level of abstraction; no duplication of logic the project already has; no   │          │
 │  Agent ne│dead or commented-out code; comments only where the code cannot say it,     │          │
-│  Baseline│never narration or noise; error handling that does not obscure the logic;   │          │
+│  Check be│never narration or noise; error handling that does not obscure the logic;   │          │
 │  Delivery│no magic values; consistency with the project's existing structure and      │          │
 │  Storage:│conventions; tests that are fast, independent, repeatable and readable,     │          │
 │  Project │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
@@ -563,7 +563,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled   │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[Enter Edit│                                                                            │] [F8 More]
+[Enter Edit│                                                                            │ore]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW RULES · 100x70 · keyboard+mouse
@@ -577,7 +577,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: E│bar: intention-revealing names; small functions that do one thing at one    │          │
 │  Planner │level of abstraction; no duplication of logic the project already has; no   │          │
 │  Agent ne│dead or commented-out code; comments only where the code cannot say it,     │          │
-│  Baseline│never narration or noise; error handling that does not obscure the logic;   │          │
+│  Check be│never narration or noise; error handling that does not obscure the logic;   │          │
 │  Delivery│no magic values; consistency with the project's existing structure and      │          │
 │  Storage:│conventions; tests that are fast, independent, repeatable and readable,     │          │
 │  Project │with none removed, weakened or ignored; no scope creep beyond the task. The │          │
@@ -634,7 +634,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled   │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
-[Enter Edit│                                                                            │] [F8 More]
+[Enter Edit│                                                                            │ore]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved user category Poster art · 100x70 · keyboard+mouse
@@ -647,9 +647,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -664,14 +664,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -705,7 +705,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #2 · 100x70 · keyboard+mouse
@@ -718,9 +718,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -776,7 +776,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (user) · 100x70 · keyboard+mouse
@@ -789,9 +789,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -847,7 +847,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RENAME REFUSED · 100x70 · keyboard+mouse
@@ -860,9 +860,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -918,7 +918,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #3 · 100x70 · keyboard+mouse
@@ -931,9 +931,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -989,7 +989,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (user) #2 · 100x70 · keyboard+mouse
@@ -1002,9 +1002,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1060,7 +1060,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved project category Poster art · 100x70 · keyboard+mouse
@@ -1073,9 +1073,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1090,14 +1090,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1131,7 +1131,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #4 · 100x70 · keyboard+mouse
@@ -1144,9 +1144,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1202,7 +1202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (project) · 100x70 · keyboard+mouse
@@ -1215,9 +1215,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1273,7 +1273,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCOPE SWITCH REFUSED · 100x70 · keyboard+mouse
@@ -1286,9 +1286,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1344,7 +1344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ╭ Add task · 100x70 · keyboard+mouse
@@ -1499,9 +1499,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1516,14 +1516,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1557,7 +1557,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #5 · 100x70 · keyboard+mouse
@@ -1570,9 +1570,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1628,7 +1628,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (project) #2 · 100x70 · keyboard+mouse
@@ -1641,9 +1641,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1699,7 +1699,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Deleted project category Poster art · 100x70 · keyboard+mouse
@@ -1712,9 +1712,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -1729,14 +1729,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1770,6 +1770,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Deleted project category Poster art; it inherits again
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

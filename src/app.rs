@@ -74,6 +74,9 @@ pub enum Action {
     ProjectLensDefaults,
     SharedCategories,
     SharedLenses,
+    ProjectCategories,
+    ProjectLenses,
+    ProjectProfile,
     /// Cancel a pending task (Action::Cancel closes a dialog).
     CancelTask,
     Supersede,

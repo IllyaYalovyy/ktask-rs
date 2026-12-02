@@ -454,7 +454,7 @@ impl Reports {
     }
 }
 
-fn minutes(ms: i64) -> String {
+pub(crate) fn minutes(ms: i64) -> String {
     let minutes = ms as f64 / 60_000.0;
     if ms % 60_000 == 0 {
         format!("{minutes:.0}")

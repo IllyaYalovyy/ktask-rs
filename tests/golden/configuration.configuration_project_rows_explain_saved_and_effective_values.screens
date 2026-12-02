@@ -1,0 +1,706 @@
+@@ Saved mouse preference after F7 · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Review required                                 │
+│  Agent network: Off                                                │
+│  Check before task: On                                             │
+│  Delivery: Direct push · remote or base branch not set             │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Mouse capture off · use the terminal's native text selection
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Delivery · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│  Mouse: Enabled                                                    │
+│  Planner approval: Review required                                 │
+│  Agent network: Off                                                │
+│  Check before task: On                                             │
+│› Delivery: Direct push · remote or base branch not set             │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│Delivery                                                            │
+│Direct push · remote or base branch not set                         │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Mouse capture on · drag selects text
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│  Mouse: Enabled                                                    │
+│  Planner approval: Review required                                 │
+│  Agent network: Off                                                │
+│  Check before task: On                                             │
+│  Delivery: Direct push · remote or base branch not set             │
+│› Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│Storage                                                             │
+│task output · 30 days retention                                     │
+│Effective budget: 2097152 bytes · 900 files/directories             │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Mouse capture on · drag selects text
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ < No profile for this project > · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+╭ Model profiles ────────────────────────────────────────────────────╮
+│A profile maps roles to models the existing providers run; it does  │
+│not add providers. Precedence: user defaults, then the project's    │
+│profile, then project overrides, then a task's own models.          │
+│This project: no profile · new projects: Preset                     │
+│                                                                    │
+│Effective models for tasks defined now:                             │
+│planning: unconfigured [unset]                                      │
+│execution: unconfigured [unset]                                     │
+│review: claude/fallback / high [user defaults]                      │
+│validation: unconfigured [unset]                                    │
+│remediation: unconfigured [unset]                                   │
+│operator: unconfigured [unset]                                      │
+│Profile                                                             │
+│< No profile for this project >   click / Space to change           │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ New category · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+╭ New category ──────────────────────────────────────────────────────╮
+│A new category starts as a copy of the code category; change what   │
+│differs.                                                            │
+│Category name                                                       │
+│▏                                                                   │
+│Action                                                              │
+│< Save >   click / Space to change                                  │
+│Save in                                                             │
+│< Project scope >   click / Space to change                         │
+│Project checks                                                      │
+│< Apply >   click / Space to change                                 │
+│Description                                                         │
+│Source code: project checks gate it and the diff is held to the Clea│
+│Execution template                                                  │
+│Own this high-level task end to end: inspect the repository, infer t│
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Category code (built-in) · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+╭ Category code (built-in) ──────────────────────────────────────────╮
+│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}},      │
+│{{context}}. Task fields and context are always delivered; a        │
+│Category name                                                       │
+│code▏                                                               │
+│Action                                                              │
+│< Save >   click / Space to change                                  │
+│Save in                                                             │
+│< Project scope >   click / Space to change                         │
+│Project checks                                                      │
+│< Apply >   click / Space to change                                 │
+│Description                                                         │
+│Source code: project checks gate it and the diff is held to the Clea│
+│Execution template                                                  │
+│Own this high-level task end to end: inspect the repository, infer t│
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ New lens · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+╭ New lens ──────────────────────────────────────────────────────────╮
+│A new lens starts as a copy of the security lens; change what       │
+│differs.                                                            │
+│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}},      │
+│{{context}}. Task fields and context are always delivered; a        │
+│Lens name                                                           │
+│▏                                                                   │
+│Action                                                              │
+│< Save >   click / Space to change                                  │
+│Save in                                                             │
+│< Project scope >   click / Space to change                         │
+│Description                                                         │
+│                                                                    │
+│Instructions                                                        │
+│Specialist review through the security lens: trust boundaries. Look │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Lens concurrency (built-in) · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+╭ Lens concurrency (built-in) ───────────────────────────────────────╮
+│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}},      │
+│{{context}}. Task fields and context are always delivered; a        │
+│placeholder only chooses where. {{context}} is runtime-only:        │
+│previews show a labelled stand-in.                                  │
+│Lens name                                                           │
+│concurrency▏                                                        │
+│Action                                                              │
+│< Save >   click / Space to change                                  │
+│Save in                                                             │
+│< Project scope >   click / Space to change                         │
+│Description                                                         │
+│Races, locking, atomicity, cancellation and cleanup, each with a con│
+│Instructions                                                        │
+│Specialist review through the concurrency lens: shared state and ord│
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Build cache · 70x22 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│  Validation model: unconfigured [unset]                            │
+│  Remediation model: unconfigured [unset]                           │
+│  Operator model: unconfigured [unset]                              │
+│  Work categories: 1 project override · 0 user · 2 built-in         │
+│  Review lens overrides: 1 project override · 0 user · 2 built-in   │
+│› Build cache: printf '%s' keep build cache keep build cache keep b…│
+│Build cache                                                         │
+│printf '%s' keep build cache keep build cache keep build cache keep │
+│build cache keep build cache keep build cache keep build cache keep │
+│build cache keep build cache keep build cache keep build cache      │
+│cache-command-tail                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved project lens concurrency; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Report and fix limits · 70x22 · keyboard
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│  Validation model: unconfigured [unset]                            │
+│  Remediation model: unconfigured [unset]                           │
+│  Operator model: unconfigured [unset]                              │
+│  Work categories: 1 project override · 0 user · 2 built-in         │
+│  Review lens overrides: 1 project override · 0 user · 2 built-in   │
+│  Build cache: printf '%s' keep build cache keep build cache keep b…│
+│› Report and fix limits: Report 0.50 min · fix 1.50 min             │
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│Report and fix limits                                               │
+│Report 0.50 min · fix 1.50 min                                      │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved project lens concurrency; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Profile model explains fallback · 70x22 · keyboard
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · Defaults for new projects ────────────────────────────────╮
+│  Check timeout: 600000 ms                                          │
+│  Planner approval: Review required                                 │
+│  Git delivery mode: Direct push                                    │
+│  Default profile: Preset                                           │
+│  Planning model: unconfigured [unset]                              │
+│  Execution model: unconfigured [unset]                             │
+│› Review model: claude/profile-review / high [profile Preset]       │
+│Review model                                                        │
+│claude/profile-review / high [profile Preset]                       │
+│                                                                    │
+│The profile supplies this value. The form edits the user fallback.  │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved project lens concurrency; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Report and fix limits · 70x22 · mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│  Remediation model: unconfigured [unset]                           │
+│  Operator model: unconfigured [unset]                              │
+│  Work categories: 1 project override · 0 user · 2 built-in         │
+│  Review lens overrides: 1 project override · 0 user · 2 built-in   │
+│  Build cache: printf '%s' keep build cache keep build cache keep b…│
+│› Report and fix limits: Report 0.50 min · fix 1.50 min             │
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 200000 entries [built-in]                        │
+│Report and fix limits                                               │
+│Report 0.50 min · fix 1.50 min                                      │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved project lens concurrency; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Profile model explains fallback · 70x22 · mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · Defaults for new projects ────────────────────────────────╮
+│  Planner approval: Review required                                 │
+│  Git delivery mode: Direct push                                    │
+│  Default profile: Preset                                           │
+│  Planning model: unconfigured [unset]                              │
+│  Execution model: unconfigured [unset]                             │
+│› Review model: claude/profile-review / high [profile Preset]       │
+│  Validation model: unconfigured [unset]                            │
+│Review model                                                        │
+│claude/profile-review / high [profile Preset]                       │
+│                                                                    │
+│The profile supplies this value. The form edits the user fallback.  │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved project lens concurrency; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Saved mouse preference after F7 · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Review required                                                                                   │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│  Delivery: Direct push · remote or base branch not set                                                               │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 0 enabled of 0                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: unconfigured [unset]                                                                                │
+│  Execution model: unconfigured [unset]                                                                               │
+│  Review model: claude/fallback / high [user defaults]                                                                │
+│  Validation model: unconfigured [unset]                                                                              │
+│  Remediation model: unconfigured [unset]                                                                             │
+│  Operator model: unconfigured [unset]                                                                                │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
+│  Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Mouse capture off · use the terminal's native text selection
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Delivery · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Mouse: Enabled                                                                                                      │
+│  Planner approval: Review required                                                                                   │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│› Delivery: Direct push · remote or base branch not set                                                               │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 0 enabled of 0                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: unconfigured [unset]                                                                                │
+│  Execution model: unconfigured [unset]                                                                               │
+│  Review model: claude/fallback / high [user defaults]                                                                │
+│  Validation model: unconfigured [unset]                                                                              │
+│  Remediation model: unconfigured [unset]                                                                             │
+│  Operator model: unconfigured [unset]                                                                                │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
+│  Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│Delivery                                                                                                              │
+│Direct push · remote or base branch not set                                                                           │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Mouse capture on · drag selects text
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Mouse: Enabled                                                                                                      │
+│  Planner approval: Review required                                                                                   │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│  Delivery: Direct push · remote or base branch not set                                                               │
+│› Storage: task output · 30 days retention                                                                            │
+│  Project checks: 0 enabled of 0                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: unconfigured [unset]                                                                                │
+│  Execution model: unconfigured [unset]                                                                               │
+│  Review model: claude/fallback / high [user defaults]                                                                │
+│  Validation model: unconfigured [unset]                                                                              │
+│  Remediation model: unconfigured [unset]                                                                             │
+│  Operator model: unconfigured [unset]                                                                                │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
+│  Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│Storage                                                                                                               │
+│task output · 30 days retention                                                                                       │
+│Effective budget: 2097152 bytes · 900 files/directories                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Mouse capture on · drag selects text
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ < No profile for this project > · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defau╭ Model profiles ────────────────────────────────────────────────────────────╮
+← → Scope · ↑ ↓ Setti│A profile maps roles to models the existing providers run; it does not add  │         [Enter Edit]
+╭ Config · This proje│providers. Precedence: user defaults, then the project's profile, then      │────────────────────╮
+│  Mouse: Enabled    │project overrides, then a task's own models.                                │                    │
+│  Planner approval: │This project: no profile · new projects: Preset                             │                    │
+│  Agent network: Off│                                                                            │                    │
+│  Check before task:│Effective models for tasks defined now:                                     │                    │
+│  Delivery: Direct p│planning: unconfigured [unset]                                              │                    │
+│  Storage: task outp│execution: unconfigured [unset]                                             │                    │
+│  Project checks: 0 │review: claude/fallback / high [user defaults]                              │                    │
+│› Project profile: N│validation: unconfigured [unset]                                            │                    │
+│  Default review len│remediation: unconfigured [unset]                                           │                    │
+│  Planning model: un│operator: unconfigured [unset]                                              │                    │
+│  Execution model: u│                                                                            │                    │
+│  Review model: clau│Profiles:                                                                   │                    │
+│  Validation model: │Preset v1 · used by the default for new projects · review                   │                    │
+│  Remediation model:│claude/profile-review / high                                                │                    │
+│  Operator model: un│Changes reach only tasks defined afterwards; existing revisions and         │                    │
+│  Work categories: 0│attempts stay pinned, and pending tasks change only when you apply the      │                    │
+│  Review lens overri│current defaults from their Models form.                                    │                    │
+│  Build cache: print│Select a profile and choose Apply to edit, select or delete it.             │p build cache keep …│
+│  Report and fix lim│Profile                                                                     │                    │
+│  scratch_bytes: 429│< No profile for this project >   click / Space to change                   │                    │
+│  scratch_entries: 2│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  artifact_file_byte│                                                                            │                    │
+│Project profile     │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│None                │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Mouse capture on · drag selects text
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ New category · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Curre╭ New category ──────────────────────────────────────────────────────────────╮
+ No current task   | │A new category starts as a copy of the code category; change what differs.  │
+ Queue · no queued wo│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │
+ This project   Defau│Task fields and context are always delivered; a placeholder only chooses    │
+← → Scope · ↑ ↓ Setti│where. {{context}} is runtime-only: previews show a labelled stand-in.      │         [Enter Edit]
+╭ Config · This proje│In a template line, \n is a line break; write \{{ for a literal {{.         │────────────────────╮
+│  Mouse: Enabled    │The supervisor's rules, evidence handling and response schema are added     │                    │
+│  Planner approval: │around every template and cannot be edited here.                            │                    │
+│  Agent network: Off│Save in the project scope to override a user or built-in category of the    │                    │
+│  Check before task:│same name for this project only. Choose Project checks Do not apply for     │                    │
+│  Delivery: Direct p│documents or art-only work.                                                 │                    │
+│  Storage: task outp│Category name                                                               │                    │
+│  Project checks: 0 │▏                                                                           │                    │
+│  Project profile: N│Action                                                                      │                    │
+│  Default review len│< Save >   click / Space to change                                          │                    │
+│  Planning model: un│Save in                                                                     │                    │
+│  Execution model: u│< Project scope >   click / Space to change                                 │                    │
+│  Review model: clau│Project checks                                                              │                    │
+│  Validation model: │< Apply >   click / Space to change                                         │                    │
+│  Remediation model:│Description                                                                 │                    │
+│  Operator model: un│Source code: project checks gate it and the diff is held to the Clean Code b│                    │
+│› Work categories: 0│Execution template                                                          │                    │
+│  Review lens overri│Own this high-level task end to end: inspect the repository, infer the neces│                    │
+│  Build cache: print│Review template                                                             │p build cache keep …│
+│  Report and fix lim│Independently review the change as a senior engineer holding the Clean Code │                    │
+│  scratch_bytes: 429│Validation template                                                         │                    │
+│  scratch_entries: 2│Independently validate that the objective was achieved as written, not a nar│                    │
+│  artifact_file_byte│Remediation template                                                        │                    │
+│Work categories     │Remediate the reported problems of this code task. Hold the Clean Code bar. │                    │
+│0 project overrides │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
+[Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
+Mouse capture on · dr╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Category code (built-in) · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Curre╭ Category code (built-in) ──────────────────────────────────────────────────╮
+ No current task   | │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │
+ Queue · no queued wo│Task fields and context are always delivered; a placeholder only chooses    │
+ This project   Defau│where. {{context}} is runtime-only: previews show a labelled stand-in.      │
+← → Scope · ↑ ↓ Setti│In a template line, \n is a line break; write \{{ for a literal {{.         │         [Enter Edit]
+╭ Config · This proje│The supervisor's rules, evidence handling and response schema are added     │────────────────────╮
+│  Mouse: Enabled    │around every template and cannot be edited here.                            │                    │
+│  Planner approval: │Save in the project scope to override a user or built-in category of the    │                    │
+│  Agent network: Off│same name for this project only. Choose Project checks Do not apply for     │                    │
+│  Check before task:│documents or art-only work.                                                 │                    │
+│  Delivery: Direct p│Preview shows the effective prompt for an example task (select a task first │                    │
+│  Storage: task outp│Category name                                                               │                    │
+│  Project checks: 0 │code▏                                                                       │                    │
+│  Project profile: N│Action                                                                      │                    │
+│  Default review len│< Save >   click / Space to change                                          │                    │
+│  Planning model: un│Save in                                                                     │                    │
+│  Execution model: u│< Project scope >   click / Space to change                                 │                    │
+│  Review model: clau│Project checks                                                              │                    │
+│  Validation model: │< Apply >   click / Space to change                                         │                    │
+│  Remediation model:│Description                                                                 │                    │
+│  Operator model: un│Source code: project checks gate it and the diff is held to the Clean Code b│                    │
+│› Work categories: 0│Execution template                                                          │                    │
+│  Review lens overri│Own this high-level task end to end: inspect the repository, infer the neces│                    │
+│  Build cache: print│Review template                                                             │p build cache keep …│
+│  Report and fix lim│Independently review the change as a senior engineer holding the Clean Code │                    │
+│  scratch_bytes: 429│Validation template                                                         │                    │
+│  scratch_entries: 2│Independently validate that the objective was achieved as written, not a nar│                    │
+│  artifact_file_byte│Remediation template                                                        │                    │
+│Work categories     │Remediate the reported problems of this code task. Hold the Clean Code bar. │                    │
+│0 project overrides │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
+[Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
+Mouse capture on · dr╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ New lens · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defau╭ New lens ──────────────────────────────────────────────────────────────────╮
+← → Scope · ↑ ↓ Setti│A new lens starts as a copy of the security lens; change what differs.      │         [Enter Edit]
+╭ Config · This proje│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │────────────────────╮
+│  Mouse: Enabled    │Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Planner approval: │where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  Agent network: Off│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  Check before task:│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  Delivery: Direct p│around every lens and cannot be edited here.                                │                    │
+│  Storage: task outp│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  Project checks: 0 │name for this project only. Preview shows the effective prompt for an       │                    │
+│  Project profile: N│example task (select a task first to preview its content), with             │                    │
+│  Default review len│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Planning model: un│Lens name                                                                   │                    │
+│  Execution model: u│▏                                                                           │                    │
+│  Review model: clau│Action                                                                      │                    │
+│  Validation model: │< Save >   click / Space to change                                          │                    │
+│  Remediation model:│Save in                                                                     │                    │
+│  Operator model: un│< Project scope >   click / Space to change                                 │                    │
+│  Work categories: 1│Description                                                                 │                    │
+│› Review lens overri│                                                                            │                    │
+│  Build cache: print│Instructions                                                                │p build cache keep …│
+│  Report and fix lim│Specialist review through the security lens: trust boundaries. Look at where│                    │
+│  scratch_bytes: 429│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│Review lens override│                                                                            │                    │
+│0 project overrides ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved project category code; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Lens concurrency (built-in) · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setti╭ Lens concurrency (built-in) ───────────────────────────────────────────────╮         [Enter Edit]
+╭ Config · This proje│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │────────────────────╮
+│  Mouse: Enabled    │Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Planner approval: │where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  Agent network: Off│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  Check before task:│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  Delivery: Direct p│around every lens and cannot be edited here.                                │                    │
+│  Storage: task outp│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  Project checks: 0 │name for this project only. Preview shows the effective prompt for an       │                    │
+│  Project profile: N│example task (select a task first to preview its content), with             │                    │
+│  Default review len│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Planning model: un│Lens name                                                                   │                    │
+│  Execution model: u│concurrency▏                                                                │                    │
+│  Review model: clau│Action                                                                      │                    │
+│  Validation model: │< Save >   click / Space to change                                          │                    │
+│  Remediation model:│Save in                                                                     │                    │
+│  Operator model: un│< Project scope >   click / Space to change                                 │                    │
+│  Work categories: 1│Description                                                                 │                    │
+│› Review lens overri│Races, locking, atomicity, cancellation and cleanup, each with a concrete in│                    │
+│  Build cache: print│Instructions                                                                │p build cache keep …│
+│  Report and fix lim│Specialist review through the concurrency lens: shared state and ordering. L│                    │
+│  scratch_bytes: 429│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│Review lens override│                                                                            │                    │
+│0 project overrides ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved project category code; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Build cache · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Mouse: Enabled                                                                                                      │
+│  Planner approval: Review required                                                                                   │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│  Delivery: Direct push · remote or base branch not set                                                               │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 0 enabled of 0                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: unconfigured [unset]                                                                                │
+│  Execution model: unconfigured [unset]                                                                               │
+│  Review model: claude/fallback / high [user defaults]                                                                │
+│  Validation model: unconfigured [unset]                                                                              │
+│  Remediation model: unconfigured [unset]                                                                             │
+│  Operator model: unconfigured [unset]                                                                                │
+│  Work categories: 1 project override · 0 user · 2 built-in                                                           │
+│  Review lens overrides: 1 project override · 0 user · 2 built-in                                                     │
+│› Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
+│  Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│Build cache                                                                                                           │
+│printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep build cache     │
+│keep build cache keep build cache keep build cache keep build cache keep build cache  cache-command-tail              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved project lens concurrency; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Report and fix limits · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Mouse: Enabled                                                                                                      │
+│  Planner approval: Review required                                                                                   │
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
+│  Delivery: Direct push · remote or base branch not set                                                               │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 0 enabled of 0                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: unconfigured [unset]                                                                                │
+│  Execution model: unconfigured [unset]                                                                               │
+│  Review model: claude/fallback / high [user defaults]                                                                │
+│  Validation model: unconfigured [unset]                                                                              │
+│  Remediation model: unconfigured [unset]                                                                             │
+│  Operator model: unconfigured [unset]                                                                                │
+│  Work categories: 1 project override · 0 user · 2 built-in                                                           │
+│  Review lens overrides: 1 project override · 0 user · 2 built-in                                                     │
+│  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
+│› Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│Report and fix limits                                                                                                 │
+│Report 0.50 min · fix 1.50 min                                                                                        │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved project lens concurrency; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Profile model explains fallback · 120x36 · keyboard+mouse
+ run-000000   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 0
+ Queue · no queued work
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · Defaults for new projects ──────────────────────────────────────────────────────────────────────────────────╮
+│  Agent network: Off                                                                                                  │
+│  Baseline checks: On                                                                                                 │
+│  Check timeout: 600000 ms                                                                                            │
+│  Planner approval: Review required                                                                                   │
+│  Git delivery mode: Direct push                                                                                      │
+│  Default profile: Preset                                                                                             │
+│  Planning model: unconfigured [unset]                                                                                │
+│  Execution model: unconfigured [unset]                                                                               │
+│› Review model: claude/profile-review / high [profile Preset]                                                         │
+│  Validation model: unconfigured [unset]                                                                              │
+│  Remediation model: unconfigured [unset]                                                                             │
+│  Operator model: unconfigured [unset]                                                                                │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│Review model                                                                                                          │
+│claude/profile-review / high [profile Preset]                                                                         │
+│                                                                                                                      │
+│The profile supplies this value. The form edits the user fallback.                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Saved project lens concurrency; only tasks defined afterwards use it
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

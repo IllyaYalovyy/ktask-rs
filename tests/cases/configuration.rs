@@ -156,7 +156,12 @@ fn real_git_delivery_form_supports_keyboard_and_mouse() -> Result {
         } else {
             t.send(" \t\x01upstream\t\x01trunk\x13")?;
         }
-        let saved = screen(&t, mouse, "Delivery: direct via upstream/trunk")?;
+        let saved = screen_with_text(
+            &t,
+            mouse,
+            "Delivery: direct via upstream/trunk",
+            "Delivery: Direct push via upstream/trunk",
+        )?;
         crate::support::record("GIT DELIVERY CONFIG", mouse, &saved);
         let config = service(root)?.delivery_config()?;
         assert_eq!(
@@ -188,13 +193,10 @@ fn offline_setup(root: &Path) -> Result {
     Ok(())
 }
 fn screen(t: &Terminal, mouse: bool, label: &str) -> Result<String> {
-    let rendered = t.screen(label, |s| {
-        if label == "Project checks" {
-            s.contains("╭ Project checks ")
-        } else {
-            s.contains(label)
-        }
-    })?;
+    screen_with_text(t, mouse, label, label)
+}
+fn screen_with_text(t: &Terminal, mouse: bool, label: &str, wait_text: &str) -> Result<String> {
+    let rendered = t.screen(label, |s| s.contains(wait_text))?;
     crate::support::record(label, mouse, &rendered);
     Ok(rendered)
 }
@@ -217,10 +219,11 @@ fn open(t: &mut Terminal, mouse: bool, key: &str, label: &str, title: &str) -> R
     Ok(())
 }
 fn apply(t: &mut Terminal, mouse: bool) -> Result {
+    apply_with_message(t, mouse, "Project configuration saved")
+}
+fn apply_with_message(t: &mut Terminal, mouse: bool, message: &str) -> Result {
     activate(t, mouse, "\x13", "Apply")?;
-    let rendered = t.screen("saved", |s| {
-        s.contains("Project configuration saved") && !s.contains("[Apply]")
-    })?;
+    let rendered = t.screen("saved", |s| s.contains(message) && !s.contains("[Apply]"))?;
     crate::support::record("Project configuration saved", mouse, &rendered);
     Ok(())
 }
@@ -353,7 +356,8 @@ fn real_configuration_forms_mouse_keyboard_restart_and_validation() -> Result {
         screen(&t, mouse, "Check needs a name")?;
         assert!(service(root)?.project_checks()?.is_empty());
         cancel(&mut t, mouse)?;
-        open(&mut t, mouse, "c", "c Checks", "Project checks")?;
+        activate(&mut t, mouse, "c", "c Checks")?;
+        screen_with_text(&t, mouse, "Project checks", "╭ Project checks ")?;
         open(&mut t, mouse, "\r", "Apply", "Edit project check")?;
         t.send("build")?;
         activate(&mut t, mouse, "\t", "Command")?;
@@ -1017,7 +1021,8 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
 }
 
 fn verify_quick_check(t: &mut Terminal, mouse: bool, service: &Service) -> Result {
-    open(t, mouse, "c", "c Checks", "Project checks")?;
+    activate(t, mouse, "c", "c Checks")?;
+    screen_with_text(t, mouse, "Project checks", "╭ Project checks ")?;
     open(t, mouse, "\r", "Apply", "Edit project check")?;
     if mouse {
         t.click("Name")?;
@@ -1354,7 +1359,7 @@ fn real_stale_user_defaults_form_keeps_a_newer_model_with_keyboard_and_mouse() -
             "{reopened}"
         );
         edit_timeout(&mut t, "77000")?;
-        apply(&mut t, mouse)?;
+        apply_with_message(&mut t, mouse, "User defaults saved")?;
         assert_eq!(other.user_defaults()?.check_timeout_ms, 77_000);
         assert_eq!(other.user_defaults()?.version, saved.version + 1);
         assert_eq!(other.new_project_defaults()?[2], newer);
@@ -1391,7 +1396,7 @@ pub(super) fn select_setting(t: &mut Terminal, mouse: bool, name: &str) -> Resul
 
 #[test]
 fn configuration_scope_browser_edits_effective_settings() -> Result {
-    use ktask_rs_mk3::application::ModelConfig;
+    use ktask_rs_mk3::application::resource_limits::{LimitChange, LimitScope};
 
     for (cols, rows) in [(70, 22), (120, 36)] {
         for mouse in [false, true] {
@@ -1420,9 +1425,31 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
             let mut simplicity = saved.lens("simplicity")?.unwrap().lens;
             simplicity.scope = Scope::User;
             saved.save_lens(Scope::User, None, &simplicity)?;
+            let scratch_limit = saved
+                .resource_limits()?
+                .into_iter()
+                .find(|setting| setting.limit.name() == "scratch_entries")
+                .unwrap()
+                .limit;
+            saved.set_resource_limit(
+                LimitScope::Project,
+                scratch_limit,
+                LimitChange {
+                    value: Some(Some(65_000)),
+                    ceiling: None,
+                },
+                None,
+            )?;
 
             let open = |t: &mut Terminal| activate(t, mouse, "\r", "Enter Edit");
-            let mut t = Terminal::open_real(BIN, root, cols, rows)?;
+            let mut t = Terminal::open_project_with_env(
+                BIN,
+                root,
+                root,
+                cols,
+                rows,
+                &[("KTASK_RUNNER_LOG_BYTES", "45000")],
+            )?;
             t.screen("project open", |s| s.contains("No current task"))?;
             activate(&mut t, mouse, "4", "4 Config")?;
             t.screen("scope tabs", |s| {
@@ -1473,7 +1500,7 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
             })?;
             activate(&mut t, mouse, "\x13", "Apply")?;
             let defaults = t.screen("new default saved", |s| {
-                s.contains("› Check timeout: 45000 ms")
+                s.contains("› Check timeout: 45000 ms") && s.contains("User defaults saved")
             })?;
             support::record("New project default saved", mouse, &defaults);
 
@@ -1488,11 +1515,20 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
                 let heading = format!("╭ {title}");
                 let editor = t.screen(title, |s| s.contains(&heading))?;
                 support::record(title, mouse, &editor);
+                if name == "Review lens templates" {
+                    activate(&mut t, mouse, " ", "< New lens >")?;
+                    t.screen("shared lens selected", |s| {
+                        s.contains("< 1. concurrency (built-in) >")
+                    })?;
+                    activate(&mut t, mouse, "\r", "Apply")?;
+                    screen(&t, mouse, "╭ Lens concurrency (built-in)")?;
+                }
                 activate(&mut t, mouse, "\x1b", "Cancel")?;
                 t.screen("back in shared settings", |s| {
                     s.contains("╭ Config · Shared instance") && !s.contains(&heading)
                 })?;
             }
+            edit_shared_limit_after_stale_save(&mut t, mouse, &mut saved)?;
             let original = select_setting(&mut t, mouse, "output_rows")?;
             support::record("Shared output limit setting", mouse, &original);
             open(&mut t)?;
@@ -1530,9 +1566,20 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
             })?;
             activate(&mut t, mouse, "\x13", "Apply")?;
             let shared = t.screen("shared value saved", |s| {
-                s.contains("› output_rows: 12345 / 49380 [instance default]")
+                s.contains("› output_rows: 12345 rows [instance default]")
+                    && s.contains("Ceiling: 49380 rows")
             })?;
             support::record("Shared output limit saved", mouse, &shared);
+            let overridden = select_setting(&mut t, mouse, "runner_log_bytes")?;
+            assert!(
+                overridden.contains("› runner_log_bytes: 45000 bytes [environment]"),
+                "{overridden}"
+            );
+            support::record(
+                "Shared limit shows environment override",
+                mouse,
+                &overridden,
+            );
 
             activate(&mut t, mouse, "\x1b[D", "Defaults for new projects")?;
             t.screen("default selection preserved", |s| {
@@ -1589,7 +1636,8 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
             }
             let project_limit = select_setting(&mut t, mouse, "output_rows")?;
             assert!(
-                project_limit.contains("12345 / 49380 [instance default]"),
+                project_limit.contains("12345 rows [instance default]")
+                    && project_limit.contains("Ceiling: 49380 rows"),
                 "{project_limit}"
             );
             support::record(
@@ -1598,6 +1646,11 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
                 &project_limit,
             );
             quit(&mut t)?;
+            let persisted = service(root)?.resource_limit(scratch_limit)?;
+            assert_eq!(
+                (persisted.project.value, persisted.instance.value),
+                (Some(65_000), Some(75_000))
+            );
 
             let next_root = root.join("other-project");
             std::fs::create_dir(&next_root)?;
@@ -1623,5 +1676,256 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
             }
         }
     }
+    Ok(())
+}
+
+fn edit_shared_limit_after_stale_save(
+    t: &mut Terminal,
+    mouse: bool,
+    saved: &mut Service,
+) -> Result {
+    use ktask_rs_mk3::application::resource_limits::{LimitChange, LimitScope};
+
+    let scratch_limit = saved
+        .resource_limits()?
+        .into_iter()
+        .find(|setting| setting.limit.name() == "scratch_entries")
+        .unwrap()
+        .limit;
+    select_setting(t, mouse, "scratch_entries")?;
+    activate(t, mouse, "\r", "Enter Edit")?;
+    let editor = t.screen("shared editor leads with instance value", |s| {
+        s.contains("Instance value: 200000 entries (built-in)")
+            && s.contains("This project: 65000 entries (project override)")
+            && s.contains("Instance default value")
+            && !s.contains("Project value (blank")
+    })?;
+    support::record(
+        "Shared limit editor distinguishes project override",
+        mouse,
+        &editor,
+    );
+    saved.set_resource_limit(
+        LimitScope::Instance,
+        scratch_limit,
+        LimitChange {
+            value: Some(Some(70_000)),
+            ceiling: None,
+        },
+        None,
+    )?;
+    t.send("\x0175000")?;
+    activate(t, mouse, "\x13", "Apply")?;
+    t.screen("stale shared edit rejected", |s| {
+        s.contains("The limit changed; read it again")
+    })?;
+    let setting = saved.resource_limit(scratch_limit)?;
+    assert_eq!(
+        (setting.project.value, setting.instance.value),
+        (Some(65_000), Some(70_000))
+    );
+    activate(t, mouse, "\x1b", "Cancel")?;
+    t.screen("updated shared default", |s| {
+        s.contains("› scratch_entries: 70000 entries [instance default]") && !s.contains("[Apply]")
+    })?;
+    activate(t, mouse, "\r", "Enter Edit")?;
+    t.screen("reopened shared limit editor", |s| {
+        field(s, "Instance default value").contains("70000")
+    })?;
+    t.send("\x0175000")?;
+    activate(t, mouse, "\x13", "Apply")?;
+    t.screen("retried shared edit saved", |s| {
+        s.contains("› scratch_entries: 75000 entries [instance default]") && !s.contains("[Apply]")
+    })?;
+    Ok(())
+}
+
+#[test]
+fn configuration_project_rows_explain_saved_and_effective_values() -> Result {
+    use ktask_rs_mk3::application::categories::Scope;
+
+    for (cols, rows) in [(70, 22), (120, 36)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            offline_setup(root)?;
+            let db = Database::open_in(&root.join("state/ktask-dev"))?;
+            db.connection().execute(
+                "UPDATE user_defaults SET delivery_mode='direct',planner_approval='review_required'",
+                [],
+            )?;
+            let mut saved = service(root)?;
+            let mut other = open_project(root, "other-project")?;
+            other.set_storage_policy(other.retention_policy()?, 10, 2_097_152, 900)?;
+            let report = saved.investigation_limits()?;
+            saved.save_investigation_limits(report.version, 30_000, report.cost_limit_microusd)?;
+            let fix = saved.fix_limits()?;
+            saved.save_fix_limits(fix.version, 90_000, fix.cost_limit_microusd)?;
+            let mut models = saved.new_project_defaults()?;
+            models[2] = claude("fallback");
+            saved.save_new_project_defaults(&models)?;
+            models[2] = claude("profile-review");
+            saved.create_profile("Preset", &models)?;
+            saved.set_default_profile(Some("Preset"))?;
+            let cache = format!(
+                "printf '%s' {} cache-command-tail",
+                "keep build cache ".repeat(11)
+            );
+            db.connection().execute(
+                "UPDATE projects SET cache_maintenance_command=?1 WHERE id=?2",
+                rusqlite::params![cache, saved.project_id],
+            )?;
+
+            let mut t = Terminal::open_real(BIN, root, cols, rows)?;
+            t.screen("project open", |s| s.contains("No current task"))?;
+            activate(&mut t, mouse, "4", "4 Config")?;
+            t.screen("saved project switches", |s| {
+                s.contains("Agent network: Off") && s.contains("Check before task: On")
+            })?;
+            t.send("\x1b[18~")?; // F7
+            let paused_mouse = t.screen("session mouse disabled", |s| {
+                s.contains("Mouse capture off") && s.contains("› Mouse: Enabled")
+            })?;
+            support::record("Saved mouse preference after F7", mouse, &paused_mouse);
+            t.send("\x1b[18~")?;
+            t.screen("capture restored", |s| s.contains("Mouse capture on"))?;
+
+            for (name, text) in [
+                ("Delivery", "Direct push · remote or base branch not set"),
+                (
+                    "Storage",
+                    "Effective budget: 2097152 bytes · 900 files/directories",
+                ),
+            ] {
+                let selected = select_setting(&mut t, mouse, name)?;
+                assert!(selected.contains(text), "{selected}");
+                support::record(name, mouse, &selected);
+            }
+            let open = |t: &mut Terminal| activate(t, mouse, "\r", "Enter Edit");
+            select_setting(&mut t, mouse, "Project profile")?;
+            open(&mut t)?;
+            screen(&t, mouse, "< No profile for this project >")?;
+            activate(&mut t, mouse, "\x1b", "Cancel")?;
+            t.screen("profile closed", |s| {
+                s.contains("› Project profile: None") && !s.contains("╭ Model profiles")
+            })?;
+
+            project_template_scope(
+                &mut t,
+                mouse,
+                "Work categories",
+                "New category",
+                &["< 1. code (built-in, checks apply) >"],
+                "Category code (built-in)",
+            )?;
+            project_template_scope(
+                &mut t,
+                mouse,
+                "Review lens overrides",
+                "New lens",
+                &[
+                    "< Project default lenses >",
+                    "< 1. concurrency (built-in) >",
+                ],
+                "Lens concurrency (built-in)",
+            )?;
+            assert_eq!(
+                saved.category("code")?.unwrap().category.scope,
+                Scope::Project
+            );
+            assert_eq!(
+                saved.lens("concurrency")?.unwrap().lens.scope,
+                Scope::Project
+            );
+            assert_eq!(
+                other.category("code")?.unwrap().category.scope,
+                Scope::BuiltIn
+            );
+            assert_eq!(
+                other.lens("concurrency")?.unwrap().lens.scope,
+                Scope::BuiltIn
+            );
+            for (name, text) in [
+                ("Build cache", "cache-command-tail"),
+                ("Report and fix limits", "Report 0.50 min · fix 1.50 min"),
+            ] {
+                let selected = select_setting(&mut t, mouse, name)?;
+                assert!(selected.contains(text), "{selected}");
+                support::record(name, mouse, &selected);
+            }
+
+            activate(&mut t, mouse, "\x1b[C", "Defaults for new projects")?;
+            t.screen("new project defaults scope", |s| {
+                s.contains("› Agent network: Off") && s.contains("Git delivery mode: Direct push")
+            })?;
+            let profile_model = select_setting(&mut t, mouse, "Review model")?;
+            assert!(
+                profile_model.contains("claude/profile-review / high [profile Preset]")
+                    && profile_model.contains(
+                        "The profile supplies this value. The form edits the user fallback."
+                    ),
+                "{profile_model}"
+            );
+            support::record("Profile model explains fallback", mouse, &profile_model);
+            open(&mut t)?;
+            t.screen("fallback model editor", |s| {
+                s.contains("╭ User defaults for new projects")
+                    && field(s, "review provider/model").contains("claude/fallback")
+            })?;
+            t.send("\x01claude/new-fallback")?;
+            t.screen("fallback model typed", |s| {
+                field(s, "review provider/model").contains("claude/new-fallback")
+            })?;
+            activate(&mut t, mouse, "\x13", "Apply")?;
+            t.screen("fallback saved", |s| {
+                s.contains("User defaults saved")
+                    && s.contains("› Review model: claude/profile-review / high [profile Preset]")
+            })?;
+            assert_eq!(saved.new_project_defaults()?[2], claude("new-fallback"));
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
+fn project_template_scope(
+    t: &mut Terminal,
+    mouse: bool,
+    setting: &str,
+    new: &str,
+    choices: &[&str],
+    built_in: &str,
+) -> Result {
+    let new_choice = format!("< {new} >");
+    select_setting(t, mouse, setting)?;
+    activate(t, mouse, "\r", "Enter Edit")?;
+    t.screen("template list", |s| s.contains(&new_choice))?;
+    activate(t, mouse, "\r", "Apply")?;
+    let title = format!("╭ {new} ");
+    let scope_selected = |s: &str| dfield(s, "Save in").contains("< Project scope >");
+    let form = t.screen(new, |s| s.contains(&title) && scope_selected(s))?;
+    support::record(new, mouse, &form);
+    activate(t, mouse, "\x1b", "Cancel")?;
+    t.screen("back on template setting", |s| {
+        s.contains(&format!("› {setting}:")) && !s.contains(&title)
+    })?;
+    activate(t, mouse, "\r", "Enter Edit")?;
+    t.screen("template list reopened", |s| s.contains(&new_choice))?;
+    let mut current = new_choice.as_str();
+    for &choice in choices {
+        activate(t, mouse, " ", current)?;
+        t.screen(choice, |s| s.contains(choice))?;
+        current = choice;
+    }
+    activate(t, mouse, "\r", "Apply")?;
+    let form = t.screen(built_in, |s| {
+        s.contains(&format!("╭ {built_in}")) && scope_selected(s)
+    })?;
+    support::record(built_in, mouse, &form);
+    activate(t, mouse, "\r", "Apply")?;
+    t.screen("project override saved", |s| {
+        s.contains(&format!("› {setting}: 1 project override"))
+            && !s.contains(&format!("╭ {built_in}"))
+    })?;
     Ok(())
 }

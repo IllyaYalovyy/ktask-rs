@@ -49,9 +49,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
 │  Planner approval: Automatic ╭ Project preferences ───────────────────────────────────────────────────────╮                              │
-│  Agent network: Disabled     │Saved per project in this instance. Keyboard stays available.               │                              │
-│  Baseline checks: Disabled   │This policy controls new breakdown and repair tasks.                        │                              │
-│  Delivery: local via origin/m│Agent network applies to execution and repair workers. On permits network   │                              │
+│  Agent network: Off          │Saved per project in this instance. Keyboard stays available.               │                              │
+│  Check before task: Off      │This policy controls new breakdown and repair tasks.                        │                              │
+│  Delivery: Local             │Agent network applies to execution and repair workers. On permits network   │                              │
 │  Storage: task output · 30 da│access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │                              │
 │  Project checks: 1 enabled of│Claude Code and OpenCode cannot enforce Off, so their writable turns are    │                              │
 │  Project profile: None       │blocked.                                                                    │                              │
@@ -66,17 +66,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 pro│< Off >   click / Space to change                                           │                              │
 │  Build cache: Off            │Check before task                                                           │                              │
 │  Report and fix limits: Repor│< Off >   click / Space to change                                           │                              │
-│  scratch_bytes: 4294967296 / │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  scratch_entries: 200000 / 80│                                                                            │                              │
+│  scratch_bytes: 4294967296 by│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  scratch_entries: 200000 entr│                                                                            │                              │
 │  artifact_file_bytes: 1342177│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │  artifact_attempt_bytes: 1073│                                                                            │                              │
 │  artifact_attempt_files: 4096╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                                                           │
-│  output_rows: 100000 / 400000 [built-in]                                                                                                 │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
 │Mouse                                                                                                                                     │
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [c Checks] [? Help] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

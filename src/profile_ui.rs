@@ -84,7 +84,7 @@ fn models_text(profile: &Profile) -> String {
 }
 
 impl StoredWorkspace {
-    pub(crate) fn open_profiles(&mut self) -> Result<Dialog, String> {
+    pub(crate) fn open_profiles(&mut self, for_project: bool) -> Result<Dialog, String> {
         let service = &self.service;
         let profiles = service.profiles().map_err(|e| e.to_string())?;
         let selected = service.selected_profile().map_err(|e| e.to_string())?;
@@ -139,7 +139,9 @@ impl StoredWorkspace {
         let start = selected
             .as_ref()
             .and_then(|s| profiles.iter().position(|p| p.id == s.id))
-            .map_or(NEW, |index| choices[FIXED + index]);
+            .map_or(if for_project { NONE_HERE } else { NEW }, |index| {
+                choices[FIXED + index]
+            });
         Ok(Dialog::new(
             DialogKind::Profiles(profiles),
             "Model profiles",

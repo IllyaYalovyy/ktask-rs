@@ -7712,7 +7712,7 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
 
             tab(&mut t, mouse, "4 Config")?;
             let config = t.screen("Configuration action line", |s| {
-                bar(s).starts_with("[Enter Edit] [e Preferences]")
+                bar(s).starts_with("[Enter Edit] [Esc Back] [e Preferences]")
             })?;
             support::record("CONFIGURATION ACTIONS", mouse, &config);
             action_line_command(&mut t, mouse, &config, rows, "Enter Edit", "\r")?;

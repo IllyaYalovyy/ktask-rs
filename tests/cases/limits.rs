@@ -381,6 +381,7 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
     let second_limit = "artifact_attempt_bytes";
     let used = setting(&f, second_limit)?["high_water"].as_u64().unwrap();
     f.ok(&["limits", second_limit, "--value", &used.to_string()])?;
+    shared_limit_warning(&f)?;
     let mut expected = 6;
     for (cols, rows) in SIZES.into_iter().chain([(70, 22)]) {
         for mouse in [false, true] {
@@ -410,7 +411,7 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
             ];
             for pair in names.windows(2) {
                 if mouse {
-                    t.click_after("Limit to edit", pair[0])?;
+                    t.click(&format!("< {} >", pair[0]))?;
                 } else {
                     t.send(" ")?;
                 }
@@ -472,6 +473,61 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
             t.finish()?;
             // Still under twice the four files used, so the warning stays.
             expected = if expected == 7 { 4 } else { expected + 1 };
+        }
+    }
+    Ok(())
+}
+
+fn shared_limit_warning(f: &Fixture) -> Result {
+    for (cols, rows) in [(70, 22), (120, 36)] {
+        for mouse in [false, true] {
+            let limit = "artifact_attempt_files";
+            f.ok(&["limits", limit, "--value", "12", "--instance"])?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            let activate = |t: &mut Terminal, key, label| {
+                if mouse {
+                    t.click_action(label)
+                } else {
+                    t.send(key)
+                }
+            };
+            t.screen("project opened", |s| s.contains("Queue complete"))?;
+            activate(&mut t, "4", "4 Config")?;
+            t.screen("project configuration", |s| {
+                s.contains("╭ Config · This project")
+            })?;
+            activate(&mut t, "\x1b[C", "Defaults for new projects")?;
+            let defaults = t.screen("warning on defaults", |s| {
+                s.contains("╭ Config · Defaults for new projects")
+                    && s.contains("Limit warnings: 1 · see This project")
+            })?;
+            crate::support::record(
+                "Defaults show project limit warning count",
+                mouse,
+                &defaults,
+            );
+            activate(&mut t, "\x1b[C", "Shared instance")?;
+            t.screen("shared configuration", |s| {
+                s.contains("╭ Config · Shared instance")
+            })?;
+            crate::configuration::select_setting(&mut t, mouse, limit)?;
+            activate(&mut t, "\r", "Enter Edit")?;
+            t.screen("shared limit form", |s| {
+                s.contains("Instance default value")
+            })?;
+            t.send("\x016")?;
+            activate(&mut t, "\x13", "Apply")?;
+            let shared = t.screen("warning after shared save", |s| {
+                s.contains("Saved artifact_attempt_files: 6 files")
+                    && s.contains("Limit warnings: 2 · see This project")
+            })?;
+            crate::support::record(
+                "Shared save shows project limit warning count",
+                mouse,
+                &shared,
+            );
+            t.send("q")?;
+            t.finish()?;
         }
     }
     Ok(())

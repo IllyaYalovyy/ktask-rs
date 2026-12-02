@@ -1292,7 +1292,9 @@ fn stopped_checkpoint_delivery_change_runs_from_real_pty_with_keyboard_and_mouse
         } else {
             t.send("  \x13")?;
         }
-        let saved = t.screen("local delivery saved", |s| s.contains("Delivery: local"))?;
+        let saved = t.screen("local delivery saved", |s| {
+            s.contains("Delivery: Local") && !s.contains("╭ Git delivery")
+        })?;
         if mouse {
             t.click("1 Current")?;
             t.screen("current navigation", |s| s.contains("r Run"))?;

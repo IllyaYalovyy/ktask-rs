@@ -62,8 +62,8 @@ pub(crate) fn from_line(line: &str) -> String {
     out
 }
 
-pub(crate) fn scope_label(scope: Scope) -> &'static str {
-    if scope == Scope::Project {
+pub(crate) fn scope_label(scope: Scope, project_scope: bool) -> &'static str {
+    if project_scope || scope == Scope::Project {
         PROJECT
     } else {
         USER
@@ -129,7 +129,11 @@ fn help_text() -> String {
 }
 
 impl StoredWorkspace {
-    pub(crate) fn open_categories(&mut self, shared: bool) -> Result<Dialog, String> {
+    pub(crate) fn open_categories(
+        &mut self,
+        shared: bool,
+        project_scope: bool,
+    ) -> Result<Dialog, String> {
         let entries = if shared {
             self.service.shared_categories()
         } else {
@@ -173,7 +177,10 @@ impl StoredWorkspace {
             help_text()
         );
         Ok(Dialog::new(
-            DialogKind::Categories(entries),
+            DialogKind::Categories {
+                entries,
+                project_scope,
+            },
             if shared {
                 "Shared work categories"
             } else {
@@ -185,7 +192,13 @@ impl StoredWorkspace {
     }
 }
 
-fn form(expected: Option<Entry>, base: &Category, from_template: bool, task_note: &str) -> Dialog {
+fn form(
+    expected: Option<Entry>,
+    base: &Category,
+    from_template: bool,
+    task_note: &str,
+    project_scope: bool,
+) -> Dialog {
     let stored = expected
         .as_ref()
         .is_some_and(|e| e.category.scope != Scope::BuiltIn);
@@ -201,7 +214,11 @@ fn form(expected: Option<Entry>, base: &Category, from_template: bool, task_note
             &actions.iter().map(String::as_str).collect::<Vec<_>>(),
             SAVE,
         ),
-        Field::choice(SCOPE, &[USER, PROJECT], scope_label(base.scope)),
+        Field::choice(
+            SCOPE,
+            &[USER, PROJECT],
+            scope_label(base.scope, project_scope),
+        ),
         Field::choice(
             CHECKS,
             &[APPLY, SKIP],
@@ -318,18 +335,27 @@ impl StoredWorkspace {
         dialog: &mut Dialog,
     ) -> Result<bool, String> {
         match &dialog.kind {
-            DialogKind::Categories(entries) => {
+            DialogKind::Categories {
+                entries,
+                project_scope,
+            } => {
                 let position = chosen_position(dialog, OPEN, "Select a category")?;
                 let note = preview_task(screen).3;
                 if position == 0 {
                     let base = builtin::named(builtin::CODE).expect("code is built in");
-                    *dialog = form(None, &base, true, &note);
+                    *dialog = form(None, &base, true, &note, *project_scope);
                 } else {
                     let entry = entries
                         .get(position - FIXED)
                         .ok_or("Category is no longer listed; reopen the list")?
                         .clone();
-                    *dialog = form(Some(entry.clone()), &entry.category, false, &note);
+                    *dialog = form(
+                        Some(entry.clone()),
+                        &entry.category,
+                        false,
+                        &note,
+                        *project_scope,
+                    );
                 }
                 Ok(false)
             }

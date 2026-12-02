@@ -483,6 +483,9 @@ impl App {
             | Action::ProjectLensDefaults
             | Action::SharedCategories
             | Action::SharedLenses
+            | Action::ProjectCategories
+            | Action::ProjectLenses
+            | Action::ProjectProfile
             | Action::RaiseResume
             | Action::BuildCache
             | Action::Import

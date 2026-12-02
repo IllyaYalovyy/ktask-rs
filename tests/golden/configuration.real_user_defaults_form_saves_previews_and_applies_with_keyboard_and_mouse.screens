@@ -79,9 +79,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Disabled                                                                         │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: local                                                                                 │
+│  Agent network: Off                                                                              │
+│  Check before task: On                                                                           │
+│  Delivery: Local                                                                                 │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -96,14 +96,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects · 100x70 · keyboard+mouse
@@ -151,7 +151,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
 │  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Baseline│Model changes also affect existing projects that inherit those models.      │          │
+│  Check be│Model changes also affect existing projects that inherit those models.      │          │
 │  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
 │  Storage:│and attempts keep their pinned values.                                      │          │
 │  Project │Blank model clears a role. A profile or project override takes precedence   │          │
@@ -208,7 +208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS FORM · 100x70 · keyboard+mouse
@@ -222,7 +222,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
 │  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Baseline│Model changes also affect existing projects that inherit those models.      │          │
+│  Check be│Model changes also affect existing projects that inherit those models.      │          │
 │  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
 │  Storage:│and attempts keep their pinned values.                                      │          │
 │  Project │Blank model clears a role. A profile or project override takes precedence   │          │
@@ -279,7 +279,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Apply user defaults to this project? · 100x70 · keyboard+mouse
@@ -292,9 +292,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Disabled                                                                         │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: local                                                                                 │
+│  Agent network: Off                                                                              │
+│  Check before task: On                                                                           │
+│  Delivery: Local                                                                                 │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -350,7 +350,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS PREVIEW · 100x70 · keyboard+mouse
@@ -363,9 +363,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: Disabled                                                                         │
-│  Baseline checks: Enabled                                                                        │
-│  Delivery: local                                                                                 │
+│  Agent network: Off                                                                              │
+│  Check before task: On                                                                           │
+│  Delivery: Local                                                                                 │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -421,7 +421,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults applied to this project · 100x70 · keyboard+mouse
@@ -434,9 +434,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -451,14 +451,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -492,7 +492,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Planner approval: Review required · 100x70 · keyboard+mouse
@@ -505,9 +505,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -522,14 +522,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -563,7 +563,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
@@ -577,7 +577,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
 │  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Baseline│Model changes also affect existing projects that inherit those models.      │          │
+│  Check be│Model changes also affect existing projects that inherit those models.      │          │
 │  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
 │  Storage:│and attempts keep their pinned values.                                      │          │
 │  Project │Blank model clears a role. A profile or project override takes precedence   │          │
@@ -634,7 +634,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 100x70 · keyboard+mouse
@@ -647,9 +647,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -664,9 +664,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │  artifact╭ Project checks ────────────────────────────────────────────────────────────╮          │
 │  artifact│Select a check, then Apply to edit or enable/disable.                       │          │
 │  output_b│No checks configured.                                                       │          │
@@ -705,7 +705,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 100x70 · keyboard+mouse
@@ -718,9 +718,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -776,7 +776,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST CHECK FORM · 100x70 · keyboard+mouse
@@ -789,9 +789,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
@@ -847,7 +847,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 100x70 · keyboard+mouse
@@ -860,9 +860,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 1 enabled of 1                                                                  │
 │  Project profile: None                                                                           │
@@ -877,14 +877,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
-│  artifact_attempt_bytes: 1073741824 / 4294967296 [built-in]                                      │
-│  artifact_attempt_files: 4096 / 16384 [built-in]                                                 │
-│  output_bytes: 67108864 / 268435456 [built-in]                                                   │
-│  output_rows: 100000 / 400000 [built-in]                                                         │
-│  runner_log_bytes: 8388608 / 33554432 [built-in]                                                 │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                      │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -918,7 +918,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project checks · 100x70 · keyboard+mouse
@@ -931,9 +931,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 1 enabled of 1                                                                  │
 │  Project profile: None                                                                           │
@@ -948,9 +948,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
 │  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_bytes: 4294967296 / 17179869184 [built-in]                                              │
-│  scratch_entries: 200000 / 800000 [built-in]                                                     │
-│  artifact_file_bytes: 134217728 / 536870912 [built-in]                                           │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │  artifact╭ Project checks ────────────────────────────────────────────────────────────╮          │
 │  artifact│Select a check, then Apply to edit or enable/disable.                       │          │
 │  output_b│check [enabled]: true                                                       │          │
@@ -989,7 +989,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #2 · 100x70 · keyboard+mouse
@@ -1002,9 +1002,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 1 enabled of 1                                                                  │
 │  Project profile: None                                                                           │
@@ -1060,7 +1060,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 100x70 · keyboard+mouse
@@ -1073,9 +1073,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent network: Enabled                                                                          │
-│  Baseline checks: Disabled                                                                       │
-│  Delivery: direct                                                                                │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 1 enabled of 1                                                                  │
 │  Project profile: None                                                                           │
@@ -1131,7 +1131,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 80x24 · keyboard+mouse
@@ -1169,9 +1169,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
 │  Planner approval: Review required                                           │
-│  Agent network: Enabled                                                      │
-│  Baseline checks: Disabled                                                   │
-│  Delivery: direct                                                            │
+│  Agent network: On                                                           │
+│  Check before task: Off                                                      │
+│  Delivery: Direct push · remote or base branch not set                       │
 │  Storage: task output · 30 days retention                                    │
 │  Project checks: 2 enabled of 2                                              │
 │  Project profile: None                                                       │
@@ -1181,6 +1181,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                       │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
