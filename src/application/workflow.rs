@@ -195,9 +195,7 @@ impl Service {
         self.db.connection().execute(
             "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
              SELECT project_id,task_id,id,?3,'workflow.publish','info','Publishing verified checkpoint'
-             FROM attempts WHERE id=?1 AND execution_token=?2 AND state='running'
-             AND coalesce((SELECT kind FROM events WHERE attempt_id=?1
-                 AND kind IN ('workflow.publish','workflow.recheck') ORDER BY id DESC LIMIT 1),'')<>'workflow.publish'",
+             FROM attempts WHERE id=?1 AND execution_token=?2 AND state='running'",
             params![run.attempt,run.token,now_ms()],
         )?;
         Ok(())
@@ -271,31 +269,102 @@ struct AttemptRow {
     outcome: Option<String>,
 }
 
-enum DeliveryChange {
-    Receipt(delivery::Stage),
-    Publish,
-    Recheck,
-    Repair,
-    Integrate,
+struct DeliveryVisit {
+    stage: Stage,
+    state: State,
+    start: Option<i64>,
+    end: Option<i64>,
 }
 
-type DeliveryBoundary = (i64, DeliveryChange);
+#[derive(Default)]
+struct Stages {
+    last: Option<Stage>,
+    delivery_start: Option<i64>,
+    delivery: Vec<DeliveryVisit>,
+}
+
+impl Stages {
+    fn open(&self) -> Option<Stage> {
+        self.delivery_start.and(self.last)
+    }
+
+    fn close_delivery(&mut self, state: State, at: Option<i64>) {
+        if let Some(stage) = self.open() {
+            self.delivery.push(DeliveryVisit {
+                stage,
+                state,
+                start: self.delivery_start.take(),
+                end: at,
+            });
+        }
+    }
+
+    fn enter(&mut self, stage: Stage, at: i64) {
+        self.close_delivery(State::Interrupted, Some(at));
+        self.last = Some(stage);
+    }
+
+    fn start_delivery(&mut self, stage: Stage, at: i64) {
+        self.enter(stage, at);
+        self.delivery_start = Some(at);
+    }
+
+    fn pass_delivery(&mut self, stage: Stage, at: i64) {
+        if self.open() == Some(stage) {
+            self.close_delivery(State::Passed, Some(at));
+        } else {
+            self.enter(stage, at);
+            self.delivery.push(DeliveryVisit {
+                stage,
+                state: State::Passed,
+                start: None,
+                end: Some(at),
+            });
+        }
+    }
+
+    fn receipt(&mut self, receipt: delivery::Stage, mode: Option<Delivery>, at: i64) {
+        use delivery::Stage as D;
+        match receipt {
+            D::Checkpointing
+                if !matches!(self.open(), Some(Stage::Commit | Stage::Push | Stage::Pr)) =>
+            {
+                self.start_delivery(Stage::Commit, at);
+            }
+            D::Integrating if self.open() != Some(Stage::Sync) => {
+                self.start_delivery(Stage::Sync, at);
+            }
+            D::Checkpointed if self.open() == Some(Stage::Commit) => {
+                self.pass_delivery(Stage::Commit, at);
+            }
+            D::Pushed if self.open() != Some(Stage::Pr) => {
+                self.pass_delivery(Stage::Push, at);
+                if mode == Some(Delivery::Pr) {
+                    self.start_delivery(Stage::Pr, at);
+                }
+            }
+            D::PrReady => self.pass_delivery(Stage::Pr, at),
+            _ => {}
+        }
+    }
+}
 
 struct Events {
     phase_events: Vec<PhaseEvent>,
     loops: Vec<Loop>,
-    boundaries: Vec<DeliveryBoundary>,
+    stages: Stages,
+    prepared_at: Option<i64>,
     waits: Vec<(i64, i64)>,
     wait: Option<i64>,
 }
 
-fn events(db: &Connection, attempt: i64) -> Result<Events> {
+fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Events> {
     let mut phase_events = Vec::new();
     let mut loops = Vec::new();
-    let mut boundaries = Vec::new();
+    let mut stages = Stages::default();
+    let mut prepared_at = None;
     let mut waits = Vec::new();
     let mut wait = None;
-    let mut last_stage = None;
     let mut statement = db.prepare_cached(
         "SELECT id,occurred_at_ms,kind,message,workflow_key FROM events WHERE attempt_id=?1 AND
          kind IN ('workflow.progress','workflow.delivery','workflow.publish','workflow.recheck',
@@ -330,19 +399,25 @@ fn events(db: &Connection, attempt: i64) -> Result<Events> {
                     continuing.is_none() && previous.is_some_and(|p| p.phase == event.phase);
                 if (repair_transition || reserved_repair) && !event.why.is_empty() {
                     loops.push(Loop {
-                        from: last_stage,
+                        from: stages.last,
                         to: Stage::Repair,
                         reason: event.why.clone(),
                         at,
                     });
-                }
-                if let Some(stage) = Stage::phase(event.phase) {
-                    last_stage = Some(stage);
+                    if event.phase == Phase::Complete {
+                        // Supervisor repair reserves its round without changing the saved
+                        // phase. The next delivery intent starts a new visit.
+                        stages.close_delivery(State::Failed, Some(at));
+                        stages.enter(Stage::Repair, at);
+                    }
                 }
                 match event.phase {
-                    Phase::Fix => boundaries.push((at, DeliveryChange::Repair)),
-                    Phase::Integrate => boundaries.push((at, DeliveryChange::Integrate)),
-                    _ => {}
+                    Phase::Integrate => stages.receipt(delivery::Stage::Integrating, mode, at),
+                    phase => {
+                        if let Some(stage) = Stage::phase(phase) {
+                            stages.enter(stage, at);
+                        }
+                    }
                 }
                 phase_events.push(event);
             }
@@ -357,7 +432,10 @@ fn events(db: &Connection, attempt: i64) -> Result<Events> {
                     reason: reason.to_owned(),
                     at,
                 });
-                last_stage = Some(Stage::Verify);
+                if matches!(stages.open(), Some(Stage::Sync | Stage::Commit)) {
+                    stages.close_delivery(State::Passed, Some(at));
+                }
+                stages.enter(Stage::Verify, at);
                 phase_events.push(PhaseEvent {
                     id,
                     at,
@@ -366,17 +444,22 @@ fn events(db: &Connection, attempt: i64) -> Result<Events> {
                     round: None,
                     why: String::new(),
                 });
-                boundaries.push((at, DeliveryChange::Recheck));
             }
             "workflow.delivery" => {
                 if let Some(stage) = delivery::Stage::parse(&message) {
-                    if stage == delivery::Stage::Integrating {
-                        last_stage = Some(Stage::Sync);
+                    if stage == delivery::Stage::Work {
+                        prepared_at.get_or_insert(at);
                     }
-                    boundaries.push((at, DeliveryChange::Receipt(stage)));
+                    stages.receipt(stage, mode, at);
                 }
             }
-            "workflow.publish" => boundaries.push((at, DeliveryChange::Publish)),
+            "workflow.publish" => {
+                // Publishing can be called again while a push or PR is still being
+                // reconciled. Only a closed visit can be followed by a new one.
+                if !matches!(stages.open(), Some(Stage::Push | Stage::Pr)) {
+                    stages.start_delivery(Stage::Push, at);
+                }
+            }
             "attempt.waiting" | "attempt.paused" => {
                 wait.get_or_insert(at);
             }
@@ -390,7 +473,8 @@ fn events(db: &Connection, attempt: i64) -> Result<Events> {
     Ok(Events {
         phase_events,
         loops,
-        boundaries,
+        stages,
+        prepared_at,
         waits,
         wait,
     })
@@ -426,10 +510,11 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
     let Events {
         phase_events,
         loops,
-        boundaries,
+        mut stages,
+        prepared_at,
         waits,
         wait,
-    } = events(db, attempt)?;
+    } = events(db, attempt, delivery)?;
     let running = state == "running";
     let clock = end.or(wait).or_else(|| running.then(now_ms));
     let elapsed = |start: i64, end: i64| {
@@ -446,22 +531,24 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
         |visit| visit.remediator,
     );
     let producer = producer.map(|visit| visit.stage);
-    let proof = delivery_visits(&mut visits, &boundaries, delivery, clock, elapsed);
-    let setup_end = boundaries
-        .iter()
-        .find_map(|(at, change)| {
-            matches!(change, DeliveryChange::Receipt(delivery::Stage::Work)).then_some(*at)
-        })
-        .or_else(|| {
-            (delivery_stage != Some(delivery::Stage::Preparing))
-                .then(|| {
-                    phase_events
-                        .first()
-                        .map(|p| p.at)
-                        .or_else(|| visits.first().and_then(|v| v.at))
-                })
-                .flatten()
-        });
+    let proof = stages.open();
+    stages.close_delivery(State::Active, clock);
+    let setup_end = prepared_at.or_else(|| {
+        (delivery_stage != Some(delivery::Stage::Preparing))
+            .then(|| {
+                phase_events
+                    .first()
+                    .map(|p| p.at)
+                    .or_else(|| visits.first().and_then(|v| v.at))
+            })
+            .flatten()
+    });
+    visits.extend(stages.delivery.into_iter().map(|record| {
+        let time = record.start.zip(record.end).map(|(a, b)| elapsed(a, b));
+        let mut visit = Visit::new(record.stage, record.state, time);
+        visit.at = record.start.or(record.end);
+        visit
+    }));
     let mut setup = Visit::new(
         Stage::Setup,
         if setup_end.is_some() || state == "succeeded" {
@@ -510,7 +597,11 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
             .as_deref()
             .is_some_and(|o| o.ends_with("no pull request needed"))
     {
-        if let Some(pr) = visits.iter_mut().rev().find(|v| v.stage == Stage::Pr) {
+        if let Some(pr) = visits
+            .iter_mut()
+            .rfind(|v| v.stage == Stage::Pr)
+            .filter(|v| !v.state.is_failure())
+        {
             pr.state = State::Skipped;
             pr.elapsed_ms = None;
         } else {
@@ -526,15 +617,17 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
     } else if delivery_stage == Some(D::Preparing) {
         Some(Stage::Setup)
     } else if phase == Some(Phase::Complete) {
-        proof.or(match delivery_stage {
-            Some(D::Pushed | D::PrReady) if delivery == Some(Delivery::Pr) => Some(Stage::Pr),
-            Some(D::Checkpointed | D::Pushed | D::Verified)
-                if delivery != Some(Delivery::Local) =>
-            {
-                Some(Stage::Push)
-            }
-            _ => Some(Stage::Commit),
-        })
+        proof
+            .or(stages.last.filter(|&stage| stage == Stage::Repair))
+            .or(match delivery_stage {
+                Some(D::Pushed | D::PrReady) if delivery == Some(Delivery::Pr) => Some(Stage::Pr),
+                Some(D::Checkpointed | D::Pushed | D::Verified)
+                    if delivery != Some(Delivery::Local) =>
+                {
+                    Some(Stage::Push)
+                }
+                _ => Some(Stage::Commit),
+            })
     } else {
         phase
             .and_then(Stage::phase)
@@ -642,69 +735,4 @@ fn steps(
             Ok(visit)
         })?
         .collect::<rusqlite::Result<_>>()?)
-}
-
-fn delivery_visits(
-    visits: &mut Vec<Visit>,
-    boundaries: &[DeliveryBoundary],
-    mode: Option<Delivery>,
-    clock: Option<i64>,
-    elapsed: impl Fn(i64, i64) -> i64,
-) -> Option<Stage> {
-    use delivery::Stage as D;
-    let mut open = None;
-    let mut record = |stage, state, start: Option<i64>, end| {
-        let mut visit = Visit::new(stage, state, start.zip(end).map(|(a, b)| elapsed(a, b)));
-        visit.at = start.or(end);
-        visits.push(visit);
-    };
-    for (at, change) in boundaries {
-        let at = *at;
-        let (finished, next) = match change {
-            DeliveryChange::Publish => (None, Some(Stage::Push)),
-            DeliveryChange::Recheck => (
-                open.map(|(stage, _)| stage)
-                    .filter(|stage| matches!(stage, Stage::Sync | Stage::Commit)),
-                None,
-            ),
-            DeliveryChange::Repair if open.is_some_and(|(stage, _)| stage == Stage::Sync) => {
-                (None, None)
-            }
-            DeliveryChange::Receipt(D::Checkpointing)
-                if !matches!(open, Some((Stage::Push | Stage::Pr, _))) =>
-            {
-                (None, Some(Stage::Commit))
-            }
-            DeliveryChange::Receipt(D::Integrating) | DeliveryChange::Integrate
-                if !open.is_some_and(|(stage, _)| stage == Stage::Sync) =>
-            {
-                (None, Some(Stage::Sync))
-            }
-            DeliveryChange::Receipt(D::Checkpointed)
-                if open.is_some_and(|(s, _)| s == Stage::Commit) =>
-            {
-                (Some(Stage::Commit), None)
-            }
-            DeliveryChange::Receipt(D::Pushed) if !matches!(open, Some((Stage::Pr, _))) => (
-                Some(Stage::Push),
-                (mode == Some(Delivery::Pr)).then_some(Stage::Pr),
-            ),
-            DeliveryChange::Receipt(D::PrReady) => (Some(Stage::Pr), None),
-            _ => continue,
-        };
-        if let Some(stage) = finished {
-            let start = open
-                .take()
-                .filter(|(s, _)| *s == stage)
-                .map(|(_, start)| start);
-            record(stage, State::Passed, start, Some(at));
-        } else if let Some((stage, start)) = open.take() {
-            record(stage, State::Interrupted, Some(start), Some(at));
-        }
-        open = next.map(|stage| (stage, at));
-    }
-    if let Some((stage, start)) = open {
-        record(stage, State::Active, Some(start), clock);
-    }
-    open.map(|(stage, _)| stage)
 }

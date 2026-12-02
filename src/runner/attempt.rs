@@ -439,7 +439,7 @@ fn checkpoint(service: &mut Service, run: &Run, ctx: &Context<'_>) -> Result<Che
             .attempt_base(run.task)?
             .ok_or_else(|| Error::Conflict("Attempt baseline missing".into()))?,
     );
-    service.delivery_stage(run, Stage::Checkpointing, Some(&expected_head), None)?;
+    service.begin_checkpoint(run, &expected_head)?;
     match ctx.workspace.checkpoint(
         run.task,
         run.attempt,

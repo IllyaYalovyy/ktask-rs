@@ -1,0 +1,600 @@
+@@ Commit REPAIR RAIL · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History
+ Session: Run one · running · Workflow · Complete · repair round 1/10…
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                   │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
+│→ ✓ Review <t> → ✓ Validate <t> → ✗ Commit <t> → ▶ Repair×2 <t>     │
+│→ ○ Push                                                            │
+│↶ Commit → Repair · The checked release manifest is missing         │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
+│  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
+│• Workflow · Complete · repair   ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Commit REPAIR PATH · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Deliver the approved release                                     │
+│                                                                    │
+│Attempt 1 · Running                                                 │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✗ Commit · failed · <t>                                             │
+│✓ Repair · passed · <t>                                             │
+│↶ Commit → Repair · The checked release manifest is missing         │
+│▶ Repair · active · <t>                                             │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Commit REPAIR RAIL · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
+ Session: Run one · running · Workflow · Complete · repair round 1/10 · Run requested
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                                                                     │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✓ Validate <t> → ✗ Commit <t>              │
+│→ ▶ Repair×2 <t> → ○ Push                                                                                             │
+│↶ Commit → Repair · The checked release manifest is missing                                                           │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
+│  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
+│• Workflow · Complete · repair round 1/10                 ││                                                          │
+│  Why: The checked release manifest is missing            ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Validate · repair round 0/10                 ││                                                          │
+│• Workflow · Review · repair round 0/10                   ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Deliver the approved release                ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Commit REPAIR PATH · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
+ Session: Run one · running · Workflow · Complete · repair round 1/10 · Run requested
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                                                                     │
+│✓ Setup <t> → – Base╭ Attempt workflow ──────────────────────────────────────────────────────────╮it  0s              │
+│→ ▶ Repair×2 <t> → ○│#1 Deliver the approved release                                             │                    │
+│↶ Commit → Repair · │                                                                            │                    │
+│Budget 0 of 3 used  │Attempt 1 · Running                                                         │                    │
+╰────────────────────│✓ Setup · passed · <t>                                                      │────────────────────╯
+╭ Activity · #1 ─────│✓ Implement · passed · <t>                                                  │─────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxx│✓ Verify · passed · <t> · build · executed                                  │ified               │
+│  xxxxxxxx          │✓ Review · passed · <t>                                                     │                    │
+│• Workflow · Complet│✓ Validate · passed · <t>                                                   │                    │
+│  Why: The checked r│✗ Commit · failed · <t>                                                     │                    │
+│• Workflow · Complet│✓ Repair · passed · <t>                                                     │                    │
+│• Workflow · Validat│↶ Commit → Repair · The checked release manifest is missing                 │                    │
+│• Workflow · Review │▶ Repair · active · <t>                                                     │                    │
+│• Workflow · Check ·│                                                                            │                    │
+│• Workflow · Impleme│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│• Current task attem│                                                                            │                    │
+│• #1 created: Delive│[Copy] [Close] [Up] [Down]                                                  │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Commit RETAINED FAILURE · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Deliver the approved release                                     │
+│                                                                    │
+│Attempt 1 · Done                                                    │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✗ Commit · failed · <t>                                             │
+│✓ Repair · passed · <t>                                             │
+│↶ Commit → Repair · The checked release manifest is missing         │
+│× Repair · interrupted · <t>                                        │
+│✓ Repair · passed · <t>                                             │
+│↶ Validate → Verify · Worktree changed since verification ·         │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Commit RETRIED PATH · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│↶ Commit → Repair · The checked release manifest is missing         │
+│× Repair · interrupted · <t>                                        │
+│✓ Repair · passed · <t>                                             │
+│↶ Validate → Verify · Worktree changed since verification ·         │
+│expected tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed    │
+│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A   │
+│release-manifest · rerunning checks, review and validation; repair  │
+│count retained                                                      │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│✓ Push · passed · <t>                                               │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Commit RETRIED PATH · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   | ╭ Attempt workflow ──────────────────────────────────────────────────────────╮
+ Session: Run one · c│#1 Deliver the approved release                                             │ter 1 repair rounds;…
+ History · 1 shown / │                                                                            │
+[f Filter: All] [/ Se│Attempt 1 · Done                                                            │
+╭ History · 1 / 1 · F│✓ Setup · passed · <t>                                                      │────────────────────╮
+│› #1   Done     Deli│✓ Implement · passed · <t>                                                  │ release            │
+│                    │✓ Verify · passed · <t> · build · executed                                  │cess · AI · finished│
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✗ Commit · failed · <t>                                                     │txt containing      │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │↶ Commit → Repair · The checked release manifest is missing                 │                    │
+│                    │× Repair · interrupted · <t>                                                │ntains verified     │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │↶ Validate → Verify · Worktree changed since verification · expected tree   │w tokens + 2 call(s)│
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │                    │
+│                    │release-manifest · rerunning checks, review and validation; repair count    │                    │
+│                    │retained                                                                    │cution / none       │
+│                    │✓ Verify · passed · <t> · build · executed                                  │ / none             │
+│                    │✓ Review · passed · <t>                                                     │lidation / none     │
+│                    │✓ Validate · passed · <t>                                                   │emediation / none   │
+│                    │✓ Commit · passed · <t>                                                     │ctive <t> · waited <t>│
+│                    │✓ Push · passed · <t>                                                       │80 · cache read 120 │
+│                    │                                                                            │tput 30 (+2 call(s) │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │w tokens + 2 call(s)│
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
+│                    │                                                                            │                    │
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Push REPAIR RAIL · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History
+ Session: Run one · running · Workflow · Complete · repair round 1/10…
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                   │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
+│→ ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → ✗ Push <t>         │
+│→ ▶ Repair×2 <t>                                                    │
+│↶ Push → Repair · The checked release manifest is missing           │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
+│  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
+│• Workflow · Complete · repair   ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Push REPAIR PATH · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Deliver the approved release                                     │
+│                                                                    │
+│Attempt 1 · Running                                                 │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│✗ Push · failed · <t>                                               │
+│✓ Repair · passed · <t>                                             │
+│↶ Push → Repair · The checked release manifest is missing           │
+│▶ Repair · active · <t>                                             │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Push REPAIR RAIL · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
+ Session: Run one · running · Workflow · Complete · repair round 1/10 · Run requested
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                                                                     │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → ✗ Push <t> │
+│→ ▶ Repair×2 <t>                                                                                                      │
+│↶ Push → Repair · The checked release manifest is missing                                                             │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
+│  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
+│• Workflow · Complete · repair round 1/10                 ││                                                          │
+│  Why: The checked release manifest is missing            ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Validate · repair round 0/10                 ││                                                          │
+│• Workflow · Review · repair round 0/10                   ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Deliver the approved release                ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Push REPAIR PATH · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
+ Session: Run one · running · Workflow · Complete · repair round 1/10 · Run requested
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worke╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
+│✓ Setup <t> → – Base│#1 Deliver the approved release                                             │it  0s → ✗ Push <t> │
+│→ ▶ Repair×2 <t>    │                                                                            │                    │
+│↶ Push → Repair · Th│Attempt 1 · Running                                                         │                    │
+│Budget 0 of 3 used  │✓ Setup · passed · <t>                                                      │                    │
+╰────────────────────│✓ Implement · passed · <t>                                                  │────────────────────╯
+╭ Activity · #1 ─────│✓ Verify · passed · <t> · build · executed                                  │─────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxx│✓ Review · passed · <t>                                                     │ified               │
+│  xxxxxxxx          │✓ Validate · passed · <t>                                                   │                    │
+│• Workflow · Complet│✓ Commit · passed · <t>                                                     │                    │
+│  Why: The checked r│✗ Push · failed · <t>                                                       │                    │
+│• Workflow · Complet│✓ Repair · passed · <t>                                                     │                    │
+│• Workflow · Complet│↶ Push → Repair · The checked release manifest is missing                   │                    │
+│• Workflow · Complet│▶ Repair · active · <t>                                                     │                    │
+│• Workflow · Complet│                                                                            │                    │
+│• Workflow · Validat│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│• Workflow · Review │                                                                            │                    │
+│• Workflow · Check ·│[Copy] [Close] [Up] [Down]                                                  │                    │
+│• Workflow · Impleme│                                                                            │                    │
+│• Current task attem╰────────────────────────────────────────────────────────────────────────────╯                    │
+│• #1 created: Deliver the approved release                ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Push RETAINED FAILURE · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Deliver the approved release                                     │
+│                                                                    │
+│Attempt 1 · Done                                                    │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│✗ Push · failed · <t>                                               │
+│✓ Repair · passed · <t>                                             │
+│↶ Push → Repair · The checked release manifest is missing           │
+│× Repair · interrupted · <t>                                        │
+│✓ Repair · passed · <t>                                             │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Push RETRIED PATH · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│↶ Push → Repair · The checked release manifest is missing           │
+│× Repair · interrupted · <t>                                        │
+│✓ Repair · passed · <t>                                             │
+│↶ Validate → Verify · Worktree changed since verification ·         │
+│expected tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed    │
+│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A   │
+│release-manifest · rerunning checks, review and validation; repair  │
+│count retained                                                      │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│✓ Push · passed · <t>                                               │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Push RETRIED PATH · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   | ╭ Attempt workflow ──────────────────────────────────────────────────────────╮
+ Session: Run one · c│#1 Deliver the approved release                                             │ter 1 repair rounds;…
+ History · 1 shown / │                                                                            │
+[f Filter: All] [/ Se│Attempt 1 · Done                                                            │
+╭ History · 1 / 1 · F│✓ Setup · passed · <t>                                                      │────────────────────╮
+│› #1   Done     Deli│✓ Implement · passed · <t>                                                  │ release            │
+│                    │✓ Verify · passed · <t> · build · executed                                  │cess · AI · finished│
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✓ Commit · passed · <t>                                                     │txt containing      │
+│                    │✗ Push · failed · <t>                                                       │                    │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │↶ Push → Repair · The checked release manifest is missing                   │ntains verified     │
+│                    │× Repair · interrupted · <t>                                                │                    │
+│                    │✓ Repair · passed · <t>                                                     │w tokens + 2 call(s)│
+│                    │↶ Validate → Verify · Worktree changed since verification · expected tree   │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │                    │
+│                    │release-manifest · rerunning checks, review and validation; repair count    │cution / none       │
+│                    │retained                                                                    │ / none             │
+│                    │✓ Verify · passed · <t> · build · executed                                  │lidation / none     │
+│                    │✓ Review · passed · <t>                                                     │emediation / none   │
+│                    │✓ Validate · passed · <t>                                                   │ctive <t> · waited <t>│
+│                    │✓ Commit · passed · <t>                                                     │80 · cache read 120 │
+│                    │✓ Push · passed · <t>                                                       │tput 30 (+2 call(s) │
+│                    │                                                                            │w tokens + 2 call(s)│
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯tats] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR REPAIR RAIL · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History
+ Session: Run one · running · Workflow · Complete · repair round 1/10…
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                   │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
+│→ ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → ✓ Push <t>         │
+│→ ✗ PR <t> → ▶ Repair×2 <t>                                         │
+│↶ PR → Repair · The checked release manifest is missing             │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
+│  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
+│• Workflow · Complete · repair   ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR REPAIR PATH · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Deliver the approved release                                     │
+│                                                                    │
+│Attempt 1 · Running                                                 │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│✓ Push · passed · <t>                                               │
+│✗ PR · failed · <t>                                                 │
+│✓ Repair · passed · <t>                                             │
+│↶ PR → Repair · The checked release manifest is missing             │
+│▶ Repair · active · <t>                                             │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR REPAIR RAIL · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
+ Session: Run one · running · Workflow · Complete · repair round 1/10 · Run requested
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                                                                     │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → ✓ Push <t> │
+│→ ✗ PR <t> → ▶ Repair×2 <t>                                                                                           │
+│↶ PR → Repair · The checked release manifest is missing                                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
+│  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
+│• Workflow · Complete · repair round 1/10                 ││                                                          │
+│  Why: The checked release manifest is missing            ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Complete · repair round 0/10                 ││                                                          │
+│• Workflow · Validate · repair round 0/10                 ││                                                          │
+│• Workflow · Review · repair round 0/10                   ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Deliver the approved release                ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR REPAIR PATH · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
+ Session: Run one · running · Workflow · Complete · repair round 1/10 · Run requested
+ #1 Deliver the approved release
+ Workflow · Complete · repair round 1/10 · p Pause · s Stop
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Repair · Next: Worke╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
+│✓ Setup <t> → – Base│#1 Deliver the approved release                                             │it  0s → ✓ Push <t> │
+│→ ✗ PR <t> → ▶ Repai│                                                                            │                    │
+│↶ PR → Repair · The │Attempt 1 · Running                                                         │                    │
+│Budget 0 of 3 used  │✓ Setup · passed · <t>                                                      │                    │
+╰────────────────────│✓ Implement · passed · <t>                                                  │────────────────────╯
+╭ Activity · #1 ─────│✓ Verify · passed · <t> · build · executed                                  │─────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxx│✓ Review · passed · <t>                                                     │ified               │
+│  xxxxxxxx          │✓ Validate · passed · <t>                                                   │                    │
+│• Workflow · Complet│✓ Commit · passed · <t>                                                     │                    │
+│  Why: The checked r│✓ Push · passed · <t>                                                       │                    │
+│• Workflow · Complet│✗ PR · failed · <t>                                                         │                    │
+│• Workflow · Complet│✓ Repair · passed · <t>                                                     │                    │
+│• Workflow · Complet│↶ PR → Repair · The checked release manifest is missing                     │                    │
+│• Workflow · Complet│▶ Repair · active · <t>                                                     │                    │
+│• Workflow · Validat│                                                                            │                    │
+│• Workflow · Review │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│• Workflow · Check ·│                                                                            │                    │
+│• Workflow · Impleme│[Copy] [Close] [Up] [Down]                                                  │                    │
+│• Current task attem│                                                                            │                    │
+│• #1 created: Delive╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR RETAINED FAILURE · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Deliver the approved release                                     │
+│                                                                    │
+│Attempt 1 · Done                                                    │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│✓ Push · passed · <t>                                               │
+│✗ PR · failed · <t>                                                 │
+│✓ Repair · passed · <t>                                             │
+│↶ PR → Repair · The checked release manifest is missing             │
+│× Repair · interrupted · <t>                                        │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR RETRIED PATH · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│× Repair · interrupted · <t>                                        │
+│✓ Repair · passed · <t>                                             │
+│↶ Validate → Verify · Worktree changed since verification ·         │
+│expected tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed    │
+│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A   │
+│release-manifest · rerunning checks, review and validation; repair  │
+│count retained                                                      │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│✓ Push · passed · <t>                                               │
+│✓ PR · passed · <t>                                                 │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PR RETRIED PATH · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Attempt workflow ──────────────────────────────────────────────────────────╮
+ No current task   | │#1 Deliver the approved release                                             │
+ Session: Run one · c│                                                                            │ter 1 repair rounds;…
+ History · 1 shown / │Attempt 1 · Done                                                            │
+[f Filter: All] [/ Se│✓ Setup · passed · <t>                                                      │
+╭ History · 1 / 1 · F│✓ Implement · passed · <t>                                                  │────────────────────╮
+│› #1   Done     Deli│✓ Verify · passed · <t> · build · executed                                  │ release            │
+│                    │✓ Review · passed · <t>                                                     │cess · AI · finished│
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✓ Commit · passed · <t>                                                     │                    │
+│                    │✓ Push · passed · <t>                                                       │txt containing      │
+│                    │✗ PR · failed · <t>                                                         │                    │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │↶ PR → Repair · The checked release manifest is missing                     │ntains verified     │
+│                    │× Repair · interrupted · <t>                                                │                    │
+│                    │✓ Repair · passed · <t>                                                     │w tokens + 2 call(s)│
+│                    │↶ Validate → Verify · Worktree changed since verification · expected tree   │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │                    │
+│                    │release-manifest · rerunning checks, review and validation; repair count    │cution / none       │
+│                    │retained                                                                    │ / none             │
+│                    │✓ Verify · passed · <t> · build · executed                                  │lidation / none     │
+│                    │✓ Review · passed · <t>                                                     │emediation / none   │
+│                    │✓ Validate · passed · <t>                                                   │ctive <t> · waited <t>│
+│                    │✓ Commit · passed · <t>                                                     │80 · cache read 120 │
+│                    │✓ Push · passed · <t>                                                       │tput 30 (+2 call(s) │
+│                    │✓ PR · passed · <t>                                                         │w tokens + 2 call(s)│
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
+#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

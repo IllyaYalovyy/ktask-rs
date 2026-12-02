@@ -491,8 +491,24 @@ impl Service {
             params![run.attempt, self.project_id, run.token, Stage::Checkpointed],
         )? == 1, "Delivery adoption ownership lost")
     }
+    pub(crate) fn begin_checkpoint(&self, run: &Run, head: &str) -> Result<()> {
+        let tx = Transaction::new_unchecked(self.db.connection(), TransactionBehavior::Immediate)?;
+        // The transition trigger records a new intent. A retry can already be
+        // Checkpointing, so record that start in the same transaction here.
+        tx.execute(
+            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+             SELECT a.project_id,a.task_id,a.id,?4,'workflow.delivery','info',d.stage
+             FROM attempts a JOIN attempt_delivery d ON d.attempt_id=a.id
+             WHERE a.id=?1 AND a.execution_token=?2 AND a.state='running' AND d.stage=?3",
+            params![run.attempt, run.token, Stage::Checkpointing, now_ms()],
+        )?;
+        self.delivery_stage(run, Stage::Checkpointing, Some(head), None)?;
+        tx.commit()?;
+        Ok(())
+    }
+
     pub fn delivery_stage(
-        &mut self,
+        &self,
         run: &Run,
         stage: Stage,
         checkpoint: Option<&str>,
