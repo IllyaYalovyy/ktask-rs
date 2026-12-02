@@ -68,6 +68,16 @@ fn spawn(paths: &Paths) -> Result<()> {
     Ok(())
 }
 
+/// Current CLI providers accept input between turns. The supervisor calls this
+/// relay when preparing an executor invocation; it carries no recovery authority.
+pub(super) fn forward_discussion(
+    service: &mut Service,
+    run: &crate::application::execution::Run,
+    step: &crate::application::execution::Step,
+) -> Result<String> {
+    service.offer_discussion(run, step)
+}
+
 pub(crate) fn main(instance: Instance) -> ExitCode {
     match watch(instance) {
         Ok(()) => ExitCode::SUCCESS,
@@ -138,7 +148,7 @@ impl Projects {
             match snapshot {
                 Ok(projects) => {
                     self.available
-                        .retain(|id, _| projects.iter().any(|(candidate, _)| candidate == id));
+                        .retain(|id, _| projects.iter().any(|(candidate, ..)| candidate == id));
                     if projects.is_empty() && idle && self.running.is_empty() {
                         return Ok(());
                     }
@@ -177,11 +187,11 @@ impl Projects {
     fn dispatch(
         &mut self,
         paths: &Paths,
-        mut projects: Vec<(i64, String)>,
+        mut projects: Vec<(i64, String, bool)>,
         stop: &Arc<AtomicBool>,
     ) {
-        projects.sort_by_key(|(id, _)| (*id <= self.last_dispatched, *id));
-        for (id, name) in projects {
+        projects.sort_by_key(|(id, ..)| (*id <= self.last_dispatched, *id));
+        for (id, name, planning) in projects {
             if self.running.len() >= PARALLEL_PROJECTS {
                 break;
             }
@@ -190,7 +200,8 @@ impl Projects {
             }
             match registration::active(paths, id) {
                 Ok(None) => {}
-                Ok(Some(_)) => continue,
+                Ok(Some(_)) if !planning => continue,
+                Ok(Some(_)) => {}
                 Err(error) => {
                     note!("Observer could not check project #{id}: {error}");
                     continue;
@@ -218,7 +229,11 @@ impl Projects {
             self.running.insert(
                 id,
                 thread::spawn(move || {
-                    let result = reconcile(&paths, &mut service, &stop);
+                    let result = if planning {
+                        super::discussion::plan_next(&mut service.service, &paths, &stop)
+                    } else {
+                        reconcile(&paths, &mut service, &stop)
+                    };
                     (service, result)
                 }),
             );

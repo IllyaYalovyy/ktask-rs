@@ -1325,6 +1325,19 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        if role == "execution" {
+            // An interrupted provider may have saved a prompt before emitting any
+            // receipt. Retry ambiguous input in a fresh session, including restored context.
+            tx.execute(
+                "UPDATE ai_sessions SET state='closed'
+                 WHERE task_id=?1 AND role='execution' AND state='open'
+                   AND EXISTS(SELECT 1 FROM attempt_steps s WHERE s.session_id=ai_sessions.id
+                     AND (s.discussion_context='offered' OR EXISTS(
+                       SELECT 1 FROM discussion_requests r
+                       WHERE r.offered_step=s.id AND r.delivered_at_ms IS NULL)))",
+                [run.task],
+            )?;
+        }
         let previous: Option<(i64, Option<String>)> = if independent {
             None
         } else {

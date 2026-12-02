@@ -312,14 +312,14 @@ pub fn propose_breakdown(
 }
 
 /// One read-only turn outside any attempt: the task planner.
-struct ReadOnlyTurn<'a> {
-    name: &'a str,
-    model: &'a ModelConfig,
-    schema: Value,
-    prompt: String,
+pub(super) struct ReadOnlyTurn<'a> {
+    pub(super) name: &'a str,
+    pub(super) model: &'a ModelConfig,
+    pub(super) schema: Value,
+    pub(super) prompt: String,
 }
 
-fn readonly_proposal(
+pub(super) fn readonly_proposal(
     cancelled: &std::sync::atomic::AtomicBool,
     turn: ReadOnlyTurn<'_>,
     paths: &crate::instance::Paths,

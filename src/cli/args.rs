@@ -321,6 +321,13 @@ pub enum Switch {
 
 #[derive(Subcommand)]
 pub enum Command {
+    /// Read or contribute to the planner conversation on a task.
+    Discussion {
+        #[command(flatten)]
+        target: Target,
+        #[command(subcommand)]
+        action: Option<DiscussionAction>,
+    },
     /// Page or search an evidence file or a read-only check output reference.
     Evidence {
         /// Regular evidence file to inspect.
@@ -908,6 +915,56 @@ pub enum Command {
     },
     /// Project counts, active and waiting time, recorded token usage, and cost.
     Stats,
+}
+
+#[derive(Subcommand)]
+pub enum DiscussionAction {
+    /// Start an independent topic. Questions request a planner reply.
+    Topic {
+        /// Title of the new topic.
+        title: String,
+        #[command(flatten)]
+        message: DiscussionMessage,
+    },
+    /// Append a message. An answer names the question it answers with --reply-to.
+    Reply {
+        /// ID of the topic to reply to, from discussion.
+        #[arg(value_parser = positive)]
+        topic: i64,
+        #[command(flatten)]
+        message: DiscussionMessage,
+    },
+    /// Promote a message and keep its link to the original discussion.
+    Promote {
+        /// ID of the message to promote, from discussion.
+        #[arg(value_parser = positive)]
+        message: i64,
+        /// Title of the promoted topic.
+        title: String,
+    },
+    /// Ask the planner to challenge the task or a proposed design in a topic.
+    Challenge {
+        /// ID of the topic where the critique will appear.
+        #[arg(value_parser = positive)]
+        topic: i64,
+        /// Describe the task or design for the planner to challenge.
+        body: String,
+    },
+}
+
+#[derive(Args)]
+pub struct DiscussionMessage {
+    /// Text of the message to post.
+    pub body: String,
+    /// Classify the message. A question requests a planner reply.
+    #[arg(long, default_value = "comment", value_parser = ["comment","question","answer","proposal","decision","constraint","hint"])]
+    pub kind: String,
+    /// ID of the message being answered or discussed. Required for an answer.
+    #[arg(long, value_parser = positive)]
+    pub reply_to: Option<i64>,
+    /// Request a planner response even when the task is idle.
+    #[arg(long)]
+    pub plan: bool,
 }
 
 #[derive(Args)]

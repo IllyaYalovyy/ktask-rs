@@ -96,6 +96,7 @@ fn available(app: &App) -> (Control, Vec<Control>) {
     if app.view != ScreenView::Projects {
         commands.push(("l Events", Events));
     }
+    commands.push(("d Discussion", Discussion));
     commands.extend([("? Help", Help), ("q Quit", Quit)]);
     let mut controls = commands
         .into_iter()
@@ -104,8 +105,8 @@ fn available(app: &App) -> (Control, Vec<Control>) {
             let task = match action {
                 Run | Answer | Pause | RaiseResume | Readiness | Output | Follow => app.current(),
                 Approve | Reject | MarkDone | SetStopAfter | CancelTask | Supersede | Models
-                | Edit | Move | Breakdown | Inspect | InspectSection(_) | CopyToQueue | Stop
-                | Restart => app.target(action),
+                | Edit | Move | Breakdown | Discussion | Inspect | InspectSection(_)
+                | CopyToQueue | Stop | Restart => app.target(action),
                 _ => None,
             };
             Control {

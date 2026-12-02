@@ -99,6 +99,11 @@ impl App {
             }
             Action::Insert | Action::Import => self.view == View::Queue,
             Action::Inspect => selected.is_some(),
+            Action::Discussion => {
+                self.backend.discussion_available()
+                    && matches!(self.view, View::Current | View::Queue | View::History)
+                    && selected.is_some()
+            }
             Action::InspectSection(section) => selected.is_some_and(|task| {
                 self.history_evidence_attempt(task, EvidenceSection::from_index(section))
                     .is_some()
@@ -425,6 +430,7 @@ impl App {
             | Action::Edit
             | Action::Move
             | Action::Breakdown
+            | Action::Discussion
             | Action::Answer
             | Action::Models
             | Action::Approve

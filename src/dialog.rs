@@ -65,6 +65,15 @@ impl QueueMove {
 
 #[derive(Clone)]
 pub enum DialogKind {
+    Discussion {
+        task: i64,
+        topic: Option<i64>,
+    },
+    DiscussionEdit {
+        task: i64,
+        version: i64,
+        edit: crate::discussion_ui::Edit,
+    },
     Task {
         id: Option<usize>,
         insert: bool,

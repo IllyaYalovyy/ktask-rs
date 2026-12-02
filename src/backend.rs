@@ -39,6 +39,9 @@ pub(crate) trait Backend {
     fn tick(&mut self, screen: &mut Screen) -> bool;
     /// Whether work this workspace started still needs `tick` to finish while another
     /// project is on screen.
+    fn discussion_available(&self) -> bool {
+        false
+    }
     fn busy(&self) -> bool {
         false
     }

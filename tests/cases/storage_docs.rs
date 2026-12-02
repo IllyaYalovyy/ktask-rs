@@ -19,6 +19,7 @@ struct ForeignKey {
     parent: String,
     from: Vec<String>,
     to: Vec<String>,
+    on_delete: String,
 }
 
 fn examples() -> BTreeMap<&'static str, &'static str> {
@@ -51,7 +52,7 @@ fn schema_document_covers_every_column_key_index_view_and_erd_relationship() -> 
         .collect();
     let tables = db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT GLOB 'sqlite_*' ORDER BY name")?
         .query_map([], |row| row.get::<_, String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?;
-    assert_eq!(tables.len(), 78);
+    assert_eq!(tables.len(), 81);
     assert_eq!(
         sections.keys().copied().collect::<Vec<_>>(),
         tables.iter().map(String::as_str).collect::<Vec<_>>()
@@ -109,7 +110,7 @@ fn schema_document_covers_every_column_key_index_view_and_erd_relationship() -> 
             key.from.push(row.get::<_, String>(3)?);
             key.to.push(row.get::<_, String>(4)?);
             assert_eq!(row.get::<_, String>(5)?, "NO ACTION");
-            assert_eq!(row.get::<_, String>(6)?, "NO ACTION");
+            key.on_delete = row.get(6)?;
         }
         assert_eq!(
             section.matches("- FK `").count(),
@@ -117,14 +118,19 @@ fn schema_document_covers_every_column_key_index_view_and_erd_relationship() -> 
             "FK count for {table}"
         );
         for key in keys.values() {
+            let on_delete = if key.on_delete == "NO ACTION" {
+                String::new()
+            } else {
+                format!(" ON DELETE {}", key.on_delete)
+            };
             let declaration = format!(
-                "- FK `({})` → `{}({})`",
+                "- FK `({})` → `{}({})`{on_delete}.",
                 key.from.join(", "),
                 key.parent,
                 key.to.join(", ")
             );
             assert!(
-                section.contains(&declaration),
+                section.lines().any(|line| line == declaration),
                 "{table}: missing {declaration}"
             );
             *expected_edges

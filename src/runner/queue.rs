@@ -72,7 +72,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         .execution_session()?
         .map(|session| session.generation);
     registration.admitted();
-    if queue && options.observed_launch.is_none() {
+    if options.observed_launch.is_none() && (queue || service.instance_needs_observer()?) {
         super::observer::ensure(paths);
     }
     let result = run_inner(

@@ -21,6 +21,7 @@ mod config_browser;
 mod configuration_ui;
 mod demo;
 mod dialog;
+mod discussion_ui;
 mod fix_ui;
 mod forms;
 pub mod instance;

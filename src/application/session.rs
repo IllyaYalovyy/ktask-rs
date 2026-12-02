@@ -206,16 +206,18 @@ impl Service {
         })
     }
 
-    pub(crate) fn observed_projects(db: &Database) -> Result<Vec<(i64, String)>> {
+    pub(crate) fn observed_projects(db: &Database) -> Result<Vec<(i64, String, bool)>> {
         Ok(db.connection().prepare(
-            "SELECT p.id,p.name FROM projects p
-             JOIN execution_sessions s ON s.project_id=p.id
-             WHERE (s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
+            "SELECT p.id,p.name,EXISTS (SELECT 1 FROM discussion_requests r WHERE r.project_id=p.id AND r.state='queued') AS planning
+             FROM projects p
+             LEFT JOIN execution_sessions s ON s.project_id=p.id
+             WHERE planning OR (s.project_id IS NOT NULL AND (
+                   (s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
                 OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
                 OR EXISTS (SELECT 1 FROM pending_controls c WHERE c.project_id=p.id AND c.state='requested')
-                OR EXISTS (SELECT 1 FROM attempts a WHERE a.project_id=p.id AND a.state='running')
+                OR EXISTS (SELECT 1 FROM attempts a WHERE a.project_id=p.id AND a.state='running')))
              ORDER BY p.id",
-        )?.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?.collect::<rusqlite::Result<_>>()?)
+        )?.query_map([], |r| Ok((r.get(0)?, r.get(1)?,r.get(2)?)))?.collect::<rusqlite::Result<_>>()?)
     }
 
     /// Reserve one launch for this evidence before spawning. A new generation
@@ -502,6 +504,8 @@ impl Service {
                    OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
                 UNION ALL
                 SELECT 1 FROM pending_controls WHERE state='requested'
+                UNION ALL
+                SELECT 1 FROM discussion_requests WHERE state='queued'
             )",
             [],
             |r| r.get(0),

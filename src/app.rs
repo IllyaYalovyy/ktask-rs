@@ -87,6 +87,7 @@ pub enum Action {
     Move,
     MoveDestination(usize),
     Breakdown,
+    Discussion,
     Answer,
     Output,
     Workflow,
@@ -717,6 +718,9 @@ impl App {
     fn view_key(&mut self, code: KeyCode) -> Option<Action> {
         if code == KeyCode::Char('p') && !matches!(self.view, View::Current | View::Projects) {
             return self.enabled(Action::Pause).then_some(Action::Pause);
+        }
+        if code == KeyCode::Char('d') && self.enabled(Action::Discussion) {
+            return Some(Action::Discussion);
         }
         if code == KeyCode::Char('+') {
             return self

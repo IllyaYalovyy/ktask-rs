@@ -54,9 +54,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Baseline chec│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Delivery: dir│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Storage: task│Allocated: 864256 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│  Project check│reusable SQLite: 0 · protected: 860160 bytes                                │               │
-│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │               │
+│  Storage: task│Allocated: 929792 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│  Project check│reusable SQLite: 0 · protected: 925696 bytes                                │               │
+│  Project profi│SQLite: 888832 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │               │
 │  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Planning mode│referenced by reused checks · 19 bytes of open work                         │               │
 │  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -139,9 +139,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planner appro╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Agent network│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Baseline chec│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Delivery: dir│Allocated: 872448 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│  Storage: task│reusable SQLite: 0 · protected: 868352 bytes                                │               │
-│  Project check│SQLite: 823296 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│  Delivery: dir│Allocated: 937984 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│  Storage: task│reusable SQLite: 0 · protected: 933888 bytes                                │               │
+│  Project check│SQLite: 888832 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │  Project profi│6                                                                           │               │
 │  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Planning mode│referenced by reused checks · 19 bytes of open work                         │               │
@@ -182,9 +182,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planner appro╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Agent network│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Baseline chec│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Delivery: dir│Allocated: 872448 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│  Storage: task│reusable SQLite: 0 · protected: 868352 bytes                                │               │
-│  Project check│SQLite: 823296 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│  Delivery: dir│Allocated: 937984 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│  Storage: task│reusable SQLite: 0 · protected: 933888 bytes                                │               │
+│  Project check│SQLite: 888832 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │  Project profi│6                                                                           │               │
 │  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Planning mode│referenced by reused checks · 19 bytes of open work                         │               │
@@ -312,9 +312,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Baseline chec│Retained: 19 logical bytes · eligible: 0 bytes in 0 attempt(s)              │               │
 │  Delivery: dir│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Storage: task│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│  Project check│reusable SQLite: 0 · protected: 856064 bytes                                │               │
-│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Storage: task│Allocated: 921600 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Project check│reusable SQLite: 0 · protected: 921600 bytes                                │               │
+│  Project profi│SQLite: 888832 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
 │  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Planning mode│referenced by reused checks · 19 bytes of open work                         │               │
 │  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -355,9 +355,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Baseline chec│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │  Delivery: dir│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Storage: task│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│  Project check│reusable SQLite: 0 · protected: 856064 bytes                                │               │
-│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Storage: task│Allocated: 921600 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Project check│reusable SQLite: 0 · protected: 921600 bytes                                │               │
+│  Project profi│SQLite: 888832 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
 │  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Planning mode│referenced by reused checks · 0 bytes of open work                          │               │
 │  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -398,9 +398,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Baseline chec│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │  Delivery: dir│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Storage: task│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│  Project check│reusable SQLite: 0 · protected: 856064 bytes                                │               │
-│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Storage: task│Allocated: 921600 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Project check│reusable SQLite: 0 · protected: 921600 bytes                                │               │
+│  Project profi│SQLite: 888832 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
 │  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Planning mode│referenced by reused checks · 0 bytes of open work                          │               │
 │  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -570,9 +570,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Baseline chec│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │               │
 │  Delivery: dir│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Storage: task│Allocated: 856064 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│  Project check│reusable SQLite: 0 · protected: 856064 bytes                                │               │
-│  Project profi│SQLite: 823296 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Storage: task│Allocated: 921600 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Project check│reusable SQLite: 0 · protected: 921600 bytes                                │               │
+│  Project profi│SQLite: 888832 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
 │  Default revie│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Planning mode│referenced by reused checks · 0 bytes of open work                          │               │
 │  Execution mod│Other links retain 0 allocated bytes after eligible paths are removed.      │               │

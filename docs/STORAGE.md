@@ -197,9 +197,11 @@ string comparison is execution order; keys are not task numbers or hierarchy. Th
 handles prepend, append, nested insertion, and balanced batches without shifting other tasks.
 It considers historical keys too, because they still occupy the ordering space.
 
-All FKs are immediate NO ACTION for delete/update. There is no selected-revision cycle and
-no workflow trigger. Shared commands own transitions and atomic multi-table writes; SQL owns
-types, required fields, enums, reference integrity, and uniqueness. Direct SQL is not a command API.
+FKs are immediate. Updates use NO ACTION, and deletes use NO ACTION unless the reference
+specifies ON DELETE CASCADE. Cascades remove a task's discussion rows during project deletion.
+There is no selected-revision cycle and no workflow trigger. Shared commands own transitions
+and atomic multi-table writes. SQL owns types, required fields, enums, reference integrity,
+and uniqueness. Direct SQL is not a command API.
 
 ## ERD
 
@@ -305,6 +307,24 @@ erDiagram
     attempt_steps o|--o{ attempt_steps : "reused_from_step_id"
     acceptance_criteria ||--o{ criterion_results : "task_id, revision, criterion_ordinal"
     attempt_steps ||--o{ criterion_results : "step_id, task_id, revision"
+```
+
+### Discussion
+
+```mermaid
+erDiagram
+    tasks ||--o{ discussion_topics : "task_id"
+    discussion_messages o|--o| discussion_topics : "task_id, origin_message"
+    discussion_topics ||--o{ discussion_messages : "task_id, topic_id"
+    task_revisions ||--o{ discussion_messages : "task_id, revision"
+    discussion_messages o|--o{ discussion_messages : "task_id, reply_to"
+    discussion_requests o|--o{ discussion_messages : "planner_request"
+    discussion_topics ||--o{ discussion_requests : "task_id, topic_id"
+    task_revisions ||--o{ discussion_requests : "task_id, revision"
+    discussion_messages ||--o| discussion_requests : "task_id, source_message"
+    tasks ||--o{ discussion_requests : "task_id, project_id"
+    attempts o|--o{ discussion_requests : "attempt_id, project_id, task_id, revision"
+    attempt_steps o|--o{ discussion_requests : "offered_step"
 ```
 
 ### Evidence
@@ -595,6 +615,7 @@ Check counts sum completed Rust test-harness summaries in an actual check's reta
 | `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
 | `report` | TEXT | yes | Human-readable summary/evidence; not a serialized entity. |
 | `final_question` | TEXT | yes | Retained, no longer written: the owner question of a final remediation judgment recorded by earlier versions. |
+| `discussion_context` | TEXT | yes | An executor step has offered or received guidance previously delivered in another session of the same attempt. The original delivery receipts stay with their steps. |
 
 - PK `(id)`.
 - FK `(project_check_id, project_id)` → `project_checks(id, project_id)`.
@@ -625,6 +646,7 @@ One execution against an exact revision; retry creates another row. This is the 
 | `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
 | `active_ms` | INTEGER | no | Accumulated active duration, nonnegative; default 0. |
 | `supervisor_repair_prompt` | TEXT | yes | Authorized supervisor repair plan awaiting the worker. Pause and dependency waits retain it for the same attempt. |
+| `conversation_sealed` | INTEGER | no | Boolean, default 0. The supervisor sets it after settling all queued input at the last executor boundary. Later comments remain in the discussion. |
 | `rate_waits` | INTEGER | no | Rate-limit waits since the last completed provider turn, capped at three; sets the backoff. |
 | `wait_reason` | TEXT | yes | question, dependency, rate_limit, provider_unavailable; required only while waiting. |
 | `waiting_since_ms` | INTEGER | yes | Start of the current wait; required only while waiting. |
@@ -715,6 +737,89 @@ The user-wide model defaults, the lowest layer of role resolution. Every project
 | `effort` | TEXT | yes | Provider-supported effort; NULL means no effort setting. |
 
 - PK `(role)`.
+
+### discussion_messages
+
+Append-only messages in ID order within a topic. An answer links to its question.
+Planner messages identify the provider and model in their author field.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Stable message ID. |
+| `task_id` | INTEGER | no | Owning task. |
+| `topic_id` | INTEGER | no | Topic containing the message. |
+| `revision` | INTEGER | no | Applicable task revision. |
+| `author_kind` | TEXT | no | human or ai. |
+| `author` | TEXT | no | Nonblank author attribution. |
+| `body` | TEXT | no | Nonblank message text. |
+| `kind` | TEXT | no | comment, question, answer, proposal, decision, constraint, hint, or critique. |
+| `reply_to` | INTEGER | yes | Message being answered or discussed. Required for an answer. |
+| `created_at_ms` | INTEGER | no | Posting time. |
+| `planner_request` | INTEGER | yes | Planning request that produced this message. |
+
+- PK `(id)`.
+- FK `(planner_request)` → `discussion_requests(id)`.
+- FK `(task_id, topic_id)` → `discussion_topics(task_id, id)` ON DELETE CASCADE.
+- FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
+- FK `(task_id, reply_to)` → `discussion_messages(task_id, id)`.
+- UQ `(task_id, id)`.
+- Index `ix_discussion_messages_topic` on `(topic_id, id)`.
+- Partial index `ix_discussion_replies` on `(reply_to)` for non-NULL replies.
+- Partial index `ix_discussion_planner_messages` on `(planner_request)` for non-NULL planning requests.
+
+### discussion_requests
+
+One planning request per source message. The planner's replies, briefing and optional
+executor input are recorded atomically. Delivery belongs to the recorded attempt and a
+provider acknowledgement records receipt at its offered step. Pause retains the request and receipt.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Stable request ID. |
+| `project_id` | INTEGER | no | Owning project. |
+| `task_id` | INTEGER | no | Owning task. |
+| `topic_id` | INTEGER | no | Topic receiving the planner's replies. |
+| `revision` | INTEGER | no | Task revision used by the planner. |
+| `source_message` | INTEGER | no | Message that requested planning. |
+| `mode` | TEXT | no | discuss or challenge. |
+| `attempt_id` | INTEGER | yes | Attempt eligible to receive live input. |
+| `state` | TEXT | no | queued, ready, or failed. Defaults to queued. |
+| `brief` | TEXT | yes | Planner briefing with source message references. |
+| `executor_input` | TEXT | yes | Actionable guidance. Requires a ready request with an attempt. |
+| `error` | TEXT | yes | Planning failure detail. |
+| `offered_step` | INTEGER | yes | Executor step to which the guidance was last offered. |
+| `delivered_at_ms` | INTEGER | yes | Provider acknowledgement time. Requires executor input and an offered step. |
+
+- PK `(id)`.
+- FK `(offered_step)` → `attempt_steps(id)`.
+- FK `(task_id, topic_id)` → `discussion_topics(task_id, id)` ON DELETE CASCADE.
+- FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
+- FK `(task_id, source_message)` → `discussion_messages(task_id, id)`.
+- FK `(task_id, project_id)` → `tasks(id, project_id)`.
+- FK `(attempt_id, project_id, task_id, revision)` → `attempts(id, project_id, task_id, revision)`.
+- UQ `(source_message)`.
+- Partial index `ix_discussion_planning` on `(project_id, id)` for queued requests.
+- Partial index `ix_discussion_relay` on `(attempt_id, id)` for requests without delivery acknowledgements.
+- Partial index `ix_discussion_offered` on `(offered_step)` for non-NULL offered steps.
+
+### discussion_topics
+
+Independent threads attached to a task. Promotion creates a topic linked to the original
+message, which stays in its source thread.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Stable topic ID. |
+| `task_id` | INTEGER | no | Owning task. |
+| `title` | TEXT | no | Nonblank topic title. |
+| `origin_message` | INTEGER | yes | Original message for a promoted topic. |
+
+- PK `(id)`.
+- FK `(task_id)` → `tasks(id)` ON DELETE CASCADE.
+- FK `(task_id, origin_message)` → `discussion_messages(task_id, id)`.
+- UQ `(task_id, id)`.
+- UQ `(task_id, origin_message)`.
+- Index `ix_discussion_topics_task` on `(task_id, id)`.
 
 ### events
 

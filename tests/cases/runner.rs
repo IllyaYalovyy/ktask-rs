@@ -19,6 +19,8 @@ const BIN: &str = env!("CARGO_BIN_EXE_ktask-dev");
 
 #[path = "cache_maintenance.rs"]
 mod cache_maintenance;
+#[path = "discussion.rs"]
+mod discussion;
 #[path = "limits.rs"]
 mod limits;
 

@@ -952,6 +952,8 @@ impl StoredWorkspace {
             | DialogKind::ImportPreview(_)
             | DialogKind::Overwrite { .. }
             | DialogKind::BreakdownReview { .. }
+            | DialogKind::Discussion { .. }
+            | DialogKind::DiscussionEdit { .. }
             | DialogKind::ProjectModels(_)
             | DialogKind::UserDefaults(_)
             | DialogKind::ApplyDefaults(_)
@@ -1176,6 +1178,9 @@ impl Backend for StoredWorkspace {
                 .transpose()?,
             Action::ExportSettings | Action::ImportSettings => Some(self.open_settings(action)?),
             Action::Breakdown => Some(self.propose_breakdown(screen)?),
+            Action::Discussion => target
+                .map(|task| crate::discussion_ui::open(&self.service, task.id as i64, None))
+                .transpose()?,
             Action::Add | Action::Insert | Action::Edit => Some(project_view::task_form(
                 screen,
                 action,
@@ -1228,6 +1233,14 @@ impl Backend for StoredWorkspace {
     }
 
     fn apply(&mut self, screen: &mut Screen, dialog: &mut Dialog) -> Result<bool, String> {
+        if matches!(
+            dialog.kind,
+            DialogKind::Discussion { .. } | DialogKind::DiscussionEdit { .. }
+        ) {
+            let paths = screen.instance.paths().map_err(|error| error.to_string())?;
+            crate::discussion_ui::apply(&mut self.service, &paths, dialog)?;
+            return Ok(false);
+        }
         if matches!(&dialog.kind, DialogKind::Move(proposal) if proposal.position == proposal.original)
         {
             return Ok(true);
@@ -1345,14 +1358,31 @@ impl Backend for StoredWorkspace {
         if self.poll_history_pr(screen) || self.poll_proposal(screen) || self.poll_control(screen) {
             return true;
         }
-        if screen.dialog.is_some() || screen.last_tick.elapsed() < REFRESH_INTERVAL {
+        if screen.last_tick.elapsed() < REFRESH_INTERVAL {
             return false;
+        }
+        if let Some(dialog) = &mut screen.dialog {
+            if !matches!(dialog.kind, DialogKind::Discussion { .. }) {
+                return false;
+            }
+            screen.last_tick = Instant::now();
+            return match crate::discussion_ui::refresh(&self.service, dialog) {
+                Ok(changed) => changed,
+                Err(error) => {
+                    dialog.error = error;
+                    true
+                }
+            };
         }
         let changed = self.poll_queue_launch(screen) || self.refresh(screen);
         // A slow snapshot must not make every queued input trigger another
         // snapshot. Leave an input-processing interval after refresh finishes.
         screen.last_tick = Instant::now();
         changed
+    }
+
+    fn discussion_available(&self) -> bool {
+        true
     }
 
     fn busy(&self) -> bool {

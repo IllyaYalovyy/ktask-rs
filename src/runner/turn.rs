@@ -193,6 +193,11 @@ fn ai_turn(
         model,
         provider: Provider::of(model)?,
     };
+    if configured == "execution"
+        && let Some(outcome) = super::discussion::wait_for_brief(service, run, ctx)?
+    {
+        return Ok(outcome);
+    }
     let scope = turn.provider.auth_scope()?;
     // A lens review starts its own session; its nudge continues that same session.
     let step = match lens.filter(|_| nudge.is_none()) {
@@ -312,8 +317,17 @@ fn answered_turn(
             "{prompt}\nIndependent dependency findings for this task. Continue within the full original scope using the supported path and verified prerequisites. Do not resubmit unchanged requests as blockers or owner questions.\n{settled}"
         )
     };
-    let invocation = turn.invocation(service, run, ctx, step, prompt)?;
     let mut stream = provider::Stream::new(turn.provider);
+    let mut prompt = prompt;
+    if configured == "execution" {
+        prompt.push_str(&service.discussion_brief(run)?);
+        let restored = service.restore_discussion(run, step)?;
+        let input = super::observer::forward_discussion(service, run, step)?;
+        stream.conversation_offered = !restored.is_empty() || !input.is_empty();
+        prompt.push_str(&restored);
+        prompt.push_str(&input);
+    }
+    let invocation = turn.invocation(service, run, ctx, step, prompt)?;
     if let Some(outcome) = provider_turn(
         service,
         run,

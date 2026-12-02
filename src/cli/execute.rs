@@ -653,6 +653,9 @@ pub(super) fn command(
     command: &Command,
 ) -> Result<Reply> {
     match command {
+        Command::Discussion { target, action } => {
+            super::discussion::command(service, target, action.as_ref())
+        }
         Command::Delivery {
             mode,
             remote,

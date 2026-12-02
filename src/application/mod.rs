@@ -70,6 +70,7 @@ pub mod collection;
 pub mod configuration;
 pub mod delivery;
 pub mod dependency;
+pub mod discussion;
 pub mod execution;
 pub(crate) mod explanation;
 pub mod fix;

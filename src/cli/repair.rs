@@ -145,6 +145,10 @@ fn scope(command: &Command) -> Scope {
             AgentAction::List | AgentAction::Show { .. } => Read,
             _ => Refused("a fix does not start, stop or reconfigure agent runs"),
         },
+        Command::Discussion { action: None, .. } => Read,
+        Command::Discussion { .. } => {
+            Refused("a fix does not speak for the owner in a task discussion")
+        }
         Command::Done { .. }
         | Command::StopAfter { .. }
         | Command::Cancel { .. }

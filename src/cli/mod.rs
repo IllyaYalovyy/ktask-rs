@@ -1,6 +1,7 @@
 mod agent;
 mod args;
 mod category;
+mod discussion;
 mod evidence;
 mod execute;
 mod lens;

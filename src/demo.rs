@@ -1035,7 +1035,10 @@ impl Backend for DemoWorkspace {
             | DialogKind::FixConfirm(_)
             | DialogKind::FixView { .. }
             | DialogKind::Inspect { .. } => {}
-            DialogKind::BreakdownPending | DialogKind::BreakdownReview { .. } => {
+            DialogKind::Discussion { .. }
+            | DialogKind::DiscussionEdit { .. }
+            | DialogKind::BreakdownPending
+            | DialogKind::BreakdownReview { .. } => {
                 return Err("Persistent proposal is unavailable in demo mode".into());
             }
             DialogKind::ProjectModels(_)

@@ -360,32 +360,7 @@ fn controls(app: &App, dialog: &Dialog, has_position: bool) -> Vec<(&'static str
         ]);
         return controls;
     }
-    let mut controls = if dialog.settings_open() {
-        vec![("Apply", Action::Submit)]
-    } else if matches!(dialog.kind, DialogKind::BreakdownPending) {
-        vec![("Cancel", Action::Cancel)]
-    } else if dialog.read_only() {
-        vec![("Close", Action::Cancel)]
-    } else if matches!(dialog.kind, DialogKind::StorageConfirm(_)) {
-        vec![
-            ("Delete evidence", Action::Submit),
-            ("Cancel", Action::Cancel),
-        ]
-    } else if matches!(dialog.kind, DialogKind::BuildCacheConfirm(_)) {
-        vec![("Confirm", Action::Submit), ("Cancel", Action::Cancel)]
-    } else if matches!(dialog.kind, DialogKind::FixConfirm(_)) {
-        vec![("Start fix", Action::Submit), ("Cancel", Action::Cancel)]
-    } else if matches!(
-        dialog.kind,
-        DialogKind::RaiseLimit(_) | DialogKind::RaiseStorage(_)
-    ) {
-        vec![
-            ("Raise and resume", Action::Submit),
-            ("Cancel", Action::Cancel),
-        ]
-    } else {
-        vec![("Apply", Action::Submit), ("Cancel", Action::Cancel)]
-    };
+    let mut controls = form_controls(dialog);
     controls.insert(0, ("Copy", Action::Copy));
     controls.extend([("Up", Action::Scroll(-8)), ("Down", Action::Scroll(8))]);
     if dialog.visible_fields().len() > dialog.field_capacity {
@@ -414,6 +389,26 @@ fn controls(app: &App, dialog: &Dialog, has_position: bool) -> Vec<(&'static str
         );
     }
     controls
+}
+
+fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
+    use Action::{Cancel, Submit};
+    use DialogKind::*;
+    if dialog.settings_open() {
+        return vec![("Apply", Submit)];
+    }
+    let submit = match dialog.kind {
+        Discussion { .. } => return vec![("Open", Submit), ("Close", Cancel)],
+        BreakdownPending => return vec![("Cancel", Cancel)],
+        _ if dialog.read_only() => return vec![("Close", Cancel)],
+        DiscussionEdit { .. } => "Save",
+        StorageConfirm(_) => "Delete evidence",
+        BuildCacheConfirm(_) => "Confirm",
+        FixConfirm(_) => "Start fix",
+        RaiseLimit(_) | RaiseStorage(_) => "Raise and resume",
+        _ => "Apply",
+    };
+    vec![(submit, Submit), ("Cancel", Cancel)]
 }
 
 fn history_hint(app: &App, dialog: &Dialog) -> String {
