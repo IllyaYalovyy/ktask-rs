@@ -2,9 +2,11 @@
 //! workspaces opened from it. One project is open at a time; the others keep their screen
 //! (view, selection, scroll) parked until reopened. Each project still owns its queue and
 //! its background supervisor.
+mod readiness;
+
 use crate::{
     app::{Action, App, Screen, View},
-    application::{Service, overview::Attention, registry},
+    application::{Service, overview::Attention, registry, situation::Situation},
     backend::Backend,
     dialog::{Dialog, DialogKind, Field},
     instance::{Instance, Paths},
@@ -29,6 +31,7 @@ type Workspace = (Box<dyn Backend>, Screen);
 struct Source {
     db: Database,
     paths: Paths,
+    inspections: readiness::Inspections,
 }
 
 pub(crate) struct Hub {
@@ -76,7 +79,11 @@ impl Hub {
             active: Some(active),
             selected: Some(active),
             unregistered,
-            source: Some(Source { db, paths }),
+            source: Some(Source {
+                db,
+                paths,
+                inspections: readiness::Inspections::default(),
+            }),
             ..Self::demo()
         };
         hub.refresh();
@@ -90,10 +97,10 @@ impl Hub {
     /// Reads the list again; true when it changed.
     fn refresh(&mut self) -> bool {
         self.refreshed = Instant::now();
-        let Some(source) = &self.source else {
+        let Some(source) = &mut self.source else {
             return false;
         };
-        let listed = crate::runner::registration::listed(&source.paths, &source.db);
+        let listed = source.inspections.list(&source.paths, &source.db);
         let (rows, error) = match listed {
             Ok(listed) => (listed, None),
             Err(error) => (self.rows.clone(), Some(error.to_string())),
@@ -111,9 +118,19 @@ impl Hub {
     }
 
     /// Refreshes on a timer, faster while the list is on screen.
-    fn tick(&mut self, visible: bool) -> bool {
+    fn refresh_due(&self, visible: bool) -> bool {
         let interval = Duration::from_millis(if visible { 1000 } else { 3000 });
-        self.refreshed.elapsed() >= interval && self.refresh()
+        let inspection_finished = self
+            .source
+            .as_ref()
+            .is_some_and(|source| source.inspections.finished());
+        inspection_finished || self.refreshed.elapsed() >= interval
+    }
+
+    fn active_row(&self) -> Option<&Row> {
+        self.rows
+            .iter()
+            .find(|row| Some(row.project.id) == self.active)
     }
 
     /// Parked workspaces advance only while they finish something they started.
@@ -249,7 +266,31 @@ fn stored_workspace(instance: Instance, service: Service) -> Result<Workspace, S
 impl App {
     pub(crate) fn tick_projects(&mut self) -> bool {
         self.hub.tick_parked();
-        self.hub.tick(self.view == View::Projects)
+        if !self.hub.refresh_due(self.view == View::Projects) {
+            return false;
+        }
+        let previous = self.hub.active_row().and_then(|row| row.situation.clone());
+        let changed = self.hub.refresh();
+        if changed
+            && self.hub.active_row().and_then(|row| row.situation.as_ref()) != previous.as_ref()
+        {
+            self.sync_active_readiness();
+        }
+        changed
+    }
+
+    /// Refresh the active project's detailed report when the list detects a changed checkout.
+    fn sync_active_readiness(&mut self) {
+        let Some(row) = self.hub.active_row() else {
+            return;
+        };
+        if matches!(row.situation, Some(Situation::Ready | Situation::Setup(_)))
+            && row.situation != self.current_situation
+            && row.project.current.as_ref().map(|task| task.id)
+                == self.current().map(|task| task.id as i64)
+        {
+            self.backend.refresh_readiness(&mut self.screen);
+        }
     }
 
     pub(crate) fn navigate_projects(&mut self, code: KeyCode) {
@@ -398,6 +439,7 @@ impl App {
             self.hub.parked.insert(previous, left);
         }
         self.hub.selected = Some(id);
+        self.sync_active_readiness();
         self.screen.reconcile();
         let name = self.project_name.clone();
         self.message(format!(

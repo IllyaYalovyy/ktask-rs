@@ -51,6 +51,96 @@ fn row<'a>(screen: &'a str, name: &str) -> &'a str {
         .unwrap_or("")
 }
 
+#[test]
+fn projects_reuses_inspections_across_refreshes_with_fifteen_pending_projects() -> Result {
+    let sandbox = support::sandbox()?;
+    let root = sandbox.path();
+    for index in 0..15 {
+        let name = format!("project-{index:02}");
+        project(root, &name)?.create(&[definition("Pending work")], None, true)?;
+        support::empty_repository(&root.join(name))?;
+    }
+    let mut last = project(root, "project-14")?;
+    fs::create_dir(root.join("bin"))?;
+    support::write_executable(
+        &root.join("bin/git"),
+        r#"#!/bin/sh
+printf '%s\n' "$*" >> "$HOME/git-calls"
+case "$*" in
+  *'/project-14 config --get user.name')
+    for stage in first second; do
+      if [ ! -f "$HOME/held-$stage" ]; then
+        touch "$HOME/held-$stage"
+        while [ ! -f "$HOME/release-$stage" ]; do
+          kill -0 "$PPID" 2>/dev/null || exit 1
+          sleep 0.02
+        done
+        break
+      fi
+    done
+    ;;
+esac
+exec /usr/bin/git "$@"
+"#,
+    )?;
+
+    let mut t = Terminal::open_project(DEV, root, &root.join("project-00"), 120, 36)?;
+    support::eventually("the first inspection is waiting in Git", || {
+        Ok(root.join("held-first").exists().then_some(()))
+    })?;
+    t.send("0")?;
+    t.screen("Projects remains usable with Git still running", |s| {
+        s.contains("Projects · 15 registered") && row(s, "project-14").contains("Queued")
+    })?;
+    last.set_check("build", "true", 1000)?;
+    last.create(&[definition("Second task")], None, true)?;
+    t.screen("the list refreshes while the old inspection is held", |s| {
+        row(s, "project-14").contains("2 queued")
+    })?;
+    fs::write(root.join("release-first"), "")?;
+    support::eventually("inspection of the changed setup started", || {
+        Ok(root.join("held-second").exists().then_some(()))
+    })?;
+    t.screen("the old check result is superseded", |s| {
+        s.contains("14 need you") && row(s, "project-14").contains("Queued")
+    })?;
+    fs::write(root.join("release-second"), "")?;
+    t.screen("all readiness results are available", |s| {
+        s.contains("15 need you") && row(s, "project-14").contains("Missing execution model")
+    })?;
+
+    let counts = || -> Result<[usize; 14]> {
+        let calls = fs::read_to_string(root.join("git-calls"))?;
+        // The open project has its own inspection when the store changes.
+        Ok(std::array::from_fn(|index| {
+            let project = format!("/project-{:02} ", index + 1);
+            calls.lines().filter(|line| line.contains(&project)).count()
+        }))
+    };
+    let initial = counts()?;
+    assert!(initial.iter().all(|&count| count > 0), "{initial:?}");
+    for queued in 3..=5 {
+        last.create(&[definition("Another queued task")], None, true)?;
+        t.screen("the Projects timer picked up a changed queue count", |s| {
+            row(s, "project-14").contains(&format!("{queued} queued"))
+        })?;
+    }
+    let after = counts()?;
+    assert!(
+        initial
+            .iter()
+            .zip(after)
+            .all(|(&before, after)| after <= 2 * before),
+        "three list refreshes permit at most one inspection per idle project: {initial:?} → {after:?}"
+    );
+    println!(
+        "Git calls for idle projects across three Projects refreshes: {initial:?} → {after:?}"
+    );
+    t.send("q")?;
+    t.finish()?;
+    Ok(())
+}
+
 /// alpha-app: 110 queued and 110 finished; beta-lib: a draft awaiting approval;
 /// gamma-docs: nothing queued; delta-gone: its folder was removed.
 fn four_projects(root: &Path) -> Result<Service> {

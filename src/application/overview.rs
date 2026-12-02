@@ -13,6 +13,8 @@ use std::{ffi::OsString, os::unix::ffi::OsStringExt, path::PathBuf};
 pub struct CurrentTask {
     pub id: i64,
     pub title: String,
+    pub(crate) version: i64,
+    pub(crate) has_enabled_check: bool,
     pub(crate) facts: TaskFacts,
     pub(crate) session_paused: bool,
     observer_enabled: bool,
@@ -155,7 +157,9 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                          AND (s.state IN ('running','paused') OR
                               (s.state='waiting' AND substr(s.reason,1,length(?2))=?2))),
                 (SELECT provider FROM attempt_steps WHERE attempt_id=t.latest_attempt_id AND provider IS NOT NULL
-                  ORDER BY ordinal DESC LIMIT 1)
+                  ORDER BY ordinal DESC LIMIT 1),
+                t.row_version,
+                EXISTS(SELECT 1 FROM project_checks WHERE project_id=t.project_id AND enabled=1)
          FROM task_details t LEFT JOIN execution_sessions s ON s.project_id=t.project_id
          WHERE t.id=?1",
     )?;
@@ -177,6 +181,8 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                     Ok(CurrentTask {
                         id,
                         title: row.get::<_, Option<String>>(0)?.unwrap_or_default(),
+                        version: row.get(13)?,
+                        has_enabled_check: row.get(14)?,
                         facts: TaskFacts {
                             kind: kind.as_deref().and_then(Kind::parse).unwrap_or(Kind::Ai),
                             phase: State::of(&status, wait),

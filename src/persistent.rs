@@ -1472,6 +1472,12 @@ impl Backend for StoredWorkspace {
         true
     }
 
+    fn refresh_readiness(&mut self, screen: &mut Screen) {
+        if let Err(error) = self.reload(screen) {
+            screen.message(error);
+        }
+    }
+
     fn busy(&self) -> bool {
         self.pending_control.is_some() || self.pr_check.is_some()
     }

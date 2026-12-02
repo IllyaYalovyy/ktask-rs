@@ -37,6 +37,8 @@ pub(crate) trait Backend {
     fn stats(&self, screen: &Screen) -> Result<Dialog, String>;
     /// Advance live state; true when the screen must redraw.
     fn tick(&mut self, screen: &mut Screen) -> bool;
+    /// Refresh the current task's readiness when the project list observes a change.
+    fn refresh_readiness(&mut self, _screen: &mut Screen) {}
     /// Whether work this workspace started still needs `tick` to finish while another
     /// project is on screen.
     fn discussion_available(&self) -> bool {

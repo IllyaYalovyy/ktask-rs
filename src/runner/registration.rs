@@ -2,7 +2,7 @@
 use crate::{
     application::{
         Service,
-        overview::{Attention, Project},
+        overview::{Attention, CurrentTask, Project},
         situation::{Readiness, Situation},
     },
     instance::Paths,
@@ -116,6 +116,16 @@ impl ListedProject {
 
 /// Projects and CLI use the same liveness and read-only launch inspection as Current.
 pub(crate) fn listed(paths: &Paths, db: &crate::storage::Database) -> Result<Vec<ListedProject>> {
+    listed_with(paths, db, |project, current| {
+        pending_readiness(paths, project.id, &project.name, current.id).unwrap_or_default()
+    })
+}
+
+pub(crate) fn listed_with(
+    paths: &Paths,
+    db: &crate::storage::Database,
+    mut readiness: impl FnMut(&Project, &CurrentTask) -> Readiness,
+) -> Result<Vec<ListedProject>> {
     let observer = observer_alive(paths)?;
     crate::application::overview::projects(db)?
         .into_iter()
@@ -124,8 +134,7 @@ pub(crate) fn listed(paths: &Paths, db: &crate::storage::Database) -> Result<Vec
             let situation = if let Some(current) = &project.current {
                 let initial = current.situation(runner_alive, observer, &Readiness::Unknown);
                 if initial == Situation::Queued && project.root.is_dir() {
-                    let readiness =
-                        pending_readiness(paths, &project, current.id).unwrap_or_default();
+                    let readiness = readiness(&project, current);
                     runner_alive = active(paths, project.id)?.is_some();
                     Some(current.situation(runner_alive, observer, &readiness))
                 } else {
@@ -143,11 +152,16 @@ pub(crate) fn listed(paths: &Paths, db: &crate::storage::Database) -> Result<Vec
         .collect()
 }
 
-fn pending_readiness(paths: &Paths, project: &Project, task: i64) -> Result<Readiness> {
+pub(crate) fn pending_readiness(
+    paths: &Paths,
+    project: i64,
+    name: &str,
+    task: i64,
+) -> Result<Readiness> {
     let Some(db) = crate::storage::Database::open_existing(paths)? else {
         return Ok(Readiness::Unknown);
     };
-    let mut service = Service::for_inspection(db, project.id, project.name.clone());
+    let mut service = Service::for_inspection(db, project, name.to_owned());
     Ok(service
         .pending_for_readiness(task)?
         .map_or(Readiness::Unknown, |task| {

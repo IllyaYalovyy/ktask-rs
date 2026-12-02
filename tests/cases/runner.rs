@@ -14332,6 +14332,90 @@ fn project_current_and_queue_agree_on_missing_checks_and_models() -> Result {
 }
 
 #[test]
+fn open_projects_follows_changes_to_checks_models_and_checkout() -> Result {
+    use ktask_rs_mk3::application::{Service, VersionedTask};
+
+    let f = Fixture::new()?;
+    f.add("Readiness follows the open project")?;
+    let mut service = Service::open(f.db()?, &f.root, None)?;
+    let task = service.task(1)?.unwrap();
+    let ready = task.definition().definition.clone();
+    let mut missing = ready.clone();
+    missing.models[0] = None;
+    service.revise(
+        VersionedTask {
+            id: 1,
+            version: task.version,
+        },
+        &missing,
+        true,
+    )?;
+    let checks = service.project_checks()?;
+    let mut disabled = checks[0].clone();
+    disabled.enabled = false;
+    service.save_check(&checks, &disabled)?;
+
+    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 160, 36)?;
+    t.send("0")?;
+    let projects = |t: &Terminal, label: &str| {
+        t.screen(label, |s| {
+            s.contains("Projects · 1 registered") && s.contains(label)
+        })
+    };
+    projects(&t, "State: Missing check and role models")?;
+    service.set_check("another check", "true", 1000)?;
+    projects(&t, "State: Missing execution model")?;
+    let task = service.task(1)?.unwrap();
+    service.revise(
+        VersionedTask {
+            id: 1,
+            version: task.version,
+        },
+        &ready,
+        true,
+    )?;
+    projects(&t, "State: Ready")?;
+
+    let checks = service.project_checks()?;
+    let mut check = checks.iter().find(|check| check.enabled).unwrap().clone();
+    check.enabled = false;
+    service.save_check(&checks, &check)?;
+    projects(&t, "State: Missing project check")?;
+    check.enabled = true;
+    service.save_check(&service.project_checks()?, &check)?;
+    projects(&t, "State: Ready")?;
+
+    // There is no store write when the checkout changes.
+    let git = f.root.join(".git");
+    let saved_git = f.scratch.path().join("saved-git");
+    fs::rename(&git, &saved_git)?;
+    projects(&t, "State: Git commit identity:")?;
+    t.click("1 Current")?;
+    t.screen("Current picked up the same checkout blocker", |s| {
+        s.contains("Task brief") && s.contains("Git commit identity:")
+    })?;
+    t.send("2")?;
+    t.screen("Queue picked up the same checkout blocker", |s| {
+        s.contains("Queue · 1 / 1") && s.contains("Git commit identity:")
+    })?;
+    t.click("0 Projects")?;
+    projects(&t, "State: Git commit identity:")?;
+    fs::rename(&saved_git, &git)?;
+    projects(&t, "State: Ready")?;
+    t.send("1")?;
+    t.screen("Current follows the restored checkout", |s| {
+        s.contains("Task brief") && s.contains("Ready · r Run")
+    })?;
+    t.click("2 Queue")?;
+    t.screen("Queue follows the restored checkout", |s| {
+        s.contains("Queue · 1 / 1") && s.contains("#1 · Ready ·")
+    })?;
+    t.send("q")?;
+    t.finish()?;
+    Ok(())
+}
+
+#[test]
 fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
     use ktask_rs_mk3::application::{Service, VersionedTask};
     for mouse in [false, true] {
